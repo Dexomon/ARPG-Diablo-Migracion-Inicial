@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## ARPG-001 · Entrega de Fase A2
+
+Base ensayada `81c13d9`, rama documental `qa/arpg-001-fase-a2`. El informe conserva los valores antes y después del contrato, la recarga natural, ambos intentos de fisura y el control de temporada. Para el próximo turno, priorizar CDN directo, GPU física y comparación de cámara, selección y HUD. La victoria natural sobre el Guardián admite continuación en Cloud. ARPG-001 sigue en progreso y ARPG-002 continúa bloqueada. [Resultados y pasos pendientes](TEST_RESULTS.md#fase-a2--contratos-fisuras-y-temporadas-2026-12-01-utc)
+
 ## ARPG-002-PREP — Entrega para revisión
 
 El análisis parte de `main` en `5362fdb`. La rama documental `docs/arpg-002-prep` propone extraer los umbrales de temporada y su cálculo de nivel. El [plan](ARPG-002_PLAN.md) compara tres candidatos y especifica el orden de carga y las pruebas de frontera. El [backlog](TASKS.md) separa los defectos de presentación de la suite, carga en modo seguro y materiales 3D en ARPG-004, ARPG-005 y ARPG-006.

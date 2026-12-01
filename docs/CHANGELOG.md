@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-01 — ARPG-001, Fase A2
+
+Se incorporaron los resultados de contrato, botín, persistencia, fisura y temporadas de la base `81c13d9`. Se identificaron las condiciones de los controles asistidos y se actualizaron los pendientes de Fase B. [Informe A2](TEST_RESULTS.md#fase-a2--contratos-fisuras-y-temporadas-2026-12-01-utc)
+
 ## 2026-12-01 — ARPG-002-PREP, planificación de la primera extracción
 
 Se documentaron tres candidatos de balance, la recomendación de extraer `SPT` y `seaTier` y los criterios de equivalencia numérica e integración. Se registraron tres defectos independientes de la Fase A. ARPG-001 sigue en progreso y ARPG-002 queda bloqueada por las pruebas críticas locales. [Plan de extracción](ARPG-002_PLAN.md)

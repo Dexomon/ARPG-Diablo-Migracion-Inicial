@@ -1,5 +1,9 @@
 # Estado del proyecto
 
+## ARPG-001 · Estado tras Fase A2
+
+En Cloud, un Cazador completó un contrato en 2D y conservó el oro, el botín y la XP tras recargar. La fisura natural llegó al Guardián; la victoria y sus premios se comprobaron en un recorrido asistido. Quedó establecida la referencia de los diez umbrales y del primer premio de temporada. Fase B sigue abierta para la comparación del renderizado y los controles con GPU física. [Evidencia de A2](TEST_RESULTS.md#fase-a2--contratos-fisuras-y-temporadas-2026-12-01-utc)
+
 ## ARPG-001 · Fase A en progreso (2026-12-01 UTC)
 
 La base publicada en `f534e8b` arranca en Cloud con Canvas 2D y con WebGL por software cuando recibe Three.js r128. Se verificaron personajes, controles, transiciones, combate, equipo, progresión y recarga. La suite dio 33 de 33 en cada modo, con un defecto de presentación. Quedan la carga directa del CDN en navegador, la comparación gráfica en equipo físico y el cierre de actividades con recompensa. El alcance por caso y las condiciones de prueba están en [TEST_RESULTS](TEST_RESULTS.md).

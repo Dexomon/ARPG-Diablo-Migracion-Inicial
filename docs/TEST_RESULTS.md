@@ -94,3 +94,39 @@ Se ejecutaron desde Opciones al final de cada recorrido de controles y persisten
 3. Con Guerrero y Cazador en dificultad Normal, repetir desplazamiento, colisiones contra pared y paso libre alrededor de ella, selección por puntero, puerta y combate natural en campo y mazmorra. Comparar cámara, selección de blancos, barras de vida, HUD y minimapa en escritorio y ventana estrecha. Registrar el arma, la habilidad, el enfriamiento y las bajas. Completar el encuentro con élite o jefe sin multiplicadores y recoger su botín si aparece; anotar intentos.
 4. Completar una actividad de principio a fin. Para un contrato, acudir a la zona y tipo de enemigo que pide, registrar contador antes y después y reclamar la recompensa una sola vez. Para una fisura normal, llegar al 100 %, derrotar al Guardián y contrastar piedras, oro y objetos. Con progreso natural, equipar un drop, asignar una pasiva, recargar en el mismo origen y contrastar el HUD y los datos.
 5. Al final, reproducir la ocultación del informe desde Opciones. Anotar resultado esperado, observado y pasos de cada caso en este documento. Los defectos reproducidos se trasladan a tareas propias. Mantener ARPG-001 en progreso hasta clasificar los casos críticos con la evidencia local.
+
+## Fase A2 — Contratos, fisuras y temporadas (2026-12-01 UTC)
+
+**Base.** `main` en `81c13d9603a0792b9a78e0639c3b99959811a2a9`. La comparación completa de Git con `f534e8b` mostró seis documentos como únicas diferencias. Se reutilizaron los resultados técnicos de Fase A. Al reanudar, la rama `qa/arpg-001-fase-a2` estaba limpia y los registros de las partidas contenían los resultados finales, incluida la lectura posterior a la recarga.
+
+**Entorno.** Chromium 156.0.8078.79 y Playwright 1.62.0 en Codex Cloud, servidor HTTP de Python en `127.0.0.1`, perfiles descartables independientes, ventana 1280 × 800. Cazador, nivel inicial 1, dificultad Normal, 10 puntos iniciales en Destreza. El bloqueo de la solicitud de Three.js activó el respaldo Canvas 2D. Para los recorridos naturales, Playwright leyó posiciones y obstáculos para elegir movimientos de teclado y accionó controles del juego. Los dos controles con manipulación del estado se identifican abajo.
+
+### Contrato, botín y recarga naturales (puerto 3171)
+
+| Pasos | Resultado observado |
+|---|---|
+| 1. En Misiones, renovar ofertas y aceptar «Derrota 10 enemigos en Campos (Cumbres Heladas) · Recompensa: oro». Viajar por el mapa a `f2`. | **Aprobado.** Tras 14 renovaciones por la interfaz, el contrato quedó activo en 0/10. |
+| 2. Rodear obstáculos, combatir con ataques y habilidad 1, usar poción y revivir desde la interfaz cuando correspondiera. | **Aprobado.** Desde (2600, 3806), la ruta directa al objetivo atravesaba celdas ocupadas. Se registraron desvíos y desplazamientos efectivos, entre ellos (2631, 3775) y (2658, 3748). El contador pasó por 5, 7, 8 y 9 hasta 10/10, con diez bajas y 17,3667 XP. |
+| 3. Recoger el botín antes de reclamar el contrato. | **Aprobado.** Se pasó de mochila vacía a cuatro objetos, con cuatro hallazgos y cero objetos pendientes en el suelo. La mochila contenía Botas Rúnico (Evento), Orbe de la Tormenta (Evento), Casco del Vacío (Evento) y Amuleto Rúnico. Los tres objetos marcados como evento se obtuvieron durante el recorrido. |
+| 4. Abrir Misiones al alcanzar 10/10 y pulsar Reclamar. Comprobar si se puede volver a cobrar por la interfaz. | **Aprobado.** El oro pasó de 83 a 2243 (+2160). El contrato salió de la lista activa y quedaron cero botones de reclamo, tanto inmediatamente como al volver a abrir el panel después de recargar. |
+| 5. Recargar en el mismo origen, continuar y comparar el progreso. | **Aprobado.** Se conservaron las diez bajas, nivel 1, XP exacta registrada (17.36666666666667), 2243 de oro, los cuatro objetos, la lista vacía de contratos activos y 8,36 puntos de temporada. El personaje reapareció en el Refugio con vida completa. |
+
+### Fisura normal
+
+| Condición | Progreso y resultado |
+|---|---|
+| Natural, puerto 3172 | Primer intento: una baja y 2,5 % interno. Al perder la vida, el juego mostró «Fisura abandonada (2%)». |
+| Natural, puerto 3176 | Segundo intento: desplazamiento alrededor de obstáculos y mantenimiento de distancia con el Cazador. Llegó al 100 %, apareció «Guardián de la Fisura» y la partida terminó por pérdida de vida con 40 bajas totales y el mensaje «Fisura abandonada (100%)». **Aprobada la aparición natural del Guardián; pendiente la victoria natural.** |
+| Control, puerto 3174 | Se activó invulnerabilidad, se fijó el daño del jugador en ×300 y se acercaron los enemigos al personaje en memoria. El juego gestionó las bajas, el contador, el Guardián y los premios. Tras 39 bajas, `Q.p = 100` y `Q.fin = 1`. El mensaje fue «¡Guardián vencido! 4 ítems, +1 piedra(s), +480 oro.» Las piedras pasaron de 1 a 2. El saldo final fue 540 de oro y se observaron cuatro objetos en el suelo, además de cinco en la mochila. **Aprobado el cierre y la generación de premios bajo control.** |
+
+### Temporada 2026-12 — referencia previa a ARPG-002
+
+**Umbrales aprobados.** Se leyó en el navegador la tabla original `SPT = [50, 120, 220, 350, 520, 740, 1000, 1350, 1750, 2250]`. Se evaluó la función del juego `seaTier(p)` en 33 entradas. Para cada umbral de ordinal *n* (1 a 10), a 0,04 puntos por debajo dio *n − 1*, justo en el umbral dio *n* y a 0,04 por encima dio *n*. Los controles adicionales dieron 0 → 0, 60 → 1 y 2251 → 10.
+
+**Primer reclamo aprobado en una partida preparada** (puertos 3173 y 3175). Se fijaron 49,96 puntos en memoria. En nivel 0 el botón del primer premio estaba deshabilitado; invocar el reclamo dejó el oro en 0 y el registro de cobros vacío. Al sumar 0,04 con `seaAdd`, el Códice mostró «Nivel 1/10 · siguiente a 120 pts». El botón otorgó 4320 de oro y dejó `cl[0] = 1`. Un segundo intento mediante `seaClaim(0)` mantuvo el saldo. Tras recargar en el mismo origen permanecieron los 50 puntos, el nivel correspondiente, la marca de cobro y los 4320 de oro; el botón del premio cobrado ya no estaba. El contrato natural del puerto 3171 aporta por separado evidencia de acumulación y persistencia de puntos jugando.
+
+### Pendientes después de A2
+
+- **Equipo físico.** En un perfil descartable, registrar navegador y GPU. Cargar r128 directamente desde el CDN, anotar el estado HTTP y verificar el renderer del navegador local. Repetir un recorrido corto en ambos modos y comparar cámara, puntero, HUD, barras y minimapa en escritorio y ventana estrecha. Contrastar el efecto visual del aviso de materiales en la misma escena con GPU física. La carga directa del CDN también depende de la red y de la confianza TLS del navegador.
+- **Jugabilidad pendiente.** Queda vencer al Guardián y recoger el premio de la fisura en condiciones naturales. Puede ensayarse en Cloud con una partida más avanzada o en la PC. El combate de Cazador, el contrato y la recarga natural ya tienen evidencia. Si se busca paridad entre clases, queda el recorrido específico del Guerrero en la mazmorra que se detalla en Fase A.
+- Los dos intentos naturales de fisura terminaron por muerte del personaje. Los registros de A2 no mostraron un nuevo error JavaScript sin capturar. Los defectos de Fase A continúan registrados en el backlog. ARPG-001 sigue en progreso mientras se completa la comparación local crítica.
