@@ -1,0 +1,27 @@
+# UI 2.0 — Destino de cada función
+
+La pregunta para cada panel es qué decisión viene a tomar el jugador. La apertura por tecla, botón, NPC o interacción del mundo debe llevar a la misma acción con las mismas condiciones. El inventario se basa en las secciones de [index.html](../index.html), su traslado a `pn` (504–516), los menús de `ov` y las ampliaciones de [main.js](../js/main.js) hasta el Códice plegable (2219).
+
+| Destino | Origen en la interfaz vigente | Funciones y condiciones que deben conservarse |
+|---|---|---|
+| **Personaje** | Ficha `pj`, estadísticas, equipo, creador y vista de apariencia | Clase, atributos, vida, desglose ofensivo/defensivo, equipo puesto, comparación y vista del personaje. Crear personaje conserva personalización, puntos y elección Hardcore. Enlazar apariencias y estadísticas históricas desde sus destinos propios. |
+| **Habilidades** | `skp`, barra de combate, pasivas de clase y build en `pj` | Reserva de habilidades, seis ranuras, runas, definitiva, requisitos y selección. Vista previa de coste, efectos y enfriamiento desde la regla activa. Mantener la correspondencia entre números 1–6 y orden de barra. |
+| **Progresión** | `arb`, árbol SVG, Paragon, ascendencia y joyas del árbol | Asignar, desasignar/reiniciar según reglas, mostrar conectividad, puntos libres, ranuras y consecuencias. Enlazar Renacer al resumen del reinicio en Endgame. |
+| **Inventario** | `inv`, equipo, filtros, alijo, gemas, cubo, `craft`, `cmp`, `joy`, `eli`, `str`, mercader y artesanos | Mochila, equipar/quitar, comparar, vender/desguazar con confirmación, reforjar, corromper, engarzar, poderes, apuestas, estrellas, maestrías, elixires y consumibles. Conservar restricciones de Refugio/NPC, moneda y nivel, precios y previsualización. |
+| **Mundo** | `map`, paneles `npc/shop`, puertas, viajes, encuentros contextuales y mapa del archipiélago | Mapa, minimapa ampliado, puntos de viaje, interiores, cuevas, montura, barco, islas, pesca, cocina, bendiciones y servicios NPC. Llegar al servicio desde el mundo mantiene distancia, lugar y disponibilidad. |
+| **Diario** | `avn`, campaña, contratos, tablón, panel `sq` y diálogos | Aceptar, seguir, elegir, completar y reclamar; indicar objetivo activo, zona y pago recibido. Conservar decisiones de secundarias y continuidad de campaña. |
+| **Endgame** | Fisuras en Aventura, selector `dif`, mazmorra sin fin, Códice de temporada y confirmación de Renacer | Normal/extrema, piedras, tier, Guardián, Tormento, progreso estacional, premio único, mejores marcas y Renacer. Mostrar dificultad efectiva y futura y el coste antes de entrar. |
+| **Colecciones** | Códice `cod`, bestiario/logros de `pj`, tienda de apariencias | Libro y páginas, títulos, logros, desafíos diarios/semanales, registros de pesca y cocina, criptas, archipiélago y Reino de los Duendes, mascotas y compañeros, evolución y apariencias. Enlazar los reclamos al mismo comando del dominio correspondiente. |
+| **Configuración** | Opciones `opts`, pausa, partida, admin y laboratorio | Volumen, idioma parcial, texto, daltonismo, FPS, calidad/modo seguro, joystick y remapeo; exportar/importar, borrar partida con confirmación, errores y suite con informe visible. Separar administración: generador/simulador de drops, nivel/iLvl, balance, teletransporte, aparición de enemigos, pruebas de poder y exportaciones técnicas. |
+
+**Pantallas transversales.** Entrada, Continuar, nueva partida, cinemáticas, pausa/reanudar, carga y error de arranque, muerte/revivir y final Hardcore conservan sus condiciones y retornos. El combate y la exploración vuelven a la escena jugable. Los diálogos de compra, elección, reclamo o acción destructiva deben devolver el foco a su invocador. Para cada panel dinámico del Códice y cada servicio desbloqueable, registrar origen, acción, requisito y destino antes de retirar su acceso antiguo.
+
+## HUD y control
+
+Prioridad permanente: vida, recurso, habilidades con disponibilidad, minimapa y objetivo activo. Reservar alertas transitorias para daño peligroso, botín y cambios de objetivo. Trasladar información extensa de atributos, economía y colecciones a sus paneles. En vista estrecha mantener visibles telegráficos, objetivo y zona de toque; conservar acceso a poción, esquiva e interacción. Colores, texto e iconos deben permitir distinguir estados con daltonismo y tamaño de texto ampliado.
+
+Conservar atajos configurados, incluidos I/C/T/B/M, Esc, movimiento, puntero, joystick, mando y teclas de combate. Verificar foco tras cerrar, pausa y reanudación, y que un toque de menú no dispare una habilidad. La vista lee un modelo de presentación. Abrir una comparación, filtrar o plegar secciones debe conservar personaje y guardado; equipar o cobrar envía una acción explícita.
+
+## Secuencia de revisión
+
+Capturar primero una matriz de acciones con personajes que cubran desbloqueos y un guardado importable. Migrar una ruta por vez detrás del acceso existente. Primer recorrido: abrir ficha, ver daño, cambiar una pieza y volver al mundo. Segundo: comparar/equipar, confirmar compra y cancelar una acción destructiva. Tercero: contrato, objetivo en HUD, cobro y recarga. Por último, recorrer fisura, temporada, Renacer y paneles poco frecuentes. Revisar teclado, mando, puntero y toque, resoluciones ancha/estrecha, texto grande, Canvas 2D y WebGL. Retirar un acceso duplicado únicamente después de verificar paridad de acción, restricciones, estado de retorno y accesibilidad.

@@ -1,5 +1,9 @@
 # Estado del proyecto
 
+## ARPG-ROADMAP · Dirección propuesta
+
+ARPG-001 sigue en progreso tras A2 y ARPG-002 espera el cierre de la línea base crítica. El plan estratégico incorpora Balance 2.0, UI 2.0, Combate 2.0 e identidad propia mediante entregas reversibles. La nueva evidencia es de inspección y cálculo de fórmulas. Las mediciones de memoria gráfica, ritmo y utilidad marginal quedan pendientes. [Auditoría técnica](TECHNICAL_AUDIT.md) · [Hoja de ruta](MASTER_ROADMAP.md)
+
 ## ARPG-001 · Estado tras Fase A2
 
 En Cloud, un Cazador completó un contrato en 2D y conservó el oro, el botín y la XP tras recargar. La fisura natural llegó al Guardián; la victoria y sus premios se comprobaron en un recorrido asistido. Quedó establecida la referencia de los diez umbrales y del primer premio de temporada. Fase B sigue abierta para la comparación del renderizado y los controles con GPU física. [Evidencia de A2](TEST_RESULTS.md#fase-a2--contratos-fisuras-y-temporadas-2026-12-01-utc)
