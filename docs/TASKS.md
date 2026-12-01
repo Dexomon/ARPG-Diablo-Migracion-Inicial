@@ -15,7 +15,7 @@ El alcance de cada entrada delimita lo que se puede hacer cuando el propietario 
 ## ARPG-001 — Establecer la línea base en navegador
 
 - **Descripción.** Ejecutar [TESTING](TESTING.md) y registrar una referencia funcional de la base en 2D y 3D.
-- **Prioridad y estado.** P0, propuesta. Es la próxima tarea recomendada.
+- **Prioridad y estado.** P0, en progreso. Fase A ejecutada en Cloud sobre `f534e8b`. El [informe](TEST_RESULTS.md) contiene los casos aprobados, los defectos reproducidos y las pruebas críticas pendientes para la continuación local.
 - **Dependencias.** ARPG-000, navegador, servidor local y perfil descartable. Para 3D, acceso al CDN y WebGL.
 - **Alcance previsto.** Ejecutar y documentar pruebas de la base. Los fallos se registran para una tarea propia.
 - **Riesgos.** Crear un personaje puede reemplazar una partida local. La suite interna muta parte del estado y los drops dependen del azar.

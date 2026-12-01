@@ -1,6 +1,10 @@
 # Estado del proyecto
 
-## Estado al 2026-12-01
+## ARPG-001 · Fase A en progreso (2026-12-01 UTC)
+
+La base publicada en `f534e8b` arranca en Cloud con Canvas 2D y con WebGL por software cuando recibe Three.js r128. Se verificaron personajes, controles, transiciones, combate, equipo, progresión y recarga. La suite dio 33 de 33 en cada modo, con un defecto de presentación. Quedan la carga directa del CDN en navegador, la comparación gráfica en equipo físico y el cierre de actividades con recompensa. El alcance por caso y las condiciones de prueba están en [TEST_RESULTS](TEST_RESULTS.md).
+
+## Estado histórico al cierre de ARPG-000
 
 ARPG-000 completó la documentación colaborativa sobre `main` en `78b5772`. La migración sigue en la etapa de extracción de archivos. La lógica activa continúa concentrada en `js/main.js`.
 
