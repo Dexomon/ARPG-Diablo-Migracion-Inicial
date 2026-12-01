@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-01 — ARPG-ROADMAP, estrategia de transición
+
+Se documentaron doce áreas auditadas, la comparación matemática de Tormento, el laboratorio propuesto, el contexto de encuentro y la correspondencia de paneles para UI 2.0. El plan conserva las tareas existentes y organiza las nuevas por dependencia y criterio de aceptación. [Hoja de ruta](MASTER_ROADMAP.md)
+
 ## 2026-12-01 — ARPG-001, Fase A2
 
 Se incorporaron los resultados de contrato, botín, persistencia, fisura y temporadas de la base `81c13d9`. Se identificaron las condiciones de los controles asistidos y se actualizaron los pendientes de Fase B. [Informe A2](TEST_RESULTS.md#fase-a2--contratos-fisuras-y-temporadas-2026-12-01-utc)

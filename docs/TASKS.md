@@ -2,6 +2,8 @@
 
 El alcance de cada entrada delimita lo que se puede hacer cuando el propietario autoriza esa tarea. Las tareas propuestas esperan su autorización individual.
 
+La secuencia estratégica y los trabajos propuestos desde ARPG-007 se mantienen en el [backlog maestro](MASTER_BACKLOG.md). Este registro conserva los contratos de aceptación de ARPG-000 a ARPG-006.
+
 ## ARPG-000 — Inicializar la documentación colaborativa
 
 - **Descripción.** Inventariar el código y establecer instrucciones, entrega, decisiones y protocolo de pruebas compartidos.

@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## ARPG-ROADMAP — Entrega de planificación
+
+Base `main` en `9224c8f`, rama de revisión `docs/arpg-roadmap`. La auditoría sigue el código efectivo y distingue evidencia estática, reproducciones de A/A2 y mediciones pendientes. El próximo turno prioriza las comprobaciones locales de ARPG-001. Revisar con el propietario los objetivos de ritmo antes de fijar parámetros v2. Las propuestas nuevas comienzan en ARPG-007. [Hoja de ruta](MASTER_ROADMAP.md) · [Backlog maestro](MASTER_BACKLOG.md)
+
 ## ARPG-001 · Entrega de Fase A2
 
 Base ensayada `81c13d9`, rama documental `qa/arpg-001-fase-a2`. El informe conserva los valores antes y después del contrato, la recarga natural, ambos intentos de fisura y el control de temporada. Para el próximo turno, priorizar CDN directo, GPU física y comparación de cámara, selección y HUD. La victoria natural sobre el Guardián admite continuación en Cloud. ARPG-001 sigue en progreso y ARPG-002 continúa bloqueada. [Resultados y pasos pendientes](TEST_RESULTS.md#fase-a2--contratos-fisuras-y-temporadas-2026-12-01-utc)
