@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-01 — ARPG-001, validación técnica remota
+
+Se incorporaron los [resultados de Fase A](TEST_RESULTS.md) sobre `f534e8b`, con evidencia previa de CLOUD-001, partidas descartables en Chromium y resultados por caso de la suite interna. Se actualizó el seguimiento de ARPG-001 y se documentó la continuación local.
+
 ## 2026-12-01 — ARPG-000, documentación colaborativa
 
 Fecha de la sesión local en America/Buenos_Aires. Se incorporaron las guías de agentes, diseño, arquitectura, backlog, protocolo de pruebas, decisiones y entrega. Se actualizó el estado del proyecto y se conservó su contexto histórico. Trabajo local basado en `78b5772`.

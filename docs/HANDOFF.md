@@ -1,5 +1,13 @@
 # Entrega entre agentes
 
+## ARPG-001 en progreso · entrega de Fase A
+
+Codex Cloud ensayó el juego publicado en `main` en `f534e8b` el 2026-12-01 UTC. El checkout inicial estaba limpio. La rama de revisión `qa/arpg-001-fase-a` contiene el informe nuevo y actualizaciones de estado, backlog, entrega e historial.
+
+Canvas 2D con el CDN bloqueado y WebGL con r128 suministrado mediante Playwright permitieron crear personajes, moverse y contrastar el guardado real. La suite produjo 33 resultados satisfactorios por modo y ocultó su propio informe al abrir el Códice. El modo seguro mostró una capa de carga 3D. Los pasos de reproducción y las condiciones de combate, botín y progresión figuran en [TEST_RESULTS](TEST_RESULTS.md).
+
+**Próximo turno.** Antigravity o Codex local debe seguir la sección de continuación del informe: CDN directo y GPU física, comparación de controles y HUD, encuentro natural y recompensa de actividad. ARPG-002 espera el cierre de la línea base.
+
 ## ARPG-000 completada
 
 | Campo | Detalle |
