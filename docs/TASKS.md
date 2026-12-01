@@ -25,9 +25,9 @@ El alcance de cada entrada delimita lo que se puede hacer cuando el propietario 
 ## ARPG-002 — Extraer una primera unidad de datos de balance
 
 - **Descripción.** Mover un conjunto pequeño de tablas o fórmulas puras, preservando valores, nombres y orden.
-- **Prioridad y estado.** P1, propuesta. Primera tarea de código recomendada.
+- **Prioridad y estado.** P1, bloqueada hasta completar y registrar los casos críticos de la Fase B de ARPG-001.
 - **Dependencias.** ARPG-001 con casos críticos reproducibles y fallos de base registrados.
-- **Alcance previsto.** Solo la unidad elegida y el cableado indispensable de carga, manteniendo el script clásico y las funciones públicas existentes.
+- **Alcance previsto.** Extraer los umbrales de temporada `SPT` y la función `seaTier(p)` según el [plan de ARPG-002](ARPG-002_PLAN.md), una vez autorizada la implementación.
 - **Riesgos.** Algunas tablas se amplían durante el arranque. Un cambio de orden puede alterar dificultad, drops o dependencias globales.
 - **Aceptación.** Igualdad de datos y fórmulas, orden de arranque y comportamiento de los consumidores preservados.
 - **Pruebas requeridas.** Comparación de datos o fórmulas seleccionados, sintaxis y regresión de arranque y de los consumidores afectados contra ARPG-001.
@@ -41,3 +41,21 @@ El alcance de cada entrada delimita lo que se puede hacer cuando el propietario 
 - **Riesgos.** Pérdida de datos, conversión incompleta de `Set` y cambios accidentales del guardado disparado por interfaz o `pagehide`.
 - **Aceptación.** La versión actual y una muestra compatible anterior cargan en un perfil descartable, y el respaldo se conserva donde corresponde.
 - **Pruebas requeridas.** Sintaxis, inicio limpio, recarga tras progreso y equipamiento, restauración de pasivas y prueba de guardado anterior con copia descartable.
+
+## ARPG-004 — Mostrar el informe completo de pruebas internas
+
+- **Prioridad y estado.** P1, propuesta. En Fase A la suite terminó pero el jugador no pudo leer los resultados.
+- **Reproducción.** En una partida descartable, abrir Esc → Opciones → Pruebas automáticas → Ejecutar. La última prueba abre el Códice. Al terminar hay 33 resultados en `#tres`, el panel activo es `cod` y el informe queda oculto.
+- **Aceptación.** Al terminar, se pueden leer en pantalla todos los resultados y distinguir los casos aprobados y fallidos. La prueba del Códice sigue ejecutándose. Verificar en 2D y 3D.
+
+## ARPG-005 — Evitar la espera de modelos 3D al entrar en modo seguro
+
+- **Prioridad y estado.** P1, propuesta. La capa de carga intercepta los clics sobre el menú.
+- **Reproducción.** Cambiar de 3D a 2D desde Opciones y observar el menú tras la recarga. Con `NO3D` y `__ready === 1`, la capa «Cargando modelos 3D…» seguía delante a los 161 ms y se había retirado a los 6141 ms en Fase A.
+- **Aceptación.** En modo seguro el menú responde al terminar el arranque, sin capa de carga de modelos ni solicitud a Three.js. Volver a 3D y comprobar tanto la carga satisfactoria de r128 como la recuperación del menú ante un fallo del CDN.
+
+## ARPG-006 — Resolver la advertencia de material de Three.js r128
+
+- **Prioridad y estado.** P2, propuesta. El juego siguió funcionando; el impacto visual queda pendiente de comparación.
+- **Reproducción.** Cargar r128, abrir el Refugio en 3D y observar la consola al construir la escena. `MT` y `P` pasan `flatShading` al material en `js/main.js` (664–665). Se repite `THREE.MeshLambertMaterial: 'flatShading' is not a property of this material.`
+- **Aceptación.** El aviso desaparece al crear y reconstruir la escena. Comparar las mismas geometrías, iluminación y cámara en GPU física antes y después. Registrar versión y capturas que permitan verificar la apariencia de las superficies.
