@@ -1,5 +1,11 @@
 # Entrega entre agentes
 
+## ARPG-002-PREP — Entrega para revisión
+
+El análisis parte de `main` en `5362fdb`. La rama documental `docs/arpg-002-prep` propone extraer los umbrales de temporada y su cálculo de nivel. El [plan](ARPG-002_PLAN.md) compara tres candidatos y especifica el orden de carga y las pruebas de frontera. El [backlog](TASKS.md) separa los defectos de presentación de la suite, carga en modo seguro y materiales 3D en ARPG-004, ARPG-005 y ARPG-006.
+
+**Próximo turno:** completar los casos críticos locales de ARPG-001 según [TEST_RESULTS](TEST_RESULTS.md), registrar las observaciones de GPU, controles, combate, recompensa y recarga, y revisar el bloqueo de ARPG-002 con el propietario antes de editar código.
+
 ## ARPG-001 en progreso · entrega de Fase A
 
 Codex Cloud ensayó el juego publicado en `main` en `f534e8b` el 2026-12-01 UTC. El checkout inicial estaba limpio. La rama de revisión `qa/arpg-001-fase-a` contiene el informe nuevo y actualizaciones de estado, backlog, entrega e historial.

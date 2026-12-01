@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-01 — ARPG-002-PREP, planificación de la primera extracción
+
+Se documentaron tres candidatos de balance, la recomendación de extraer `SPT` y `seaTier` y los criterios de equivalencia numérica e integración. Se registraron tres defectos independientes de la Fase A. ARPG-001 sigue en progreso y ARPG-002 queda bloqueada por las pruebas críticas locales. [Plan de extracción](ARPG-002_PLAN.md)
+
 ## 2026-12-01 — ARPG-001, validación técnica remota
 
 Se incorporaron los [resultados de Fase A](TEST_RESULTS.md) sobre `f534e8b`, con evidencia previa de CLOUD-001, partidas descartables en Chromium y resultados por caso de la suite interna. Se actualizó el seguimiento de ARPG-001 y se documentó la continuación local.
