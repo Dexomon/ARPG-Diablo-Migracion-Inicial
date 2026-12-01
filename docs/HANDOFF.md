@@ -1,0 +1,37 @@
+# Entrega entre agentes
+
+## ARPG-000 completada
+
+| Campo | Detalle |
+|---|---|
+| Agente | OpenAI Codex |
+| Fecha | 2026-12-01, America/Buenos_Aires |
+| Rama y commit de referencia | `main`, `78b5772` (`Initial commit - ARPG base funcional`) |
+| Resumen | Revisión estática y documentación para desarrollo colaborativo. Se registraron sistemas, acoplamientos, riesgos, pruebas pendientes y próximas tareas. |
+| Archivos creados | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/GAME_DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `docs/CHANGELOG.md`, `docs/HANDOFF.md`, `docs/DECISIONS.md` y `docs/TESTING.md`. |
+| Archivo actualizado | `docs/PROJECT_STATUS.md`. Conserva la descripción histórica de la base. |
+| Decisiones | Preservar las tecnologías y scripts clásicos vigentes, mantener un solo editor por carpeta y establecer una línea base antes de la primera extracción. Véase [DECISIONS](DECISIONS.md). |
+| Verificaciones y resultados | Git antes y después, lectura del código y diff de alcance, incluidos los Markdown nuevos. Se comparó el respaldo por SHA-256. Pendientes la sintaxis JavaScript en esta sesión y las pruebas en navegador. |
+| Estado de Git | Base inicial limpia. Al cerrar, diez Markdown nuevos sin seguimiento y uno modificado, sin entradas preparadas. `HEAD` coincide con la referencia local `origin/main`. |
+| Problemas pendientes | Validar el orden de arranque, modo 2D, 3D, persistencia y bucle de juego con el [protocolo](TESTING.md). Registrar fallos reproducibles antes de corregirlos. |
+| Siguiente tarea | ARPG-001 para establecer la línea base. ARPG-002 es la primera extracción de código propuesta después de esa validación. |
+
+Para continuar, abrí la carpeta que contiene `.git` e `index.html`. Está un nivel por debajo de la carpeta de trabajo inicial si abrís `E:\Proyectos\ARPG-Diablo-Migracion-Inicial`. En esta sesión de Windows, `git` estaba fuera de PATH; se usó el ejecutable de GitHub Desktop en `resources/app/git/cmd/git.exe`.
+
+Para una revisión local, Antigravity debe comprobar el estado de Git y coordinar el turno de edición. Los cambios pendientes de ARPG-000 son la entrega que debe revisar si el propietario confirma ese encargo. Para una revisión remota, Claude debe identificar el SHA visible en GitHub y pedir al propietario el diff y el contenido de los diez archivos nuevos para poder comparar toda la entrega con `78b5772`. GitHub solo refleja contenido publicado.
+
+## Plantilla de entrega
+
+| Campo | Qué registrar |
+|---|---|
+| ID y estado | Identificador de tarea y estado actual |
+| Agente y fecha | Responsable, fecha local y zona horaria |
+| Rama y commit | Rama y revisión exacta de referencia |
+| Archivos | Rutas creadas, modificadas o retiradas |
+| Resumen | Trabajo realizado y alcance efectivo |
+| Decisiones | Elecciones que afectan la continuidad y motivo |
+| Verificaciones | Comando o pasos realizados, entorno y datos utilizados |
+| Resultados | Resultado por caso y evidencia disponible |
+| Pendientes | Fallos, hipótesis, bloqueos y verificaciones sin ejecutar |
+| Git | Estado inicial y final, cambios preparados y publicados, si corresponde |
+| Próxima tarea | ID, dependencias y contexto necesario para continuar |
