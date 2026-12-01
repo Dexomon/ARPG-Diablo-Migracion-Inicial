@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARPG – Fase 1</title>
+<link rel="stylesheet" href="css/main.css"></head><body>
+<script src="js/boot.js"></script>
+
+<h1>⚔️ ARPG – Fase 1: Stats, Clases y Loot</h1>
+<div id="msg"></div>
+
+<section><h2>Personaje</h2>
+<label>Clase</label><select id="cls"></select>
+<label>Nivel: <b id="lvl"></b> (1–70)</label><input type="range" id="lv" min="1" max="70" value="1">
+<div class="g" id="stats" style="margin-top:8px"></div></section>
+
+<section><h2>Combate en tiempo real</h2>
+<button onclick='startCombat(1)'>Horda de monstruos</button><button class='s' onclick='startCombat(2)'>Pelear contra un jefe</button><button class='s' onclick='stopCombat()'>Detener</button>
+<canvas id='cv' width='360' height='400' style='width:100%;max-width:520px;background:#14141c;border-radius:10px;margin-top:8px;touch-action:none;display:block'></canvas>
+<div id='sk' style='margin-top:6px'></div><div id='clog' class='m' style='margin-top:6px'></div>
+<p class='m'>Moverte: mantén el dedo/clic en la arena, o WASD/flechas. Atacas solo al enemigo más cercano. Habilidades: botones o teclas 1-6. Usa la dificultad y el iLvl del generador; tu equipo, árbol y Paragon cuentan.</p></section>
+<section><h2>Modo Aventura</h2><div class='m'>Oro: <b id='gold'></b> · Materiales: <b id='mats'></b> · Piedras de Fisura Extrema: <b id='stones'></b></div><div id='adv'></div>
+<button class='s' onclick='S.acts=ACTS.map(newBounties);renderAdv()'>Nueva sesión (regenerar misiones)</button>
+<p class='m'>Todo el mapa está abierto: haz las misiones en el orden que quieras. 5 misiones = Alijo del Acto. Los jefes se pueden pelear siempre; su botín es general (sin drop fijo).</p></section>
+<section><h2>Fisuras</h2><div id='rift'></div>
+<p class='m'>Normal: sin tiempo; llena la barra al 100% para invocar al Guardián (suelta piedras). Extrema: 15 min, los enemigos no sueltan nada y todo el botín cae al vencer al Guardián; si mueres o se acaba el tiempo pierdes la piedra. La vida/daño crecen ×1.12/×1.08 por tier.</p></section>
+<section><h2>Árbol de pasivas · puntos libres: <span id='pts'></span></h2>
+<div id='tree'></div><div id='tinfo' class='m' style='min-height:40px'></div>
+<button class='s' onclick='S.tr.clear();render()'>Reiniciar árbol</button>
+<p class='m'>1 punto por nivel. Toca un nodo conectado para asignarlo y tócalo otra vez para quitarlo. Gris = menor · Ámbar = notable · Rojo = clave (con desventaja).</p></section>
+<section><h2>Nivel y Paragon</h2><div id='para'></div>
+<button onclick='killMobs(100)'>Matar 100 monstruos</button><button class='s' onclick='killMobs(10000)'>Matar 10 000</button>
+<p class='m'>La EXP usa la dificultad elegida más abajo (bono Tormento) y tu Bono EXP. Tras el nivel 70, cada nivel da 1 punto Paragon (máx. 50 por stat ofensivo).</p></section>
+<section><h2>Equipo</h2><div id="eq"></div></section>
+<section data-tab='pj'><h2>Partida</h2><p class='m' id='sv'>Guardado automático en este navegador al terminar cada acción.</p><button class='s' onclick='wipe()'>Borrar partida</button></section>
+
+<section><h2>Generador de ítems</h2>
+<label>Nivel del objeto (iLvl)</label><input type="number" id="ilvl" value="70" min="1" max="300">
+<label>Origen del botín</label><select id="src"></select>
+<label>Dificultad (afecta tasas de drop)</label><select id="dif"></select>
+<button id="g1">Generar 1</button><button id="g10">Generar 10</button><button class="s" id="sim">Simular 1000 drops</button>
+<div id="simout" class="m" style="margin-top:6px"></div></section>
+
+<section><h2>Mochila (<span id="n">0</span>/60)</h2><div id="inv"></div></section>
+
+<section><h2>Dificultad vs. tu personaje</h2><div id="dtab"></div>
+<p class="m">Vida enemigo = Base·1.6^D · Daño enemigo = Base·1.35^D · D: Normal=0 … Tormento XX=23</p></section>
+
+<script src="js/main.js"></script></body></html>
