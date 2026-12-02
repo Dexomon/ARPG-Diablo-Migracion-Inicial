@@ -76,3 +76,7 @@ Implementado para revisión sobre 007A. Incluye impactos y defensa, generación 
 ## ARPG-007C — Evaluador y presupuesto de equipamiento
 
 Implementado en el laboratorio aislado y pendiente de revisión. Se calcularon 168 configuraciones con compras explícitas y 1 260 encuentros. Las pruebas cubren la contabilidad por fuente, límites, mejoras aisladas, pureza y regresión de 007A/B. Pendiente validar las decisiones candidatas con habilidades de clase. ARPG-007 continúa abierta. [Informe](BALANCE_V2_SPEC.md#arpg-007c--poder-de-un-personaje-equipado)
+
+## ARPG-007C2 — Calibración del evaluador y equipamiento
+
+Implementación aislada para revisión, dependiente de integrar PR #7. 32/32 pruebas aprobadas en Node 22.16.0, 11 340 filas de calibración y tres informes históricos idénticos. Parámetros candidatos; pendientes habilidades reales y calibración jugable. [Informe](ARPG-007C2.md). ARPG-007 sigue en progreso; 001B pendiente y 002 bloqueada. Próxima tarea propuesta: 007D tras revisar 007C2.

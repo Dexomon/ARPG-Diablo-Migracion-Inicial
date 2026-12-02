@@ -35,3 +35,7 @@ Fecha de la sesión local en America/Buenos_Aires. Se incorporaron las guías de
 ## 2026-12-01 — Base de migración inicial
 
 Fecha de autor registrada en el commit `78b5772` (`Initial commit - ARPG base funcional`). La base documenta la separación de HTML, CSS y scripts en archivos y la conservación del prototipo original en `legacy/`. Se mantuvieron los scripts clásicos para preservar los manejadores existentes. Los resultados registrados de la extracción están en [EXTRACTION_CHECKS.json](EXTRACTION_CHECKS.json).
+
+## 2026-12-01 — ARPG-007C2 (candidato)
+
+Calibración aislada sobre PR #7: nuevos presupuestos de arma y armadura, asignaciones Paragon corregidas, rotaciones sintéticas, compatibilidad de afijos, informe y ocho pruebas nuevas. Regresión total 32/32. [Detalles](ARPG-007C2.md). Sin cambios en motor ni guardados.
