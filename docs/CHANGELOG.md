@@ -63,3 +63,7 @@ Catálogo original de 21 únicos, dos por clase y siete universales; asignación
 ## 2026-12-02 — ARPG-007G2 (candidato)
 
 Sets de Loot 2.0: diez identidades, seis ranuras por set, umbrales 2/4/6, condiciones, compatibilidad y reserva compartida con los únicos. Laboratorio con filtro, muestras, progreso, inspector y comparador. 81/81 pruebas; 126 builds dirigidas y 40.000 objetos de informe; smoke ampliado, bloqueado por navegador local ausente. [Detalles](ARPG-007G2.md). Motor original intacto; Cubo pendiente.
+
+## 2026-12-02 — ARPG-007G3 (candidato)
+
+Cubo de resonancias: extracción canónica de 21 poderes, tres familias de asignación, recetas de ascensión, transmutación y destilación, presupuesto común de 100 puntos y bloqueo por identidad duplicada. Panel de laboratorio, comparador, 92/92 pruebas, 70 builds dirigidas, 102 ciclos de receta/desmantelado y contrato DOM. Smoke visual real bloqueado por Chromium ausente. [Detalles](ARPG-007G3.md). Motor original intacto.

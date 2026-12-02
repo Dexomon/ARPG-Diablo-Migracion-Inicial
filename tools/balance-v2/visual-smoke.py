@@ -134,6 +134,45 @@ with sync_playwright() as p:
         assert '5/6 compatibles' in page.locator('#set-status').inner_text()
         assert 'Faltan piezas' in page.locator('#set-status').inner_text()
         page.locator('#equip').click()
+        page.locator('summary', has_text='Catálogo completo de poderes del Cubo').click()
+        assert page.locator('#cube-count').inner_text() == '0/21 poderes desbloqueados'
+        assert page.locator('#cube-catalog tbody tr').count() == 21
+        page.locator('#unique-sample').click()
+        assert page.locator('#cube-extract').is_enabled()
+        before = page.locator('#materials').inner_text()
+        page.locator('#cube-extract').click()
+        assert page.locator('#notice').inner_text() == 'Poder extraído.'
+        assert page.locator('#cube-count').inner_text() == '1/21 poderes desbloqueados'
+        assert page.locator('#materials').inner_text() != before
+        page.locator('#cube-weapon-choice').select_option('juramento')
+        page.locator('#cube-weapon-assign').click()
+        assert 'Juramento de Hierro · Duplicado en equipo' in page.locator('#cube-status').inner_text()
+        page.locator('#equipment button', has_text='Juramento de Hierro').click()
+        page.locator('#unequip').click()
+        assert 'Juramento de Hierro · Activo' in page.locator('#cube-status').inner_text()
+        assert '0 únicos + 60 sets + 40 Cubo' in page.locator('#power-status').inner_text()
+        page.locator('#equip').click()
+        assert 'Duplicado en equipo' in page.locator('#cube-status').inner_text()
+        page.locator('#cube-weapon-clear').click()
+        assert 'Sin poderes del Cubo asignados' in page.locator('#cube-status').inner_text()
+        assert page.locator('#cube-count').inner_text() == '1/21 poderes desbloqueados'
+        page.locator('#set-slot').select_option('casco')
+        page.locator('#set-sample').click()
+        page.locator('#cube-transmute-slot').select_option('pecho')
+        page.locator('#cube-transmute').click()
+        assert page.locator('#notice').inner_text() == 'Pieza de set transmutada.'
+        assert 'Coraza · Hermandad de la Fragua' in page.locator('#selected').inner_text()
+        page.locator('#cube-distill').click()
+        assert page.locator('#notice').inner_text() == 'Materiales destilados.'
+        page.locator('#filter-rarity').select_option('épico')
+        for tile in page.locator('#items .tile').all():
+            tile.click()
+            if page.locator('#cube-ascend').is_enabled():
+                break
+        assert page.locator('#cube-ascend').is_enabled()
+        page.locator('#cube-ascend').click()
+        assert page.locator('#notice').inner_text() == 'Pieza ascendida.'
+        assert 'Legendario' in page.locator('#selected').inner_text() or 'Mítico' in page.locator('#selected').inner_text() or 'Primordial' in page.locator('#selected').inner_text()
         page.locator('#cls').select_option('monje')
         page.locator('#scenario button').click()
         assert '0/6 compatibles · Otra clase' in page.locator('#set-status').inner_text()
@@ -147,7 +186,7 @@ with sync_playwright() as p:
         assert page.locator('#equip').is_disabled()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errors, errors
-        print(f'PASS {width}x{height}: generación, filtros, origen, engarce, inserción, retirada, combinación, XP, ingresos, fabricación, estrellas, encantamiento, reforja, desmantelamiento, catálogo único, muestra, poder condicional, set 6p, presupuesto, pérdida, clase, filtro, nivel, sin desbordamiento ni errores JS')
+        print(f'PASS {width}x{height}: generación, filtros, origen, engarce, inserción, retirada, combinación, XP, ingresos, fabricación, estrellas, encantamiento, reforja, desmantelamiento, catálogo único, muestra, poder condicional, set 6p, presupuesto, pérdida, extracción, catálogo, asignación, duplicado, retiro, transmutación, destilación, ascensión, clase, filtro, nivel, sin desbordamiento ni errores JS')
         page.close()
     print('Chromium', browser.version)
     browser.close()

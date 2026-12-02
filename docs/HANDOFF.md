@@ -97,3 +97,7 @@ Base main `b755a9a`, PR #12 integrado. Rama `feat/arpg-007g1-unique-powers`. Nue
 ## ARPG-007G2 — Sets de Loot 2.0
 
 Base main `a7657fc`, PR #13 integrado. Rama `feat/arpg-007g2-sets`. Nuevo sets.mjs, sets.test.mjs, sets-lab.mjs; catálogo, muestras, filtro, inspección, progreso y comparador en loot-lab. 81/81 Node v24.22.3; 40.000 objetos de informe y 126 builds dirigidas, sin exceder 100 puntos únicos+sets. Snapshot cotejado por SHA, motor intacto. Smoke visual ampliado pero bloqueado por binario Chromium ausente y navegador remoto sin acceso localhost; comprobaciones estáticas aprobadas. [Contrato y evidencia](ARPG-007G2.md). Siguiente: Cubo 007G3 con presupuesto conjunto. Live Server físico pendiente.
+
+## ARPG-007G3 — Cubo de resonancias
+
+Base main `4465a5e`, PR #14 integrado. Rama `feat/arpg-007g3-cube`. Nuevo cube.mjs, cube.test.mjs, cube-ui.test.mjs, cube-lab.mjs, panel independiente y smoke ampliado. 92/92 Node v24.22.3; 21 identidades extraíbles, 70 builds dirigidas (210 evaluaciones), 102 ciclos de recetas con desmantelado sin ganancia; contrato DOM aprobado. Reserva única+set+Cubo de 100 puntos; prioridad G2 preservada, sin duplicación de identidad equipada. [Contrato y evidencia](ARPG-007G3.md). Smoke Chromium bloqueado por binario ausente (exit 127), prueba física pendiente. Motor intacto. Próximo: auditoría integral de Loot/Balance 2.0 y plan de integración; no cerrar 007 ni desbloquear 002 hasta validar dependencias.
