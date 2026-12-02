@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## ARPG-008A — Revisión correctiva
+
+Rama `fix/arpg-008a-review` desde `main@8b0f7bf`. Pasaron 114 pruebas Node y los recorridos WebGL en Chromium con Three.js r128 suministrado localmente. Se comprobó el paso de partidas de PR #17 a esta revisión, los siete personajes en ambos perfiles y la recuperación del contexto gráfico. La conexión directa al CDN falló por confianza TLS en Cloud. Se recomienda integrar las correcciones. Para cerrar la aceptación física, reproducir en PC y Android las pruebas de movimiento, combate, pausa, recarga y viaje descritas en el [informe](ARPG-008A.md#revisión-correctiva-del-pr-18).
+
 ## ARPG-007C — Revisión del equipo
 
 Base verificada de main 59f2482 (PR #6), rama feat/arpg-007c-equipment. Se compararon 168 instantáneas y 1 260 encuentros. Revisar primero los costes de los afijos y contrastar la habilidad básica con rotaciones de clase. ARPG-001B pendiente, ARPG-002 bloqueada y ARPG-007 abierta. [Especificación y resultados](BALANCE_V2_SPEC.md#arpg-007c--poder-de-un-personaje-equipado)

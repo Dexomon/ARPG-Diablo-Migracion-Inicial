@@ -28,7 +28,7 @@ export function renderPanel(root,controller,{canOperate,engineDifficulty,selecte
   root.replaceChildren();
   append(root,'h2','Loot 2.0 · Prueba integrada');
   append(root,'p','Partida experimental separada. Ganás botín 2.0 al combatir; las cifras de equipo son de vista previa, el combate y sus monedas clásicas todavía no se sustituyen.','m');
-  append(root,'p',error??notice??'Botín y materiales ganados en combate. Operaciones sólo en el Refugio.','m').setAttribute('role','status');
+  append(root,'p',error||notice||'Botín y materiales ganados en combate. Operaciones sólo en el Refugio.','m').setAttribute('role','status');
   if(error){button(root,'Volver al juego clásico',onExit);button(root,'Cerrar',onClose);return;}
   const s=controller.state(),wallet=s.shop.wallet;
   append(root,'p',s.cls+' · Nivel '+s.level+' · '+n(wallet.gold)+' oro 2.0 · '+costText(s.economy.stock)+' · '+n(wallet.dust)+' polvo');

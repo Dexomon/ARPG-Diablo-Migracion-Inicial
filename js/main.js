@@ -565,7 +565,7 @@ const rf0=reforge;reforge=function(i){if(!NEAR||NEAR.id!=='herrero')return msg('
 ACT.rv=()=>{C.dead=0;C.hp=C.max*.5;C.inv=3;S.gold=Math.floor(S.gold*.95);menu()};
 ACT.rt=()=>{C.dead=0;C.hp=C.max;C.inv=2;S.gold=Math.floor(S.gold*.95);menu();loadZone('town',ZID)};
 const m1=menu;menu=function(k){if(k==='dead'){PAUSE=1;ov.style.display='block';ov.innerHTML="<div class='bx'><h2>☠ Has muerto</h2><button data-a='rv'>✚ Revivir aquí (50% de vida, -5% oro)</button><button class='s' data-a='rt'>🏠 Revivir en el Refugio (vida completa, -5% oro)</button></div>";return}m1(k)};
-const e1=end;end=function(w){if(C.dead)return;if(!w&&Q&&Q.zone){C.dead=1;PAUSE=1;menu('dead');return}e1(w);if(Q&&!Q.zone)setTimeout(()=>{if(!C.on)startWorld('town')},2200)};
+const e1=end;end=function(w){if(C.dead)return;if(!w&&((Q&&Q.zone)||(S.hc&&C.hp<=0))){C.dead=1;PAUSE=1;menu('dead');return}e1(w);if(Q&&!Q.zone)setTimeout(()=>{if(!C.on)startWorld('town')},2200)};
 const sp1=stopCombat;stopCombat=function(){sp1();startWorld('town')};
 // ---- Variantes de enemigo: [vida,daño,vel,tamaño,forma,color,_,¿a distancia?] ----
 const VAR={goblin:[1,1,1,1,'c','#65a30d',0,0],wolf:[.6,.7,1.9,.8,'e','#78716c',0,0],archer:[.7,.9,1,.9,'c','#a8a29e',0,1],ogre:[3.5,2,.55,1.5,'c','#a16207',0,0],spider:[.7,.8,1.6,.8,'x','#292524',0,0],bat:[.4,.6,2.3,.6,'w','#7c3aed',0,0],
@@ -719,9 +719,18 @@ function addNpc(n){const g=GR(P('c',n.c,0,9,0,5,18,5),P('s','#fcd9b6',0,21,0,4.5
 function gtex(a,b,rep){const k=document.createElement('canvas');k.width=k.height=128;const g=k.getContext('2d');g.fillStyle=a;g.fillRect(0,0,128,128);g.globalAlpha=.3;for(let i=0;i<300;i++){g.fillStyle=b;g.fillRect(Math.random()*128,Math.random()*128,2+Math.random()*5,2+Math.random()*5)}const t=new THREE.CanvasTexture(k);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(MW/rep,MH/rep);return t}
 function ZH3(){cx.font='10px sans-serif';cx.fillStyle='#fff';for(const d of DR){const[p,q]=pr(d.x,d.y);cx.fillText(d.l,p-24,q-52)}for(const n of NP){const[p,q]=pr(n.x,n.y);cx.fillText(n.n,p-30,q-46)}
  cx.font='11px sans-serif';cx.fillText(`${Q.zn} · Nv ${S.level>=70?'70+P'+S.par:S.level} · ${F(S.gold)} oro${nvTxt()}`,74,H-52);if(NEAR){cx.fillStyle='#fde047';cx.fillText('E: hablar con '+NEAR.n,W/2-60,H-122)}}
-function rebuild3(){if(!R3)return;STAT.forEach(o=>SC.remove(o));STAT=[];const z=!!(Q&&Q.zone),B=(Q&&Q.bio)||{bg:'#14141c',gr:'#2a2a38',ob:['#3a3a4a','#2a2a38']},un=z&&ZID!=='town'&&'cms'.includes(ZID[0]),town=z&&ZID==='town';
+function releaseStatic(o){
+ SC.remove(o);
+ if(o.userData.ownedFloor){
+  o.material.map.dispose();
+  o.material.dispose();
+  o.geometry.dispose();
+ }
+ if(o.isInstancedMesh)o.dispose?.();
+}
+function rebuild3(){if(!R3)return;STAT.forEach(releaseStatic);STAT=[];const z=!!(Q&&Q.zone),B=(Q&&Q.bio)||{bg:'#14141c',gr:'#2a2a38',ob:['#3a3a4a','#2a2a38']},un=z&&ZID!=='town'&&'cms'.includes(ZID[0]),town=z&&ZID==='town';
  SC.background=new THREE.Color(un?'#2a2420':B.bg);SC.fog=un?new THREE.Fog('#2a2420',700,1600):new THREE.Fog(B.bg,900,2400);PL.light.visible=un;
- const gr=new THREE.Mesh(new THREE.PlaneGeometry(MW,MH),new THREE.MeshLambertMaterial({map:gtex(un?'#4a413a':town?'#5b5a48':B.gr,un?'#6b5f55':B.ob[0],town?200:150)}));gr.rotation.x=-Math.PI/2;gr.position.set(MW/2,0,MH/2);SC.add(gr);STAT.push(gr);
+ const gr=new THREE.Mesh(new THREE.PlaneGeometry(MW,MH),new THREE.MeshLambertMaterial({map:gtex(un?'#4a413a':town?'#5b5a48':B.gr,un?'#6b5f55':B.ob[0],town?200:150)}));gr.userData.ownedFloor=true;gr.rotation.x=-Math.PI/2;gr.position.set(MW/2,0,MH/2);SC.add(gr);STAT.push(gr);
  const add=g=>{SC.add(g);STAT.push(g)};OB.forEach(o=>add(addOb(o,B,un)));DR.forEach(d=>add(addDoor(d)));CH.forEach(c=>{c.m=addChest(c);add(c.m)});NP.forEach(n=>add(addNpc(n)));
  if(un){for(let i=0;i<=MW;i+=26)[0,MH].forEach(y=>add(P('d',B.ob[0],i,20,y,16,34,16)));for(let i=0;i<=MH;i+=26)[0,MW].forEach(x=>add(P('d',B.ob[1],x,20,i,16,34,16)))}   // paredes de roca de la cueva
  if(z)Q.hud=ZH3}
@@ -980,7 +989,24 @@ function optsHTML(){const o=OPT,sel=(id,vals,cur)=>`<select data-o='${id}' style
 ov.addEventListener('change',e=>{const o=e.target.dataset.o;if(!o)return;const t=e.target,pl=OPT.lang;OPT[o]=t.type==='checkbox'?+t.checked:t.type==='range'?+t.value:(isNaN(+t.value)?t.value:+t.value);saveOpt();applyOpt();if(o==='lang'){render();menu('opts');if(OPT.lang==='en'){trNode(pn);trNode(ov)}}});
 ACT.opt=()=>menu('opts');ACT.rmap=a=>{REMAP=a;menu('opts')};ACT.tests=()=>{$('tres').innerHTML=runTests().join('<br>')};ACT.cerr=()=>{const t=ERR.join(' | ');try{navigator.clipboard.writeText(t)}catch(e){}$('exb').value=t};
 ACT.exp=()=>{const raw=localStorage.getItem(KEY)||'';$('exb').value=raw;try{navigator.clipboard.writeText(raw)}catch(e){}msg('Partida exportada (copiada y en el cuadro).')};
-ACT.imp=()=>{const v=$('exb').value.trim();try{JSON.parse(v);localStorage.setItem(KEY,v);NOSAVE=1;location.reload()}catch(e){msg('El texto no es una partida válida.')}};
+ACT.imp=async()=>{
+ const raw=$('exb').value.trim();
+ try{
+  const data=JSON.parse(raw),player=data?.S;
+  if(!player||!Object.hasOwn(CFG.classes,player.cls)||!Number.isSafeInteger(player.level)||player.level<1||player.level>70||
+    !Array.isArray(player.inv)||!player.eq||typeof player.eq!=='object'||Array.isArray(player.eq)||
+    !Array.isArray(player.tr)||!Number.isFinite(player.xp)||player.xp<0||
+    (data.v!==undefined&&(!Number.isInteger(data.v)||data.v<0||data.v>SAVE_V)))throw Error('Formato de partida incompatible');
+  if(window.__arpgLoot2Mode){
+   const {verifyProgress}=await import('./game-v2/progression.mjs');
+   const profile=verifyProgress(player.loot2);
+   if(profile.cls!==(player.cls==='paladin'?'paladín':player.cls)||profile.level>player.level)throw Error('Perfil incompatible');
+  }else if(player.loot2!==undefined)throw Error('Usá el modo Loot 2.0 para esa partida');
+  const previous=localStorage.getItem(KEY);
+  if(previous!==null)localStorage.setItem(KEY+'_before_import',previous);
+  localStorage.setItem(KEY,raw);NOSAVE=1;location.reload();
+ }catch(e){msg('Importación rechazada. Se conserva la partida actual.')}
+};
 addEventListener('keydown',e=>{if(!REMAP)return;e.preventDefault();e.stopImmediatePropagation();const k=e.key.length>1?(e.key==='Escape'?null:e.key):e.key.toLowerCase();if(k)OPT.keys[REMAP]=k;REMAP=null;saveOpt();applyKeys();menu('opts')},true);
 // ---- Pausa al perder foco ----
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&C&&C.on&&!PAUSE&&!C.dead)menu('pause')});
@@ -995,9 +1021,7 @@ function gpPoll(){const gs=navigator.getGamepads?[...navigator.getGamepads()]:[]
 const EN={'Mochila':'Backpack','Personaje':'Character','Inventario':'Inventory','Árbol':'Tree','Misiones':'Quests','Mapa':'Map','Campaña':'Campaign','Contratos':'Contracts','Logros':'Achievements','Gemas':'Gems','Alijo':'Stash','Vender':'Sell','Equipar':'Equip','Comprar':'Buy','Reforjar':'Reforge','Corromper':'Corrupt','Oro':'Gold','Materiales':'Materials','Dificultad':'Difficulty','Opciones':'Options','Cerrar':'Close','Continuar':'Continue','Nueva partida':'New game','Pausa':'Pause','Reanudar':'Resume','Mercader':'Merchant','Herrero':'Blacksmith','Habilidades':'Skills','Estadísticas':'Statistics','Nivel':'Level','Daño':'Damage','Vida':'Life','Armadura':'Armor','Aceptar':'Accept','Reclamar':'Claim','Mejorar':'Upgrade','Sin runa':'No rune','Pasivas':'Passives','Revivir':'Revive','Has muerto':'You died','Borrar partida':'Delete save','Reiniciar':'Reset'};
 function trNode(n){if(OPT.lang!=='en'||!n)return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const v=t.nodeValue;let o=v;for(const k in EN)if(o.includes(k))o=o.split(k).join(EN[k]);if(o!==v)t.nodeValue=o}}
 const mo=new MutationObserver(ms=>{if(OPT.lang==='en')ms.forEach(m=>m.addedNodes.forEach(n=>trNode(n.nodeType===1?n:n.parentNode)))});mo.observe(pn,{childList:true,subtree:true});mo.observe(ov,{childList:true,subtree:true});
-// ---- Pantalla de carga (hasta que cargue Three.js) ----
-const ld=document.createElement('div');ld.style.cssText='position:fixed;inset:0;z-index:40;background:#0b0b12;color:#fff;display:flex;align-items:center;justify-content:center;font:16px sans-serif';ld.textContent='Cargando modelos 3D…';document.body.append(ld);
-const hideLd=()=>ld.remove();s3.addEventListener('load',()=>{setTimeout(applyQ,0);hideLd()});s3.addEventListener('error',hideLd);setTimeout(hideLd,6000);
+s3.addEventListener('load',()=>setTimeout(applyQ,0));
 // ---- FPS, errores, joystick y mando en pantalla ----
 const d11=draw;draw=function(){d11();if(!C)return;gpPoll();FPSn++;const t=performance.now();if(t-FPS0>500){FPSv=Math.round(FPSn*1000/(t-FPS0));FPSn=0;FPS0=t}
  cx.font='10px sans-serif';if(OPT.fps){cx.fillStyle='#4ade80';cx.fillText(FPSv+' FPS',W-60,H-24)}if(ERR.length){cx.fillStyle='#f87171';cx.fillText('⚠ '+ERR.length+' errores (Opciones)',W-130,H-8)}
@@ -1461,7 +1485,23 @@ const d17=draw;draw=function(){d17();if(!C)return;for(const e of E){if(e.dead||!
 pn.insertAdjacentHTML('beforeend',"<section data-tab='pj'><h2>\ud83d\udcd6 Bestiario</h2><div id='bst' class='m'></div></section>");
 const r9=render;render=function(){r9();const rows=Object.keys(NAMEV).map(k=>{const n=S.bst[k]||0,b=Math.min(10,Math.floor(n/25));return`<div class='row'><span>${NAMEV[k]}</span><span>${n} bajas \u00b7 +${b}% da\u00f1o</span></div>`}).join('');$('bst').innerHTML='Cada 25 bajas de un tipo: +1% de da\u00f1o contra \u00e9l (m\u00e1x. +10%).'+rows};
 // ---- Modo Hardcore (muerte permanente, +50% EXP) ----
-const m8=menu;menu=function(k){if(k==='dead'&&S.hc){PAUSE=1;ov.style.display='block';ov.innerHTML=`<div class='bx'><h2>\u2620 Fin de la partida Hardcore</h2><p>Tu personaje ha muerto para siempre. Nivel ${S.level}${S.par?' + Paragon '+S.par:''}, ${S.st.k} bajas.</p><button data-a='hcend'>Empezar una partida nueva</button></div>`;return}m8(k);if(k==='main'){const b=ov.querySelector('.bx');if(b)b.insertAdjacentHTML('afterbegin',`<label style='display:block;margin:6px 0'><input type='checkbox' id='hcb'> Modo Hardcore para la partida nueva (muerte permanente, +50% EXP)</label>`)}};
+function hardcoreEndScreen(){
+ PAUSE=1;C.dead=1;
+ if(document.getElementById('hardcore-end'))return;
+ const dialog=document.createElement('dialog');dialog.id='hardcore-end';
+ const title=document.createElement('h2');title.textContent='Fin de la partida Hardcore';
+ const summary=document.createElement('p');summary.textContent='Nivel '+S.level+' · '+S.st.k+' bajas.';
+ const button=document.createElement('button');button.textContent='Empezar una partida nueva';button.onclick=()=>ACT.hcend();
+ dialog.append(title,summary,button);dialog.oncancel=e=>e.preventDefault();
+ dialog.addEventListener('keydown',e=>e.stopPropagation());
+ document.body.append(dialog);dialog.showModal();
+}
+const m8=menu;menu=function(k){
+ if(S.hc&&(S.hcEnded||k==='dead')){
+  if(!S.hcEnded){S.hcEnded=true;save()}
+  hardcoreEndScreen();return;
+ }
+ m8(k);if(k==='main'){const b=ov.querySelector('.bx');if(b)b.insertAdjacentHTML('afterbegin',`<label style='display:block;margin:6px 0'><input type='checkbox' id='hcb'> Modo Hardcore para la partida nueva (muerte permanente, +50% EXP)</label>`)}};
 ACT.hcend=()=>{NOSAVE=1;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 const nw0=ACT.new;ACT.new=c=>{try{localStorage.setItem((window.__arpgLoot2Mode?'arpg-hc-loot2':'arpg-hc'),$('hcb')&&$('hcb').checked?'1':'0')}catch(e){}nw0(c)};
 const nc0=newc;newc=function(){nc0();try{const h=localStorage.getItem((window.__arpgLoot2Mode?'arpg-hc-loot2':'arpg-hc'));if(h!==null){S.hc=+h;localStorage.removeItem((window.__arpgLoot2Mode?'arpg-hc-loot2':'arpg-hc'))}}catch(e){}};
@@ -1515,7 +1555,7 @@ const lz10=loadZone;loadZone=function(z,f){lz10(z,f);if(z==='town'){OB=OB.filter
 function addDecorSet(set){const D=new THREE.Object3D();for(const[g,c,sc,em,dn]of set){const n=Math.min(PERF.dec,Math.round(dn*MW*MH/(300*300))),im=new THREE.InstancedMesh(G3[g],MT(c,em?{emissive:em}:undefined),n);im.frustumCulled=false;for(let i=0;i<n;i++){const k=.7+Math.random()*.7;D.position.set(Math.random()*MW,sc[1]*k/2,Math.random()*MH);D.rotation.set(0,Math.random()*6.28,0);D.scale.set(sc[0]*k,sc[1]*k,sc[2]*k);D.updateMatrix();im.setMatrixAt(i,D.matrix)}SC.add(im);STAT.push(im)}}
 const rb8=rebuild3;rebuild3=function(){rb8();if(!R3||!Q||!Q.zone)return;const add=m=>{SC.add(m);STAT.push(m)};
  if(ZID==='town')addDecorSet([['k','#4ade80',[2,6,2],0,1.4],['s','#fde047',[2,2,2],0,.3],['s','#f472b6',[2,2,2],0,.25],['s','#a78bfa',[2,2,2],0,.15]]);
- if(ZID[0]==='i'){PL.light.visible=true;SC.background=new THREE.Color('#2a1a10');SC.fog=new THREE.Fog('#2a1a10',900,2400);const fl=new THREE.Mesh(new THREE.PlaneGeometry(MW,MH),new THREE.MeshLambertMaterial({map:gtex('#7c4a1e','#5b3a14',50)}));fl.rotation.x=-Math.PI/2;fl.position.set(MW/2,.5,MH/2);add(fl);
+ if(ZID[0]==='i'){PL.light.visible=true;SC.background=new THREE.Color('#2a1a10');SC.fog=new THREE.Fog('#2a1a10',900,2400);const fl=new THREE.Mesh(new THREE.PlaneGeometry(MW,MH),new THREE.MeshLambertMaterial({map:gtex('#7c4a1e','#5b3a14',50)}));fl.userData.ownedFloor=true;fl.rotation.x=-Math.PI/2;fl.position.set(MW/2,.5,MH/2);add(fl);
   add(P('b','#78350f',MW/2,28,-4,MW+16,56,8));add(P('b','#78350f',-4,28,MH/2,8,56,MH+16));add(P('b','#57534e',MW/2,5,MH+4,MW+16,10,8));add(P('b','#57534e',MW+4,5,MH/2,8,10,MH+16));
   for(let i=1;i<4;i++)add(P('b','#fde047',MW*i/4,40,-.5,10,16,1,{emissive:'#fde047'}))}};
 // ---- Armas y mano secundaria visibles en 3D seg\u00fan lo equipado (espada, hacha, martillo, maza, daga, garras, pu\u00f1os, arco, b\u00e1culo, guada\u00f1a, varita; escudo, carcaj, orbe, segunda daga) ----

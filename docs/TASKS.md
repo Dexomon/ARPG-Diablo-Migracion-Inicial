@@ -119,7 +119,7 @@ Perfil experimental separado y opt-in, recompensas reales de bajas regulares y f
 
 ## ARPG-008A — Renovación de presentación del juego
 
-- **Estado:** implementada en rama de revisión; aceptación visual pendiente.
+- **Estado:** presentación integrada por PR #18. Revisión correctiva sobre `8b0f7bf` aprobada en Cloud con WebGL por software. Aceptación en PC y Android físicos pendiente.
 - **Alcance:** 3D normal, diagnóstico fuera de UI, transiciones, menús agrupados, estilo e iluminación/portales. Persistencia y mecánicas se conservan.
 - **Aceptación:** 114/114 pruebas Node, smoke PC/móvil con WebGL real, flujo de combate y partidas clásico/experimental. No eliminar 2D residual hasta verificar 3D.
 - **Contrato y siguientes entregas:** [ARPG-008A](ARPG-008A.md). [Brief narrativo](WORLD_BIBLE_BRIEF.md) para trabajo paralelo de concepto sin canon definitivo.
