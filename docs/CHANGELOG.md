@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-02 — ARPG-007C
+
+El laboratorio incorpora un evaluador con desglose por fuente, presupuestos por ranura y rareza, tres perfiles de equipo y comparación de mejoras aisladas. [Especificación y resultados](BALANCE_V2_SPEC.md#arpg-007c--poder-de-un-personaje-equipado)
+
 ## 2026-12-02 — ARPG-007B, simulador de encuentros
 
 Se incorporaron daño, defensas, arquetipos, XP fraccional y los parámetros básicos de oro e iLvl en el laboratorio aislado. El comando de Node produce una matriz de encuentros y una comparación de factores v1/v2. [Resultados y reproducción](BALANCE_V2_SPEC.md#laboratorio-de-encuentros)

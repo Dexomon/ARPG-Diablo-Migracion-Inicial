@@ -8,21 +8,27 @@ function amount(name, value, max = Number.MAX_VALUE) {
 }
 
 export function attack({ weapon, flat = 0, coefficient = 1, mainStat = 0, additive = 0,
-  special = 1, critChance = 0, critExtra = 0, hitsPerSecond = 1 }) {
+  special = 1, critChance = 0, critExtra = 0, hitsPerSecond, attacksPerSecond = hitsPerSecond ?? 1, hitsPerAttack = 1 }) {
   amount('critChance', critChance, 0.6);
   amount('critExtra', critExtra, 2);
-  amount('hitsPerSecond', hitsPerSecond, 3);
+  amount('attacksPerSecond', attacksPerSecond, 3);
+  if (hitsPerSecond !== undefined && hitsPerSecond !== attacksPerSecond) throw new RangeError('Cadencia ambigua');
+  if (!Number.isSafeInteger(hitsPerAttack) || hitsPerAttack < 1) throw new RangeError('Impactos por ataque inválidos');
   const base = amount('weapon', weapon) + amount('flat', flat);
   const bonus = amount('additive', additive) + 0.0025 * amount('mainStat', mainStat);
   const raw = amount('raw', base * amount('coefficient', coefficient) * (1 + bonus) * amount('special', special));
   const critical = amount('critical', raw * (1 + critExtra));
   const expected = amount('expected', raw * (1 + critChance * critExtra));
-  return { raw, critical, expected, dps: amount('dps', expected * hitsPerSecond) };
+  return { raw, critical, expected, dps: amount('dps', expected * attacksPerSecond * hitsPerAttack) };
+}
+
+export function mitigationConstant(level) {
+  if (!Number.isInteger(level) || level < 1 || level > 70) throw new RangeError('Nivel inválido');
+  return 100 * 1.04 ** (level - 1);
 }
 
 export function mitigation(level, rating, type) {
-  // xpUnit comparte la misma base exponencial y valida el nivel.
-  const k = 10 * xpUnit(level);
+  const k = mitigationConstant(level);
   amount('rating', rating);
   if (type !== 'physical' && type !== 'elemental') throw new RangeError('Tipo de daño desconocido');
   return Math.min(type === 'physical' ? 0.6 : 0.5, rating / (rating + k));
