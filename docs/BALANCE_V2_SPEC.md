@@ -171,3 +171,7 @@ En Maestro el guerrero ofensivo tarda 54,13 s ante un élite (banda 8–20) y 27
 El catálogo usa la misma ancla y el mismo ataque para todas las clases. Las diferencias de atributo principal afectan defensas y las asignaciones simétricas producen DPS iguales entre clases en un mismo perfil. Queda pendiente medir habilidades reales, movilidad, recursos, cadencia enemiga, combinaciones alternativas de afijos y tiempo sobre el objetivo antes de revisar las curvas.
 
 Verificación de entrega sobre `59f2482`: pasaron las 24 pruebas (8 de cada fase). Dos ejecuciones del informe TSV de equipamiento dieron SHA-256 `8d6d90b72930b594134ce3adf4c040cb22b63c944001831764171644c824f71e`. El TSV histórico de 17 248 encuentros reprodujo su hash de 007B tras separar la constante de mitigación.
+
+## ARPG-007C2 — Calibración candidata
+
+El [informe 007C2](ARPG-007C2.md) define el evaluador calibrado, las asignaciones Paragon corregidas, los presupuestos base, las rotaciones sintéticas y los resultados. Se preserva la referencia 007C; no se adopta todavía el balance en el motor.

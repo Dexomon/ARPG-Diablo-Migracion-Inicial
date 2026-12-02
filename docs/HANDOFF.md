@@ -69,3 +69,7 @@ Para una revisión local, Antigravity debe comprobar el estado de Git y coordina
 | Pendientes | Fallos, hipótesis, bloqueos y verificaciones sin ejecutar |
 | Git | Estado inicial y final, cambios preparados y publicados, si corresponde |
 | Próxima tarea | ID, dependencias y contexto necesario para continuar |
+
+## ARPG-007C2 — Entrega ChatGPT, 2026-12-01 (Argentina)
+
+Base PR #7 `24f0cbb`, main `59f2482` al iniciar; no integrar este borrador antes de #7. Rama `feat/arpg-007c2-chatgpt-calibration`. Código y pruebas aislados; Node 22.16.0, 32/32, hashes históricos iguales. [Informe reproducible y limitaciones](ARPG-007C2.md). Mantener motor intacto; 007D debe consumir el evaluador calibrado y no el control histórico.
