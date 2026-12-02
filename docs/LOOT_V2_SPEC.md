@@ -92,3 +92,7 @@ La [especificación 007E](ARPG-007E.md) amplía este contrato con un envoltorio 
 ## ARPG-007G3 — Cubo de resonancias
 
 [ARPG-007G3.md](ARPG-007G3.md) añade biblioteca de 21 poderes extraíbles canónicos (una asignación por arma, armadura y joyería), eco de 70% del máximo, recetas transaccionales de ascensión, transmutación y destilación. Conserva la prioridad de únicos y sets y usa el restante del mismo techo de 100 puntos; duplicado físico bloquea eco. Las gemas y estrellas conservan sus sistemas. Sin autoridad/persistencia real, integración al motor ni eventos de combate.
+
+## ARPG-007H — Auditoría de equipo y progreso integrado
+
+[Informe y reproducción](ARPG-007H.md): generación de pools válidos por clase/calidad, selección local con gemas máximas, estrellas, únicos, sets y Cubo; 350 builds sin exceder reserva de 100, 49 escenarios económicos con operaciones y cotizaciones reales. La progresión en horas se modela con supuestos explícitos, no con tasas jugables. No se modifican tablas, costes ni generador históricos: investigar obtención de gemas de rango alto y adquisición de piezas antes de calibrar economía en juego.

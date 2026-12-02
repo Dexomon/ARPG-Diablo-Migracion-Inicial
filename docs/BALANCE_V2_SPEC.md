@@ -183,3 +183,7 @@ El [informe 007C2](ARPG-007C2.md) define el evaluador calibrado, las asignacione
 ## ARPG-007E — Presupuesto de gemas
 
 [ARPG-007E.md](ARPG-007E.md) documenta el taller aislado, aportaciones de gemas mediante fuentes separadas y 2520 escenarios pareados. No cambia las curvas ni los evaluadores previos. Los efectos legendarios condicionales son escenarios de laboratorio, no eventos reales.
+
+## ARPG-007H — Calibración integral (aislada)
+
+[Auditoría integrada](ARPG-007H.md) de 294 builds optimizadas locales, 56 sinergias dirigidas y 70 configuraciones de campaña. `audit.mjs` propone ancla 0,55 a nivel 70 (control 0,50), mejor ajuste agregado y de comprobación, sin alterar EHP; empeora algunas configuraciones ofensivas. Se conserva 0,50 antes del 70 y el candidato histórico G3 sigue vigente. No es balance activo del motor; revisar combate real, cadencia y autoridad antes de integrar.

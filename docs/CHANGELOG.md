@@ -67,3 +67,7 @@ Sets de Loot 2.0: diez identidades, seis ranuras por set, umbrales 2/4/6, condic
 ## 2026-12-02 — ARPG-007G3 (candidato)
 
 Cubo de resonancias: extracción canónica de 21 poderes, tres familias de asignación, recetas de ascensión, transmutación y destilación, presupuesto común de 100 puntos y bloqueo por identidad duplicada. Panel de laboratorio, comparador, 92/92 pruebas, 70 builds dirigidas, 102 ciclos de receta/desmantelado y contrato DOM. Smoke visual real bloqueado por Chromium ausente. [Detalles](ARPG-007G3.md). Motor original intacto.
+
+## 2026-12-02 — ARPG-007H (candidato)
+
+Auditoría integral reproducible de las siete clases, 294 builds optimizadas localmente, 56 sinergias dirigidas, 70 controles de campaña y 49 escenarios económicos. Ancla de arma experimental 0,55 a nivel 70, no aplicada a G3 ni motor; 255 → 270/294 en bandas. Regresión 98/98. [Resultados y límites](ARPG-007H.md). Sin cambios UI, motor ni guardados.

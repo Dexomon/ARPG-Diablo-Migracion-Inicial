@@ -108,3 +108,7 @@ Implementación aislada para revisión sobre PR #13 integrado: siete sets de cla
 ## ARPG-007G3 — Cubo de Loot 2.0
 
 Implementación aislada para revisión sobre PR #14 integrado: extracción de 21 poderes, catálogo compartido, asignaciones por tres familias, ascensión de épicos, transmutación de sets, destilación, costes y recibos de economía, resolución conjunta 100 puntos e integración a laboratorio. 92/92 pruebas, 70 builds y 102 ciclos; contrato DOM aprobado, smoke real bloqueado por Chromium ausente. [Contrato y evidencia](ARPG-007G3.md). ARPG-007 abierta, ARPG-001B pendiente, ARPG-002 bloqueada. Siguiente propuesta: calibración integrada y plan de integración con autoridad/persistencia; no modificar motor sin nueva autorización.
+
+## ARPG-007H — Auditoría integral de Balance/Loot 2.0
+
+Implementación aislada para revisión sobre PR #15 integrado: 294 builds optimizadas locales y 56 dirigidas, 70 controles de campaña y 49 escenarios de economía. 98/98 pruebas, 350 filas validadas; propuesta de ancla 0,55 sólo nivel 70 (255 → 270/294 dentro de bandas, sin variar defensa). [Informe, método, discrepancias y reproducción](ARPG-007H.md). ARPG-007 abierta, ARPG-001B pendiente, ARPG-002 bloqueada. Próxima propuesta: plan de integración gradual y contraste jugable con telemetría; no modificar motor sin autorización.
