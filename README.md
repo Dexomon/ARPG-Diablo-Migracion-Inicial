@@ -17,3 +17,7 @@ No abras `legacy/ARPG – Fase 1 (1).html` para probar la versión migrada: ese 
 
 ## Importante
 Esta etapa todavía no divide la lógica del juego por sistemas. `main.js` sigue siendo un archivo grande a propósito: primero comprobamos que la extracción de HTML/CSS/JS arranque correctamente. En las siguientes etapas separaremos sistemas completos, respetando dependencias y orden de inicialización. No convertir `main.js` a `type=module` ni mover funciones aisladas sin revisar sus dependencias globales.
+
+## Modo experimental Loot 2.0
+
+Desde el menú principal elegí **Probar Loot 2.0 (partida separada)** o abrí `index.html?loot2=1` mediante el mismo servidor. Combatí y regresá al Refugio; Pausa → **Loot 2.0 · Taller experimental** abre el equipo, herrero, joyero y Cubo. El botín y materiales 2.0 persisten en un guardado independiente; el combate clásico sigue como control y las estadísticas 2.0 son una vista previa. Volvé al modo clásico desde el menú sin borrar su partida. [Uso, alcance y pendientes](docs/ARPG-007I1.md).

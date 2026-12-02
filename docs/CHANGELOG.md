@@ -71,3 +71,7 @@ Cubo de resonancias: extracción canónica de 21 poderes, tres familias de asign
 ## 2026-12-02 — ARPG-007H (candidato)
 
 Auditoría integral reproducible de las siete clases, 294 builds optimizadas localmente, 56 sinergias dirigidas, 70 controles de campaña y 49 escenarios económicos. Ancla de arma experimental 0,55 a nivel 70, no aplicada a G3 ni motor; 255 → 270/294 en bandas. Regresión 98/98. [Resultados y límites](ARPG-007H.md). Sin cambios UI, motor ni guardados.
+
+## 2026-12-02 — ARPG-007I1 (integración opt-in)
+
+Inicio de integración de Loot 2.0 al juego: modo separado, clave de guardado independiente, bajas y fisuras con premios canónicos, taller y vista previa del equipo integrado. Control clásico permanece por defecto; no cambia daño ni curvas del motor. [Contrato](ARPG-007I1.md).
