@@ -25,6 +25,10 @@ La secuencia estratégica y los trabajos propuestos desde ARPG-007 se mantienen 
 - **Aceptación.** Cada caso del protocolo tiene resultado y entorno. Los bloqueos quedan acompañados de pasos de reproducción.
 - **Pruebas requeridas.** Sintaxis, flujo de juego, consola y red, 2D/3D, pérdida o ausencia del CDN en una ejecución controlada y persistencia al recargar.
 
+## Catálogo complementario de mecánicas futuras (propuesta)
+
+[MECANICAS_FUTURAS.txt](MECANICAS_FUTURAS.txt) contiene fichas MEC independientes, prioridades, dependencias y aceptación. No asigna automáticamente nuevos tickets ARPG ni modifica la secuencia aprobada: los trabajos pasan a ejecución uno a uno tras la estabilización, revisión de dependencias y aprobación del propietario.
+
 ## ARPG-002 — Extraer una primera unidad de datos de balance
 
 - **Descripción.** Mover un conjunto pequeño de tablas o fórmulas puras, preservando valores, nombres y orden.

@@ -1,0 +1,854 @@
+ARPG — CATÁLOGO DE MECÁNICAS FUTURAS Y DISEÑO DE SISTEMAS
+Versión: 1.0 | 02/12/2026 | PROPUESTA PARA REVISIÓN DEL PROPIETARIO
+Base de referencia: main 89369c0 (PR #19); PR #20 y #21 abiertos y no integrados.
+Documento de diseño técnico-jugable. No es canon narrativo, autorización para
+implementar todo ni promesa de fechas. Complementa MASTER_ROADMAP.md,
+MASTER_BACKLOG.md, GAME_DESIGN.md, ARPG-007I1.md y WORLD_BIBLE_BRIEF.md.
+Conservar los IDs existentes; los de este catálogo son propuestas MEC-xxx.
+
+══════════════════════════════════════════════════════════════════════════════
+00. VISIÓN Y REGLAS DE PRODUCTO
+══════════════════════════════════════════════════════════════════════════════
+
+El juego tiene que sentirse como un mundo en el que las acciones modifican
+posibilidades y no como una colección de pantallas para sumar porcentajes.
+Fantasía oscura original, cámara isométrica 3D, combate en tiempo real,
+exploración conectada, siete clases, botín variado y fabricación con propósito.
+El jugador decide qué arriesgar, qué conservar, qué proteger y cómo resolver
+problemas; sus elecciones tienen consecuencias comprensibles y reversibles
+cuando corresponda. El poder no debe depender sólo del número más grande.
+
+Pilares:
+  1. COMBATE LEGIBLE: intención, preparación, esquiva, recuperación y respuesta.
+  2. MUNDO REACTIVO: rastros de acciones, cambios locales y rutas alternativas.
+  3. CONSTRUCCIÓN DE PERSONAJE: identidad de clase, especialización, equipo,
+     sinergias y alternativas viables, no una única build obligatoria.
+  4. ECONOMÍA JUSTA: mercancías y materiales tienen procedencia, utilidad,
+     límites, vías de obtención claras y coste de oportunidad.
+  5. EXPLORACIÓN CON SENTIDO: lugares recordables, pistas y descubrimiento,
+     sin llenar el mapa de marcadores ni exigir repetición diaria.
+  6. PRESENTACIÓN ORGÁNICA: 3D por defecto, servicios ubicados en el mundo,
+     HUD esencial y un diario accesible. Talleres técnicos fuera del juego.
+  7. CALIDAD: PC y Android, entradas teclado/ratón, táctil y mando; preservar
+     guardados, medir rendimiento, mantener accesibilidad y recuperación.
+
+No introducir: copias de personajes, mapas, iconos, lore, interfaz o assets de
+otros juegos; compras con dinero real, cajas de pago, energía de espera,
+racha obligatoria, castigos por no iniciar sesión, manipulación de rarezas
+por tiempo de juego, o multijugador/servidor como dependencia de esta etapa.
+No reemplazar el motor ni eliminar el diagnóstico 2D hasta lograr la
+aceptación física de 3D. Un sistema nuevo no merece un menú propio por defecto.
+
+LECTURA DE LAS FICHAS
+ID | prioridad | tipo | dependencia | título
+  P0 = seguridad/paridad antes de ampliar. P1 = corte vertical y núcleo.
+  P2 = profundidad tras tener el núcleo jugable. P3 = expansión opcional.
+  V = validar/consolidar lo existente. A = ampliar o rediseñar lo existente.
+  N = nueva propuesta no identificada como sistema completo en el inventario.
+  Dependencias (no implican que estén completadas):
+    QA = ARPG-001 y casos pendientes PC/Android; COM = 008B1/008B2;
+    ART = 008C1 y arte posterior; MAP = 008D; UI = 008E;
+    LOOT = 007I2/008F (autoridad única; 007D-H son laboratorio);
+    SAVE = ARPG-003 y guardado versionado; WORLD = biblia aprobada por dueño;
+    DATA = catálogos, IDs, eventos y contrato de pruebas de esta ficha.
+    Referencias cortas (p. ej. WLD-01) identifican MEC-WLD-01; los
+    códigos de dependencia sin número son hitos, no fichas individuales.
+  Prioridad no equivale a fecha ni a presupuesto de desarrollo. Aceptación
+  indica cómo saber que una ficha funciona, no una afirmación de resultado.
+
+ESTADO REAL DE PARTIDA (para evitar reimplementar sin querer)
+- Motor clásico incluye movimiento, ataque, habilidades, recursos, esquiva,
+  pociones, estados, pasivas, árbol, Paragon, ascendencia, runas, compañeros,
+  mascotas, dificultad, fisuras, misiones, cofres, NPC, comercio, pesca, cocina,
+  islas, diversos enemigos, jefes, apariencias, temporada y renacer. Presencia
+  en código no acredita estabilidad de todas las rutas.
+- Loot 2.0: laboratorio validado con generación, afijos, gemas, fabricación,
+  estrellas, únicos, sets, Cubo y auditoría. 007I1 prueba recompensas, taller
+  y guardado separado; el equipo 2.0 NO determina todavía daño/vida reales.
+  No duplicar recompensas ni sumar el balance clásico al nuevo.
+- PR #19: 3D como vista normal, 2D sólo diagnóstico, navegación y transición
+  iniciales; quedan pruebas físicas y retirada del diagnóstico.
+- PR #20: rama de combate con guardas, esquiva, controles y peligros; borrador
+  que requiere revisión real. PR #21: colección 3D prototipo, 7 clases, 11
+  armas, 4 accesorios, glTF/35 clips; visual opt-in, sin skinning ni arte final.
+- Antigravity trabajará la historia, regiones, nombres, razas, facciones,
+  personajes, cosmología y arte conceptual. Aquí usamos roles e IDs
+  provisionales; no se fijan nombres, mitos ni identidades culturales.
+
+══════════════════════════════════════════════════════════════════════════════
+01. COMBATE, MOVIMIENTO Y RESPUESTA (COM)
+══════════════════════════════════════════════════════════════════════════════
+MEC-COM-01 | P0 | V | QA COM | Entradas fiables
+  Teclado, ratón, mando y táctil con mapa de acciones, rebinding y liberación
+  al pausar, desenfocar o viajar. Aceptar: ninguna acción queda retenida ni
+  se ejecuta fuera del mundo; probar cambio de dispositivo durante combate.
+MEC-COM-02 | P1 | A | COM | Esquiva direccional y recuperación
+  Distancia, recarga y ventana defensiva independientes de la animación; no
+  atravesar pared ni quedar atrapado. Aceptar: misma regla con cuatro entradas,
+  borde de pared, doble pulsación y pérdida de foco.
+MEC-COM-03 | P1 | A | COM | Anticipación, impacto y recuperación de ataque
+  Cada habilidad declara fases, cancelación permitida y evento de impacto único.
+  Aceptar: reproducir trazas a 30/60 FPS; cancelar no duplica daño ni coste.
+MEC-COM-04 | P1 | A | COM MAP | Espacio y colisiones comprensibles
+  Paso libre, bloqueo, bordes, pendientes simples y radio consistente; resolver
+  ruta o rechazar orden. Aceptar: no atravesar río/muro; salirse de esquina.
+MEC-COM-05 | P1 | A | COM UI | Prioridad de objetivos
+  Selección direccional para melee, cursor para proyectil, foco voluntario,
+  cambio de blanco y no atacar un aliado. Aceptar: blanco muerto/fuera de rango
+  se suelta; apuntar a un enemigo no oculta peligro cercano.
+MEC-COM-06 | P1 | A | COM ART | Lectura del golpe
+  Retroceso visual breve, audio y destello diferenciado para golpe, crítico,
+  bloqueo e inmunidad; sin cámara mareante. Aceptar: distinguirlos a escala
+  jugable y poder reducir destellos, sacudidas y movimiento.
+MEC-COM-07 | P2 | N | COM LOOT | Equilibrio y apertura
+  Enemigos con resistencia a interrupción; acciones compatibles crean apertura
+  temporal, nunca stun infinito. Aceptar: soporte, distancia y melee aportan
+  estrategias distintas; jefes tienen límites y alternativa fuera del aturdido.
+MEC-COM-08 | P2 | A | COM LOOT | Estados y reacciones acotadas
+  Etiquetas como mojado, marcado, expuesto, helado; duración, inmunidad y
+  límites explícitos, interacciones selectas. Aceptar: matriz de orden de
+  aplicación, limpieza, expiración, sin bucles ni multiplicadores ocultos.
+
+══════════════════════════════════════════════════════════════════════════════
+02. HABILIDADES, CLASES Y CONSTRUCCIÓN DE PERSONAJE (CLS)
+══════════════════════════════════════════════════════════════════════════════
+MEC-CLS-01 | P1 | V | COM LOOT | Contrato de las siete clases
+  Una ficha por clase: recurso, cadencia, movilidad, defensa, fallo típico,
+  fortalezas y debilidad mitigable. Aceptar: siete inicios y mismo encuentro
+  con medición de DPS/EHP/TTK, no sólo rotaciones teóricas.
+MEC-CLS-02 | P1 | A | LOOT UI | Modificadores de habilidad con costes
+  Runas y variantes cambian forma, alcance, tiempo o recurso en lugar de sólo
+  daño. Aceptar: cada variante declara intercambio y no domina toda situación.
+MEC-CLS-03 | P2 | A | LOOT SAVE | Especializaciones ramificadas
+  Consolidar ascendencias en estilos de clase, ramas con beneficios y límites
+  elegibles sin obligar a una variante. Aceptar: dos builds por clase y
+  reasignación explícita sin pérdida de puntos o duplicados.
+MEC-CLS-04 | P2 | N | COM LOOT | Técnicas por familia de arma
+  Barrido con hacha, presión con maza, precisión con arco, canal con foco;
+  animación y regla separadas, no desbloqueos por rareza. Aceptar: equipo
+  compatible cambia un comportamiento medible sin borrar identidad de clase.
+MEC-CLS-05 | P2 | N | COM LOOT | Encadenamientos intencionales
+  Preparar objetivo, consumir apertura y variar remate de habilidad, con ventana
+  legible y enfriamiento. Aceptar: una cadena no se dispara sola al rebotar
+  un efecto y no exige una secuencia única para ser competitivo.
+MEC-CLS-06 | P2 | A | LOOT UI SAVE | Configuraciones guardadas
+  Guardar planes de equipo/habilidades/pasivas sin duplicar objetos; cambio
+  en refugio con vista previa y fallos explicados. Aceptar: pieza ausente,
+  inventario lleno y plan incompatible no corrompen estado.
+MEC-CLS-07 | P2 | A | LOOT UI | Recursos con patrones propios
+  Revisar recuperación por evento, tiempo y coste real de cada clase.
+  Aceptar: no hay saldo negativo ni generación por objetivo inexistente;
+  comprobar combate prolongado, pausa y habilidades encadenadas.
+MEC-CLS-08 | P3 | N | WORLD ART LOOT | Maestrías transversales horizontales
+  Técnicas aprendidas en desafíos de oficio/exploración, con ranuras limitadas
+  y sin inflar daño permanente. Aceptar: todas las clases acceden a alternativas
+  y ninguna maestría convierte una clase en otra ni reemplaza políticas 007H.
+
+══════════════════════════════════════════════════════════════════════════════
+03. ENEMIGOS, IA Y ENCUENTROS (ENM)
+══════════════════════════════════════════════════════════════════════════════
+MEC-ENM-01 | P1 | A | COM ART | Familias con silueta y rol
+  Hostigador, guardián, controlador, acechador, apoyo e invocador; su silueta y
+  animación anticipan su conducta. Aceptar: reconocer rol sin leer nombre.
+MEC-ENM-02 | P1 | A | COM MAP | Estados de comportamiento explícitos
+  Patrulla, detección, persecución, preparación, ataque, recuperación y retorno;
+  establecer límites de aggro. Aceptar: enemigo vuelve si pierde objetivo y no
+  castiga al personaje con ataque imposible fuera de cámara.
+MEC-ENM-03 | P1 | A | COM MAP | Encuentro de referencia
+  Zona fija, dos arquetipos complementarios y semilla de pruebas; medir tiempo
+  de reacción, evasiones, daños recibidos y claridad. Aceptar: repetir en
+  varias clases con el mismo contexto, registrar diferencias.
+MEC-ENM-04 | P2 | N | COM MAP | Coordinación de grupos
+  Unidades ocupan posiciones útiles y alternan ofensivas con presupuesto de
+  amenazas activas; variar composición. Aceptar: no todos atacan en el mismo
+  fotograma; grupo sigue siendo peligroso y legible en móvil.
+MEC-ENM-05 | P2 | A | COM LOOT | Élite modular sin combinaciones injustas
+  Catálogo de modificadores con presupuesto de peligro, exclusiones y señales.
+  Aceptar: pares incompatibles rechazados, efectos/avisos coinciden y premio
+  queda vinculado al contexto de generación.
+MEC-ENM-06 | P2 | N | COM MAP WORLD | Conducta ambiental
+  Criaturas buscan refugio, alimento o territorio; señales de presencia,
+  migraciones y convivencia no equivalen a agresión automática.
+  Aceptar: acciones del jugador no generan persecución ilimitada; población acotada.
+MEC-ENM-07 | P2 | A | COM LOOT SAVE | Invocación, metamorfosis y refuerzos
+  Límite de esbirros por fuente, identidad de dueño y regla de pago; separar
+  refuerzo de baja original. Aceptar: invocar infinitamente no farmea oro/XP.
+MEC-ENM-08 | P3 | N | COM MAP WORLD | Rivales recurrentes
+  Enemigo de expedición puede retirarse y reaparecer con un rasgo visible en
+  una ruta concreta. Aceptar: un registro por rival; salida segura; recompensa
+  por resolución final una vez; no escala sin límite.
+
+══════════════════════════════════════════════════════════════════════════════
+04. JEFES, MAZMORRAS Y DESAFÍOS (BOS)
+══════════════════════════════════════════════════════════════════════════════
+MEC-BOS-01 | P1 | A | COM ART MAP | Jefe de corte vertical
+  Tres patrones: zonal, ataque dirigido y pausa de vulnerabilidad; fase nueva
+  cambia elección, no sólo HP. Aceptar: derrotarlo por lectura y control;
+  preparación visible y sin daño inevitable no anunciado.
+MEC-BOS-02 | P2 | A | COM MAP | Arenas con elementos manipulables
+  Cobertura, obstáculos rompibles y mecanismos claramente activables por el
+  jugador. Aceptar: interacción no bloquea encuentro; alternativa si se agota.
+MEC-BOS-03 | P2 | N | MAP WORLD | Rutas alternativas de mazmorra
+  Acceso corto peligroso, camino largo con pistas, desvío de recurso, puerta
+  opcional; decisión material. Aceptar: todas las semillas tienen camino
+  válido, salida persistente y accesos no contradictorios.
+MEC-BOS-04 | P2 | A | LOOT MAP SAVE | Recompensa de jefe verificable
+  Botín por resolución y niveles de desafío; recibo único, fase final,
+  condición de tiempo cuando corresponda. Aceptar: cerrar, recargar, abandonar
+  y volver no pagan dos veces ni eliminan premio confirmado.
+MEC-BOS-05 | P2 | N | COM LOOT | Objetivos secundarios voluntarios
+  Desactivar un mecanismo, rescate o conservar un elemento; modifica variante
+  de recompensa acotada, no obliga a reiniciar. Aceptar: objetivo principal
+  sigue ganable; condiciones y reclamos se distinguen.
+MEC-BOS-06 | P2 | N | MAP WORLD DATA | Mazmorra como investigación
+  Fragmentos de pistas visibles en espacio y enemigos; resolver acceso oculto
+  por observación o ruta alternativa, no adivinanza obligatoria.
+  Aceptar: pistas suficientes y sin bloqueo por texto no leído.
+MEC-BOS-07 | P3 | N | COM LOOT SAVE | Escalada elegida de amenazas
+  Seleccionar dos modificadores de sala antes de entrar, conservar elección
+  y renunciar con coste conocido. Aceptar: seed, compatibilidad, presupuesto
+  total y recompensa previa visible; sin multijugador requerido.
+MEC-BOS-08 | P3 | N | COM ART WORLD | Jefe mítico de varias arenas
+  Fases entre espacios conectados con transición segura y ambiente propio;
+  combate sin cortes de menú. Aceptar: derrota/reintento y guardado fuera de
+  fase documentados; no perder control al iniciar transición.
+
+══════════════════════════════════════════════════════════════════════════════
+05. EXPLORACIÓN, TERRENO Y ENCUENTROS DEL MUNDO (MAP)
+══════════════════════════════════════════════════════════════════════════════
+MEC-MAP-01 | P1 | A | ART MAP | Refugio habitable y un camino reconocible
+  Talleres localizables, acceso a campo, hito visual y regreso desde cueva.
+  Aceptar: un recién llegado encuentra objetivo y herrero sin abrir menú extra.
+MEC-MAP-02 | P1 | A | MAP UI | Transiciones y puntos de retorno
+  Carga auténtica con título, fallo recuperable, punto seguro y llegada única.
+  Aceptar: regresar por portal a lugar correcto; sin avances durante bloqueo
+  de renderer; no crear recompensas por cambio de mapa.
+MEC-MAP-03 | P2 | A | MAP DATA | Generación con límites
+  Plantillas de bioma, pasajes, obstáculos, ruta principal, refugios y POI;
+  validación conectividad antes de activar escena. Aceptar: semillas de estrés
+  conservan acceso a objetivos y no colocan entidades dentro de muros.
+MEC-MAP-04 | P2 | N | MAP WORLD | Cartografía por observación
+  Mapa registra recorrido y puntos vistos; rumores orientan sin marcar todo.
+  Aceptar: descubrir mirador revela sólo región prevista y persiste; opción
+  accesible para orientación.
+MEC-MAP-05 | P2 | A | MAP COM | Terreno que altera elecciones
+  Superficies con etiqueta, agua, desniveles simples, puente, senda estrecha;
+  efectos anunciados, no penalización oculta. Aceptar: IA y jugador comparten
+  reglas de navegación y existe salida para cada condición.
+MEC-MAP-06 | P2 | N | MAP WORLD COM | Clima con lectura jugable
+  Lluvia, niebla o viento modifican visibilidad/rutas de forma acotada y
+  señalada; modo accesible sin ruido visual. Aceptar: no cambiar stats de
+  forma arbitraria; semilla/reloj de mundo reproducibles.
+MEC-MAP-07 | P2 | N | MAP LOOT SAVE | Expediciones y preparación
+  Elegir ruta, riesgo, objetivo y punto de vuelta; provisiones opcionales
+  de uso conocido. Aceptar: retirada conserva pagos confirmados, sólo consume
+  costes declarados y no bloquea campaña.
+MEC-MAP-08 | P3 | A | MAP WORLD SAVE | Vías de viaje y transporte
+  Puertos, caminos, pasajes regionales y monturas sólo si el escenario lo pide.
+  Aceptar: ninguna región obliga a repetir trayecto vacío o interfaz de viaje
+  antes de entrar; retorno y destinos mantienen IDs.
+
+══════════════════════════════════════════════════════════════════════════════
+06. MUNDO REACTIVO, FACCIONES Y CONSECUENCIAS (WLD)
+══════════════════════════════════════════════════════════════════════════════
+MEC-WLD-01 | P2 | N | MAP SAVE WORLD | Huellas de región
+  Resultado de un encuentro cambia rutas, patrulla o disponibilidad de servicio
+  local mediante estados discretos; ver prototipo de sección 18.
+  Aceptar: cada cambio tiene causa, señal, alternativa y retorno seguro.
+MEC-WLD-02 | P2 | N | WLD-01 WORLD SAVE | Prestigio por hechos, no barra universal
+  Grupos recuerdan acciones relevantes y ofertas concretas; reputación modular
+  sin multiplicar stats globales. Aceptar: servir a A puede cerrar una oferta
+  de B, pero no todo acceso a campaña; decisión advertida.
+MEC-WLD-03 | P2 | N | WORLD MAP SAVE | Rutas de abastecimiento
+  Reabrir paso permite llegar a un comerciante; cierre cambia ruta y stock
+  limitado, no inflación infinita. Aceptar: material esencial tiene fuente
+  alternativa; stock persiste y restaurar paso no duplica pagos.
+MEC-WLD-04 | P2 | A | WORLD SAVE MAP | Consecuencias de misión visibles
+  Resolver un dilema altera conversación, presencia o estado de un lugar; no
+  moralidad reducida a bien/mal. Aceptar: estado persistente, diálogo coherente,
+  resultado recuperable cuando sea reversible, sin romper otras misiones.
+MEC-WLD-05 | P2 | N | WORLD MAP DATA | Calendario de actividad local
+  Ciclos de mundo por tiempo simulado, no hora real obligatoria. Aceptar:
+  distintos horarios ofrecen vías equivalentes; pausas y recargas no hacen
+  desaparecer indefinidamente un NPC esencial.
+MEC-WLD-06 | P2 | N | MAP SAVE WORLD | Campamentos cambiantes
+  Pequeños puntos de refugio o amenaza pueden aparecer por eventos; anclajes
+  de mapa y capacidad limitados. Aceptar: generación no tapa paso; reentrada
+  no repite premio de construcción o defensa.
+MEC-WLD-07 | P3 | N | WORLD LOOT MAP | Economía regional con sustitución
+  Variación limitada de disponibilidad por contexto; rutas de intercambio
+  y costo de oportunidad, evitando arbitraje infinito. Aceptar:
+  simular circuito compra/venta, ninguna ruta produce oro ilimitado.
+MEC-WLD-08 | P3 | N | WORLD MAP SAVE | Memoria pública de lugares
+  Personajes recuerdan cambios mediante pequeños diálogos, objetos y paisaje;
+  registro cronológico compacto. Aceptar: información coincide con estado
+  actual y no revela una decisión no realizada.
+
+══════════════════════════════════════════════════════════════════════════════
+07. BOTÍN, EQUIPO Y PERSONALIZACIÓN (LUT)
+══════════════════════════════════════════════════════════════════════════════
+MEC-LUT-01 | P0 | V | LOOT QA SAVE | Un único equipo con autoridad real
+  Mantener perfiles separados hasta migrar; sustituir fuentes clásicas por
+  cálculo 2.0 en corte medido. Aceptar: mismo objeto modifica daño/vida una vez;
+  guardar, equipar y comparar reproducen el resultado.
+MEC-LUT-02 | P1 | A | LOOT UI | Botín legible en el mundo
+  Etiqueta de rareza por texto/forma además de color, aviso corto y recogida
+  según filtro; inventario lleno explícito. Aceptar: botín y recibo de evento
+  tienen identidad única; no desaparecer silenciosamente.
+MEC-LUT-03 | P1 | A | LOOT UI | Comparación orientada a build
+  Mostrar diferencias reales, rol, requisito, gemas y efecto de set/poder
+  separado de supuestos de condición. Aceptar: alternar piezas no modifica
+  estado; números coinciden con evaluador de combate.
+MEC-LUT-04 | P2 | N | LOOT DATA | Procedencia como identidad
+  Registrar fuente, contexto, fecha de juego y transformación; separar historia
+  del objeto de stats. Aceptar: reforjar conserva cadena definida, no permite
+  inducir rarezas no elegibles ni reutilizar ID consumido.
+MEC-LUT-05 | P2 | A | LOOT UI SAVE | Filtros de recogida configurables
+  Mostrar tipo, clase, rareza y requisitos elegidos; cambio seguro y vista
+  previa de filtros, no vender automáticamente por omisión.
+  Aceptar: filtro nunca elimina un objeto ni cambia probabilidad de drop.
+MEC-LUT-06 | P2 | N | LOOT DATA | Familias de objetos con identidad lateral
+  Variantes del mismo presupuesto favorecen alcance, defensa situacional,
+  recursos o recuperación; evitar escalera infinita de tiers.
+  Aceptar: varias elecciones a poder comparable, no una variante superior.
+MEC-LUT-07 | P2 | A | LOOT ART | Apariencia de equipamiento
+  Diferencias de materiales, geometría y rareza sin cambiar hitbox. Vincular
+  ID visual al item base/variante, no al texto. Aceptar: equipar/retirar actualiza
+  malla; caída de asset conserva objeto y visual de respaldo.
+MEC-LUT-08 | P3 | N | LOOT SAVE | Archivo de hallazgos sin presión de colección
+  Descubrimientos registrados aunque sean desmantelados; no otorgar poder
+  obligatorio por completar todo. Aceptar: catálogo se puede consultar sin
+  poseer pieza, y no duplica recompensas al recargar.
+
+══════════════════════════════════════════════════════════════════════════════
+08. FABRICACIÓN, ECONOMÍA Y OFICIOS (CRF)
+══════════════════════════════════════════════════════════════════════════════
+MEC-CRF-01 | P1 | A | LOOT UI MAP | Herrero físico
+  Fabricar, desmantelar, reforjar, mejorar estrellas y reparar sólo si se
+  aprueba necesidad; operaciones de 007F con cotización y resultado claro.
+  Aceptar: un click confirmado = una transacción; rechazo no consume recursos.
+MEC-CRF-02 | P1 | A | LOOT UI | Joyero, encantador y extracción
+  Reubicar servicios ya existentes en NPC o estación contextual; ver engarces,
+  rango, compatibilidad y precio. Aceptar: equipar/retirar conserva gema y
+  objeto; extracción registra poder una vez; no inventar material paralelo.
+MEC-CRF-03 | P2 | A | LOOT DATA | Fabricación dirigida y garantías
+  Elegir familia/ranura y propiedades permitidas, coste conocido y límites de
+  presupuesto; no resultado asegurado fuera del contrato de receta.
+  Aceptar: catálogo de recetas retorna pieza legal para todas las clases.
+MEC-CRF-04 | P2 | N | LOOT MAP | Materiales por actividades significativas
+  Fibras, mineral, componentes de criaturas y hallazgos con rutas alternativas;
+  nodos escasos pero sin espera real obligatoria. Aceptar: obtención por
+  exploración o desmantelamiento con curva razonable de tiempo por mejora.
+MEC-CRF-05 | P2 | A | LOOT SAVE | Maestría de artesano por descubrimiento
+  Recuperar recetas/técnicas, no acumular descuento sin límite; revisitar
+  maestría clásica. Aceptar: desbloqueos persistentes; ninguna receta permite
+  fabricar-vender-desmantelar con ganancia segura infinita.
+MEC-CRF-06 | P2 | A | LOOT SAVE UI | Cubo con biblioteca clara
+  Extraer, asignar, liberar, validar conjunto y presupuesto compartido de 007G3
+  en interfaz contextual. Aceptar: incompatible bloqueado antes de consumir;
+  cambio reversible donde reglas lo contemplan; no copiar nombre de franquicia.
+MEC-CRF-07 | P2 | A | LOOT QA | Auditoría de flujos y sumideros
+  Registro de oro/materiales por fuente, gasto, tiempo y etapa; simulación de
+  juego natural, varias clases y semillas. Aceptar: detectar circuitos de
+  arbitraje, cuellos de botella y desbordes; no recalibrar sin métricas.
+MEC-CRF-08 | P3 | N | LOOT WORLD SAVE | Encargos de oficio con alternativas
+  Pedido concreto de taller enlazado a región; entregar materiales u objeto
+  elegible y obtener técnica o servicio, nunca obligación diaria.
+  Aceptar: oferta clara, pago único y objeto protegido requiere confirmación.
+
+══════════════════════════════════════════════════════════════════════════════
+09. PROGRESIÓN, DIFICULTAD Y ENDGAME (PRG)
+══════════════════════════════════════════════════════════════════════════════
+MEC-PRG-01 | P1 | V | LOOT QA | Curvas de poder en combate real
+  Comparar progresión nivel, DPS, supervivencia y TTK por clase, dificultades
+  y escenarios. Aceptar: objetivos 007H revisados con datos reales; diferencia
+  entre build óptima y media documentada, no sólo una cifra global.
+MEC-PRG-02 | P1 | A | LOOT UI | Dificultad con decisión informada
+  Mostrar requisitos, riesgos y premio del nivel; cambiar sólo en lugar seguro,
+  congelar contexto al crear encuentro. Aceptar: no subir dificultad tras
+  dañar al enemigo para cobrar mayor premio.
+MEC-PRG-03 | P2 | A | LOOT SAVE | Árbol y Paragon con límites útiles
+  Revisar joyas, nodos y puntos; separar progreso horizontal de multiplicación.
+  Aceptar: respec válido, caps y acumulaciones probados, cifras explicables.
+MEC-PRG-04 | P2 | A | LOOT MAP COM | Fisuras como expediciones de riesgo
+  Objetivos claros, guardián, salida y elección de modificadores; relacionar
+  dificultad y tiempo con recompensa. Aceptar: victoria, derrota y abandono
+  liquidan lo debido una vez sin pagar invocaciones.
+MEC-PRG-05 | P2 | N | LOOT SAVE | Senderos de especialización final
+  Explorar, derrotar jefes, fabricar o completar retos del mundo como fuentes
+  distintas de progresión equivalente. Aceptar: no hay actividad obligatoria
+  única para una build regular ni salto de poder sin coste.
+MEC-PRG-06 | P2 | A | LOOT SAVE QA | Hardcore íntegro y transparente
+  Muerte terminal según regla aprobada; estado persistente, recuperación sólo
+  ante fallo técnico demostrado conforme política. Aceptar: no reinicia por
+  Escape, recarga ni cambiar perfil; no pierde otra partida.
+MEC-PRG-07 | P3 | A | LOOT SAVE | Temporadas voluntarias
+  Reglas/challenge separados, historial y recompensas no esenciales a builds;
+  tampoco caducidad de progreso principal. Aceptar: inicio/cierre de temporada
+  no borra equipamiento ni obliga a conexión o calendario real.
+MEC-PRG-08 | P3 | A | LOOT SAVE | Legado y renacer horizontal
+  Auditar prestigio existente, sustituir bonus sin límite por opciones de
+  identidad/retos si conviene. Aceptar: no resetear XP, Paragon o equipo
+  sin consentimiento; cap y migración reproducibles.
+
+══════════════════════════════════════════════════════════════════════════════
+10. MISIONES, HISTORIA JUGABLE Y DESCUBRIMIENTO (QST)
+══════════════════════════════════════════════════════════════════════════════
+MEC-QST-01 | P1 | A | WORLD MAP UI | Encargo vertical completo
+  NPC, pista, trayecto, encuentro, elección y recompensa física; primeras
+  acciones enseñan combate y botín sin tutorial largo. Aceptar: desde inicio
+  hasta vuelta sin depender de menú de administrador.
+MEC-QST-02 | P1 | A | SAVE WORLD | Estados de misión y cobros
+  Estados disponible/activa/resuelta/cobrada, alternativas y recibo con origen.
+  Aceptar: recarga entre estados, repetir diálogo y cambiar mapa no repagan;
+  caída de guardado recuperable.
+MEC-QST-03 | P2 | A | WORLD MAP | Misiones con resolución múltiple
+  Negociar, explorar, combatir, recuperar o alterar una ruta según contexto;
+  al menos dos rutas donde tenga sentido. Aceptar: condiciones visibles,
+  elección guarda resultado y recompensa equilibrada.
+MEC-QST-04 | P2 | N | WORLD MAP | Historias ambientales
+  Señales en objetos, rastros, disposición de NPC y sonidos sin texto obligatorio.
+  Aceptar: pistas clave tienen alternativa textual y no dependen sólo del color.
+MEC-QST-05 | P2 | A | WORLD LOOT DATA | Contratos de oficio y de campo
+  Encuentros acotados por zona, dificultad, procedencia y objetivo; rotación
+  cuando el jugador pide renovar, no racha diaria. Aceptar: no manipular
+  catálogo para un premio repetido, límite de contrato y retirada.
+MEC-QST-06 | P2 | N | WORLD SAVE UI | Rumores conectados al diario
+  Informaciones parciales de NPC generan hipótesis, no navegación automática;
+  apuntes se actualizan al corroborar. Aceptar: pista falsa claramente
+  reconciliable, objetivo principal siempre identificable.
+MEC-QST-07 | P2 | A | WORLD ART UI | Secuencias narrativas dentro del mundo
+  Diálogo junto al personaje y planos cortos sobre hitos; pausar/omitir,
+  subtítulos y punto de retorno. Aceptar: omitir no pierde elección ni premio;
+  entradas no disparan combate durante transición.
+MEC-QST-08 | P3 | N | WORLD SAVE MAP | Consecuencias a largo plazo
+  Cadena de dos o tres efectos regionales, con resumen de hechos; no ramas
+  explosivas. Aceptar: matriz de decisiones, contradicciones rechazadas,
+  campaña completable desde cada ruta válida.
+
+══════════════════════════════════════════════════════════════════════════════
+11. COMPAÑEROS, ANIMALES Y SERVICIOS DEL MUNDO (CMP)
+══════════════════════════════════════════════════════════════════════════════
+MEC-CMP-01 | P2 | A | COM ART WORLD | Compañeros con función reconocible
+  Escolta, hostigamiento o apoyo con IA sencilla; priorizar al jugador sin
+  sustituir su habilidad. Aceptar: no bloquea paso, no inicia combate si
+  está desactivado y no necesita otra barra extensa de controles.
+MEC-CMP-02 | P2 | A | COM LOOT SAVE | Límites del apoyo
+  Daño, curación y habilidades del compañero dentro de presupuesto combinado;
+  distinguir invocación, mascota estética y aliado. Aceptar: recompensas
+  atribuidas al encuentro correcto; ningún compañero crea ciclos de curación.
+MEC-CMP-03 | P2 | A | WORLD SAVE UI | Relaciones por pequeñas acciones
+  Afinidad mediante decisiones y encargos significativos, no obligación
+  diaria; evolución cosmética o de rol acotado. Aceptar: compañía opcional;
+  jugador solo conserva acceso y poder viable.
+MEC-CMP-04 | P2 | A | ART WORLD | Mascotas con comportamiento ambiental
+  Animales amistosos, seguimiento, espera y descanso; evolución visual y
+  pequeños gestos sin botín automático obligatorio.
+  Aceptar: mascota no activa enemigos ni recoge ítems protegidos sin permiso.
+MEC-CMP-05 | P2 | N | WORLD MAP | Oficios y movimiento de NPC
+  Artesanos, porteadores, viajeros; rutas cortas y actividades de ambiente.
+  Aceptar: NPC interactivo tiene punto de servicio recuperable, aunque cambie
+  posición; sin esperar horas reales para acceder al herrero.
+MEC-CMP-06 | P2 | A | WORLD LOOT MAP | Cocina, pesca y recolección con propósito
+  Aprovechar sistemas existentes: ingredientes de región, comidas de
+  preparación temporal y recetas descubribles. Aceptar: límites de
+  duración/acumulación; actividades no obligatorias para combate base.
+MEC-CMP-07 | P3 | N | MAP WORLD SAVE | Refugio personal funcional
+  Personalización de espacio, trofeos y zonas de trabajo opcionales; no
+  simulador de construcción completo ni bonus de poder por decoración.
+  Aceptar: espacio visitable, guardado pequeño, deshacer decoración sin pérdida.
+MEC-CMP-08 | P3 | N | WORLD MAP | Relaciones entre fauna y territorio
+  Animales y criaturas dejan indicios y reaccionan a condiciones regionales;
+  observación, rastreo y protección opcionales. Aceptar: comportamiento
+  coherente, población acotada, alternativa a atacar toda criatura.
+
+══════════════════════════════════════════════════════════════════════════════
+12. ARTE 3D, DISEÑO DE ESCENAS Y ANIMACIÓN (ART)
+══════════════════════════════════════════════════════════════════════════════
+MEC-ART-01 | P0 | V | ART QA | Integración y revisión de PR #21
+  Siete clases, equipo y 35 clips de prototipo; revisar agarres, silueta,
+  aspecto guardado, animación y presupuesto en PC/Android.
+  Aceptar: QA real, recuperación de WebGL, sin duplicar mallas o material.
+MEC-ART-02 | P1 | A | ART COM WORLD | Colección de criaturas y NPC
+  Modelos originales reutilizables por familia/conducta; variación visible
+  de rol. Aceptar: distinguir enemigo común, élite, jefe y NPC, coste
+  medido con hordas; catálogo glTF validable y fuente editable.
+MEC-ART-03 | P1 | A | ART MAP | Kit modular de arquitectura y naturaleza
+  Muros, puertas, tejados, puentes, rocas, árboles, fogones, puestos y ruinas.
+  Aceptar: rejilla, pivotes, escala, colisión separada y ensamblaje de
+  un refugio/campo; uso visual independiente de lógica jugable.
+MEC-ART-04 | P2 | A | ART COM | Rig deformable y animaciones avanzadas
+  Tubos/ropas que deforman, agarres de dos manos, ataques, carrera, giros,
+  reacciones, habilidades y derrota no gráfica. Aceptar: pesos normalizados,
+  bucles sin salto, retarget entre clases compatibles; sin root motion oculto.
+MEC-ART-05 | P2 | A | ART WORLD | Materiales con identidad
+  Piedra, tela, cuero, metal, cristal, madera y superficies dañadas; UV,
+  texturas originales, paletas aprobadas y calidad adaptable.
+  Aceptar: contraste a distancia jugable, presupuesto de texturas y mipmaps.
+MEC-ART-06 | P2 | A | ART COM | Gramática de efectos visuales
+  Forma, pulso, dirección y borde comunican amenaza/área/estado; estilo
+  por familia de magia sin copiar otra obra. Aceptar: hitbox y telegraph
+  coinciden; límite de partículas y modo reducir destellos.
+MEC-ART-07 | P2 | A | ART MAP QA | Luz, atmósfera y sombras
+  Paleta de zona, silueta visible, iluminación gradual de interiores/exteriores
+  y niebla controlada. Aceptar: enemigo y salida visibles; sombra/luces
+  configurables; métricas de render comparadas con referencia.
+MEC-ART-08 | P2 | N | ART QA DATA | LOD, instancias y atlas
+  Distancia y tamaño proyectado eligen detalle, mallas repetidas se instancian;
+  compartir materiales y liberar recursos de zonas. Aceptar: sin salto
+  excesivo perceptible, memory plateau al viajar y perfil por calidad.
+
+══════════════════════════════════════════════════════════════════════════════
+13. INTERFAZ, ACCESIBILIDAD Y CONTROL (UIX)
+══════════════════════════════════════════════════════════════════════════════
+MEC-UIX-01 | P1 | A | UI COM | HUD mínimo durante combate
+  Vida/recurso, habilidades, recargas, estados críticos y objetivo contextual.
+  Aceptar: lectura en 390x844 y escritorio; no cubrir personaje ni control.
+MEC-UIX-02 | P1 | A | UI LOOT MAP | Un diario y servicios contextualizados
+  Mochila, personaje, talentos y mapa en una navegación coherente; fabricación
+  y comercio junto al NPC. Aceptar: matriz de acciones heredadas accesibles;
+  talleres de pruebas no aparecen en menú normal.
+MEC-UIX-03 | P1 | A | UI COM QA | Controles móviles pensados para jugar
+  Joystick ajustable, botones reubicables, alcance de pulgar y pausa clara;
+  multitouch sin disparo fantasma. Aceptar: moverse/atacar/esquivar a la vez
+  sin bloquear scroll de inventario ni perder foco.
+MEC-UIX-04 | P1 | A | UI COM QA | Teclado y mando completos
+  Reasignación, zonas muertas, navegación enfocada y cambio de dispositivo.
+  Aceptar: todas las acciones esenciales sin ratón; conflicto de teclas
+  explicado y restablecimiento explícito.
+MEC-UIX-05 | P1 | A | UI ART | Codificación redundante
+  Peligros, estados, rarezas y aliados por forma, nombre, sonido y contraste;
+  modo de alto contraste y escala de HUD. Aceptar: ninguna alerta se entiende
+  sólo por color; áreas legibles con filtros de visión cromática.
+MEC-UIX-06 | P2 | N | UI ART COM | Ajustes de comodidad
+  Sacudida, destellos, efectos, zoom, subtítulos y reducción de movimiento;
+  desactivar efectos cosméticos sin ventaja de combate oculta.
+  Aceptar: ajustar no cambia daño/hitbox; persistencia y reset por grupo.
+MEC-UIX-07 | P2 | A | UI LOOT | Protección contra acciones irreversibles
+  Favoritos, bloqueo de piezas, vista de coste y confirmar ventas masivas;
+  no confirmar cada acción pequeña. Aceptar: objeto bloqueado excluido de
+  desmantelado/lote, saldo intacto en cancelación.
+MEC-UIX-08 | P2 | A | UI WORLD | Localización sin romper IDs
+  Textos de interfaz, descripciones y términos separados de datos, pluralización
+  y longitud variable; español primero, traducción futura.
+  Aceptar: cambiar idioma no altera progreso ni compatibilidad.
+
+══════════════════════════════════════════════════════════════════════════════
+14. SONIDO, MÚSICA Y DIRECCIÓN SENSORIAL (AUD)
+══════════════════════════════════════════════════════════════════════════════
+MEC-AUD-01 | P1 | A | COM ART | Señales de combate
+  Audio diferente por preparación, impacto, bloqueo, peligro y éxito; límite
+  de fuentes simultáneas. Aceptar: estados distinguibles sin ver partículas
+  cuando corresponda; equivalentes visuales para jugar sin audio.
+MEC-AUD-02 | P2 | A | MAP WORLD | Ambientes regionales
+  Viento, agua, maquinaria, criaturas y población por zona; transición
+  suave y capas que no se superponen indefinidamente. Aceptar: viajar y
+  volver no duplica voces; volumen ambiente independiente.
+MEC-AUD-03 | P2 | N | WORLD ART | Firma musical original
+  Motivos por región/facción/tema, instrumentos y capas cambiantes; componer
+  material original o usar recursos licenciados. Aceptar: registrar origen
+  y licencia; ninguna melodía copiada de juego comercial.
+MEC-AUD-04 | P2 | A | AUD-03 MAP COM | Música adaptativa
+  Exploración, tensión, encuentro, jefe y reposo con mezcla gradual; evita
+  saltar por cada enemigo aislado. Aceptar: transiciones estables y silencios,
+  opción de apagar música sin desactivar avisos.
+MEC-AUD-05 | P2 | N | MAP ART | Audio espacial sencillo
+  Distancia, dirección y oclusión aproximada de fuentes relevantes; fallback
+  estéreo/mono. Aceptar: una amenaza importante audible dentro de límites,
+  no revelar enemigos ocultos fuera de regla.
+MEC-AUD-06 | P2 | A | UI QA | Mezclador y pausa fiables
+  Música, efectos, ambiente, voz; silenciar todo, preferencias persistentes,
+  suspensión con foco y reanudación controlada.
+  Aceptar: no reproduce audio al recargar sin permiso del navegador.
+MEC-AUD-07 | P2 | N | WORLD UI | Voz y subtítulos opcionales
+  Si se producen voces, texto sincronizado, control de volumen y atribución
+  del hablante; comenzar con diálogos escritos. Aceptar: comprensión sin
+  audio y omitir secuencia sin perder información esencial.
+MEC-AUD-08 | P3 | N | ART MAP | Material y pasos contextuales
+  Pie sobre madera, césped, piedra y agua; tipo de calzado y evento de paso
+  visual, no cálculo de ruido por FPS. Aceptar: cadencia de animación/sonido
+  coincide; límite de fuentes y consumo de memoria medidos.
+
+══════════════════════════════════════════════════════════════════════════════
+15. ARQUITECTURA, DATOS, PERSISTENCIA Y PRUEBAS (TEC)
+══════════════════════════════════════════════════════════════════════════════
+MEC-TEC-01 | P0 | V | QA SAVE | Guardados de referencia y contrato
+  Copias descartables previas, esquema, versionado, validación y migraciones
+  reversibles. Aceptar: abrir, exportar, importar, recargar, restaurar y
+  detectar versión incompatible; no sobrescribir progreso sin consentimiento.
+MEC-TEC-02 | P0 | A | DATA SAVE | Bus de eventos con autoridad
+  Identidad estable por encuentro, fuente, versión y orden; subsistemas
+  reciben hechos y no recalculan premios por su cuenta. Aceptar: duplicado,
+  desorden, cambio de mapa y fallo de escritura no duplican recompensas.
+MEC-TEC-03 | P0 | V | QA COM LOOT | Suite real reproducible
+  Comparar v1/v2 con la misma semilla, guardar resultados con entorno y fixtures; recorrido
+  natural de principio a fin sin admin. Aceptar: prueba automatizada, smoke,
+  y sesión PC/Android con evidencias separadas.
+MEC-TEC-04 | P1 | A | DATA | Catálogos externos y dependencias
+  IDs de clases, items, efectos, NPC, regiones y modelos; esquema, referencias
+  y alias versionados. Aceptar: inválido falla antes de cargar, nunca nombre
+  localizado como clave de guardado; dependencias sin ciclos accidentales.
+MEC-TEC-05 | P1 | A | QA ART MAP | Rendimiento de escena y memoria
+  Medir frame time mediano/p95, draw calls, triángulos, heap y memoria de GPU
+  en escena fija y tras viajes repetidos. Aceptar: objetivo propuesto
+  60 FPS escritorio y 30 móvil en dispositivo identificado, con degradación
+  visual progresiva; revisar metas tras primera medición, no declarar FPS sin medir.
+MEC-TEC-06 | P1 | A | QA ART | Arranque 3D y calidad adaptable
+  Carga de activos por presupuesto y señal real, fallback visual por asset,
+  recuperación de contexto sin avanzar simulación. Aceptar: CDN caído, asset
+  ausente, pausa y reintento conservan estado; no habilitar 2D normal.
+MEC-TEC-07 | P2 | N | DATA QA | Inspector de eventos y balance externo
+  Trazas voluntarias en partida de prueba (sin datos personales); DPS,
+  recompensas y causas desde evento real. Aceptar: exportación local y
+  semilla reproducible, ningún permiso de admin en partida normal.
+MEC-TEC-08 | P2 | A | SAVE DATA | Separación gradual de módulos
+  Extraer dominio por PR: reglas puras, control, presentación, adaptador;
+  sin migración masiva ni dependencia nueva sin aprobación.
+  Aceptar: paridad del dominio; un módulo escribe cada estado; rollback probado.
+
+══════════════════════════════════════════════════════════════════════════════
+16. ACTIVIDADES OPCIONALES, LIBERTAD Y EXPANSIONES (OPT)
+══════════════════════════════════════════════════════════════════════════════
+MEC-OPT-01 | P2 | A | WORLD MAP LOOT | Eventos espontáneos con decisión
+  Asedio a un paso, rescate, anomalía o caravana; participar o declinar sin
+  pérdida obligatoria. Aceptar: evento identificado, resultado persistente,
+  recompensa no duplicada y salida segura.
+MEC-OPT-02 | P2 | N | WORLD MAP | Rutas de reconocimiento sin combate
+  Hallar atajos, inspeccionar marcas y confirmar rumores; desafíos pequeños
+  basados en orientación. Aceptar: recompensa alternativa comparable y no
+  bloquear clases melee o jugadores sin sonido.
+MEC-OPT-03 | P2 | A | MAP WORLD | Bóvedas, secretos y acertijos
+  Recintos opcionales con pistas situadas en mapa, variantes no repetitivas y
+  salida alternativa. Aceptar: accesibles en móvil; la solución no depende
+  de adivinar ni de un calendario externo.
+MEC-OPT-04 | P2 | N | WORLD LOOT SAVE | Expediciones con registro de hallazgos
+  Completar una colección de evidencias en regiones (criatura, mineral, arte o
+  herramienta) para desbloquear una pista, no multiplicador global.
+  Aceptar: no exigir completar catálogo para avanzar campaña.
+MEC-OPT-05 | P3 | N | COM LOOT | Retos de maestría personales
+  Mismas reglas para todas las clases; objetivos cualitativos y repeticiones
+  opcionales, como evitar aviso o usar cobertura. Aceptar: métrica describe
+  acción realizada y no premia únicamente equipo superior.
+MEC-OPT-06 | P3 | N | WORLD MAP SAVE | Modo explorador y archivo
+  Recorrer zonas resueltas con ambientación y notas activas, sin respawns
+  repetibles por alternar modo. Aceptar: separado del modo de combate y
+  sin afectar dificultad, inventario ni premio de campaña.
+MEC-OPT-07 | P3 | N | COM LOOT SAVE | Desafíos personalizados offline
+  Semillas/escenarios seleccionados y modificadores acotados, con resultados
+  locales comparables. Aceptar: no importar objetos/monedas al perfil
+  normal; modo opcional y sin ranking online obligatorio.
+MEC-OPT-08 | P3 | N | DATA SAVE QA | Evaluar cooperativo sólo más adelante
+  Estudio de viabilidad de sincronización, autoridad, seguridad, coste y
+  propiedad del guardado; no modificar arquitectura en esta fase.
+  Aceptar: decisión explícita de producto y plan probado antes de implementar.
+
+══════════════════════════════════════════════════════════════════════════════
+17. CINCO MECÁNICAS DIFERENCIADORAS QUE MERECEN PROTOTIPO
+══════════════════════════════════════════════════════════════════════════════
+Estas no son cinco entregas adicionales: agrupan fichas de arriba, cada una
+con una fantasía jugable y un coste de complejidad. Elegir una para empezar.
+
+A. HUELLAS DE REGIÓN — MEC-WLD-01, 03, 04, 08, QST-01
+   El mapa recuerda acciones sin convertir todo en una puntuación moral.
+   Ejemplo provisional: el camino de un refugio se interrumpe. Recuperar
+   acceso directo habilita un servicio y tránsito; asegurar el desvío permite
+   otra oferta y evita el encuentro principal, pero deja una amenaza
+   posterior. No hay un resultado objetivamente correcto para cada build.
+   El cambio aparece en la escena (caravana, señal, objetos) y el diario
+   registra causa, consecuencia y estado. No fijar cultura ni lore todavía.
+
+B. INGENIERÍA DE APERTURAS — MEC-COM-07, 08, CLS-04, 05, ENM-04
+   El enemigo ofrece una ventana por conducta o presión de distintas armas.
+   Frente a un guardián, melee puede buscar una apertura a corta distancia;
+   tirador puede aprovechar recuperación y caster interrumpir preparación
+   elegible. El mismo jefe no requiere una clase o estado único. Cap, duración,
+   inmunidad temporal y coste pertenecen a una regla verificable, no un
+   multiplicador libre. Recompensar lectura y oportunidad, no click constante.
+
+C. OBJETOS CON TRAYECTORIA — MEC-LUT-04, CRF-03, 04, 08
+   Una pieza tiene procedencia y modificaciones trazables: quién la obtiene
+   y en qué contexto, qué técnica y materiales se invirtieron. Reparar su
+   historia no significa ganar poder por conservarla indefinidamente.
+   Permitir fabricación lateral dirigida para rescatar un estilo de juego
+   sin convertir todo drop en materia prima. Un poder extraído tiene identidad
+   y presupuesto de 007G3; los nombres definitivos provienen de WORLD.
+
+D. EXPEDICIONES DE DECISIÓN — MEC-BOS-03, 05, MAP-07, PRG-04, 05
+   Elegir dónde entrar, qué objetivo adicional asumir y cuándo regresar.
+   La ruta breve ofrece combate exigente; la larga descubrimiento y materiales.
+   Los riesgos están anunciados y deben poder resolverse con cualquier clase.
+   Un fracaso no invalida toda la sesión ni obliga a usar consumibles pagados.
+   Recompensas calculadas por objetivos auténticos, no mera duración.
+
+E. CULTURAS EN LA JUGABILIDAD — MEC-WLD-02, 05, 08, CMP-05, QST-04
+   Tras aprobar la biblia, distintas culturas ofrecen formas de negociar,
+   técnicas artesanales, señales de entorno y rutas mediante acciones del
+   jugador, evitando especies ligadas a moralidad o estadísticas inevitables.
+   La misma facción puede contener desacuerdos y servicios neutrales.
+   No sumar multiplicadores permanentes que vuelvan obligatoria una filiación.
+
+══════════════════════════════════════════════════════════════════════════════
+18. PRIMER PROTOTIPO DE MECÁNICA ORIGINAL: HUELLAS DE REGIÓN
+══════════════════════════════════════════════════════════════════════════════
+MEC-WLD-01 (P2): diseño preliminar; la implementación espera estabilización
+COM/MAP/SAVE, contrato de eventos y la decisión del propietario. Es posible
+preparar fixtures puros sin tocar el motor, pero no activar contenido real.
+
+Pregunta: ¿puede cambiar un lugar a través de las decisiones sin que se
+rompan la exploración, guardados, economía o disponibilidad de servicios?
+
+Mini-escena original (roles provisionales, sin fijar historia):
+  * Una región R-PILOTO tiene un refugio, un cruce, ruta central y desvío.
+  * Tras observar el bloqueo y hablar con el encargado, elegir entre asegurar
+    el cruce o preparar el desvío. Ambas son rutas jugables, no selección de
+    menú global. La acción termina en objetivo espacial real.
+  * Elegir cruce habilita paso corto y señal de tránsito; elegir desvío abre
+    sendero alternativo y señal de ruta distinta. Ambas conservan una salida,
+    acceso al servicio esencial y el mismo techo de recompensa.
+  * Los cambios son discretos y locales. El encargado muestra una frase
+    acorde y un indicador de causa. Crea un encargo opcional de restauración
+    si el dueño aprueba el retorno. No se generan enemigos/recompensas al
+    cargar otra vez la escena.
+
+Estado mínimo versionado (conceptual, no schema aprobado):
+  regionId, revision, routeState ∈ {blocked, direct, detour},
+  activeQuestId, encounterId, chosenResolution, resolvedEventIds, receiptId.
+  Las rutas se aplican a la escena por IDs estables, no nombres en pantalla.
+  Un estado desconocido suspende la transición y preserva datos anteriores;
+  no regresa silenciosamente a blocked, que podría reabrir el pago.
+
+Transiciones:
+  blocked → direct: evento confirmado de asegurar_cruce.
+  blocked → detour: evento confirmado de asegurar_desvio.
+  direct/detour → cambio: sólo misión distinta autorizada con causa propia;
+                       no alternar por cargar o por pulsar un botón de prueba.
+  En la primera versión, direct y detour son terminales para ese encargo.
+  El resultado se conserva al volver, cargar otra zona y recargar perfil.
+
+Economía: la operación consume/otorga según el único servicio de recompensa
+LOOT; no añade monedas directas de UI. Mantener valor esperado comparable por
+ruta y tiempo, sin duplicar premio al explorar la ruta descartada. El recibo
+incluye versión y fuente. Resultado sólo visible como confirmado tras guardar.
+
+Diseño de escena: dos grafos simples de conectividad con hito y refugio;
+parametrizar un objeto de bloqueo, camino y posición de NPC. Separar visual
+de colisión; validar ambos antes de cambiar. Si un asset faltara, conservar
+forma básica de marcador y salida. No cambiar geometría de colisión mediante
+una animación improvisada. Sin cronómetro de tiempo real.
+
+Matriz de aceptación del futuro prototipo:
+  T01 Estado inicial: ambas rutas de paso bloqueadas; el refugio y los
+      objetivos de resolución quedan accesibles por el acceso de origen.
+  T02 Resolver cruce: paso directo transitable, hito cambia, desvío no paga.
+  T03 Resolver desvío: salida alternativa, servicio equivalente, hito cambia.
+  T04 Repetir evento válido: estado/saldo/recibo sin cambio.
+  T05 Evento fuera de región/encuentro: rechazo antes de escritura.
+  T06 Guardar, salir y entrar: resultado y ruta persistidos sin repago.
+  T07 Fallo de guardado: no mostrar resultado comprometido ni consumir premio.
+  T08 Sin conexión válida a refugio en grafo candidato: rechazar cambio.
+  T09 Reintento de evento tras error: una sola resolución, un recibo.
+  T10 Dos perfiles/semillas: un resultado no modifica el otro.
+  T11 Derrota o abandono sin éxito: no cambiar región ni resolución.
+  T12 PC + táctil + mando: identificar alternativa en el mundo sin menú
+      adicional, con una frase accesible y aviso visual.
+  T13 Cualquier ventaja económica: comparar tiempos/recompensas esperadas,
+      registrar diferencia y ajustar sólo tras datos reales.
+  T14 No hay canon escrito en código: los nombres, diálogos y materiales
+      se resuelven por catálogo cuando WORLD esté aprobado.
+
+Métricas para una primera sesión: éxito de orientación, segundos de combate y
+trayecto, TTK, daños recibidos, errores de interacción, coste de recursos,
+recompensa, comprensión del cambio y motivo de elección. No confundir una
+ruta más usada por mala señalización con preferencia de diseño.
+
+══════════════════════════════════════════════════════════════════════════════
+19. ORDEN DE EJECUCIÓN PROPUESTO Y ENTREGAS LIMITADAS
+══════════════════════════════════════════════════════════════════════════════
+BLOQUE A — CONSOLIDAR AHORA (P0)
+  A1: revisión independiente PR #20 y #21, ejecutar suites, smoke real,
+      verificar siete clases/entradas, guardados descartables y contexto
+      gráfico. Merge sólo tras superar conflictos y aceptación de dueño.
+  A2: preparar escena de referencia, registrar línea base de TTK, respuesta,
+      uso de equipo, frame time/memoria y rutas. No mezclar cambio de stats,
+      apariencia y controles en una misma medición.
+  A3: revisar contratos de evento/persistencia, una autoridad por operación y
+      recuperación. No retirar diagnóstico/legacy antes de pruebas.
+
+BLOQUE B — PRIMER CORTE VERTICAL (P1)
+  B1: COM-01..06, ENM-01..03, BOS-01: movimiento sólido, dos enemigos
+      complementarios, un jefe, una arena; inputs PC/móvil/mando.
+  B2: ART-01..03, MAP-01..02: siete personajes en revisión, criaturas y kit
+      ambiental; refugio compacto, camino, cueva y vuelta.
+  B3: LUT-01..03, CRF-01..02, PRG-01..02: progresión real Loot 2.0 por
+      dominios, servicio de herrero/joyero y mejor comparación.
+  B4: UIX-01..05, AUD-01, TEC-05..06: HUD mínimo, lectura, calidad y audio.
+  B5: QST-01..02 tras WORLD: una misión completa, identidad narrativa y
+      resolución reproducible. Criterio: aventura de principio a fin sin
+      admin ni herramientas de laboratorio.
+
+BLOQUE C — DIFERENCIACIÓN (P2)
+  C1: validación de Huellas de región (sección 18), un solo cruce y dos
+      resoluciones; aplicar mundo reactivo antes de ampliar facciones.
+  C2: equilibrio/aperturas y variantes de arma; medir las siete clases.
+  C3: mazmorras con rutas, expediciones, hallazgos, fabricación lateral.
+  C4: rig, materiales, iluminación, fauna, UI, ambiente sonoro y rendimiento.
+  C5: progresión final, dificultad, economía y recompensas en juego real.
+
+BLOQUE D — EXPANSIÓN (P3)
+  Ampliar regiones, historias, jefes y actividades opcionales sólo según
+  retorno de pruebas y contenido aprobado. No construir multijugador,
+  monturas, temporadas grandes, refugio personal ni continentes antes de
+  asegurar jugabilidad y persistencia del corte vertical.
+
+Definición de terminado para cada ficha:
+  - Alcance, base Git, dependencias, riesgo, ID estable y decisión aprobada.
+  - Test unitario/regresión; caso adverso, borde y recarga si tiene estado.
+  - Recorrido real en navegador/PC y Android si toca interacción/render.
+  - Comparar con base antes de afirmar FPS, economía o balance.
+  - Sin cambios de motor fuera del alcance, sin duplicación de autoridad,
+    sin dependencia externa nueva sin aprobación.
+  - Documento breve con comandos, evidencia, limitaciones, rollback y PR.
+  - Actualizar HANDOFF/TASKS; no marcar terminado si es sólo prototipo,
+    prueba de laboratorio, render offline o fixture simulado.
+
+══════════════════════════════════════════════════════════════════════════════
+20. REPARTO DE TRABAJO ENTRE IAs Y REGLAS DE CONFLICTOS
+══════════════════════════════════════════════════════════════════════════════
+ChatGPT (este chat):
+  Curaduría de backlog, contratos y pruebas; continuar modelos/arte modular
+  independiente y prototipos de diseño puro sin tocar ramas activas.
+
+Codex (cuando vuelva el cupo):
+  Leer AGENTS.md y diff de PR #20/#21, verificar y corregir incompatibilidades,
+  ejecutar pruebas de navegador, combinar de forma gradual empezando por
+  combate estable. Tomar una ficha cada vez; validar dependencias y pedir
+  aprobación antes de instalar paquetes o ampliar alcance.
+
+Antigravity (cuando vuelva el acceso):
+  Crear biblia WORLD siguiendo WORLD_BIBLE_BRIEF.md. Puede usar WLD/QST/ART
+  como restricciones y oportunidades jugables, no interpretar las propuestas
+  como canon. Entregar IDs, relaciones, mapas, cronología, siluetas/culturas.
+  No balancear stats, inventar loot con poder definitivo ni editar motor.
+
+Propietario:
+  Aprueba dirección, prioridades, muestras visuales, canon y merges.
+  Coordina un editor por árbol de trabajo, ramas a partir de base verificada.
+  No pedir a dos IAs la misma ficha ni usar un PR abierto como main integrado.
+  Nueva mecánica que toca persistencia o balance necesita pruebas antes de
+  activarse por defecto. Si una IA se queda sin cupo, otra puede editar una
+  rama independiente/documental sin perder el contexto ni inventar resultados.
+
+CHECKLIST PARA ELEGIR UNA FICHA
+  [ ] ¿Qué mejora para el jugador y dónde se usa en un recorrido real?
+  [ ] ¿Ya existe parcialmente? ¿Se reemplaza, amplía o sólo se valida?
+  [ ] ¿Qué dependencias están verificadas y qué pruebas quedan bloqueadas?
+  [ ] ¿Hay una sola autoridad de daño/objeto/pago y una salida/rollback?
+  [ ] ¿Puede funcionar sin menús extra, sin canon prematuro y en móvil?
+  [ ] ¿La tarea cabe en un PR pequeño y se puede probar sin las demás?
+  [ ] ¿La aceptación distingue prueba de laboratorio de juego real?
+
+El catálogo contiene 128 fichas (16 dominios × 8), cinco combinaciones de
+identidad, una especificación de prototipo con 14 verificaciones y cuatro
+bloques de trabajo. Todas las fichas son propuestas; no sustituye al backlog
+maestro ni a los identificadores de trabajo ya aprobados. La ampliación de
+alcance se decide después de revisar el corte vertical.
