@@ -76,3 +76,7 @@ SHA-256: frequencies 8b0cd1c98566d77e4c0ae2dc64ebee47db29b1cdb563483b21262254ba1
 ## ARPG-007E — Taller, engarces y gemas
 
 La [especificación 007E](ARPG-007E.md) amplía este contrato con un envoltorio versionado que conserva el objeto de origen, operaciones puras, costes y seis gemas ordinarias y seis legendarias. Los engarces naturales de 007D siguen intactos; el máximo final es tres por pieza compatible. Se registra el presupuesto de gemas por separado y la calibración pareada, sin integración al motor.
+
+## ARPG-007F — Economía y fabricación
+
+[ARPG-007F.md](ARPG-007F.md) añade ingresos, materiales, fabricación, desmantelamiento y mejoras con historial de operaciones reproducible, preservando objeto original y engarces. Costes y presupuestos candidatos; sin autoridad ni integración al juego.

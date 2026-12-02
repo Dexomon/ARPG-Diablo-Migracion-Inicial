@@ -85,3 +85,7 @@ Base main `abaa8812` con PR #9 integrado. Rama `feat/arpg-007e-gems-workshop`. N
 ## ARPG-007LAB — Cámara de pruebas visual, 2026-12-01 (Argentina)
 
 Base main `6be4a778` con PR #10 integrado. Rama `feat/arpg-007lab-visual`. Página independiente `loot-lab/index.html` con módulos reales 007C2/D/E, sesión sin guardado, inventario, comparador y taller. Node 22.16.0: 59/59; smoke Chromium 144 offline: tres resoluciones aprobadas, HTTP local bloqueado por política del entorno. [Instrucciones, resultados y límites](ARPG-007LAB.md). Motor intacto. Siguiente: prueba física por propietario y 007F.
+
+## ARPG-007F — Economía y fabricación
+
+Base main `861977e`, PR #11 integrado. Rama `feat/arpg-007f-economy`. Nuevo economy.mjs y pruebas, controles en loot-lab, smoke ampliado. 66/66 Node 22.16.0, 168 ciclos sin ganancia y tres smoke Chromium offline. [Informe y límites](ARPG-007F.md). Preservar historial de mejoras separado del objeto original y usar evaluador económico. Motor intacto. Pendiente Live Server físico, tasas reales y siguiente subentrega de poderes/sets/Cubo.

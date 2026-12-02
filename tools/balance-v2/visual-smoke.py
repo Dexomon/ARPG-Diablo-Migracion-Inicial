@@ -56,6 +56,39 @@ with sync_playwright() as p:
         page.locator('#rift-gem').select_option(index=1)
         page.locator('#rift').click()
         assert page.locator('#notice').inner_text() == 'XP de prueba aplicada.'
+        page.on('dialog', lambda dialog: dialog.accept())
+        before = page.locator('#materials').inner_text()
+        page.locator('#income').click()
+        assert page.locator('#materials').inner_text() != before
+        page.locator('#fabricate-slot').select_option('arma')
+        page.locator('#fabricate').click()
+        assert page.locator('#count').inner_text().startswith('35/')
+        assert 'Arma' in page.locator('#selected').inner_text()
+        before = page.locator('#materials').inner_text()
+        page.locator('#star').click()
+        assert '1/5 estrellas' in page.locator('#forge-item').inner_text()
+        assert page.locator('#materials').inner_text() != before
+        # Select a generated item with at least one eligible enchantment.
+        for tile in page.locator('#items .tile').all():
+            tile.click()
+            if page.locator('#enchant-index option').count() > 1 and page.locator('#enchant-stat option').count() > 1:
+                break
+        page.locator('#enchant-index').select_option(index=1)
+        page.locator('#enchant-stat').select_option(index=1)
+        page.locator('#enchant').click()
+        assert 'Encantado' in page.locator('#selected').inner_text()
+        page.locator('#reforge').click()
+        assert page.locator('#notice').inner_text() == 'Operación de forja aplicada: reforge.'
+        assert 'Encantado' in page.locator('#selected').inner_text()
+        for tile in page.locator('#items .tile').all():
+            tile.click()
+            if page.locator('#salvage').is_enabled():
+                break
+        before = page.locator('#materials').inner_text()
+        page.locator('#salvage').click()
+        assert page.locator('#count').inner_text().startswith('34/')
+        assert page.locator('#materials').inner_text() != before
+        page.locator('#items .tile').first.click()
         page.locator('#level').fill('1')
         page.locator('#level').dispatch_event('change')
         page.locator('#scenario button').click()
@@ -63,7 +96,7 @@ with sync_playwright() as p:
         assert page.locator('#equip').is_disabled()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errors, errors
-        print(f'PASS {width}x{height}: generación, filtros, origen, engarce, inserción, retirada, combinación, XP, nivel, sin desbordamiento ni errores JS')
+        print(f'PASS {width}x{height}: generación, filtros, origen, engarce, inserción, retirada, combinación, XP, ingresos, fabricación, estrellas, encantamiento, reforja, desmantelamiento, nivel, sin desbordamiento ni errores JS')
         page.close()
     print('Chromium', browser.version)
     browser.close()

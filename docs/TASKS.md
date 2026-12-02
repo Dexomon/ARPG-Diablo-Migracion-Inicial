@@ -92,3 +92,7 @@ Implementación aislada para revisión sobre PR #9 integrado. Taller puro, seis 
 ## ARPG-007LAB — Interfaz independiente de Loot 2.0
 
 Subentrega aislada antes de 007F sobre PR #10 integrado. Generación, equipo, inventario, comparación, gemas y estadísticas mediante módulos reales. 59/59 pruebas y tres recorridos de navegador offline. [Uso y evidencia](ARPG-007LAB.md). No modifica estado de ARPG-001B, ARPG-002 ni ARPG-007. Pendiente Live Server físico; próxima entrega propuesta 007F.
+
+## ARPG-007F — Economía y fabricación 2.0
+
+Implementación aislada para revisión sobre PR #11 integrado. Ingresos simulados, materiales, desmantelamiento, fabricación por ranura, estrellas, encantamiento y reforja; integrados al laboratorio visual. 66/66 pruebas, 168 ciclos de fabricación/desmantelamiento, tres recorridos Chromium offline. [Contrato y evidencia](ARPG-007F.md). ARPG-007 abierta, 001B pendiente y 002 bloqueada. Pendientes calibración temporal, recetas especiales, poderes, sets y Cubo.

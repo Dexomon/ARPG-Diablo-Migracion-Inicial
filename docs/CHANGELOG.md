@@ -51,3 +51,7 @@ Taller aislado de engarces y gemas: catalizadores y vía de materiales, costes p
 ## 2026-12-01 — ARPG-007LAB (laboratorio visual)
 
 Página independiente de pruebas en `loot-lab/`: escenario, generación de piezas, filtros, equipamiento, comparación, gemas y taller usando Balance/Loot 2.0. Seis pruebas nuevas (59/59), tres smoke offline de Chromium. [Detalles](ARPG-007LAB.md). Sin cambios en motor, arranque, estilos originales ni guardados.
+
+## 2026-12-02 — ARPG-007F (candidato)
+
+Economía aislada de Balance/Loot 2.0: oro, materiales, desmantelamiento, fabricación dirigida, estrellas, encantamiento y reforja reproducible. Taller visual y comparador de afijos efectivos. 66/66 pruebas y tres smoke offline. [Detalles](ARPG-007F.md). Motor original intacto.
