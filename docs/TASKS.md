@@ -100,3 +100,7 @@ Implementación aislada para revisión sobre PR #11 integrado. Ingresos simulado
 ## ARPG-007G1 — Poderes legendarios y únicos
 
 Implementación aislada para revisión sobre PR #12 integrado. 21 únicos, asignación reproducible, presupuesto 100 puntos, condiciones explícitas, integración a laboratorio y composición con 007E/F. 73/73 pruebas, 40.000 objetos de informe, 420 equipos pareados y tres smoke offline. [Contrato y evidencia](ARPG-007G1.md). Sets y Cubo pendientes; ARPG-007 abierta, 001B pendiente y 002 bloqueada.
+
+## ARPG-007G2 — Sets de Loot 2.0
+
+Implementación aislada para revisión sobre PR #13 integrado: siete sets de clase y tres universales, 60 combinaciones set/ranura, umbrales acumulativos 2/4/6, identidad reproducible excluyente de únicos y reserva conjunta 100 puntos, integración a laboratorio. 81/81 pruebas, informe 40.000 objetos y 126 builds, smoke ampliado pendiente por Chromium ausente. [Contrato y evidencia](ARPG-007G2.md). ARPG-007 abierta, 001B pendiente, 002 bloqueada; Cubo 007G3 reservado, no implementado.

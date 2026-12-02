@@ -84,3 +84,7 @@ La [especificación 007E](ARPG-007E.md) amplía este contrato con un envoltorio 
 ## ARPG-007G1 — Poderes legendarios y objetos únicos
 
 [ARPG-007G1.md](ARPG-007G1.md) amplía el generador por metadatos derivados versionados, con 21 identidades, tiradas por calidad y presupuesto de poder separado. Conserva origen, afijos, engarces e historial artesanal. Los efectos condicionales son escenarios de laboratorio; sets y Cubo quedan pendientes.
+
+## ARPG-007G2 — Sets
+
+[ARPG-007G2.md](ARPG-007G2.md) amplía la derivación de identidades con diez sets, excluyentes de únicos, obtenibles sobre piezas 007D elegibles sin cambiar origen ni afijos. Tres umbrales acumulativos (2/4/6) reservan hasta 60 de los mismos 100 puntos de poderes 007G1; únicos conservan prioridad. Gemas y estrellas siguen separadas. Los efectos son estadísticas de escenario. Cubo reservado para 007G3.

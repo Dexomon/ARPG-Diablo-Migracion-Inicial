@@ -59,3 +59,7 @@ Economía aislada de Balance/Loot 2.0: oro, materiales, desmantelamiento, fabric
 ## 2026-12-02 — ARPG-007G1 (candidato)
 
 Catálogo original de 21 únicos, dos por clase y siete universales; asignación reproducible a legendarios/míticos, tirada por calidad, condiciones y presupuesto de poderes. Laboratorio visual con catálogo, búsqueda de muestra, filtro, inspector y comparador. 73/73 pruebas y tres smoke offline. [Detalles](ARPG-007G1.md). Sin cambios en motor ni módulos históricos.
+
+## 2026-12-02 — ARPG-007G2 (candidato)
+
+Sets de Loot 2.0: diez identidades, seis ranuras por set, umbrales 2/4/6, condiciones, compatibilidad y reserva compartida con los únicos. Laboratorio con filtro, muestras, progreso, inspector y comparador. 81/81 pruebas; 126 builds dirigidas y 40.000 objetos de informe; smoke ampliado, bloqueado por navegador local ausente. [Detalles](ARPG-007G2.md). Motor original intacto; Cubo pendiente.
