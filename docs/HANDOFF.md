@@ -89,3 +89,7 @@ Base main `6be4a778` con PR #10 integrado. Rama `feat/arpg-007lab-visual`. Pági
 ## ARPG-007F — Economía y fabricación
 
 Base main `861977e`, PR #11 integrado. Rama `feat/arpg-007f-economy`. Nuevo economy.mjs y pruebas, controles en loot-lab, smoke ampliado. 66/66 Node 22.16.0, 168 ciclos sin ganancia y tres smoke Chromium offline. [Informe y límites](ARPG-007F.md). Preservar historial de mejoras separado del objeto original y usar evaluador económico. Motor intacto. Pendiente Live Server físico, tasas reales y siguiente subentrega de poderes/sets/Cubo.
+
+## ARPG-007G1 — Poderes legendarios y únicos
+
+Base main `b755a9a`, PR #12 integrado. Rama `feat/arpg-007g1-unique-powers`. Nuevo powers.mjs, powers.test.mjs, powers-lab.mjs, controles en loot-lab y smoke ampliado. Node 22.16.0: 73/73; 40.000 objetos y 420 equipos pareados; tres recorridos Chromium offline. [Contrato, resultados y límites](ARPG-007G1.md). El poder se deriva del objeto 007D y su versión, no del historial artesanal; prioridad de ranura y 100 puntos candidatos. No modificar motor. Siguiente: sets y después Cubo, presupuesto conjunto; prueba física pendiente.

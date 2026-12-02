@@ -89,6 +89,25 @@ with sync_playwright() as p:
         assert page.locator('#count').inner_text().startswith('34/')
         assert page.locator('#materials').inner_text() != before
         page.locator('#items .tile').first.click()
+        page.locator('summary', has_text='Catálogo de únicos').click()
+        assert page.locator('#unique-choice option').count() == 9
+        page.locator('#unique-choice').select_option('juramento')
+        page.locator('#unique-sample').click()
+        assert page.locator('#notice').inner_text() == 'Muestra única generada.'
+        assert page.locator('#count').inner_text().startswith('35/')
+        assert 'Juramento de Hierro' in page.locator('#selected').inner_text()
+        assert 'Tirada' in page.locator('#selected').inner_text()
+        assert 'Poderes:' in page.locator('#comparison').inner_text()
+        page.locator('#equip').click()
+        assert 'Juramento de Hierro · Condición inactiva' in page.locator('#power-status').inner_text()
+        page.locator('summary', has_text='Condiciones legendarias').click()
+        page.locator('[data-condition="area"]').check()
+        assert 'Juramento de Hierro · Activo' in page.locator('#power-status').inner_text()
+        page.locator('[data-condition="guard"]').check()
+        assert not errors, errors
+        page.locator('#filter-rarity').select_option('único')
+        assert page.locator('#items .tile').count() >= 1
+        assert all('Único' in t.inner_text() for t in page.locator('#items .tile').all())
         page.locator('#level').fill('1')
         page.locator('#level').dispatch_event('change')
         page.locator('#scenario button').click()
@@ -96,7 +115,7 @@ with sync_playwright() as p:
         assert page.locator('#equip').is_disabled()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errors, errors
-        print(f'PASS {width}x{height}: generación, filtros, origen, engarce, inserción, retirada, combinación, XP, ingresos, fabricación, estrellas, encantamiento, reforja, desmantelamiento, nivel, sin desbordamiento ni errores JS')
+        print(f'PASS {width}x{height}: generación, filtros, origen, engarce, inserción, retirada, combinación, XP, ingresos, fabricación, estrellas, encantamiento, reforja, desmantelamiento, catálogo único, muestra, poder condicional, filtro, nivel, sin desbordamiento ni errores JS')
         page.close()
     print('Chromium', browser.version)
     browser.close()

@@ -55,3 +55,7 @@ Página independiente de pruebas en `loot-lab/`: escenario, generación de pieza
 ## 2026-12-02 — ARPG-007F (candidato)
 
 Economía aislada de Balance/Loot 2.0: oro, materiales, desmantelamiento, fabricación dirigida, estrellas, encantamiento y reforja reproducible. Taller visual y comparador de afijos efectivos. 66/66 pruebas y tres smoke offline. [Detalles](ARPG-007F.md). Motor original intacto.
+
+## 2026-12-02 — ARPG-007G1 (candidato)
+
+Catálogo original de 21 únicos, dos por clase y siete universales; asignación reproducible a legendarios/míticos, tirada por calidad, condiciones y presupuesto de poderes. Laboratorio visual con catálogo, búsqueda de muestra, filtro, inspector y comparador. 73/73 pruebas y tres smoke offline. [Detalles](ARPG-007G1.md). Sin cambios en motor ni módulos históricos.

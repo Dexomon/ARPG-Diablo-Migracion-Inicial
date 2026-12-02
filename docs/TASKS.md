@@ -96,3 +96,7 @@ Subentrega aislada antes de 007F sobre PR #10 integrado. Generación, equipo, in
 ## ARPG-007F — Economía y fabricación 2.0
 
 Implementación aislada para revisión sobre PR #11 integrado. Ingresos simulados, materiales, desmantelamiento, fabricación por ranura, estrellas, encantamiento y reforja; integrados al laboratorio visual. 66/66 pruebas, 168 ciclos de fabricación/desmantelamiento, tres recorridos Chromium offline. [Contrato y evidencia](ARPG-007F.md). ARPG-007 abierta, 001B pendiente y 002 bloqueada. Pendientes calibración temporal, recetas especiales, poderes, sets y Cubo.
+
+## ARPG-007G1 — Poderes legendarios y únicos
+
+Implementación aislada para revisión sobre PR #12 integrado. 21 únicos, asignación reproducible, presupuesto 100 puntos, condiciones explícitas, integración a laboratorio y composición con 007E/F. 73/73 pruebas, 40.000 objetos de informe, 420 equipos pareados y tres smoke offline. [Contrato y evidencia](ARPG-007G1.md). Sets y Cubo pendientes; ARPG-007 abierta, 001B pendiente y 002 bloqueada.
