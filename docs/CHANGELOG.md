@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-02 — ARPG-007A, matemáticas candidatas
+
+Se añadió el primer núcleo aislado con pruebas nativas de Node. Se documentaron la duración de campaña con redondeo, los límites de precisión y las decisiones de engarces para Loot 2.0. [Especificación y reproducción](BALANCE_V2_SPEC.md)
+
 ## 2026-12-01 — ARPG-ROADMAP, estrategia de transición
 
 Se documentaron doce áreas auditadas, la comparación matemática de Tormento, el laboratorio propuesto, el contexto de encuentro y la correspondencia de paneles para UI 2.0. El plan conserva las tareas existentes y organiza las nuevas por dependencia y criterio de aceptación. [Hoja de ruta](MASTER_ROADMAP.md)

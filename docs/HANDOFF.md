@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## ARPG-007A — Núcleo candidato en revisión
+
+Base `main` en `f364df0`, rama `feat/arpg-007a-balance-core`. El laboratorio ya puede consultar referencias, dificultad, presupuestos, Paragon y XP en Node. Las ocho pruebas de la [especificación](BALANCE_V2_SPEC.md) pasaron en v24.22.3. Próximo turno: revisar las curvas contra el comportamiento buscado y preparar fixtures comparativos de ARPG-007. Fase B local de ARPG-001 pendiente; ARPG-002 continúa bloqueada.
+
 ## ARPG-ROADMAP — Entrega de planificación
 
 Base `main` en `9224c8f`, rama de revisión `docs/arpg-roadmap`. La auditoría sigue el código efectivo y distingue evidencia estática, reproducciones de A/A2 y mediciones pendientes. El próximo turno prioriza las comprobaciones locales de ARPG-001. Revisar con el propietario los objetivos de ritmo antes de fijar parámetros v2. Las propuestas nuevas comienzan en ARPG-007. [Hoja de ruta](MASTER_ROADMAP.md) · [Backlog maestro](MASTER_BACKLOG.md)

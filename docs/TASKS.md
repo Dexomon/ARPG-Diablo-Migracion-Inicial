@@ -62,3 +62,9 @@ La secuencia estratégica y los trabajos propuestos desde ARPG-007 se mantienen 
 - **Prioridad y estado.** P2, propuesta. El juego siguió funcionando; el impacto visual queda pendiente de comparación.
 - **Reproducción.** Cargar r128, abrir el Refugio en 3D y observar la consola al construir la escena. `MT` y `P` pasan `flatShading` al material en `js/main.js` (664–665). Se repite `THREE.MeshLambertMaterial: 'flatShading' is not a property of this material.`
 - **Aceptación.** El aviso desaparece al crear y reconstruir la escena. Comparar las mismas geometrías, iluminación y cámara en GPU física antes y después. Registrar versión y capturas que permitan verificar la apariencia de las superficies.
+
+## ARPG-007A — Primer núcleo matemático de Balance 2.0
+
+- **Estado.** Implementación aislada para revisión como primera entrega de ARPG-007. El laboratorio comparativo completo sigue pendiente.
+- **Alcance.** Curvas candidatas de poder, dificultad, objetos, Paragon y experiencia. Pruebas matemáticas reproducibles en Node. Decisiones de Loot 2.0 registradas para desarrollo posterior.
+- **Evidencia.** Ocho pruebas aprobadas; 69 ascensos y 899,995283 minutos a tasa de referencia con los umbrales redondeados. [Especificación](BALANCE_V2_SPEC.md)
