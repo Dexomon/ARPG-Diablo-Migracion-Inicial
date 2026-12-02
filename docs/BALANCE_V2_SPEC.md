@@ -179,3 +179,7 @@ El [informe 007C2](ARPG-007C2.md) define el evaluador calibrado, las asignacione
 ## ARPG-007D — Generación de Loot 2.0
 
 [LOOT_V2_SPEC.md](LOOT_V2_SPEC.md) documenta el generador candidato, contexto, rarezas, calidad, iLvl, Smart Loot, afijos, engarces naturales y calibración de objetos generados. Se conserva el evaluador 007C2 y no se conecta al motor.
+
+## ARPG-007E — Presupuesto de gemas
+
+[ARPG-007E.md](ARPG-007E.md) documenta el taller aislado, aportaciones de gemas mediante fuentes separadas y 2520 escenarios pareados. No cambia las curvas ni los evaluadores previos. Los efectos legendarios condicionales son escenarios de laboratorio, no eventos reales.

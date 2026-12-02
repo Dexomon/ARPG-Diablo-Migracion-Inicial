@@ -77,3 +77,7 @@ Base PR #7 `24f0cbb`, main `59f2482` al iniciar; no integrar este borrador antes
 ## ARPG-007D — Entrega ChatGPT, 2026-12-01 (Argentina)
 
 Base main `2056861` con PR #8 integrado. Rama `feat/arpg-007d-loot-generator`. Nuevos loot.mjs, loot.test.mjs, loot-lab.mjs y LOOT_V2_SPEC.md. Snapshot de 13 archivos previos cotejado por SHA; Node 22.16.0, 42/42 pruebas, informes reproducibles. 20/420 configuraciones aleatorias dentro de bandas, 420/420 sobreviven el impacto estándar modelado; no recalibrar sin medir selección y gemas. Motor intacto. [Contrato y límites](LOOT_V2_SPEC.md). 007E debe distinguir validación de objeto de origen de modificaciones artesanales.
+
+## ARPG-007E — Entrega ChatGPT, 2026-12-01 (Argentina)
+
+Base main `abaa8812` con PR #9 integrado. Rama `feat/arpg-007e-gems-workshop`. Nuevos gems.mjs, gems.test.mjs, gems-lab.mjs y ARPG-007E.md. Node 22.16.0: 53/53 pruebas; 2520 escenarios pareados, control sin gemas reproduce las 420 configuraciones de 007D. Ofensivo completo 332/420 en bandas; efectos condicionales no son combate real. Motor intacto. No hay autoridad ni persistencia de transacciones aún. [Contrato y límites](ARPG-007E.md). Próximo: banco visual separado del juego y 007F.

@@ -43,3 +43,7 @@ Calibración aislada sobre PR #7: nuevos presupuestos de arma y armadura, asigna
 ## 2026-12-01 — ARPG-007D (candidato)
 
 Generador determinista de Loot 2.0 con catálogo de 17 bases, rarezas, calidades, afijos, Smart Loot, procedencia, engarces naturales y adaptador al evaluador calibrado. Laboratorio y diez pruebas nuevas; regresión 42/42. [Resultados](LOOT_V2_SPEC.md). Sin cambios en juego, arranque ni guardados.
+
+## 2026-12-01 — ARPG-007E (candidato)
+
+Taller aislado de engarces y gemas: catalizadores y vía de materiales, costes progresivos, inserción/retirada, combinación, XP legendaria, fuentes de poder, validación de estado e informe pareado. Regresión 53/53. [Detalles](ARPG-007E.md). Sin cambios en motor, arranque ni guardados.
