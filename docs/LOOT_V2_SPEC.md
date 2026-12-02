@@ -80,3 +80,7 @@ La [especificación 007E](ARPG-007E.md) amplía este contrato con un envoltorio 
 ## ARPG-007F — Economía y fabricación
 
 [ARPG-007F.md](ARPG-007F.md) añade ingresos, materiales, fabricación, desmantelamiento y mejoras con historial de operaciones reproducible, preservando objeto original y engarces. Costes y presupuestos candidatos; sin autoridad ni integración al juego.
+
+## ARPG-007G1 — Poderes legendarios y objetos únicos
+
+[ARPG-007G1.md](ARPG-007G1.md) amplía el generador por metadatos derivados versionados, con 21 identidades, tiradas por calidad y presupuesto de poder separado. Conserva origen, afijos, engarces e historial artesanal. Los efectos condicionales son escenarios de laboratorio; sets y Cubo quedan pendientes.

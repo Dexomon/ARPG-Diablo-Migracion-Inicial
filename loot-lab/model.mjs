@@ -3,14 +3,15 @@ import { lootContext, generateLoot } from '../js/balance-v2/loot.mjs';
 import { socketedItem, workshop, transact, gem } from '../js/balance-v2/gems.mjs';
 import { simulateRotation } from '../js/balance-v2/calibration.mjs';
 import { enemy, defense } from '../js/balance-v2/encounters.mjs';
-import { createEconomy, forget, economyTransact, economyQuote, evaluateEconomicCharacter, materialize, historyFor } from '../js/balance-v2/economy.mjs';
+import { createEconomy, forget, economyTransact, economyQuote, materialize, historyFor } from '../js/balance-v2/economy.mjs';
+import { powerConditions, evaluatePoweredCharacter, findUnique } from '../js/balance-v2/powers.mjs';
 export const classes = Object.freeze(Object.keys(mainAttribute));
 export const slots = Object.freeze(['arma','casco','pecho','guantes','botas','anillo','amuleto']);
 export const difficulties = Object.freeze(['Normal','Difícil','Experto','Maestro',...Array.from({length:20},(_,i)=>'Tormento '+(i+1))]);
 export const capacity = 120;
 const check = (ok,msg) => {if(!ok)throw new RangeError(msg);};
 const integer = (n,min,max) => Number.isSafeInteger(n)&&n>=min&&n<=max;
-const flags = ['afterDodge','area','summon','alternating'];
+const flags = powerConditions;
 const seal = s => Object.freeze({...s,config:Object.freeze(s.config),equipped:Object.freeze(s.equipped),conditions:Object.freeze(s.conditions)});
 export function createLab(){
   return seal({config:{cls:'guerrero',level:70,difficultyIndex:13,seed:20261201,source:'normal'},conditions:{},equipped:[],ordinal:0,serial:0,
@@ -18,7 +19,7 @@ export function createLab(){
 }
 const character = (s,equipment) => ({cls:s.config.cls,level:s.config.level,equipment});
 const equippedItems = s => s.equipped.map(id=>s.shop.items.find(i=>i.original.id===id));
-function evaluated(s,equipment=equippedItems(s)){return evaluateEconomicCharacter(character(s,equipment),s.economy,s.conditions);}
+function evaluated(s,equipment=equippedItems(s)){return evaluatePoweredCharacter(character(s,equipment),s.economy,s.conditions);}
 export function configure(s,config){
   const c={...s.config,...config};
   check(classes.includes(c.cls)&&integer(c.level,1,70)&&integer(c.difficultyIndex,0,23)&&integer(c.seed,0,0xffffffff),'Configuración inválida');
@@ -55,7 +56,7 @@ function metrics(s,equipment){
   const defend=type=>defense({level:s.config.level,[type]:target.damage,armor:e.armor,resistance:e.resistance,reduction:e.reduction,block:e.block,dodge:e.dodge,health:e.health});
   const physical=defend('physical'),elemental=defend('elemental');
   const ttk=type=>dps>0?enemy(s.config.level,s.config.difficultyIndex,type).health/dps:null;
-  return {dps,health:e.health,physicalEhp:physical.effectiveHealth,elementalEhp:elemental.effectiveHealth,physicalHit:physical.normalLoss,elementalHit:elemental.normalLoss,normal:ttk('normal'),elite:ttk('élite'),boss:ttk('jefe'),effective:e,breakdown:result.stats.breakdown,legendaryCount:result.legendaryCount};
+  return {dps,health:e.health,physicalEhp:physical.effectiveHealth,elementalEhp:elemental.effectiveHealth,physicalHit:physical.normalLoss,elementalHit:elemental.normalLoss,normal:ttk('normal'),elite:ttk('élite'),boss:ttk('jefe'),effective:e,breakdown:result.stats.breakdown,legendaryCount:result.legendaryCount,powers:result.powers};
 }
 export const stats = s=>metrics(s,equippedItems(s));
 export const compare = (s,id)=>({before:stats(s),after:metrics(s,replacement(s,id))});
@@ -65,4 +66,10 @@ export const quoteEconomy = (s,cmd)=>economyQuote(s.economy,s.shop,cmd,context(s
 export function trade(s,cmd){
   const id='lab-econ/'+s.serial, r=economyTransact({shop:s.shop,economy:s.economy,equipped:s.equipped,context:context(s.config),capacity}, {...cmd,id,claimId:id,seed:(s.config.seed^Math.imul(s.serial+1,0x9e3779b9))>>>0});
   const next=seal({...s,shop:r.shop,economy:r.economy,serial:s.serial+1});evaluated(next);return {...r,state:next};
+}
+
+export function sampleUnique(s,uniqueId){
+  check(s.shop.items.length<capacity,'Inventario lleno');
+  const {item,draws}=findUnique(context(s.config),s.config.seed,s.ordinal,uniqueId);
+  return seal({...s,ordinal:s.ordinal+draws,shop:workshop({...s.shop,items:[...s.shop.items,socketedItem(item)]})});
 }
