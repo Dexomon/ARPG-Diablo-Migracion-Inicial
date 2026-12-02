@@ -75,3 +75,9 @@ Auditoría integral reproducible de las siete clases, 294 builds optimizadas loc
 ## 2026-12-02 — ARPG-007I1 (integración opt-in)
 
 Inicio de integración de Loot 2.0 al juego: modo separado, clave de guardado independiente, bajas y fisuras con premios canónicos, taller y vista previa del equipo integrado. Control clásico permanece por defecto; no cambia daño ni curvas del motor. [Contrato](ARPG-007I1.md).
+
+### ARPG-008A — Presentación 3D (en revisión)
+
+- 3D como presentación normal; diagnóstico 2D explícito y recuperación de errores sin fallback automático.
+- Navegación del aventurero, menús secundarios agrupados, transiciones por destino, primera paleta 3D y mejoras de portales.
+- 114 pruebas Node aprobadas; smoke WebGL pendiente (Chromium ausente). [Contrato y revisión](ARPG-008A.md).

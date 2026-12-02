@@ -254,7 +254,7 @@ function draw(){cx.fillStyle='#14141c';cx.fillRect(0,0,W,H);cx.strokeStyle='#222
  cx.fillStyle='#450a0a';cx.fillRect(8,8,140,8);cx.fillStyle='#22c55e';cx.fillRect(8,8,140*Math.max(0,C.hp/C.max),8);
  cx.fillStyle='#fff';cx.fillText(`${F(Math.max(0,C.hp))}/${F(C.max)} · bajas ${C.kills}`,8,42);
  const b=E.find(e=>e.boss&&!e.dead);if(b){cx.fillStyle='#450a0a';cx.fillRect(160,8,192,8);cx.fillStyle='#a855f7';cx.fillRect(160,8,192*Math.max(0,b.hp/b.max),8);cx.fillStyle='#fff';cx.fillText(b.name+' · '+F(Math.max(0,b.hp)),160,30)}}
-function loop(now){if(!C||!C.on){LP=0;return}const dt=Math.min(.05,(now-last)/1000);last=now;if(!PAUSE)step(dt);if(C.on)SK[S.cls].forEach((k,i)=>{const b=$('sk'+i);if(b){b.textContent=S.level<UNLK[i]?'🔒 Nv '+UNLK[i]:k.n+' ('+COST[S.cls][i]+')'+(C.cd[i]>0?' '+C.cd[i].toFixed(1)+'s':'');b.disabled=C.cd[i]>0||S.level<UNLK[i]}});draw();drawZ();if(Q&&Q.hud)Q.hud();if(C.on)requestAnimationFrame(loop);else LP=0}
+function loop(now){if(!C||!C.on){LP=0;return}if(!window.__arpgSafe2D&&!R3){last=now;requestAnimationFrame(loop);return}const dt=Math.min(.05,(now-last)/1000);last=now;if(!PAUSE)step(dt);if(C.on)SK[S.cls].forEach((k,i)=>{const b=$('sk'+i);if(b){b.textContent=S.level<UNLK[i]?'🔒 Nv '+UNLK[i]:k.n+' ('+COST[S.cls][i]+')'+(C.cd[i]>0?' '+C.cd[i].toFixed(1)+'s':'');b.disabled=C.cd[i]>0||S.level<UNLK[i]}});draw();if(!window.__arpgSafe2D&&R3&&['warming','timeout'].includes(window.__arpgThreeState))window.__arpgSetRendererState('ready');drawZ();if(Q&&Q.hud)Q.hud();if(C.on)requestAnimationFrame(loop);else LP=0}
 const setT=e=>{const r=cv.getBoundingClientRect();if(C){const u=(e.clientX-r.left)*W/r.width-W/2,v=(e.clientY-r.top)*H/r.height-H/2,p=u/IA,q=v/IB;C.tgt=[C.x+(p+q)/2,C.y+(q-p)/2]}};
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cv.dn=1;setT(e)};cv.onpointermove=e=>{if(cv.dn)setT(e)};cv.onpointerup=cv.onpointercancel=()=>{cv.dn=0;if(C)C.tgt=null};
 window.addEventListener('keydown',e=>{const k=e.key.length>1?e.key:e.key.toLowerCase();K[mv(k)]=1;if(C&&C.on){const si=[KB.s1,KB.s2,KB.s3,KB.s4,KB.s5,KB.s6].indexOf(k);if(si>=0)cast(si);if(k.startsWith('Arrow'))e.preventDefault()}});
@@ -733,13 +733,13 @@ function sync3(){const t=performance.now()/1000;CAM.position.set(C.x+368,300,C.y
  sy(AL,AMp,a=>{const g=a.pet?petModel(a):mkPl({templ:'guerrero',arq:'cazador',hech:'arcanista'}[S.comp]);if(!a.pet)g.scale.setScalar(.9);return g},(m,a)=>{m.position.set(a.x,0,a.y);m.rotation.y=-Math.atan2(C.y-a.y,C.x-a.x)});
  for(const c of CH)if(c.m)c.m.userData.lid.position.y=c.o?15:9;animate3();R3.render(SC,CAM)}
 // Dibujo: 3D debajo; encima el 2D transparente con rings, HUD, minimapa, textos y barras de vida
-const draw2=draw;draw=function(){if(!R3){draw2();return}sync3();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);
+const draw2=draw;draw=function(){if(!R3){if(window.__arpgSafe2D)draw2();return}sync3();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);
  const bb0=bb,do0=drawOb,B0=Q&&Q.bio;bb=()=>{};drawOb=()=>{};if(Q)Q.bio={bg:'rgba(0,0,0,0)',gr:'rgba(0,0,0,0)',ob:['#000','#000']};
  try{draw2()}finally{bb=bb0;drawOb=do0;if(Q)Q.bio=B0}
  for(const e of E){if(e.dead)continue;const[p,q]=pr(e.x,e.y);if(p<-20||p>W+20||q<-20||q>H+60)continue;const hh=e.r*3+14;cx.fillStyle='#450a0a';cx.fillRect(p-e.r,q-hh,e.r*2,3);cx.fillStyle='#ef4444';cx.fillRect(p-e.r,q-hh,e.r*2*Math.max(0,e.hp/e.max),3);if(e.afx){cx.fillStyle='#fbbf24';cx.font='10px sans-serif';cx.fillText(e.afx,p-14,q-hh-4)}}};
 const lz3=loadZone;loadZone=function(z,f){lz3(z,f);rebuild3()};
 const rq3=runQ;runQ=function(o){if(!o.zone){DR=[];NP=[];CH=[]}rq3(o);if(!o.zone)rebuild3()};
-const s3=document.createElement('script');s3.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s3.onload=()=>{try{init3();rebuild3()}catch(e){R3=null}};if(localStorage.getItem('arpg-no3d')!=='1')document.head.append(s3);
+const s3=document.createElement('script');s3.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s3.onload=()=>{try{init3();rebuild3();window.__arpgSetRendererState(R3?'warming':'error')}catch(e){R3=null;window.__arpgSetRendererState('error')}};s3.onerror=()=>window.__arpgSetRendererState('error');if(!window.__arpgSafe2D)document.head.append(s3);
 /* ============ v8: ÍTEMS ÚNICOS Y CORRUPCIÓN ============ */
 const UNQ=[   // [nombre, ranura, tipo de arma, [stat único, valor], descripción]
  ['Hoja del Rey Esqueleto','arma','mandoble',['hit5',1],'Cada 5 golpes lanzas una onda de huesos (150% de daño).'],
@@ -1409,17 +1409,15 @@ const d16=draw;draw=function(){d16();if(!C)return;const dot=(x,y,c,r,z)=>{const[
 $('tree').addEventListener('scroll',()=>{S._ts=1});
 applyBar();
 /* ============ v22: ARRANQUE SEGURO, 3D OPCIONAL, RENDIMIENTO EN CELULAR, C\u00c1MARA DEL \u00c1RBOL, DESMANTELAR TODO ============ */
-const COARSE=matchMedia('(pointer:coarse)').matches,NO3D=localStorage.getItem('arpg-no3d')==='1';
+const COARSE=matchMedia('(pointer:coarse)').matches;
 if(!localStorage.getItem('arpg-opt')&&COARSE){OPT.q=1;OPT.perf='lite'}
 // ---- Rendimiento: ligero (celular) reduce obst\u00e1culos, campamentos y decorado ----
 var PERF={ob:900,camps:1,dec:900};function applyPerf(){const lite=OPT.perf==='lite'||(OPT.perf===undefined&&COARSE);PERF.ob=lite?350:900;PERF.camps=lite?.5:1;PERF.dec=lite?200:900}
 applyPerf();
 const oh3=optsHTML;optsHTML=function(){const s2=(id,vals,cur)=>`<select data-o='${id}' style='width:auto'>${vals.map(([v,t])=>`<option value='${v}' ${String(cur)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;
- return oh3().replace('<label>Teclas',`<label>Rendimiento ${s2('perf',[['norm','Normal (PC)'],['lite','Ligero (celular)']],OPT.perf||(COARSE?'lite':'norm'))} <span class='m'>(afecta a los mapas nuevos)</span></label><label><button class='ib s sm' data-a='g3d'>\ud83d\udda5 Gr\u00e1ficos: ${NO3D?'2D (modo seguro)':'3D'} \u2014 cambiar</button></label><label>Teclas`)};
+ return oh3().replace('<label>Teclas',`<label>Rendimiento ${s2('perf',[['norm','Normal (PC)'],['lite','Ligero (celular)']],OPT.perf||(COARSE?'lite':'norm'))} <span class='m'>(afecta a los mapas nuevos)</span></label><label>Teclas`)};
 ov.addEventListener('change',e=>{if(e.target.dataset.o==='perf')applyPerf()});
-ACT.g3d=()=>{try{localStorage.setItem('arpg-no3d',NO3D?'0':'1')}catch(e){}NOSAVE=0;location.reload()};
-const m6=menu;menu=function(k){m6(k);if(k==='main'){const b=ov.querySelector('.bx');if(b)b.insertAdjacentHTML('beforeend',`<button class='s' data-a='g3d'>\ud83d\udda5 Gr\u00e1ficos: ${NO3D?'2D (modo seguro)':'3D'} \u2014 tocar para cambiar</button>`)}};
-cv3.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;msg('Se perdi\u00f3 el 3D: pasando a 2D')});   // si el celular pierde el contexto WebGL, sigue en 2D
+cv3.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;window.__arpgSetRendererState('error')});
 // ---- C\u00e1mara del \u00e1rbol: arrastrar para moverse, rueda/pellizco/botones para alejar y acercar ----
 $('tree').insertAdjacentHTML('beforebegin',"<div id='tzb' style='margin:4px 0'><button class='sm s' onclick='treeZoom(1.3)'>\u2796 Alejar</button><button class='sm s' onclick='treeZoom(.77)'>\u2795 Acercar</button><button class='sm s' onclick='treeZoom(0)'>\u27f2 Centrar</button><span class='m'> Arrastra para moverte</span></div>");
 function treeView(){const sv=$('tree').firstChild;if(sv&&sv.setAttribute){TV.r=($('tree').clientHeight||420)/($('tree').clientWidth||380);sv.setAttribute('viewBox',`${TV.cx-TV.w/2} ${TV.cy-TV.w*TV.r/2} ${TV.w} ${TV.w*TV.r}`)}}
@@ -1438,9 +1436,9 @@ const m7=menu;menu=function(k){if(k==='conf'){PAUSE=C&&C.on?1:0;ov.style.display
 ACT.disall=()=>{const n=S.inv.length;sellBulk(5);menu();msg('Desmantelados '+n+' \u00edtems.')};
 const rv2=renderInv;renderInv=function(){rv2();$('inv').insertAdjacentHTML('afterbegin',"<button class='sm' onclick=\"menu('conf')\" style='background:#7f1d1d;color:#fff'>\ud83d\uddd1 Desmantelar TODO</button>")};
 // ---- Red de seguridad: un error en el 3D o en un fotograma ya no deja la pantalla negra; pasa a 2D y sigue ----
-const rb7=rebuild3;rebuild3=function(){try{rb7()}catch(e){ERR.push('3D: '+e.message);R3=null}};
-const sy5=sync3;sync3=function(){try{sy5()}catch(e){ERR.push('3D: '+e.message);R3=null}};
-const dsf=draw;draw=function(){try{dsf()}catch(e){ERR.push('draw: '+e.message);if(R3)R3=null}};
+const rb7=rebuild3;rebuild3=function(){try{rb7()}catch(e){ERR.push('3D: '+e.message);R3=null;window.__arpgSetRendererState('error')}};
+const sy5=sync3;sync3=function(){try{sy5()}catch(e){ERR.push('3D: '+e.message);R3=null;window.__arpgSetRendererState('error')}};
+const dsf=draw;draw=function(){try{dsf()}catch(e){ERR.push('draw: '+e.message);if(R3){R3=null;window.__arpgSetRendererState('error')}}};
 const stf=step;step=function(dt){try{stf(dt)}catch(e){ERR.push('step: '+e.message)}};
 treeView();
 /* ============ v23: JEFES POR FASES, ESCUDOS, INVOCADORES, L\u00cdDERES, BESTIARIO, HARDCORE Y M\u00c1S LOGROS ============ */
