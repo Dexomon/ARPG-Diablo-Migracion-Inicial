@@ -84,3 +84,7 @@ Implementación aislada para revisión, dependiente de integrar PR #7. 32/32 pru
 ## ARPG-007D — Generador de objetos de Loot 2.0
 
 Implementación aislada para revisión sobre PR #8 integrado. 42/42 pruebas (32 anteriores, 10 nuevas), 200.000 objetos en informe de frecuencias y 420 configuraciones equipadas. [Especificación](LOOT_V2_SPEC.md). No hay entrega persistente de recompensas ni poderes, sets o artesanía. ARPG-007 continúa abierta, 001B pendiente y 002 bloqueada. Siguiente propuesta: 007E, engarces y gemas.
+
+## ARPG-007E — Engarces adicionales, catalizadores y gemas
+
+Implementación aislada para revisión sobre PR #9 integrado. Taller puro, seis gemas ordinarias y seis legendarias, validación y simulación pareada. 53/53 pruebas (42 anteriores, 11 nuevas), 2520 escenarios. [Contrato, resultados y límites](ARPG-007E.md). ARPG-007 continúa abierta, 001B pendiente y 002 bloqueada. Siguiente propuesta: banco visual aislado y 007F economía.

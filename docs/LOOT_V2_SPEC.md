@@ -72,3 +72,7 @@ node tools/balance-v2/loot-lab.mjs summary > summary.json
 ```
 
 SHA-256: frequencies 8b0cd1c98566d77e4c0ae2dc64ebee47db29b1cdb563483b21262254ba17f6ec; loadouts d19c1de7a1cff145ba899471668c8f911865c89304cffac6c82bee9345bcaf88; summary f3ed76457f4a8329bce25d4b08137613af11619796cde4f995d025d42957b046. Las pruebas de juego y de autoridad persistente quedan pendientes. Siguiente 007E: conservar procedencia y admitir modificaciones verificables de engarces, gemas y presupuesto de poder, sin integrar al motor.
+
+## ARPG-007E — Taller, engarces y gemas
+
+La [especificación 007E](ARPG-007E.md) amplía este contrato con un envoltorio versionado que conserva el objeto de origen, operaciones puras, costes y seis gemas ordinarias y seis legendarias. Los engarces naturales de 007D siguen intactos; el máximo final es tres por pieza compatible. Se registra el presupuesto de gemas por separado y la calibración pareada, sin integración al motor.
