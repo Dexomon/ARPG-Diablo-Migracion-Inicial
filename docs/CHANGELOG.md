@@ -81,3 +81,9 @@ Inicio de integración de Loot 2.0 al juego: modo separado, clave de guardado in
 - 3D como presentación normal; diagnóstico 2D explícito y recuperación de errores sin fallback automático.
 - Navegación del aventurero, menús secundarios agrupados, transiciones por destino, primera paleta 3D y mejoras de portales.
 - 114 pruebas Node aprobadas; smoke WebGL pendiente (Chromium ausente). [Contrato y revisión](ARPG-008A.md).
+
+### ARPG-008B1 — Controles y lectura de combate (en revisión)
+
+- Recarga de esquiva visible y acción directa independiente del remapeo, pose visual corta, guardas de acción y limpieza de entradas.
+- Objetivo válido y avisos de áreas dañinas derivados del estado real del motor.
+- 125 pruebas Node aprobadas; smoke WebGL pendiente (Chromium ausente). [Detalles](ARPG-008B1.md).
