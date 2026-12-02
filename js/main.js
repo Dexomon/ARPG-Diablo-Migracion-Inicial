@@ -340,7 +340,7 @@ function renderInv(){const f=S.fr||0,sl=S.fs||'';
   return card(it,`<div class='m'>${g==null?'No equipable por tu clase':`DPS ${g>=0?'▲':'▼'} ${Math.abs(g).toFixed(1)}%`} · vale ${F(worth(it))} oro</div><button onclick='equip(${i})'>Equipar</button><button class='s' onclick='stashIn(${i})'>Alijo</button><button class='s' onclick='openCraft(${i})'>🔨</button><button class='s' onclick='openCmp(${i})'>⇄</button>${it.pw&&!it.uq&&PWID[it.pw]?`<button class='s' onclick='cube(${i})'>Cubo</button>`:''}${(it.ns||0)>(it.sk||[]).length?`<button class='s' onclick='sock(${i})'>💎</button>`:''}<button class='s' onclick='sell(${i})'>Vender</button><button class='s' onclick='reforge(${i})'>Reforjar (${5*(it.r+1)} mat.)</button><button class='s' onclick='corrupt(${i})'>Corromper (${10*(it.r+1)} mat.)</button>`)}).join('')||`<div class='m'>Sin ítems con ese filtro.</div>`;
  $('inv').innerHTML=h}
 // Guardado en el navegador
-const KEY='arpg-fase5';let NOSAVE=0,wp=0;
+const KEY=window.__arpgSaveKey||'arpg-fase5';let NOSAVE=0,wp=0;
 function save(){if(NOSAVE)return;try{localStorage.setItem(KEY,JSON.stringify({S,u:{il:$('ilvl').value,dif:$('dif').value,src:$('src').value}},(k,v)=>v instanceof Set?[...v]:v))}catch(e){$('sv').textContent='Guardado no disponible en este navegador.'}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return;Object.assign(S,d.S);S.tr=new Set(d.S.tr);S.sel=null;$('cls').value=S.cls;$('lv').value=Math.min(S.level,70);$('ilvl').value=d.u.il;$('dif').value=d.u.dif;$('src').value=d.u.src}catch(e){}}
 function wipe(){if(!wp){wp=1;msg('Pulsa otra vez para borrar tu partida.');setTimeout(()=>wp=0,3000);return}NOSAVE=1;try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
@@ -1465,8 +1465,8 @@ const r9=render;render=function(){r9();const rows=Object.keys(NAMEV).map(k=>{con
 // ---- Modo Hardcore (muerte permanente, +50% EXP) ----
 const m8=menu;menu=function(k){if(k==='dead'&&S.hc){PAUSE=1;ov.style.display='block';ov.innerHTML=`<div class='bx'><h2>\u2620 Fin de la partida Hardcore</h2><p>Tu personaje ha muerto para siempre. Nivel ${S.level}${S.par?' + Paragon '+S.par:''}, ${S.st.k} bajas.</p><button data-a='hcend'>Empezar una partida nueva</button></div>`;return}m8(k);if(k==='main'){const b=ov.querySelector('.bx');if(b)b.insertAdjacentHTML('afterbegin',`<label style='display:block;margin:6px 0'><input type='checkbox' id='hcb'> Modo Hardcore para la partida nueva (muerte permanente, +50% EXP)</label>`)}};
 ACT.hcend=()=>{NOSAVE=1;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
-const nw0=ACT.new;ACT.new=c=>{try{localStorage.setItem('arpg-hc',$('hcb')&&$('hcb').checked?'1':'0')}catch(e){}nw0(c)};
-const nc0=newc;newc=function(){nc0();try{const h=localStorage.getItem('arpg-hc');if(h!==null){S.hc=+h;localStorage.removeItem('arpg-hc')}}catch(e){}};
+const nw0=ACT.new;ACT.new=c=>{try{localStorage.setItem((window.__arpgLoot2Mode?'arpg-hc-loot2':'arpg-hc'),$('hcb')&&$('hcb').checked?'1':'0')}catch(e){}nw0(c)};
+const nc0=newc;newc=function(){nc0();try{const h=localStorage.getItem((window.__arpgLoot2Mode?'arpg-hc-loot2':'arpg-hc'));if(h!==null){S.hc=+h;localStorage.removeItem((window.__arpgLoot2Mode?'arpg-hc-loot2':'arpg-hc'))}}catch(e){}};
 // ---- M\u00e1s logros (ahora 30) ----
 ACH.push(['k50k','Genocida: 50 000 bajas',()=>S.st.k>=50000,50000],['l50','Nivel 50',()=>S.level>=50,5000],['par100','Paragon 100',()=>S.par>=100,20000],['gr10','Fisura Extrema tier 10',()=>S.grMax>10,10000],['gr25','Fisura Extrema tier 25',()=>S.grMax>25,30000],
  ['i100','Coleccionista: 100 \u00edtems hallados',()=>S.st.i>=100,500],['i1k','Acaparador: 1000 \u00edtems hallados',()=>S.st.i>=1000,5000],['gem8','Joyero: gema nivel 8',()=>Object.keys(S.gm).some(k=>+k.split(':')[1]>=8&&S.gm[k]>0),10000],['pet','Mascota adoptada',()=>!!S.pet,500],['comp','Compa\u00f1ero contratado',()=>!!S.comp,2000],
@@ -2049,8 +2049,8 @@ function ccShow(){ov.style.display='block';ov.innerHTML=ccHtml()}
 const nw40=ACT.new;ACT.new=function(c){CCX={cls:c,cloth:CCP.cloth[0],hair:CCP.hair[2],skin:CCP.skin[0],pts:{str:0,dex:0,int:0,vit:0},hc:!!($('hcb')&&$('hcb').checked)};const m=CFG.classes[c].main;CCX.pts[m]=0;ccShow()};
 ACT.ccc=i=>{if(!CCX)return;CCX.cloth=CCP.cloth[+i];ccShow()};ACT.cch=i=>{if(!CCX)return;CCX.hair=CCP.hair[+i];ccShow()};ACT.ccs=i=>{if(!CCX)return;CCX.skin=CCP.skin[+i];ccShow()};
 ACT.ccp=p=>{if(!CCX)return;const k=p.slice(0,-1),d=p.slice(-1)==='+'?1:-1;if(d>0&&ccLeft()<=0)return;if(d<0&&CCX.pts[k]<=0)return;CCX.pts[k]+=d;ccShow()};
-ACT.ccgo=()=>{try{localStorage.setItem('arpg-cc',JSON.stringify({cloth:CCX.cloth,hair:CCX.hair,skin:CCX.skin,pts:CCX.pts}))}catch(e){}nw40(CCX.cls)};
-const nc41=newc;newc=function(){nc41();try{const cc=localStorage.getItem('arpg-cc');if(cc){S.cc=JSON.parse(cc);localStorage.removeItem('arpg-cc')}}catch(e){}};
+ACT.ccgo=()=>{try{localStorage.setItem((window.__arpgLoot2Mode?'arpg-cc-loot2':'arpg-cc'),JSON.stringify({cloth:CCX.cloth,hair:CCX.hair,skin:CCX.skin,pts:CCX.pts}))}catch(e){}nw40(CCX.cls)};
+const nc41=newc;newc=function(){nc41();try{const cc=localStorage.getItem((window.__arpgLoot2Mode?'arpg-cc-loot2':'arpg-cc'));if(cc){S.cc=JSON.parse(cc);localStorage.removeItem((window.__arpgLoot2Mode?'arpg-cc-loot2':'arpg-cc'))}}catch(e){}};
 // aplicar los colores al modelo 3D del jugador (se puede cambiar luego en el C\u00f3dice \u2192 Apariencia)
 function recolorPl(){const g=PL&&PL.g;if(!g||!S.cc||typeof g.traverse!=='function')return;const key=S.cls+'|'+S.cc.cloth+'|'+S.cc.hair+'|'+S.cc.skin;if(PL.ck===key&&PL.rcg===g)return;PL.ck=key;PL.rcg=g;const d=CDEF[S.cls]||{c:[],h:[]},hx=c=>parseInt(c.slice(1),16),cl=new THREE.Color(S.cc.cloth),cl2=new THREE.Color(S.cc.cloth).multiplyScalar(.72),hr=new THREE.Color(S.cc.hair),sk=new THREE.Color(S.cc.skin);
  g.traverse(m=>{if(!m.isMesh||!m.material||!m.material.color)return;const h=m.material.color.getHex();let c=null;if(h===hx('#fcd9b6')||h===hx('#d9a679'))c=sk;else if(d.c.some((q,i)=>hx(q)===h))c=d.c.findIndex(q=>hx(q)===h)===0?cl:cl2;else if(d.h.some(q=>hx(q)===h))c=hr;if(c){m.material=m.material.clone();m.material.color.copy(c)}})}

@@ -105,3 +105,7 @@ Base main `4465a5e`, PR #14 integrado. Rama `feat/arpg-007g3-cube`. Nuevo cube.m
 ## ARPG-007H — Auditoría integral
 
 Base main `7aa5c5a39f2311efc21b8b7fa89dc0579ccc7406`, PR #15 integrado; rama `feat/arpg-007h-integrated-audit`. Nuevo audit.mjs, integrated-audit.mjs, audit.test.mjs y [ARPG-007H.md](ARPG-007H.md). 98/98 Node v24.22.3; 294 builds optimizadas, 56 dirigidas, 70 campaña y 49 escenarios económicos. Control G3 0,50 en paridad; candidato 0,55 para nivel 70 mejora ajuste y comprobación, perjudica perfil ofensivo y no se aplica a campaña ni al juego. Reserva máxima 100, 261 fisuras de XP hipotéticas para tres legendarias a R100; progresión jugable no medida. Motor y laboratorio visual intactos, sin nuevo smoke de navegador. Candidato no activo; preservar contratos y revisar tiempos de juego reales, adquisición y autoridad antes de integrar. ARPG-007 continúa abierta.
+
+## ARPG-007I1 — Inicio de integración jugable
+
+Base main `2e1122705064cfdd6dad06dd6d52ddda025afcd8` (PR #16 integrado); rama `feat/arpg-007i1-live-loot`. Nuevos módulos `js/game-v2/`, pruebas `tests/game-v2/` y [contrato y uso](ARPG-007I1.md). Perfil explícito `?loot2=1`, clave independiente, enganche final de bajas/fisuras y taller con progreso persistente, sin sustituir combate ni monedas clásicos. No sumar estadísticas 2.0 a las antiguas; preview únicamente. Siguiente 007I2: Codex/revisión independiente y pruebas físicas, contrato de combate/encuentros y medición de eventos. Preservar `legacy/`; ARPG-007 sigue abierta.

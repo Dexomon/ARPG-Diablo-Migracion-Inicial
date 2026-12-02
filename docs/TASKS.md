@@ -112,3 +112,7 @@ Implementación aislada para revisión sobre PR #14 integrado: extracción de 21
 ## ARPG-007H — Auditoría integral de Balance/Loot 2.0
 
 Implementación aislada para revisión sobre PR #15 integrado: 294 builds optimizadas locales y 56 dirigidas, 70 controles de campaña y 49 escenarios de economía. 98/98 pruebas, 350 filas validadas; propuesta de ancla 0,55 sólo nivel 70 (255 → 270/294 dentro de bandas, sin variar defensa). [Informe, método, discrepancias y reproducción](ARPG-007H.md). ARPG-007 abierta, ARPG-001B pendiente, ARPG-002 bloqueada. Próxima propuesta: plan de integración gradual y contraste jugable con telemetría; no modificar motor sin autorización.
+
+## ARPG-007I1 — Integración jugable inicial de Loot 2.0
+
+Perfil experimental separado y opt-in, recompensas reales de bajas regulares y fisuras ganadas, mochila/monedas/taller 2.0 persistentes, previsualización Balance 2.0. [Contrato, uso, pruebas y pendientes](ARPG-007I1.md). El combate, EXP, pasivas y economía clásicos no se sustituyen. ARPG-007I2 propuesto: revisar en navegador real y conectar estadística/encuentros sin doble escalado; ARPG-007 abierta.
