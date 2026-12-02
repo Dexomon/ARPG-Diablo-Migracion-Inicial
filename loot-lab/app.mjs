@@ -1,12 +1,13 @@
-import { classes, slots, difficulties, capacity, createLab, configure, generate, itemById, equip, unequip, fillEmpty, discard, setConditions, grantGem, craft, stats, compare } from './model.mjs';
+import { classes, slots, difficulties, capacity, createLab, configure, generate, itemById, equip, unequip, fillEmpty, discard, setConditions, grantGem, craft, stats, compare, improved, quoteEconomy, trade } from './model.mjs';
 import { ordinary, legendary, socketQuote, gemEffect, rankCost } from '../js/balance-v2/gems.mjs';
+import { compatibleAffixes } from '../js/balance-v2/calibration.mjs';
 const $=id=>document.getElementById(id), fmt=n=>n===null?'—':n.toLocaleString('es-AR',{maximumFractionDigits:2}), cap=s=>s[0].toUpperCase()+s.slice(1);
 const labels={str:'Fuerza',dex:'Destreza',int:'Inteligencia',vit:'Vitalidad',additive:'Daño aditivo',skillDamage:'Daño de habilidad',critChance:'Prob. crítica',critExtra:'Daño crítico adicional',attacksPerSecond:'Ataques/s',armor:'Armadura',resistance:'Resistencia',health:'Vida',healthPct:'Vida porcentual',resourceGeneration:'Generación de recurso',resourceCost:'Reducción de coste',cooldown:'Reducción de enfriamiento',reduction:'Reducción general',block:'Bloqueo',dodge:'Esquiva',physicalMitigation:'Mitigación física',elementalMitigation:'Mitigación elemental',healPerProc:'Vida por activación',weapon:'Daño por impacto',flat:'Daño plano',dodgeRating:'Índice de esquiva'};
 const fractional=new Set(['additive','skillDamage','critChance','critExtra','healthPct','resourceGeneration','resourceCost','cooldown','reduction','block','dodge','physicalMitigation','elementalMitigation','healPerProc']);
 const value=(k,v)=>fmt(fractional.has(k)?v*100:v)+(fractional.has(k)?'%':'');
 const names={rubi:'Rubí',zafiro:'Zafiro',esmeralda:'Esmeralda',topacio:'Topacio',amatista:'Amatista',diamante:'Diamante',coloso:'Corazón del Coloso',depredador:'Eco del Depredador',abismo:'Lágrima del Abismo',invocador:'Sello del Invocador',corona:'Corona de Cenizas',pulso:'Pulso Eterno'};
 const colors={'común':'#b5afb6','poco común':'#79b7fb','épico':'#c09bea','legendario':'#efb467','mítico':'#fa929e','primordial':'#80d9df'};
-const money={gold:'oro',dust:'polvo',weapon:'forja',armor:'protección',jewelry:'arcano',universal:'universal'};
+const money={gold:'oro',dust:'polvo',metal:'metal',essence:'esencia',shards:'fragmentos',weapon:'forja',armor:'protección',jewelry:'arcano',universal:'universal'};
 const gemName=g=>names[g.type]+' · R'+g.rank+(g.kind==='legendary'&&g.rank<100?' ('+g.xp+'/'+rankCost(g.rank)+' XP)':'');
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 function options(node,entries,placeholder){const selected=node.value;node.replaceChildren();if(placeholder!==undefined)node.add(new Option(placeholder,''));for(const [v,t] of entries)node.add(new Option(t,v));if([...node.options].some(o=>o.value===selected))node.value=selected;}
@@ -24,16 +25,37 @@ function renderStats(){const m=stats(state);$('stats').replaceChildren();for(con
 }
 function renderItems(){const list=state.shop.items.filter(i=>{const o=i.original,r=$('filter-rarity').value;return (!$('filter-slot').value||o.slot===$('filter-slot').value)&&(!r||(['ancestral','primordial'].includes(r)?o.quality===r:o.rarity===r));}).sort((a,b)=>b.original.ilvl-a.original.ilvl);$('count').textContent=state.shop.items.length+'/'+capacity+' piezas';$('items').replaceChildren(...list.map(i=>tile(i)));if(!list.length)$('items').append(el('p','Sin piezas en este filtro.','empty'));$('equipment').replaceChildren(...slots.map(slot=>tile(state.shop.items.find(i=>i.original.slot===slot&&state.equipped.includes(i.original.id)),slot)));}
 function renderInspector(){const item=selectedItem(), info=$('selected'), sockets=$('sockets'), comparison=$('comparison');info.replaceChildren();sockets.replaceChildren();comparison.replaceChildren();$('equip').disabled=true;$('unequip').disabled=true;$('discard').disabled=true;$('add-socket').disabled=true;$('quote').textContent='';if(!item){info.append(el('p','Seleccioná un objeto.','empty'));return;}
-  const o=item.original, name=el('h3',o.name);name.style.color=colors[o.quality==='primordial'?'primordial':o.rarity];info.append(name,el('p',cap(o.displayRarity)+' · '+cap(o.quality)+' · iLvl '+o.ilvl,'quality'),el('p','Requiere nivel '+o.requiredLevel+' · '+cap(o.slot)+' · '+(o.smart?'Botín inteligente':'Catálogo general')),el('p','Origen: '+difficulties[o.origin.difficultyIndex]+' · '+o.origin.source+' · semilla '+o.origin.seed+' · ordinal '+o.origin.ordinal,'note'));
+  const o=item.original, m=improved(state,o.id), name=el('h3',o.name+(m.stars?' · '+'★'.repeat(m.stars):''));name.style.color=colors[o.quality==='primordial'?'primordial':o.rarity];info.append(name,el('p',cap(o.displayRarity)+' · '+cap(o.quality)+' · iLvl '+o.ilvl,'quality'),el('p','Requiere nivel '+o.requiredLevel+' · '+cap(o.slot)+' · '+(o.smart?'Botín inteligente':'Catálogo general')),el('p','Origen: '+difficulties[o.origin.difficultyIndex]+' · '+o.origin.source+' · semilla '+o.origin.seed+' · ordinal '+o.origin.ordinal,'note'));
   if(o.slot==='arma')info.append(el('p',fmt(o.baseWeaponDps)+' DPS base · '+fmt(o.baseAPS)+' ataques/s'));
-  info.append(el('p','Presupuesto: '+fmt(o.spent)+' / '+fmt(o.budget),'note'));const aff=el('ul',undefined,'affixes');for(const [i,a] of o.affixes.entries())aff.append(el('li','+'+value(a.stat,a.value)+' '+(labels[a.stat]??a.stat)+' · tirada '+fmt(o.rolls[i].roll*100)+'%'));info.append(aff);
+  info.append(el('p','Presupuesto: '+fmt(m.piece.spent)+' / '+fmt(m.piece.budget),'note'));const aff=el('ul',undefined,'affixes');for(const [i,a] of m.piece.affixes.entries())aff.append(el('li','+'+value(a.stat,a.value)+' '+(labels[a.stat]??a.stat)+' · tirada '+fmt(m.rolls[i].roll*100)+'%'+(m.locked===i?' · Encantado':'')));info.append(aff);
   const worn=state.equipped.includes(o.id);$('unequip').disabled=!worn;$('discard').disabled=worn||item.sockets.some(Boolean);
   try{const {before,after}=compare(state,o.id);$('equip').disabled=worn;comparison.append(table([['DPS',before.dps,after.dps],['Vida',before.health,after.health],['EHP física',before.physicalEhp,after.physicalEhp],['EHP elemental',before.elementalEhp,after.elementalEhp],['Normal (s)',before.normal,after.normal]].map(([k,a,b])=>[k,fmt(a),fmt(b),a===null||b===null?'—':{text:(b-a>0?'+':'')+fmt(b-a),cls:b===a?'':(k==='Normal (s)'?b<a:b>a)?'positive':'negative'}]),['Métrica','Actual','Propuesta','Δ']));}catch(e){comparison.append(el('p','No equipable: '+e.message,'note'));}
   sockets.append(el('p',item.sockets.length+'/'+o.maxSockets+' · '+o.naturalSockets+' naturales + '+item.added+' añadidos','note'));item.sockets.forEach((g,index)=>{const row=el('div',undefined,'socket'),text=el('span',g?gemName(g):'Engarce vacío '+(index+1));if(g){const eff=gemEffect(g,o.slot,state.conditions);text.append(el('small',' · '+(eff.active?value(eff.stat,eff.value)+' '+labels[eff.stat]:'Inactiva')));}const b=el('button',g?'Retirar':'Insertar');b.disabled=!g&&!$('loose').value;b.addEventListener('click',()=>action(()=>transact(g?{type:'remove',itemId:o.id,index}:{type:'insert',itemId:o.id,index,gemId:$('loose').value}),g?'Gema retirada.':'Gema insertada.'));row.append(text,b);sockets.append(row);});
   try{const method=$('method').value,catalyst=method==='specific'?(o.slot==='arma'?'weapon':['casco','pecho'].includes(o.slot)?'armor':'jewelry'):'universal';const q=socketQuote(item,method==='materials'?'materials':'catalyst',catalyst);$('quote').textContent=Object.entries(q).map(([k,v])=>fmt(v)+' '+money[k]).join(' + ');$('add-socket').disabled=Object.entries(q).some(([k,v])=>state.shop.wallet[k]<v);}catch(e){$('quote').textContent=e.message;}
 }
 function renderGems(){options($('loose'),state.shop.loose.map(g=>[g.id,gemName(g)]),'Elegí una gema');const g=state.shop.loose.find(g=>g.id===$('loose').value);$('gem-info').textContent=g?gemName(g):state.shop.loose.length+' gemas disponibles';$('combine').disabled=!g||g.kind!=='ordinary'||g.rank===10||state.shop.loose.filter(x=>x.kind===g.kind&&x.type===g.type&&x.rank===g.rank).length<3;const all=[...state.shop.loose,...state.shop.items.flatMap(i=>i.sockets.filter(Boolean))];options($('rift-gem'),all.filter(g=>g.kind==='legendary'&&g.rank<100).map(g=>[g.id,gemName(g)]),'Elegí una legendaria');$('rift').disabled=!$('rift-gem').value;$('wallet').replaceChildren(...Object.entries(state.shop.wallet).map(([k,v])=>el('span',fmt(v)+' '+money[k])));}
-function render(){renderStats();renderItems();renderGems();renderInspector();}
+function renderEconomy(){
+  const item=selectedItem(), m=item?improved(state,item.original.id):null, itemId=item?.original.id;
+  $('materials').replaceChildren(...Object.entries({gold:state.shop.wallet.gold,...state.economy.stock}).map(([k,v])=>el('span',fmt(v)+' '+money[k])));
+  $('forge-item').textContent=item?item.original.name+' · '+m.stars+'/5 estrellas':'Seleccioná una pieza';
+  options($('enchant-index'),m?m.rolls.flatMap((r,i)=>m.locked===null||m.locked===i?[[i,labels[r.stat]??r.stat]]:[]):[],'Elegí afijo');
+  const available=m?compatibleAffixes[item.original.slot].filter(k=>!m.rolls.some(r=>r.stat===k)):[];
+  options($('enchant-stat'),available.map(k=>[k,labels[k]??k]),'Elegí reemplazo');
+  for(const type of ['income','fabricate','salvage','star','reforge','enchant']){
+    const button=$(type), out=$(type+'-quote');button.disabled=true;out.textContent='';
+    if(!['income','fabricate'].includes(type)&&!item)continue;
+    try{const q=quoteEconomy(state,{type,itemId,slot:$('fabricate-slot').value});const changes=q.cost??q.gain;
+      out.textContent=(q.cost?'Coste: ':'Recibís: ')+Object.entries(changes).filter(([,v])=>v).map(([k,v])=>fmt(v)+' '+money[k]).join(' + ');
+      button.disabled=!!q.cost&&Object.entries(q.cost).some(([k,v])=>(state.economy.stock[k]??state.shop.wallet[k])<v);
+      if(type==='salvage')button.disabled=state.equipped.includes(itemId)||item.sockets.some(Boolean);
+      if(type==='star')button.disabled ||= m.stars>=5;
+      if(type==='reforge')button.disabled ||= !m.rolls.length;
+      if(type==='enchant')button.disabled ||= !$('enchant-index').value||!$('enchant-stat').value;
+      if(type==='fabricate')button.disabled ||= state.shop.items.length>=capacity;
+    }catch(e){out.textContent=e.message;}
+  }
+}
+function render(){renderStats();renderItems();renderGems();renderInspector();renderEconomy();}
 options($('cls'),classes.map(c=>[c,cap(c)]));options($('difficulty'),difficulties.map((d,i)=>[i,d]));options($('filter-slot'),slots.map(s=>[s,cap(s)]),'Todas');options($('gem-type'),Object.keys(names).map(t=>[t,names[t]]));
 $('scenario').addEventListener('submit',e=>{e.preventDefault();action(()=>{const old=state.equipped.length;state=configure(state,{cls:$('cls').value,level:$('level').valueAsNumber,difficultyIndex:Number($('difficulty').value),seed:$('seed').valueAsNumber,source:$('source').value});syncConfig();if(old>state.equipped.length)notice('Se desequiparon piezas incompatibles.');},'Escenario aplicado. Las piezas existentes conservan su origen.');});
 $('difficulty').addEventListener('change',()=>{if(Number($('difficulty').value)>=4)$('level').value=70;});$('level').addEventListener('change',()=>{if($('level').valueAsNumber<70&&Number($('difficulty').value)>=4)$('difficulty').value=3;});
@@ -45,4 +67,10 @@ function grant(count){const type=$('gem-type').value;state=grantGem(state,Object
 $('gem-type').onchange=()=>{const regular=Object.hasOwn(ordinary,$('gem-type').value);$('rank').min=regular?1:0;$('rank').max=regular?10:100;$('rank').value=regular?5:0;$('grant3').disabled=!regular;};$('grant').onclick=()=>action(()=>grant(1),'Gema de prueba añadida.');$('grant3').onclick=()=>action(()=>grant(3),'Tres gemas de prueba añadidas.');
 $('combine').onclick=()=>action(()=>{const g=state.shop.loose.find(g=>g.id===$('loose').value);const gemIds=state.shop.loose.filter(x=>x.kind===g.kind&&x.type===g.type&&x.rank===g.rank).slice(0,3).map(x=>x.id);transact({type:'combine',gemIds});},'Gema combinada.');$('rift').onclick=()=>action(()=>transact({type:'riftXp',tier:$('tier').valueAsNumber,inTime:$('timed').checked,gemId:$('rift-gem').value}),'XP de prueba aplicada.');
 for(const input of document.querySelectorAll('[data-condition]'))input.onchange=()=>action(()=>{state=setConditions(state,{[input.dataset.condition]:input.checked});},'Condición de laboratorio aplicada.');
+options($('fabricate-slot'),slots.map(s=>[s,cap(s)]));
+for(const id of ['fabricate-slot','enchant-index','enchant-stat'])$(id).onchange=renderEconomy;
+for(const type of ['income','fabricate','salvage','star','reforge','enchant'])$(type).onclick=()=>{
+  if(['salvage','reforge'].includes(type)&&!confirm(type==='salvage'?'¿Desmantelar la pieza seleccionada?':'¿Reforjar los afijos no encantados?'))return;
+  action(()=>{state=trade(state,{type,itemId:selected,slot:$('fabricate-slot').value,index:Number($('enchant-index').value),stat:$('enchant-stat').value}).state;if(type==='salvage')selected=null;if(type==='fabricate')selected=state.shop.items.at(-1).original.id;},'Operación de forja aplicada: '+type+'.');
+};
 init();render();notice('Laboratorio listo. 24 piezas de prueba; equipo inicial compatible, sin optimización.');
