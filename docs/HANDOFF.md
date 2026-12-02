@@ -93,3 +93,7 @@ Base main `861977e`, PR #11 integrado. Rama `feat/arpg-007f-economy`. Nuevo econ
 ## ARPG-007G1 — Poderes legendarios y únicos
 
 Base main `b755a9a`, PR #12 integrado. Rama `feat/arpg-007g1-unique-powers`. Nuevo powers.mjs, powers.test.mjs, powers-lab.mjs, controles en loot-lab y smoke ampliado. Node 22.16.0: 73/73; 40.000 objetos y 420 equipos pareados; tres recorridos Chromium offline. [Contrato, resultados y límites](ARPG-007G1.md). El poder se deriva del objeto 007D y su versión, no del historial artesanal; prioridad de ranura y 100 puntos candidatos. No modificar motor. Siguiente: sets y después Cubo, presupuesto conjunto; prueba física pendiente.
+
+## ARPG-007G2 — Sets de Loot 2.0
+
+Base main `a7657fc`, PR #13 integrado. Rama `feat/arpg-007g2-sets`. Nuevo sets.mjs, sets.test.mjs, sets-lab.mjs; catálogo, muestras, filtro, inspección, progreso y comparador en loot-lab. 81/81 Node v24.22.3; 40.000 objetos de informe y 126 builds dirigidas, sin exceder 100 puntos únicos+sets. Snapshot cotejado por SHA, motor intacto. Smoke visual ampliado pero bloqueado por binario Chromium ausente y navegador remoto sin acceso localhost; comprobaciones estáticas aprobadas. [Contrato y evidencia](ARPG-007G2.md). Siguiente: Cubo 007G3 con presupuesto conjunto. Live Server físico pendiente.

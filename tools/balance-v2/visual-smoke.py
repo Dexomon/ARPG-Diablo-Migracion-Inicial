@@ -108,6 +108,38 @@ with sync_playwright() as p:
         page.locator('#filter-rarity').select_option('único')
         assert page.locator('#items .tile').count() >= 1
         assert all('Único' in t.inner_text() for t in page.locator('#items .tile').all())
+        page.locator('#filter-slot').select_option('')
+        page.locator('#filter-rarity').select_option('set')
+        page.locator('summary', has_text='Catálogo de sets').click()
+        assert page.locator('#set-choice option').count() == 4
+        assert page.locator('#set-slot option').count() == 6
+        page.locator('#set-choice').select_option('fragua')
+        assert '6 piezas' in page.locator('#set-info').inner_text()
+        for slot in ['casco','pecho','guantes','botas','anillo','amuleto']:
+            page.locator('#set-slot').select_option(slot)
+            page.locator('#set-sample').click()
+            assert page.locator('#notice').inner_text() == 'Muestra de set generada.'
+            assert 'Hermandad de la Fragua' in page.locator('#selected').inner_text()
+            assert 'Set · Guerrero' in page.locator('#selected').inner_text()
+            assert 'Sets propuestos' in page.locator('#comparison').inner_text()
+            page.locator('#equip').click()
+        assert '6/6 compatibles' in page.locator('#set-status').inner_text()
+        assert '100/100 puntos compartidos · 40 únicos + 60 sets' in page.locator('#power-status').inner_text()
+        assert page.locator('#set-status .set-progress p', has_text='Activo').count() == 3
+        assert all('Set' in t.inner_text() and 'Único' not in t.inner_text() for t in page.locator('#items .tile').all())
+        page.locator('[data-condition="guard"]').uncheck()
+        assert 'Condición inactiva' in page.locator('#set-status').inner_text()
+        assert '100/100 puntos compartidos' in page.locator('#power-status').inner_text()
+        page.locator('#unequip').click()
+        assert '5/6 compatibles' in page.locator('#set-status').inner_text()
+        assert 'Faltan piezas' in page.locator('#set-status').inner_text()
+        page.locator('#equip').click()
+        page.locator('#cls').select_option('monje')
+        page.locator('#scenario button').click()
+        assert '0/6 compatibles · Otra clase' in page.locator('#set-status').inner_text()
+        assert page.locator('#set-choice option[value="fragua"]').count() == 0
+        assert page.locator('#set-choice option[value="equilibrio"]').count() == 1
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#level').fill('1')
         page.locator('#level').dispatch_event('change')
         page.locator('#scenario button').click()
@@ -115,7 +147,7 @@ with sync_playwright() as p:
         assert page.locator('#equip').is_disabled()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errors, errors
-        print(f'PASS {width}x{height}: generación, filtros, origen, engarce, inserción, retirada, combinación, XP, ingresos, fabricación, estrellas, encantamiento, reforja, desmantelamiento, catálogo único, muestra, poder condicional, filtro, nivel, sin desbordamiento ni errores JS')
+        print(f'PASS {width}x{height}: generación, filtros, origen, engarce, inserción, retirada, combinación, XP, ingresos, fabricación, estrellas, encantamiento, reforja, desmantelamiento, catálogo único, muestra, poder condicional, set 6p, presupuesto, pérdida, clase, filtro, nivel, sin desbordamiento ni errores JS')
         page.close()
     print('Chromium', browser.version)
     browser.close()
