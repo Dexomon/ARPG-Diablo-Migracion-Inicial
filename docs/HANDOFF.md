@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## ARPG-008C1 — Primera colección 3D (previsualización)
+
+Rama `feat/arpg-008c-model-workshop` desde main `89369c0` (PR #19), independiente del trabajo de combate. Colección 22 modelos, 35 clips y visor externo. Puente visual opt-in `?models=1`; motor intacto. 122/122 pruebas Node y rasterización offline; smoke de navegador bloqueado por Chromium ausente. Revisar [informe, láminas y reproducción](ARPG-008C1.md) antes de activar por defecto.
+
 ## ARPG-008A — Revisión correctiva
 
 Rama `fix/arpg-008a-review` desde `main@8b0f7bf`. Pasaron 114 pruebas Node y los recorridos WebGL en Chromium con Three.js r128 suministrado localmente. Se comprobó el paso de partidas de PR #17 a esta revisión, los siete personajes en ambos perfiles y la recuperación del contexto gráfico. La conexión directa al CDN falló por confianza TLS en Cloud. Se recomienda integrar las correcciones. Para cerrar la aceptación física, reproducir en PC y Android las pruebas de movimiento, combate, pausa, recarga y viaje descritas en el [informe](ARPG-008A.md#revisión-correctiva-del-pr-18).

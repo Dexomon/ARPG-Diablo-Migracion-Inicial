@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-02 — ARPG-008C1
+
+Primer taller de modelos 3D originales: 7 personajes articulados, 11 armas, 4 accesorios, 35 clips y exportación glTF. Previsualización del juego mediante `?models=1`, sin cambios de motor. [Informe](ARPG-008C1.md).
+
 ## 2026-12-02 — ARPG-007C
 
 El laboratorio incorpora un evaluador con desglose por fuente, presupuestos por ranura y rareza, tres perfiles de equipo y comparación de mejoras aisladas. [Especificación y resultados](BALANCE_V2_SPEC.md#arpg-007c--poder-de-un-personaje-equipado)
