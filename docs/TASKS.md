@@ -68,3 +68,7 @@ La secuencia estratégica y los trabajos propuestos desde ARPG-007 se mantienen 
 - **Estado.** Implementación aislada para revisión como primera entrega de ARPG-007. El laboratorio comparativo completo sigue pendiente.
 - **Alcance.** Curvas candidatas de poder, dificultad, objetos, Paragon y experiencia. Pruebas matemáticas reproducibles en Node. Decisiones de Loot 2.0 registradas para desarrollo posterior.
 - **Evidencia.** Ocho pruebas aprobadas; 69 ascensos y 899,995283 minutos a tasa de referencia con los umbrales redondeados. [Especificación](BALANCE_V2_SPEC.md)
+
+## ARPG-007B — Simulador matemático de combate y encuentros
+
+Implementado para revisión sobre 007A. Incluye impactos y defensa, generación de enemigos con contexto fijo, premios de XP y dos informes deterministas. Pasaron ocho pruebas nuevas y las ocho de 007A. Pendiente contrastar rotaciones, exposición y cadencia real con las bandas. ARPG-007 continúa en progreso. [Especificación y resultados](BALANCE_V2_SPEC.md#laboratorio-de-encuentros)

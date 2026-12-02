@@ -27,7 +27,7 @@ test('referencias de poder y unidad de XP crecen del nivel 1 al 70', () => {
 test('cuatro dificultades básicas y veinte Tormentos, campo por campo', () => {
   const basic = [[1, 1], [1.35, 1.15], [1.70, 1.30], [2.20, 1.50]];
   basic.forEach(([health, damage], i) => {
-    assert.deepEqual(difficulty(i), { health, damage, xp: damage });
+    assert.deepEqual(difficulty(i), { health, damage, xp: damage, gold: damage, maxItemLevel: 70 });
   });
   let health = 2.2, damage = 1.5;
   for (let tier = 1; tier <= 20; tier++) {
