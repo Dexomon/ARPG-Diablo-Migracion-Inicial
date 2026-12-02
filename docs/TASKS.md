@@ -104,3 +104,7 @@ Implementación aislada para revisión sobre PR #12 integrado. 21 únicos, asign
 ## ARPG-007G2 — Sets de Loot 2.0
 
 Implementación aislada para revisión sobre PR #13 integrado: siete sets de clase y tres universales, 60 combinaciones set/ranura, umbrales acumulativos 2/4/6, identidad reproducible excluyente de únicos y reserva conjunta 100 puntos, integración a laboratorio. 81/81 pruebas, informe 40.000 objetos y 126 builds, smoke ampliado pendiente por Chromium ausente. [Contrato y evidencia](ARPG-007G2.md). ARPG-007 abierta, 001B pendiente, 002 bloqueada; Cubo 007G3 reservado, no implementado.
+
+## ARPG-007G3 — Cubo de Loot 2.0
+
+Implementación aislada para revisión sobre PR #14 integrado: extracción de 21 poderes, catálogo compartido, asignaciones por tres familias, ascensión de épicos, transmutación de sets, destilación, costes y recibos de economía, resolución conjunta 100 puntos e integración a laboratorio. 92/92 pruebas, 70 builds y 102 ciclos; contrato DOM aprobado, smoke real bloqueado por Chromium ausente. [Contrato y evidencia](ARPG-007G3.md). ARPG-007 abierta, ARPG-001B pendiente, ARPG-002 bloqueada. Siguiente propuesta: calibración integrada y plan de integración con autoridad/persistencia; no modificar motor sin nueva autorización.

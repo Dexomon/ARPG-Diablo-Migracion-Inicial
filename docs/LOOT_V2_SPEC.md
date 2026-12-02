@@ -88,3 +88,7 @@ La [especificación 007E](ARPG-007E.md) amplía este contrato con un envoltorio 
 ## ARPG-007G2 — Sets
 
 [ARPG-007G2.md](ARPG-007G2.md) amplía la derivación de identidades con diez sets, excluyentes de únicos, obtenibles sobre piezas 007D elegibles sin cambiar origen ni afijos. Tres umbrales acumulativos (2/4/6) reservan hasta 60 de los mismos 100 puntos de poderes 007G1; únicos conservan prioridad. Gemas y estrellas siguen separadas. Los efectos son estadísticas de escenario. Cubo reservado para 007G3.
+
+## ARPG-007G3 — Cubo de resonancias
+
+[ARPG-007G3.md](ARPG-007G3.md) añade biblioteca de 21 poderes extraíbles canónicos (una asignación por arma, armadura y joyería), eco de 70% del máximo, recetas transaccionales de ascensión, transmutación y destilación. Conserva la prioridad de únicos y sets y usa el restante del mismo techo de 100 puntos; duplicado físico bloquea eco. Las gemas y estrellas conservan sus sistemas. Sin autoridad/persistencia real, integración al motor ni eventos de combate.
