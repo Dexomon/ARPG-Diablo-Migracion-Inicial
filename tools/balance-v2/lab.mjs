@@ -1,10 +1,10 @@
 import { pathToFileURL } from 'node:url';
-import { difficulty, itemBudget, levelXp, paragonXp, referencePower, xpUnit } from '../../js/balance-v2/core.mjs';
-import { archetypeNames, attack, defense, encounterXp, enemy } from '../../js/balance-v2/encounters.mjs';
+import { difficulty, itemBudget, levelXp, paragonXp, referencePower } from '../../js/balance-v2/core.mjs';
+import { archetypeNames, mitigationConstant, attack, defense, encounterXp, enemy } from '../../js/balance-v2/encounters.mjs';
 
 const bands = new Map([['normal', [1, 3]], ['élite', [8, 20]], ['jefe', [45, 120]], ['jefe de acto', [45, 120]]]);
 
-function classify(name, seconds) {
+export function classify(name, seconds) {
   if (!bands.has(name)) return 'sin banda';
   const [low, high] = bands.get(name);
   if (seconds < low - 1e-10) return 'rápido';
@@ -25,7 +25,7 @@ export function* scenarios() {
         const xp = encounterXp(target, level);
         for (const [profile, ilvl] of profiles) {
           const budget = itemBudget(ilvl);
-          const survival = defense({ level, physical: target.damage, armor: 10 * xpUnit(level),
+          const survival = defense({ level, physical: target.damage, armor: mitigationConstant(level),
             health: ref.health * budget.health, block: 0.3, dodge: 0.25 });
           for (const build of [0.75, 1, 1.25, 2]) {
             const { dps } = attack({ weapon: ref.dps * budget.offense, coefficient: build });

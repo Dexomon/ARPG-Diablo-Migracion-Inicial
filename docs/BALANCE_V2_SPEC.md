@@ -105,3 +105,69 @@ En las 17 248 filas hubo 8 155 tiempos superiores, 35 inferiores y 1 666 dentro 
 ### Procedencia de la comparación v1
 
 La comparación de 24 filas reproduce exclusivamente factores escalares de [main.js en 9224c8f](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/9224c8f/js/main.js). Líneas 5, 48–50 y 1477 para dificultad, curva de XP y última base de vida. Líneas 1261–1262 para el factor plano del objeto. En TXX la vida de dificultad pasa de ×2 973 908,55 en v1 a ×190,82 en v2, el daño de ×994,66 a ×41,09 y la XP de ×251 a ×5,5. El factor plano de pieza v1 (×3325,26) y el presupuesto ofensivo máximo v2 (×76,65) operan sobre magnitudes distintas. Quedan fuera los redondeos por afijo, compresión, builds, rachas, IA y rotaciones. Una comparación de DPS observado requiere una traza de acciones con duración real. [Auditoría](TECHNICAL_AUDIT.md)
+
+## ARPG-007C — Poder de un personaje equipado
+
+### Entradas y orden
+
+El evaluador acepta una instantánea con clase, nivel, cuatro atributos innatos opcionales, piezas físicas, pasivas, Paragon asignado y modificadores explícitos. Cada contribución en `breakdown` tiene ID único, estadística, valor, categoría y fuente. El resultado incluye las sumas `raw`, los valores limitados `effective` y las magnitudes de combate `derived`. Se puede reconstruir, por ejemplo, armadura sumando el aporte de cada afijo y la conversión de Fuerza. Para explicar la mitigación física se aplica la fórmula de 007B a esa armadura y al nivel.
+
+1. Partir de 10 + L − 1 por atributo secundario y 15 + 2(L − 1) por principal. Guerrero y Paladín usan Fuerza, Cazador, Asesino y Monje usan Destreza, Arcanista y Nigromante usan Inteligencia. Una instantánea explícita reemplaza los cuatro valores innatos.
+2. Añadir vida base candidata 90 + 4(L − 1). A nivel 1, con 10 de Vitalidad, resulta en los 130 de referencia. El crecimiento lineal deja visible la contribución del equipo a niveles altos. Partir de un ataque/s, 5 % de probabilidad crítica y 50 % de daño crítico adicional.
+3. Verificar ranura, ID, afijos y gasto de cada pieza. Sumar una vez su base de arma y sus compras. Incorporar pasivas, otras fuentes y Paragon por separado. Asignación provisional de los bonos de 007A: ofensiva a daño aditivo, defensiva a reducción general, utilidad a reducción de coste y dominio a reducción de enfriamiento. Los fixtures aíslan el equipo dejando estos puntos a cero.
+4. Convertir atributos totales una vez. Fuerza aporta 1 armadura, Destreza 1 índice de esquiva, Inteligencia 0,5 resistencia, Vitalidad 4 vida y el principal 0,0025 daño aditivo por punto. Convertir índice de esquiva R a R/(R+4K), sumar esquiva directa y limitar. La constante candidata 4K sitúa R=K en 20 %, por debajo del tope ordinario. K(L) tiene ahora su propia función con la misma curva de 007B.
+5. Limitar críticos (60 % y 200 %), ataques/s (3), mitigación física (60 %) y elemental (50 %), reducción general (25 %), bloqueo (30 %), esquiva (25 %), enfriamiento (40 %) y coste (35 %). La velocidad comprada es aditiva en ataques/s. Para una habilidad, el coeficiente es por impacto y los impactos/s son ataques/s efectivos × impactos por ataque. Cuatro impactos completos a tres ataques/s producen doce impactos/s. El argumento histórico de 007B conserva el comportamiento para un impacto por ataque.
+6. Evaluar ataque y defensa con las funciones de 007B. El informe usa una habilidad de un impacto con coeficiente 1 y el golpe físico estándar de cada enemigo. La vida efectiva y la pérdida esperada corresponden a esa mezcla de daño. El informe también muestra la mitigación elemental por separado.
+
+### Presupuestos candidatos
+
+Un punto normalizado compra las unidades indicadas. El coste por unidad es su recíproco. La tabla aplica a las siete ranuras del conjunto normal de equipo (`js/main.js`, líneas 12 y 166). Las asignaciones de prueba por ranura se muestran en la segunda tabla. Mano secundaria y reliquias especiales quedan para una iteración posterior.
+
+| Afijo | Unidades por punto | Escala |
+|---|---:|---|
+| Fuerza, Destreza, Inteligencia | 0,5 | Fija |
+| Vitalidad | 0,5 | Presupuesto de vida |
+| Vida directa, armadura | 2 | Presupuesto de vida |
+| Resistencia | 1 | Presupuesto de vida |
+| Daño aditivo, ataques/s | 0,002 | Fija |
+| Probabilidad crítica, bloqueo, reducción de enfriamiento o de coste | 0,001 | Fija |
+| Daño crítico adicional | 0,004 | Fija |
+| Reducción general | 0,0005 | Fija |
+
+| Ranura | Puntos comunes | Destino ofensivo | Destino defensivo |
+|---|---:|---|---|
+| Arma | 100 | Daño aditivo | Vitalidad |
+| Casco | 70 | Principal | Resistencia |
+| Pecho | 100 | Principal | Armadura |
+| Guantes | 70 | Ataques/s | Armadura |
+| Botas | 60 | Principal | Vida |
+| Anillo | 60 | Probabilidad crítica | Vitalidad |
+| Amuleto | 80 | Daño crítico adicional | Resistencia |
+
+La capacidad se multiplica por 1 / 1,08 / 1,20 / 1,30 / 1,40 para común, poco común, épico, legendario y mítico respectivamente. Ancestral y primordial se reservan como calidades superiores. A un ataque/s, el daño medio base del arma es 0,20 × DPS de referencia(70) × presupuesto ofensivo(iLvl). Crece con el iLvl incluso manteniendo exactamente las mismas compras. La Vitalidad comprada escala con presupuesto de vida y luego se convierte a vida por cuatro. Ningún segundo factor de presupuesto se aplica al total.
+
+### Fixtures e informe reproducible
+
+Siete clases × ocho etapas × tres perfiles = 168 instantáneas. Inicial equipa sólo arma. Campaña usa nivel e iLvl 35 en Difícil, básico 70 usa Experto, Maestro equipa siete legendarios iLvl 70 y los Tormentos V/X/XV/XX usan iLvl 85/100/115/130. En cada ranura se dedica 85 %, 15 % o 50 % a la compra ofensiva según el perfil ofensivo, defensivo o equilibrado. El resto va al afijo defensivo. Se pueden exportar los presupuestos, puntos, valores, IDs y fuentes de las 168 configuraciones como JSON.
+
+```sh
+node --test --test-isolation=none tests/balance-v2/*.test.mjs
+node tools/balance-v2/equipped-lab.mjs > equipamiento.tsv
+node tools/balance-v2/equipped-lab.mjs fixtures > fixtures.json
+```
+
+**Resultados en Node v24.22.3.** Los 672 encuentros emparejados con la etapa y los 588 de estrés excedieron el máximo temporal de su banda. El estrés enfrenta cada conjunto anterior a TXX con enemigos TXX del mismo nivel. La etiqueta progresión expresa el emparejamiento previsto, sin estimar la probabilidad de obtener las piezas. Cada fila incluye la mejora aislada por +1 iLvl de arma, con idénticos afijos, puntos y resto de equipo. Para iLvl 130 se compara 129→130. Estas comparaciones son contrafactuales, incluso si el siguiente iLvl excede el techo de la etapa.
+
+| Guerrero ofensivo, enemigo normal | DPS | Vida | Vida efectiva física | Pérdida esperada por impacto | Segundos de eliminación |
+|---|---:|---:|---:|---:|---:|
+| Maestro | 752,19 | 767,80 | 957,89 | 271,76 | 9,92 |
+| TV | 2 225,64 | 873,55 | 1 138,12 | 595,33 | 10,24 |
+| TX | 6 585,39 | 1 109,62 | 1 582,68 | 1 244,09 | 10,56 |
+| TXV | 20 250,83 | 1 710,09 | 2 987,39 | 2 323,83 | 10,48 |
+| TXX | 59 919,74 | 2 977,19 | 7 173,50 | 3 854,46 | 10,81 |
+
+En Maestro el guerrero ofensivo tarda 54,13 s ante un élite (banda 8–20) y 270,64 s ante un jefe (45–120). El normal de Maestro exige unos 2 488 DPS para caer en tres segundos. Ninguna de estas configuraciones alcanza esa potencia. Un arma 70→71 en la comparación aislada añadiría 56,41 DPS al guerrero ofensivo. En TX y TXX el daño esperado por impacto ya supera la vida de ese perfil. La pérdida esperada es el daño entrante antes de truncar por muerte. Los tiempos de eliminación suponen que el personaje sigue atacando y no estiman la probabilidad de victoria.
+
+El catálogo usa la misma ancla y el mismo ataque para todas las clases. Las diferencias de atributo principal afectan defensas y las asignaciones simétricas producen DPS iguales entre clases en un mismo perfil. Queda pendiente medir habilidades reales, movilidad, recursos, cadencia enemiga, combinaciones alternativas de afijos y tiempo sobre el objetivo antes de revisar las curvas.
+
+Verificación de entrega sobre `59f2482`: pasaron las 24 pruebas (8 de cada fase). Dos ejecuciones del informe TSV de equipamiento dieron SHA-256 `8d6d90b72930b594134ce3adf4c040cb22b63c944001831764171644c824f71e`. El TSV histórico de 17 248 encuentros reprodujo su hash de 007B tras separar la constante de mitigación.

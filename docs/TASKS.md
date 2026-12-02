@@ -72,3 +72,7 @@ La secuencia estratégica y los trabajos propuestos desde ARPG-007 se mantienen 
 ## ARPG-007B — Simulador matemático de combate y encuentros
 
 Implementado para revisión sobre 007A. Incluye impactos y defensa, generación de enemigos con contexto fijo, premios de XP y dos informes deterministas. Pasaron ocho pruebas nuevas y las ocho de 007A. Pendiente contrastar rotaciones, exposición y cadencia real con las bandas. ARPG-007 continúa en progreso. [Especificación y resultados](BALANCE_V2_SPEC.md#laboratorio-de-encuentros)
+
+## ARPG-007C — Evaluador y presupuesto de equipamiento
+
+Implementado en el laboratorio aislado y pendiente de revisión. Se calcularon 168 configuraciones con compras explícitas y 1 260 encuentros. Las pruebas cubren la contabilidad por fuente, límites, mejoras aisladas, pureza y regresión de 007A/B. Pendiente validar las decisiones candidatas con habilidades de clase. ARPG-007 continúa abierta. [Informe](BALANCE_V2_SPEC.md#arpg-007c--poder-de-un-personaje-equipado)

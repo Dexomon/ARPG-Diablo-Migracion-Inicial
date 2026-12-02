@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## ARPG-007C — Revisión del equipo
+
+Base verificada de main 59f2482 (PR #6), rama feat/arpg-007c-equipment. Se compararon 168 instantáneas y 1 260 encuentros. Revisar primero los costes de los afijos y contrastar la habilidad básica con rotaciones de clase. ARPG-001B pendiente, ARPG-002 bloqueada y ARPG-007 abierta. [Especificación y resultados](BALANCE_V2_SPEC.md#arpg-007c--poder-de-un-personaje-equipado)
+
 ## ARPG-007B — Encuentros en revisión
 
 Rama `feat/arpg-007b-encounters` sobre `60b9c73` de 007A. Node v24.22.3 aprobó 16 pruebas. Revisar primero la comparación Normal/Maestro al mismo iLvl y luego los perfiles de equipo en Tormento. La siguiente medición que permitiría calibrar el modelo es el DPS sostenido por clase junto con el tiempo efectivo sobre el objetivo. ARPG-001B sigue pendiente, ARPG-002 bloqueada y ARPG-007 abierta. [Resultados y reproducción](BALANCE_V2_SPEC.md#laboratorio-de-encuentros)
