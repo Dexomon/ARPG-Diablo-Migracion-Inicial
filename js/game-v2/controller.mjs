@@ -35,14 +35,14 @@ export function createController(port,seed){
     return snapshotEncounter(s,d,kind,++ordinal);
   }
   function registerEnemy(enemy){
-    if(!enemy||enemies.has(enemy)||enemy.dead||!port.safe())return false;
+    if(!enemy||enemies.has(enemy)||enemy.dead)return false;
     const tag=snapshot('mob');
-    if(tag)enemies.set(enemy,{tag,claimed:false});
+    enemies.set(enemy,{tag,claimed:false});
     return !!tag;
   }
   function killEnemy(enemy,source){
     const entry=enemies.get(enemy);
-    if(!entry||entry.claimed||!enemy.dead||!port.safe()||enemy.own||enemy.mi)return null;
+    if(!entry?.tag||entry.claimed||!enemy.dead||!port.safe()||enemy.own||enemy.mi)return null;
     const s=sync(),reward=receiveReward(s,entry.tag,source);
     persist(reward.state);entry.claimed=true;return reward;
   }

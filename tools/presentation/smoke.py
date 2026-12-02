@@ -32,9 +32,21 @@ try:
             page.locator('#ov [data-a="close"]').click()
             page.keyboard.press('i')
             assert page.locator('.arpg-journal-nav').is_visible()
-            page.get_by_role('button', name='Mapa', exact=True).click()
-            assert page.locator('.arpg-journal-nav button[aria-pressed="true"]').inner_text()=='Mapa'
-            page.get_by_role('button', name='Cerrar', exact=True).click()
+            for tab in ['Personaje', 'Mochila', 'Talentos', 'Misiones', 'Mapa', 'Códice']:
+                page.locator('.arpg-journal-nav').get_by_role('button', name=tab, exact=True).click()
+                assert page.locator('.arpg-journal-nav button[aria-pressed="true"]').inner_text()==tab
+            page.locator('.arpg-journal-nav').get_by_role('button', name='Cerrar', exact=True).click()
+            if width < 600:
+                page.evaluate("cv.scrollIntoView({block:'center'})")
+                x,y = page.evaluate("()=>{const r=cv.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}")
+                session = page.context.new_cdp_session(page)
+                before = page.evaluate('[C.x,C.y]')
+                for event, dx in [('touchStart',0),('touchMove',36)]:
+                    session.send('Input.dispatchTouchEvent', {'type':event,'touchPoints':[{'x':x+dx,'y':y}]})
+                page.wait_for_function('K.d && JS')
+                page.wait_for_timeout(350)
+                session.send('Input.dispatchTouchEvent', {'type':'touchEnd','touchPoints':[]})
+                assert page.evaluate('[C.x,C.y]') != before and page.evaluate('!JS && !K.d')
             page.evaluate("startWorld('f0')")
             page.locator('#arpg-transition.arrive').wait_for()
             assert 'Refugio' not in page.locator('#arpg-transition strong').inner_text()

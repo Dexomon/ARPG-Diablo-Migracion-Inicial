@@ -51,3 +51,33 @@ Mantener el PR en revisión hasta completar los casos bloqueantes. No sustituir 
 | ARPG-008F | Integración y pruebas de Balance/Loot 2.0 como autoridad única del combate/equipo/economía (continuación de 007I2), migración de guardados especificada y medida. |
 
 Paralelo de diseño narrativo: [brief para la biblia de mundo](WORLD_BIBLE_BRIEF.md), sin convertir todavía nombres de prueba en canon.
+
+## Revisión correctiva del PR #18
+
+El 2 de diciembre de 2026 se verificó la integración del PR #18 en `main@8b0f7bf14f45229cf2a6f0ffb694373c47fc6c7c`. Los resultados de esta sección corresponden a su rama de correcciones. Las partidas usadas fueron descartables.
+
+| Área | Prueba y resultado |
+|---|---|
+| Arranque y recuperación | Chromium 156 con SwiftShader y Three.js r128 local mostró el primer cuadro en ventanas de 1440×900 y 390×844. Al bloquear el script se mostró el error, y el diagnóstico explícito abrió en 2D. Tras perder un contexto real mediante la extensión WebGL, Reintentar recargó el juego y volvió al estado listo. Se retiró la segunda capa de carga heredada que podía interceptar la entrada en 2D. |
+| Mapas y recursos | Comprobado el título de llegada y la disponibilidad de R3 para campo, cueva, regreso, dos pisos de mazmorra, fisura, mar, isla y Refugio. Se invocaron las rutas reales del motor para controlar el destino. En la auditoría anterior, los contadores tras seis viajes a la Herrería crecieron de 10 a 25 geometrías y de 4 a 19 texturas. Ahora se liberan geometría, material y textura propios de cada suelo al quitarlo. Los seis regresos dieron 10 geometrías y una textura cada uno. |
+| Menús y controles | Continuar, inventario por teclado, seis apartados del panel y cierre, movimiento por teclado y joystick con entrada táctil emulada aprobados. Se verificó abrir el taller experimental y leer su aviso. La corrección muestra los avisos cuando el campo de error está vacío. |
+| Compatibilidad | Se exportó una partida con 4321 de oro de cada modo en `928913b` y se importó desde Opciones en el modo correspondiente. Se recuperó el oro en ambos y la misma semilla en experimental. Se probaron creación y modelo 3D de las siete clases en cada perfil. Una baja experimental elegible se conservó con su oro tras recargar. |
+| Importación y Hardcore | Un JSON vacío fue rechazado en ambos perfiles conservando el estado persistido. El importador comprueba contenedor y campos básicos, valida el subperfil experimental antes de escribir y guarda la copia anterior en la clave activa con sufijo `_before_import`. Una muerte Hardcore controlada conservó el estado terminal al recargar en ambos modos. Se verificaron Escape y el reinicio explícito posterior. |
+| Contexto de recompensa | Un enemigo creado en un Tormento bloqueado conservó su inelegibilidad al regresar al mapa en Normal. Una baja nueva en una zona elegible siguió pagando. La identidad por entidad conserva también la decisión negativa. |
+| Regresión automática | Node v24.22.3, 114 pruebas aprobadas, cero fallidas u omitidas. Los dos recorridos Chromium pasaron con la copia de r128 cuyo SHA-256 es `9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2`. |
+
+**Bloqueo y pendientes.** El recorrido con CDN directo agotó 25 segundos antes del primer cuadro. Chromium informó `net::ERR_CERT_AUTHORITY_INVALID` al solicitar cdnjs desde Cloud. Quedan pendientes el CDN en la red habitual, GPU física de PC y Android, mando físico, FPS sostenidos en hordas y una sesión natural de combate con las seis habilidades. La emulación táctil y el contador de recursos WebGL cubren recorridos concretos. Las tasas de recompensa, los parámetros de combate y la historia quedan fuera de este parche.
+
+**Decisión.** Se recomienda integrar el parche correctivo. Para la aceptación física de 008A, abrir ambos perfiles desde un servidor local en PC y Android, probar el CDN sin interceptarlo, viajar entre las mismas zonas, mantener combate y registrar tiempos de cuadro, pérdidas de contexto y recarga de cada guardado. Estos resultados completan la referencia para 008B.
+
+### Reproducción de la revisión
+
+Desde la raíz, con Chromium, Python Playwright y Node disponibles:
+
+```sh
+node --test --test-isolation=none tests/*/*.test.mjs
+THREE_R128_PATH=/ruta/three.min.js python tools/presentation/smoke.py
+THREE_R128_PATH=/ruta/three.min.js ARPG_PREVIOUS_ROOT=/ruta/checkout-928913b python tools/presentation/review-smoke.py
+```
+
+La última variable indica el checkout anterior usado para generar los guardados de prueba. Al omitirla se ejecutan las regresiones del checkout actual.
