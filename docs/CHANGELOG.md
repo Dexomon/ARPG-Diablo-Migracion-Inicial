@@ -39,3 +39,7 @@ Fecha de autor registrada en el commit `78b5772` (`Initial commit - ARPG base fu
 ## 2026-12-01 — ARPG-007C2 (candidato)
 
 Calibración aislada sobre PR #7: nuevos presupuestos de arma y armadura, asignaciones Paragon corregidas, rotaciones sintéticas, compatibilidad de afijos, informe y ocho pruebas nuevas. Regresión total 32/32. [Detalles](ARPG-007C2.md). Sin cambios en motor ni guardados.
+
+## 2026-12-01 — ARPG-007D (candidato)
+
+Generador determinista de Loot 2.0 con catálogo de 17 bases, rarezas, calidades, afijos, Smart Loot, procedencia, engarces naturales y adaptador al evaluador calibrado. Laboratorio y diez pruebas nuevas; regresión 42/42. [Resultados](LOOT_V2_SPEC.md). Sin cambios en juego, arranque ni guardados.

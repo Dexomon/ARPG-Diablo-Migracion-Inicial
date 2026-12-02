@@ -175,3 +175,7 @@ Verificación de entrega sobre `59f2482`: pasaron las 24 pruebas (8 de cada fase
 ## ARPG-007C2 — Calibración candidata
 
 El [informe 007C2](ARPG-007C2.md) define el evaluador calibrado, las asignaciones Paragon corregidas, los presupuestos base, las rotaciones sintéticas y los resultados. Se preserva la referencia 007C; no se adopta todavía el balance en el motor.
+
+## ARPG-007D — Generación de Loot 2.0
+
+[LOOT_V2_SPEC.md](LOOT_V2_SPEC.md) documenta el generador candidato, contexto, rarezas, calidad, iLvl, Smart Loot, afijos, engarces naturales y calibración de objetos generados. Se conserva el evaluador 007C2 y no se conecta al motor.

@@ -73,3 +73,7 @@ Para una revisión local, Antigravity debe comprobar el estado de Git y coordina
 ## ARPG-007C2 — Entrega ChatGPT, 2026-12-01 (Argentina)
 
 Base PR #7 `24f0cbb`, main `59f2482` al iniciar; no integrar este borrador antes de #7. Rama `feat/arpg-007c2-chatgpt-calibration`. Código y pruebas aislados; Node 22.16.0, 32/32, hashes históricos iguales. [Informe reproducible y limitaciones](ARPG-007C2.md). Mantener motor intacto; 007D debe consumir el evaluador calibrado y no el control histórico.
+
+## ARPG-007D — Entrega ChatGPT, 2026-12-01 (Argentina)
+
+Base main `2056861` con PR #8 integrado. Rama `feat/arpg-007d-loot-generator`. Nuevos loot.mjs, loot.test.mjs, loot-lab.mjs y LOOT_V2_SPEC.md. Snapshot de 13 archivos previos cotejado por SHA; Node 22.16.0, 42/42 pruebas, informes reproducibles. 20/420 configuraciones aleatorias dentro de bandas, 420/420 sobreviven el impacto estándar modelado; no recalibrar sin medir selección y gemas. Motor intacto. [Contrato y límites](LOOT_V2_SPEC.md). 007E debe distinguir validación de objeto de origen de modificaciones artesanales.
