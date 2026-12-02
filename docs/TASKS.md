@@ -80,3 +80,7 @@ Implementado en el laboratorio aislado y pendiente de revisión. Se calcularon 1
 ## ARPG-007C2 — Calibración del evaluador y equipamiento
 
 Implementación aislada para revisión, dependiente de integrar PR #7. 32/32 pruebas aprobadas en Node 22.16.0, 11 340 filas de calibración y tres informes históricos idénticos. Parámetros candidatos; pendientes habilidades reales y calibración jugable. [Informe](ARPG-007C2.md). ARPG-007 sigue en progreso; 001B pendiente y 002 bloqueada. Próxima tarea propuesta: 007D tras revisar 007C2.
+
+## ARPG-007D — Generador de objetos de Loot 2.0
+
+Implementación aislada para revisión sobre PR #8 integrado. 42/42 pruebas (32 anteriores, 10 nuevas), 200.000 objetos en informe de frecuencias y 420 configuraciones equipadas. [Especificación](LOOT_V2_SPEC.md). No hay entrega persistente de recompensas ni poderes, sets o artesanía. ARPG-007 continúa abierta, 001B pendiente y 002 bloqueada. Siguiente propuesta: 007E, engarces y gemas.
