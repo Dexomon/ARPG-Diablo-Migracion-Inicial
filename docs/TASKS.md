@@ -88,3 +88,7 @@ Implementación aislada para revisión sobre PR #8 integrado. 42/42 pruebas (32 
 ## ARPG-007E — Engarces adicionales, catalizadores y gemas
 
 Implementación aislada para revisión sobre PR #9 integrado. Taller puro, seis gemas ordinarias y seis legendarias, validación y simulación pareada. 53/53 pruebas (42 anteriores, 11 nuevas), 2520 escenarios. [Contrato, resultados y límites](ARPG-007E.md). ARPG-007 continúa abierta, 001B pendiente y 002 bloqueada. Siguiente propuesta: banco visual aislado y 007F economía.
+
+## ARPG-007LAB — Interfaz independiente de Loot 2.0
+
+Subentrega aislada antes de 007F sobre PR #10 integrado. Generación, equipo, inventario, comparación, gemas y estadísticas mediante módulos reales. 59/59 pruebas y tres recorridos de navegador offline. [Uso y evidencia](ARPG-007LAB.md). No modifica estado de ARPG-001B, ARPG-002 ni ARPG-007. Pendiente Live Server físico; próxima entrega propuesta 007F.

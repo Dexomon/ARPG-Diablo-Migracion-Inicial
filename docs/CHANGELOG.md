@@ -47,3 +47,7 @@ Generador determinista de Loot 2.0 con catálogo de 17 bases, rarezas, calidades
 ## 2026-12-01 — ARPG-007E (candidato)
 
 Taller aislado de engarces y gemas: catalizadores y vía de materiales, costes progresivos, inserción/retirada, combinación, XP legendaria, fuentes de poder, validación de estado e informe pareado. Regresión 53/53. [Detalles](ARPG-007E.md). Sin cambios en motor, arranque ni guardados.
+
+## 2026-12-01 — ARPG-007LAB (laboratorio visual)
+
+Página independiente de pruebas en `loot-lab/`: escenario, generación de piezas, filtros, equipamiento, comparación, gemas y taller usando Balance/Loot 2.0. Seis pruebas nuevas (59/59), tres smoke offline de Chromium. [Detalles](ARPG-007LAB.md). Sin cambios en motor, arranque, estilos originales ni guardados.

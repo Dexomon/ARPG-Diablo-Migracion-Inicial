@@ -1,0 +1,69 @@
+"""Optional browser smoke test; requires existing Playwright Python and Chromium."""
+from pathlib import Path
+import base64
+import json
+import re
+from playwright.sync_api import sync_playwright
+import os
+
+root = Path(__file__).resolve().parents[2]
+# Offline DOM harness: only import specifiers are rewritten, not module logic.
+files = [*root.glob('js/balance-v2/*.mjs'), *root.glob('loot-lab/*.mjs')]
+aliases = {f.resolve(): 'lab/' + f.relative_to(root).as_posix() for f in files}
+imports = {}
+for f in files:
+    code = re.sub(r"from '([^']+)'", lambda m: "from '" + aliases[(f.parent / m[1]).resolve()] + "'", f.read_text())
+    imports[aliases[f.resolve()]] = 'data:text/javascript;base64,' + base64.b64encode(code.encode()).decode()
+html = (root / 'loot-lab/index.html').read_text().replace('<link rel="stylesheet" href="style.css">', '<style>' + (root / 'loot-lab/style.css').read_text() + '</style>')
+html = html.replace('<script type="module" src="app.mjs"></script>', '<script type="importmap">' + json.dumps({'imports': imports}) + '</script><script type="module">import "lab/loot-lab/app.mjs";</script>')
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH', '/usr/bin/chromium'), args=['--no-sandbox'])
+    for width, height in [(1440, 900), (390, 844), (320, 720)]:
+        page = browser.new_page(viewport={'width': width, 'height': height}, is_mobile=width < 650, has_touch=width < 650)
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.set_content(html)
+        page.locator('#notice').get_by_text('Laboratorio listo.', exact=False).wait_for()
+        assert page.locator('#cls option').count() == 7
+        assert page.locator('#difficulty option').count() == 24
+        assert page.locator('#items .tile').count() == 24
+        assert page.locator('#equipment button:not(:disabled)').count() == 7
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('#difficulty').select_option('23')
+        page.locator('#scenario button').click()
+        page.locator('#generate').click()
+        assert page.locator('#count').inner_text().startswith('34/')
+        assert 'Tormento 20' in page.locator('#selected').inner_text()
+        page.locator('#filter-slot').select_option('arma')
+        page.locator('#items .tile').first.click()
+        assert 'Arma' in page.locator('#selected').inner_text()
+        for tile in page.locator('#items .tile').all():
+            tile.click()
+            if page.locator('#add-socket').is_enabled():
+                break
+        assert page.locator('#add-socket').is_enabled()
+        wallet = page.locator('#wallet').inner_text()
+        page.locator('#add-socket').click()
+        assert page.locator('#wallet').inner_text() != wallet
+        page.locator('#loose').select_option(index=1)
+        page.locator('#sockets button', has_text='Insertar').first.click()
+        assert page.locator('#notice').inner_text() == 'Gema insertada.'
+        page.locator('#sockets button', has_text='Retirar').first.click()
+        assert page.locator('#notice').inner_text() == 'Gema retirada.'
+        page.locator('#loose').select_option(index=1)
+        page.locator('#combine').click()
+        assert page.locator('#notice').inner_text() == 'Gema combinada.'
+        page.locator('#rift-gem').select_option(index=1)
+        page.locator('#rift').click()
+        assert page.locator('#notice').inner_text() == 'XP de prueba aplicada.'
+        page.locator('#level').fill('1')
+        page.locator('#level').dispatch_event('change')
+        page.locator('#scenario button').click()
+        assert page.locator('#equipment button:not(:disabled)').count() == 0
+        assert page.locator('#equip').is_disabled()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert not errors, errors
+        print(f'PASS {width}x{height}: generación, filtros, origen, engarce, inserción, retirada, combinación, XP, nivel, sin desbordamiento ni errores JS')
+        page.close()
+    print('Chromium', browser.version)
+    browser.close()
