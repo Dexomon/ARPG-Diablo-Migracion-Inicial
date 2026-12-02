@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-02 — ARPG-007B, simulador de encuentros
+
+Se incorporaron daño, defensas, arquetipos, XP fraccional y los parámetros básicos de oro e iLvl en el laboratorio aislado. El comando de Node produce una matriz de encuentros y una comparación de factores v1/v2. [Resultados y reproducción](BALANCE_V2_SPEC.md#laboratorio-de-encuentros)
+
 ## 2026-12-02 — ARPG-007A, matemáticas candidatas
 
 Se añadió el primer núcleo aislado con pruebas nativas de Node. Se documentaron la duración de campaña con redondeo, los límites de precisión y las decisiones de engarces para Loot 2.0. [Especificación y reproducción](BALANCE_V2_SPEC.md)

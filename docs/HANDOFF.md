@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## ARPG-007B — Encuentros en revisión
+
+Rama `feat/arpg-007b-encounters` sobre `60b9c73` de 007A. Node v24.22.3 aprobó 16 pruebas. Revisar primero la comparación Normal/Maestro al mismo iLvl y luego los perfiles de equipo en Tormento. La siguiente medición que permitiría calibrar el modelo es el DPS sostenido por clase junto con el tiempo efectivo sobre el objetivo. ARPG-001B sigue pendiente, ARPG-002 bloqueada y ARPG-007 abierta. [Resultados y reproducción](BALANCE_V2_SPEC.md#laboratorio-de-encuentros)
+
 ## ARPG-007A — Núcleo candidato en revisión
 
 Base `main` en `f364df0`, rama `feat/arpg-007a-balance-core`. El laboratorio ya puede consultar referencias, dificultad, presupuestos, Paragon y XP en Node. Las ocho pruebas de la [especificación](BALANCE_V2_SPEC.md) pasaron en v24.22.3. Próximo turno: revisar las curvas contra el comportamiento buscado y preparar fixtures comparativos de ARPG-007. Fase B local de ARPG-001 pendiente; ARPG-002 continúa bloqueada.

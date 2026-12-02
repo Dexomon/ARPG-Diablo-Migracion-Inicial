@@ -1,9 +1,9 @@
 const maxLevel = 70;
 const basicDifficulties = [
-  { health: 1, damage: 1, xp: 1 },
-  { health: 1.35, damage: 1.15, xp: 1.15 },
-  { health: 1.70, damage: 1.30, xp: 1.30 },
-  { health: 2.20, damage: 1.50, xp: 1.50 },
+  { health: 1, damage: 1, xp: 1, gold: 1 },
+  { health: 1.35, damage: 1.15, xp: 1.15, gold: 1.15 },
+  { health: 1.70, damage: 1.30, xp: 1.30, gold: 1.30 },
+  { health: 2.20, damage: 1.50, xp: 1.50, gold: 1.50 },
 ];
 
 const paragonCaps = new Map([
@@ -26,7 +26,7 @@ export function referencePower(level) {
 
 export function difficulty(index) {
   requireInteger('index', index, 0, 23);
-  if (index < basicDifficulties.length) return { ...basicDifficulties[index] };
+  if (index < basicDifficulties.length) return { ...basicDifficulties[index], maxItemLevel: maxLevel };
 
   const tier = index - 3;
   return {
