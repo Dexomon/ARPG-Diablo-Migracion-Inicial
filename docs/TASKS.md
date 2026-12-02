@@ -116,3 +116,10 @@ Implementación aislada para revisión sobre PR #15 integrado: 294 builds optimi
 ## ARPG-007I1 — Integración jugable inicial de Loot 2.0
 
 Perfil experimental separado y opt-in, recompensas reales de bajas regulares y fisuras ganadas, mochila/monedas/taller 2.0 persistentes, previsualización Balance 2.0. [Contrato, uso, pruebas y pendientes](ARPG-007I1.md). El combate, EXP, pasivas y economía clásicos no se sustituyen. ARPG-007I2 propuesto: revisar en navegador real y conectar estadística/encuentros sin doble escalado; ARPG-007 abierta.
+
+## ARPG-008A — Renovación de presentación del juego
+
+- **Estado:** implementada en rama de revisión; aceptación visual pendiente.
+- **Alcance:** 3D normal, diagnóstico fuera de UI, transiciones, menús agrupados, estilo e iluminación/portales. Persistencia y mecánicas se conservan.
+- **Aceptación:** 114/114 pruebas Node, smoke PC/móvil con WebGL real, flujo de combate y partidas clásico/experimental. No eliminar 2D residual hasta verificar 3D.
+- **Contrato y siguientes entregas:** [ARPG-008A](ARPG-008A.md). [Brief narrativo](WORLD_BIBLE_BRIEF.md) para trabajo paralelo de concepto sin canon definitivo.

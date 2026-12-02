@@ -1,9 +1,18 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ARPG – Fase 1</title>
-<link rel="stylesheet" href="css/main.css"></head><body>
+<title>ARPG · Mundo 3D</title>
+<link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/presentation.css"></head><body>
 <script src="js/boot.js"></script>
+<div id="arpg-render-status" role="status" aria-live="polite">
+  <div class="arpg-status-card"><span class="arpg-kicker">ARPG · mundo 3D</span>
+    <h2 class="arpg-loading">Preparando el mundo</h2>
+    <p class="arpg-loading">Iniciando el renderizador y la escena.</p>
+    <h2 class="arpg-failure">No se pudo iniciar el mundo 3D</h2>
+    <p class="arpg-failure">Comprobá la conexión y que WebGL esté disponible. Tu partida no se ha borrado.</p>
+    <button class="arpg-failure" onclick="location.reload()">Reintentar</button>
+  </div>
+</div>
 
 <h1>⚔️ ARPG – Fase 1: Stats, Clases y Loot</h1>
 <div id="msg"></div>
@@ -46,4 +55,5 @@
 <p class="m">Vida enemigo = Base·1.6^D · Daño enemigo = Base·1.35^D · D: Normal=0 … Tormento XX=23</p></section>
 
 <script src="js/main.js"></script>
-<script type="module" src="js/game-v2/bridge.mjs"></script></body></html>
+<script type="module" src="js/game-v2/bridge.mjs"></script>
+<script type="module" src="js/presentation/main.mjs"></script></body></html>

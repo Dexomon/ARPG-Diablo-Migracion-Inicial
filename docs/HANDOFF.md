@@ -109,3 +109,7 @@ Base main `7aa5c5a39f2311efc21b8b7fa89dc0579ccc7406`, PR #15 integrado; rama `fe
 ## ARPG-007I1 — Inicio de integración jugable
 
 Base main `2e1122705064cfdd6dad06dd6d52ddda025afcd8` (PR #16 integrado); rama `feat/arpg-007i1-live-loot`. Nuevos módulos `js/game-v2/`, pruebas `tests/game-v2/` y [contrato y uso](ARPG-007I1.md). Perfil explícito `?loot2=1`, clave independiente, enganche final de bajas/fisuras y taller con progreso persistente, sin sustituir combate ni monedas clásicos. No sumar estadísticas 2.0 a las antiguas; preview únicamente. Siguiente 007I2: Codex/revisión independiente y pruebas físicas, contrato de combate/encuentros y medición de eventos. Preservar `legacy/`; ARPG-007 sigue abierta.
+
+## ARPG-008A — Presentación 3D y nueva prioridad
+
+Base main `928913b44e82c65d66ab8cebbeccc3c97adbb789` (PR #17 integrado); rama `feat/arpg-008a-3d-presentation`. Inicio de renovación autorizada del juego: 3D normal, 2D sólo diagnóstico explícito, carga/error recuperable, transiciones de llegada, agrupación de menús, navegación común y portales/iluminación. Sin cambios en daño, economía ni claves de guardado. **114/114 pruebas Node**; smoke WebGL bloqueado por binario Chromium ausente (127). [Contrato y revisión Codex](ARPG-008A.md), [brief narrativo](WORLD_BIBLE_BRIEF.md). Mantener revisión hasta comprobar arranque y gameplay físicos; luego vertical slice de combate 008B, arte original y mapas. 007I2 sigue pendiente.
