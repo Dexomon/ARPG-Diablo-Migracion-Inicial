@@ -30,12 +30,13 @@ export async function createAtlas({id,nodes,edges}) {
     }
     const options=ordered(entry.options??[]), requirements=ordered(entry.requirements??[]);
     check(kind==='maestría'?options.length>=2:options.length===0,'Opciones inválidas');
+    check(requirements.length === (kind==='maestría' ? 2 : 0),'Cantidad de requisitos inválida');
     catalog.set(key,Object.freeze({id:key,region,cost,root,kind,label,discipline,options,requirements}));
     neighbors.set(key,new Set());
   }
   check(roots.size===classes.length,'Faltan raíces');
   for(const node of catalog.values())for(const key of node.requirements)
-    check(node.kind==='maestría'&&catalog.get(key)?.region===node.region&&key!==node.id&&!catalog.get(key).root,'Requisito inválido');
+    check(catalog.get(key)?.kind==='notable' && catalog.get(key).region===node.region,'Requisito inválido');
   for(const edge of edges){
     check(Array.isArray(edge)&&edge.length===2,'Arista inválida');
     const [a,b]=edge;
@@ -60,7 +61,9 @@ export async function createAtlas({id,nodes,edges}) {
   const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
 
   function normalize(s,authority){
-    check(s?.version===2&&s.atlas===id&&s.hash===hash&&roots.has(s.cls)&&natural(s.revision),'Perfil incompatible');
+    check(s?.version===3&&s.atlas===id&&s.hash===hash&&roots.has(s.cls)&&natural(s.revision),'Perfil incompatible');
+    check(text(authority?.characterId) && authority.characterId.trim().length>0 &&
+      s.characterId===authority.characterId && s.cls===authority.cls,'Personaje o clase sin autorización');
     const earned=receipts(s.earned), available=new Set(receipts(authority.earned));
     check(earned.every(key=>available.has(key)),'Recibo sin respaldo');
     const allocated=ordered(s.allocated), selected=new Set(allocated);
@@ -82,7 +85,7 @@ export async function createAtlas({id,nodes,edges}) {
     ordered(jewels.map(([,jewel])=>jewel));
     for(const [key,jewel] of jewels)check(selected.has(key)&&catalog.get(key).kind==='engarce'&&owned.has(jewel),'Joya incompatible');
     check(plan.every(key=>catalog.has(key)&&!catalog.get(key).root),'Plan inválido');
-    return Object.freeze({version:2,atlas:id,hash,cls:s.cls,revision:s.revision,allocated,earned,masteries,jewels,plan});
+    return Object.freeze({version:3,atlas:id,hash,characterId:s.characterId,cls:s.cls,revision:s.revision,allocated,earned,masteries,jewels,plan});
   }
   function change(state,authority,patch){
     normalize(state,authority);
@@ -93,9 +96,15 @@ export async function createAtlas({id,nodes,edges}) {
     if(value!==null)next.push([key,value]);
     return next;
   }
+  const sortedNodes = Object.freeze([...catalog.keys()].sort().map(key=>catalog.get(key)));
+  const connections = sortedNodes.flatMap(node=>neighbors.get(node.id)
+    .filter(next=>node.id<next).map(next=>Object.freeze([node.id,next])));
+  const regions = [...Map.groupBy(sortedNodes,node=>node.region)].sort(([a],[b])=>a-b)
+    .map(([region,group])=>Object.freeze({id:region,nodeIds:Object.freeze(group.map(node=>node.id))}));
   return Object.freeze({
-    nodes:Object.freeze([...catalog.values()]),
-    empty(cls,authority){return normalize({version:2,atlas:id,hash,cls,revision:0,allocated:[],
+    nodes:sortedNodes, edges:Object.freeze(connections), regions:Object.freeze(regions),
+    roots:Object.freeze(Object.fromEntries(classes.map(cls=>[cls,roots.get(cls)]))),
+    empty(cls,authority){return normalize({version:3,atlas:id,hash,characterId:authority?.characterId,cls,revision:0,allocated:[],
       earned:authority.earned,masteries:[],jewels:[],plan:[]},authority);},
     syncPoints(s,a){return change(s,a,{earned:a.earned});},
     balance(s,a){
