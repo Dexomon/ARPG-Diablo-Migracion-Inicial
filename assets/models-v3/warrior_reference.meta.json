@@ -1,0 +1,211 @@
+{
+  "id": "warrior_reference",
+  "label": "Guerrero de Edran (v3 · Blender)",
+  "blender_version": "5.3.0",
+  "glb_file": "assets/models-v3/warrior_reference.glb",
+  "blend_file": "assets/models-v3/source/warrior_reference.blend",
+  "glb_bytes": 4845072,
+  "blend_bytes": 4439716,
+  "sockets": [
+    "socket_back",
+    "socket_chest",
+    "socket_hand_L",
+    "socket_hand_R",
+    "socket_head",
+    "socket_shoulder_L",
+    "socket_shoulder_R",
+    "socket_waist"
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "frames": 60,
+      "duration_s": 1.967,
+      "loop": true
+    },
+    {
+      "name": "walk",
+      "frames": 36,
+      "duration_s": 1.167,
+      "loop": true
+    },
+    {
+      "name": "run",
+      "frames": 24,
+      "duration_s": 0.767,
+      "loop": true
+    },
+    {
+      "name": "attack",
+      "frames": 36,
+      "duration_s": 1.167,
+      "loop": false
+    },
+    {
+      "name": "hit",
+      "frames": 20,
+      "duration_s": 0.633,
+      "loop": false
+    },
+    {
+      "name": "defeat",
+      "frames": 42,
+      "duration_s": 1.367,
+      "loop": false
+    }
+  ],
+  "weights": {
+    "total_vertices": 8288,
+    "unweighted_vertices": 0,
+    "max_influences_observed": 4,
+    "max_weight_sum_error": 0.0
+  },
+  "stats": {
+    "total_triangles": 15814,
+    "total_vertices": 8288,
+    "mesh_count": 6,
+    "material_count": 7,
+    "materials": [
+      "mat_warrior_bronze",
+      "mat_warrior_cloth",
+      "mat_warrior_eye",
+      "mat_warrior_hair",
+      "mat_warrior_leather",
+      "mat_warrior_skin",
+      "mat_warrior_steel"
+    ],
+    "deform_bone_count": 37,
+    "control_bone_count": 4,
+    "deform_bones": [
+      "pelvis",
+      "spine_01",
+      "spine_02",
+      "chest",
+      "neck",
+      "head",
+      "jaw",
+      "cloak_01",
+      "cloak_02",
+      "clavicle_L",
+      "upperarm_L",
+      "lowerarm_L",
+      "hand_L",
+      "thumb_01_L",
+      "thumb_02_L",
+      "index_01_L",
+      "index_02_L",
+      "middle_01_L",
+      "middle_02_L",
+      "clavicle_R",
+      "upperarm_R",
+      "lowerarm_R",
+      "hand_R",
+      "thumb_01_R",
+      "thumb_02_R",
+      "index_01_R",
+      "index_02_R",
+      "middle_01_R",
+      "middle_02_R",
+      "thigh_L",
+      "shin_L",
+      "foot_L",
+      "toe_L",
+      "thigh_R",
+      "shin_R",
+      "foot_R",
+      "toe_R"
+    ],
+    "per_mesh": {
+      "mesh_body_organic": {
+        "triangles": 5314,
+        "vertices": 2739,
+        "materials": [
+          "mat_warrior_skin",
+          "mat_warrior_eye",
+          "mat_warrior_hair",
+          "mat_warrior_steel",
+          "mat_warrior_bronze",
+          "mat_warrior_leather",
+          "mat_warrior_cloth"
+        ],
+        "uv_layers": 1
+      },
+      "mesh_armor_plate": {
+        "triangles": 7000,
+        "vertices": 3680,
+        "materials": [
+          "mat_warrior_skin",
+          "mat_warrior_eye",
+          "mat_warrior_hair",
+          "mat_warrior_steel",
+          "mat_warrior_bronze",
+          "mat_warrior_leather",
+          "mat_warrior_cloth"
+        ],
+        "uv_layers": 1
+      },
+      "mesh_cloak_fabric": {
+        "triangles": 1076,
+        "vertices": 562,
+        "materials": [
+          "mat_warrior_skin",
+          "mat_warrior_eye",
+          "mat_warrior_hair",
+          "mat_warrior_steel",
+          "mat_warrior_bronze",
+          "mat_warrior_leather",
+          "mat_warrior_cloth"
+        ],
+        "uv_layers": 1
+      },
+      "eq_helmet": {
+        "triangles": 988,
+        "vertices": 517,
+        "materials": [
+          "mat_warrior_skin",
+          "mat_warrior_eye",
+          "mat_warrior_hair",
+          "mat_warrior_steel",
+          "mat_warrior_bronze",
+          "mat_warrior_leather",
+          "mat_warrior_cloth"
+        ],
+        "uv_layers": 1
+      },
+      "eq_weapon_mandoble": {
+        "triangles": 360,
+        "vertices": 192,
+        "materials": [
+          "mat_warrior_skin",
+          "mat_warrior_eye",
+          "mat_warrior_hair",
+          "mat_warrior_steel",
+          "mat_warrior_bronze",
+          "mat_warrior_leather",
+          "mat_warrior_cloth"
+        ],
+        "uv_layers": 1
+      },
+      "eq_shield": {
+        "triangles": 1076,
+        "vertices": 598,
+        "materials": [
+          "mat_warrior_skin",
+          "mat_warrior_eye",
+          "mat_warrior_hair",
+          "mat_warrior_steel",
+          "mat_warrior_bronze",
+          "mat_warrior_leather",
+          "mat_warrior_cloth"
+        ],
+        "uv_layers": 1
+      }
+    }
+  },
+  "renders": [
+    "blender_front.png",
+    "blender_iso.png",
+    "blender_closeup_face.png",
+    "blender_back.png"
+  ]
+}

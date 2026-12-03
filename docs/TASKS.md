@@ -1,5 +1,11 @@
 # Backlog priorizado
 
+## ARPG-008C2B.1 — Pipeline Blender 5.3 y Guerrero de referencia v3
+
+- **Estado:** implementado en rama `feat/arpg-008c2b1-warrior-pipeline` desde `main@2d8f07a` para revisión visual y técnica; no activado en el juego.
+- **Alcance:** pipeline modular `tools/blender-v3/`, Guerrero de Edran v3 (`15.814` tris, 37 huesos deformables, 4 IK, 8 sockets, 7 materiales PBR / 21 texturas originales, 6 animaciones NLA, `.blend` + `.glb`), cargador GLB nativo para Three.js r128 (`js/models-v2/glb-loader.mjs`) y comparativa `v3 vs v1` en `model-lab/`. Sin cambios en motor, guardados, balance, Loot 2.0, pasivas ni canon.
+- **Aceptación:** 3 iteraciones visuales en Blender EEVEE, 19/19 pruebas `models-v2`, 163/163 pruebas generales, reducción de draw calls (`22` vs `48` de v1) y verificación WebGL en PC (`1280×800`) y móvil (`390×844`). [Detalle, capturas y métricas](ARPG-008C2B1.md).
+
 ## ARPG-008C2 — Colección 3D de jefes, enemigos y Tharun
 
 - **Estado:** en revisión en PR #28 (`feat/arpg-008c2-enemy-models`), con correcciones de comparación semántica glTF, CRLF en Windows y encuadre/telemetría en `model-lab/`; no activado en el juego.
