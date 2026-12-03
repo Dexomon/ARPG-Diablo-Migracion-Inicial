@@ -1,6 +1,6 @@
 # H — Primer esqueleto del mundo
 
-Propuestas sin canon. Completar en WORLD-002 a WORLD-007 una vez aprobada la premisa. Mantener [contratos del juego](01-continuidad.md). Se evita fijar nombres propios mientras la idea central está en revisión.
+Dirección H aprobada; completar sus propuestas específicas en WORLD-003 a WORLD-007. [WORLD-002](02-cosmologia.md) desarrolla y prevalece en cosmología, identidad de Sárevan y retorno de los cuatro. Mantener [contratos del juego](01-continuidad.md). Se evita fijar nombres propios mientras la idea central está en revisión.
 
 ## Cosmología en capas
 
@@ -9,11 +9,11 @@ Propuestas sin canon. Completar en WORLD-002 a WORLD-007 una vez aprobada la pre
 | Titanes | Seres primigenios, anteriores al orden divino presente, capaces de pactos y obras de enorme escala | No omnipotentes. El letargo reduce su capacidad de intervención. Confinaron al archimago; causa y coste del letargo pendientes. |
 | Dioses de custodia | Entidades reales con funciones limitadas y dominios específicos, herederas de un orden de pactos | Una corona es responsabilidad delimitada, no propiedad absoluta. No se gana matando a su custodio. |
 | Divinidades hostiles | Entidades divinas con ámbitos acotados que buscan dominio o privilegios en vez de protección | No una segunda creación malvada por naturaleza; pueden enfrentar a otros dioses y al archimago por intereses distintos. |
-| Demonios | Linajes o habitantes de ámbitos todavía desconocidos | El archimago es uno de sus individuos malignos; no todos comparten naturaleza moral, poder o lealtad. Su origen y relaciones interdimensionales requieren definición. |
+| Demonios | Linajes o habitantes de ámbitos todavía desconocidos | El archimago no pertenece necesariamente a ellos: se ha acordado que es un dios antiguo. No todos los demonios comparten naturaleza moral, poder o lealtad. Su origen y relaciones interdimensionales requieren definición. |
 | Seres míticos | Criaturas raras, organismos longevos, guardianes, especies de leyenda, posibles inteligencias no humanas | Distintos de dioses y Titanes, hábitats y capacidades propias. |
 | Pueblos mortales | Sociedades humanas y no humanas con autonomía cultural | Ninguna clase, oficio, religión o moralidad se asigna sólo por ascendencia. |
 
-Se propone que Titanes y dioses no sean equivalentes, y que los términos sean reconocibles incluso cuando distintas culturas discrepen. La lengua del pacto puede ser anterior a los registros conocidos o venir de otro ámbito. No decidir cuál hasta definir el origen del archimago. No asumir que es el autor del libro por conocer su idioma.
+Se propone que Titanes y dioses no sean equivalentes, y que los términos sean reconocibles incluso cuando distintas culturas discrepen. La lengua del pacto puede ser anterior a los registros conocidos o venir de otro ámbito. La versión WORLD-002 propone el Veyr antiguo como lengua común con registro titánico especializado; nombres y origen precisos siguen en revisión. No asumir que es el autor del libro por conocer su idioma.
 
 ## Magia y sus instituciones
 

@@ -1,6 +1,6 @@
 # WORLD-001 — Registro de decisiones y entrega
 
-Versión 0.3 · Pendiente de aprobación del propietario.
+Versión 0.4 · Dirección H aprobada, detalles en revisión.
 
 ## Evaluación cualitativa de alternativas
 
@@ -23,7 +23,7 @@ No fusionar A/B/C ni las nuevas D–G. Consultar la [comparativa ampliada](01-co
 
 | ID | Pregunta | Estado |
 |---|---|---|
-| DEC-W001-01 | ¿Aprobar H (variante autoral de D), otra alternativa o pedir una nueva variante? | Pendiente; primera ronda recomendaba A; segunda ronda amplía las opciones |
+| DEC-W001-01 | ¿Aprobar H (variante autoral de D), otra alternativa o pedir una nueva variante? | Resuelto: H, variante del propietario de D; las otras opciones quedan archivadas |
 | DEC-W001-02 | ¿Mantener fantasía oscura medieval/gótica como base, con esperanza y diversidad ambiental? | Propuesta consistente con la dirección actual |
 | DEC-W001-03 | ¿Cuánto sabe la gente corriente de la ley sobrenatural? | Pendiente hasta 002 |
 | DEC-W001-04 | ¿Qué papel tienen dioses/Titanes en la verdad objetiva frente a cultos e historias? | Pendiente hasta 002 |
@@ -52,6 +52,10 @@ Verificación local de esta entrega exclusivamente textual: siete documentos, 25
 
 ## Tercera ronda: desarrollo de la propuesta del propietario
 
-Dexo expresa interés por D y aporta una trama propia: libro cerrado e indestructible hallado hace 700 años, expedición marítima, torre sumergida, prisionero de identidad falsa, custodia real, liberación de un archimago demoníaco encerrado por Titanes dormidos y guerra. Se registra como [H — El pacto de las páginas selladas](01H-pacto-paginas-selladas.md). No se interpreta como aprobación definitiva del universo. Los acontecimientos aportados se distinguen de las soluciones candidatas. [Campaña](01H-campana.md), [mundo](01H-mundo.md), [preguntas abiertas](01H-pendientes.md). Mantener A–G intactos. Sólo se toca docs/world/. Próximo gate: confirmar H y desarrollar WORLD-002 sin cerrar los detalles que aún no se definieron.
+Registro histórico de la tercera ronda (antes de la corrección de identidad del archimago en la cuarta): Dexo expresa interés por D y aporta una trama propia: libro cerrado e indestructible hallado hace 700 años, expedición marítima, torre sumergida, prisionero de identidad falsa, custodia real, liberación de un archimago demoníaco encerrado por Titanes dormidos y guerra. Se registra como [H — El pacto de las páginas selladas](01H-pacto-paginas-selladas.md). No se interpreta como aprobación definitiva del universo. Los acontecimientos aportados se distinguen de las soluciones candidatas. [Campaña](01H-campana.md), [mundo](01H-mundo.md), [preguntas abiertas](01H-pendientes.md). Mantener A–G intactos. Sólo se toca docs/world/. Próximo gate: confirmar H y desarrollar WORLD-002 sin cerrar los detalles que aún no se definieron.
 
 Verificación documental de la tercera ronda: siete archivos nuevos o actualizados, 33 enlaces relativos resueltos, tabla de nueve anclajes autorales y 17 preguntas pendientes. Ningún cambio ejecutable; no se ejecutaron pruebas de gameplay.
+
+## Cuarta ronda — H aprobada y precisada
+
+El propietario confirma la dirección H y corrige la identidad del archimago: uno de los cinco grandes dioses, rebelde que pretende imponer su propia visión del mundo. Los cuatro restantes se sacrifican; el libro titánico es una salvaguarda que, incluso si el prisionero escapa sin él, permite restituir a los cuatro. Sárevan cree que apropia su poder; en realidad las fórmulas permiten su retorno. Permanecen en letargo tras la restitución. Esta revisión sustituye las hipótesis anteriores incompatibles. [Auditoría WORLD-002](02-auditoria.md) distingue lo acordado de las propuestas nuevas. Se mantiene el archivo A–G. No se modifica el motor ni la rama de pasivas. Primer borrador de WORLD-003 (geografía y economía) incluido; completar catálogo territorial como siguiente fase.

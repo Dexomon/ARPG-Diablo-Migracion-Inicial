@@ -45,4 +45,6 @@ Se han preservado las tres alternativas previas. Cada nueva alternativa declara 
 
 ## Variante H: propuesta autoral de Dexo
 
-H, [El pacto de las páginas selladas](01H-pacto-paginas-selladas.md), es una variante deliberada de D, no una mezcla de todas las leyes sobrenaturales. Une custodias divinas, Titanes dormidos, un libro inseparable de un pacto antiguo y el engaño de un archimago. Su ventaja es una trama de campaña concreta con descubrimiento, investigación y guerra; su riesgo es que el traslado y la liberación parezcan arbitrarios. La propuesta de dos cierres y autorización externa debe validarse antes de canon. La evaluación de A–G corresponde a las dos rondas anteriores.
+H, [El pacto de las páginas selladas](01H-pacto-paginas-selladas.md), es una variante deliberada de D, no una mezcla de todas las leyes sobrenaturales. Une custodias divinas, Titanes dormidos, un libro inseparable de un pacto antiguo y el engaño de un archimago. Su ventaja es una trama de campaña concreta con descubrimiento, investigación y guerra; su riesgo es que el traslado y la liberación parezcan arbitrarios. La propuesta de dos cierres y autorización externa se ha desarrollado en [WORLD-002](02-libro-y-pacto.md) como mecanismo candidato. La evaluación de A–G corresponde a las dos rondas anteriores.
+
+**Decisión posterior:** dirección H aprobada por Dexo, con un dios antiguo rebelde, cuatro dioses sacrificados y el retorno protegido por el libro. Esta matriz conserva las alternativas iniciales como registro histórico, no como opciones simultáneas del canon.

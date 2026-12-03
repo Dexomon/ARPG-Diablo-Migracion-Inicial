@@ -1,6 +1,6 @@
 # H — Decisiones abiertas y continuidad
 
-Estado: **propuesta en desarrollo basada en aportes de Dexo**. No eliminar la ambigüedad autoral antes de que se decida. D sigue independiente y A–G se conservan históricamente. H es la principal dirección a explorar, no canon aprobado. Consultar [fundamentos](01H-pacto-paginas-selladas.md), [campaña](01H-campana.md), [mundo](01H-mundo.md).
+Estado: **dirección aprobada y desarrollo en revisión**. Ver [auditoría WORLD-002](02-auditoria.md) para las resoluciones candidatas actuales. No eliminar la ambigüedad autoral antes de que se decida. D sigue independiente y A–G se conservan históricamente. H es la dirección aprobada por el propietario; los detalles nuevos no quedan automáticamente aprobados. Consultar [fundamentos](01H-pacto-paginas-selladas.md), [campaña](01H-campana.md), [mundo](01H-mundo.md).
 
 ## Tres niveles de compromiso
 
@@ -10,11 +10,11 @@ Estado: **propuesta en desarrollo basada en aportes de Dexo**. No eliminar la am
 
 | ID | Pregunta | Próxima fase |
 |---|---|---|
-| H-DEC-01 | ¿Aprobamos esta variante como dirección del universo? | 001 |
+| H-DEC-01 | Dirección H aprobada con los cambios sobre el antiguo dios y los cuatro sacrificios | Resuelto |
 | H-DEC-02 | ¿Cuál es la naturaleza del libro y el procedimiento exacto de apertura/liberación? | 002 |
 | H-DEC-03 | ¿Qué llevó a los Titanes a encerrar al archimago y entrar en letargo? | 002 |
 | H-DEC-04 | ¿El idioma es titánico, anterior a ellos o de otro ámbito? ¿Quién lo creó? | 002 |
-| H-DEC-05 | ¿Qué son los demonios, de dónde llegó el archimago, por qué es maligno y qué busca? | 002/004 |
+| H-DEC-05 | ¿Qué son los demonios, cuál es el origen de los cinco y cómo se define la biografía del rebelde? | 002/004 |
 | H-DEC-06 | ¿Cuáles son los dioses y sus custodias, qué papel tienen los dioses hostiles? | 002 |
 | H-DEC-07 | ¿Cuántos Titanes existen, dónde descansan y qué capacidad tienen? | 002/003 |
 | H-DEC-08 | ¿Qué sostiene la barrera y el abastecimiento de la torre? ¿Qué profundidad tiene? | 002/003 |
@@ -36,7 +36,7 @@ Estado: **propuesta en desarrollo basada en aportes de Dexo**. No eliminar la am
 4. La liberación exige un mecanismo preciso y reproducible en términos del relato; debe justificarse por una cláusula existente, no por azar, más fuerza o dos reglas contradictorias.
 5. El año 0 es hallazgo; el año 700 es arranque/expedición, no necesariamente prisión +700. No fijar cuánto tiempo durmieron los Titanes sin decidirlo.
 6. Descubrimiento reciente de torre no significa ausencia total de navegación anterior: sólo percepción local de la luz y acceso difícil. Aun debe decidirse profundidad/proceso de entrada.
-7. Dioses y Titanes no son sinónimos; dioses hostiles no necesariamente siguen al archimago. No introducir un segundo conflicto universal que desplace el libro.
+7. Dioses y Titanes no son sinónimos; dioses hostiles no necesariamente siguen al archimago. No introducir un segundo conflicto universal que desplace el libro; apertura, liberación y retorno son operaciones independientes.
 8. El protagonista participa en la aventura antes de la guerra y tiene agencia local sin imponerle culpabilidad por el engaño; siete clases siguen disponibles.
 9. Repetición de mapas, botín, dificultad, endgame y Cubo no reescriben hechos históricos. No volver al mismo libro como pieza equipable o recompensa.
 10. Escalas de población, economía, tecnología y ambiente son parámetros para diseñar después; no inventar que se implementaron sistemas de economía regional.
@@ -44,4 +44,4 @@ Estado: **propuesta en desarrollo basada en aportes de Dexo**. No eliminar la am
 
 ## Traspaso
 
-Extensión de WORLD-001, misma rama narrativa independiente. No comenzar WORLD-002 formal ni cambiar los archivos de juego hasta que la dirección y sus límites estén aprobados. A–G no se descartan automáticamente. El siguiente desarrollo, si Dexo aprueba H, será una cosmología con cronología prehallazgo, lengua, pacto, prisiones, Titanes, coronas divinas y agenda del archimago, manteniendo preguntas abiertas explícitas.
+Extensión de WORLD-001, misma rama narrativa independiente. WORLD-002 comienza tras la aprobación de la dirección; no cambiar los archivos de juego. A–G no se descartan automáticamente. WORLD-002 ya contiene la cosmología, con mecanismos y nombres candidatos. Se adelanta un primer borrador de WORLD-003; completar geografía y sociedades sin perder estas preguntas.

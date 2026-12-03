@@ -1,10 +1,10 @@
 # H — El pacto de las páginas selladas
 
-**WORLD-001 · Revisión 0.3 · Propuesta del propietario desarrollada para revisión.** Título provisional. No canon aprobado. H es una variante de [D — Las coronas sin dueño](01D-coronas-sin-dueno.md), no una combinación automática de A–G. Conserva la posibilidad de coronas divinas, dioses de intereses diversos y Titanes anteriores a ellos; la trama principal nace del libro y la torre.
+**WORLD-001 · Revisión 0.4 · Dirección H aprobada por el propietario con precisiones.** Título provisional; nombres y soluciones concretas siguen en revisión. H es una variante de [D — Las coronas sin dueño](01D-coronas-sin-dueno.md), no una combinación automática de A–G. Conserva la posibilidad de coronas divinas, dioses de intereses diversos y Titanes anteriores a ellos; la trama principal nace del libro y la torre.
 
 ## 1. Fundamento aportado por Dexo
 
-Estos acontecimientos son los anclajes autorales de H. Se mantienen en el desarrollo, salvo modificación expresa del propietario; su aprobación como canon global sigue pendiente.
+Estos acontecimientos son los anclajes autorales de H. Se mantienen en el desarrollo, salvo modificación expresa del propietario; la dirección está aprobada; los detalles añadidos siguen siendo candidatos.
 
 | ID provisional | Hecho aportado |
 |---|---|
@@ -16,13 +16,15 @@ Estos acontecimientos son los anclajes autorales de H. Se mantienen en el desarr
 | H-REG-02 | Una barrera mágica permite entrar en la torre y respirar bajo el agua; hay bibliotecas enormes, habitaciones y espacios habitables. |
 | H-NPC-01 | En la torre vive un mago encerrado. Los exploradores encuentran en las paredes escritura parecida a la del libro, dibujos de libros y el mismo símbolo del pacto. |
 | H-EVE-03 | El mago afirma sufrir una maldición y necesitar el libro para salir. Explica cómo abrirlo, lo que permite a los aventureros demostrar su conocimiento ante el rey y conseguir que se traslade a la torre tras una aventura prolongada. |
-| H-NPC-02 | En realidad es un archimago demoníaco maligno, encerrado por Titanes que ahora duermen. Al recibir el libro consigue liberarse y se desencadena una guerra. |
+| H-NPC-02 | En realidad es un antiguo dios rebelde, uno de los cinco más poderosos de su generación, encerrado por Titanes que ahora duermen. Al recibir el libro consigue liberarse y se desencadena una guerra. |
+| H-EVE-04 | Los otros cuatro grandes dioses se sacrificaron. Los Titanes crearon el libro para proteger la posibilidad de su retorno incluso si el archimago se liberaba de otra manera. |
+| H-EVE-05 | El archimago pretende rehacer el mundo a su gusto y ser la autoridad principal, no destruirlo. Cree que el libro da los poderes de los cuatro, pero sus fórmulas los liberan. Los cuatro permanecen en letargo tras la liberación. |
 
 El antecedente estético de un grimorio misterioso no autoriza copiar nombres, diseños, textos o criaturas de otras obras. El libro no se denomina Necronomicón en el canon del juego.
 
 ## 2. Solución provisional al misterio
 
-**Núcleo candidato:** el libro es un instrumento de testimonio y custodia, no un manual de hechizos ni una batería omnipotente. Los Titanes separaron la prisión de su documento original para que el prisionero no pudiera modificarla desde dentro. La inscripción de cubierta identifica a las partes de un pacto en una lengua anterior o ajena a las tradiciones conocidas. El dibujo expresa relaciones entre partes, no una receta mágica que funcione por reproducirse.
+**Núcleo candidato:** el libro es un instrumento de testimonio, custodia y retorno de los cuatro, no una batería omnipotente. La [cosmología revisada](02-cosmologia.md) y [el mecanismo](02-libro-y-pacto.md) prevalecen sobre los detalles incompletos de esta primera propuesta. Los Titanes separaron la prisión de su documento original para que el prisionero no pudiera modificarla desde dentro. La inscripción de cubierta identifica a las partes de un pacto en una lengua anterior o ajena a las tradiciones conocidas. El dibujo expresa relaciones entre partes, no una receta mágica que funcione por reproducirse.
 
 El nombre de trabajo «Libro del Testigo» puede usarse en documentos de diseño, nunca como nombre definitivo. Los pueblos pueden llamarlo de varias maneras («el Libro Cerrado», «el Hallazgo») sin conocer su propósito real.
 
@@ -68,7 +70,7 @@ Los Titanes duermen en el presente; todavía no se establece cuántos hay, dónd
 
 | Capa | Conoce o interpreta |
 |---|---|
-| Diseñador | El mago es el archimago demoníaco maligno encerrado por los Titanes; libro y torre son piezas del mismo pacto. La liberación desencadenará guerra. |
+| Diseñador | El mago es uno de los cinco grandes dioses, rebelde y hostil, confinado por los Titanes; el libro conserva el procedimiento de retorno de los otros cuatro. Su aspecto demoníaco es interpretación posible, no especie. La liberación desencadenará guerra. |
 | Público del año 700 | El libro es una reliquia cerrada custodiada por la capital; no hay origen demostrado. Algunos cultos tienen explicaciones propias. |
 | Rey y custodios | Historial de custodia, riesgos conocidos, pruebas previas fallidas. Ignoran la identidad real del prisionero. |
 | Exploradores | Luz oculta, barrera, bibliotecas, escritura y símbolo parecidos; mago aparentemente capaz de traducir. |
@@ -79,4 +81,4 @@ No usar narrador omnisciente en el prólogo para anunciar el engaño al jugador.
 
 ## 6. Criterio de continuación
 
-Aprobación pendiente de H como premisa y de sus soluciones propuestas. No fijar aún nombre del mundo, del libro, del archimago, capital, linajes, especies, calendario, idioma, cosmología íntegra, número de Titanes o desenlace. Se conservan [las aperturas y estructura de campaña](01H-campana.md), [el esqueleto de mundo](01H-mundo.md) y [el registro de preguntas](01H-pendientes.md). Ninguna modifica el juego.
+H aprobada como dirección por Dexo; las soluciones concretas y nombres de trabajo de WORLD-002 siguen en revisión. No fijar aún nombres definitivos del mundo, libro, archimago, capital, linajes, especies, calendario, idioma, número de Titanes o desenlace. Se conservan [las aperturas y estructura de campaña](01H-campana.md), [el esqueleto de mundo](01H-mundo.md) y [el registro de preguntas](01H-pendientes.md). Ninguna modifica el juego.
