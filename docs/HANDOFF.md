@@ -131,3 +131,7 @@ Base main `928913b44e82c65d66ab8cebbeccc3c97adbb789` (PR #17 integrado); rama `f
 Base main `89369c0d1f49ec1f29a540a1e77b7e73856347e3` (PR #19 integrado). Rama `feat/arpg-008b-combat-readability`. Nuevos módulos `js/gameplay-v2/`: esquiva con recarga real y pose corta, entradas liberadas en pausa/foco/escena, bloqueo de acciones fuera de juego, objetivo válido y áreas peligrosas legibles con temporizador real. Motor, guardados y balance intactos. 125/125 pruebas Node; navegador bloqueado por ausencia de Chromium (127), smoke preparado. [Contrato y pruebas para Codex](ARPG-008B1.md). Siguiente 008B2: movilidad/colisiones y encuentro de combate de referencia. ARPG-WORLD en espera de Antigravity, sin canon nuevo.
 
 ARPG-008B1 revisada sobre `99dd2ec`. Pasaron 125 pruebas y tres smoke tests con ambos perfiles. La aceptación con dispositivos físicos sigue pendiente. [Resultados y reproducción](ARPG-008B1.md#revisión-del-pr-20-sobre-99dd2ec)
+
+PAS-01 en revisión. Núcleo aislado con siete raíces, 120 posiciones asignables y ensayo sintético de 1.680. El piloto está desactivado en ambos perfiles. Cotejado con el plan del propietario: nueve grupos piloto, presupuestos por recibos, rutas, planes, maestrías y referencias únicas de joya. [Contrato y reproducción](PAS-01.md)
+
+Revisión correctiva PAS-01 en el PR #23. Esquema 3 ligado al personaje y clase autorizados, requisitos estrictos de maestría, topología inmutable y Dijkstra con cola de prioridad. [Pruebas y medición comparativa](PAS-01.md#revisión-correctiva-del-pr-23)

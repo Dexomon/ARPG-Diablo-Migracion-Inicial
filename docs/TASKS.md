@@ -142,3 +142,7 @@ Perfil experimental separado y opt-in, recompensas reales de bajas regulares y f
 - **Contrato:** [ARPG-008B1](ARPG-008B1.md). Próximo 008B2: movilidad y colisiones, arquetipos de enemigo y encuentro de referencia.
 
 ARPG-008B1 revisada sobre `99dd2ec`. Pasaron 125 pruebas y tres smoke tests con ambos perfiles. La aceptación con dispositivos físicos sigue pendiente. [Resultados y reproducción](ARPG-008B1.md#revisión-del-pr-20-sobre-99dd2ec)
+
+PAS-01 en revisión. Núcleo aislado con siete raíces, 120 posiciones asignables y ensayo sintético de 1.680. El piloto está desactivado en ambos perfiles. Cotejado con el plan del propietario: nueve grupos piloto, presupuestos por recibos, rutas, planes, maestrías y referencias únicas de joya. [Contrato y reproducción](PAS-01.md)
+
+Revisión correctiva PAS-01 en el PR #23. Esquema 3 ligado al personaje y clase autorizados, requisitos estrictos de maestría, topología inmutable y Dijkstra con cola de prioridad. [Pruebas y medición comparativa](PAS-01.md#revisión-correctiva-del-pr-23)
