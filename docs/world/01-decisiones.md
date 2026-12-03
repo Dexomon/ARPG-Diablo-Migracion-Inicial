@@ -1,6 +1,6 @@
 # WORLD-001 — Registro de decisiones y entrega
 
-Versión 0.2 · Pendiente de aprobación del propietario.
+Versión 0.3 · Pendiente de aprobación del propietario.
 
 ## Evaluación cualitativa de alternativas
 
@@ -23,7 +23,7 @@ No fusionar A/B/C ni las nuevas D–G. Consultar la [comparativa ampliada](01-co
 
 | ID | Pregunta | Estado |
 |---|---|---|
-| DEC-W001-01 | ¿Elegir una alternativa A–G o pedir una variante? | Pendiente; primera ronda recomendaba A; segunda ronda amplía las opciones |
+| DEC-W001-01 | ¿Aprobar H (variante autoral de D), otra alternativa o pedir una nueva variante? | Pendiente; primera ronda recomendaba A; segunda ronda amplía las opciones |
 | DEC-W001-02 | ¿Mantener fantasía oscura medieval/gótica como base, con esperanza y diversidad ambiental? | Propuesta consistente con la dirección actual |
 | DEC-W001-03 | ¿Cuánto sabe la gente corriente de la ley sobrenatural? | Pendiente hasta 002 |
 | DEC-W001-04 | ¿Qué papel tienen dioses/Titanes en la verdad objetiva frente a cultos e historias? | Pendiente hasta 002 |
@@ -49,3 +49,9 @@ Rama propuesta `docs/arpg-world-001` desde `main@5b748e8`. Alcance exclusivo `do
 La base del encargo procede de [WORLD_BIBLE_BRIEF](../WORLD_BIBLE_BRIEF.md) y de la recapitulación previa de las ocho fases de Antigravity. No se recuperaron íntegramente los prompts originales; los nuevos documentos reconstruyen su alcance sin afirmar que reproduzcan su texto. Si aparecen posteriormente, contrastar antes de consolidar canon.
 
 Verificación local de esta entrega exclusivamente textual: siete documentos, 25 enlaces relativos resueltos contra el árbol de main y los archivos nuevos, tres alternativas explícitamente independientes, ocho etapas, todas las rutas limitadas a docs/world/. Se cotejaron las especificaciones citadas y la base del repositorio; no se ejecutaron pruebas de juego o navegador porque no hay cambios ejecutables. La segunda ronda solicitada por el propietario añade cuatro alternativas, mantiene A/B/C sin modificaciones y actualiza este índice de decisiones. Se verificaron 33 enlaces relativos en los ocho archivos nuevos o actualizados y que el alcance permanezca en docs/world/. No se ejecutaron pruebas de gameplay (entrega documental). No hay canon nuevo. WORLD-002 sólo después de DEC-W001-01 resuelta.
+
+## Tercera ronda: desarrollo de la propuesta del propietario
+
+Dexo expresa interés por D y aporta una trama propia: libro cerrado e indestructible hallado hace 700 años, expedición marítima, torre sumergida, prisionero de identidad falsa, custodia real, liberación de un archimago demoníaco encerrado por Titanes dormidos y guerra. Se registra como [H — El pacto de las páginas selladas](01H-pacto-paginas-selladas.md). No se interpreta como aprobación definitiva del universo. Los acontecimientos aportados se distinguen de las soluciones candidatas. [Campaña](01H-campana.md), [mundo](01H-mundo.md), [preguntas abiertas](01H-pendientes.md). Mantener A–G intactos. Sólo se toca docs/world/. Próximo gate: confirmar H y desarrollar WORLD-002 sin cerrar los detalles que aún no se definieron.
+
+Verificación documental de la tercera ronda: siete archivos nuevos o actualizados, 33 enlaces relativos resueltos, tabla de nueve anclajes autorales y 17 preguntas pendientes. Ningún cambio ejecutable; no se ejecutaron pruebas de gameplay.

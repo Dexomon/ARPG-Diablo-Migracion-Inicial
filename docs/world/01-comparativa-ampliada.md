@@ -42,3 +42,7 @@ La segunda ronda no presupone que el propietario haya rechazado A/B/C. Las siete
 ## Revisión
 
 Se han preservado las tres alternativas previas. Cada nueva alternativa declara reglas de límite, cronología causal, concepción preliminar de dioses/Titanes, conflictos humanos, función de las siete clases, sentido de equipo/Atlas/fisuras y apertura vinculada al gameplay. Las civilizaciones y entidades son propuestas, no nombres o hechos definitivos. Los ejemplos de efectos dinámicos requerirán PR de gameplay y no se presuponen implementados.
+
+## Variante H: propuesta autoral de Dexo
+
+H, [El pacto de las páginas selladas](01H-pacto-paginas-selladas.md), es una variante deliberada de D, no una mezcla de todas las leyes sobrenaturales. Une custodias divinas, Titanes dormidos, un libro inseparable de un pacto antiguo y el engaño de un archimago. Su ventaja es una trama de campaña concreta con descubrimiento, investigación y guerra; su riesgo es que el traslado y la liberación parezcan arbitrarios. La propuesta de dos cierres y autorización externa debe validarse antes de canon. La evaluación de A–G corresponde a las dos rondas anteriores.
