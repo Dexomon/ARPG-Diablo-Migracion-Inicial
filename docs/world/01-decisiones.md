@@ -1,0 +1,51 @@
+# WORLD-001 — Registro de decisiones y entrega
+
+Versión 0.1 · Pendiente de aprobación del propietario.
+
+## Evaluación cualitativa de alternativas
+
+Escala de diseño 1–5 (juicio del autor, no resultado empírico; no mide popularidad ni rendimiento).
+
+| Criterio | A: distancia | B: oficios | C: año |
+|---|---:|---:|---:|
+| Identidad de mundo a través de exploración y mapas | 5 | 4 | 5 |
+| Conexión con fabricación y Atlas | 4 | 5 | 4 |
+| Variedad de biomas, fauna y paisajes | 5 | 4 | 5 |
+| Conflictos entre comunidades con razones propias | 5 | 4 | 5 |
+| Legibilidad de la premisa para jugador nuevo | 4 | 4 | 4 |
+| Viabilidad sin añadir simulación nueva obligatoria | 4 | 5 | 3 |
+
+**Recomendación provisional: A, La distancia prestada.** La red física fallida produce situaciones visibles al explorar, explica por qué importa recuperar rutas y abre una disputa característica sobre acceso y aislamiento. B sobresale si se quiere privilegiar artesanía, técnica y transmisión cultural. C sobresale si el arte de biomas y la ecología serán el principal atractivo. La consistencia del relato dependerá de límites claros, no de estas puntuaciones.
+
+No fusionar A/B/C. Si se aprueba A, pueden existir artesanos, calendarios y climas ordinarios (son componentes comunes de un mundo), no se incorpora por ello la ley sobrenatural B o C. Lo mismo aplica al elegir otra opción. Una variante híbrida exigirá volver a evaluar reglas y consecuencias.
+
+## Decisiones en espera
+
+| ID | Pregunta | Estado |
+|---|---|---|
+| DEC-W001-01 | ¿Elegir A, B, C o pedir una variante? | Pendiente; recomendación A |
+| DEC-W001-02 | ¿Mantener fantasía oscura medieval/gótica como base, con esperanza y diversidad ambiental? | Propuesta consistente con la dirección actual |
+| DEC-W001-03 | ¿Cuánto sabe la gente corriente de la ley sobrenatural? | Pendiente hasta 002 |
+| DEC-W001-04 | ¿Qué papel tienen dioses/Titanes en la verdad objetiva frente a cultos e historias? | Pendiente hasta 002 |
+| DEC-W001-05 | ¿Nombre definitivo del universo y juego? | Diferido; los tres títulos son de trabajo |
+| DEC-W001-06 | ¿Qué nombres y fragmentos del prototipo conservar a efectos narrativos? | Diferido a inventario por categoría |
+
+La aprobación de la premisa no aprueba todas las escenas sugeridas, cifras o nombres. La selección escrita en el chat será suficiente para actualizar este registro en el siguiente PR. Mantener el archivo de propuestas descartadas como historia de diseño, marcado explícitamente no canon.
+
+## Preguntas para revisión independiente
+
+- ¿Las reglas de cada alternativa permiten que exista una vida ordinaria y una economía sin poderes omnipotentes?
+- ¿Hay un defecto que vuelva trivial el pago principal (viajes gratuitos, copias de técnicas, tiempo reversible)? Localizarlo en la regla.
+- ¿Cada conflicto permite entender la posición opuesta sin justificar abusos?
+- ¿Las siete clases tienen una razón para existir sin introducir restricciones de build o poderes incompatibles?
+- ¿La apertura enseña una regla del mundo a través de acción y movimiento, no a través de exposición larga?
+- ¿Las actividades repetibles quedan separadas de hechos históricos irrepetibles?
+- ¿Se preservan IDs y contratos de Loot 2.0, Atlas y guardados?
+
+## Traspaso / handoff
+
+Rama propuesta `docs/arpg-world-001` desde `main@5b748e8`. Alcance exclusivo `docs/world/`. Situación previa: PR #24 integrado; PR #25 de PAS-03A abierto e independiente al iniciar. No se toca esa rama ni el motor. Los documentos de raíz HANDOFF/TASKS/CHANGELOG permanecen intactos para no intervenir en el avance paralelo de pasivas; este registro documenta la entrega narrativa y su siguiente paso.
+
+La base del encargo procede de [WORLD_BIBLE_BRIEF](../WORLD_BIBLE_BRIEF.md) y de la recapitulación previa de las ocho fases de Antigravity. No se recuperaron íntegramente los prompts originales; los nuevos documentos reconstruyen su alcance sin afirmar que reproduzcan su texto. Si aparecen posteriormente, contrastar antes de consolidar canon.
+
+Verificación local de esta entrega exclusivamente textual: siete documentos, 25 enlaces relativos resueltos contra el árbol de main y los archivos nuevos, tres alternativas explícitamente independientes, ocho etapas, todas las rutas limitadas a docs/world/. Se cotejaron las especificaciones citadas y la base del repositorio; no se ejecutaron pruebas de juego o navegador porque no hay cambios ejecutables. El próximo PR sólo debe implementar WORLD-002 después de DEC-W001-01 resuelta.
