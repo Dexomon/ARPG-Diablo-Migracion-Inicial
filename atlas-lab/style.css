@@ -2,3 +2,5 @@
 
 .maptools a{border-radius:4px;padding:7px;color:#e7cd9f;background:#172223}.maptools{max-width:calc(100% - 108px)}
 #results option:checked{background:#45524a;color:#fff0d3}#results option{padding:2px 5px}#map:focus-visible{outline-offset:-3px}
+
+.profiles label{min-width:0}#effect{overflow-wrap:anywhere;color:#e1d5b9}#compatibility{font-size:12px;color:#c8b38f}

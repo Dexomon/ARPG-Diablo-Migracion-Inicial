@@ -137,3 +137,5 @@ PAS-01 en revisión. Núcleo aislado con siete raíces, 120 posiciones asignable
 Revisión correctiva PAS-01 en el PR #23. Esquema 3 ligado al personaje y clase autorizados, requisitos estrictos de maestría, topología inmutable y Dijkstra con cola de prioridad. [Pruebas y medición comparativa](PAS-01.md#revisión-correctiva-del-pr-23)
 
 PAS-02 en revisión externa. Laboratorio aislado en `/atlas-lab/` sobre main `7e6ab43`. Pasaron 152 pruebas Node y los recorridos de Chromium de escritorio y móvil emulado con 1.687 nodos visibles. [Uso, métricas y pendientes físicos](PAS-02.md)
+
+PAS-02 integrado tras revisión independiente (PR #24, `5b748e8`): 152/152 pruebas Node. El smoke de Chromium no fue reproducible en este entorno por falta del ejecutable real; las métricas del autor constan en PAS-02.md. PAS-03A sobre ese main: propuesta de 420 posiciones en siete disciplinas y 42 ramas, tercer catálogo en laboratorio, sin efectos activos ni cambios de motor o guardados. 160/160 pruebas Node, humo bloqueado por binario Chromium faltante. [Contrato, revisión y reproducción](PAS-03A.md). Próximo lote PAS-03B (840 asignables acumulados), tras revisión.

@@ -1,5 +1,6 @@
 import {classes,createAtlas} from '../js/passives-v2/atlas.mjs';
 import {limits,receipts} from '../js/passives-v2/progression.mjs';
+import {describeEffect} from '../js/passives-v2/catalog.mjs';
 
 export function stressAtlas(){
   const nodes=[],edges=[];
@@ -25,12 +26,13 @@ export function grant(authority,type){
   }
   throw Error('Fuente agotada');
 }
-export function indexAtlas(atlas){
+export function indexAtlas(atlas,metadata={},regions=[]){
   const nodes=new Map(atlas.nodes.map(n=>[n.id,n]));
   const adjacent=new Map(atlas.nodes.map(n=>[n.id,[]]));
   for(const [a,b] of atlas.edges){adjacent.get(a).push(b);adjacent.get(b).push(a);}
   const owners=new Map(Object.entries(atlas.roots).map(([cls,id])=>[nodes.get(id).region,cls]));
-  return {nodes,adjacent,owners};
+  for(const r of regions)owners.set(r.id,r.owner);
+  return {nodes,adjacent,owners,metadata};
 }
 export function statuses(atlas,index,state,authority){
   const active=new Set([atlas.roots[state.cls],...state.allocated]);
@@ -51,7 +53,7 @@ export function matches(n,f,index,s){
   return (!f.region||n.region===Number(f.region))&&(!f.kind||n.kind===f.kind)&&
     (!f.owner||(index.owners.get(n.region)??'compartida')===f.owner)&&
     (!f.state||(f.state==='planificado'?s.planned.has(n.id):status(n.id,s)===f.state))&&
-    (!f.q||fold(n.label+' '+n.discipline+' '+n.id).includes(fold(f.q.trim())));
+    (!f.q||fold(n.label+' '+n.discipline+' '+n.id+' '+(index.metadata[n.id]?.branch??'')+' '+(index.metadata[n.id]?.effect?describeEffect(index.metadata[n.id].effect):'')).includes(fold(f.q.trim())));
 }
 export function edgeState(a,b,s,routeEdges,key=edgeKey(a,b)){
   if(routeEdges.has(key))return 'ruta';

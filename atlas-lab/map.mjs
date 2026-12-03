@@ -6,16 +6,32 @@ const ink={bloqueado:'#536460',disponible:'#a5b8a4',asignado:'#eec27c',planifica
 const dashes={bloqueado:[1,4],disponible:[4,3],asignado:[],planificado:[9,3,2,3],ruta:[]};
 export function layout(atlas,index){
   const cols=Math.ceil(Math.sqrt(atlas.regions.length));
-  const pitch=Math.ceil(Math.sqrt(Math.max(...atlas.regions.map(r=>r.nodeIds.length))))*58+110;
+  const authored=atlas.nodes.some(n=>index.metadata?.[n.id]?.effect);
+  const pitch=Math.max(authored?640:0,Math.ceil(Math.sqrt(Math.max(...atlas.regions.map(r=>r.nodeIds.length))))*58+110);
   const points=new Map(), regions=[];
   atlas.regions.forEach((r,i)=>{
     const x=(i%cols)*pitch+(Math.floor(i/cols)%2)*pitch*.13,y=Math.floor(i/cols)*pitch;
     const nodes=r.nodeIds.map(id=>index.nodes.get(id)).sort((a,b)=>Number(!!b.root)-Number(!!a.root)||a.id.localeCompare(b.id,'en',{numeric:true}));
-    regions.push({x,y:y-pitch*.42,label:nodes[0].discipline,color:palette[i%palette.length]});
-    nodes.forEach((node,j)=>{
-      const radius=23*Math.sqrt(j),angle=j*2.399963;
-      points.set(node.id,{id:node.id,node,x:x+radius*Math.cos(angle),y:y+radius*Math.sin(angle),color:palette[i%palette.length]});
-    });
+    const color=palette[i%palette.length];
+    regions.push({x,y:y-pitch*(authored?.48:.42),label:nodes[0].discipline,color});
+    const position=(node,radius,angle)=>points.set(node.id,{id:node.id,node,x:x+radius*Math.cos(angle),y:y+radius*Math.sin(angle),color});
+    if(authored&&nodes.every(n=>index.metadata[n.id])){
+      const groups=Map.groupBy(nodes.filter(n=>!n.root),n=>index.metadata[n.id].branch);
+      for(const root of nodes.filter(n=>n.root))position(root,0,0);
+      [...groups.values()].forEach((group,k)=>{
+        const angle=-Math.PI/2+k*2*Math.PI/groups.size;
+        // La secuencia se toma de la topología: recorrido por la rama partiendo
+        // del primer ID, sin convertir el layout en autoridad de reglas.
+        const members=new Map(group.map(n=>[n.id,n])),visited=new Set(),ordered=[];
+        function visit(id){
+          if(visited.has(id))return;
+          visited.add(id);ordered.push(members.get(id));
+          for(const next of index.adjacent.get(id).filter(n=>members.has(n)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})))visit(next);
+        }
+        for(const n of group)visit(n.id);
+        ordered.forEach((node,j)=>position(node,48+23*j,angle));
+      });
+    }else nodes.forEach((node,j)=>position(node,23*Math.sqrt(j),j*2.399963));
   });
   const all=[...points.values()];
   const left=Math.min(...all.map(p=>p.x))-65,top=Math.min(...regions.map(r=>r.y))-24;
