@@ -1,8 +1,12 @@
 import {CLASS_MODELS,WEAPON_LABELS,ACCESSORY_LABELS,TWO_HANDED,characterModel,weaponModel,accessoryModel} from '../js/models-v2/catalog.mjs';
+import {BOSS_MODELS,ENEMY_MODELS,THARUN_MODELS,creatureModel} from '../js/models-v2/creatures.mjs';
 import {createModelFactory,applyPose,modelStats} from '../js/models-v2/runtime.mjs';
-import {CLIPS} from '../js/models-v2/animation.mjs';
+import {CLIPS,CREATURE_CLIPS} from '../js/models-v2/animation.mjs';
 const $=id=>document.getElementById(id);
-const list={character:Object.fromEntries(Object.entries(CLASS_MODELS).map(([id,v])=>[id,v.label])),weapon:WEAPON_LABELS,accessory:ACCESSORY_LABELS};
+const CLIP_LABELS={idle:'Reposo',walk:'Desplazamiento',attack:'Ataque',dodge:'Esquiva',hit:'Impacto',defeat:'Derrota'};
+const mapLabels=obj=>Object.fromEntries(Object.entries(obj).map(([id,v])=>[id,v.label]));
+const list={character:mapLabels(CLASS_MODELS),weapon:WEAPON_LABELS,accessory:ACCESSORY_LABELS,boss:mapLabels(BOSS_MODELS),enemy:mapLabels(ENEMY_MODELS),tharun:mapLabels(THARUN_MODELS)};
+const isAnimated=k=>k==='character'||k==='boss'||k==='enemy'||k==='tharun';
 function options(el,entries){el.replaceChildren(...entries.map(([id,name])=>{const o=document.createElement('option');o.value=id;o.textContent=name;return o;}));}
 function start(){
  if(!window.THREE){$('status').textContent='No se pudo cargar Three.js. Comprobá la conexión y recargá.';return;}
@@ -22,9 +26,14 @@ function start(){
    options($('model'),Object.entries(list[$('category').value]));detail();
  }
  function detail(){
-   const c=CLASS_MODELS[$('model').value],is=$('category').value==='character';$('outfit').hidden=!is;
-   if(is){options($('weapon'),[['','Sin arma'],...c.weapons.map(k=>[k,WEAPON_LABELS[k]])]);$('weapon').value=c.weapon;
-    secondary();}
+   const k=$('category').value,c=CLASS_MODELS[$('model').value],isChar=k==='character',anim=isAnimated(k);
+   $('outfit').hidden=!isChar;$('anim-controls').hidden=!anim;
+   if(isChar){options($('weapon'),[['','Sin arma'],...c.weapons.map(w=>[w,WEAPON_LABELS[w]])]);$('weapon').value=c.weapon;secondary();}
+   if(anim){
+    const clipMap=isChar?CLIPS:CREATURE_CLIPS,prev=$('clip').value;
+    options($('clip'),Object.keys(clipMap).map(id=>[id,CLIP_LABELS[id]||id]));
+    $('clip').value=Object.hasOwn(clipMap,prev)?prev:'idle';
+   }
    rebuild();
  }
  function secondary(){
@@ -33,14 +42,17 @@ function start(){
    options($('off'),[['','Sin accesorio'],...allowed.map(k=>[k,ACCESSORY_LABELS[k]])]);$('off').value=allowed.includes(previous)?previous:'';
  }
  function rebuild(){
-   const id=$('model').value,k=$('category').value;
-   spec=k==='character'?characterModel(id,{weapon:$('weapon').value||null,off:$('off').value||null,skin:+$('skin').value}):k==='weapon'?weaponModel(id):accessoryModel(id);
+   const id=$('model').value,k=$('category').value,anim=isAnimated(k);
+   spec=k==='character'?characterModel(id,{weapon:$('weapon').value||null,off:$('off').value||null,skin:+$('skin').value}):k==='weapon'?weaponModel(id):k==='accessory'?accessoryModel(id):creatureModel(id);
    if(model)scene.remove(model);model=factory.create(spec);scene.add(model);
-   if(k==='character')applyPose(model,$('clip').value,0);
+   if(anim)applyPose(model,$('clip').value,0);
    const box=new T.Box3().setFromObject(model),ctr=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
    framing={x:ctr.x,y:ctr.y,z:ctr.z,r:Math.max(size.x,size.y,size.z)*.72+2};
-   const stats=modelStats(spec);$('name').textContent=spec.label;$('metrics').textContent=stats.triangles.toLocaleString('es-AR')+' triángulos · '+stats.meshes+' mallas · '+stats.materials+' materiales';
-   $('status').textContent='Modelo listo';t=0;disk.visible=grid.visible=k==='character';model.traverse(n=>{if(n.isMesh)n.material.wireframe=wire;});
+   const stats=modelStats(spec),heightM=(size.y/16).toFixed(2).replace('.',',');
+   $('name').textContent=spec.label;$('metrics').textContent=stats.triangles.toLocaleString('es-AR')+' triángulos · '+stats.meshes+' mallas · '+stats.materials+' materiales'+(anim?' · '+heightM+' m':'');
+   $('status').textContent='Modelo listo';t=0;disk.visible=grid.visible=anim;
+   const groundScale=k==='tharun'?2.4:k==='boss'?1.6:1;disk.scale.set(groundScale,1,groundScale);grid.scale.set(groundScale,1,groundScale);
+   model.traverse(n=>{if(n.isMesh)n.material.wireframe=wire;});
    $('play').textContent=playing?'Pausar':'Reproducir';
  }
  function render(now){
@@ -50,8 +62,9 @@ function start(){
      if(renderer.domElement.width!==Math.round(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.round(h*renderer.getPixelRatio()))renderer.setSize(w,h,false);
      const a=+ $('angle').value*Math.PI/180,zoom=+ $('zoom').value/100,aspect=w/h,r=framing.r/zoom*Math.max(1,1/aspect);
      cam.left=-r*aspect;cam.right=r*aspect;cam.top=r;cam.bottom=-r;cam.updateProjectionMatrix();
-     cam.position.set(framing.x+Math.cos(a)*68,framing.y+36,framing.z+Math.sin(a)*68);cam.lookAt(framing.x,framing.y,framing.z);
-     if(spec.kind==='character'){if(playing)t+=dt;const clip=$('clip').value,d=CLIPS[clip].duration;applyPose(model,clip,CLIPS[clip].loop?t:t%(d+.55));}
+     const dist=Math.max(68,framing.r*2.4);
+     cam.position.set(framing.x+Math.cos(a)*dist,framing.y+dist*.53,framing.z+Math.sin(a)*dist);cam.lookAt(framing.x,framing.y,framing.z);
+     if(spec.kind==='character'||spec.kind==='creature'){if(playing)t+=dt;const clip=$('clip').value,clipMap=spec.kind==='creature'?CREATURE_CLIPS:CLIPS,d=clipMap[clip].duration;applyPose(model,clip,clipMap[clip].loop?t:t%(d+.55));}
      renderer.render(scene,cam);
    }requestAnimationFrame(render);
  }

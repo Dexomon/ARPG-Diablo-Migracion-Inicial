@@ -1,6 +1,8 @@
 import {SHAPES} from './geometry.mjs';
-import {pose,JOINTS} from './animation.mjs';
+import {pose,creaturePose,JOINTS,CREATURE_JOINTS} from './animation.mjs';
 import {walkNodes} from './catalog.mjs';
+
+const ALL_JOINTS=new Set([...JOINTS,...CREATURE_JOINTS]);
 
 // Shared immutable geometries and materials; never cloned per character.
 export function createModelFactory(T){
@@ -25,12 +27,12 @@ export function createModelFactory(T){
       const o=n.shape?new T.Mesh(geometry(n.shape),material(spec.materials[n.material])):new T.Group();
       o.name=n.name;o.position.set(...n.pos);o.rotation.set(...(n.rot||[0,0,0]));
       if(n.size)o.scale.set(...n.size);else if(n.scale)o.scale.set(...n.scale);
-      if(JOINTS.includes(n.name))joints.set(n.name,o);
+      if(ALL_JOINTS.has(n.name))joints.set(n.name,o);
       for(const c of n.children)o.add(build(c));
       return o;
     }
     const root=build(spec.root);
-    root.userData.modelV2={id:spec.id,weapon:spec.weapon,joints};
+    root.userData.modelV2={id:spec.id,weapon:spec.weapon,rig:spec.rig||null,joints};
     return root;
   }
   return {create,counts:()=>({geometries:geo.size,materials:mats.size}),
@@ -38,7 +40,8 @@ export function createModelFactory(T){
 }
 export function applyPose(model,clip,time){
   const r=model?.userData?.modelV2;if(!r)return;
-  for(const [name,rot] of Object.entries(pose(clip,time,r.weapon))){
+  const p=r.rig?creaturePose(r.rig,clip,time):pose(clip,time,r.weapon);
+  for(const [name,rot] of Object.entries(p)){
     r.joints.get(name)?.rotation.set(...rot);
   }
 }

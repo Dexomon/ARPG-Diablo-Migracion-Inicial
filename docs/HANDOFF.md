@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## ARPG-008C2 — Colección 3D de jefes, enemigos y Tharun (en revisión)
+
+Rama `feat/arpg-008c2-enemy-models` desde `main@5b748e8`. Colección de 15 modelos articulados (5 jefes con IDs `BOSSES` preservados, 4 familias `EN3` × 2 variantes de bioma = 8 enemigos, 2 gigantes Tharun a escala ~3× según `origin/docs/arpg-world-001`), 5 clips (`idle`, `walk`, `attack`, `hit`, `defeat`), exportación `assets/models-v2/creatures.gltf` (75 animaciones) y previsualización en `model-lab/`. Motor, `js/main.js`, `legacy/`, `docs/world/`, Balance/Loot 2.0 y guardados intactos. `tests/models-v2/creatures.test.mjs`: 5/5 aprobadas en Node `v26.14.0`; inspección visual en navegador `1280×800` y `390×844` sin errores ni desbordamiento. Pendiente aprobación del propietario antes de integrar al juego. Ver [informe ARPG-008C2](ARPG-008C2.md).
+
 ## ARPG-008C1 — Primera colección 3D (previsualización)
 
 Rama `feat/arpg-008c-model-workshop` desde main `89369c0` (PR #19), independiente del trabajo de combate. Colección 22 modelos, 35 clips y visor externo. Puente visual opt-in `?models=1`; motor intacto. 122/122 pruebas Node y rasterización offline; smoke de navegador bloqueado por Chromium ausente. Revisar [informe, láminas y reproducción](ARPG-008C1.md) antes de activar por defecto.

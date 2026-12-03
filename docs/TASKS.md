@@ -1,5 +1,11 @@
 # Backlog priorizado
 
+## ARPG-008C2 — Colección 3D de jefes, enemigos y Tharun
+
+- **Estado:** implementado en rama `feat/arpg-008c2-enemy-models` para revisión; no activado en el juego.
+- **Alcance:** 5 jefes (`BOSSES`), 4 familias enemigas de `EN3` con 2 variantes por hábitat (8), 2 Tharun ~3× (`FAC-017`/`FAC-018`), 5 clips (`idle`, `walk`, `attack`, `hit`, `defeat`), glTF `creatures.gltf` y previsualización en `model-lab/`. Sin cambios de motor, balance ni narrativa.
+- **Aceptación:** 5/5 pruebas en `tests/models-v2/creatures.test.mjs`, exportación glTF reproducible e inspección visual en PC (`1280×800`) y móvil (`390×844`). [Detalle y resultados](ARPG-008C2.md).
+
 ## ARPG-008C1 — Taller de modelos y activos originales
 
 - **Estado:** implementación en revisión, activación por defecto pendiente de aceptación visual en PC y móvil.
