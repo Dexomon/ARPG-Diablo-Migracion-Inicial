@@ -30,3 +30,9 @@
 @keyframes arpg-arrival{0%{opacity:.92}25%{opacity:.80}100%{opacity:0}}
 @media (max-width:540px){.arpg-stage{max-width:100%!important}.arpg-journal-nav{gap:3px}.arpg-journal-nav button{font-size:12px;padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){#arpg-transition.arrive{animation:none;opacity:0}}
+
+/* ARPG-008B1: the existing dodge action, with readable live cooldown. */
+#arpg-dodge{font-variant-numeric:tabular-nums;min-width:124px;min-height:36px}
+#arpg-dodge.arpg-dodge-ready{border-color:#c9a66d;color:#e8d5ad;background:#29251e}
+#arpg-dodge:disabled{opacity:.65;cursor:default}
+@media(pointer:coarse){#arpg-dodge{min-height:44px}}

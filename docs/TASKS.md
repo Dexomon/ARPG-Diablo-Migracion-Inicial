@@ -127,3 +127,12 @@ Perfil experimental separado y opt-in, recompensas reales de bajas regulares y f
 - **Alcance:** 3D normal, diagnóstico fuera de UI, transiciones, menús agrupados, estilo e iluminación/portales. Persistencia y mecánicas se conservan.
 - **Aceptación:** 114/114 pruebas Node, smoke PC/móvil con WebGL real, flujo de combate y partidas clásico/experimental. No eliminar 2D residual hasta verificar 3D.
 - **Contrato y siguientes entregas:** [ARPG-008A](ARPG-008A.md). [Brief narrativo](WORLD_BIBLE_BRIEF.md) para trabajo paralelo de concepto sin canon definitivo.
+
+## ARPG-008B1 — Lectura de combate y controles
+
+- **Estado:** implementado en rama de revisión; aceptación visual pendiente.
+- **Alcance:** esquiva y disponibilidad real, guardias de entrada, objetivo actual y advertencias de área. Sin cambios en estadísticas, economía, motor original ni guardados.
+- **Aceptación:** 125/125 pruebas Node; revisión de PC/móvil/mando, capacidad y reducción de movimiento, combate natural y regresión de 008A/007I1.
+- **Contrato:** [ARPG-008B1](ARPG-008B1.md). Próximo 008B2: movilidad y colisiones, arquetipos de enemigo y encuentro de referencia.
+
+ARPG-008B1 revisada sobre `99dd2ec`. Pasaron 125 pruebas y tres smoke tests con ambos perfiles. La aceptación con dispositivos físicos sigue pendiente. [Resultados y reproducción](ARPG-008B1.md#revisión-del-pr-20-sobre-99dd2ec)

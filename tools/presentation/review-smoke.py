@@ -103,7 +103,12 @@ with serve(ROOT) as url, sync_playwright() as pw:
             assert page.evaluate("!!R3 && PL.cls===S.cls")
             if mode:
                 assert page.evaluate("S.loot2.cls===(S.cls==='paladin'?'paladín':S.cls)")
-        print('OK siete clases en 3D', mode or 'clásico')
+            # Fixture de combate descartable: seis habilidades desbloqueadas, recurso lleno por intento.
+            cooldowns = page.evaluate("""()=>{menu();S.level=70;applyBar();startWorld('f0');
+              const target=E.find(e=>!e.dead);target.x=C.x+24;target.y=C.y;C.lock=target;
+              return Array.from({length:6},(_,i)=>{C.res=100;cast(i);return C.cd[i]})}""")
+            assert all(cd > 0 for cd in cooldowns), (cls, cooldowns)
+        print('OK siete clases y seis habilidades en 3D' , mode or 'clásico')
     page.goto(url)
     ready(page)
     page.evaluate('menu()')
