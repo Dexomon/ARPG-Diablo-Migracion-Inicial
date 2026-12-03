@@ -1,8 +1,8 @@
 # WORLD-003 — Guerras anteriores, treguas y pactos
 
-**Revisión 0.5 · Propuestas históricas.** El retorno del Arquitecto no es la causa de todas las guerras. Las cuatro grandes divinidades perdieron presencia, el orden de pactos amplios se fragmentó y dioses menores no pudieron reconstruirlo. Las civilizaciones desarrollaron acuerdos, defensa, contención y alianzas contingentes. Este documento separa causas de la guerra reciente y conflictos anteriores. Las fechas usan el hallazgo del libro como año 0.
+**Revisión 0.6 · Propuestas históricas.** El retorno del Arquitecto no es la causa de todas las guerras. Las cuatro grandes divinidades perdieron presencia, el orden de pactos amplios se fragmentó y dioses menores no pudieron reconstruirlo. Las civilizaciones desarrollaron acuerdos, defensa, contención y alianzas contingentes. Este documento separa causas de la guerra reciente y conflictos anteriores. Las fechas usan el hallazgo del libro como año 0.
 
-## 1. Diez acuerdos y controversias al año 700
+## 1. Trece acuerdos y controversias al año 700
 
 | ID | Conflicto | Antecedente y motivo | Estado al inicio de campaña | Qué puede cambiar al regresar Sárevan |
 |---|---|---|---|---|
@@ -16,6 +16,9 @@
 | PAC-008 | Convenio de los Sellos | Redes locales de guardianes se comprometen a informar de fallos en puertas hacia DIM-001; cooperación entre regiones, no un único sello mundial. | Patrullas, protocolos de acceso, estudios y reservas. Los dioses menores apoyan sectores concretos. | La magia del Arquitecto rompe o altera algunas interfaces; las rutas infernales reabren, otras siguen cerradas. |
 | PAC-009 | Protocolo de Custodia Real | Archivo y Corona documentan accesos al libro después de su traslado; autoridad y responsabilidad de testigos. | Custodia del original; estudio de copias permitido con restricciones; ninguna apertura conseguida. | La audiencia del año 700 muestra que demostrar una lengua no demuestra buena fe. |
 | PAC-010 | Ordenanza de Irkal | Prohibición de entrada a Demares por recuerdo de una incursión histórica, incluidos individuos no responsables. | Excepción diplomática y puestos exteriores, oposición dentro de la ciudad y reclamos de afectados. | Llegan Demares que rechazan los dominios hostiles; se disputa si la ordenanza protege o injustamente excluye. |
+| PAC-011 | Convenio de Canteras y Pasos | Durgal y Tarn sostuvieron disputas sobre galerías, caminos y derecho de reparación. | Tregua y turnos de mantenimiento; herramientas y materiales compartidos sin monopolio racial. | Guardianes y rutas dañadas ponen a prueba el acuerdo; ambas ciudades pueden conservarlo. |
+| PAC-012 | Carta de las Gradas | Tharun, valles vecinos y comerciantes discutieron quién afrontaba la reparación de caminos y el uso de agua, según tipo de tránsito. | Costes compartidos por uso, puestos de descanso y accesos de distinta escala; consejo conjunto. | Desplazamientos y tránsito militar reabren disputa; algunas comunidades rechazan ser incorporadas por la fuerza. |
+| PAC-013 | Convenio de los Diques de Ssar-Keth | Zareth, Kireth, Elyndar y vecinos disputaron canales de navegación, jardines y contención de crecidas. | Mantenimiento y turnos conjuntos; desacuerdo por prioridades de obras. | Las incursiones afectan los canales y el gobierno debe elegir cómo auxiliar sin ceder todos sus derechos al Arquitecto. |
 
 Las etiquetas son propuestas. PAC-001 conserva REG-013 y AS-009/010; PAC-002 conecta REG-011. PAC-008 no es el pacto de los cuatro (EVE-001), y estos acuerdos civiles no modifican las condiciones del libro. Registrar quién firmó, quién quedó fuera, qué aporta cada parte y qué instancia resuelve incumplimientos en cada ficha posterior. No todas las treguas se rompen; algunas se fortalecen.
 

@@ -66,3 +66,9 @@ Comprobación de rutas: 59 enlaces relativos válidos entre los 15 archivos de l
 No se altera el juego ni su motor. Se coteja el catálogo de cinco jefes con `main` y su orden técnico; los cambios de campaña, lectura, persistencia y UI requieren implementación separada. No se ejecutaron pruebas de gameplay.
 
 Verificación de revisión 0.5: 114 enlaces relativos resueltos en los 20 documentos de la actualización; catálogo de 32 asentamientos, 8 linajes, 10 pactos, 8 facciones nuevas (16 totales), 8 exploradores, 5 jefes y 14 lecturas. Alcance exclusivamente docs/world/.
+
+## Sexta ronda — revisión 0.6
+
+Se conserva RAZ-001–008 y se amplía RAZ-009–018: seis categorías solicitadas y cuatro suplementarias propuestas; AS-033–038, PAC-011–013 y LIB-015–016. Totales de propuesta: 18 linajes, 38 asentamientos, 13 pactos/conflictos, 16 lecturas, 16 facciones, 8 exploradores. [Razas](04-razas-fantasticas.md), [ciudades](03-pueblos-y-ciudades.md). Las cifras de la ronda 0.5 arriba son históricas. Las afiliaciones, culturas y fisiologías se distinguen de las siete clases. Los Tharun no son Titanes, los Drakhen no son el Dragón Ancestral, los Durgan no son Orvel y los Zareth no sustituyen a Khorai ni Sairen. No hay razas jugables, estadísticas raciales, assets ni cambios de runtime aprobados en esta revisión. Sólo documentación, sin pruebas de gameplay.
+
+Verificación documental 0.6: 66 enlaces relativos válidos en los ocho documentos modificados o nuevos; 18 IDs de linaje únicos y ocho fichas originales intactas, 38 IDs de asentamiento, 13 de pacto, 16 lecturas y 10 nuevas fichas, sin duplicados.

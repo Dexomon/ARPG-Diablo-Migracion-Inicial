@@ -1,6 +1,6 @@
 # WORLD-001 — Registro de decisiones y entrega
 
-Versión 0.5 · Dirección H aprobada, detalles en revisión.
+Versión 0.6 · Dirección H aprobada, detalles en revisión.
 
 ## Evaluación cualitativa de alternativas
 
@@ -63,3 +63,8 @@ El propietario confirma la dirección H y corrige la identidad del archimago: un
 ## Quinta ronda — La guerra, el idioma y un mundo plural
 
 El propietario establece que los jefes permiten aprender la lengua antigua, Sárevan no conoce al protagonista hasta un punto avanzado, y su escape provoca una guerra que abre accesos infernales y desestabiliza amenazas ya existentes. Confirma un mundo vasto con múltiples razas y ciudades mixtas o restringidas, pérdida del antiguo orden, dioses menores incapaces de restaurarlo, conflictos y pactos anteriores documentados en libros. Se desarrollan siete documentos nuevos de atlas, pueblos, conflictos, lecturas, expedición, amenazas y jefes; las cantidades, nombres, destinos individuales, geografía y momento exacto de reconocimiento son propuestas revisables. Consultar [auditoría de continuidad](02-auditoria.md). Mantener el alcance textual y A–G intactas.
+
+
+## Sexta ronda — Ampliación de razas fantásticas
+
+Dexo conserva los ocho linajes iniciales y pide orcos, felinos humanoides, dracónicos, enanos, gigantes de aspecto humano con triple altura y lagartos humanoides, además de más razas de fantasía. Se proponen diez incorporaciones (18 en total), seis asentamientos (38 en total), tres acuerdos y dos lecturas adicionales. Ver [fichas de razas](04-razas-fantasticas.md). Los nombres propios, proporciones, afinidades regionales, asentamientos y los cuatro linajes suplementarios son revisables. Los gigantes no son Titanes; los Durgan no reemplazan a Orvel. No se decide selección de raza ni cambios en las siete clases, el motor o Loot 2.0.

@@ -1,6 +1,6 @@
 # WORLD-003/006 — Biblioteca diegética, primera colección
 
-**Revisión 0.5 · Textos candidatos originales.** Son páginas de ficción que podrían aparecer físicamente en ciudades, bibliotecas, ruinas, campamentos y recompensas de encuentro. Cada libro tiene autor, procedencia, fecha editorial y nivel de conocimiento; no todos dicen la verdad. La fecha 0 sigue siendo hallazgo del libro indestructible. Los títulos son provisionales.
+**Revisión 0.6 · Textos candidatos originales.** Son páginas de ficción que podrían aparecer físicamente en ciudades, bibliotecas, ruinas, campamentos y recompensas de encuentro. Cada libro tiene autor, procedencia, fecha editorial y nivel de conocimiento; no todos dicen la verdad. La fecha 0 sigue siendo hallazgo del libro indestructible. Los títulos son provisionales.
 
 ## Contrato de lectura y secretos
 
@@ -119,6 +119,22 @@ Autor: cronista desconocido, copia posterior a la clausura. Fecha original anter
 > No se perdió la lluvia ni se vació el cielo cuando dejaron de responder. Fueron las ciudades las que buscaron nuevas voces y los pueblos los que dejaron de recibir ciertas señales. Las cuatro custodias que faltaban no eran sillas para un nuevo ocupante. Había una promesa, pero no comprendíamos en qué consistía ni cuándo podría cumplirse. Quien lea esto mucho después debe distinguir entre una facultad que regresa y una persona que vuelve a estar preparada para ejercerla.
 
 Nota: revela diferenciación conceptual tardía, no informa coordenadas, fórmula completa ni resolución del conflicto.
+
+## LIB-015 — La cuenta de las siete gradas
+
+Autora: Vara Noll, administradora Tharun del camino. Fecha candidata: 690. Lugar: AS-037, puesto mixto bajo PAC-012.
+
+> Los puentes no distinguen nombres, pero sí la carga que les pedimos sostener. Vinieron representantes del valle con dos cuentas de piedra y madera. En la primera querían medir todo paso por la altura del viajero; en la segunda se anotó la carga y el estado del camino. Acordamos la segunda. Todavía discutimos cuánto costará el molino nuevo, pero los pequeños mercaderes ya no tienen que dar la vuelta por la montaña para llegar a nuestra plaza.
+
+Nota: una perspectiva del acuerdo; no ley universal ni explicación del origen de los gigantes.
+
+## LIB-016 — Disputa sobre las escamas
+
+Autor: Arven Rakh, copista Drakhen. Fecha candidata: 672. Lugar: archivo de Cresta de Arakh, copia pública.
+
+> Mi abuelo sostenía que nacimos de la primera puesta de un dragón. La maestra del observatorio le preguntó qué inscripción lo demostraba. Él respondió que era la historia que había escuchado de su padre. Conservamos su relato, y también el de quienes sostienen que nuestro pueblo habitaba estas montañas antes de que llegaran los grandes dragones. Ninguno de los dos relatos basta para escribir una genealogía. Si aparece un testimonio más antiguo, habrá sitio para él en este archivo.
+
+Nota: tradiciones contrapuestas, no prueba biológica ni conocimiento del idioma Veyr.
 
 ## Páginas futuras y correspondencias con el prototipo
 
