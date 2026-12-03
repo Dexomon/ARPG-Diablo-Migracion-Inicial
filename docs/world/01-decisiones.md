@@ -1,6 +1,6 @@
 # WORLD-001 — Registro de decisiones y entrega
 
-Versión 0.1 · Pendiente de aprobación del propietario.
+Versión 0.2 · Pendiente de aprobación del propietario.
 
 ## Evaluación cualitativa de alternativas
 
@@ -15,15 +15,15 @@ Escala de diseño 1–5 (juicio del autor, no resultado empírico; no mide popul
 | Legibilidad de la premisa para jugador nuevo | 4 | 4 | 4 |
 | Viabilidad sin añadir simulación nueva obligatoria | 4 | 5 | 3 |
 
-**Recomendación provisional: A, La distancia prestada.** La red física fallida produce situaciones visibles al explorar, explica por qué importa recuperar rutas y abre una disputa característica sobre acceso y aislamiento. B sobresale si se quiere privilegiar artesanía, técnica y transmisión cultural. C sobresale si el arte de biomas y la ecología serán el principal atractivo. La consistencia del relato dependerá de límites claros, no de estas puntuaciones.
+**Recomendación de la primera ronda: A, La distancia prestada.** La red física fallida produce situaciones visibles al explorar, explica por qué importa recuperar rutas y abre una disputa característica sobre acceso y aislamiento. B sobresale si se quiere privilegiar artesanía, técnica y transmisión cultural. C sobresale si el arte de biomas y la ecología serán el principal atractivo. La consistencia del relato dependerá de límites claros, no de estas puntuaciones.
 
-No fusionar A/B/C. Si se aprueba A, pueden existir artesanos, calendarios y climas ordinarios (son componentes comunes de un mundo), no se incorpora por ello la ley sobrenatural B o C. Lo mismo aplica al elegir otra opción. Una variante híbrida exigirá volver a evaluar reglas y consecuencias.
+No fusionar A/B/C ni las nuevas D–G. Consultar la [comparativa ampliada](01-comparativa-ampliada.md). Si se aprueba A, pueden existir artesanos, calendarios y climas ordinarios (son componentes comunes de un mundo), no se incorpora por ello la ley sobrenatural B o C. Lo mismo aplica al elegir otra opción. Una variante híbrida exigirá volver a evaluar reglas y consecuencias.
 
 ## Decisiones en espera
 
 | ID | Pregunta | Estado |
 |---|---|---|
-| DEC-W001-01 | ¿Elegir A, B, C o pedir una variante? | Pendiente; recomendación A |
+| DEC-W001-01 | ¿Elegir una alternativa A–G o pedir una variante? | Pendiente; primera ronda recomendaba A; segunda ronda amplía las opciones |
 | DEC-W001-02 | ¿Mantener fantasía oscura medieval/gótica como base, con esperanza y diversidad ambiental? | Propuesta consistente con la dirección actual |
 | DEC-W001-03 | ¿Cuánto sabe la gente corriente de la ley sobrenatural? | Pendiente hasta 002 |
 | DEC-W001-04 | ¿Qué papel tienen dioses/Titanes en la verdad objetiva frente a cultos e historias? | Pendiente hasta 002 |
@@ -48,4 +48,4 @@ Rama propuesta `docs/arpg-world-001` desde `main@5b748e8`. Alcance exclusivo `do
 
 La base del encargo procede de [WORLD_BIBLE_BRIEF](../WORLD_BIBLE_BRIEF.md) y de la recapitulación previa de las ocho fases de Antigravity. No se recuperaron íntegramente los prompts originales; los nuevos documentos reconstruyen su alcance sin afirmar que reproduzcan su texto. Si aparecen posteriormente, contrastar antes de consolidar canon.
 
-Verificación local de esta entrega exclusivamente textual: siete documentos, 25 enlaces relativos resueltos contra el árbol de main y los archivos nuevos, tres alternativas explícitamente independientes, ocho etapas, todas las rutas limitadas a docs/world/. Se cotejaron las especificaciones citadas y la base del repositorio; no se ejecutaron pruebas de juego o navegador porque no hay cambios ejecutables. El próximo PR sólo debe implementar WORLD-002 después de DEC-W001-01 resuelta.
+Verificación local de esta entrega exclusivamente textual: siete documentos, 25 enlaces relativos resueltos contra el árbol de main y los archivos nuevos, tres alternativas explícitamente independientes, ocho etapas, todas las rutas limitadas a docs/world/. Se cotejaron las especificaciones citadas y la base del repositorio; no se ejecutaron pruebas de juego o navegador porque no hay cambios ejecutables. La segunda ronda solicitada por el propietario añade cuatro alternativas, mantiene A/B/C sin modificaciones y actualiza este índice de decisiones. Se verificaron 33 enlaces relativos en los ocho archivos nuevos o actualizados y que el alcance permanezca en docs/world/. No se ejecutaron pruebas de gameplay (entrega documental). No hay canon nuevo. WORLD-002 sólo después de DEC-W001-01 resuelta.

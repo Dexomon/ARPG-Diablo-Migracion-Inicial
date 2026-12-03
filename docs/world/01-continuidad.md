@@ -44,3 +44,5 @@ Estado: inventario de contratos y correspondencias propuestas. Base verificada: 
 ## Auditoría que sigue tras la elección
 
 Cruzar el índice de zonas, NPC, páginas del libro, familias de enemigos, armas y objetos reales con entidades nuevas. Cada fila tendrá origen exacto, ID interno, texto visible, estado (conservar / renombrar sólo presentación / diferir / reemplazar mediante otro PR), justificación y riesgo. Conservar una copia histórica y tabla de migración. Se pospone a las fases correspondientes: no inventar equivalencias hoy.
+
+La [comparativa ampliada](01-comparativa-ampliada.md) incluye la correspondencia narrativa D–G; conserva íntegramente estas restricciones y los contratos de implementación.

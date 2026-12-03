@@ -1,6 +1,6 @@
 # Biblia del universo — Área de trabajo
 
-**Versión 0.1 · ARPG-WORLD-001 · 3 de diciembre de 2026.**  
+**Versión 0.2 · ARPG-WORLD-001 · 3 de diciembre de 2026.**  
 **Estado: propuesta; ningún elemento nuevo es canon aprobado.**  
 Base jugable: `main@5b748e820250fc0b28a6af8abdb89e662590e283` (PR #24 integrado). El PR #25 de pasivas es una rama separada en revisión y no constituye dependencia narrativa. Encargo: [WORLD_BIBLE_BRIEF](../WORLD_BIBLE_BRIEF.md).
 
@@ -14,10 +14,15 @@ Construir una identidad original para un ARPG 3D isométrico de fantasía oscura
 - [01A — La distancia prestada](01A-distancia-prestada.md)
 - [01B — Los oficios que sobreviven](01B-oficios-que-sobreviven.md)
 - [01C — El año dividido](01C-ano-dividido.md)
+- [01D — Las coronas sin dueño](01D-coronas-sin-dueno.md)
+- [01E — Las edades bajo la piel](01E-edades-bajo-la-piel.md)
+- [01F — La marcha de los colosos](01F-marcha-de-los-colosos.md)
+- [01G — La noche pertenece a otros](01G-la-noche-pertenece-a-otros.md)
+- [Comparativa de las siete alternativas](01-comparativa-ampliada.md)
 - [Continuidad con el juego existente](01-continuidad.md)
 - [Registro de decisiones, evaluación y traspaso](01-decisiones.md)
 
-Las alternativas A, B y C son mutuamente excluyentes como fundamento físico del mundo: no son tres continentes del mismo universo. No mezclar automáticamente. Los títulos son nombres de trabajo; ninguno es el nombre definitivo del juego.
+Las alternativas A–G son mutuamente excluyentes como fundamento físico del mundo: no son tres continentes del mismo universo. No mezclar automáticamente. Los títulos son nombres de trabajo; ninguno es el nombre definitivo del juego.
 
 ## Ruta por entregas
 
@@ -36,6 +41,6 @@ La separación en archivos permite avanzar con el celular y revisar cambios de u
 
 ## Convención de registro
 
-Para toda entidad concreta futura: ID estable, nombre visible provisional, clase de entidad, estado (propuesta/aprobada/retirada), revisión, verdad de diseño, conocimiento público, fuentes diegéticas cuando existan, relaciones por ID, cronología, lugar, función jugable y límites. Ejemplos reservados: `REG-001`, `FAC-001`, `NPC-001`, `TIT-001`, `DIO-001`, `CRI-001`, `OBJ-001`, `EVE-001`, `QST-001`. Los IDs narrativos no sustituyen claves internas. Antes de aprobación, los conceptos usan prefijos `A-`, `B-`, `C-`; no son entidades definitivas.
+Para toda entidad concreta futura: ID estable, nombre visible provisional, clase de entidad, estado (propuesta/aprobada/retirada), revisión, verdad de diseño, conocimiento público, fuentes diegéticas cuando existan, relaciones por ID, cronología, lugar, función jugable y límites. Ejemplos reservados: `REG-001`, `FAC-001`, `NPC-001`, `TIT-001`, `DIO-001`, `CRI-001`, `OBJ-001`, `EVE-001`, `QST-001`. Los IDs narrativos no sustituyen claves internas. Antes de aprobación, los conceptos usan prefijos `A-` a `G-`; no son entidades definitivas.
 
 Registrar cambios en cada documento y en el [registro de decisiones](01-decisiones.md). Los estados de implementación deben cotejarse con GitHub, no deducirse del relato.
