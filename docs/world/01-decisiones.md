@@ -1,6 +1,6 @@
 # WORLD-001 — Registro de decisiones y entrega
 
-Versión 0.7 · Dirección H aprobada, detalles en revisión.
+Versión 0.8 · Dirección H aprobada, detalles en revisión.
 
 ## Evaluación cualitativa de alternativas
 
@@ -73,3 +73,8 @@ Dexo conserva los ocho linajes iniciales y pide orcos, felinos humanoides, drac�
 ## Séptima ronda — Historia entre pueblos y gigantes no jugables
 
 Dexo define que los Tharun son exclusivamente enemigos, NPC, personajes importantes u otros habitantes; no jugables. Solicita ampliar rivalidades e historia base y dejar la creación de libros para después. Resuelve definitivamente la opción de gigante jugable planteada en 0.6. [Gigantes](04-gigantes-tharun.md), [historia política](03-historia-antigua-y-reinos.md), [rivalidades](04-rivalidades-y-alianzas.md) desarrollan seis sociedades antiguas, catorce acontecimientos adicionales, vínculos para los 18 linajes, ocho acuerdos adicionales y cuatro facciones nuevas. Cuatro gigantes de referencia (NPC-020–023) son propuestas. Fechas, instituciones específicas y personajes siguen revisables. Se mantienen 38 asentamientos, cuatro continentes, dos archipiélagos, dieciocho razas, ocho exploradores y los cuatro retornos. Los dieciséis textos previos no se modifican; no crear nuevos libros hasta nueva indicación. Sin cambios de engine, assets o estadísticas.
+
+
+## Octava ronda — Organización de la biblia y coordinación de agentes
+
+Dexo pide organizar todo lo hablado por títulos y listas en el repositorio, y preparar una tarea independiente para Antigravity mientras Codex revisa. Se añade [entrada principal](README.md), diez catálogos temáticos y [guía de agentes](GUIA-AGENTES.md). Incluye las entidades registradas, separa nombres y claves técnicas, recoge compañeros y mascotas y minijefes observados en main@5b748e8 sin convertirlos automáticamente en canon; mantiene roles pendientes sin inventar nombres. Propuesta de encargo ARPG-008C2 aislado. Sin cambio narrativo sustantivo, libros nuevos, motor, merge ni tareas de código. Los documentos de raíz se conservan. Los nombres y acontecimientos previos mantienen estado revisable.

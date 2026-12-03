@@ -1,12 +1,18 @@
 # Biblia del universo — Área de trabajo
 
-**Versión 0.7 · ARPG-WORLD-002/003/004/005/006 · 3 de diciembre de 2026.**  
+**Versión 0.8 · ARPG-WORLD-002/003/004/005/006 · 3 de diciembre de 2026.**  
 **Estado: H aprobada como dirección por Dexo; los cinco grandes dioses, cuatro sacrificios y salvaguarda de retorno son anclajes autorales. Nombres y detalles nuevos siguen en revisión.**  
 Base jugable: `main@5b748e820250fc0b28a6af8abdb89e662590e283` (PR #24 integrado). El PR #25 de pasivas es una rama separada en revisión y no constituye dependencia narrativa. Encargo: [WORLD_BIBLE_BRIEF](../WORLD_BIBLE_BRIEF.md).
 
 ## Propósito
 
 Construir una identidad original para un ARPG 3D isométrico de fantasía oscura, gótica y medieval, con exploración, combate, siete clases y progresión de equipo. Esta carpeta es la fuente de diseño narrativo, no de datos ejecutables. Ningún texto altera estadísticas, probabilidades, materiales de guardado, IDs, niveles ni scripts del juego. Las propuestas se aprueban por partes antes de expandirlas; el propietario conserva la decisión final.
+
+## Entrada de consulta por títulos
+
+[README — Biblia organizada](README.md) · [Guía de continuidad para IA](GUIA-AGENTES.md).
+
+Los diez catálogos temáticos reúnen historia, personajes, dioses, razas, ciudades, civilizaciones, compañeros, enemigos, clases y nombres. Preservar fichas detalladas como fuentes. Esta revisión es de organización, no un nuevo cambio de canon.
 
 ## Lectura actual
 
