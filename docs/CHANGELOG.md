@@ -93,3 +93,5 @@ Inicio de integración de Loot 2.0 al juego: modo separado, clave de guardado in
 - 125 pruebas Node aprobadas; smoke WebGL pendiente (Chromium ausente). [Detalles](ARPG-008B1.md).
 
 ARPG-008B1 revisada sobre `99dd2ec`. Pasaron 125 pruebas y tres smoke tests con ambos perfiles. La aceptación con dispositivos físicos sigue pendiente. [Resultados y reproducción](ARPG-008B1.md#revisión-del-pr-20-sobre-99dd2ec)
+
+PAS-01 en revisión. Núcleo aislado con siete raíces, 120 posiciones asignables y ensayo sintético de 1.680. El piloto está desactivado en ambos perfiles. Queda pendiente cotejar el plan adjunto. [Contrato y reproducción](PAS-01.md)
