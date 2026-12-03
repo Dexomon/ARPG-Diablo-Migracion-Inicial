@@ -1,89 +1,130 @@
-// A detached graph and allocation ledger. Callers supply the earned point budget.
+import {receipts} from './progression.mjs';
+import {cheapestRoute} from './graph.mjs';
+
 export const classes = Object.freeze(['guerrero','cazador','arcanista','paladin','asesino','nigromante','monje']);
-
-function requireRule(ok, message) {
-  if (!ok) throw new RangeError(message);
+const kinds = ['menor','notable','especialización','engarce','maestría','clave','raíz'];
+const text = s => typeof s==='string' && s.length>0;
+const natural = n => Number.isSafeInteger(n) && n>=0;
+function check(ok,message){if(!ok)throw new RangeError(message);}
+function ordered(ids){
+  check(Array.isArray(ids) && Array.from(ids).every(text) && new Set(ids).size===ids.length,'IDs inválidos o repetidos');
+  return Object.freeze([...ids].sort());
+}
+function pairs(value){
+  check(Array.isArray(value) && Array.from(value).every(p=>Array.isArray(p)&&p.length===2&&text(p[0])&&text(p[1])),'Selección inválida');
+  ordered(value.map(([id])=>id));
+  return Object.freeze(value.map(p=>Object.freeze([...p])).sort(([a],[b])=>a<b?-1:1));
 }
 
-function natural(n) {
-  return Number.isSafeInteger(n) && n >= 0;
-}
-
-export function createAtlas({id, nodes, edges}) {
-  requireRule(typeof id === 'string' && id.length, 'Atlas sin versión');
-  const catalog = new Map(), neighbors = new Map(), roots = new Map();
-  for (const {id: key, region, cost, root} of nodes) {
-    requireRule(typeof key === 'string' && key.length && !catalog.has(key), 'ID inválido o repetido');
-    requireRule(Number.isInteger(region) && region >= 1 && region <= 28, 'Región inválida');
-    requireRule(natural(cost) && (root === undefined ? cost > 0 : cost === 0), 'Coste inválido');
-    if (root !== undefined) {
-      requireRule(classes.includes(root) && !roots.has(root), 'Raíz inválida');
+export async function createAtlas({id,nodes,edges}) {
+  check(text(id),'Atlas sin versión');
+  const catalog=new Map(), neighbors=new Map(), roots=new Map();
+  for(const entry of nodes){
+    const {id:key,region,cost,root,label,kind,discipline}=entry;
+    check(text(key)&&!catalog.has(key)&&text(label)&&text(discipline)&&kinds.includes(kind),'Nodo inválido');
+    check(Number.isInteger(region)&&region>=1&&region<=28,'Región inválida');
+    check(natural(cost)&&(root===undefined?cost>0&&kind!=='raíz':cost===0&&kind==='raíz'),'Coste inválido');
+    if(root!==undefined){
+      check(classes.includes(root)&&!roots.has(root),'Raíz inválida');
       roots.set(root,key);
     }
-    catalog.set(key,Object.freeze({id:key,region,cost,root}));
+    const options=ordered(entry.options??[]), requirements=ordered(entry.requirements??[]);
+    check(kind==='maestría'?options.length>=2:options.length===0,'Opciones inválidas');
+    catalog.set(key,Object.freeze({id:key,region,cost,root,kind,label,discipline,options,requirements}));
     neighbors.set(key,new Set());
   }
-  requireRule(roots.size === classes.length,'Faltan raíces');
-  for (const [a,b] of edges) {
-    requireRule(a !== b && neighbors.has(a) && neighbors.has(b) && !neighbors.get(a).has(b),'Arista inválida');
-    neighbors.get(a).add(b);
-    neighbors.get(b).add(a);
+  check(roots.size===classes.length,'Faltan raíces');
+  for(const node of catalog.values())for(const key of node.requirements)
+    check(node.kind==='maestría'&&catalog.get(key)?.region===node.region&&key!==node.id&&!catalog.get(key).root,'Requisito inválido');
+  for(const edge of edges){
+    check(Array.isArray(edge)&&edge.length===2,'Arista inválida');
+    const [a,b]=edge;
+    check(a!==b&&neighbors.has(a)&&neighbors.has(b)&&!neighbors.get(a).has(b),'Arista inválida');
+    neighbors.get(a).add(b);neighbors.get(b).add(a);
   }
-  function reachable(start, allowed) {
-    const visited = new Set([start]), queue = [start];
-    for (let i=0; i<queue.length; i++) {
-      for (const next of neighbors.get(queue[i])) {
-        if (allowed(next) && !visited.has(next)) {
-          visited.add(next);
-          queue.push(next);
-        }
-      }
+  for(const [key,values] of neighbors)neighbors.set(key,[...values].sort());
+  function reachable(start,allowed){
+    const seen=new Set([start]), queue=[start];
+    for(let i=0;i<queue.length;i++)for(const next of neighbors.get(queue[i])){
+      if(!seen.has(next)&&allowed(next)){seen.add(next);queue.push(next);}
     }
-    return visited;
+    return seen.size;
   }
-  const assignable = catalog.size - roots.size;
-  for (const start of roots.values()) {
-    requireRule(reachable(start,key => !catalog.get(key).root).size === assignable + 1,'Región inaccesible');
-  }
+  for(const root of roots.values())check(reachable(root,k=>!catalog.get(k).root)===nodes.length-roots.size+1,'Región inaccesible');
+  // Excluye presentación de la identidad de reglas; incluye costes, opciones y conexiones.
+  const rules=[...catalog.keys()].sort().map(k=>{
+    const n=catalog.get(k);
+    return [k,n.region,n.cost,n.root??null,n.kind,n.options,n.requirements,neighbors.get(k)];
+  });
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(rules)));
+  const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
 
-  function validate(state, budget) {
-    requireRule(natural(budget),'Presupuesto inválido');
-    requireRule(state?.atlas === id && state.version === 1 && roots.has(state.cls),'Perfil incompatible');
-    requireRule(Array.isArray(state.allocated) && state.allocated.length <= assignable,'Asignación inválida');
-    const selected = new Set(state.allocated);
-    requireRule(selected.size === state.allocated.length,'Asignación duplicada');
-    let spent = 0;
-    for (const key of selected) {
-      const node = catalog.get(key);
-      requireRule(node && !node.root,'Nodo no asignable');
-      spent += node.cost;
-      requireRule(Number.isSafeInteger(spent) && spent <= budget,'Presupuesto excedido');
+  function normalize(s,authority){
+    check(s?.version===2&&s.atlas===id&&s.hash===hash&&roots.has(s.cls)&&natural(s.revision),'Perfil incompatible');
+    const earned=receipts(s.earned), available=new Set(receipts(authority.earned));
+    check(earned.every(key=>available.has(key)),'Recibo sin respaldo');
+    const allocated=ordered(s.allocated), selected=new Set(allocated);
+    let spent=0,keys=0;
+    for(const key of selected){
+      const n=catalog.get(key);
+      check(n&&!n.root,'Nodo no asignable');
+      spent+=n.cost;
+      if(n.kind==='clave')keys++;
     }
-    requireRule(reachable(roots.get(state.cls),key => selected.has(key)).size === selected.size + 1,'Asignación desconectada');
-    return {spent, remaining:budget-spent};
+    check(keys<=3&&spent<=earned.length,'Presupuesto excedido');
+    check(reachable(roots.get(s.cls),k=>selected.has(k))===selected.size+1,'Asignación desconectada');
+    const masteries=pairs(s.masteries), jewels=pairs(s.jewels), plan=ordered(s.plan);
+    for(const [key,choice] of masteries){
+      const node=catalog.get(key);
+      check(selected.has(key)&&node.options.includes(choice)&&node.requirements.every(k=>selected.has(k)),'Maestría no elegible');
+    }
+    const owned=new Set(ordered(authority.jewels??[]));
+    ordered(jewels.map(([,jewel])=>jewel));
+    for(const [key,jewel] of jewels)check(selected.has(key)&&catalog.get(key).kind==='engarce'&&owned.has(jewel),'Joya incompatible');
+    check(plan.every(key=>catalog.has(key)&&!catalog.get(key).root),'Plan inválido');
+    return Object.freeze({version:2,atlas:id,hash,cls:s.cls,revision:s.revision,allocated,earned,masteries,jewels,plan});
   }
-  function normalized(state, budget) {
-    validate(state,budget);
-    return Object.freeze({version:1,atlas:id,cls:state.cls,allocated:Object.freeze([...state.allocated].sort())});
+  function change(state,authority,patch){
+    normalize(state,authority);
+    return normalize({...state,...patch,revision:state.revision+1},authority);
+  }
+  function replaceChoice(list,key,value){
+    const next=list.filter(([id])=>id!==key);
+    if(value!==null)next.push([key,value]);
+    return next;
   }
   return Object.freeze({
     nodes:Object.freeze([...catalog.values()]),
-    adjacent(key) {
-      requireRule(neighbors.has(key),'Nodo desconocido');
-      return [...neighbors.get(key)];
+    empty(cls,authority){return normalize({version:2,atlas:id,hash,cls,revision:0,allocated:[],
+      earned:authority.earned,masteries:[],jewels:[],plan:[]},authority);},
+    syncPoints(s,a){return change(s,a,{earned:a.earned});},
+    balance(s,a){
+      normalize(s,a);
+      const spent=s.allocated.reduce((sum,key)=>sum+catalog.get(key).cost,0);
+      return {spent,remaining:s.earned.length-spent};
     },
-    empty(cls) { return normalized({version:1,atlas:id,cls,allocated:[]},0); },
-    validate,
-    allocate(state,key,budget) {
-      validate(state,budget);
-      return normalized({...state,allocated:[...state.allocated,key]},budget);
+    quote(s,target,a){
+      const balance=this.balance(s,a);
+      check(catalog.has(target)&&!catalog.get(target).root,'Destino inválido');
+      const keys=s.allocated.filter(key=>catalog.get(key).kind==='clave').length;
+      const route=cheapestRoute(roots.get(s.cls),target,new Set(s.allocated),catalog,neighbors,3-keys);
+      return {...route,affordable:route.cost<=balance.remaining};
     },
-    refund(state,key,budget) {
-      validate(state,budget);
-      requireRule(state.allocated.includes(key),'Nodo no asignado');
-      return normalized({...state,allocated:state.allocated.filter(n => n !== key)},budget);
+    allocate(s,key,a){return change(s,a,{allocated:[...s.allocated,key]});},
+    refund(s,key,a){
+      check(s.allocated.includes(key),'Nodo no asignado');
+      return change(s,a,{allocated:s.allocated.filter(k=>k!==key),
+        masteries:s.masteries.filter(([k])=>k!==key),jewels:s.jewels.filter(([k])=>k!==key)});
     },
-    serialize(state,budget) {return JSON.stringify(normalized(state,budget));},
-    deserialize(raw,budget) {return normalized(JSON.parse(raw),budget);}
+    reset(s,a){return change(s,a,{allocated:[],jewels:[],masteries:[]});},
+    plan(s,ids,a){return change(s,a,{plan:ids});},
+    mastery(s,key,choice,a){return change(s,a,{masteries:replaceChoice(s.masteries,key,choice)});},
+    socket(s,key,jewel,a){return change(s,a,{jewels:replaceChoice(s.jewels,key,jewel)});},
+    serialize(s,a){return JSON.stringify(normalize(s,a));},
+    deserialize(raw,a,expectedRevision){
+      const s=normalize(JSON.parse(raw),a);
+      check(expectedRevision===undefined||s.revision===expectedRevision,'Revisión inesperada');
+      return s;
+    }
   });
 }
