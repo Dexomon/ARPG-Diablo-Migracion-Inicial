@@ -1,4 +1,5 @@
 import '../game-v2/bridge.mjs';
+import {installModels} from '../models-v2/game-bridge.mjs';
 import {rendererStatus, locationSnapshot, createTransitionDirector, portalColors} from './scene.mjs';
 
 function install() {
@@ -128,7 +129,7 @@ function install() {
   };
   root.dataset.presentation='3d';
 }
-try {install();} catch(error) {
+try {install();installModels();} catch(error) {
   // Presentation cannot silently switch the game to 2D.
   console.error('ARPG presentation',error);
 }

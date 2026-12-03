@@ -1,5 +1,11 @@
 # Backlog priorizado
 
+## ARPG-008C1 — Taller de modelos y activos originales
+
+- **Estado:** implementación en revisión, activación por defecto pendiente de aceptación visual en PC y móvil.
+- **Alcance:** siete clases, armas y accesorios, animación visual, exportación glTF, visor independiente y puente opt-in. Sin cambios de motor o balance.
+- **Aceptación:** catálogo compatible, geometría y animaciones reproducibles, pruebas de regresión, inspección visual y smoke real pendiente. [Detalle y resultados](ARPG-008C1.md).
+
 El alcance de cada entrada delimita lo que se puede hacer cuando el propietario autoriza esa tarea. Las tareas propuestas esperan su autorización individual.
 
 La secuencia estratégica y los trabajos propuestos desde ARPG-007 se mantienen en el [backlog maestro](MASTER_BACKLOG.md). Este registro conserva los contratos de aceptación de ARPG-000 a ARPG-006.

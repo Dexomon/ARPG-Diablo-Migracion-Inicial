@@ -1,0 +1,71 @@
+import {CLASS_MODELS,WEAPON_LABELS,ACCESSORY_LABELS,TWO_HANDED,characterModel,weaponModel,accessoryModel} from '../js/models-v2/catalog.mjs';
+import {createModelFactory,applyPose,modelStats} from '../js/models-v2/runtime.mjs';
+import {CLIPS} from '../js/models-v2/animation.mjs';
+const $=id=>document.getElementById(id);
+const list={character:Object.fromEntries(Object.entries(CLASS_MODELS).map(([id,v])=>[id,v.label])),weapon:WEAPON_LABELS,accessory:ACCESSORY_LABELS};
+function options(el,entries){el.replaceChildren(...entries.map(([id,name])=>{const o=document.createElement('option');o.value=id;o.textContent=name;return o;}));}
+function start(){
+ if(!window.THREE){$('status').textContent='No se pudo cargar Three.js. Comprobá la conexión y recargá.';return;}
+ const T=window.THREE,canvas=$('canvas'),factory=createModelFactory(T);
+ let renderer;
+ try{renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});}
+ catch(e){$('status').textContent='WebGL no disponible. Probá otro navegador.';return;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.outputEncoding=T.sRGBEncoding;
+ const scene=new T.Scene(),cam=new T.OrthographicCamera(-25,25,25,-25,.1,250);
+ scene.add(new T.HemisphereLight('#e1e7ef','#71634d',1.1));
+ const light=new T.DirectionalLight('#ffe4bf',1.25);light.position.set(40,60,30);scene.add(light);
+ const rim=new T.DirectionalLight('#b0d8e9',.7);rim.position.set(-30,30,-30);scene.add(rim);
+ const disk=new T.Mesh(new T.CylinderGeometry(16,16,1.2,48),new T.MeshLambertMaterial({color:'#424c50'}));disk.position.y=-.8;scene.add(disk);
+ const grid=new T.GridHelper(48,16,'#656e73','#465058');grid.position.y=-.15;scene.add(grid);
+ let stopped=false,model,spec,t=0,last=performance.now(),playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,wire=false,drag=null,framing={x:0,y:14,z:0,r:25};
+ function selection(){
+   options($('model'),Object.entries(list[$('category').value]));detail();
+ }
+ function detail(){
+   const c=CLASS_MODELS[$('model').value],is=$('category').value==='character';$('outfit').hidden=!is;
+   if(is){options($('weapon'),[['','Sin arma'],...c.weapons.map(k=>[k,WEAPON_LABELS[k]])]);$('weapon').value=c.weapon;
+    secondary();}
+   rebuild();
+ }
+ function secondary(){
+   const c=CLASS_MODELS[$('model').value],previous=$('off').value;
+   const allowed=TWO_HANDED.includes($('weapon').value)?[]:c.off;
+   options($('off'),[['','Sin accesorio'],...allowed.map(k=>[k,ACCESSORY_LABELS[k]])]);$('off').value=allowed.includes(previous)?previous:'';
+ }
+ function rebuild(){
+   const id=$('model').value,k=$('category').value;
+   spec=k==='character'?characterModel(id,{weapon:$('weapon').value||null,off:$('off').value||null,skin:+$('skin').value}):k==='weapon'?weaponModel(id):accessoryModel(id);
+   if(model)scene.remove(model);model=factory.create(spec);scene.add(model);
+   if(k==='character')applyPose(model,$('clip').value,0);
+   const box=new T.Box3().setFromObject(model),ctr=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
+   framing={x:ctr.x,y:ctr.y,z:ctr.z,r:Math.max(size.x,size.y,size.z)*.72+2};
+   const stats=modelStats(spec);$('name').textContent=spec.label;$('metrics').textContent=stats.triangles.toLocaleString('es-AR')+' triángulos · '+stats.meshes+' mallas · '+stats.materials+' materiales';
+   $('status').textContent='Modelo listo';t=0;disk.visible=grid.visible=k==='character';model.traverse(n=>{if(n.isMesh)n.material.wireframe=wire;});
+   $('play').textContent=playing?'Pausar':'Reproducir';
+ }
+ function render(now){
+   if(stopped)return;
+   const dt=Math.min(.05,(now-last)/1000);last=now;
+   const w=canvas.clientWidth,h=canvas.clientHeight;if(w>0&&h>0){
+     if(renderer.domElement.width!==Math.round(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.round(h*renderer.getPixelRatio()))renderer.setSize(w,h,false);
+     const a=+ $('angle').value*Math.PI/180,zoom=+ $('zoom').value/100,aspect=w/h,r=framing.r/zoom*Math.max(1,1/aspect);
+     cam.left=-r*aspect;cam.right=r*aspect;cam.top=r;cam.bottom=-r;cam.updateProjectionMatrix();
+     cam.position.set(framing.x+Math.cos(a)*68,framing.y+36,framing.z+Math.sin(a)*68);cam.lookAt(framing.x,framing.y,framing.z);
+     if(spec.kind==='character'){if(playing)t+=dt;const clip=$('clip').value,d=CLIPS[clip].duration;applyPose(model,clip,CLIPS[clip].loop?t:t%(d+.55));}
+     renderer.render(scene,cam);
+   }requestAnimationFrame(render);
+ }
+ $('category').onchange=selection;$('model').onchange=detail;
+ for(const id of ['off','skin','clip'])$(id).onchange=rebuild;
+ $('weapon').onchange=()=>{secondary();rebuild();};
+ $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pausar':'Reproducir';};
+ $('restart').onclick=()=>{t=0;};$('wire').onclick=()=>{wire=!wire;$('wire').textContent=wire?'Ver superficie':'Ver aristas';model.traverse(n=>{if(n.isMesh)n.material.wireframe=wire;});};
+ $('reset').onclick=()=>{$('angle').value=42;$('zoom').value=100;};
+ canvas.onpointerdown=e=>{drag={id:e.pointerId,x:e.clientX,a:+$('angle').value};canvas.setPointerCapture(e.pointerId);};
+ canvas.onpointermove=e=>{if(drag?.id===e.pointerId)$('angle').value=(((drag.a+(e.clientX-drag.x)*.65+180)%360+360)%360)-180;};
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;};
+ canvas.addEventListener('webglcontextlost',()=>{stopped=true;$('status').textContent='Contexto gráfico perdido. Recargá para continuar.';});
+ selection();requestAnimationFrame(render);
+ window.addEventListener('pagehide',e=>{if(!e.persisted){stopped=true;factory.dispose();renderer.dispose();}});
+}
+try{start();}catch(e){console.error(e);$('status').textContent='Error del visor: '+e.message;}
