@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## ARPG-008C2 — Colección 3D de jefes, enemigos y Tharun (PR #28 actualizado)
+
+Rama `feat/arpg-008c2-enemy-models` desde `main@5b748e8`. Colección de 15 modelos articulados (5 jefes `BOSSES`, 4 familias `EN3` × 2 variantes = 8 enemigos, 2 gigantes Tharun ~3×), 5 clips (`idle`, `walk`, `attack`, `hit`, `defeat`), `assets/models-v2/creatures.gltf` (75 animaciones) y previsualización en `model-lab/`. Revisión correctiva sobre PR #28: comparación semántica glTF (`tests/models-v2/gltf-compare.mjs`, tolerancia `1e-14` exclusiva para canales RGB de `baseColorFactor` ante deriva `~3.47e-18` entre Node 24 y 26, exacta en el resto), normalización CRLF en Windows (`.gitattributes` + `readText`), corrección de recorte `cam.far` para Tharun/grillas y medición WebGL de coste de renderizado (`1`, `16` y `64` instancias). Motor, `js/main.js`, `legacy/`, `docs/world/`, Balance/Loot 2.0, pasivas y guardados intactos; modelos previos sin regenerar. Node `v26.14.0`: **14/14** en `models-v2` y **158/158** en la suite general; visor verificado en `1280×800` y `390×844`. Ver [informe y métricas ARPG-008C2](ARPG-008C2.md).
+
 ## ARPG-008C1 — Primera colección 3D (previsualización)
 
 Rama `feat/arpg-008c-model-workshop` desde main `89369c0` (PR #19), independiente del trabajo de combate. Colección 22 modelos, 35 clips y visor externo. Puente visual opt-in `?models=1`; motor intacto. 122/122 pruebas Node y rasterización offline; smoke de navegador bloqueado por Chromium ausente. Revisar [informe, láminas y reproducción](ARPG-008C1.md) antes de activar por defecto.
