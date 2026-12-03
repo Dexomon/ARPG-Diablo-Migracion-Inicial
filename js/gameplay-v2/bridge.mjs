@@ -26,6 +26,8 @@ function install() {
     // Do not block the original menu/diary keys or accessibility navigation.
     const move=['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(mv(k));
     const action=[KB.s1,KB.s2,KB.s3,KB.s4,KB.s5,KB.s6,KB.r,KB.q].includes(k);
+    // Space on a focused control belongs to native button activation.
+    if(k===' '&&ev.target?.closest?.('button,summary')){ev.stopImmediatePropagation();return;}
     if(!active()&&(move||action)){release();ev.preventDefault();ev.stopImmediatePropagation();}
   },true);
 

@@ -46,3 +46,19 @@ Probar en perfiles descartables:
 ## Siguiente: ARPG-008B2
 
 Diseñar y probar movimiento y esquiva con detección continua de obstáculos, selección de objetivo y orientación, animaciones de ataque según arma, comportamiento y anticipación de dos arquetipos de enemigo y un jefe en una zona de prueba. Mantener los contratos de daño y recompensas hasta una tarea de calibración dedicada. Posteriormente 008C (pipeline de modelos/animaciones originales) y 008D (primera región). ARPG-WORLD queda reservado a Antigravity; no crear nombres definitivos mientras tanto.
+
+## Revisión del PR #20 sobre 99dd2ec
+
+Las 125 pruebas Node pasaron. En Chromium 156 con SwiftShader y Three.js r128 local pasaron los tres recorridos de gameplay y presentación. El teclado abre y cierra el diario durante el movimiento. El botón táctil y LB del mando estándar emulado activan la recarga real. Se probó la selección de un enemigo de la zona y el descarte de un objetivo obsoleto. Espacio sobre un botón enfocado conserva su activación nativa. Los smoke tests esperan el cierre del prólogo y la actualización del indicador de recarga.
+
+Las siete clases activaron seis habilidades en ambos perfiles con nivel y recurso de prueba. Pasaron la importación de partidas de #17, Hardcore, nueve llegadas, seis viajes sucesivos y recuperación de contexto WebGL. Queda pendiente evaluar con personas la legibilidad en hordas, el tacto del mando y del teléfono físico, y el rendimiento con GPU nativa.
+
+Reproducción desde la raíz con Node, Chromium, Playwright y una copia local de Three.js r128:
+
+```sh
+node --test --test-isolation=none tests/*/*.test.mjs
+export THREE_R128_PATH=/ruta/three.min.js
+python tools/gameplay-v2/smoke.py
+python tools/presentation/smoke.py
+ARPG_PREVIOUS_ROOT=/ruta/checkout-pr17 python tools/presentation/review-smoke.py
+```

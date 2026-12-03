@@ -30,6 +30,9 @@ try:
             assert page.locator('#ov [data-a="g3d"]').count()==0
             assert page.locator('#ov details').count()>=2
             page.locator('#ov [data-a="close"]').click()
+            # Un perfil nuevo abre el prólogo tras el menú inicial.
+            page.locator('#ov .bx p[style*="italic"]').wait_for()
+            page.locator('#ov [data-a="close"]').click()
             page.keyboard.press('i')
             assert page.locator('.arpg-journal-nav').is_visible()
             for tab in ['Personaje', 'Mochila', 'Talentos', 'Misiones', 'Mapa', 'Códice']:

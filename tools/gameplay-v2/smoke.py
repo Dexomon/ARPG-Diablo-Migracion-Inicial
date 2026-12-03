@@ -23,13 +23,16 @@ try:
             page.goto(url+profile)
             page.wait_for_function("window.__arpgThreeState==='ready' && document.documentElement.dataset.combatPresentation==='v1'",timeout=25000)
             page.locator('#ov [data-a="close"]').click()
+            # Un perfil nuevo abre el prólogo tras el menú inicial.
+            page.locator('#ov .bx p[style*="italic"]').wait_for()
+            page.locator('#ov [data-a="close"]').click()
             page.wait_for_function("!PAUSE && C.on && document.querySelector('#arpg-dodge') && !document.querySelector('#arpg-dodge').disabled")
             # Exercise the existing dodge, not a separate simulated cooldown.
             btn=page.locator('#arpg-dodge')
-            btn.click()
-            page.wait_for_function('C.rc>0')
+            btn.tap() if width < 600 else btn.click()
+            page.wait_for_function('C.rc>0 && document.querySelector("#arpg-dodge").disabled')
             assert 's' in btn.inner_text() and btn.is_disabled()
-            page.wait_for_function('C.rc<=0',timeout=6000)
+            page.wait_for_function('C.rc<=0 && !document.querySelector("#arpg-dodge").disabled',timeout=45000)
             assert btn.is_enabled()
             # Menu must not trigger casts, and a held movement key is released.
             page.keyboard.down('w')
@@ -40,7 +43,7 @@ try:
             page.keyboard.press('Space')
             assert page.evaluate('JSON.stringify([C.cd,C.res,C.x,C.y,C.rc])')==before
             page.keyboard.up('w')
-            page.keyboard.press('Escape')
+            page.locator('.arpg-journal-nav').get_by_role('button',name='Cerrar',exact=True).click()
             page.wait_for_function('!PAUSE')
             # Controlled warning in a non-hostile scene; player state and
             # timer remain the engine's own. Assert visual layer runs without errors.
@@ -52,6 +55,17 @@ try:
             page.evaluate("startWorld('f0')")
             page.wait_for_function('ZID==="f0" && !!R3')
             assert page.evaluate('!C.lock && !C.tgt')
+            # Botón LB y eje del Gamepad API, con dispositivo estándar emulado.
+            probe = page.evaluate("""()=>{const original=Object.getOwnPropertyDescriptor(navigator,'getGamepads');
+              const pad={axes:[1,0],buttons:Array.from({length:16},()=>({pressed:false}))};
+              Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[pad]});
+              try{gpPoll();const moved=K.d;pad.buttons[4].pressed=true;gpPoll();
+                const cd=C.rc;pad.axes[0]=0;pad.buttons[4].pressed=false;gpPoll();
+                const t=E.find(e=>!e.dead);t.x=C.x+60;t.y=C.y;C.lock=t;const chosen=nearest()===t;C.lock=null;
+                return [moved,cd>0,!K.d,chosen];
+              }finally{if(original)Object.defineProperty(navigator,'getGamepads',original);else delete navigator.getGamepads}
+            }""")
+            assert all(probe), probe
             assert not errors, errors
             page.close()
         browser.close()

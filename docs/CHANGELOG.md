@@ -87,3 +87,5 @@ Inicio de integración de Loot 2.0 al juego: modo separado, clave de guardado in
 - Recarga de esquiva visible y acción directa independiente del remapeo, pose visual corta, guardas de acción y limpieza de entradas.
 - Objetivo válido y avisos de áreas dañinas derivados del estado real del motor.
 - 125 pruebas Node aprobadas; smoke WebGL pendiente (Chromium ausente). [Detalles](ARPG-008B1.md).
+
+ARPG-008B1 revisada sobre `99dd2ec`. Pasaron 125 pruebas y tres smoke tests con ambos perfiles. La aceptación con dispositivos físicos sigue pendiente. [Resultados y reproducción](ARPG-008B1.md#revisión-del-pr-20-sobre-99dd2ec)
