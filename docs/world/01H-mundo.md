@@ -91,3 +91,6 @@ Personajes de trabajo: rey de la capital, directora del archivo, capitana de exp
 ## Bestiario y equipo
 
 Fauna corriente, depredadores, guardianes de la torre, criaturas de distintas tradiciones, habitantes de regiones remotas, combatientes de facciones y seres míticos. Cada tipo necesita causa para estar en su hábitat y ataques legibles. El archimago no es el origen de todos los seres hostiles. Los objetos y sets podrán relacionarse con escuelas y campañas anteriores al hallazgo del libro, sin convertir todo equipo legendario en páginas del grimorio. El Cubo sigue consumiendo piezas elegibles y extrayendo un eco limitado; no extrae la fuerza de un Titán o el libro. Los sistemas económicos mantienen su balance.
+
+
+> **Continuidad 0.5:** las ampliaciones de [campaña](02-campana-y-guerra.md), [atlas](03-atlas-mundial.md), [expedición](04-expedicion-y-destinos.md), [amenazas](05-amenazas-y-hondura.md) y [jefes](06-bosses-y-revelaciones.md) prevalecen sobre hipótesis incompatibles de esta primera versión. Los nuevos nombres, destinos y encuentros siguen candidatos a revisión.

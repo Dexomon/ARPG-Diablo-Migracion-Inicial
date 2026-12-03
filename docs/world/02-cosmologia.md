@@ -36,6 +36,10 @@ Las coronas son responsabilidades sobrenaturales limitadas, no objetos equipable
 
 Existieron y existen divinidades menores. Algunas sobrevivieron a las disputas antiguas, otras surgieron en generaciones posteriores. No todas son descendientes de los cinco. Ejemplos de trabajo (no catálogo cerrado): un protector de navegantes que mantiene marcas de abrigo en puertos concretos; una custodia hostil que exige concesiones para conservar un paso; una patrona de hospitalidad que rechaza la guerra; una entidad de juramentos que discrepa de Ithrel sobre duración de acuerdos. Una figura puede ser protectora para una comunidad y peligrosa para otra. Las divinidades hostiles conservan motivaciones; no son simples servidores del Arquitecto.
 
+### Fragmentación del orden antiguo (revisión 0.5)
+
+Tras el sacrificio de los cuatro se perdió el orden que habían sostenido. No desaparecen las leyes naturales ni toda protección local: muchas custodias y conocimientos sobreviven, pero ya no hay una autoridad capaz de mantener el conjunto. Los dioses menores no poseen poder ni relevancia suficiente para recrear ese orden. Las sociedades multirraciales, sus acuerdos, sus prejuicios y sus instituciones tienen orígenes propios; no todas nacieron después de la clausura, ni dependen de un único dios. La Hondura (Infierno) ya existía antes del retorno de Sárevan; sus accesos y criaturas estaban parcialmente contenidos por obras y civilizaciones. [Atlas mundial](03-atlas-mundial.md), [amenazas](05-amenazas-y-hondura.md).
+
 ## 4. La ruptura entre los cinco
 
 Al principio, Sárevan cooperó con los demás. Diseñó canales, murallas y dispositivos duraderos; en su época se le consideró benefactor y maestro. Al observar guerras, catástrofes y fallos humanos, llegó a sostener que la libertad de decidir producía un mundo ineficiente. Empezó a modificar acuerdos y lugares sin respetar a las partes. Convenció a algunas ciudades de que renunciar a su autonomía garantizaría seguridad y prosperidad. Su proyecto era un mundo coherente con una sola voluntad.

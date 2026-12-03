@@ -1,6 +1,6 @@
 # Biblia del universo — Área de trabajo
 
-**Versión 0.4 · ARPG-WORLD-002 · 3 de diciembre de 2026.**  
+**Versión 0.5 · ARPG-WORLD-002/003/004/005/006 · 3 de diciembre de 2026.**  
 **Estado: H aprobada como dirección por Dexo; los cinco grandes dioses, cuatro sacrificios y salvaguarda de retorno son anclajes autorales. Nombres y detalles nuevos siguen en revisión.**  
 Base jugable: `main@5b748e820250fc0b28a6af8abdb89e662590e283` (PR #24 integrado). El PR #25 de pasivas es una rama separada en revisión y no constituye dependencia narrativa. Encargo: [WORLD_BIBLE_BRIEF](../WORLD_BIBLE_BRIEF.md).
 
@@ -31,6 +31,13 @@ Construir una identidad original para un ARPG 3D isométrico de fantasía oscura
 - [02 — Auditoría, decisiones y próximos pasos](02-auditoria.md)
 - [03 — Primer mapa y regiones de campaña](03-geografia-candidata.md)
 - [03 — Capital, economía y primeras facciones](03-capital-economia-facciones.md)
+- [03 — Atlas mundial](03-atlas-mundial.md)
+- [03 — Linajes, pueblos y ciudades](03-pueblos-y-ciudades.md)
+- [03 — Guerras y pactos anteriores](03-guerras-y-pactos.md)
+- [03 — Libros y lecturas diegéticas](03-libros-y-lecturas.md)
+- [04 — Expedición y destinos de sus integrantes](04-expedicion-y-destinos.md)
+- [05 — Amenazas, demonios y la Hondura](05-amenazas-y-hondura.md)
+- [06 — Jefes y revelaciones del Veyr](06-bosses-y-revelaciones.md)
 - [Continuidad con el juego existente](01-continuidad.md)
 - [Registro de decisiones, evaluación y traspaso](01-decisiones.md)
 
@@ -42,10 +49,10 @@ Las alternativas A–G son mutuamente excluyentes como fundamento físico del mu
 |---|---|---|---|
 | ARPG-WORLD-001 | Premisa e identidad | Escoger fundamento y límites; decidir temas y tono | Dirección H aprobada |
 | ARPG-WORLD-002 | Cosmología, magia, mitos, dioses, Titanes | Leyes, costes, excepciones, evidencias y religiones distinguidas | Borrador desarrollado; nombres y detalles en revisión |
-| ARPG-WORLD-003 | Geografía y sociedades | Mapa causal, clima, rutas, asentamientos, facciones y economía territorial | Primer borrador; catálogo territorial pendiente |
-| ARPG-WORLD-004 | Pueblos, culturas, especies, clases y personajes | Identidades diversas, cronologías, vínculos y función de los siete roles | Pendiente |
-| ARPG-WORLD-005 | Criaturas, enemigos, objetos y oficios | Hábitats, conducta, lectura de ataques, cadenas materiales, inventario narrativo | Pendiente |
-| ARPG-WORLD-006 | Historia jugable, campaña y misiones | Actos, tutorial orgánico, conflictos, decisiones, finales compatibles y endgame | Pendiente |
+| ARPG-WORLD-003 | Geografía y sociedades | Mapa causal, clima, rutas, asentamientos, facciones y economía territorial | Atlas y catálogo de 32 asentamientos, en revisión |
+| ARPG-WORLD-004 | Pueblos, culturas, especies, clases y personajes | Identidades diversas, cronologías, vínculos y función de los siete roles | Ocho linajes y ocho exploradores; resto pendiente |
+| ARPG-WORLD-005 | Criaturas, enemigos, objetos y oficios | Hábitats, conducta, lectura de ataques, cadenas materiales, inventario narrativo | Taxonomía inicial de amenazas; bestiario de detalle pendiente |
+| ARPG-WORLD-006 | Historia jugable, campaña y misiones | Actos, tutorial orgánico, conflictos, decisiones, finales compatibles y endgame | Cinco jefes asociados al Veyr; escenas y final pendientes |
 | ARPG-WORLD-007 | Dirección audiovisual y niveles | Identidad propia, materiales, siluetas, lenguaje ambiental, mapas y transiciones | Pendiente |
 | ARPG-WORLD-008 | Auditoría e integración documental | Biblia coherente versionada; trazabilidad, glosario e inventario de cambios de juego | Pendiente |
 

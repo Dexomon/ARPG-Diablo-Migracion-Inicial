@@ -2,6 +2,8 @@
 
 **Revisión 0.4 · Propuesta sujeta a revisión del propietario.** Se adelanta el esqueleto geográfico para comprobar que las reglas de WORLD-002 y la campaña permiten un recorrido coherente. No se cierra WORLD-003. Los nombres y distancias son candidatos de diseño; no son coordenadas de producción ni claves del motor.
 
+**Ampliación 0.5:** este esquema describe una sola región continental de Edran y la ruta de campaña principal. Consultar [atlas mundial](03-atlas-mundial.md), [catálogo de asentamientos](03-pueblos-y-ciudades.md) y [guerras y pactos](03-guerras-y-pactos.md). Se mantienen los IDs REG-001–014; los nuevos continentes y archipiélagos no son niveles implementados.
+
 ## El continente conocido: Nárvena (nombre de trabajo)
 
 Una masa continental occidental con montañas al norte, un bosque y riberas al oeste, llanuras agrícolas y río navegable en el centro, tierras áridas de meseta al este y costa al sur. El mundo no termina en sus mares; existen islas, rutas extranjeras, culturas y regiones no observadas. No afirmar que todos los pueblos conocidos pertenecen a un único reino.

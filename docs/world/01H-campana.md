@@ -47,3 +47,6 @@ La amenaza puede extenderse durante actos a través de cambios de mapa y de los 
 ## Lo que el jugador hace después del final
 
 Fisuras y expediciones de alto riesgo pueden representar consecuencias del conflicto sobre anclajes antiguos, pasos inestables, ruinas y santuarios. Una ruta repetida no vuelve a liberar al archimago. No prometer que la guerra continuará idéntica eternamente o que todo jefe muerto se reproduce en el mundo. Endgame y campañas futuras tendrán problemas propios. La guerra es un hecho histórico singular, no el único origen de todo mal.
+
+
+> **Continuidad 0.5:** las ampliaciones de [campaña](02-campana-y-guerra.md), [atlas](03-atlas-mundial.md), [expedición](04-expedicion-y-destinos.md), [amenazas](05-amenazas-y-hondura.md) y [jefes](06-bosses-y-revelaciones.md) prevalecen sobre hipótesis incompatibles de esta primera versión. Los nuevos nombres, destinos y encuentros siguen candidatos a revisión.

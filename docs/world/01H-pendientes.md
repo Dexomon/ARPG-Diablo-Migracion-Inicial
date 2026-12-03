@@ -45,3 +45,6 @@ Estado: **dirección aprobada y desarrollo en revisión**. Ver [auditoría WORLD
 ## Traspaso
 
 Extensión de WORLD-001, misma rama narrativa independiente. WORLD-002 comienza tras la aprobación de la dirección; no cambiar los archivos de juego. A–G no se descartan automáticamente. WORLD-002 ya contiene la cosmología, con mecanismos y nombres candidatos. Se adelanta un primer borrador de WORLD-003; completar geografía y sociedades sin perder estas preguntas.
+
+
+> **Continuidad 0.5:** las ampliaciones de [campaña](02-campana-y-guerra.md), [atlas](03-atlas-mundial.md), [expedición](04-expedicion-y-destinos.md), [amenazas](05-amenazas-y-hondura.md) y [jefes](06-bosses-y-revelaciones.md) prevalecen sobre hipótesis incompatibles de esta primera versión. Los nuevos nombres, destinos y encuentros siguen candidatos a revisión.

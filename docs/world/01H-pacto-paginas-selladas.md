@@ -82,3 +82,6 @@ No usar narrador omnisciente en el prólogo para anunciar el engaño al jugador.
 ## 6. Criterio de continuación
 
 H aprobada como dirección por Dexo; las soluciones concretas y nombres de trabajo de WORLD-002 siguen en revisión. No fijar aún nombres definitivos del mundo, libro, archimago, capital, linajes, especies, calendario, idioma, número de Titanes o desenlace. Se conservan [las aperturas y estructura de campaña](01H-campana.md), [el esqueleto de mundo](01H-mundo.md) y [el registro de preguntas](01H-pendientes.md). Ninguna modifica el juego.
+
+
+> **Continuidad 0.5:** las ampliaciones de [campaña](02-campana-y-guerra.md), [atlas](03-atlas-mundial.md), [expedición](04-expedicion-y-destinos.md), [amenazas](05-amenazas-y-hondura.md) y [jefes](06-bosses-y-revelaciones.md) prevalecen sobre hipótesis incompatibles de esta primera versión. Los nuevos nombres, destinos y encuentros siguen candidatos a revisión.

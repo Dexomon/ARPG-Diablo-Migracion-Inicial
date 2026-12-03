@@ -46,3 +46,23 @@ La revisión previa del propietario permite avanzar progresivamente sin pedir pe
 ## Verificación de esta entrega
 
 Comprobación de rutas: 59 enlaces relativos válidos entre los 15 archivos de la revisión (8 nuevos), cinco IDs de dioses y las cuatro correspondencias de restitución presentes en lengua y geografía. A–G preservados sin cambios; alcance exclusivo docs/world/. No se ejecutaron pruebas de juego porque no hay cambios ejecutables.
+
+## Quinta ronda — WORLD-003/004/005/006, revisión 0.5
+
+**Anclajes del propietario:** aprendizaje del Veyr mediante jefes; invasión infernal y desestabilización de enemigos anteriores; desconocimiento inicial del protagonista por Sárevan; desaparición del orden tras los sacrificios y dioses menores insuficientes; mundo multirracial, ciudades con reglas distintas y conflictos previos documentados mediante libros; destinos diversos de la expedición.
+
+**Decisiones de diseño candidatas:** cuatro continentes y dos archipiélagos principales, ocho linajes, 32 asentamientos, diez pactos/conflictos, ocho exploradores, catorce lecturas y cinco jefes del prototipo. Los detalles no se presentan como parte del motor ni canon definitivo. [Atlas](03-atlas-mundial.md), [ciudades](03-pueblos-y-ciudades.md), [pactos](03-guerras-y-pactos.md), [lecturas](03-libros-y-lecturas.md), [expedición](04-expedicion-y-destinos.md), [amenazas](05-amenazas-y-hondura.md), [jefes](06-bosses-y-revelaciones.md).
+
+| Riesgo | Resolución propuesta |
+|---|---|
+| El primer dios explica las demás fórmulas | Los cuatro siguen en letargo; se necesita cada fuente lingüística |
+| Botín aleatorio o contenido repetible bloquea/duplica la trama | Revelaciones finitas de campaña tras jefes; drops, fisuras y puntos pasivos independientes |
+| Sárevan conoce demasiado pronto al jugador | No lo ve como interlocutor en la torre; reconocimiento tardío por informes y restituciones |
+| Todas las criaturas son subordinadas de Sárevan | Diferenciar fauna alterada, oportunistas, fuerzas aliadas, demonios autónomos y adversarios civiles |
+| Racismo ficticio se convierte en poder, moral o progreso obligatorio por raza | Separar normas políticas locales de afinidad biológica o clase; ofrecer acceso narrativo viable a todos los perfiles |
+| Edran enorme exige implementar continentes enteros | Primera campaña centrada en Nárvena; demás regiones con rutas, personalidad y expansión futura |
+| Libros convierten doctrina sesgada en verdad objetiva | Autor, lugar, fecha y nivel de acceso; contradicciones explícitas cuando correspondan |
+
+No se altera el juego ni su motor. Se coteja el catálogo de cinco jefes con `main` y su orden técnico; los cambios de campaña, lectura, persistencia y UI requieren implementación separada. No se ejecutaron pruebas de gameplay.
+
+Verificación de revisión 0.5: 114 enlaces relativos resueltos en los 20 documentos de la actualización; catálogo de 32 asentamientos, 8 linajes, 10 pactos, 8 facciones nuevas (16 totales), 8 exploradores, 5 jefes y 14 lecturas. Alcance exclusivamente docs/world/.

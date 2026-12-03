@@ -1,6 +1,6 @@
 # WORLD-001 — Registro de decisiones y entrega
 
-Versión 0.4 · Dirección H aprobada, detalles en revisión.
+Versión 0.5 · Dirección H aprobada, detalles en revisión.
 
 ## Evaluación cualitativa de alternativas
 
@@ -59,3 +59,7 @@ Verificación documental de la tercera ronda: siete archivos nuevos o actualizad
 ## Cuarta ronda — H aprobada y precisada
 
 El propietario confirma la dirección H y corrige la identidad del archimago: uno de los cinco grandes dioses, rebelde que pretende imponer su propia visión del mundo. Los cuatro restantes se sacrifican; el libro titánico es una salvaguarda que, incluso si el prisionero escapa sin él, permite restituir a los cuatro. Sárevan cree que apropia su poder; en realidad las fórmulas permiten su retorno. Permanecen en letargo tras la restitución. Esta revisión sustituye las hipótesis anteriores incompatibles. [Auditoría WORLD-002](02-auditoria.md) distingue lo acordado de las propuestas nuevas. Se mantiene el archivo A–G. No se modifica el motor ni la rama de pasivas. Primer borrador de WORLD-003 (geografía y economía) incluido; completar catálogo territorial como siguiente fase.
+
+## Quinta ronda — La guerra, el idioma y un mundo plural
+
+El propietario establece que los jefes permiten aprender la lengua antigua, Sárevan no conoce al protagonista hasta un punto avanzado, y su escape provoca una guerra que abre accesos infernales y desestabiliza amenazas ya existentes. Confirma un mundo vasto con múltiples razas y ciudades mixtas o restringidas, pérdida del antiguo orden, dioses menores incapaces de restaurarlo, conflictos y pactos anteriores documentados en libros. Se desarrollan siete documentos nuevos de atlas, pueblos, conflictos, lecturas, expedición, amenazas y jefes; las cantidades, nombres, destinos individuales, geografía y momento exacto de reconocimiento son propuestas revisables. Consultar [auditoría de continuidad](02-auditoria.md). Mantener el alcance textual y A–G intactas.

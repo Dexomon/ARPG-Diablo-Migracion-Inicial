@@ -15,12 +15,14 @@ Para diseño de diálogo se usa transcripción semántica en español: «reconoc
 | ID | Conocimiento | Cómo se aprende | Qué permite |
 |---|---|---|---|
 | LNG-001 | Separación entre signo y sonido | Demostración enseñada por el mago, anotada por un testigo | Abrir el libro con autoridad de custodia; no entender su contenido |
-| LNG-002 | Participante y destinatario | Comparar inscripciones de archivo, traducciones incompletas y vestigio de la torre | Reconocer que el poder no va al lector |
-| LNG-003 | Condición y límite de un pacto | Expedición a frontera antigua y testimonio local | Interpretar la cláusula de Odrava |
-| LNG-004 | Testimonio registrado y procedencia | Reconstruir dos registros independientes y corregir falsificaciones | Interpretar la cláusula de Mairen |
-| LNG-005 | Consentimiento y vínculo | Resolver obligaciones entre comunidades; contrastar dos tradiciones | Interpretar la cláusula de Ithrel |
-| LNG-006 | Continuidad y restitución | Seguir el recorrido de una cuenca y un santuario alterado | Interpretar la cláusula de Véscara |
+| LNG-002 | Participante y destinatario | Derrotar al Rey Esqueleto y estudiar su registro de custodia; comparar con el vestigio de la torre | Reconocer que el poder no va al lector |
+| LNG-003 | Condición y límite de un pacto | Derrotar al Coloso de Magma; estudiar un vestigio del límite y testimonio local | Interpretar la cláusula de Odrava |
+| LNG-004 | Testimonio registrado y procedencia | Derrotar a la Matriarca Araña; reconstruir dos registros independientes y corregir falsificaciones | Interpretar la cláusula de Mairen |
+| LNG-005 | Consentimiento y vínculo | Derrotar al Señor del Vacío; contrastar dos tradiciones y resolver obligaciones entre comunidades | Interpretar la cláusula de Ithrel |
+| LNG-006 | Continuidad y restitución | Derrotar al Dragón Ancestral; seguir el recorrido de una cuenca y un santuario alterado | Interpretar la cláusula de Véscara |
 | LNG-007 | Lectura conjunta | Unir las cuatro interpretaciones, testigos vivos y estudio del original | Comprender el pacto entero y sus límites |
+
+La derrota de cada jefe es el hito que abre una fuente de comprensión, no una recompensa aleatoria. [Catálogo de jefes y revelaciones](06-bosses-y-revelaciones.md) fija los cinco encuentros candidatos, correspondencias y separación con el código actual. El idioma sigue requiriendo aprendizaje contextual; LNG-001 y LNG-007 tienen funciones de apertura y síntesis fuera de esos cinco hitos.
 
 El estudio se expresa en escenas interactivas, localización de evidencias, pequeños puzles de significado opcionales y recitación por el personaje con animación, subtítulos y selección táctil. No exigir micrófono, pronunciación real, lectura de una fuente difícil, escritura manual ni conocimiento externo. Todos los jugadores pueden completar el hilo principal, sin requisito de clase arcanista. Las ayudas muestran significado y pistas después de un intento; errores de interpretación nunca destruyen el libro ni bloquean irreversiblemente la campaña. Los símbolos no son moneda, las palabras no conceden puntos pasivos, oro ni atributos infinitos al repetir contenido.
 

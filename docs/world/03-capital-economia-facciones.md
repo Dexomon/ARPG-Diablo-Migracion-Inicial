@@ -2,6 +2,8 @@
 
 **Propuesta inicial, no cifras aprobadas.** [Geografía](03-geografia-candidata.md), [guerra](02-campana-y-guerra.md). Objetivo: que las poblaciones existan por razones propias y que la guerra tenga consecuencias visibles. No aplicar inflación, precios dinámicos, nuevos recursos ni tasas de botín en esta entrega.
 
+**Ampliación 0.5:** [ciudades y pueblos](03-pueblos-y-ciudades.md) detalla la diversidad local; [guerras y pactos](03-guerras-y-pactos.md) amplía a dieciséis facciones candidatas. Las biografías de los exploradores se detallan en [expedición y destinos](04-expedicion-y-destinos.md).
+
 ## Velmara, capital del reino custodio
 
 La ciudad creció alrededor de un cruce fluvial, canteras de la región y rutas de la llanura. Su autoridad política se consolidó en el período posterior al hallazgo del libro, aunque sus barrios pueden ser anteriores. No toda la población conoce los secretos del archivo.
