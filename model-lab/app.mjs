@@ -21,7 +21,17 @@ function start(){
  const rim=new T.DirectionalLight('#b0d8e9',.7);rim.position.set(-30,30,-30);scene.add(rim);
  const disk=new T.Mesh(new T.CylinderGeometry(16,16,1.2,48),new T.MeshLambertMaterial({color:'#424c50'}));disk.position.y=-.8;scene.add(disk);
  const grid=new T.GridHelper(48,16,'#656e73','#465058');grid.position.y=-.15;scene.add(grid);
- let stopped=false,model,spec,t=0,last=performance.now(),playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,wire=false,drag=null,framing={x:0,y:14,z:0,r:25};
+ let stopped=false,model,instances=[],spec,t=0,last=performance.now(),playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,wire=false,drag=null,framing={x:0,y:14,z:0,r:25};
+ // Lab-only measurement: ?bench=N renders N instances (1-64) and reports real renderer.info data.
+ const bench=Math.max(1,Math.min(64,Math.floor(+new URLSearchParams(location.search).get('bench')||1)));
+ const frames=[];let perfTick=0;
+ function perfReport(){
+   const s=[...frames].sort((a,b)=>a-b),q=p=>s.length?s[Math.min(s.length-1,Math.floor(p*(s.length-1)))]:0;
+   const info=renderer.info.render,mem=renderer.info.memory;
+   const r={model:spec?.id,instances:instances.length,calls:info.calls,triangles:info.triangles,geometries:mem.geometries,programs:renderer.info.programs?renderer.info.programs.length:null,p50:+q(.5).toFixed(1),p95:+q(.95).toFixed(1),samples:s.length};
+   window.__modelLabPerf=r;
+   $('perf').textContent=`${r.instances} instancia${r.instances>1?'s':''} · ${r.calls} llamadas de dibujo · ${r.triangles.toLocaleString('es-AR')} triángulos dibujados · cuadro p50 ${String(r.p50).replace('.',',')} ms / p95 ${String(r.p95).replace('.',',')} ms`;
+ }
  function selection(){
    options($('model'),Object.entries(list[$('category').value]));detail();
  }
@@ -44,28 +54,35 @@ function start(){
  function rebuild(){
    const id=$('model').value,k=$('category').value,anim=isAnimated(k);
    spec=k==='character'?characterModel(id,{weapon:$('weapon').value||null,off:$('off').value||null,skin:+$('skin').value}):k==='weapon'?weaponModel(id):k==='accessory'?accessoryModel(id):creatureModel(id);
-   if(model)scene.remove(model);model=factory.create(spec);scene.add(model);
-   if(anim)applyPose(model,$('clip').value,0);
+   if(model)scene.remove(model);
+   const first=factory.create(spec),size0=new T.Box3().setFromObject(first).getSize(new T.Vector3());
+   instances=[first];for(let i=1;i<bench;i++)instances.push(factory.create(spec));
+   model=new T.Group();const cols=Math.ceil(Math.sqrt(instances.length)),gap=Math.max(size0.x,size0.z)*1.15+2;
+   instances.forEach((m,i)=>{m.position.x+=(Math.floor(i/cols)-(cols-1)/2)*gap;m.position.z+=(i%cols-(cols-1)/2)*gap;model.add(m);});
+   scene.add(model);frames.length=0;perfTick=0;
+   if(anim)for(const m of instances)applyPose(m,$('clip').value,0);
    const box=new T.Box3().setFromObject(model),ctr=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
    framing={x:ctr.x,y:ctr.y,z:ctr.z,r:Math.max(size.x,size.y,size.z)*.72+2};
-   const stats=modelStats(spec),heightM=(size.y/16).toFixed(2).replace('.',',');
+   const stats=modelStats(spec),heightM=(size0.y/16).toFixed(2).replace('.',',');
    $('name').textContent=spec.label;$('metrics').textContent=stats.triangles.toLocaleString('es-AR')+' triángulos · '+stats.meshes+' mallas · '+stats.materials+' materiales'+(anim?' · '+heightM+' m':'');
    $('status').textContent='Modelo listo';t=0;disk.visible=grid.visible=anim;
-   const groundScale=k==='tharun'?2.4:k==='boss'?1.6:1;disk.scale.set(groundScale,1,groundScale);grid.scale.set(groundScale,1,groundScale);
+   const groundScale=(k==='tharun'?2.4:k==='boss'?1.6:1)*(bench>1?Math.ceil(Math.sqrt(bench)):1);disk.scale.set(groundScale,1,groundScale);grid.scale.set(groundScale,1,groundScale);
    model.traverse(n=>{if(n.isMesh)n.material.wireframe=wire;});
    $('play').textContent=playing?'Pausar':'Reproducir';
  }
  function render(now){
    if(stopped)return;
-   const dt=Math.min(.05,(now-last)/1000);last=now;
+   const rawDt=(now-last)/1000,dt=Math.min(.05,rawDt);last=now;
    const w=canvas.clientWidth,h=canvas.clientHeight;if(w>0&&h>0){
      if(renderer.domElement.width!==Math.round(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.round(h*renderer.getPixelRatio()))renderer.setSize(w,h,false);
      const a=+ $('angle').value*Math.PI/180,zoom=+ $('zoom').value/100,aspect=w/h,r=framing.r/zoom*Math.max(1,1/aspect);
-     cam.left=-r*aspect;cam.right=r*aspect;cam.top=r;cam.bottom=-r;cam.updateProjectionMatrix();
      const dist=Math.max(68,framing.r*2.4);
+     cam.left=-r*aspect;cam.right=r*aspect;cam.top=r;cam.bottom=-r;cam.far=Math.max(400,dist+framing.r*3.5);cam.updateProjectionMatrix();
      cam.position.set(framing.x+Math.cos(a)*dist,framing.y+dist*.53,framing.z+Math.sin(a)*dist);cam.lookAt(framing.x,framing.y,framing.z);
-     if(spec.kind==='character'||spec.kind==='creature'){if(playing)t+=dt;const clip=$('clip').value,clipMap=spec.kind==='creature'?CREATURE_CLIPS:CLIPS,d=clipMap[clip].duration;applyPose(model,clip,clipMap[clip].loop?t:t%(d+.55));}
+     if(spec.kind==='character'||spec.kind==='creature'){if(playing)t+=dt;const clip=$('clip').value,clipMap=spec.kind==='creature'?CREATURE_CLIPS:CLIPS,d=clipMap[clip].duration,time=clipMap[clip].loop?t:t%(d+.55);for(const m of instances)applyPose(m,clip,time);}
      renderer.render(scene,cam);
+     if(rawDt>0&&rawDt<.25){frames.push(rawDt*1000);if(frames.length>120)frames.shift();}
+     if(++perfTick%30===0)perfReport();
    }requestAnimationFrame(render);
  }
  $('category').onchange=selection;$('model').onchange=detail;

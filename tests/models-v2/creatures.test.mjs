@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {BOSS_MODELS,ENEMY_MODELS,THARUN_MODELS,CREATURE_MODELS,creatureModel} from '../../js/models-v2/creatures.mjs';
 import {walkNodes} from '../../js/models-v2/catalog.mjs';
 import {SHAPES} from '../../js/models-v2/geometry.mjs';
@@ -8,8 +7,10 @@ import {CREATURE_CLIPS,RIG_JOINTS,creaturePose,quaternion} from '../../js/models
 import {createModelFactory,applyPose,modelStats} from '../../js/models-v2/runtime.mjs';
 import {creatureCollection,exportGltf} from '../../tools/models-v2/export.mjs';
 
+import {compareGltfAsset,gltfDiff,readText,COLOR_TOLERANCE} from './gltf-compare.mjs';
+
 const near=(a,b)=>Math.abs(a-b)<1e-5;
-const src=file=>readFileSync(new URL(file,import.meta.url),'utf8');
+const src=file=>readText(new URL(file,import.meta.url));
 
 test('catálogo 008C2 conserva los 5 jefes de main.js, 4 familias enemigas con variantes y 2 Tharun 3x',()=>{
   const mainJs=src('../../js/main.js');
@@ -108,8 +109,7 @@ test('fábrica runtime comparte recursos e instancia juntas de criaturas sin mov
 
 test('glTF 2.0 reproducible de criaturas: 15 modelos, buffers válidos y 75 animaciones',()=>{
   const specs=creatureCollection(),g=exportGltf(specs);
-  const asset=src('../../assets/models-v2/creatures.gltf').replace(/\r\n/g,'\n');
-  assert.equal(JSON.stringify(g)+'\n',asset);
+  assert.deepEqual(compareGltfAsset(g,src('../../assets/models-v2/creatures.gltf')),[]);
   assert.equal(g.asset.version,'2.0');
   const data=Buffer.from(g.buffers[0].uri.split(',')[1],'base64');
   assert.equal(data.length,g.buffers[0].byteLength);
@@ -128,4 +128,35 @@ test('glTF 2.0 reproducible de criaturas: 15 modelos, buffers válidos y 75 anim
   assert.equal(g.scenes[0].nodes.length,15);
   assert.equal(g.animations.length,75);
   assert.equal(new Set(g.animations.map(a=>a.name)).size,75);
+});
+
+test('comparación semántica glTF: tolerancia sólo en RGB de baseColorFactor, exacta en el resto',()=>{
+  const base=exportGltf([creatureModel('goblin-forest')]);
+  const clone=()=>JSON.parse(JSON.stringify(base));
+  assert.deepEqual(gltfDiff(clone(),base),[]);
+  // Deriva tipo Node 24/26 (~3.47e-18) en RGB: aceptada.
+  const drift=clone();drift.materials[0].pbrMetallicRoughness.baseColorFactor[0]+=3.47e-18;
+  drift.materials[1].pbrMetallicRoughness.baseColorFactor[2]-=3.47e-18;
+  assert.deepEqual(gltfDiff(drift,base),[]);
+  // Diferencia de color por encima del umbral estricto: rechazada.
+  const far=clone();far.materials[0].pbrMetallicRoughness.baseColorFactor[1]+=COLOR_TOLERANCE*10;
+  assert.equal(gltfDiff(far,base).length,1);
+  // Alfa, otros campos del material y datos no cromáticos: comparación exacta.
+  const alpha=clone();alpha.materials[0].pbrMetallicRoughness.baseColorFactor[3]-=1e-16;
+  assert.equal(gltfDiff(alpha,base).length,1);
+  const rough=clone();rough.materials[0].pbrMetallicRoughness.roughnessFactor+=1e-16;
+  assert.equal(gltfDiff(rough,base).length,1);
+  const node=clone();node.nodes[1].translation[0]+=1e-15;
+  assert.equal(gltfDiff(node,base).length,1);
+  const acc=clone();acc.accessors[0].max[0]+=1e-15;
+  assert.equal(gltfDiff(acc,base).length,1);
+  const uri=clone();uri.buffers[0].uri=uri.buffers[0].uri.slice(0,-4)+'AAAA';
+  assert.equal(gltfDiff(uri,base).length,1);
+  const extra=clone();extra.materials[0].name+='x';delete extra.asset.generator;
+  assert.equal(gltfDiff(extra,base).length,2);
+  // Formato del activo: JSON de una línea, CRLF de Windows tolerado.
+  const text=JSON.stringify(base)+'\n';
+  assert.deepEqual(compareGltfAsset(base,text),[]);
+  assert.deepEqual(compareGltfAsset(base,text.replace('\n','\r\n')),[]);
+  assert.equal(compareGltfAsset(base,JSON.stringify(base,null,1)+'\n')[0].path,'<format>');
 });

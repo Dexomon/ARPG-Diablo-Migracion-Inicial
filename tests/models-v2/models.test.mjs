@@ -8,10 +8,11 @@ import {SHAPES} from '../../js/models-v2/geometry.mjs';
 import {CLIPS,JOINTS,pose,quaternion} from '../../js/models-v2/animation.mjs';
 import {createModelFactory,applyPose,modelStats} from '../../js/models-v2/runtime.mjs';
 import {collection,exportGltf} from '../../tools/models-v2/export.mjs';
+import {compareGltfAsset,readText} from './gltf-compare.mjs';
 
 const near=(a,b)=>Math.abs(a-b)<1e-5;
 const paths=Object.keys(CLASS_MODELS);
-const src=file=>readFileSync(new URL(file,import.meta.url),'utf8');
+const src=file=>readText(new URL(file,import.meta.url));
 
 test('catálogo reproduce las siete clases y las once familias de Loot 2.0',()=>{
  assert.equal(paths.length,7);assert.equal(classId('paladín'),'paladin');
@@ -105,7 +106,7 @@ test('fábrica comparte recursos, instancia juntas independientes y aplica poses
 
 test('glTF 2.0 reproducible: jerarquía de 22 modelos, buffers válidos y 35 clips normalizados',()=>{
  const spec=collection(),g=exportGltf(spec),asset=src('../../assets/models-v2/collection.gltf');
- assert.equal(JSON.stringify(g)+'\n',asset);assert.equal(g.asset.version,'2.0');
+ assert.deepEqual(compareGltfAsset(g,asset),[]);assert.equal(g.asset.version,'2.0');
  const data=Buffer.from(g.buffers[0].uri.split(',')[1],'base64');assert.equal(data.length,g.buffers[0].byteLength);
  const widths={SCALAR:1,VEC3:3,VEC4:4};
  const read=i=>{const a=g.accessors[i],v=g.bufferViews[a.bufferView],n=a.count*widths[a.type];return Array.from({length:n},(_,j)=>data.readFloatLE(v.byteOffset+j*4));};
@@ -134,7 +135,7 @@ test('glTF 2.0 reproducible: jerarquía de 22 modelos, buffers válidos y 35 cli
 });
 
 test('puente es opt-in, mantiene el motor, genera visual y vuelve al clásico ante incompatibilidad',()=>{
- const bridge=src('../../js/models-v2/game-bridge.mjs').replace(/^import .*;\n/gm,'').replace('export function','function')+'\ninstallModels()';
+ const bridge=src('../../js/models-v2/game-bridge.mjs').replace(/^import .*;\r?\n/gm,'').replace('export function','function')+'\ninstallModels()';
  function start(search,safe=false){
   const oldMk=()=>({legacy:true}),oldAnimate=()=>42,S={cls:'guerrero',eq:{arma:{wt:'mandoble'}},cc:{cloth:'#112233'}},C={x:0,y:0,rc:0,hp:10},PL={cls:'guerrero',atk:0};
   const c=vm.createContext({window:{__ready:true,__arpgSafe2D:safe},location:{search},URLSearchParams,document:{documentElement:{dataset:{}}},mkPl:oldMk,animate3:oldAnimate,
