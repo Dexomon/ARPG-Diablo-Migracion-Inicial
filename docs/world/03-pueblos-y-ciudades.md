@@ -1,6 +1,6 @@
 # WORLD-003/004 — Pueblos, linajes y ciudades de Edran
 
-**Revisión 0.6 · Catálogo candidato.** Linajes y culturas no se confunden. Cada individuo puede desarrollar identidad, oficio y valores propios. Las diferencias de fisiología son propuestas de ficción, no ventajas de clase ni restricciones de creación del personaje. El término raza se usa en sentido de linaje fantástico; no se atribuye maldad, inteligencia o virtud por ascendencia.
+**Revisión 0.7 · Catálogo candidato.** Linajes y culturas no se confunden. Cada individuo puede desarrollar identidad, oficio y valores propios. Las diferencias de fisiología son propuestas de ficción, no ventajas de clase ni restricciones de creación del personaje. El término raza se usa en sentido de linaje fantástico; no se atribuye maldad, inteligencia o virtud por ascendencia.
 
 ## 1. Dieciocho linajes de trabajo
 
@@ -18,7 +18,7 @@
 | RAZ-010 | Mavari (felinos humanoides) | Bipedismo, rostro felino, pelaje, orejas móviles, cola y garras; grandes variantes de pelaje y constitución | Pueblos de sabana, selva y ciudades de muchos pisos; viven también fuera de esos ambientes |
 | RAZ-011 | Drakhen (dragones humanoides) | 1,80–2,60 m, cráneo dracónico, escamas, cuernos y cola; crestas o vestigios alares en algunas poblaciones | Ciudades de altura, comunidades mercantiles y custodias religiosas; no son descendientes demostrados de todos los dragones ni necesariamente magos |
 | RAZ-012 | Durgan (enanos) | 0,95–1,35 m, torso ancho, manos robustas; barbas variables, centros de gravedad bajos | Pueblos de montaña, campos templados, talleres navales, archivistas y comerciantes; distintos de los Orvel |
-| RAZ-013 | Tharun (gigantes antropomorfos) | Adultos alrededor de tres veces la altura de un humano adulto: referencia 5,1–5,7 m, variación individual; aspecto humano | Comunidades de valles abiertos, estepas y costas; recursos, arquitectura y transporte a su escala. No son Titanes |
+| RAZ-013 | Tharun (gigantes antropomorfos) | Adultos alrededor de tres veces la altura de un humano adulto: referencia 5,1–5,7 m, variación individual; aspecto humano | Comunidades de valles abiertos, estepas y costas; recursos, arquitectura y transporte a su escala. No son Titanes ni personajes jugables |
 | RAZ-014 | Zareth (lagartos humanoides) | Escamas continuas, hocico, cola larga, crestas en algunas poblaciones; adaptación térmica variable, algunos semiacuáticos | Ciudades fluviales, sabanas, oasis y territorios fríos adaptados mediante técnicas; distintos de Khorai y Sairen |
 | RAZ-015 | Grivak (goblins) | 0,80–1,25 m, extremidades delgadas, orejas largas, rasgos faciales diversos | Barrios densos, aldeas, granjas, comerciantes y cooperativas; ningún oficio, moral o inteligencia predeterminado |
 | RAZ-016 | Vaelun (cérvidos humanoides) | Rasgos faciales de cérvido, orejas grandes, patas adaptadas a terreno irregular, cornamenta variable | Pueblos de bosques, tundra y llanuras, agricultores y comunidades urbanas; no todos poseen astas |
@@ -27,7 +27,9 @@
 
 Los ocho linajes originales conservan sus IDs, nombres y características. Dexo incorpora razas clásicas de fantasía; las diez fichas nuevas y la fisiología/estatura propuesta siguen revisables. Véase [ampliación de razas](04-razas-fantasticas.md) para diferencias, orígenes, infraestructura y cultura.
 
-No se afirma compatibilidad biológica de todos los linajes, ni se establecen razas jugables. Familias mixtas pueden existir por adopción, convivencia, matrimonio o descendencia cuando su biología sea compatible; esa regla se define en WORLD-004. No añadir bonificaciones raciales ni modificar siete clases. Las ciudades mixtas pueden contener poblaciones de varias especies y culturas, dioses menores y visitantes. La mezcla cultural no elimina lenguas, prácticas o disputas.
+No se afirma compatibilidad biológica de todos los linajes; los Tharun no son jugables por decisión del propietario, y no se establece selección para las otras razas. Familias mixtas pueden existir por adopción, convivencia, matrimonio o descendencia cuando su biología sea compatible; esa regla se define en WORLD-004. No añadir bonificaciones raciales ni modificar siete clases. Las ciudades mixtas pueden contener poblaciones de varias especies y culturas, dioses menores y visitantes. La mezcla cultural no elimina lenguas, prácticas o disputas.
+
+[Historia política](03-historia-antigua-y-reinos.md) y [rivalidades](04-rivalidades-y-alianzas.md) explican disputas y alianzas anteriores al retorno. [Tharun](04-gigantes-tharun.md) documenta la decisión de no jugabilidad y funciones de NPC y enemigos.
 
 ## 2. Políticas de acceso y representación
 

@@ -1,8 +1,8 @@
 # WORLD-003 — Guerras anteriores, treguas y pactos
 
-**Revisión 0.6 · Propuestas históricas.** El retorno del Arquitecto no es la causa de todas las guerras. Las cuatro grandes divinidades perdieron presencia, el orden de pactos amplios se fragmentó y dioses menores no pudieron reconstruirlo. Las civilizaciones desarrollaron acuerdos, defensa, contención y alianzas contingentes. Este documento separa causas de la guerra reciente y conflictos anteriores. Las fechas usan el hallazgo del libro como año 0.
+**Revisión 0.7 · Propuestas históricas.** El retorno del Arquitecto no es la causa de todas las guerras. Las cuatro grandes divinidades perdieron presencia, el orden de pactos amplios se fragmentó y dioses menores no pudieron reconstruirlo. Las civilizaciones desarrollaron acuerdos, defensa, contención y alianzas contingentes. Este documento separa causas de la guerra reciente y conflictos anteriores. Las fechas usan el hallazgo del libro como año 0.
 
-## 1. Trece acuerdos y controversias al año 700
+## 1. Veintiún acuerdos y controversias al año 700
 
 | ID | Conflicto | Antecedente y motivo | Estado al inicio de campaña | Qué puede cambiar al regresar Sárevan |
 |---|---|---|---|---|
@@ -19,6 +19,14 @@
 | PAC-011 | Convenio de Canteras y Pasos | Durgal y Tarn sostuvieron disputas sobre galerías, caminos y derecho de reparación. | Tregua y turnos de mantenimiento; herramientas y materiales compartidos sin monopolio racial. | Guardianes y rutas dañadas ponen a prueba el acuerdo; ambas ciudades pueden conservarlo. |
 | PAC-012 | Carta de las Gradas | Tharun, valles vecinos y comerciantes discutieron quién afrontaba la reparación de caminos y el uso de agua, según tipo de tránsito. | Costes compartidos por uso, puestos de descanso y accesos de distinta escala; consejo conjunto. | Desplazamientos y tránsito militar reabren disputa; algunas comunidades rechazan ser incorporadas por la fuerza. |
 | PAC-013 | Convenio de los Diques de Ssar-Keth | Zareth, Kireth, Elyndar y vecinos disputaron canales de navegación, jardines y contención de crecidas. | Mantenimiento y turnos conjuntos; desacuerdo por prioridades de obras. | Las incursiones afectan los canales y el gobierno debe elegir cómo auxiliar sin ceder todos sus derechos al Arquitecto. |
+| PAC-014 | Acuerdo de los Pozos Gemelos | Guerra EVE-012 entre autoridades Gharok y Khorai/humanas por pozos y tránsito. | Accesos y turnos de caravana, disputas de tarifas. | Propuestas de seguridad condicionada dividen concejos. |
+| PAC-015 | Tregua de los Dos Cielos | EVE-013; estaciones Avarim de Rahl y casas Drakhen de Arakh disputaron observatorios y peaje. | Permisos limitados y estaciones acordadas, rivalidad entre casas. | El control de rutas de señal y seguridad crea nuevas presiones. |
+| PAC-016 | Carta de los Senderos Verdes | EVE-014; Mavari, Vaelun, Elyndar y otros propietarios discreparon sobre corredores y cultivo. | Rutas señalizadas y mantenimiento compartido; desacuerdo de propiedad. | Fauna desplazada y demanda de recursos tensan el pacto. |
+| PAC-017 | Acuerdo de las Mareas Cortadas | EVE-016; puertos Nethren/Sairen y compañías Avarim discutieron balizas y rescate. | Complementa PAC-006 con estaciones de invierno y obligaciones de suministro. | Pierden rutas, pero parte de los puertos conserva cooperación. |
+| PAC-018 | Acuerdo de los Cauces Bajos | EVE-017; juntas de Ssar-Keth, Namarra y Qorenda disputan prioridades de diques y navegación; varios linajes participan. | Complementa PAC-007/PAC-013 con turnos y responsabilidades entre cuencas. | Se debate requisición y protección de canales; no se unifican por linaje. |
+| PAC-019 | Carta de las Casas Menores | Cooperativas Grivak y otros gremios reclaman acceso a almacenes, contratos y representación frente a grandes casas. | Voz comercial limitada y acceso bajo condiciones en Ghar-Kalan y mercados adheridos. | Patrocinios de guerra amenazan su independencia. |
+| PAC-020 | Carta de las Arboledas Compartidas | Elyndar, Lethari, Mavari, Vaelun y vecinos debaten suelo, agua y abastecimiento forestal. | Complementa PAC-003/016 con derechos locales de cultivo y recuperación. | Demanda de recursos y fallos de contención presionan acuerdos. |
+| PAC-021 | Convenio de Huéspedes del Horizonte | Cairel, otros puertos adheridos y FAC-015 rechazan la exclusión indiscriminada tras EVE-015. | Reconocimiento individual bajo normas de tránsito; Irkal no es parte. | La expansión infernal intensifica disputa; refugiados enfrentan riesgos. |
 
 Las etiquetas son propuestas. PAC-001 conserva REG-013 y AS-009/010; PAC-002 conecta REG-011. PAC-008 no es el pacto de los cuatro (EVE-001), y estos acuerdos civiles no modifican las condiciones del libro. Registrar quién firmó, quién quedó fuera, qué aporta cada parte y qué instancia resuelve incumplimientos en cada ficha posterior. No todas las treguas se rompen; algunas se fortalecen.
 
@@ -38,6 +46,8 @@ Se conservan FAC-001–008 de [capital y facciones](03-capital-economia-faccione
 | FAC-016 | Oficio de la Llama Jurada | Culto menor y protección de hornos/estaciones; decide entre preservar independencia o unirse a la Concordia |
 
 No crear guerra entre una raza y otra como explicación suficiente. Las facciones pueden tener miembros de diversos linajes. Cada ciudad puede mantener relaciones con varias. La Concordia de Sárevan (FAC-007) sólo aparece como organización directamente subordinada después de EVE-004.
+
+FAC-017–020 ampliadas en [rivalidades y alianzas](04-rivalidades-y-alianzas.md) elevan el catálogo a veinte organizaciones; su origen y función no sustituyen las dieciséis anteriores.
 
 ## 3. Conflictos de vida cotidiana
 

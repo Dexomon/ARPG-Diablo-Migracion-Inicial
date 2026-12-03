@@ -35,6 +35,10 @@ Los aliados y rivales no son categorías de raza. Hay pueblos y criaturas indepe
 
 El personaje no es conocido por Sárevan al inicio ni por estar en la segunda expedición. Su identidad sólo llega al rebelde después de la restitución de Ithrel (tercera), según la progresión candidata de [jefes y revelaciones](06-bosses-y-revelaciones.md). Los informes de antiguos miembros de la expedición sirven de testimonio parcial, no de conocimiento omnisciente. [Expedición y destinos](04-expedicion-y-destinos.md) define quién vuelve, quién muere, quién desaparece y quién se alía al rebelde. [Amenazas y Hondura](05-amenazas-y-hondura.md) distingue la invasión, la fauna y conflictos independientes.
 
+### Conflictos heredados en la campaña
+
+La [historia política](03-historia-antigua-y-reinos.md) y las [rivalidades](04-rivalidades-y-alianzas.md) desarrollan guerras anteriores, neutralidades, pactos y decisiones locales. Integrar las consecuencias de forma gradual, sin convertir toda raza en facción. Los [Tharun](04-gigantes-tharun.md) serán sólo NPC, enemigos y personajes importantes; no se añaden a las opciones de jugador. Vhor es candidato a antagonista local tardío, no reemplaza ni modifica los cinco jefes del Veyr. Se postergan nuevas lecturas.
+
 ## El final y las campañas futuras
 
 Candidato temático: ningún ser, ni siquiera los cuatro liberados, adquiere derecho a diseñar toda la existencia. Tras detener el proyecto de Sárevan, algunos pueblos reconsideran sus pactos. Los cuatro dioses necesitan reconstruir relaciones con una época desconocida; la memoria cultural no se restaura de golpe. Los Titanes no tienen que levantarse todos y su historia puede continuar en expansiones. El destino final del rebelde —reconfinamiento, pérdida de autoridad, huida u otra resolución— se mantiene abierto hasta WORLD-006. No fijar múltiples finales incompatibles con el endgame sin diseñar persistencia.

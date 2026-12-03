@@ -1,6 +1,6 @@
 # WORLD-003 — Atlas del mundo conocido y desconocido
 
-**Revisión 0.6.** Dexo solicita un mundo considerablemente mayor, razas mezcladas y sociedades diversas, conflictos anteriores a la guerra y libros diegéticos. Los nombres, escalas y distribuciones siguientes son propuestas, no modelos, mapas ni fronteras implementados. Se conserva el continente inicial [Nárvena](03-geografia-candidata.md), con Velmara, el Refugio, el Puerto de Bruma y los cuatro anclajes. La primera campaña no necesita explorar el mundo entero.
+**Revisión 0.7.** Dexo solicita un mundo considerablemente mayor, razas mezcladas y sociedades diversas, conflictos anteriores a la guerra y libros diegéticos. Los nombres, escalas y distribuciones siguientes son propuestas, no modelos, mapas ni fronteras implementados. Se conserva el continente inicial [Nárvena](03-geografia-candidata.md), con Velmara, el Refugio, el Puerto de Bruma y los cuatro anclajes. La primera campaña no necesita explorar el mundo entero.
 
 ## 1. Escala y estructura
 
@@ -49,7 +49,7 @@ Escalas de viaje ficticias propuestas: jornadas dentro de una región; semanas e
 
 Edran no se divide en territorios de una sola raza por definición. Las rutas comerciales y migraciones anteriores al año 0 produjeron convivencias, matrimonios, lenguas compartidas, comunidades desplazadas y ciudades de composición diferente. Los pueblos desarrollaron métodos para sobrevivir a criaturas y negociar con entidades menores tras la ruptura del orden de los cinco. No todos los lugares tuvieron veinte siglos de paz ni estabilidad.
 
-Con la [ampliación de razas](04-razas-fantasticas.md) se proponen 18 linajes y se suman seis asentamientos regionales a los 32 previos. Los Tharun de talla gigante requieren espacios y abastecimiento específicos, no un continente nuevo ni identificación con los Titanes. Mantener el mapa de cuatro continentes y dos archipiélagos.
+Con la [ampliación de razas](04-razas-fantasticas.md) se proponen 18 linajes y se suman seis asentamientos regionales a los 32 previos. Los Tharun de talla gigante requieren espacios y abastecimiento específicos, no un continente nuevo ni identificación con los Titanes. Son NPC y enemigos, nunca personajes jugables. [Historia política](03-historia-antigua-y-reinos.md) vincula seis sociedades anteriores con el mapa actual. Mantener el mapa de cuatro continentes y dos archipiélagos.
 
 Las categorías de fauna, linajes conscientes, espíritus y estructuras animadas se distinguen: un animal hostil no es una raza moralmente enemiga. Los enemigos de una facción se identifican por conducta, rol y afiliación. El [catálogo de pueblos y ciudades](03-pueblos-y-ciudades.md) amplía las relaciones. Las escalas de población son estimaciones ficticias a revisar según abastecimiento y asentamientos asociados; no se simulan NPC uno a uno.
 

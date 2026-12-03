@@ -7,7 +7,7 @@
 1. **Era sin registros mortales.** Titanes y otros seres primigenios existían antes de las primeras crónicas. Se conservan formas y obras; los mitos sobre creación total son contradictorios.
 2. **Era de las cinco voces.** Cinco grandes divinidades alcanzaron el mayor poder de su generación; no crearon todos los seres ni gobernaron todo el mundo. Nacieron comunidades, cultos, rutas y escuelas de magia en épocas y lugares distintos.
 3. **Era de las obras.** Sárevan era respetado por sus transformaciones y construcciones. Las custodias permitían proteger lugares y establecer compromisos limitados. Se desarrollaron escrituras y el registro que hoy llamamos Veyr.
-4. **La disidencia del Arquitecto.** Su proyecto pasó de mejorar a imponer. Facciones y ciudades eligieron apoyarlo, resistirlo o escapar. Los cuatro se opusieron sin lograr detenerlo por completo. Se preservan huellas materiales, textos ambiguos y leyendas; ningún imperio antiguo se define aún.
+4. **La disidencia del Arquitecto.** Su proyecto pasó de mejorar a imponer. Facciones y ciudades eligieron apoyarlo, resistirlo o escapar. Los cuatro se opusieron sin lograr detenerlo por completo. Se preservan huellas materiales, textos ambiguos y leyendas; las sociedades candidatas se desarrollan en la ampliación 0.7.
 5. **La clausura de los cinco.** Las entidades titánicas confinan al Arquitecto en la torre. Los otros cuatro sacrifican su manifestación activa; se formalizan protecciones de retorno. Los Titanes elaboran el libro, lo separan de la torre y preservan una salvaguarda para un futuro escape; entran en letargo en una etapa posterior o coincidente cuya fecha no se fija. No se sabe cuánto tiempo transcurre hasta el hallazgo.
 
 Entre la clausura y el hallazgo no se fija la duración: la fragmentación del orden propició autonomías, comunidades mixtas, nuevas fronteras y conflictos. Sobrevivieron doctrinas y prácticas de contención; los dioses menores no pudieron recomponer el orden anterior.
@@ -27,7 +27,9 @@ Entre la clausura y el hallazgo no se fija la duración: la fragmentación del o
 
 Todos los acontecimientos numerados entre 1 y 699 son propuestas, no lista exhaustiva. No se fija número de reyes, población, guerras, fronteras, siglos de sueño titánico, fecha de nacimiento de los cinco ni fecha final de campaña. Las culturas mortales tienen calendarios diversos; el calendario del hallazgo puede ser propio del reino que custodia el libro.
 
-Los [diez conflictos y pactos](03-guerras-y-pactos.md) concretan algunos de estos períodos en distintas regiones, sin convertir el calendario del reino custodio en calendario universal. El [atlas](03-atlas-mundial.md) amplía el mapa más allá de Nárvena.
+Los [veintiún conflictos y pactos](03-guerras-y-pactos.md) concretan algunos de estos períodos en distintas regiones, sin convertir el calendario del reino custodio en calendario universal. El [atlas](03-atlas-mundial.md) amplía el mapa más allá de Nárvena.
+
+La [historia política y civilizaciones](03-historia-antigua-y-reinos.md) desarrolla seis sociedades antiguas, la Larga Desunión y catorce acontecimientos EVE-005–018, con fechas propuestas de guerras, treguas y reasentamientos. EVE-001–004 siguen vigentes; no se fecha la clausura con el año 0. Los pactos previos y guerras del año 700 se distinguen.
 
 ## Fuentes y conocimientos
 

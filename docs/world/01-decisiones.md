@@ -1,6 +1,6 @@
 # WORLD-001 — Registro de decisiones y entrega
 
-Versión 0.6 · Dirección H aprobada, detalles en revisión.
+Versión 0.7 · Dirección H aprobada, detalles en revisión.
 
 ## Evaluación cualitativa de alternativas
 
@@ -68,3 +68,8 @@ El propietario establece que los jefes permiten aprender la lengua antigua, Sár
 ## Sexta ronda — Ampliación de razas fantásticas
 
 Dexo conserva los ocho linajes iniciales y pide orcos, felinos humanoides, dracónicos, enanos, gigantes de aspecto humano con triple altura y lagartos humanoides, además de más razas de fantasía. Se proponen diez incorporaciones (18 en total), seis asentamientos (38 en total), tres acuerdos y dos lecturas adicionales. Ver [fichas de razas](04-razas-fantasticas.md). Los nombres propios, proporciones, afinidades regionales, asentamientos y los cuatro linajes suplementarios son revisables. Los gigantes no son Titanes; los Durgan no reemplazan a Orvel. No se decide selección de raza ni cambios en las siete clases, el motor o Loot 2.0.
+
+
+## Séptima ronda — Historia entre pueblos y gigantes no jugables
+
+Dexo define que los Tharun son exclusivamente enemigos, NPC, personajes importantes u otros habitantes; no jugables. Solicita ampliar rivalidades e historia base y dejar la creación de libros para después. Resuelve definitivamente la opción de gigante jugable planteada en 0.6. [Gigantes](04-gigantes-tharun.md), [historia política](03-historia-antigua-y-reinos.md), [rivalidades](04-rivalidades-y-alianzas.md) desarrollan seis sociedades antiguas, catorce acontecimientos adicionales, vínculos para los 18 linajes, ocho acuerdos adicionales y cuatro facciones nuevas. Cuatro gigantes de referencia (NPC-020–023) son propuestas. Fechas, instituciones específicas y personajes siguen revisables. Se mantienen 38 asentamientos, cuatro continentes, dos archipiélagos, dieciocho razas, ocho exploradores y los cuatro retornos. Los dieciséis textos previos no se modifican; no crear nuevos libros hasta nueva indicación. Sin cambios de engine, assets o estadísticas.

@@ -2,6 +2,8 @@
 
 **Revisión 0.5 · Primer contrato narrativo de amenazas.** Dexo confirma que existen demonios del Infierno, monstruos variados y enemigos anteriores a la guerra; Sárevan los reúne o debilita las defensas que los contenían. No se presupone enemigo universal por especie o lugar de nacimiento. No modifica combate, loot ni IA.
 
+> **Continuidad 0.7:** Los [gigantes Tharun](04-gigantes-tharun.md) son personas mortales, no Titanes o bestias por defecto; pueden ser civiles, aliados, soldados hostiles o jefes según afiliación. No son jugables. La [historia política](03-historia-antigua-y-reinos.md) y [rivalidades](04-rivalidades-y-alianzas.md) explican conflictos anteriores al regreso.
+
 ## 1. La Hondura (DIM-001)
 
 «Infierno» es el nombre común de un ámbito distinto del mundo material, con sus propias geografías, dominios y seres conscientes. La Hondura es un nombre de trabajo de cartógrafos y custodios. No es necesariamente el lugar de destino de toda persona fallecida ni el producto de Sárevan. Existía antes de su fuga. No se define aún su origen, cosmología completa o número de estratos; distinguir de los Titanes, dioses menores y cultos mortales.
