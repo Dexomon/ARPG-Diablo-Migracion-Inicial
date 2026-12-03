@@ -46,7 +46,7 @@ try:
                     page.wait_for_function("window.__arpgThreeState==='ready' && !!PL.g && document.documentElement.dataset.modelPreview==='v2'")
                     for cls in ['guerrero','cazador','arcanista','paladin','asesino','nigromante','monje']:
                         page.evaluate("cls=>{menu('main');ACT.new(cls);ACT.ccgo()}",cls)
-                        page.wait_for_function("cls=>S.cls===cls && PL.cls===cls && PL.g?.userData?.articulated?.userData?.modelV2?.id===cls",arg=cls)
+                        page.wait_for_function("cls=>window.__ready && S?.cls===cls && PL?.cls===cls && PL.g?.userData?.articulated?.userData?.modelV2?.id===cls",arg=cls)
                     print('OK siete clases en juego',mode)
                 page.goto(url)
                 page.wait_for_function("window.__arpgThreeState==='ready' && !!PL.g")

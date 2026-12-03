@@ -67,3 +67,17 @@ Las láminas requieren Pillow/NumPy, el smoke requiere Playwright/Chromium y acc
 ## Siguiente entrega sugerida
 
 008C2: criaturas y enemigos originales (familias, jefes y NPC), después de aprobar estas siluetas. Refinar articulación, agarres y materiales con la biblia; no modificar la narrativa ni las tablas de enemigos sin otra tarea aprobada.
+
+## Revisión del PR #21 después de #20
+
+La combinación sobre `0796f0b` pasó 133/133 pruebas Node. En Chromium 156 con Three.js r128 local y SwiftShader pasaron gameplay, presentación, revisión de guardados y taller. El smoke del taller leía `S.cls` durante la recarga que provoca crear un personaje. Se reprodujo la excepción y se corrigió la espera de inicialización. El taller recorrió siete personajes, cinco clips, once armas y cuatro accesorios en 1280×800 y 390×844. El juego cargó los siete modelos en ambos perfiles experimentales. La escena de prueba confirmó impacto de autoataque y recarga de esquiva con y sin modelos alternativos. El guardado clásico y el experimental importaron partidas previas; se comprobaron recarga, Hardcore y recuperación WebGL.
+
+En el Refugio a 1024×768, se descartaron diez cuadros iniciales y se midieron treinta intervalos de requestAnimationFrame por modo:
+
+| Modo | Mediana ms | P95 ms | Llamadas de dibujo | Triángulos |
+|---|---:|---:|---:|---:|
+| Clásico | 100,0 | 125,8 | 121 | 17.042 |
+| Clásico con modelos | 66,7 | 135,0 | 136 | 13.702 |
+| Loot 2.0 con modelos | 66,7 | 83,4 | 136 | 13.722 |
+
+Repetir con `THREE_R128_PATH=/ruta/three.min.js python tools/models-v2/profile.py`. El renderizador por software, la escena generada y la muestra breve limitan la comparación de tiempos. La previsualización permanece opcional. Pendientes GPU nativa, hordas, teléfono y mando físicos.
