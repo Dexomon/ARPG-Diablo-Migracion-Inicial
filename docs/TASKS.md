@@ -191,3 +191,9 @@ Actualización #38: incorpora y prueba APIs publicadas #37 (Gemas); 15/15 puente
 - Estado: implementado sobre #42; núcleo Codex 002E fijado. Panel C, seis recetas, fuentes conjuntas, guardados compatibles, condiciones guard/area y pruebas de transacciones.
 - Pruebas: 46/46 nuevas, regresiones anteriores, 4929 casos de núcleo y 163/163 JS. [Detalle](../godot-prototype/docs/GODOT-002F.md).
 - Paralelo Chat B: 006A generación de mazmorras pura y estado de run; contrato y archivos exclusivos en PARALLEL_API. Chat A integra después; no merge.
+
+## GODOT-005B — Siete clases y perfiles aislados
+- Estado: implementado y probado en rama feat/godot-005b-character-classes, base #43, listo para revisión.
+- N selecciona clase; 1/2 habilidades de entrenamiento; ataque básico y targeting por clase. Guardados independientes, misma compatibilidad previa para Guerrero. Modo demo/training intacto.
+- Aceptación: 140/140 selección, 8/8 cambios reales de escena, regresiones con modelos reales y sin modelos, 163/163 browser. [Informe](../godot-prototype/docs/GODOT-005B.md).
+- Pendiente: GODOT-006B (integrar PR #44), GODOT-005C (SK/COST/UNLK originales; mecánicas de proyectiles, invocaciones y efectos), modelos finales para las seis clases restantes. Coordinación separada en rama coordination/edran.

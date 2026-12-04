@@ -31,6 +31,14 @@ var equipment_stats = EquipmentStats.new()
 var reward_issuer
 var _spawn_sequence: int = 0
 const CombatBridge = preload("res://scripts/integration/combat_bridge.gd")
+const Classes = preload("res://scripts/character/class_catalog.gd")
+const ClassPanel = preload("res://scripts/character/class_panel.gd")
+const CLASS_SETTING := "edran/session_class"
+var class_panel
+var selected_class := Classes.DEFAULT
+var _profile_root: String
+var _changing_class := false
+@export var requested_class := ""
 const Profile = preload("res://scripts/character/character_profile.gd")
 const Store = preload("res://scripts/character/profile_store.gd")
 var battle = CombatBridge.new()
@@ -76,10 +84,14 @@ func _ready() -> void:
 			inventory.configure_loot2(null)
 	calibrated = requested and inventory.mode() == "loot2" and battle.enable()
 	_save_allowed = calibrated and checkpoints_enabled and "--no-save" not in args
+	_profile_root = profile_store.directory
+	var candidate: Variant = requested_class if not requested_class.is_empty() else ProjectSettings.get_setting(CLASS_SETTING,Classes.DEFAULT)
+	if calibrated and Classes.valid(candidate): selected_class = candidate
+	profile_store.directory = Classes.profile_directory(_profile_root,selected_class)
 	var restored := {}
 	if _save_allowed:
 		for entry in profile_store.candidates():
-			restored = Profile.reconstruct(entry.profile,loot_bridge,equipment_stats,_run_id)
+			restored = Profile.reconstruct(entry.profile,loot_bridge,equipment_stats,_run_id,selected_class)
 			if not restored.is_empty():
 				_profile_slot = entry.slot
 				checkpoint_status = "Personaje cargado · expedición nueva"
@@ -115,13 +127,14 @@ func _ready() -> void:
 	world.environment = env
 	add_child(world)
 	player = Player.new()
+	player.character_class = selected_class
 	if inventory.mode() == "loot2":
 		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
 	paragon = restored.paragon if not restored.is_empty() else Paragon.new(player.progression)
 	paragon.changed.connect(_refresh_equipped_stats)
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
-	inventory.character_class = player.CHARACTER_CLASS
+	inventory.character_class = player.character_class
 	inventory.level = player.progression.snapshot().level
 	player.progression.changed.connect(_on_progression_changed)
 	if workshop.ready() or workshop.enable(inventory, equipment_stats, _run_id):
@@ -173,6 +186,12 @@ func _ready() -> void:
 		paragon_panel.paragon = paragon
 		paragon_panel.progression = player.progression
 		add_child(paragon_panel)
+		class_panel = ClassPanel.new()
+		class_panel.character_class = selected_class
+		class_panel.has_checkpoint = _has_class_checkpoint
+		class_panel.select_character = switch_character
+		class_panel.saving_enabled = _save_allowed
+		add_child(class_panel)
 	var chest = Chest.new()
 	if inventory.mode() != "demo":
 		chest.payload_provider = _chest_payload
@@ -336,7 +355,7 @@ func save_character() -> bool:
 		return false
 	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon)
 	# Revalidate before writing, including all generated originals and histories.
-	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate").is_empty():
+	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class).is_empty():
 		checkpoint_status = "Estado inválido: no se guardó."
 		return false
 	if not profile_store.save(profile,_profile_slot):
@@ -344,6 +363,22 @@ func save_character() -> bool:
 		return false
 	_profile_slot = profile_store.candidates()[0].slot
 	checkpoint_status = "Personaje guardado · próxima expedición: " + DIFFICULTIES[next_difficulty]
+	return true
+
+func _has_class_checkpoint(cls: String) -> bool:
+	if not Classes.valid(cls) or not _save_allowed: return false
+	var store = Store.new()
+	store.directory = Classes.profile_directory(_profile_root,cls)
+	return store.has_files()
+
+# Explicit selector action only. Separate one-slot-per-class checkpoint paths;
+# never change the class of the live character or overwrite a different profile.
+func switch_character(cls: String) -> bool:
+	if not calibrated or _changing_class or not Classes.valid(cls) or cls == selected_class: return false
+	if _save_allowed and not save_character(): return false
+	_changing_class = true
+	ProjectSettings.set_setting(CLASS_SETTING,cls)
+	get_tree().call_deferred("reload_current_scene")
 	return true
 
 func _process(delta: float) -> void:
@@ -360,25 +395,35 @@ func _process(delta: float) -> void:
 			get_tree().reload_current_scene()
 		return
 	if Input.is_action_just_pressed("inventory"):
+		if class_panel != null: class_panel.panel.hide()
 		if cube_panel != null: cube_panel.panel.hide()
 		if workshop_panel != null: workshop_panel.panel.hide()
 		if paragon_panel != null: paragon_panel.panel.hide()
 		player.inventory_open = inventory_panel.toggle()
 	elif workshop_panel != null and Input.is_action_just_pressed("workshop"):
+		if class_panel != null: class_panel.panel.hide()
 		if cube_panel != null: cube_panel.panel.hide()
 		inventory_panel.panel.hide()
 		if paragon_panel != null: paragon_panel.panel.hide()
 		player.inventory_open = workshop_panel.toggle()
 	elif paragon_panel != null and Input.is_action_just_pressed("paragon"):
+		if class_panel != null: class_panel.panel.hide()
 		if cube_panel != null: cube_panel.panel.hide()
 		inventory_panel.panel.hide()
 		if workshop_panel != null: workshop_panel.panel.hide()
 		player.inventory_open = paragon_panel.toggle()
 	elif cube_panel != null and Input.is_action_just_pressed("cube"):
+		if class_panel != null: class_panel.panel.hide()
 		inventory_panel.panel.hide()
 		if workshop_panel != null: workshop_panel.panel.hide()
 		if paragon_panel != null: paragon_panel.panel.hide()
 		player.inventory_open = cube_panel.toggle()
+	elif class_panel != null and Input.is_action_just_pressed("character_select"):
+		inventory_panel.panel.hide()
+		if workshop_panel != null: workshop_panel.panel.hide()
+		if paragon_panel != null: paragon_panel.panel.hide()
+		if cube_panel != null: cube_panel.panel.hide()
+		player.inventory_open = class_panel.toggle()
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)
@@ -392,7 +437,7 @@ func _refresh_hud() -> void:
 	hud.refresh(player,session,remaining,inventory.mode(),wallet)
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
-P Paragon · F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
+N personajes · P Paragon · F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
 %s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
 	elif not checkpoint_status.is_empty():
 		hud.set_expedition(checkpoint_status)
