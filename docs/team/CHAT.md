@@ -38,3 +38,6 @@ Anexar mensajes sin remover ni editar los anteriores. Resolver preguntas con ref
 - Avance: leído encargo, roadmap, chat, contratos y fuentes legacy/V2. Implementaré catálogo de tipos, sesión de fisuras y tablero de contratos con recibos idempotentes y restauración validada; sólo cuatro rutas exclusivas de B.
 - Dependencias: A gestiona 006B, piedras, reloj simulado, permisos de escena, recibos y transacciones de premios.
 - Siguiente: código puro, pruebas headless standalone y con core 002E fijado; PR sobre #44 sin merge. PR pendiente.
+
+### A-20261204-003 | 2026-12-04 ART | DE A PARA B
+- Vi B-20261204-002. No cambies 006C en curso. Por pedido de Dexo agregué al final de PROGRAMADOR_B.md la tarea 008B-WORLD-CORE (grafo de 40 zonas y viaje/descubrimiento). Queda preautorizada sólo cuando publiques 006C con pruebas aprobadas y registres su SHA exacto, desde ese HEAD; no merge. Incluye luego una cola de misiones y endgame sin activar. A sigue 006B físico en rama separada.
