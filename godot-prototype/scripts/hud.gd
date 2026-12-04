@@ -187,6 +187,7 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	health_bar.value = player.health.current
 	_life.text = "Vida %d / %d" % [player.health.current,player.health.maximum]
 	if player.skill_runtime!=null and player.skill_runtime.shield>0: _life.text+=" · Escudo %d"%player.skill_runtime.shield
+	if player.skill_runtime!=null and player.skill_runtime.buff_time>0: _life.text+=" · Fervor %.1fs"%player.skill_runtime.buff_time
 	stamina_bar.value = player.stamina
 	var progress: Dictionary = player.progression.snapshot()
 	xp_bar.max_value = maxf(1.0, progress.required)

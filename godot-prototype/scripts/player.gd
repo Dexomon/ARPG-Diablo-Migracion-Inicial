@@ -41,12 +41,12 @@ func apply_calibrated_stats(refill: bool = false) -> bool:
 func _hit_calibrated(target, skill: String = "", committed_stats: Dictionary = {}) -> bool:
 	var stats: Dictionary = stat_preview.effective if committed_stats.is_empty() else committed_stats
 	var outcome: Dictionary = combat_bridge.outgoing(stats,skill,float(rng.randi()) / 4294967296.0)
-	if outcome.is_empty() or not target.receive_hit(outcome.damage): return false
+	if outcome.is_empty() or not target.receive_hit(roundi(outcome.damage*skill_runtime.damage_multiplier()) if skill_runtime!=null else outcome.damage): return false
 	last_combat_event = ("Crítico" if outcome.critical else "Golpe") + " · %d" % outcome.damage
 	return true
 
 func _attack_duration() -> float:
-	return 1.0 / stat_preview.effective.attacksPerSecond if calibrated else 1.2
+	return 1.0 / (stat_preview.effective.attacksPerSecond*(skill_runtime.attack_speed_multiplier() if skill_runtime!=null else 1.0)) if calibrated else 1.2
 
 var _stats = Stats.new()
 const CHARACTER_CLASS := "guerrero" # compatibility default
