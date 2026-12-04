@@ -5,6 +5,7 @@ const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Visual = preload("res://scripts/visual.gd")
 const Attacks = preload("res://scripts/integration/encounter_attack.gd")
+const Assets=preload("res://scripts/asset_core/asset_catalog.gd")
 const Creatures = preload("res://scripts/encounter_core/creature_catalog.gd")
 const Feedback = preload("res://scripts/abilities/feedback.gd")
 var feedback = Feedback.new()
@@ -23,6 +24,7 @@ var damage_amount: int = 12
 var reach: float = 1.7
 var move_speed: float = 2.4
 var path_provider: Callable
+var skill_slow := 0.0
 # Only validated region metadata; never used to calculate damage or rewards.
 var creature_content: Dictionary = {}
 var display_name := ""
@@ -74,6 +76,8 @@ func _ready() -> void:
 			"skeleton": asset = "res://assets/models/esqueleto.gltf"
 			"skeleton_king": asset = "res://assets/models/rey_esqueleto.gltf"
 			_: asset = ""
+		var record:=Assets.creature_asset(creature_content.creatureId)
+		if record.get("available",false) and ResourceLoader.exists(record.resourcePath): asset=record.resourcePath
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	reach = attack_spec.range
 	visual.setup(asset,tint,r,h,true)
@@ -130,6 +134,7 @@ func _physics_process(delta: float) -> void:
 		attack_plan = {}
 		state = State.IDLE
 		return
+	skill_slow=maxf(0,skill_slow-delta)
 	var offset: Vector3 = target.global_position - global_position
 	offset.y = 0
 	var distance := offset.length()
@@ -148,7 +153,7 @@ func _physics_process(delta: float) -> void:
 					pursuit = path_provider.call(global_position,target.global_position)-global_position
 					pursuit.y = 0
 				if pursuit.length_squared() > .0001: heading = pursuit.normalized()
-				desired = pursuit.normalized() * move_speed
+				desired = pursuit.normalized() * move_speed * (.4 if skill_slow>0 else 1.0)
 				visual.play("walk")
 		State.WINDUP:
 			timer -= delta

@@ -1,5 +1,10 @@
 # Entrega entre agentes
 
+## GODOT-013D — habilidades legacy
+
+#61 + C #66 + B #69. Catálogo 140/700, piloto 23/18, K y seis slots, perfil v3; modelos v2, nuevos núcleos B/C. 94/94 integración y regresiones en [informe](../godot-prototype/docs/GODOT-013D.md). [Auditoría y prioridades](../godot-prototype/docs/ARPG_DESIGN_AUDIT.md). Próximas tandas B 020B–023B; C 020C–023C; A adaptadores e integración de campaña/endgame. No merge main.
+
+
 ## GODOT-012C — criaturas y estadísticas
 Desde #58 + #59 B + #60 C, 79 variantes congeladas por visita, avisos de disco/arco/línea/círculo y daño real según Balance, F1 ficha 21 métricas, HUD de enemigo y estados de habilidades. 36/36 nuevas, 72424/72424 B y 25200/25200 pasos C, 742/742 regresiones. [Informe](../godot-prototype/docs/GODOT-012C.md), [matriz legacy](../godot-prototype/docs/LEGACY_MIGRATION_MATRIX.md). B 014B→015B→017B→009B y C 013C→018C→016C→019C autorizadas por tandas independientes en coordination/edran. A sigue 006D o arte/habilidades cuando haya PR y revisión. No merge main.
 

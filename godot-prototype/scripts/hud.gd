@@ -19,6 +19,9 @@ var _resource: Label
 var _skills: Array[Label] = []
 var _skill_status: Array[Label] = []
 var _skill_cooldown: Array[ProgressBar] = []
+var _slot_tiles:Array[PanelContainer]=[]
+var _slot_row:HBoxContainer
+var _expanded:=false
 var _details: PanelContainer
 var _pause: Label
 var _root: Control
@@ -78,7 +81,7 @@ func _ready() -> void:
 	_target_panel.hide()
 	get_viewport().size_changed.connect(_fit_target)
 	_fit_target()
-	var action := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-324,-175,324,-12))
+	var action := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-325,-175,325,-12))
 	var bars := HBoxContainer.new()
 	bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bars.add_theme_constant_override("separation",18)
@@ -102,13 +105,17 @@ func _ready() -> void:
 	_resource_bar = Style.bar(Color("#448cb0"),Vector2(260,17))
 	right.add_child(_resource_bar)
 	var slots := HBoxContainer.new()
+	_slot_row=slots
 	slots.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slots.add_theme_constant_override("separation",8)
+	slots.add_theme_constant_override("separation",4)
 	action.add_child(slots)
-	for name in ["F  Ataque","1","2","Q  Poción"]:
+	for name in ["F  Ataque","1","2","3","4","5","6","Q  Poción"]:
 		var tile := PanelContainer.new()
 		tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tile.custom_minimum_size = Vector2(138,34)
+		tile.custom_minimum_size = Vector2(74,34)
+		tile.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		_slot_tiles.append(tile)
+		if _slot_tiles.size() in [4,5,6,7]: tile.hide()
 		tile.add_theme_stylebox_override("panel",Style.frame(Style.INK,Color("#4b5660"),5))
 		slots.add_child(tile)
 		var chip := Style.label(name,13)
@@ -133,7 +140,7 @@ func _ready() -> void:
 	xp_bar = Style.bar(Color("#7fbc92"),Vector2(580,5))
 	xp_bar.step = 0.01
 	action.add_child(xp_bar)
-	var shortcuts := Style.label("I Mochila · T Taller · C Cubo · N Clase · M Exped. · G Mapa · L Atlas · Esc Pausa · F1 Ficha",12,Style.MUTED)
+	var shortcuts := Style.label("I Equipo · K Habilidades · L Atlas · G Mapa · M Exped. · Esc · F1 Ficha",12,Style.MUTED)
 	shortcuts.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	action.add_child(shortcuts)
 	notice = Style.label("",15,Style.BRONZE)
@@ -179,6 +186,7 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	health_bar.max_value = player.health.maximum
 	health_bar.value = player.health.current
 	_life.text = "Vida %d / %d" % [player.health.current,player.health.maximum]
+	if player.skill_runtime!=null and player.skill_runtime.shield>0: _life.text+=" · Escudo %d"%player.skill_runtime.shield
 	stamina_bar.value = player.stamina
 	var progress: Dictionary = player.progression.snapshot()
 	xp_bar.max_value = maxf(1.0, progress.required)
@@ -195,7 +203,29 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	_resource_bar.value = player.abilities.resource
 	var first := Skills.get_skill(player.skill_ids[0])
 	var second := Skills.get_skill(player.skill_ids[1])
-	for i in range(2):
+	if player.skill_runtime!=null:
+		for i in range(3,7): _slot_tiles[i].show()
+		for i in 6:
+			var q:Dictionary=player.skill_runtime.inspection(i)
+			var skill:Dictionary=q.effectSpec.get("skill",{})
+			_skills[i+1].text="%d · %s"%[i+1,skill.get("name","—")]
+			var reason:String=q.reason
+			var busy: bool=player.attack_timer>0 or player.dodge_timer>0 or player.skill_timer>0 or not player.active
+			var ready: bool=q.allowed and not busy
+			var caption:String=""
+			match reason:
+				"locked": caption="Nv %d"%skill.get("unlockLevel",1)
+				"pending": caption="Pendiente"
+				"resource": caption="Falta recurso"
+				"cooldown": caption="%.1fs"%q.remaining
+				_: caption="Coste %d"%q.cost if ready else "En espera"
+			_skill_status[i+1].text=caption
+			_skills[i+1].modulate=Style.TEXT if ready else Style.MUTED
+			_skill_status[i+1].add_theme_color_override("font_color",Color("#91c89c") if ready else Style.MUTED)
+			_skill_cooldown[i+1].value=1.0-clampf(q.remaining/maxf(.001,q.cooldownSeconds),0,1) if reason not in ["locked","pending"] else 0
+	else:
+		for i in range(3,7): _slot_tiles[i].hide()
+	for i in range(2 if player.skill_runtime==null else 0):
 		var skill: Dictionary = [first,second][i]
 		var quote: Dictionary = player.abilities.inspection(skill.id)
 		var left: float = quote.get("remaining",0.0)
@@ -209,9 +239,9 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 		_skill_cooldown[i+1].value = 1.0-clampf(left/maxf(.001,quote.get("cooldown",skill.cooldown)),0,1)
 	_skill_status[0].text = "%.1fs" % player.cooldown if player.cooldown > 0 else "Ataque básico"
 	_skill_cooldown[0].value = 1.0-clampf(player.cooldown/maxf(.001,player._attack_duration()),0,1)
-	_skills[3].text = "Q  Poción · %d" % player.potions
-	_skill_status[3].text = "Vida llena" if player.health.current == player.health.maximum else ("Disponible" if player.potions > 0 else "Agotadas")
-	_skill_cooldown[3].value = 1 if player.potions>0 else 0
+	_skills[7].text = "Q  Poción · %d" % player.potions
+	_skill_status[7].text = "Vida llena" if player.health.current == player.health.maximum else ("Disponible" if player.potions > 0 else "Agotadas")
+	_skill_cooldown[7].value = 1 if player.potions>0 else 0
 	var stats: Dictionary = player.stat_preview.get("effective",{})
 	if not stats.is_empty():
 		var heading := "Balance equipado (combate activo)" if player.calibrated else ("Balance equipado (vista previa; no aplicada)" if loot_mode == "loot2" else "Balance · referencia no aplicada")
@@ -221,7 +251,9 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 		if not player.last_combat_event.is_empty(): stats_label.text += "\nÚltimo evento: " + player.last_combat_event
 	else:
 		stats_label.text = "Estadísticas no disponibles"
-	skill_bar.text = "XP %.0f / %.0f · Bajas %d\n1 %s · 2 %s" % [progress.xp,progress.required,session.kills,first.name,second.name]
+	skill_bar.text = "XP %.0f / %.0f · Bajas %d" % [progress.xp,progress.required,session.kills]
+	if player.skill_runtime==null: skill_bar.text += "\n1 %s · 2 %s" % [first.name,second.name]
+	else: skill_bar.text += "\n1–6 · Grimorio (K)"
 	if not player.health.alive():
 		notice.text = "Derrotado · R para volver a intentar"
 	elif remaining == 0 and not safe_zone:
