@@ -2,6 +2,9 @@ extends CanvasLayer
 
 var health_bar: ProgressBar
 var stamina_bar: ProgressBar
+var xp_bar: ProgressBar
+var progression_label: Label
+var stats_label: Label
 var quest_label: Label
 var skill_bar: Label
 var status: Label
@@ -24,6 +27,16 @@ func _ready() -> void:
 	stamina_bar = ProgressBar.new()
 	stamina_bar.custom_minimum_size = Vector2(300, 18)
 	stack.add_child(stamina_bar)
+	progression_label = Label.new()
+	stack.add_child(progression_label)
+	xp_bar = ProgressBar.new()
+	xp_bar.custom_minimum_size = Vector2(300, 16)
+	xp_bar.show_percentage = false
+	xp_bar.step = 0.01
+	stack.add_child(xp_bar)
+	stats_label = Label.new()
+	stats_label.add_theme_font_size_override("font_size", 14)
+	stack.add_child(stats_label)
 	skill_bar = Label.new()
 	stack.add_child(skill_bar)
 	status = Label.new()
@@ -40,6 +53,17 @@ func refresh(player, session, remaining: int) -> void:
 	health_bar.max_value = player.health.maximum
 	health_bar.value = player.health.current
 	stamina_bar.value = player.stamina
+	var progress: Dictionary = player.progression.snapshot()
+	xp_bar.max_value = maxf(1.0, progress.required)
+	xp_bar.value = progress.xp
+	var rank_text := "Nv. %d" % progress.level if progress.phase == "level" else "Nv. 70 · Paragon %d" % progress.paragonRank
+	progression_label.text = "%s | XP %.0f / %.0f (entrenamiento)" % [rank_text, progress.xp, progress.required]
+	var stats: Dictionary = player.stat_preview.get("effective", {})
+	if not stats.is_empty():
+		stats_label.text = "Referencia Balance sin equipo (no aplicada)\nFUE %d · DES %d · INT %d · VIT %d\nVida %.0f · Armadura %.0f · Resistencia %.1f" % [
+			stats.str, stats.dex, stats.int, stats.vit, stats.health, stats.armor, stats.resistance]
+	else:
+		stats_label.text = "Estadísticas no disponibles"
 	skill_bar.text = "Recurso %.0f | Barrido %.1fs | Guardia %.1fs" % [player.abilities.resource, player.abilities.remaining("warrior_cleave"), player.abilities.remaining("warrior_guard")]
 	status.text = "Oro: %d  |  Bajas: %d  |  Pociones: %d  |  Enemigos: %d" % [session.gold, session.kills, player.potions, remaining]
 	if not player.health.alive():

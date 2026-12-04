@@ -10,6 +10,12 @@ const Abilities = preload("res://scripts/abilities/controller.gd")
 const Status = preload("res://scripts/abilities/status_effects.gd")
 const Targeting = preload("res://scripts/abilities/targeting.gd")
 const Feedback = preload("res://scripts/abilities/feedback.gd")
+const Progression = preload("res://scripts/progression/progression.gd")
+const Stats = preload("res://scripts/progression/stats.gd")
+var progression = Progression.new()
+var stat_preview: Dictionary = {}
+var _stats = Stats.new()
+const CHARACTER_CLASS := "guerrero"
 var abilities = Abilities.new()
 var effects = Status.new()
 var feedback = Feedback.new()
@@ -34,6 +40,8 @@ func _ready() -> void:
 	add_child(health)
 	health.setup(100)
 	health.defeated.connect(_defeat)
+	progression.changed.connect(_on_progression_changed)
+	_refresh_stats()
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.38
@@ -44,6 +52,13 @@ func _ready() -> void:
 	add_child(visual)
 	add_child(feedback)
 	visual.setup("res://assets/models/warrior_reference.glb", Color("#c29961"), 0.38, 1.8)
+
+func _refresh_stats() -> void:
+	stat_preview = _stats.evaluate(CHARACTER_CLASS, progression.snapshot())
+
+func _on_progression_changed(_result: Dictionary) -> void:
+	_refresh_stats()
+	changed.emit()
 
 func receive_hit(amount: int) -> bool:
 	if not health.damage(effects.mitigate_demo(amount)):

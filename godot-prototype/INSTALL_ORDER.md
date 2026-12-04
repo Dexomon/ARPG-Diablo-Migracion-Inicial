@@ -48,3 +48,17 @@ godot --headless --path godot-prototype --fixed-fps 60 --script tests/abilities_
 
 ## Extensión GODOT-008A (misiones)
 Copiar `scripts/quests/catalog.gd`, `journal.gd`, `dialogue.gd`, `npc.gd` antes del nuevo `arena.gd` y `hud.gd`. Copiar la versión nueva de `tests/inventory_smoke.gd` y `tests/quest_smoke.gd`. La rama feat/godot-008a-quest-training incluye los lotes anteriores de ChatGPT y es la recomendada para probar el gameplay. E interactúa con el instructor; vencer a tres esqueletos, al jefe y regresar completa la misión de entrenamiento. Misión no canónica y sin premio adicional. Sin guardado persistente. Pruebas headless: 14/14 misiones, 30/30 inventario, 24/24 habilidades, 21/21 arena; 497/497 rarezas del lote anterior (módulo sin cambios).
+
+## Extensión GODOT-004A (progresión del personaje)
+Rama `feat/godot-004a-character-progression`, apilada sobre #34. Es la rama de gameplay de esta entrega, independiente de #31/#35 (no incluye esos PR).
+- Copiar primero `scripts/progression/reference_data.gd`, `reference.gd`, `progression.gd`, `stats.gd` y `balance_bridge.gd` con sus .uid.
+- Usar las versiones de `scripts/player.gd`, `scripts/arena.gd` y `scripts/hud.gd` de esta rama; copiar `tests/progression_smoke.gd` y su .uid y `tools/progression-reference.mjs`.
+- F5 en Godot. El personaje comienza en nivel 1. Cada esqueleto da 600 XP de ejercicio y el jefe da 1.200; al matar tres esqueletos se llega a nivel 2. El HUD presenta XP y estadísticas de referencia sin equipo. El inventario usa el nivel real de la sesión. R reinicia también la progresión; no hay guardado.
+- Las tasas de recompensa son exclusivamente provisionales. No se altera vida/daño de combate por equipo ni por atributos todavía. La referencia incluye todos los niveles 1–70 y un intervalo Paragon acotado; para rangos arbitrarios se necesita el proveedor de Balance de #31. Sólo el guerrero es jugable; las siete clases cuentan con estadísticas de referencia.
+- Godot 4.7.2 headless:
+```sh
+godot --headless --path godot-prototype --fixed-fps 60 --script tests/progression_smoke.gd
+node godot-prototype/tools/progression-reference.mjs
+git diff --exit-code -- godot-prototype/scripts/progression/reference_data.gd
+```
+- En copia de integración que contenga también `balance/` de #31, añadir `-- --require-balance` al comando Godot. No copiar `balance/` a esta rama ni sustituir los módulos de Codex. Ver detalles en `docs/GODOT-004A.md`.

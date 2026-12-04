@@ -160,3 +160,9 @@ PAS-01 en revisión. Núcleo aislado con siete raíces, 120 posiciones asignable
 Revisión correctiva PAS-01 en el PR #23. Esquema 3 ligado al personaje y clase autorizados, requisitos estrictos de maestría, topología inmutable y Dijkstra con cola de prioridad. [Pruebas y medición comparativa](PAS-01.md#revisión-correctiva-del-pr-23)
 
 PAS-02 en revisión externa. Laboratorio aislado en `/atlas-lab/` sobre main `7e6ab43`. Pasaron 152 pruebas Node y los recorridos de Chromium de escritorio y móvil emulado con 1.687 nodos visibles. [Uso, métricas y pendientes físicos](PAS-02.md)
+
+## GODOT-004A — Progresión del personaje
+- **Estado:** implementado para revisión externa, apilado sobre #34; independiente de #31/#35.
+- **Alcance:** nivel 1–70, XP y rango Paragon con recibos de sesión, perfiles de siete clases, vista previa en HUD, requisitos de inventario y frontera con Balance.
+- **Pruebas:** 31/31 propias, 36/36 en copia combinada, regresiones de gameplay y 163/163 Node. Aceptación visual, persistencia, daño/vida reales, asignación canónica de puntos y XP real de encuentros pendientes.
+- **Contrato:** [GODOT-004A](../godot-prototype/docs/GODOT-004A.md). Próxima propuesta: adaptador de inventario y recompensas de Loot 2.0 tras revisar #31/#35; no cambiar módulos de Codex.

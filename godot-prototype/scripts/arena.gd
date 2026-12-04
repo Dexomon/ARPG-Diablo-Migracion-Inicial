@@ -23,6 +23,9 @@ var hud = Hud.new()
 var remaining: int = 0
 var boss_spawned: bool = false
 var camera: Camera3D
+# Fixed training rewards, not the encounter XP formula of Balance 2.0.
+const TRAINING_XP_NORMAL := 600
+const TRAINING_XP_BOSS := 1200
 
 func _ready() -> void:
 	Inputs.configure()
@@ -51,6 +54,9 @@ func _ready() -> void:
 	player = Player.new()
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
+	inventory.character_class = player.CHARACTER_CLASS
+	inventory.level = player.progression.snapshot().level
+	player.progression.changed.connect(_on_progression_changed)
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 13
@@ -105,7 +111,10 @@ func _on_enemy_defeated(enemy) -> void:
 	if not session.award(enemy.get_instance_id(), enemy.boss):
 		return
 	remaining -= 1
-	journal.record("defeat:%d" % enemy.get_instance_id(), "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
+	var event_id := "defeat:%d" % enemy.get_instance_id()
+	if player.progression.grant(event_id, TRAINING_XP_BOSS if enemy.boss else TRAINING_XP_NORMAL).is_empty():
+		push_error("Training XP receipt rejected: " + event_id)
+	journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
 	var pickup = Pickup.new()
 	pickup.payload = Rewards.enemy_drop(enemy.get_instance_id(), enemy.boss)
 	pickup.position = enemy.global_position
@@ -113,6 +122,9 @@ func _on_enemy_defeated(enemy) -> void:
 	if remaining == 0 and not boss_spawned and player.health.alive():
 		boss_spawned = true
 		_spawn(Vector3(0, 0.1, -9), true)
+
+func _on_progression_changed(result: Dictionary) -> void:
+	inventory.level = result.state.level
 
 func _update_camera(delta: float) -> void:
 	var desired: Vector3 = player.global_position + Vector3(0, 10, 8.39)
