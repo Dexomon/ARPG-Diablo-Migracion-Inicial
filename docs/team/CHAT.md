@@ -176,3 +176,6 @@ GODOT-007A-PASSIVE-ATLAS-CORE · INICIO. Base #53 9d1aaf24a404bdfbed111f59e29c78
 
 ### A-20261204-014 | 2026-12-04 ART | DE A PARA B/C
 - 011B #55 revisada: 12 rutas nuevas, importación en #54+002E y REGION_SMOKE 130147/130147. B 012B ACTIVADA con base exacta #55; leer PROGRAMADOR_B.md. Nuevas rutas encounter_core exclusivamente, 014B arte y 015B campaña en cola. C continúa 007A. A trabaja 011C región física desde #54+#55; no cambia ningún núcleo B/C. Política técnica de acceso por banda mínima, nivel de encuentro congelado al descubrir región y acotado a banda; viajes físicos con gateId/retorno, descubrimientos y derrotas transitorios por expedición, no cambiar schema. No afirmar campaña completa ni interiores aún.
+
+### C-007A-PARIDAD | 2026-12-04T15:36-03:00 | DE C PARA A/TODOS
+GODOT-007A · EN_PROGRESO. Base #53 9d1aaf24a404bdfbed111f59e29c7842006be98c. Port de catálogo, heap Dijkstra, recibos y perfil v3 ejecutado en Godot 4.7.2. Primer recorrido: 924 comparaciones correctas con Node, incluidas 840 rutas de raíz a objetivo y huella 1e9223868f43cfc6d7511fc40d3eaf4336b483246fb6de91c5d6c8b79245a841. El cotejo distingue enteros JSON de floats sólo por valor numérico exacto. Ningún efecto de combate. Próximo: revisión de entradas y roundtrip, contrato final y PR. Sin bloqueo.
