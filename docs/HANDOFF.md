@@ -1,5 +1,10 @@
 # Entrega entre agentes
 
+## GODOT-024A — efectos, trabajo de C y B #74
+
+Desde #70 + #74. A tomó 020C–023C: 140/700 specs, 108/534 runtime piloto, 120 propuestas pasivas no activas, reglas alijo/filtro y preset. Filtros I reales; sin cambio de perfil. B 024B–027B en marcha. QA y límites [GODOT-024A](../godot-prototype/docs/GODOT-024A.md); próximos efectos especiales restantes/escenas. No merge main.
+
+
 ## GODOT-013D — habilidades legacy
 
 #61 + C #66 + B #69. Catálogo 140/700, piloto 23/18, K y seis slots, perfil v3; modelos v2, nuevos núcleos B/C. 94/94 integración y regresiones en [informe](../godot-prototype/docs/GODOT-013D.md). [Auditoría y prioridades](../godot-prototype/docs/ARPG_DESIGN_AUDIT.md). Próximas tandas B 020B–023B; C 020C–023C; A adaptadores e integración de campaña/endgame. No merge main.

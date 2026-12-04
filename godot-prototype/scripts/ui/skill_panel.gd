@@ -2,6 +2,8 @@ extends CanvasLayer
 const Style = preload("res://scripts/ui/hud_theme.gd")
 const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const Runtime = preload("res://scripts/integration/skill_runtime.gd")
+const Spec=preload("res://scripts/skill_execution_core/execution_spec.gd")
+const KIND_LABELS={"aoe":"Área","dash":"Embestida","proj":"Proyectil","fan":"Abanico","heal":"Curación","shield":"Escudo","zone":"Zona persistente","buff":"Mejora temporal","turret":"Torreta","beam":"Rayo","overload":"Sobrecarga","totem":"Tótem","spiral":"Espiral","absorb":"Barrera explosiva","storm":"Tormenta","pulse":"Pulsos de área","leap":"Salto","rain":"Lluvia de impactos","drain":"Drenaje","blades":"Cuchillas","frostnova":"Nova de escarcha","e_chain":"Cadena","e_barrage":"Aluvión","e_ring":"Anillo","e_meteor":"Meteoro","e_summon":"Invocación","e_blink":"Salto de fase","e_blackhole":"Agujero negro","orbit":"Orbital","mark":"Marca","boomer":"Búmeran","recall":"Retorno","charge":"Carga","contagio":"Contagio"}
 var authority
 var can_edit: Callable
 var panel: PanelContainer
@@ -129,10 +131,17 @@ func _show_detail()->void:
 	if s.is_empty(): return
 	var edit:bool=can_edit.call()
 	var supported:=Runtime.supported(s)
-	detail.text="%s\nNivel %d · %s\nCoste base %.0f · Recarga %.1fs\nCoeficiente de arma %.2f\n%s"%[s.name,s.unlockLevel,s.type,s.cost,s.cooldownSeconds,s.coefficient,"Disponible en combate (piloto)" if supported else "Catálogo migrado: ejecución pendiente"]
+	var current:int=state.runes.get(_id,-1)
+	var plan:=Spec.compose(_id,current)
+	var actual:Dictionary=plan.legacyParams
+	var type_label:String=KIND_LABELS.get(plan.kind,"Definitiva" if plan.kind.begins_with("ult_") else plan.kind)
+	detail.text="%s\nNivel %d · %s\nCoste base %.0f · Recarga %.1fs"%[s.name,s.unlockLevel,type_label,s.cost*plan.costScale,s.cooldownSeconds*plan.cooldownScale]
+	if not actual.has("mx") and actual.get("m",0)>0: detail.text+="\nCoeficiente de arma %.2f"%actual.m
+	if not actual.has("mx") and actual.has("dur"): detail.text+=" · Duración %.1fs"%actual.dur
+	if current>=0: detail.text+="\nRuna activa: "+plan.rune.name
+	detail.text+="\n"+("Disponible en combate (piloto)" if plan.status=="ready_for_adapter" else "Catálogo migrado: ejecución pendiente")
 	assign_button.disabled=not edit or level<s.unlockLevel or not supported
 	assign_button.text="Equipar en ranura %d"%(_slot+1)
-	var current:int=state.runes.get(_id,-1)
 	remove_button.disabled=not edit or current==-1
 	for i in 5:
 		var r:=Catalog.get_rune(_id,i)
