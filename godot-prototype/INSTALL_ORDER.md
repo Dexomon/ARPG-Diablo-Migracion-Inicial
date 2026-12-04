@@ -1,15 +1,15 @@
-# Instalación de Edran en una sola carpeta — GODOT-004B-COMBAT-CHARACTER-SESSION
+# Instalación de Edran en una sola carpeta — GODOT-006B-DUNGEON-GAMEPLAY
 
 **Recomendado para Dexo:** no pegues GDScript archivo por archivo en el editor. Descargá la rama completa y usá el ensamblador nuevo: copia gameplay + Balance + Loot reales + Gemas + Economía + modelos originales a una carpeta NUEVA, con todas las rutas `res://` intactas. No modifica tu proyecto personal, ni fusiona ramas de GitHub.
 
-1. En GitHub Desktop: Fetch origin; seleccioná `feat/godot-004b-combat-character-session`; Pull origin.
+1. En GitHub Desktop: Fetch origin; seleccioná `feat/godot-006b-dungeon-gameplay`; Pull origin.
 2. Desde la raíz de ese repositorio abrí PowerShell o terminal. Node.js debe estar disponible; el script detecta también Git de GitHub Desktop.
 3. Ejecutá (elegí otro nombre si ya existe la carpeta):
    ```powershell
    node godot-prototype/tools/assemble-project.mjs --output "../Edran-Godot"
    ```
 4. Abrí Godot → Importar → seleccioná `Edran-Godot/project.godot` → F5. Los archivos y las escenas ya están conectados. No hay que asignar scripts a mano. Si preferís probar con cápsulas, agregar `--without-assets`.
-5. El montaje fija #39 (incluye #37 Gemas, #35 Loot y #31 Balance) y habilita Loot 2.0 de forma explícita. Presioná T para abrir el taller de entrenamiento: huecos, gemas, estrellas, encantamiento, reforja, fabricación y reciclaje. I abre el inventario, E recoge el botín. Activa combate calibrado: daño, defensa, APS, XP e ingresos por enemigo con las fórmulas publicadas. F6 guarda personaje, F9 carga último checkpoint válido, P abre Paragon, F7/F8 eligen la próxima dificultad y R inicia otra expedición guardando personaje. Se conservan equipo, mochila, gemas, mejoras, wallet, nivel, XP y puntos Paragon; posiciones, enemigos, quests, vida y pociones se reinician. Usá --training para Loot real con combate anterior, --demo para demo completo o --no-save para calibrado descartable. Recursos iniciales del taller y coeficientes de habilidades experimentales; sin tormentos ni fisuras todavía. El manifiesto `INSTALL_MANIFEST.json` contiene SHA de gameplay, core y hashes de archivos.
+5. El montaje fija Codex 002E fe413008 (incluye #39 Economía, #37 Gemas, #35 Loot y #31 Balance) y habilita Loot 2.0 de forma explícita. Presioná C para abrir Cubo y consultar poderes/sets (recetas al nivel 70 y Maestro; dos clics para confirmar). Presioná T para abrir el taller de entrenamiento: huecos, gemas, estrellas, encantamiento, reforja, fabricación y reciclaje. I abre el inventario, E recoge el botín. Activa combate calibrado: daño, defensa, APS, XP e ingresos por enemigo con las fórmulas publicadas. F6 guarda personaje, F9 carga último checkpoint válido, P abre Paragon, F7/F8 eligen la próxima dificultad y R inicia otra expedición guardando personaje. Se conservan equipo, mochila, gemas, mejoras, wallet, nivel, XP y puntos Paragon; posiciones, enemigos, quests, vida y pociones se reinician. Usá --training para Loot real con combate anterior, --demo para demo completo o --no-save para calibrado descartable. N abre el selector de siete personajes en modo calibrado. Elegí una clase y confirmá dos veces; se guarda el personaje actual y se inicia una expedición de la clase elegida, cargando su propio archivo si existe. 1 y 2 lanzan sus dos habilidades de entrenamiento. M abre expediciones: Cripta Nv. 1, Ruinas Nv. 10, Cavernas Nv. 20. Elegí y confirmá dos veces; el mapa 3D procedural conserva personaje/equipo/oro. F7/F8 fijan la próxima dificultad. Derrotá a todos los enemigos y al jefe, recogé el botín y acercate a la salida verde (E). El minimapa muestra el terreno, jugador y portal. R dentro de mazmorra abre confirmación de abandono (si derrotado R regresa); M permite abandonar. N y F9 requieren volver a arena; F6 guarda sólo personaje. El progreso en la mazmorra y el botín sin recoger son transitorios. Recursos iniciales del taller y coeficientes de habilidades experimentales; sin tormentos ni fisuras todavía. El manifiesto `INSTALL_MANIFEST.json` contiene SHA de gameplay, core y hashes de archivos.
 
 ## Orden de dependencias de la entrega acumulada (alternativa manual)
 
@@ -20,22 +20,33 @@
 | 3 | Codex #35: `loot/catalog.gd`, `random.gd`, `rules.gd`, `api.gd` |
 | 3b | Codex #37: `loot/gem_rules.gd`, `gem_sockets.gd`, `gem_workshop.gd`, `gems_api.gd` |
 | 3c | Codex #39: `loot/economy_history.gd`, `loot/economy_api.gd` |
+| 3d | Codex 002E: `loot/resonance_catalog.gd`, `powers_api.gd`, `sets_api.gd`, `cube_state.gd`, `cube_api.gd` |
 | 4 | `scripts/input_actions.gd`, `health.gd`, `combat.gd`, `visual.gd`, `session.gd` |
+| 4b | `scripts/character/class_catalog.gd` (IDs de clase, definición y ruta de perfil) |
 | 5 | `scripts/progression/reference_data.gd`, `reference.gd`, `progression.gd`, `stats.gd`, `balance_bridge.gd` |
 | 5b | `scripts/progression/paragon_allocation.gd`, `paragon_panel.gd` |
-| 6 | `scripts/integration/loot_bridge.gd`, `reward_issuer.gd`, `equipment_stats.gd`, `item_inspection.gd`, `gem_bridge.gd`, `combat_bridge.gd` |
+| 6 | `scripts/integration/loot_bridge.gd`, `reward_issuer.gd`, `equipment_stats.gd`, `item_inspection.gd`, `gem_bridge.gd`, `combat_bridge.gd`, `resonance_bridge.gd` |
 | 7 | `scripts/items/catalog.gd`, `item.gd`, `loot_odds.gd`, `inventory.gd`, `rewards.gd`, `pickup.gd`, `chest.gd`, `inventory_panel.gd` |
-| 7b | `scripts/workshop/workshop_authority.gd`, `scripts/workshop/workshop_panel.gd` |
+| 7b | `scripts/workshop/workshop_authority.gd`, `scripts/workshop/workshop_panel.gd`, `cube_panel.gd` |
 | 8 | `scripts/abilities/catalog.gd`, `status_effects.gd`, `controller.gd`, `targeting.gd`, `feedback.gd`; `scripts/quests/catalog.gd`, `journal.gd`, `dialogue.gd`, `npc.gd` |
-| 8b | `scripts/character/character_profile.gd`, `profile_store.gd` |
+| 8b | `scripts/character/character_profile.gd`, `profile_store.gd`, `class_panel.gd` |
+| 8c | Núcleo B #44 (fea99bd): `scripts/dungeons/dungeon_catalog.gd`, `dungeon_generator.gd`, `dungeon_validator.gd`, `dungeon_run.gd` |
+| 8d | `scripts/integration/dungeon_scene_bridge.gd`, `scripts/world/dungeon_view.gd`, `dungeon_portal.gd`, `dungeon_panel.gd`, `dungeon_minimap.gd` |
 | 9 | `scripts/player.gd`, `enemy.gd`, `hud.gd`, `arena.gd`, escena `scenes/arena.tscn` |
 | 10 | `tests/`, `tools/`, `contracts/`, `docs/` (pruebas y mantenimiento) |
 
-Copiá todos juntos a una carpeta nueva antes de abrir Godot. Para activar modo real sin ensamblador, añadir `[edran]` con `loot2_enabled=true` y `calibrated_combat=true` en project.godot una sola vez, sólo después de reunir #31/#35/#37/#39 y esta rama. Para volver a demo puede ejecutarse `godot --path Edran-Godot -- --demo`. No copiar la caché .godot. El ensamblador fija la revisión #39 ya comprobada; no incluir cabezas de ramas nuevas sin probarlas.
+Copiá todos juntos a una carpeta nueva antes de abrir Godot. Para activar modo real sin ensamblador, añadir `[edran]` con `loot2_enabled=true` y `calibrated_combat=true` en project.godot una sola vez, sólo después de reunir #31/#35/#37/#39/002E y esta rama. Para volver a demo puede ejecutarse `godot --path Edran-Godot -- --demo`. No copiar la caché .godot. El ensamblador fija la revisión 002E fe413008 ya comprobada; no incluir cabezas de ramas nuevas sin probarlas.
 
 ---
 
 **Guardados:** Godot escribe en `user://edran-character/profile_0.json` y `profile_1.json`. En Windows normalmente dentro de la carpeta de datos de la aplicación Godot; usá Proyecto → Abrir carpeta de datos del usuario. El montaje no copia, borra ni modifica esos archivos. Si ambos checkpoints son incompatibles/dañados, el juego preserva los archivos y bloquea guardado. La recuperación alterna dos slots con checksum, no es un sistema anti-cheat ni un guardado de toda la expedición.
+
+Cada clase nueva conserva sus dos slots en `user://edran-character/class-<id>/` (paladín usa `class-paladin` en disco); el Guerrero conserva exactamente su carpeta previa. El selector elige Guerrero al iniciar el proceso, permite volver a cualquier clase durante la sesión y no comparte equipo, oro o progreso entre clases. Con --no-save el selector advierte que se descarta la sesión. Demo y entrenamiento conservan únicamente Guerrero. Solo Guerrero usa el modelo publicado: otras clases tienen cápsulas de color diferenciadas. Las habilidades son de entrenamiento, no la migración del SK original.
+
+Los perfiles de #42 se migran de forma compatible a Cubo vacío, sin alterar el resto del personaje. Un perfil con Cubo no se carga con el núcleo antiguo: preservar archivos, no degradar el schema. Powers/sets son identidades derivadas de los originales y no se serializan como fuentes duplicadas.
+
+## Mazmorras jugables (006B)
+Los doce archivos del PR #44 se incluyen intactos en esta rama; no descargar ni fusionar #44 por separado. Las tres actividades se generan con uint32 y cuatro dificultades básicas. Al entrar/salir se reinician HP, pociones y combate, no equipo ni progreso. Con --no-save el personaje sigue en memoria entre arena/mazmorra; cerrar el juego descarta la partida. No hay aún fisuras/contratos jugables, navegación de multitudes avanzada ni modelos de mazmorra finales. [Informe y pruebas](docs/GODOT-006B.md).
 
 ## Historial de instalación de lotes previos
 # Orden de instalación — GODOT-001 + 002B-pre

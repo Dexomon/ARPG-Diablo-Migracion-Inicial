@@ -3,7 +3,7 @@ extends RefCounted
 const COMBAT_PATH := "res://balance/combat.gd"
 const ENCOUNTER_PATH := "res://balance/encounter.gd"
 const POWER_PATH := "res://balance/power.gd"
-const SKILL_COEFFICIENT := {"warrior_cleave":36.0/28.0}
+const SkillCatalog = preload("res://scripts/abilities/catalog.gd")
 var _combat: Script
 var _encounter: Script
 var _power: Script
@@ -28,7 +28,8 @@ static func _number(v: Variant, low: float = 0.0, high: float = INF) -> bool:
 	return (v is int or v is float) and is_finite(v) and v >= low and v <= high
 
 func attack_profile(stats: Dictionary, skill: String = "") -> Dictionary:
-	if not ready() or (not skill.is_empty() and not SKILL_COEFFICIENT.has(skill)): return {}
+	var coefficient := 1.0 if skill.is_empty() else SkillCatalog.attack_coefficient(skill)
+	if not ready() or coefficient <= 0.0: return {}
 	if not _number(stats.get("attacksPerSecond"),.5,3): return {}
 	for stat in ["weapon","flat","additive","critChance","critExtra","skillDamage"]:
 		if not _number(stats.get(stat)): return {}
@@ -37,7 +38,7 @@ func attack_profile(stats: Dictionary, skill: String = "") -> Dictionary:
 	if weapon == 0:
 		weapon = _power.base_stats("arma",1,1.0).weapon
 	# Character.evaluate has already added mainStat to additive.
-	return _combat.attack({"weapon":weapon,"flat":stats.flat,"coefficient":SKILL_COEFFICIENT.get(skill,1.0),
+	return _combat.attack({"weapon":weapon,"flat":stats.flat,"coefficient":coefficient,
 		"mainStat":0.0,"additive":stats.additive,"special":1.0 if skill.is_empty() else 1.0+stats.skillDamage,
 		"critChance":stats.critChance,"critExtra":stats.critExtra,"attacksPerSecond":stats.attacksPerSecond,"hitsPerAttack":1})
 

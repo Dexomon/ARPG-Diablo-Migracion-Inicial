@@ -34,7 +34,9 @@ func details_for(item: Dictionary) -> String:
 	if not _valid(item):
 		return "Pieza no disponible"
 	if _mode == MODE_LOOT2:
-		return Inspection.describe(item, _eligible(item))
+		var base := Inspection.describe(item, _eligible(item))
+		if _details_provider.is_valid(): base += "\n" + str(_details_provider.call(item))
+		return base
 	return "%s\nNivel requerido %d · objeto de prueba" % [Item.label(item), item.required_level]
 
 func _valid(item: Dictionary) -> bool:
@@ -56,8 +58,16 @@ var level: int = 1
 var _bag: Array[Dictionary] = []
 var _equipment: Dictionary = {}
 var _equipment_validator: Callable
+var _ownership_validator: Callable
+var _details_provider: Callable
 
 # Optional cross-item validation belongs to the workshop, not the inventory.
+func bind_ownership_validator(validator: Callable) -> void:
+	_ownership_validator = validator
+
+func bind_details_provider(provider: Callable) -> void:
+	_details_provider = provider
+
 func bind_equipment_validator(validator: Callable) -> void:
 	_equipment_validator = validator
 
@@ -78,7 +88,7 @@ func owns(id: String) -> bool:
 	return false
 
 func add(item: Dictionary) -> bool:
-	if not _valid(item) or owns(item.id) or _bag.size() >= capacity:
+	if not _valid(item) or owns(item.id) or _bag.size() >= capacity or (_ownership_validator.is_valid() and not _ownership_validator.call(item)):
 		return false
 	_bag.append(item.duplicate(true))
 	changed.emit()

@@ -3,6 +3,7 @@ extends Node3D
 const Inputs = preload("res://scripts/input_actions.gd")
 const Player = preload("res://scripts/player.gd")
 const Enemy = preload("res://scripts/enemy.gd")
+const CombatPath = preload("res://scripts/combat.gd")
 const Session = preload("res://scripts/session.gd")
 const Hud = preload("res://scripts/hud.gd")
 
@@ -15,6 +16,8 @@ const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
 const RewardIssuer = preload("res://scripts/integration/reward_issuer.gd")
 const EquipmentStats = preload("res://scripts/integration/equipment_stats.gd")
 const Workshop = preload("res://scripts/workshop/workshop_authority.gd")
+const CubePanel = preload("res://scripts/workshop/cube_panel.gd")
+var cube_panel
 const WorkshopPanel = preload("res://scripts/workshop/workshop_panel.gd")
 var workshop = Workshop.new()
 var workshop_panel
@@ -29,6 +32,14 @@ var equipment_stats = EquipmentStats.new()
 var reward_issuer
 var _spawn_sequence: int = 0
 const CombatBridge = preload("res://scripts/integration/combat_bridge.gd")
+const Classes = preload("res://scripts/character/class_catalog.gd")
+const ClassPanel = preload("res://scripts/character/class_panel.gd")
+const CLASS_SETTING := "edran/session_class"
+var class_panel
+var selected_class := Classes.DEFAULT
+var _profile_root: String
+var _changing_class := false
+@export var requested_class := ""
 const Profile = preload("res://scripts/character/character_profile.gd")
 const Store = preload("res://scripts/character/profile_store.gd")
 var battle = CombatBridge.new()
@@ -56,6 +67,21 @@ var session = Session.new()
 var hud = Hud.new()
 var remaining: int = 0
 var boss_spawned: bool = false
+const DungeonBridge = preload("res://scripts/integration/dungeon_scene_bridge.gd")
+const DungeonView = preload("res://scripts/world/dungeon_view.gd")
+const DungeonPortal = preload("res://scripts/world/dungeon_portal.gd")
+const DungeonPanel = preload("res://scripts/world/dungeon_panel.gd")
+const DungeonMap = preload("res://scripts/world/dungeon_minimap.gd")
+var _zone: Node3D
+var dungeon_run
+var dungeon_view
+var dungeon_portal
+var dungeon_panel
+var dungeon_minimap
+var dungeon_layout: Dictionary = {}
+var _transitioning := false
+var _last_activity := ""
+
 var camera: Camera3D
 # Fixed training rewards, not the encounter XP formula of Balance 2.0.
 const TRAINING_XP_NORMAL := 600
@@ -74,10 +100,14 @@ func _ready() -> void:
 			inventory.configure_loot2(null)
 	calibrated = requested and inventory.mode() == "loot2" and battle.enable()
 	_save_allowed = calibrated and checkpoints_enabled and "--no-save" not in args
+	_profile_root = profile_store.directory
+	var candidate: Variant = requested_class if not requested_class.is_empty() else ProjectSettings.get_setting(CLASS_SETTING,Classes.DEFAULT)
+	if calibrated and Classes.valid(candidate): selected_class = candidate
+	profile_store.directory = Classes.profile_directory(_profile_root,selected_class)
 	var restored := {}
 	if _save_allowed:
 		for entry in profile_store.candidates():
-			restored = Profile.reconstruct(entry.profile,loot_bridge,equipment_stats,_run_id)
+			restored = Profile.reconstruct(entry.profile,loot_bridge,equipment_stats,_run_id,selected_class)
 			if not restored.is_empty():
 				_profile_slot = entry.slot
 				checkpoint_status = "Personaje cargado · expedición nueva"
@@ -91,13 +121,6 @@ func _ready() -> void:
 		difficulty = restored.difficulty
 	next_difficulty = difficulty
 	journal.start("arena_training")
-	_make_box(Vector3(0, -0.25, 0), Vector3(28, 0.5, 28), Color("#4b5349"))
-	for position in [Vector3(-14, 1, 0), Vector3(14, 1, 0)]:
-		_make_box(position, Vector3(0.5, 2, 28), Color("#4a4844"))
-	for position in [Vector3(0, 1, -14), Vector3(0, 1, 14)]:
-		_make_box(position, Vector3(28, 2, 0.5), Color("#4a4844"))
-	_make_box(Vector3(5, 0.75, 1), Vector3(2, 1.5, 3), Color("#77706a"))
-	_make_box(Vector3(-5, 1, -4), Vector3(3, 2, 1), Color("#77706a"))
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-55, -35, 0)
 	light.light_energy = 1.4
@@ -113,13 +136,14 @@ func _ready() -> void:
 	world.environment = env
 	add_child(world)
 	player = Player.new()
+	player.character_class = selected_class
 	if inventory.mode() == "loot2":
 		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
 	paragon = restored.paragon if not restored.is_empty() else Paragon.new(player.progression)
 	paragon.changed.connect(_refresh_equipped_stats)
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
-	inventory.character_class = player.CHARACTER_CLASS
+	inventory.character_class = player.character_class
 	inventory.level = player.progression.snapshot().level
 	player.progression.changed.connect(_on_progression_changed)
 	if workshop.ready() or workshop.enable(inventory, equipment_stats, _run_id):
@@ -132,6 +156,8 @@ func _ready() -> void:
 		checkpoint_status = "Combate calibrado no disponible; entrenamiento."
 	player.calibrated = calibrated
 	player.combat_bridge = battle
+	player.combat_stats_provider = _combat_snapshot
+	player.resonance_context_changed.connect(_refresh_equipped_stats)
 	if calibrated and restored.is_empty():
 		_grant_starter_weapon()
 	inventory.changed.connect(_refresh_equipped_stats)
@@ -157,24 +183,165 @@ func _ready() -> void:
 		workshop_panel.inventory = inventory
 		add_child(workshop_panel)
 		hud.notice.text = "T: taller de entrenamiento"
+	if workshop.cube_ready():
+		cube_panel = CubePanel.new()
+		cube_panel.authority = workshop
+		cube_panel.inventory = inventory
+		cube_panel.progression = player.progression
+		cube_panel.stat_provider = func(): return player.stat_preview
+		add_child(cube_panel)
 	if calibrated:
 		paragon_panel = ParagonPanel.new()
 		paragon_panel.paragon = paragon
 		paragon_panel.progression = player.progression
 		add_child(paragon_panel)
+		class_panel = ClassPanel.new()
+		class_panel.character_class = selected_class
+		class_panel.has_checkpoint = _has_class_checkpoint
+		class_panel.select_character = switch_character
+		class_panel.saving_enabled = _save_allowed
+		add_child(class_panel)
+	if calibrated:
+		dungeon_panel = DungeonPanel.new()
+		dungeon_panel.prepare = start_dungeon
+		dungeon_panel.leave = abandon_dungeon
+		add_child(dungeon_panel)
+		dungeon_minimap = DungeonMap.new()
+		dungeon_minimap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hud.add_child(dungeon_minimap)
+		dungeon_minimap.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		dungeon_minimap.offset_left = -208
+		dungeon_minimap.offset_top = -208
+		dungeon_minimap.offset_right = -8
+		dungeon_minimap.offset_bottom = -8
+		dungeon_minimap.hide()
+	_build_arena_world()
+	_refresh_hud()
+	hud.set_quest(journal.description("arena_training"))
+
+func _build_arena_world() -> void:
+	_zone = Node3D.new()
+	_zone.name = "ArenaWorld"
+	add_child(_zone)
+	_make_box(Vector3(0, -0.25, 0), Vector3(28, 0.5, 28), Color("#4b5349"))
+	for position in [Vector3(-14, 1, 0), Vector3(14, 1, 0)]:
+		_make_box(position, Vector3(0.5, 2, 28), Color("#4a4844"))
+	for position in [Vector3(0, 1, -14), Vector3(0, 1, 14)]:
+		_make_box(position, Vector3(28, 2, 0.5), Color("#4a4844"))
+	_make_box(Vector3(5, 0.75, 1), Vector3(2, 1.5, 3), Color("#77706a"))
+	_make_box(Vector3(-5, 1, -4), Vector3(3, 2, 1), Color("#77706a"))
 	var chest = Chest.new()
 	if inventory.mode() != "demo":
 		chest.payload_provider = _chest_payload
 	chest.position = Vector3(-3, 0, 6)
-	add_child(chest)
+	_zone.add_child(chest)
 	var npc = TrainingNPC.new()
 	npc.journal = journal
 	npc.position = Vector3(4, 0, 8)
-	add_child(npc)
+	_zone.add_child(npc)
 	for p in [Vector3(-3, 0.1, -4), Vector3(0, 0.1, -6), Vector3(3, 0.1, -4)]:
 		_spawn(p, false)
-	_refresh_hud()
-	hud.set_quest(journal.description("arena_training"))
+
+func _dispose_world() -> void:
+	if is_instance_valid(_zone):
+		remove_child(_zone)
+		_zone.queue_free()
+	_zone = null
+
+func _fresh_run(prefix: String) -> void:
+	_run_id = prefix + ":" + Crypto.new().generate_random_bytes(16).hex_encode()
+	_spawn_sequence = 0
+	session = Session.new()
+	reward_issuer = RewardIssuer.new(loot_bridge,_run_id,randi())
+	remaining = 0
+	boss_spawned = false
+
+func _close_panels() -> void:
+	inventory_panel.panel.hide()
+	for window in [workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel]:
+		if window != null: window.panel.hide()
+	player.inventory_open = false
+
+func start_dungeon(activity_id: String, seed: int = -1) -> bool:
+	if not calibrated or _transitioning or dungeon_run != null or _changing_class or not player.health.alive(): return false
+	var chosen_seed: int = randi() if seed == -1 else seed
+	var run_id := "dungeon:" + Crypto.new().generate_random_bytes(16).hex_encode()
+	var prepared := DungeonBridge.prepare(activity_id,chosen_seed,inventory.level,next_difficulty,run_id,battle)
+	if prepared.is_empty(): return false
+	var view = DungeonView.new()
+	if not view.configure(prepared.layout):
+		view.free()
+		return false
+	if _save_allowed and not save_character():
+		view.free()
+		return false
+	_transitioning = true
+	_close_panels()
+	_dispose_world()
+	_run_id = run_id
+	_spawn_sequence = 0
+	session = Session.new()
+	reward_issuer = RewardIssuer.new(loot_bridge,_run_id,chosen_seed)
+	dungeon_layout = prepared.layout
+	dungeon_run = prepared.run
+	dungeon_view = view
+	_zone = view
+	difficulty = dungeon_layout.difficultyIndex
+	workshop.difficulty = difficulty
+	remaining = 0
+	boss_spawned = true
+	add_child(_zone)
+	player.reset_expedition(view.position_for(dungeon_layout.entrance))
+	for spawn in dungeon_layout.spawns:
+		_spawn(view.position_for(spawn),spawn.boss,prepared.profiles[spawn.id],spawn.id)
+	dungeon_portal = DungeonPortal.new()
+	dungeon_portal.position = view.position_for(dungeon_layout.exit)
+	_zone.add_child(dungeon_portal)
+	dungeon_minimap.configure(dungeon_layout)
+	dungeon_minimap.show()
+	hud.notice.text = "Explorá la mazmorra. La salida se abre al derrotar a todos."
+	_snap_camera()
+	_transitioning = false
+	return true
+
+func _snap_camera() -> void:
+	camera.global_position = player.global_position + Vector3(0,10,8.39)
+
+func try_dungeon_exit() -> bool:
+	if not calibrated or _transitioning or dungeon_run == null or not player.health.alive() or player.inventory_open: return false
+	if not dungeon_run.can_exit() or not dungeon_portal.in_reach(player) or not CombatPath.clear_path(player,dungeon_portal): return false
+	if _save_allowed and not save_character(): return false
+	if not dungeon_run.complete(): return false
+	_last_activity = "Mazmorra completada: " + str(dungeon_layout.activityId)
+	_return_to_arena()
+	return true
+
+func abandon_dungeon() -> bool:
+	if _transitioning or dungeon_run == null: return false
+	if _save_allowed and not save_character(): return false
+	_last_activity = "Mazmorra abandonada. Se conserva el botín recogido."
+	_return_to_arena()
+	return true
+
+func _return_to_arena() -> void:
+	_transitioning = true
+	_close_panels()
+	_dispose_world()
+	dungeon_run = null
+	dungeon_layout = {}
+	dungeon_view = null
+	dungeon_portal = null
+	dungeon_minimap.hide()
+	_fresh_run("arena")
+	difficulty = next_difficulty
+	workshop.difficulty = difficulty
+	journal = Journal.new()
+	journal.start("arena_training")
+	player.reset_expedition(Vector3(0,.1,4))
+	_build_arena_world()
+	_snap_camera()
+	hud.notice.text = _last_activity
+	_transitioning = false
 
 func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 	var body := StaticBody3D.new()
@@ -193,25 +360,32 @@ func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 	collider.shape = shape
 	body.add_child(mesh)
 	body.add_child(collider)
-	add_child(body)
+	_zone.add_child(body)
 
-func _spawn(pos: Vector3, boss: bool) -> void:
+func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "") -> void:
 	var enemy := Enemy.new()
 	enemy.boss = boss
 	enemy.target = player
 	enemy.position = pos
 	_spawn_sequence += 1
-	enemy.set_meta("reward_id", "enemy:%d" % _spawn_sequence)
+	enemy.set_meta("reward_id", spawn_id if not spawn_id.is_empty() else "enemy:%d" % _spawn_sequence)
+	if not spawn_id.is_empty():
+		enemy.set_meta("dungeon_spawn_id",spawn_id)
+		enemy.set_meta("dungeon_run_id",_run_id)
+		enemy.path_provider = dungeon_view.next_waypoint
 	if calibrated:
 		var encounter_level := mini(70, inventory.level + (1 if boss else 0))
-		enemy.encounter_profile = battle.encounter(encounter_level,difficulty,"minijefe" if boss else "normal")
+		enemy.encounter_profile = profile.duplicate(true) if not profile.is_empty() else battle.encounter(encounter_level,difficulty,"minijefe" if boss else "normal")
 	enemy.defeated.connect(_on_enemy_defeated)
-	add_child(enemy)
+	_zone.add_child(enemy)
 	remaining += 1
 
 func _on_enemy_defeated(enemy) -> void:
-	if not is_instance_valid(enemy) or enemy.health.alive():
+	if not is_instance_valid(enemy) or enemy.get_parent() != _zone or enemy.health.alive() or _transitioning:
 		return
+	if dungeon_run != null:
+		if enemy.get_meta("dungeon_run_id","") != _run_id: return
+		if not dungeon_run.record_defeat(str(enemy.get_meta("dungeon_spawn_id",""))): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
 	remaining -= 1
@@ -223,11 +397,13 @@ func _on_enemy_defeated(enemy) -> void:
 	if calibrated:
 		# Snapshot from spawn, not a recalculation using a level after the kill.
 		encounter_level = int(enemy.encounter_profile.level)
-		source = enemy.encounter_profile.archetype
+		source = DungeonBridge.loot_source(enemy.encounter_profile.archetype)
 		event_id = _run_id + "/" + reward_id
 		xp = battle.xp(enemy.encounter_profile, inventory.level)
 		var gain: Dictionary = workshop.credit_encounter(_context(reward_id,source,encounter_level),event_id)
-		if gain.is_empty(): push_error("Canonical income rejected: " + event_id)
+		if gain.is_empty():
+			checkpoint_status = "Ingreso rechazado por la autoridad: " + reward_id
+			push_error("Canonical income rejected: " + event_id)
 	# Capture pre-reward level; later level-ups cannot reroll a generated item.
 	var payload: Dictionary = {}
 	if inventory.mode() == "demo":
@@ -239,13 +415,16 @@ func _on_enemy_defeated(enemy) -> void:
 		session.items[-1] = "Loot no disponible"
 	if xp > 0 and player.progression.grant(event_id, xp).is_empty():
 		push_error("XP receipt rejected: " + event_id)
-	journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
+	if dungeon_run == null: journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
 	if not payload.is_empty():
 		var pickup = Pickup.new()
 		pickup.payload = payload
 		pickup.display_name = inventory.label_for(payload)
 		pickup.position = enemy.global_position
-		add_child(pickup)
+		_zone.add_child(pickup)
+	if dungeon_run != null:
+		if dungeon_run.can_exit(): dungeon_portal.set_unlocked(true)
+		return
 	if remaining == 0 and not boss_spawned and player.health.alive():
 		boss_spawned = true
 		_spawn(Vector3(0, 0.1, -9), true)
@@ -268,10 +447,17 @@ func _chest_payload() -> Dictionary:
 		return {}
 	return reward_issuer.issue("chest:arena_cache", "alijo", inventory.level if calibrated else 1, inventory.character_class, inventory.level,difficulty)
 
+# Live flags are derived from committed gameplay, not UI. Area is per cast.
+func _combat_snapshot(extra: Dictionary = {}) -> Dictionary:
+	if not workshop.ready(): return {}
+	var flags := extra.duplicate()
+	if workshop.cube_ready(): flags.guard = player.effects.remaining("guard") > 0
+	return workshop.preview(inventory.character_class,player.progression.snapshot(),flags,paragon.snapshot() if calibrated else {})
+
 func _refresh_equipped_stats() -> void:
 	var next: Dictionary = {}
 	if workshop.ready():
-		next = workshop.preview(inventory.character_class, player.progression.snapshot(),{},paragon.snapshot() if calibrated else {})
+		next = _combat_snapshot()
 	elif inventory.mode() == "loot2":
 		next = equipment_stats.evaluate(inventory.character_class, player.progression.snapshot(), inventory.equipment())
 	elif inventory.mode() == "demo":
@@ -287,6 +473,7 @@ func _refresh_equipped_stats() -> void:
 			push_error("Rejected combat stats")
 	else:
 		player.stat_preview = next
+	if cube_panel != null and cube_panel.panel.visible: cube_panel.update_budget()
 
 func _on_progression_changed(result: Dictionary) -> void:
 	inventory.level = result.state.level
@@ -306,10 +493,11 @@ func _interact() -> bool:
 		if not target.available():
 			continue
 		var d: float = target.global_position.distance_to(player.global_position)
-		if d <= distance:
+		if d <= distance and (dungeon_run == null or CombatPath.clear_path(player,target)):
 			distance = d
 			nearest = target
-	return nearest.interact(inventory, player.global_position) if nearest != null else false
+	if nearest != null and nearest.interact(inventory,player.global_position): return true
+	return try_dungeon_exit() if dungeon_run != null else false
 
 func save_character() -> bool:
 	if not _save_allowed or _save_blocked:
@@ -317,7 +505,7 @@ func save_character() -> bool:
 		return false
 	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon)
 	# Revalidate before writing, including all generated originals and histories.
-	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate").is_empty():
+	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class).is_empty():
 		checkpoint_status = "Estado inválido: no se guardó."
 		return false
 	if not profile_store.save(profile,_profile_slot):
@@ -327,36 +515,101 @@ func save_character() -> bool:
 	checkpoint_status = "Personaje guardado · próxima expedición: " + DIFFICULTIES[next_difficulty]
 	return true
 
+func _has_class_checkpoint(cls: String) -> bool:
+	if not Classes.valid(cls) or not _save_allowed: return false
+	var store = Store.new()
+	store.directory = Classes.profile_directory(_profile_root,cls)
+	return store.has_files()
+
+# Explicit selector action only. Separate one-slot-per-class checkpoint paths;
+# never change the class of the live character or overwrite a different profile.
+func switch_character(cls: String) -> bool:
+	if not calibrated or dungeon_run != null or _transitioning or _changing_class or not Classes.valid(cls) or cls == selected_class: return false
+	if _save_allowed and not save_character(): return false
+	_changing_class = true
+	ProjectSettings.set_setting(CLASS_SETTING,cls)
+	get_tree().call_deferred("reload_current_scene")
+	return true
+
 func _process(delta: float) -> void:
 	if calibrated:
 		if Input.is_action_just_pressed("difficulty_down"): next_difficulty = maxi(0,next_difficulty-1)
 		if Input.is_action_just_pressed("difficulty_up"): next_difficulty = mini(3,next_difficulty+1)
 		if Input.is_action_just_pressed("save_character"): save_character()
-		if Input.is_action_just_pressed("load_character") and _save_allowed and not _save_blocked and not profile_store.candidates().is_empty():
+		if Input.is_action_just_pressed("load_character") and dungeon_run != null:
+			checkpoint_status = "Abandoná la mazmorra antes de cargar otro checkpoint (M)."
+		elif Input.is_action_just_pressed("load_character") and _save_allowed and not _save_blocked and not profile_store.candidates().is_empty():
 			get_tree().reload_current_scene()
 			return
 	if Input.is_action_just_pressed("restart"):
+		if dungeon_run != null:
+			if not player.health.alive():
+				if not abandon_dungeon(): checkpoint_status = "No se pudo guardar; F6 para comprobar el checkpoint."
+			else:
+				_close_panels()
+				dungeon_panel.configure(inventory.level,next_difficulty,dungeon_layout.activityId)
+				player.inventory_open = dungeon_panel.toggle()
+			return
 		# In calibrated mode R starts another expedition with the saved character.
 		if not calibrated or not _save_allowed or save_character():
 			get_tree().reload_current_scene()
 		return
 	if Input.is_action_just_pressed("inventory"):
+		if dungeon_panel != null: dungeon_panel.panel.hide()
+		if class_panel != null: class_panel.panel.hide()
+		if cube_panel != null: cube_panel.panel.hide()
 		if workshop_panel != null: workshop_panel.panel.hide()
 		if paragon_panel != null: paragon_panel.panel.hide()
 		player.inventory_open = inventory_panel.toggle()
 	elif workshop_panel != null and Input.is_action_just_pressed("workshop"):
+		if dungeon_panel != null: dungeon_panel.panel.hide()
+		if class_panel != null: class_panel.panel.hide()
+		if cube_panel != null: cube_panel.panel.hide()
 		inventory_panel.panel.hide()
 		if paragon_panel != null: paragon_panel.panel.hide()
 		player.inventory_open = workshop_panel.toggle()
 	elif paragon_panel != null and Input.is_action_just_pressed("paragon"):
+		if dungeon_panel != null: dungeon_panel.panel.hide()
+		if class_panel != null: class_panel.panel.hide()
+		if cube_panel != null: cube_panel.panel.hide()
 		inventory_panel.panel.hide()
 		if workshop_panel != null: workshop_panel.panel.hide()
 		player.inventory_open = paragon_panel.toggle()
+	elif cube_panel != null and Input.is_action_just_pressed("cube"):
+		if dungeon_panel != null: dungeon_panel.panel.hide()
+		if class_panel != null: class_panel.panel.hide()
+		inventory_panel.panel.hide()
+		if workshop_panel != null: workshop_panel.panel.hide()
+		if paragon_panel != null: paragon_panel.panel.hide()
+		player.inventory_open = cube_panel.toggle()
+	elif class_panel != null and Input.is_action_just_pressed("character_select") and dungeon_run != null:
+		checkpoint_status = "Volvé a la arena antes de cambiar de personaje."
+	elif class_panel != null and Input.is_action_just_pressed("character_select"):
+		if dungeon_panel != null: dungeon_panel.panel.hide()
+		inventory_panel.panel.hide()
+		if workshop_panel != null: workshop_panel.panel.hide()
+		if paragon_panel != null: paragon_panel.panel.hide()
+		if cube_panel != null: cube_panel.panel.hide()
+		player.inventory_open = class_panel.toggle()
+	elif dungeon_panel != null and Input.is_action_just_pressed("dungeon_select"):
+		var was_open: bool = dungeon_panel.panel.visible
+		_close_panels()
+		if not was_open:
+			dungeon_panel.configure(inventory.level,next_difficulty,dungeon_layout.get("activityId",""))
+			player.inventory_open = dungeon_panel.toggle()
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)
 	_refresh_hud()
-	hud.set_quest(journal.description("arena_training"))
+	if dungeon_run != null:
+		dungeon_minimap.update_marker(dungeon_view.cell_at(player.global_position),dungeon_run.can_exit())
+		hud.set_quest("%s · %d/%d derrotados · %s" % [
+			DungeonBridge.Catalog.get_activity(dungeon_layout.activityId).name,
+			dungeon_layout.spawns.size()-remaining,dungeon_layout.spawns.size(),
+			"Salida abierta (E)" if dungeon_run.can_exit() else "Salida sellada"])
+		if dungeon_run.can_exit() and player.health.alive(): hud.notice.text = "Recogé tu botín y alcanzá la salida verde."
+	else:
+		hud.set_quest(journal.description("arena_training"))
 
 func _refresh_hud() -> void:
 	var wallet: int = -1
@@ -365,7 +618,7 @@ func _refresh_hud() -> void:
 	hud.refresh(player,session,remaining,inventory.mode(),wallet)
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
-P Paragon · F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
+N personajes · M expediciones · P Paragon\nF6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
 %s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
 	elif not checkpoint_status.is_empty():
 		hud.set_expedition(checkpoint_status)
