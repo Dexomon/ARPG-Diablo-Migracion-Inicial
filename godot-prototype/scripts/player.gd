@@ -228,3 +228,28 @@ func _physics_process(delta: float) -> void:
 		global_position = Vector3(0, 0.2, 0)
 		velocity = Vector3.ZERO
 	changed.emit()
+
+# New local expedition; preserve the character/progression authority.
+func reset_expedition(destination: Vector3) -> void:
+	global_position = destination
+	velocity = Vector3.ZERO
+	active = true
+	heading = Vector3(0,0,1)
+	stamina = 100.0
+	potions = 3
+	attack_timer = 0
+	cooldown = 0
+	dodge_timer = 0
+	hit_pause = 0
+	skill_timer = 0
+	did_hit = true
+	_attack_snapshot.clear()
+	last_combat_event = ""
+	effects.clear()
+	abilities = Abilities.new()
+	abilities.character_class = character_class
+	health.setup(health.maximum)
+	resonance_context_changed.emit()
+	if calibrated: apply_calibrated_stats(true)
+	visual.play("idle",true)
+	changed.emit()

@@ -197,3 +197,9 @@ Actualización #38: incorpora y prueba APIs publicadas #37 (Gemas); 15/15 puente
 - N selecciona clase; 1/2 habilidades de entrenamiento; ataque básico y targeting por clase. Guardados independientes, misma compatibilidad previa para Guerrero. Modo demo/training intacto.
 - Aceptación: 140/140 selección, 8/8 cambios reales de escena, regresiones con modelos reales y sin modelos, 163/163 browser. [Informe](../godot-prototype/docs/GODOT-005B.md).
 - Pendiente: GODOT-006B (integrar PR #44), GODOT-005C (SK/COST/UNLK originales; mecánicas de proyectiles, invocaciones y efectos), modelos finales para las seis clases restantes. Coordinación separada en rama coordination/edran.
+
+## GODOT-006B — Mazmorras físicas
+- Estado: implementado, probado sobre #45 + #44 intacto, listo para revisión; sin merge.
+- M selección, 3 actividades y 4 dificultades, minimapa, colisiones y BFS, jefe, loot/XP/ingreso Balance, portal físico, guardado y regreso a arena.
+- Pruebas: 46+5/51, 6910 núcleo B, 994 regresiones y 163 web. [Detalle](../godot-prototype/docs/GODOT-006B.md).
+- Próximo: 005C habilidades originales, 006D integrar contratos/fisuras cuando B entregue 006C; B 008B viaje lógico y regiones posterior. No modificar world_core, activities o dungeons de B.

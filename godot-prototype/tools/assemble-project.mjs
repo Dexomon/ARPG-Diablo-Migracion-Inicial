@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const LOOT_CORE = 'cd0330d55d4757230e53c990bb5510072c55538e'; // #35
 const CORE = 'fe413008f29d69f64fd4de74dca5d09ed27146ec'; // #002E includes #31, #35 and #37
+const DUNGEON_CORE = 'fea99bdcb1dbdbfa32238c4bd0fdd3d7d01f231a'; // #44 embedded verbatim in gameplay
 const args = process.argv.slice(2);
 const withAssets = !args.includes('--without-assets');
 const outIdx = args.indexOf('--output');
@@ -105,7 +106,7 @@ try {
   const config = readFileSync(project,'utf8');
   if (/^\[edran\]/m.test(config)) throw Error('Sección [edran] inesperada; revisar montaje.');
   writeFileSync(project,config.trimEnd()+'\n\n[edran]\nloot2_enabled=true\ncalibrated_combat=true\n');
-  const manifest = {schema:'edran-assembly-1', gameplayCommit:head, coreCommit:CORE, lootCoreCommit:LOOT_CORE, resonanceVersion:'2.0-007G3.1', economyVersion:'2.0-007F.1', gemsVersion:'2.0-007E.1', lootVersion:'2.0-007D.1', loot2Enabled:true, calibratedCombat:true, assets:withAssets,
+  const manifest = {schema:'edran-assembly-1', gameplayCommit:head, coreCommit:CORE, lootCoreCommit:LOOT_CORE, dungeonCoreCommit:DUNGEON_CORE, resonanceVersion:'2.0-007G3.1', economyVersion:'2.0-007F.1', gemsVersion:'2.0-007E.1', lootVersion:'2.0-007D.1', loot2Enabled:true, calibratedCombat:true, assets:withAssets,
     files:{}};
   function record(dir,base='') {
     for (const entry of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))) {
@@ -120,7 +121,7 @@ try {
   renameSync(stage,output);
   success = true;
   console.log('Proyecto preparado: '+join(output,'project.godot'));
-  console.log('Gameplay '+head+' + núcleo '+CORE+'; Loot 2.0 activo; taller (T), Cubo (C), combate calibrado y guardado de personaje activos; --training para el modo anterior.');
+  console.log('Gameplay '+head+' + núcleo '+CORE+'; Loot 2.0 activo; taller (T), Cubo (C), combate calibrado, expediciones (M) y guardado de personaje activos; --training para el modo anterior.');
   console.log('Importá project.godot en Godot y presioná F5.');
 } finally {
   rmSync(source,{recursive:true,force:true});

@@ -18,6 +18,7 @@ var telegraph: MeshInstance3D
 var damage_amount: int = 12
 var reach: float = 1.7
 var move_speed: float = 2.4
+var path_provider: Callable
 
 func _ready() -> void:
 	collision_layer = 4
@@ -90,8 +91,12 @@ func _physics_process(delta: float) -> void:
 				visual.play("attack", true)
 			else:
 				state = State.CHASE
-				heading = offset.normalized()
-				desired = heading * move_speed
+				var pursuit := offset
+				if path_provider.is_valid() and not Combat.clear_path(self,target):
+					pursuit = path_provider.call(global_position,target.global_position)-global_position
+					pursuit.y = 0
+				if pursuit.length_squared() > .0001: heading = pursuit.normalized()
+				desired = pursuit.normalized() * move_speed
 				visual.play("walk")
 		State.WINDUP:
 			timer -= delta
