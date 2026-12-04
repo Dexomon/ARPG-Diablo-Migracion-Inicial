@@ -5,7 +5,7 @@ Esta es la rama de distribución `play/godot`. **No hace falta ejecutar Node, en
 ## Primera vez (Windows)
 1. Cloná el repositorio en una carpeta NUEVA, por ejemplo `C:\Juegos\Edran-Directo`. En GitHub Desktop elegí la rama `play/godot`. No cambies a esta rama dentro de una copia de trabajo que uses para desarrollar la web.
 2. En Godot 4, importá `project.godot` de esa carpeta y esperá la importación inicial.
-3. F5. Incluye versión 011C: menú inicial, Refugio, cinco actos y 35 regiones físicas conectadas, mapa, 7 clases, loot, taller, Cubo y 3 mazmorras.
+3. F5. Incluye versión 007D: Atlas de Disciplinas (L), menú inicial, Refugio, cinco actos y 35 regiones físicas conectadas, mapa, 7 clases, loot, taller, Cubo y 3 mazmorras.
 
 ## Actualizaciones
 - Cerrá el editor y el juego.
@@ -20,7 +20,15 @@ Esta rama es una **distribución generada**, no la fuente canónica para los pro
 
 Las cuatro tablas JSONL generadas para las pruebas de paridad de Loot, Gemas, Economía y Resonancia se omiten de esta distribución para mantenerla liviana. No afectan al juego ni a sus modelos. Para esas cuatro suites, ensamblá la rama fuente QA con el procedimiento de INSTALL_ORDER.md en una carpeta separada.
 
-Proveniencia: 011C `e11f49f28bdb3e0f9879674a23b4f3a75b1a3710` (PR #57, integra #54 y B #55) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
+Proveniencia: 007D `bc27f6608c193eec8bbbe16341a90c76c2ccf8b9` (PR #58, integra #57 y #56) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
+
+
+**Guardados:** 007D migra automáticamente los perfiles v1; conserva el slot previo. Después de guardar v2 no es compatible con versiones anteriores; no hagas downgrade. Atlas piloto: sin efectos de combate aún.
+---
+
+# GODOT-007D — Atlas de Disciplinas
+
+L abre el Atlas gráfico (120 nodos, 7 raíces, 9 disciplinas), seleccioná nodo para cotizar ruta/asignar/reembolsar; puntos por nivel actual, planificación y maestrías. Sin efectos de combate ni joyas pasivas aún. Guardados v1 migran a v2 al próximo checkpoint, conservando slot anterior. No retroceder a versiones antiguas. [Informe](docs/GODOT-007D.md). Nuevas dependencias: scripts/passives/ de C, scripts/integration/passive_authority.gd, scripts/ui/passive_{graph_view,panel}.gd y UID. Actualizar con Pull en play/godot.
 
 ---
 

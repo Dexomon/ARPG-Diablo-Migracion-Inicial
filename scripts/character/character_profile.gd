@@ -6,22 +6,32 @@ const Inventory = preload("res://scripts/items/inventory.gd")
 const Progression = preload("res://scripts/progression/progression.gd")
 const Paragon = preload("res://scripts/progression/paragon_allocation.gd")
 const Workshop = preload("res://scripts/workshop/workshop_authority.gd")
-const SCHEMA := "edran-character-1"
+const Passive = preload("res://scripts/integration/passive_authority.gd")
+const LEGACY_SCHEMA := "edran-character-1"
+const SCHEMA := "edran-character-2"
 const CORE_BASE := "loot-2.0-007D.1/gems-2.0-007E.1/economy-2.0-007F.1"
 const CORE := CORE_BASE + "/resonance-2.0-007G3.1"
 
-static func capture(progression, inventory, workshop, difficulty: int, paragon) -> Dictionary:
+static func capture(progression, inventory, workshop, difficulty: int, paragon, passive = null) -> Dictionary:
 	if not workshop.ready() or inventory.mode() != "loot2" or difficulty not in [0,1,2,3] or not Classes.valid(inventory.character_class): return {}
+	var authority = passive
+	if authority == null:
+		authority = Passive.new()
+		if not authority.configure(inventory.character_class,progression): return {}
+	var raw: String = authority.encode()
+	if raw.is_empty(): return {}
 	return {"schema":SCHEMA,"core":CORE if workshop.cube_ready() else CORE_BASE,"cls":inventory.character_class,"difficulty":difficulty,
-		"paragon":paragon.snapshot(),"progression":progression.export_state(),"inventory":inventory.export_state(),"workshop":workshop.snapshot()}
+		"passiveAtlas":raw,"paragon":paragon.snapshot(),"progression":progression.export_state(),"inventory":inventory.export_state(),"workshop":workshop.snapshot()}
 
 static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expected_cls: String = "") -> Dictionary:
-	if input.get("schema") != SCHEMA or input.get("core") not in [CORE_BASE,CORE] or not Classes.valid(input.get("cls")) or (not expected_cls.is_empty() and input.cls != expected_cls): return {}
+	if input.get("schema") not in [LEGACY_SCHEMA,SCHEMA] or input.get("core") not in [CORE_BASE,CORE] or not Classes.valid(input.get("cls")) or (not expected_cls.is_empty() and input.cls != expected_cls): return {}
 	for key in ["progression","inventory","workshop","paragon"]:
 		if not input.get(key) is Dictionary: return {}
 	if (input.core == CORE) != input.workshop.has("cube"): return {}
 	var difficulty: Variant = input.get("difficulty")
 	if not (difficulty is float or difficulty is int) or not is_finite(difficulty) or difficulty < 0 or difficulty > 3 or floor(difficulty) != difficulty: return {}
+	if input.schema == LEGACY_SCHEMA and input.has("passiveAtlas"): return {}
+	if input.schema == SCHEMA and (not input.get("passiveAtlas") is String or input.passiveAtlas.is_empty() or input.passiveAtlas.length() > Passive.MAX_RAW): return {}
 	var progress = Progression.new(equipment.required)
 	if not progress.restore_state(input.progression): return {}
 	var paragon = Paragon.new(progress)
@@ -35,4 +45,6 @@ static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expe
 	if not workshop.enable(inv,equipment,run_id) or not workshop.restore_state(input.workshop): return {}
 	workshop.difficulty = int(difficulty)
 	if workshop.preview(inv.character_class,progress.snapshot(),{},paragon.snapshot()).is_empty(): return {}
-	return {"progression":progress,"paragon":paragon,"inventory":inv,"workshop":workshop,"difficulty":int(difficulty)}
+	var passive = Passive.new()
+	if not passive.configure(input.cls,progress,input.get("passiveAtlas","")): return {}
+	return {"passive":passive,"progression":progress,"paragon":paragon,"inventory":inv,"workshop":workshop,"difficulty":int(difficulty)}

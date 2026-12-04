@@ -4,6 +4,12 @@ En esta rama ya está todo montado. Abrí project.godot en Godot y actualizá co
 
 ---
 
+# GODOT-007D — Atlas de Disciplinas
+
+L abre el Atlas gráfico (120 nodos, 7 raíces, 9 disciplinas), seleccioná nodo para cotizar ruta/asignar/reembolsar; puntos por nivel actual, planificación y maestrías. Sin efectos de combate ni joyas pasivas aún. Guardados v1 migran a v2 al próximo checkpoint, conservando slot anterior. No retroceder a versiones antiguas. [Informe](docs/GODOT-007D.md). Nuevas dependencias: scripts/passives/ de C, scripts/integration/passive_authority.gd, scripts/ui/passive_{graph_view,panel}.gd y UID. Actualizar con Pull en play/godot.
+
+---
+
 # GODOT-011C — Mundo de Edran
 
 Refugio: E junto al arco Camino al mundo (W del minimapa), elegí acto y confirmá. G mapa gráfico. Cinco actos con 35 zonas procedurales; niveles mínimos técnicos 1/15/29/43/57. Las entradas físicas conectan zonas, conservan personaje y derrotas dentro de una expedición. Regresar a Refugio finaliza expedición; R tras derrota. Los nuevos mapas tienen geometría y enemigos provisionales, no historia de campaña ni interiores aún. [GODOT-011C](docs/GODOT-011C.md). Se incluyen region_core de B, adapter region_scene_bridge.gd y scripts/world/region_{view,minimap,panel,atlas_map}.gd más UID. Actualizar play/godot con Pull.
