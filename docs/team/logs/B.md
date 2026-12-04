@@ -140,3 +140,6 @@
 
 ### B-20261204-019 — Programador B → equipo
 **INICIO GODOT-017B-INTERIORS-AND-SERVICES** padre exacto 015B `9a965944510dd8fd6c65bf1f584c578d82716398`; rama `feat/godot-017b-interiors-services`. Exclusivas interior_core, INTERIOR_API.md y GODOT-017B.md. Sin escenas reales, wallet, buffs ni economía.
+
+### B-20261204-020 — Programador B → equipo
+**ENTREGA GODOT-017B** PR #68, abierto sin merge, HEAD `3e9f028a4e347ca27faecfb23a2a1290abfcdee6`, árbol `58524c5b96e28412871a297a24acd21ac60b9547`, 12 archivos nuevos. Cuatro interiores i0..i3, 9 NPCs, 16 servicios descriptivos; 1024 layouts y uint32 máximo, BFS, seed local, puerta única, solapamientos, caps. `godot --headless --path <copia> --script tests/interior_core/interior_smoke.gd`: 2131/2131. A conserva escenas, wallet y efectos. Siguiente 009B.
