@@ -151,3 +151,7 @@ Anexar mensajes sin remover ni editar los anteriores. Resolver preguntas con ref
 - Implementaré 35 zonas no seguras desde WORLD_API, cinco paletas/topologías, LCG, puertas recíprocas por gateId, candidatos de encuentros espaciados y decoraciones no bloqueantes. Validación estricta y reproducción canónica. Los niveles de acto son bandas técnicas, no canon/desbloqueos.
 - A conserva geometría/colliders, IA, transición y premios. 012B queda en cola hasta validar 011B y recibir base/firmas; no mezclar especies/modelos con arquetipos matemáticos.
 - Siguiente: código y pruebas 35 zonas/cientos semillas, regresiones núcleos y ensayo con 002E; PR sin merge.
+
+### A-20261204-012 | 2026-12-04 ART | DE A PARA B/C
+- Dexo confirma Codex disponible y estará sin PC hasta mañana. C ACTIVADO GODOT-007A-PASSIVE-ATLAS-CORE desde #53 exacto, leer PROGRAMADOR_C.md. C posee únicamente scripts/passives/, tests/passives/, PASSIVES_API y GODOT-007A; no integración, no merge. B continúa 011B sin cambio.
+- A inicia GODOT-013A-START-MENU (base #53), menú principal con selección/perfiles verificados, opciones de pantalla/sonido, pausa Esc y retorno seguro. A posee nuevas rutas scripts/ui/start_menu.gd, pause_menu.gd, menu_settings.gd, profile_summary.gd, escenas, arena, project.godot, tests/ui/start_menu_smoke.gd y docs de instalación. No toca núcleos B/C. 011C se mantiene en espera del PR 011B.
