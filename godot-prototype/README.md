@@ -1,3 +1,9 @@
+# GODOT-011C — Mundo de Edran
+
+Refugio: E junto al arco Camino al mundo (W del minimapa), elegí acto y confirmá. G mapa gráfico. Cinco actos con 35 zonas procedurales; niveles mínimos técnicos 1/15/29/43/57. Las entradas físicas conectan zonas, conservan personaje y derrotas dentro de una expedición. Regresar a Refugio finaliza expedición; R tras derrota. Los nuevos mapas tienen geometría y enemigos provisionales, no historia de campaña ni interiores aún. [GODOT-011C](docs/GODOT-011C.md). Se incluyen region_core de B, adapter region_scene_bridge.gd y scripts/world/region_{view,minimap,panel,atlas_map}.gd más UID. Actualizar play/godot con Pull.
+
+---
+
 # GODOT-013A — Menú principal y pausa
 
 F5 ahora abre el menú de personajes; elegir clase y Comenzar/Continuar aventura. Perfil validado por clase, opciones de volumen y pantalla, guía de controles. Dentro del juego Esc abre pausa (o cierra el menú actual); regreso al menú principal con confirmación y guardado cuando habilitado. No cambia archivos de personaje. `--direct` salta el menú inicial; `--demo` y `--training` conservan acceso directo de pruebas. Nuevos archivos `scenes/start_menu.tscn`, `scripts/ui/{start_menu,pause_menu,profile_summary,menu_settings}.gd` y .uid. Ver [GODOT-013A](docs/GODOT-013A.md).
