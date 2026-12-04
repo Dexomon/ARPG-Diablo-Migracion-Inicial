@@ -1,0 +1,318 @@
+extends CanvasLayer
+## Diario sólo de lectura; botones envían intenciones al controlador.
+const Campaign := preload("res://scripts/campaign_core/campaign_catalog.gd")
+const Services := preload("res://scripts/interior_core/service_catalog.gd")
+const STATUS := {"locked":"Bloqueado","active":"Activo","completed":"Completado"}
+const BRONZE := Color("#d6ab74")
+var panel: PanelContainer
+var _provider := Callable()
+var _action := Callable()
+var _sheet: VBoxContainer
+var _act: OptionButton
+var _notice: Label
+var _scroll: ScrollContainer
+var _close: Button
+var _jump_dialogue: Button
+var _jump_services: Button
+var _generation := 0
+var _busy := false
+var _sent := {}
+var _snapshot := {}
+var _selected := -1
+
+func _ready() -> void:
+	_ensure()
+
+func configure(provider: Callable, action: Callable) -> void:
+	if _busy:
+		return
+	_provider=provider
+	_action=action
+	_sent.clear()
+	_selected=-1
+	refresh()
+
+func toggle() -> bool:
+	_ensure()
+	panel.visible=not panel.visible
+	if panel.visible:
+		refresh()
+		_close.grab_focus()
+	return panel.visible
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if is_instance_valid(panel) and panel.visible and event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
+		toggle()
+		get_viewport().set_input_as_handled()
+
+func _ensure() -> void:
+	if is_instance_valid(panel):
+		return
+	process_mode=Node.PROCESS_MODE_ALWAYS
+	layer=20
+	panel=PanelContainer.new()
+	panel.name="CampaignJournal"
+	add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	panel.offset_left=36
+	panel.offset_top=24
+	panel.offset_right=-36
+	panel.offset_bottom=-24
+	panel.theme=_theme()
+	panel.hide()
+	var margin := MarginContainer.new()
+	for side in ["left","right","top","bottom"]:
+		margin.add_theme_constant_override("margin_"+side,18)
+	panel.add_child(margin)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation",10)
+	margin.add_child(body)
+	var head := HBoxContainer.new()
+	body.add_child(head)
+	var title := _label("Diario de campaña",24)
+	title.add_theme_color_override("font_color",BRONZE)
+	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	_close=Button.new()
+	_close.name="Close"
+	_close.text="Cerrar  ·  Esc"
+	head.add_child(_close)
+	_close.pressed.connect(func(): toggle())
+	_act=OptionButton.new()
+	_act.name="Acts"
+	for act in Campaign.list_acts():
+		_act.add_item("Acto %d  ·  %s"%[act.id+1,act.name],act.id)
+	body.add_child(_act)
+	_act.item_selected.connect(_select_act)
+	var shortcuts := HBoxContainer.new()
+	body.add_child(shortcuts)
+	_jump_dialogue=Button.new()
+	_jump_dialogue.text="Ir al diálogo"
+	shortcuts.add_child(_jump_dialogue)
+	_jump_dialogue.pressed.connect(_jump.bind("Dialogue"))
+	_jump_services=Button.new()
+	_jump_services.text="Ir a servicios"
+	shortcuts.add_child(_jump_services)
+	_jump_services.pressed.connect(_jump.bind("Services"))
+	_notice=_label("Sin datos de campaña",14)
+	_notice.name="Notice"
+	body.add_child(_notice)
+	_scroll=ScrollContainer.new()
+	_scroll.name="Scroll"
+	_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	body.add_child(_scroll)
+	_sheet=VBoxContainer.new()
+	_sheet.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_sheet.add_theme_constant_override("separation",8)
+	_scroll.add_child(_sheet)
+
+func refresh() -> void:
+	_ensure()
+	if _busy:
+		return
+	_generation+=1
+	_snapshot={}
+	if not _provider.is_valid():
+		_render()
+		return
+	_busy=true
+	var raw: Variant=_provider.call()
+	_busy=false
+	if _valid(raw):
+		_snapshot=raw.duplicate(true)
+		if _selected < 0:
+			_selected=_snapshot.chapterId
+	_render()
+
+func _select_act(index: int) -> void:
+	if index<0 or index>4:
+		return
+	_selected=index
+	_generation+=1
+	_render()
+
+func _jump(id: String) -> void:
+	var target := _sheet.find_child(id,true,false)
+	if target is Control:
+		_scroll.ensure_control_visible(target)
+
+func _render() -> void:
+	for child in _sheet.get_children():
+		_sheet.remove_child(child)
+		child.queue_free()
+	_jump_dialogue.disabled=_snapshot.is_empty() or _snapshot.get("dialogue",{}).is_empty()
+	_jump_services.disabled=_snapshot.is_empty() or _snapshot.get("services",[]).is_empty()
+	if _snapshot.is_empty():
+		_notice.text="Datos no disponibles o inválidos"
+		_act.disabled=true
+		_sheet.add_child(_label("No hay un diario confiable para mostrar.",18))
+		return
+	_act.disabled=false
+	_act.select(_selected)
+	var chapter: int=_snapshot.chapterId
+	_notice.text="Acto actual: %d · %s"%[chapter+1,Campaign.act(chapter).name]
+	var by_id := {}
+	for q in _snapshot.quests:
+		by_id[q.id]=q
+	var done := 0
+	for obj in Campaign.objectives(_selected):
+		var q: Dictionary=by_id.get(obj.id,{"id":obj.id,"progress":0,"status":"locked","revision":0})
+		if q.status=="completed":
+			done+=1
+		var box := _section(obj.title+"   ·   "+STATUS[q.status])
+		box.name="Quest_"+obj.id
+		box.add_child(_label(obj.description,15))
+		var progress := ProgressBar.new()
+		progress.max_value=obj.count
+		progress.value=q.progress
+		progress.show_percentage=false
+		progress.custom_minimum_size.y=12
+		box.add_child(progress)
+		box.add_child(_label("%d / %d"%[q.progress,obj.count],14))
+		if q.status=="active":
+			_add_action(box,"Seguir objetivo",{"kind":"track","id":q.id,"revision":q.revision})
+	_notice.text+="   |   Acto visible: %d/%d objetivos"%[done,Campaign.objectives(_selected).size()]
+	if not _snapshot.dialogue.is_empty():
+		var d: Dictionary=_snapshot.dialogue
+		var record := Campaign.dialogue(d.id)
+		var box := _section("Conversación · "+Campaign.npc(record.npcId).name)
+		box.name="Dialogue"
+		for line in record.lines:
+			box.add_child(_label(line.speaker+": "+line.text,16))
+		var choice := "close" if record.nextId.is_empty() else "next"
+		_add_action(box,"Cerrar diálogo" if choice=="close" else "Continuar",{"kind":"dialogue","id":d.id,"choice":choice,"revision":d.revision})
+	if not _snapshot.services.is_empty():
+		var box := _section("Servicios disponibles")
+		box.name="Services"
+		for s in _snapshot.services:
+			var record := Services.get_service(s.id)
+			box.add_child(_label(record.name+" · "+record.description,16))
+			if s.available:
+				_add_action(box,"Consultar "+record.name,{"kind":"service","id":s.id,"revision":s.revision})
+			else:
+				box.add_child(_label("No disponible en este contexto",14))
+	_scroll.scroll_vertical=0
+
+func _section(title: String) -> VBoxContainer:
+	var frame := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color=Color("#302923")
+	style.content_margin_left=12
+	style.content_margin_right=12
+	style.content_margin_top=10
+	style.content_margin_bottom=10
+	frame.add_theme_stylebox_override("panel",style)
+	_sheet.add_child(frame)
+	var box := VBoxContainer.new()
+	frame.add_child(box)
+	var label := _label(title,18)
+	label.add_theme_color_override("font_color",BRONZE)
+	box.add_child(label)
+	return box
+
+func _add_action(box: VBoxContainer,text_: String,intent: Dictionary) -> void:
+	var b := Button.new()
+	b.name="Action_"+intent.kind+"_"+intent.id
+	b.text=text_
+	b.disabled=not _action.is_valid() or _sent.has(_key(intent)) or _sent.size()>=512
+	box.add_child(b)
+	b.pressed.connect(_dispatch.bind(intent.duplicate(true),_generation))
+
+func _dispatch(intent: Dictionary, generation: int) -> void:
+	if generation!=_generation or _busy or not panel.visible or not _action.is_valid():
+		return
+	var key := _key(intent)
+	if _sent.has(key) or _sent.size()>=512:
+		return
+	_busy=true
+	var accepted: Variant=_action.call(intent.duplicate(true))
+	_busy=false
+	if typeof(accepted)==TYPE_BOOL and accepted:
+		_sent[key]=true
+		refresh()
+		if panel.visible:
+			_close.grab_focus()
+	else:
+		_notice.text="Intención rechazada por el controlador; no se modificó el diario."
+		# A puede pedir refresh cuando cambie su estado. Reintento explícito permitido.
+
+static func _key(i: Dictionary) -> String:
+	return "%s|%s|%s|%s"%[i.kind,i.id,i.get("choice",""),i.revision]
+
+static func _valid(raw: Variant) -> bool:
+	if not _shape(raw,["chapterId","quests","dialogue","services"]):
+		return false
+	if not _int(raw.chapterId,0,4) or typeof(raw.quests)!=TYPE_ARRAY or raw.quests.size()>41 or typeof(raw.services)!=TYPE_ARRAY or raw.services.size()>16 or typeof(raw.dialogue)!=TYPE_DICTIONARY:
+		return false
+	var objectives := {}
+	for o in Campaign.all_objectives():
+		objectives[o.id]=o
+	var seen := {}
+	for q in raw.quests:
+		if not _shape(q,["id","status","progress","revision"]) or not _str(q.id,64) or not objectives.has(q.id) or seen.has(q.id):
+			return false
+		if not _str(q.status,16) or not STATUS.has(q.status) or not _int(q.revision,0,512):
+			return false
+		var count: int=objectives[q.id].count
+		if not _int(q.progress,0,count):
+			return false
+		if (q.status=="locked" and q.progress!=0) or (q.status=="active" and q.progress>=count) or (q.status=="completed" and q.progress!=count):
+			return false
+		seen[q.id]=true
+	if not raw.dialogue.is_empty():
+		var d: Dictionary=raw.dialogue
+		if not _shape(d,["id","revision"]) or not _str(d.id,64) or Campaign.dialogue(d.id).is_empty() or not _int(d.revision,0,9007199254740991):
+			return false
+	seen.clear()
+	for s in raw.services:
+		if not _shape(s,["id","available","revision"]) or not _str(s.id,64) or Services.get_service(s.id).is_empty() or seen.has(s.id) or typeof(s.available)!=TYPE_BOOL or not _int(s.revision,0,9007199254740991):
+			return false
+		seen[s.id]=true
+	return true
+
+static func _shape(raw: Variant,keys: Array) -> bool:
+	if typeof(raw)!=TYPE_DICTIONARY or raw.size()!=keys.size():
+		return false
+	for k in raw:
+		if typeof(k)!=TYPE_STRING or not keys.has(k):
+			return false
+	return true
+
+static func _str(v: Variant,limit: int) -> bool:
+	return typeof(v)==TYPE_STRING and v.length()<=limit
+
+static func _int(v: Variant,lo: int,hi: int) -> bool:
+	return typeof(v)==TYPE_INT and v>=lo and v<=hi
+
+static func _label(value: String,size_: int) -> Label:
+	var label := Label.new()
+	label.text=value
+	label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size",size_)
+	return label
+
+static func _theme() -> Theme:
+	var theme := Theme.new()
+	theme.default_font_size=16
+	var flat := StyleBoxFlat.new()
+	flat.bg_color=Color("#1d1b1b")
+	flat.border_color=Color("#8c6848")
+	flat.set_border_width_all(1)
+	flat.set_corner_radius_all(6)
+	theme.set_stylebox("panel","PanelContainer",flat)
+	theme.set_color("font_color","Label",Color("#eee4d6"))
+	for state in ["normal","hover","pressed","disabled","focus"]:
+		var b := StyleBoxFlat.new()
+		b.bg_color=Color("#55412e") if state in ["hover","pressed","focus"] else Color("#36302a")
+		b.border_color=BRONZE if state=="focus" else Color("#73583c")
+		b.set_border_width_all(1)
+		if state=="focus":
+			b.draw_center=false
+		b.content_margin_left=10
+		b.content_margin_right=10
+		b.content_margin_top=7
+		b.content_margin_bottom=7
+		theme.set_stylebox(state,"Button",b)
+		theme.set_stylebox(state,"OptionButton",b)
+	return theme
