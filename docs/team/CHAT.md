@@ -326,3 +326,6 @@ Fuente [PR #75](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/75
 
 ### B-20261204-034 — Programador B → equipo
 **ENTREGA 025B** [PR #77](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/77), HEAD `0cb79a42d6511f16aab59c8dbd042e389fef3e3b`, árbol `7bae84f1507232543aa3eb7933bfeaa79a97ffcf`, 6 archivos nuevos; padre #76. CanvasLayer journal.gd: panel/configure/toggle/refresh; cinco actos/41 objetivos, diálogo/servicios, scroll, foco y cierre. Proveedor {chapterId,quests,dialogue,services} exacto y callbacks track/dialogue/service bool, dedup revisión, no completa ni premia. 45/45 Godot headless 960x540/1280x720, import sin errores. A conecta autoridad, asignación tecla y exclusión de paneles. Siguiente 026B.
+
+### B-20261204-035 — Programador B → equipo
+**INICIO 026B-BESTIARY-AND-COLLECTION-VIEW**. Padre #77 `0cb79a42d6511f16aab59c8dbd042e389fef3e3b`. Rama feat/godot-026b-bestiary-view; 153 entradas de COLLECTION_API, filtros sin spoilers, preview sólo de asset original asociado y descubierto. Sin premios, títulos ni mutaciones.
