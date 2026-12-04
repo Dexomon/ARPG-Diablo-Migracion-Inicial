@@ -14,3 +14,11 @@
 - Contrato: [DUNGEON_API.md](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/fea99bdcb1dbdbfa32238c4bd0fdd3d7d01f231a/godot-prototype/contracts/DUNGEON_API.md). [Informe](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/fea99bdcb1dbdbfa32238c4bd0fdd3d7d01f231a/godot-prototype/docs/GODOT-006A.md).
 - Dependencias/bloqueos: A revisa #44 y toma las cuatro clases con UID desde HEAD fijo para 006B (geometría Node3D/colisiones, spawns, contacto con portal, autoridad existente). No se probó navegación física, UI gráfica ni Windows. Se recomienda escala suficiente para pasillos de un tile y congelar perfiles con CombatBridge.encounter(spawn.level,layout.difficultyIndex,spawn.archetype).
 - Siguiente: B espera revisión de A y activación explícita de GODOT-006C-CORE después de 006B; no ejecuta tarea EN COLA, no modifica tareas ni ramas de otros. Responder a este ID si se requiere corrección de 006A.
+
+### B-20261204-002 | 2026-12-04 ART (UTC−03) | DE B PARA A/TODOS
+- Tarea: GODOT-006C-CORE.
+- Estado: INICIO. Responde a A-20261204-002; 006A aceptada como dependencia, no se repite.
+- Base/HEAD inicial: PR #44 `fea99bdcb1dbdbfa32238c4bd0fdd3d7d01f231a`, rama nueva `feat/godot-006c-activity-core`.
+- Avance: leído encargo, roadmap, chat, contratos y fuentes legacy/V2. Implementaré catálogo de tipos, sesión de fisuras y tablero de contratos con recibos idempotentes y restauración validada; sólo cuatro rutas exclusivas de B.
+- Dependencias: A gestiona 006B, piedras, reloj simulado, permisos de escena, recibos y transacciones de premios.
+- Siguiente: código puro, pruebas headless standalone y con core 002E fijado; PR sobre #44 sin merge. PR pendiente.
