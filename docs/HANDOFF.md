@@ -1,5 +1,10 @@
 # Entrega entre agentes
 
+## GODOT-011A — Refugio inicial, equipo y menús
+
+Rama feat/godot-011a-refuge-equipment, integra A #51 y B #52. 28/28 nuevas verificaciones, 570/570 regresiones integradas, 657/657 demo. [Informe](../godot-prototype/docs/GODOT-011A.md). Siguiente 011B (regiones de 5 actos) por B, 012B criaturas en cola, A integra las escenas posteriormente. Mantener main intacto.
+
+
 ## Entrega 010A
 
 Rama feat/godot-010a-combat-ui desde QA #50 01a9256. Pausa real por modal, combate no interrumpido al daño no letal, HUD compacto y cuadrícula de inventario. Pruebas y límites: [GODOT-010A](../godot-prototype/docs/GODOT-010A.md). 010B de B conserva rutas exclusivas; 006D en cola. No merge a main.

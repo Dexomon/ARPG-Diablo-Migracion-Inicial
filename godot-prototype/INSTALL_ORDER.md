@@ -1,3 +1,11 @@
+# GODOT-011A — Refugio inicial y comparación de equipo
+
+Inicio en refugio seguro con minimapa, puertas físicas y servicios; E interactúa, H vuelve desde el entrenamiento. I compara DPS básico, vida, resistencia y armadura (antes/después, +++/---/=); T/C/P/N/M mejorados por B. Todos los menús modales pausan. Cripta Nv. 1, Ruinas Nv. 10, Cavernas Nv. 20. Los cinco actos del catálogo siguen pendientes de integración física. [Informe](docs/GODOT-011A.md).
+
+Instalar por ensamblador o actualizar play/godot con Fetch/Pull. Nuevas rutas: `scenes/refuge_start.tscn`, `scripts/world/refuge_view.gd`, `refuge_map.gd`, `scripts/ui/item_symbols.gd`, `secondary_menu_style.gd`, y sus .uid; conservar arena y dependencias del orden acumulado.
+
+---
+
 # Actualización GODOT-010A — interfaz y combate
 
 En esta entrega **I/T/P/C/N/M** pausan la simulación real mientras el menú está abierto; Escape cierra. F1 muestra detalles del personaje y controles de guardado. Los ataques ya no se cancelan al recibir daño no letal; los números sobre actores indican HP aplicado (Fallo si no hay impacto). Inventario de casillas y equipo separados. [Informe de cambios y pruebas](docs/GODOT-010A.md). Los menús secundarios serán actualizados por B; los párrafos previos sobre ausencia de pausa quedan históricos.

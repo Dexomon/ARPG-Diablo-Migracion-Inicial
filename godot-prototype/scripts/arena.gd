@@ -72,6 +72,14 @@ const DungeonView = preload("res://scripts/world/dungeon_view.gd")
 const DungeonPortal = preload("res://scripts/world/dungeon_portal.gd")
 const DungeonPanel = preload("res://scripts/world/dungeon_panel.gd")
 const DungeonMap = preload("res://scripts/world/dungeon_minimap.gd")
+const RefugeView = preload("res://scripts/world/refuge_view.gd")
+const RefugeMap = preload("res://scripts/world/refuge_map.gd")
+@export var start_in_refuge := false
+var in_refuge := false
+var _return_refuge := false
+var _refuge_pending := false
+var refuge_view
+var refuge_map
 var _zone: Node3D
 var dungeon_run
 var dungeon_view
@@ -181,6 +189,7 @@ func _ready() -> void:
 	_update_camera(1.0)
 	add_child(hud)
 	inventory_panel.inventory = inventory
+	inventory_panel.compare_provider = _compare_item
 	add_child(inventory_panel)
 	if workshop.ready():
 		workshop_panel = WorkshopPanel.new()
@@ -222,11 +231,77 @@ func _ready() -> void:
 	for window in _menu_windows():
 		window.process_mode = Node.PROCESS_MODE_ALWAYS
 		window.panel.visibility_changed.connect(_sync_menu_pause)
-	_build_arena_world()
+	if calibrated:
+		refuge_map = RefugeMap.new()
+		refuge_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hud.add_child(refuge_map)
+		refuge_map.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		refuge_map.offset_left = -208
+		refuge_map.offset_top = -208
+		refuge_map.offset_right = -8
+		refuge_map.offset_bottom = -8
+		refuge_map.hide()
+	if calibrated and start_in_refuge:
+		_build_refuge()
+		_snap_camera()
+	else:
+		_build_arena_world()
 	_refresh_hud()
-	hud.set_quest(journal.description("arena_training"))
+	hud.set_quest("Refugio · explorá y acercate a una entrada." if in_refuge else journal.description("arena_training"))
+
+func _build_refuge() -> void:
+	in_refuge = true
+	_return_refuge = false
+	_refuge_pending = false
+	remaining = 0
+	refuge_view = RefugeView.new()
+	refuge_view.configure(inventory.level)
+	_zone = refuge_view
+	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(_zone)
+	player.reset_expedition(RefugeView.SPAWN)
+	refuge_map.show()
+	refuge_map.update_marker(player.global_position,inventory.level)
+	hud.notice.text = "Refugio · acercate a una entrada y presioná E."
+
+func _open_training() -> bool:
+	if not in_refuge or _transitioning or player.inventory_open: return false
+	if _save_allowed and not save_character(): return false
+	_transitioning = true
+	_dispose_world()
+	_fresh_run("arena")
+	difficulty = next_difficulty
+	workshop.difficulty = difficulty
+	journal = Journal.new()
+	journal.start("arena_training")
+	player.reset_expedition(Vector3(0,.1,4))
+	_build_arena_world()
+	hud.notice.text = "Campo de entrenamiento · H para volver al Refugio."
+	_snap_camera()
+	_transitioning = false
+	return true
+
+func _go_refuge() -> bool:
+	if not calibrated or dungeon_run != null or in_refuge or _transitioning or player.inventory_open: return false
+	# Explicit two-step exit if leaving an active training field.
+	if not _refuge_pending and player.health.alive() and (remaining > 0 or get_tree().get_nodes_in_group("interactables").any(func(n): return n is Pickup and n.available())):
+		_refuge_pending = true
+		hud.notice.text = "H otra vez: volver al Refugio, dejar botín sin recoger."
+		return false
+	if _save_allowed and not save_character(): return false
+	_transitioning = true
+	_dispose_world()
+	_fresh_run("refuge")
+	_build_refuge()
+	_snap_camera()
+	_transitioning = false
+	return true
 
 func _build_arena_world() -> void:
+	in_refuge = false
+	_refuge_pending = false
+	refuge_view = null
+	if refuge_map != null: refuge_map.hide()
 	_zone = Node3D.new()
 	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_zone.name = "ArenaWorld"
@@ -336,6 +411,10 @@ func start_dungeon(activity_id: String, seed: int = -1) -> bool:
 		view.free()
 		return false
 	_transitioning = true
+	_return_refuge = in_refuge
+	in_refuge = false
+	refuge_view = null
+	if refuge_map != null: refuge_map.hide()
 	_close_panels()
 	_dispose_world()
 	_run_id = run_id
@@ -399,7 +478,10 @@ func _return_to_arena() -> void:
 	journal = Journal.new()
 	journal.start("arena_training")
 	player.reset_expedition(Vector3(0,.1,4))
-	_build_arena_world()
+	if _return_refuge:
+		_build_refuge()
+	else:
+		_build_arena_world()
 	_snap_camera()
 	hud.notice.text = _last_activity
 	_transitioning = false
@@ -509,6 +591,25 @@ func _chest_payload() -> Dictionary:
 	return reward_issuer.issue("chest:arena_cache", "alijo", inventory.level if calibrated else 1, inventory.character_class, inventory.level,difficulty)
 
 # Live flags are derived from committed gameplay, not UI. Area is per cast.
+# Comparison uses neutral conditions for both full loadouts; never changes live stats.
+func _compare_item(id: String) -> Dictionary:
+	if not calibrated or not workshop.ready() or not battle.ready():
+		return {"available":false,"reason":"Comparación real disponible en combate calibrado."}
+	var state: Dictionary = player.progression.snapshot()
+	var allocation: Dictionary = paragon.snapshot()
+	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation)
+	var next: Dictionary = workshop.preview_replacement(id,inventory.character_class,state,{},allocation)
+	if old.is_empty() or next.is_empty():
+		return {"available":false,"reason":"No equipable: clase, nivel o combinación de gemas/equipo."}
+	var old_attack: Dictionary = battle.attack_profile(old.effective)
+	var next_attack: Dictionary = battle.attack_profile(next.effective)
+	if old_attack.is_empty() or next_attack.is_empty(): return {"available":false,"reason":"No se pudo calcular el perfil."}
+	return {"available":true,"metrics":[
+		{"name":"DPS básico","old":old_attack.dps,"new":next_attack.dps},
+		{"name":"Vida máxima","old":old.effective.health,"new":next.effective.health},
+		{"name":"Resistencia","old":old.effective.resistance,"new":next.effective.resistance},
+		{"name":"Armadura","old":old.effective.armor,"new":next.effective.armor}]}
+
 func _combat_snapshot(extra: Dictionary = {}) -> Dictionary:
 	if not workshop.ready(): return {}
 	var flags := extra.duplicate()
@@ -546,7 +647,22 @@ func _update_camera(delta: float) -> void:
 	camera.global_position = camera.global_position.lerp(desired, minf(delta * 7, 1))
 
 func _interact() -> bool:
-	if not player.health.alive():
+	if not player.health.alive() or player.inventory_open:
+		return false
+	if in_refuge:
+		var id: String = refuge_view.nearby(player)
+		if id == "training": return _open_training()
+		if id == "smith" and workshop_panel != null:
+			_toggle_menu(workshop_panel)
+			return true
+		if id == "cube" and cube_panel != null:
+			_toggle_menu(cube_panel)
+			return true
+		if id in ["crypt","ruins","caverns"]:
+			if not start_dungeon(id):
+				hud.notice.text = "Entrada bloqueada: nivel insuficiente o guardado no válido."
+				return false
+			return true
 		return false
 	var nearest: Node3D = null
 	var distance := 2.0
@@ -606,7 +722,13 @@ func _process(delta: float) -> void:
 		elif Input.is_action_just_pressed("load_character") and _save_allowed and not _save_blocked and not profile_store.candidates().is_empty():
 			get_tree().reload_current_scene()
 			return
+	if calibrated and Input.is_action_just_pressed("refuge"):
+		_go_refuge()
+		return
 	if Input.is_action_just_pressed("restart"):
+		if in_refuge:
+			hud.notice.text = "Entrá al campo de entrenamiento o a una mazmorra."
+			return
 		if dungeon_run != null:
 			if not player.health.alive():
 				if not abandon_dungeon(): checkpoint_status = "No se pudo guardar; F6 para comprobar el checkpoint."
@@ -628,6 +750,9 @@ func _process(delta: float) -> void:
 			dungeon_layout.spawns.size()-remaining,dungeon_layout.spawns.size(),
 			"Salida abierta (E)" if dungeon_run.can_exit() else "Salida sellada"])
 		if dungeon_run.can_exit() and player.health.alive(): hud.notice.text = "Recogé tu botín y alcanzá la salida verde."
+	elif in_refuge:
+		refuge_map.update_marker(player.global_position,inventory.level)
+		hud.set_quest("REFUGIO · C: Cripta, R: Ruinas, V: Cavernas en el mapa. Acercate y usá E.")
 	else:
 		hud.set_quest(journal.description("arena_training"))
 
@@ -635,7 +760,7 @@ func _refresh_hud() -> void:
 	var wallet: int = -1
 	if calibrated and workshop.ready():
 		wallet = workshop.wallet_gold()
-	hud.refresh(player,session,remaining,inventory.mode(),wallet)
+	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge)
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
 N personajes · M expediciones · P Paragon\nF6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
