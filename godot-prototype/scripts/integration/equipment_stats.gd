@@ -29,7 +29,7 @@ func ready() -> bool:
 
 # Validated original pieces only. No wrapping by gems/workshop yet.
 # Keep exactly one source for each base value and each affix.
-func evaluate(cls: String, state: Dictionary, equipment: Dictionary) -> Dictionary:
+func evaluate(cls: String, state: Dictionary, equipment: Dictionary, gem_sources: Array = []) -> Dictionary:
 	if not ready() or not state.get("level") is int:
 		return {}
 	var level: int = state.level
@@ -56,6 +56,14 @@ func evaluate(cls: String, state: Dictionary, equipment: Dictionary) -> Dictiona
 				mods.append({"id":"base-pieza/%s/%s" % [piece.id,stat],"category":"base-pieza","source":piece.id,"stat":stat,"value":base[stat]})
 		for affix in piece.affixes:
 			mods.append({"id":affix.id,"category":affix.category,"source":affix.source,"stat":affix.stat,"value":affix.value})
+	# Only the trusted GemBridge may supply verified gem sources. Recheck their
+	# boundary shape and ownership; the evaluator rejects duplicate source IDs.
+	for source in gem_sources:
+		if not source is Dictionary or not source.get("id") is String or not source.id.begins_with("gema/") or source.get("category") != "gema" or not ids.has(source.get("source")):
+			return {}
+		if source.get("stat") == "healPerProc":
+			return {}
+		mods.append(source.duplicate(true))
 	var result: Dictionary = _stats.evaluate(cls, state, mods, {}, aps)
 	if result.is_empty():
 		return {}

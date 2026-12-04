@@ -1,3 +1,5 @@
+> Histórico: Codex publicó #37. Para el encargo vigente, leer [CODEX_002D_NEXT.md](CODEX_002D_NEXT.md).
+
 # Mensaje complementario para Codex — no reinicia la tarea GODOT-002C
 
 Ya tenés asignada GODOT-002C (gemas, engarces, taller). No rehagas lo ya implementado. Dexo pidió contrato estricto para que podamos desarrollar y probar varios scripts sin pisarnos.

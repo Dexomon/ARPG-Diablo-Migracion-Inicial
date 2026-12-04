@@ -172,3 +172,5 @@ PAS-02 en revisión externa. Laboratorio aislado en `/atlas-lab/` sobre main `7e
 - **Alcance:** puente de API, recibos de sesión, piezas canónicas, drops/cofre, equipamiento, estadísticas de vista previa, inspección, contrato para gemas y ensamblador.
 - **Pruebas:** 38/38 combinadas (1.344 comparaciones de 28 builds con JS); 4/4 sin núcleo y regresiones demo. [Detalle y pendientes](../godot-prototype/docs/GODOT-002B-INTEGRATION.md).
 - **Próximo:** 004B combate real y contrato 002C, tras definir conversión de vida/daño y validar API de Codex; aceptación física y persistencia pendientes.
+
+Actualización #38: incorpora y prueba APIs publicadas #37 (Gemas); 15/15 puente de vista previa y 605 casos de paridad. Ensamblador incluye #31/#35/#37 y ambos oráculos. Codex siguiente 002D economía, especificación explícita de estado y parche de afijos; ChatGPT prepara autoridad de taller e integración de combate sin duplicar fuentes.

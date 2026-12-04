@@ -1,5 +1,5 @@
 # Contrato de integración compartido v1 · GODOT-002B/002C/004A
-Fecha 2026-12-04. Especificación de fronteras entre agentes, no de las variables internas de cada archivo. Git es la autoridad. Núcleo publicado #35 `cd0330d55d4757230e53c990bb5510072c55538e`, gameplay #36 `e3857399ef323aa9970a378e9e1e810af34e5dc4`. Las firmas de Loot/Balance publicadas se mantienen. La interfaz de gemas que sigue es una **propuesta contractual para confirmar con Codex**, no código ya existente. Si Codex ya desarrolló otra firma, conservarla y añadir una fachada compatible o documentar una discrepancia; no renombrar a ciegas.
+Fecha 2026-12-04. Especificación de fronteras entre agentes, no de las variables internas de cada archivo. Git es la autoridad. Núcleo publicado #35 `cd0330d55d4757230e53c990bb5510072c55538e`, gameplay #36 `e3857399ef323aa9970a378e9e1e810af34e5dc4`. Las firmas de Loot/Balance publicadas se mantienen. La API de Gemas se confirmó mediante PR #37 `6aea1b3b7cba9883e75a3086ad030ead64350f79` y el puente de ChatGPT. La próxima interfaz de economía está propuesta en [CODEX_002D_NEXT.md](CODEX_002D_NEXT.md); no se declara implementada.
 
 ## 1. Propiedad y dependencias
 
@@ -89,23 +89,24 @@ Pieza canónica (no renombrar camelCase):
 
 `equipment_stats.gd`: `enable(loot_bridge)->bool`, `ready()->bool`, `required(phase:String,index:int)->float`, `evaluate(cls:String,state:Dictionary,equipment:Dictionary)->Dictionary`. Salida: mode="balance_equipped", raw:Dictionary stat→float, effective:Dictionary stat→float, equipmentCount:int, contributions:Array de {id:String,category:String,source:String,stat:String,value:float}. Base de cada pieza vía `balance/power.gd.base_stats(slot:String,ilvl:Variant,aps:float)`, arma calibrada y cuatro bases de armadura; afijos se agregan exactamente una vez. Evaluador `balance/character.gd.evaluate(cls:String,level:Variant,modifiers:Array,paragon:Dictionary,base_aps:float)->Dictionary` devuelve raw/effective; no duplicar estadísticas de entrada. Estado de salud/daño real sigue separado.
 
-## 5. Próximo contrato propuesto — gemas (GODOT-002C)
+## 5. API publicada — gemas (GODOT-002C, #37)
 
-Fachada estática propuesta `res://loot/gems_api.gd` (RefCounted). Los nombres de JS pueden mantenerse con wrappers para estas firmas; confirmar con Codex:
+Fachada estática `res://loot/gems_api.gd` (RefCounted por herencia), confirmada contra #37:
 
 ```gdscript
-gem(input: Dictionary) -> Dictionary
+gem(input: Variant) -> Dictionary
 gem_effect(input: Dictionary, slot: String, conditions: Dictionary = {}) -> Dictionary
 rank_cost(rank: Variant) -> int
 socketed_item(original: Dictionary) -> Dictionary
-verify_socketed(input: Dictionary) -> Dictionary
+verify_socketed(input: Variant) -> Dictionary
 socket_quote(input: Dictionary, method: String = "catalyst", catalyst: String = "universal") -> Dictionary
 workshop(input: Dictionary) -> Dictionary
 transact(state: Dictionary, command: Dictionary) -> Dictionary
-contributions(equipment: Array, cls: String, level: Variant, conditions: Dictionary = {}) -> Dictionary
+contributions(equipment: Array, character_class: String, level: Variant, conditions: Dictionary = {}) -> Dictionary
+gem_healing(max_health: float, heal_per_proc: float, procs_per_second: float, coefficient: float = 1.0) -> float
 ```
 
-rank_cost devuelve -1 si inválido. Los demás devuelven {} si inválido (un coste válido puede ser vacío dentro de resultado exitoso). Copias defensivas. No aceptar objetos demo ni modificar originales. `verify_socketed` devuelve envoltorio validado, no bool. `contributions` devuelve sólo aportes de gemas y efectos, NO vuelve a sumar bases de equipo; ChatGPT compone con `equipment_stats` cuando se apruebe la integración.
+rank_cost devuelve -1 y gem_healing devuelve NaN si inválido. Los demás devuelven {} si inválido (un coste válido puede ser vacío dentro de resultado exitoso). Copias defensivas. No aceptar objetos demo ni modificar originales. `verify_socketed` devuelve envoltorio validado, no bool. `contributions` devuelve sólo aportes de gemas y efectos, NO vuelve a sumar bases de equipo; ChatGPT compone con `equipment_stats` cuando se apruebe la integración.
 
 | Tipo | Campos exactos |
 |---|---|
@@ -118,7 +119,7 @@ rank_cost devuelve -1 si inválido. Los demás devuelven {} si inválido (un cos
 | Wallet | gold,dust,weapon,armor,jewelry,universal: todos int no negativos |
 | Workshop | items:Array[Socketed], loose:Array[Gem], wallet:Wallet, receipts:Array[String], rifts:Array[String] |
 | TransactionSuccess | state:Workshop, cost:Dictionary moneda→int |
-| ContributionOutput | contributions:Array[Dictionary {id,category,source,stat,value}], effects:Array[Dictionary {gemId,stat,value,active}], healPerProc:float, legendaryCount:int |
+| ContributionOutput | contributions:Array[Dictionary {id,category,source,stat,value}], effects:Array[Dictionary {gemId,stat,value,active}], permanent:Array, conditional:Array, healPerProc:float, legendaryCount:int |
 
 Cada comando contiene id:String y type:String. Añade:
 - add: itemId:String, method:String (catalyst/materials, default catalyst), catalyst:String (weapon/armor/jewelry/universal, default universal).
@@ -129,5 +130,8 @@ Cada comando contiene id:String y type:String. Añade:
 
 Gemas legendarias: una por pieza, origen nivel 70; hasta tres activas por personaje nivel 70 sin tipo repetido. Gemas ordinarias no consumen afijos. Aportes de gema: `id="gema/"+gem.id`, category="gema", source=original.id. Curación potencial `healPerProc` no entra en Balance. No entregar wallet ni premios a gameplay hasta tener un único registro de transacciones y comprobación de autoridad de fisuras. La economía posterior debe decidir juntos cómo versionar objetos mejorados, consumos/recibos y contribuciones: no tratar pieza mejorada como generación original.
 
-## 6. Pruebas y entrega
-Codex prueba módulos puros contra JS y no importa rutas de gameplay. ChatGPT prueba la frontera con el código publicado mediante ensamblado temporal; nunca copia los archivos privados a la rama de gameplay. Antigravity revisa arte, rendimiento y pruebas externas. Usar el manifiesto `INSTALL_MANIFEST.json` del ensamblador para identificar los commits exactos. Un contrato propuesto no equivale a una API ya disponible: no activar gemas o economía hasta que se prueben con el núcleo y se documenten firmas reales.
+## 6. Puente de gemas de ChatGPT (probado, no conectado al taller jugable)
+`scripts/integration/gem_bridge.gd` expone `enable(equipment_stats)->bool`, `ready()->bool`, `wrap_equipment(equipment:Dictionary)->Dictionary` (slot→Socketed), `evaluate(cls:String,state:Dictionary,wrapped:Dictionary,conditions:Dictionary={})->Dictionary`. La respuesta usa mode="balance_gems_preview", raw/effective, equipmentCount, contributions (bases+afijos+gemas), gemEffects, gemContributions, healPerProc, legendaryCount. La curación potencial queda separada. Ninguno muta inventario, wallet ni vida; el taller futuro será su autoridad. `EquipmentStats.evaluate` admite cuarto parámetro opcional `gem_sources:Array=[]`, sólo desde el puente validado, identifica source como ID de una pieza equipada y category="gema". No sumar permanent/conditional de nuevo: son subconjuntos de contributions.
+
+## 7. Pruebas y entrega
+Codex prueba módulos puros contra JS y no importa rutas de gameplay. ChatGPT prueba la frontera con el código publicado mediante ensamblado temporal; nunca copia los archivos privados a la rama de gameplay. Antigravity revisa arte, rendimiento y pruebas externas. Usar el manifiesto `INSTALL_MANIFEST.json` del ensamblador para identificar los commits exactos. La economía propuesta no es una API disponible. El núcleo y el puente de gemas se incluyen en el montaje, pero la escena aún no tiene taller ni modificadores de daño reales.
