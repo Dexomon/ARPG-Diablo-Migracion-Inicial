@@ -95,7 +95,7 @@ func _ready() -> void:
 	xp_bar = Style.bar(Color("#7fbc92"),Vector2(580,5))
 	xp_bar.step = 0.01
 	action.add_child(xp_bar)
-	var shortcuts := Style.label("I Inventario · T Taller · C Cubo · N Personajes · M Expedición · H Refugio · F1 Detalles",12,Style.MUTED)
+	var shortcuts := Style.label("I Inventario · T Taller · C Cubo · N Personajes · M Expedición · H Refugio · Esc Pausa · F1 Detalles",12,Style.MUTED)
 	shortcuts.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	action.add_child(shortcuts)
 	notice = Style.label("",15,Style.BRONZE)
