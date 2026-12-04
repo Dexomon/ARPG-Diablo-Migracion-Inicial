@@ -20,12 +20,16 @@ static func clear_path(actor: Node3D, target: Node3D) -> bool:
 	var query := PhysicsRayQueryParameters3D.create(start, finish, 1)
 	return actor.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
-static func hit_targets(actor: Node3D, forward: Vector3, candidates: Array, reach: float, damage: int) -> int:
+static func hit_targets(actor: Node3D, forward: Vector3, candidates: Array, reach: float, damage: int, resolver: Callable = Callable()) -> int:
 	var count := 0
+	var visited := {}
 	for candidate in candidates:
 		if not is_instance_valid(candidate) or candidate == actor or not candidate.health.alive():
 			continue
+		if visited.has(candidate.get_instance_id()): continue
+		visited[candidate.get_instance_id()] = true
 		if in_arc(actor.global_position, forward, candidate.global_position, reach, 65.0) and clear_path(actor, candidate):
-			if candidate.receive_hit(damage):
+			var applied: bool = resolver.call(candidate) if resolver.is_valid() else candidate.receive_hit(damage)
+			if applied:
 				count += 1
 	return count

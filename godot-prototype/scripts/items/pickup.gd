@@ -2,6 +2,7 @@ extends Node3D
 const Item = preload("res://scripts/items/item.gd")
 var payload: Dictionary = {}
 var collected: bool = false
+var display_name: String = ""
 
 func _ready() -> void:
 	var mesh := MeshInstance3D.new()
@@ -17,7 +18,7 @@ func _ready() -> void:
 	mesh.position.y = 0.35
 	add_child(mesh)
 	var caption := Label3D.new()
-	caption.text = Item.label(payload)
+	caption.text = display_name if not display_name.is_empty() else Item.label(payload)
 	caption.position.y = 0.9
 	caption.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	caption.font_size = 26
