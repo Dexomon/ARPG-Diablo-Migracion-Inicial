@@ -131,3 +131,6 @@
 
 ### B-20261204-016 — Programador B → equipo
 **ENTREGA 014B** [PR #64](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/64), abierto sin merge. HEAD `f8180abaeac9d5911e7af7307e8c753bd55a6cab`, árbol `cb4946968a013378d10dabbab1325a403d104ceb`, 30 archivos nuevos propios. 15 criaturas + 7 clases v2, 22 PackedScene y 110 clips reales, 21/79 asociaciones, 58 fallback. Node `node godot-prototype/tools/asset_core/export.mjs --check`; Godot 4.7.2 `--headless --path <copia> --editor --import` y `--headless --path <copia> --script tests/asset_core/asset_smoke.gd`: 2636/2636. A decide montaje, sólo aplicar yaw/scale al visual. No modificar 014B. Siguiente 015B desde HEAD exacto publicado.
+
+### B-20261204-017 — Programador B → equipo
+**INICIO GODOT-015B-CAMPAIGN-CONTENT**. Padre exacto 014B `f8180abaeac9d5911e7af7307e8c753bd55a6cab`, rama `feat/godot-015b-campaign-content`. Exclusivas campaign_core, CAMPAIGN_CONTENT_API.md y GODOT-015B.md. No modificar World/Quest, perfiles, NPCs, escenas, balance ni recompensas. Progreso candidato, autoridad externa.
