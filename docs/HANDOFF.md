@@ -1,5 +1,10 @@
 # Entrega entre agentes
 
+## GODOT-013A — Inicio, pausa y perfiles
+
+Rama feat/godot-013a-start-menu desde #53 (9d1aaf2), menú principal de 7 clases/perfiles verificados, opciones y guía de controles; Esc pausa y regreso seguro. 35/35 comprobaciones nuevas en Godot Linux. [Informe](../godot-prototype/docs/GODOT-013A.md). B 011B sigue generador de regiones; C 007A activo Atlas de disciplinas. No modificar núcleos ni main.
+
+
 ## GODOT-011A — Refugio inicial, equipo y menús
 
 Rama feat/godot-011a-refuge-equipment, integra A #51 y B #52. 28/28 nuevas verificaciones, 570/570 regresiones integradas, 657/657 demo. [Informe](../godot-prototype/docs/GODOT-011A.md). Siguiente 011B (regiones de 5 actos) por B, 012B criaturas en cola, A integra las escenas posteriormente. Mantener main intacto.
