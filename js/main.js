@@ -110,12 +110,31 @@ const TREE={};(()=>{
  ARMS.forEach((A,a)=>[2,5].forEach(r=>{const an=(a*60-60)*Math.PI/180,id=`x${a}r${r}`;   // puentes entre brazos
   add(id,Math.cos(an)*r*44,Math.sin(an)*r*44,'m','Puente',ARMS[(a+1)%6].m[0]);lk(id,`a${a}r${r}`);lk(id,`a${(a+1)%6}r${r}`)}));
 })();
-const pts=()=>S.level+Math.floor(S.par/3)-S.tr.size;                 // 1 punto por nivel
+const treeBudget=()=>S.level+Math.floor(S.par/3);
+const pts=()=>treeBudget()-S.tr.size;
 const on=id=>id==='s'||S.tr.has(id);
-const conn=set=>{const seen=new Set(['s']),q=['s'];while(q.length){for(const n of TREE[q.pop()].adj)if(set.has(n)&&!seen.has(n)){seen.add(n);q.push(n)}}return seen.size-1===set.size};
-function trimTree(){if(S.tr.size>S.level){S.tr.clear();msg('Árbol reiniciado: tienes menos puntos que nodos.')}}
-function tapNode(id){S.sel=id;if(id==='s')return render();
- if(S.tr.has(id)){const t=new Set(S.tr);t.delete(id);if(!conn(t))return msg('No puedes quitar un nodo que desconecta a otros.');S.tr=t}
+
+function validatedTree(ids){
+ const wanted=new Set(Array.isArray(ids)||ids instanceof Set?ids:[]);
+ const kept=new Set(), queue=['s'], budget=treeBudget();
+ // BFS por adyacencias del catálogo: cada prefijo queda conectado a la raíz gratuita.
+ for(let i=0;i<queue.length && kept.size<budget;i++){
+  for(const next of TREE[queue[i]].adj){
+   if(next==='s'||!wanted.has(next)||kept.has(next))continue;
+   kept.add(next);queue.push(next);
+   if(kept.size===budget)break;
+  }
+ }
+ // Conserva el orden de contribución original de los nodos supervivientes.
+ return new Set([...wanted].filter(id=>kept.has(id)));
+}
+function trimTree(){
+ const before=S.tr.size;
+ S.tr=validatedTree(S.tr);
+ if(S.tr.size<before)msg('Árbol ajustado: se conservaron '+S.tr.size+' nodos.');
+}
+function tapNode(id){if(!Object.hasOwn(TREE,id))return;S.sel=id;if(id==='s')return render();
+ if(S.tr.has(id)){const t=new Set(S.tr);t.delete(id);if(validatedTree(t).size!==t.size)return msg('No puedes quitar un nodo que desconecta a otros.');S.tr=t}
  else{if(!TREE[id].adj.some(on))return msg('Debe estar conectado a un nodo asignado.');if(pts()<1)return msg('Sin puntos de pasiva.');S.tr.add(id)}
  msg('');render()}
 var TV={cx:0,cy:0,w:1500,r:1.1,drag:0};
@@ -960,7 +979,11 @@ addEventListener('error',e=>{ERR.push((e.message||'error')+' @'+(e.lineno||''));
 const SAVE_V=13;
 function save(){if(NOSAVE)return;try{localStorage.setItem(KEY,JSON.stringify({v:SAVE_V,S,u:{il:$('ilvl').value,dif:$('dif').value,src:$('src').value}},(k,v)=>v instanceof Set?[...v]:v))}catch(e){$('sv').textContent='Guardado no disponible en este navegador.'}}
 function load(){try{const raw=localStorage.getItem(KEY),d=JSON.parse(raw);if(!d||!d.S)return;if((d.v||0)<SAVE_V)try{localStorage.setItem(KEY+'_bak',raw)}catch(e){}
- Object.assign(S,d.S);S.tr=new Set(d.S.tr||[]);pruneTree();S.sel=null;if(!(S.level>=1))S.level=1;S.level=Math.min(70,S.level|0);if(!(S.par>=0))S.par=0;if(!Array.isArray(S.inv))S.inv=[];S.inv=S.inv.filter(it=>it&&it.af);if(!S.eq||typeof S.eq!=='object')S.eq={};delete S.eq._v;
+ Object.assign(S,d.S);
+ S.level=Math.max(1,Math.min(70,Math.trunc(Number(S.level))||1));
+ const par=Number(S.par);S.par=Number.isFinite(par)&&par>=0?Math.floor(par):0;
+ S.tr=validatedTree(d.S.tr);S.sel=null;
+ if(!Array.isArray(S.inv))S.inv=[];S.inv=S.inv.filter(it=>it&&it.af);if(!S.eq||typeof S.eq!=='object')S.eq={};delete S.eq._v;
  $('cls').value=S.cls;$('lv').value=S.level;const u=d.u||{};$('ilvl').value=u.il||70;$('dif').value=u.dif||0;$('src').value=u.src||'normal'}catch(e){ERR.push('carga: '+e.message)}}
 // ---- Pruebas automáticas ----
 const TESTS=[['Curvas de poder crecen y son finitas',()=>{const a=S.level,b=S.par;let ok=true,p=0;for(const L of [1,10,40,70]){S.level=L;S.par=0;const x=refDPS();ok=ok&&isFinite(x)&&x>p;p=x}S.level=70;S.par=3000;ok=ok&&isFinite(refHP())&&isFinite(refDPS());S.level=a;S.par=b;return ok}],
@@ -1198,7 +1221,9 @@ function renderBld(){const k=S.rep[S.cls]||0,rk=RANK.filter(r=>k>=r[0]).pop()[1]
  <label>Perfiles de build (árbol, Paragon, pasivas, runas, ascendencia)</label>${[1,2,3].map(n=>`<div class='row'><span>Perfil ${n}${S.prf[S.cls+n]?' ✓':''}</span><span><button class='sm s' onclick='prfSave(${n})'>Guardar</button><button class='sm' onclick='prfLoad(${n})' ${S.prf[S.cls+n]?'':'disabled'}>Cargar</button></span></div>`).join('')}`}
 function setAsc(v){S.asc=v===''?null:+v;render()}
 function prfSave(n){S.prf[S.cls+n]=JSON.parse(JSON.stringify({tr:[...S.tr],pp:S.pp,ps:S.ps,rn:S.rn||{},asc:S.asc}));msg('Perfil '+n+' guardado.');render()}
-function prfLoad(n){const p=S.prf[S.cls+n];if(!p)return;S.tr=new Set(p.tr.slice(0,S.level));pruneTree();S.pp=p.pp;S.ps=p.ps;S.rn=p.rn;S.asc=p.asc;msg('Perfil '+n+' cargado.');render()}
+function prfLoad(n){const stored=S.prf[S.cls+n];if(!stored)return;
+ // Desacopla también Paragon, pasivas y runas antes de editar la build activa.
+ const p=JSON.parse(JSON.stringify(stored));S.tr=validatedTree(p.tr);S.pp=p.pp;S.ps=p.ps;S.rn=p.rn;S.asc=p.asc;msg('Perfil '+n+' cargado.');render()}
 const r7=render;render=function(){r7();renderBld()};
 /* ============ v17 (BLOQUE 5): EXPLORACIÓN ============
    Nota Godot: todo lo balanceable está en tablas (CFG, SK, VAR, BIO, EF...). Admin → "Exportar datos" las vuelca a JSON. */
@@ -1416,7 +1441,6 @@ function runBeh(i,j){const k=SK[S.cls][i],r=runeOf(k,j),t=nearest()||{x:C.x,y:C.
 const c10=cast;cast=function(i){const k=C&&C.on&&SK[S.cls][i],w=!k||C.cd[i]>0||S.level<UNLK[i];c10(i);if(w||!(C.cd[i]>0)||!k.mx)return;const j=curRune(i),r=j>=0?runeOf(k,j):null;try{NFX[k.mx]((r&&r[1].pw||1)*(1+.6*Math.log2(1+Le()/30)),nearest()||{x:C.x,y:C.y},{...k,el:(r&&r[3])||k.el})}catch(x){er('habilidad '+k.n+': '+x.message)}};
 // ---- Barra editable ----
 function applyBar(){const c=S.cls,b=S.bar[c]||(S.bar[c]=POOL[c].slice(0,6).map(k=>k.n));SK[c]=b.map(n=>POOL[c].find(k=>k.n===n)||POOL[c][0]);COST[c]=SK[c].map(k=>k.c);SK[c].forEach((k,i)=>UNLK[i]=k.u)}
-function pruneTree(){const ok=new Set(['s']),q=['s'];while(q.length){const c=q.pop();for(const n of TREE[c].adj)if(S.tr.has(n)&&TREE[n]&&!ok.has(n)){ok.add(n);q.push(n)}}S.tr=new Set([...S.tr].filter(id=>TREE[id]&&ok.has(id)))}   // quita nodos que ya no existen o quedaron sin conexión
 function setBar(i,n){const b=S.bar[S.cls],j=b.indexOf(n);if(j>=0&&j!==i)b[j]=b[i];b[i]=n;applyBar();if(C)C.cd=[0,0,0,0,0,0];save();render()}
 function setRn2(n,j){S.rn2[S.cls+':'+n]=j;save();skP()}
 function skP(){const P=POOL[S.cls],bar=SK[S.cls];$('skp').innerHTML=`<div class='m'>Barra de habilidades (teclas 1-6). Cada habilidad se desbloquea a su nivel.</div>`+bar.map((k,i)=>`<div class='row'><span>${i+1}</span><select onchange="setBar(${i},this.value)">${P.map(p=>`<option value="${p.n}" ${p.n===k.n?'selected':''} ${S.level<p.u?'disabled':''}>${p.n} (Nv ${p.u}${p.mx?' \u2605':''})</option>`).join('')}</select></div>`).join('')+`<div class='m' style='margin-top:8px'>Runas (5 por habilidad)</div>`+P.map(p=>{const cur=S.rn2[S.cls+':'+p.n]??-1;return`<div style='border-bottom:1px dashed var(--bd);padding:4px 0'><b>${p.n}</b> <span class='m'>Nv ${p.u} \u00b7 coste ${p.c} ${RES[S.cls][0]} \u00b7 ${MXD[p.mx]||TYD[p.t]}</span><div>${[0,1,2,3,4].map(j=>{const r=runeOf(p,j),at=Math.max(p.u,rlv(p,j)),ok=S.level>=at;return`<button class='sm ${cur===j?'':'s'}' ${ok?'':'disabled'} onclick="setRn2('${p.n}',${cur===j?-1:j})">${ok?r[0]:'\ud83d\udd12 Nv '+at}</button>`}).join('')}</div>${cur>=0?`<div class='m'>${runeOf(p,cur)[4]}</div>`:''}</div>`}).join('')}
@@ -2037,7 +2061,7 @@ TESTS.push(['Evoluci\u00f3n de mascotas y compa\u00f1eros',()=>{const sp=S.pet,s
 const rbN=()=>Math.min(20,S.rb|0),rbReq=()=>100+25*(S.rb|0);
 const ca39=calc;calc=function(){const n=rbN();if(!n)return ca39();S.eq._rb={slot:'pas',af:[{id:'exp',v:6*n,t:'p'},{id:'gf',v:6*n,t:'p'}],il:1,r:0};try{return ca39()}finally{delete S.eq._rb}};
 function rbAsk(){if(S.level<70||S.par<rbReq())return msg('Necesitas nivel 70 y Paragon '+rbReq()+'.');PAUSE=1;ov.style.display='block';ov.innerHTML="<div class='bx'><h2>\ud83d\udd25 Renacer</h2><p>Tu Paragon ("+S.par+") y sus puntos se reiniciar\u00e1n. A cambio ganas un bonus permanente: +3% da\u00f1o y +3% vida (multiplicativos), +6% EXP y +6% oro, m\u00e1s 100 fragmentos de sangre y 2 rangos de gema legendaria.</p><p class='m'>Conservas tu nivel, equipo, inventario, gemas, t\u00edtulos y progreso. Renacimientos: "+(S.rb|0)+" \u2192 "+((S.rb|0)+1)+" (m\u00e1x. 20).</p><button class='s' data-a='rbgo'>Renacer</button><button data-a='close'>Cancelar</button></div>"}
-ACT.rbgo=()=>{menu();if(S.level<70||S.par<rbReq()||(S.rb|0)>=20)return;S.par=0;S.pp={};S.xp=0;S.rb=(S.rb|0)+1;S.bs=(S.bs|0)+100;lgGrant(2);seaAdd(100);C.s=calc();C.max=C.s.hp;C.hp=C.max;msg('\u00a1Has renacido! ('+S.rb+') Bonus permanente: +'+3*rbN()+'% da\u00f1o y vida, +'+6*rbN()+'% EXP y oro.');txt(C.x,C.y-34,'\ud83d\udd25 Renacer','#fb923c');render()};
+ACT.rbgo=()=>{menu();if(S.level<70||S.par<rbReq()||(S.rb|0)>=20)return;S.par=0;trimTree();S.pp={};S.xp=0;S.rb=(S.rb|0)+1;S.bs=(S.bs|0)+100;lgGrant(2);seaAdd(100);C.s=calc();C.max=C.s.hp;C.hp=C.max;msg('\u00a1Has renacido! ('+S.rb+') Bonus permanente: +'+3*rbN()+'% da\u00f1o y vida, +'+6*rbN()+'% EXP y oro.');txt(C.x,C.y-34,'\ud83d\udd25 Renacer','#fb923c');render()};
 TIT.push(['rb1','Renacido',()=>S.rb>=1,[{id:'dmg',v:2,t:'p'}]],['rb5','F\u00e9nix',()=>S.rb>=5,[{id:'hp',v:4,t:'p'}]],['rb10','Eterno',()=>S.rb>=10,[{id:'exp',v:6,t:'p'}]]);
 ACH.push(['rb1','Primer renacimiento',()=>S.rb>=1,20000],['rb5','Cinco renacimientos',()=>S.rb>=5,100000],['rb20','Renacimiento m\u00e1ximo',()=>S.rb>=20,500000]);
 // ---- Estad\u00edsticas: tiempo jugado y mayor golpe ----
@@ -2047,7 +2071,18 @@ const fmtT=t=>{t=Math.floor(t||0);return Math.floor(t/3600)+' h '+String(Math.fl
 const rc39=renderCod;renderCod=function(){rc39();const n=rbN(),ok=S.level>=70&&S.par>=rbReq()&&n<20,t=S.st;
  $('codl').insertAdjacentHTML('beforeend',`<hr><b>\ud83d\udd25 Renacer</b><div class='m'>Renacimientos: ${n}/20 \u00b7 bonus actual: +${3*n}% da\u00f1o y vida (multiplicativos), +${6*n}% EXP y oro. Requisito para el siguiente: nivel 70 y Paragon ${rbReq()} (tienes ${S.level>=70?S.par:0}). Reinicia tu Paragon a cambio de un bonus permanente.</div><div class='row'><span></span><button class='sm' ${ok?'':'disabled'} onclick='rbAsk()'>Renacer</button></div>
  <b>\ud83d\udcca Estad\u00edsticas</b><div class='m'>Tiempo jugado: ${fmtT(t.tp)} \u00b7 Bajas: ${F(t.k|0)} \u00b7 \u00c9lites: ${F(t.e|0)} \u00b7 Jefes: ${F(t.b|0)} \u00b7 Fisuras: ${F(t.r|0)} \u00b7 Pilones: ${F(t.p|0)} \u00b7 Peces: ${F(t.f|0)} \u00b7 P\u00e1ginas: ${t.l|0}/15 \u00b7 Muertes: ${F(t.d|0)} \u00b7 \u00cdtems: ${F(t.i|0)} \u00b7 Mayor golpe: ${F(t.mh|0)}</div>`)};
-TESTS.push(['Renacer y estad\u00edsticas',()=>{const sv={par:S.par,pp:JSON.stringify(S.pp),xp:S.xp,rb:S.rb,bs:S.bs,lg:JSON.stringify(S.lg||null),lv:S.level};S.level=70;S.par=130;S.pp={dmg:5};S.rb=0;const d0=calc().dps;ACT.rbgo();const ok=S.par===0&&S.rb===1&&Object.keys(S.pp).length===0&&calc().dps>d0*1.02&&(S.bs|0)>=sv.bs+100;S.par=124;S.level=70;const blocked=rbReq()===125&&S.par<rbReq();S.par=sv.par;S.pp=JSON.parse(sv.pp);S.xp=sv.xp;S.rb=sv.rb;S.bs=sv.bs;S.lg=JSON.parse(sv.lg)||undefined;S.level=sv.lv;C.s=calc();return ok&&blocked}]);
+TESTS.push(['Renacer y estad\u00edsticas',()=>{
+ const sv={par:S.par,pp:S.pp,xp:S.xp,rb:S.rb,bs:S.bs,lg:JSON.stringify(S.lg||null),level:S.level,tr:S.tr};
+ const wasNoSave=NOSAVE;
+ try{
+  NOSAVE=1;S.level=70;S.par=130;S.pp={dmg:5};S.rb=0;S.tr=new Set();
+  const d0=calc().dps;ACT.rbgo();
+  const ok=S.par===0&&S.rb===1&&Object.keys(S.pp).length===0&&calc().dps>d0*1.02&&(S.bs|0)>=sv.bs+100;
+  S.par=124;return ok&&rbReq()===125&&S.par<rbReq();
+ }finally{
+  Object.assign(S,sv,{lg:JSON.parse(sv.lg)||undefined});NOSAVE=wasNoSave;C.s=calc();
+ }
+}]);
 /* ============ v40: JOYAS DEL \u00c1RBOL PASIVO Y CREACI\u00d3N DE PERSONAJE PERSONALIZADA ============ */
 // ---- Joyas del \u00e1rbol: 8 engarces en nodos notables repartidos por todo el \u00e1rbol. Cada joya da 2-3 bonus mientras su engarce est\u00e9 asignado ----
 const SOCK=(()=>{const ns=Object.values(TREE).filter(n=>n.t==='n').sort((a,b)=>Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x));return Array.from({length:8},(_,i)=>ns[Math.floor((i+.5)*ns.length/8)].id)})();

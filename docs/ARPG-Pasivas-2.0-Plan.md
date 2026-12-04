@@ -7,6 +7,8 @@ GitHub: main `0796f0b0cd716eb4ebd6440411323a0a1115576e`, PR #22 integrado. PR #2
 
 Se verificaron los hashes de los archivos locales presentes (main 79, PR #20 83, PR #21 94) contra sus árboles remotos, sin discrepancias; hay 16 archivos remotos adicionales en cada revisión, fuera del snapshot local. En un worktree temporal se aplicaron los dos commits sobre el snapshot de main: sin conflictos, diff limpio y 133/133 pruebas Node v24.22.3 aprobadas en 23,43 s. Los dos smoke de navegador se intentaron y no arrancaron: falta /usr/lib/chromium/chromium. No hay medición visual de juego real ni de rendimiento físico. Ningún PR fusionado ni modificado en esta revisión.
 
+**Corrección posterior verificada en el motor:** el recuento histórico siguiente sólo cubría el constructor inicial. El árbol activo alcanza 600 asignables y una raíz después de ampliar los brazos y carriles. El logro de 100 sí es alcanzable. [Contrato corregido y reproducción](CLASSIC_PASSIVE_POINTS.md)
+
 Árbol legado, extraído y evaluado de `js/main.js` (ARMS/TREE):
 - 55 nodos (1 raíz gratuita, 36 menores, 12 notables, 6 claves), 66 aristas no dirigidas, todos alcanzables desde la raíz.
 - 54 asignables; ocho de los notables son también engarces. 30 combinaciones distintas de efectos entre los 54 asignables.

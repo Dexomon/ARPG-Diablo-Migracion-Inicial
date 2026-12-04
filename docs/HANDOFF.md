@@ -145,3 +145,5 @@ PAS-01 en revisión. Núcleo aislado con siete raíces, 120 posiciones asignable
 Revisión correctiva PAS-01 en el PR #23. Esquema 3 ligado al personaje y clase autorizados, requisitos estrictos de maestría, topología inmutable y Dijkstra con cola de prioridad. [Pruebas y medición comparativa](PAS-01.md#revisión-correctiva-del-pr-23)
 
 PAS-02 en revisión externa. Laboratorio aislado en `/atlas-lab/` sobre main `7e6ab43`. Pasaron 152 pruebas Node y los recorridos de Chromium de escritorio y móvil emulado con 1.687 nodos visibles. [Uso, métricas y pendientes físicos](PAS-02.md)
+
+Corrección del árbol clásico en revisión sobre `5b748e8`. La compra, la restauración y los recortes comparten el presupuesto de nivel y Paragon sobre los 600 asignables efectivos. [Reproducción, política y compatibilidad](CLASSIC_PASSIVE_POINTS.md)
