@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const Classes = preload("res://scripts/character/class_catalog.gd")
+const Skills = preload("res://scripts/abilities/catalog.gd")
 var health_bar: ProgressBar
 var stamina_bar: ProgressBar
 var xp_bar: ProgressBar
@@ -49,11 +51,11 @@ func _ready() -> void:
 	expedition_label = Label.new()
 	stack.add_child(expedition_label)
 	var controls := Label.new()
-	controls.text = "WASD mover · Shift correr · Espacio esquivar\nF / clic ataque · Q poción · R reiniciar\nE recoger/cofre · I inventario\n1 Barrido · 2 Guardia"
+	controls.text = "WASD mover · Shift correr · Espacio esquivar\nF / clic ataque · Q poción · R reiniciar\nE recoger/cofre · I inventario\n1 / 2 habilidades · N personajes (calibrado)"
 	stack.add_child(controls)
 
 func refresh(player, session, remaining: int, loot_mode: String = "demo", workshop_gold: int = -1) -> void:
-	label.text = "EDRAN · Expedición" if player.calibrated else "EDRAN · Prueba de combate"
+	label.text = "EDRAN · " + Classes.definition(player.character_class).name if player.calibrated else "EDRAN · Prueba de combate"
 	health_bar.max_value = player.health.maximum
 	health_bar.value = player.health.current
 	stamina_bar.value = player.stamina
@@ -78,7 +80,9 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 				if not player.last_combat_event.is_empty(): stats_label.text += "\nÚltimo evento: " + player.last_combat_event
 	else:
 		stats_label.text = "Loot 2.0 no disponible: instalar #35 y #31." if loot_mode == "unavailable" else "Estadísticas no disponibles"
-	skill_bar.text = "Recurso %.0f | Barrido %.1fs | Guardia %.1fs" % [player.abilities.resource, player.abilities.remaining("warrior_cleave"), player.abilities.remaining("warrior_guard")]
+	var first := Skills.get_skill(player.skill_ids[0])
+	var second := Skills.get_skill(player.skill_ids[1])
+	skill_bar.text = "Recurso %.0f | 1 %s %.1fs | 2 %s %.1fs" % [player.abilities.resource,first.name,player.abilities.remaining(first.id),second.name,player.abilities.remaining(second.id)]
 	status.text = "Oro: %d  |  Bajas: %d  |  Pociones: %d  |  Enemigos: %d" % [workshop_gold if workshop_gold >= 0 else session.gold, session.kills, player.potions, remaining]
 	if not player.health.alive():
 		notice.text = "Derrotado. Presioná R para volver a intentar."

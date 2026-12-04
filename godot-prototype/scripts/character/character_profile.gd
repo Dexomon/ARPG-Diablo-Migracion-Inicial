@@ -1,6 +1,7 @@
 extends RefCounted
 ## Validation and reconstruction happen on new authorities before Arena attaches
 ## a single signal. No partial loading to a running character.
+const Classes = preload("res://scripts/character/class_catalog.gd")
 const Inventory = preload("res://scripts/items/inventory.gd")
 const Progression = preload("res://scripts/progression/progression.gd")
 const Paragon = preload("res://scripts/progression/paragon_allocation.gd")
@@ -10,12 +11,12 @@ const CORE_BASE := "loot-2.0-007D.1/gems-2.0-007E.1/economy-2.0-007F.1"
 const CORE := CORE_BASE + "/resonance-2.0-007G3.1"
 
 static func capture(progression, inventory, workshop, difficulty: int, paragon) -> Dictionary:
-	if not workshop.ready() or inventory.mode() != "loot2" or difficulty not in [0,1,2,3]: return {}
+	if not workshop.ready() or inventory.mode() != "loot2" or difficulty not in [0,1,2,3] or not Classes.valid(inventory.character_class): return {}
 	return {"schema":SCHEMA,"core":CORE if workshop.cube_ready() else CORE_BASE,"cls":inventory.character_class,"difficulty":difficulty,
 		"paragon":paragon.snapshot(),"progression":progression.export_state(),"inventory":inventory.export_state(),"workshop":workshop.snapshot()}
 
-static func reconstruct(input: Dictionary, loot, equipment, run_id: String) -> Dictionary:
-	if input.get("schema") != SCHEMA or input.get("core") not in [CORE_BASE,CORE] or input.get("cls") != "guerrero": return {}
+static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expected_cls: String = "") -> Dictionary:
+	if input.get("schema") != SCHEMA or input.get("core") not in [CORE_BASE,CORE] or not Classes.valid(input.get("cls")) or (not expected_cls.is_empty() and input.cls != expected_cls): return {}
 	for key in ["progression","inventory","workshop","paragon"]:
 		if not input.get(key) is Dictionary: return {}
 	if (input.core == CORE) != input.workshop.has("cube"): return {}

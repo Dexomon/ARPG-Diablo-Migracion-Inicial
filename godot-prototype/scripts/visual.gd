@@ -18,7 +18,7 @@ func setup(asset: String, color: Color, radius: float, height: float, source_fro
 	fallback.material_override = material
 	fallback.position.y = height * 0.5
 	add_child(fallback)
-	if not ResourceLoader.exists(asset):
+	if asset.is_empty() or not ResourceLoader.exists(asset):
 		return
 	var packed := load(asset) as PackedScene
 	if packed == null:

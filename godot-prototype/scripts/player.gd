@@ -7,6 +7,8 @@ const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Visual = preload("res://scripts/visual.gd")
 
+const Classes = preload("res://scripts/character/class_catalog.gd")
+const SkillCatalog = preload("res://scripts/abilities/catalog.gd")
 const Abilities = preload("res://scripts/abilities/controller.gd")
 const Status = preload("res://scripts/abilities/status_effects.gd")
 const Targeting = preload("res://scripts/abilities/targeting.gd")
@@ -47,7 +49,10 @@ func _attack_duration() -> float:
 	return 1.0 / stat_preview.effective.attacksPerSecond if calibrated else 1.2
 
 var _stats = Stats.new()
-const CHARACTER_CLASS := "guerrero"
+const CHARACTER_CLASS := "guerrero" # compatibility default
+var character_class := Classes.DEFAULT
+var skill_ids: Array = []
+var _class_spec: Dictionary = {}
 var abilities = Abilities.new()
 var effects = Status.new()
 var feedback = Feedback.new()
@@ -67,6 +72,10 @@ var inventory_open: bool = false
 
 func _ready() -> void:
 	rng.randomize()
+	if not Classes.valid(character_class): character_class = Classes.DEFAULT
+	_class_spec = Classes.definition(character_class)
+	abilities.character_class = character_class
+	skill_ids = SkillCatalog.for_class(character_class).map(func(skill): return skill.id)
 	collision_layer = 2
 	collision_mask = 1 | 4
 	add_to_group("player")
@@ -84,10 +93,10 @@ func _ready() -> void:
 	add_child(shape)
 	add_child(visual)
 	add_child(feedback)
-	visual.setup("res://assets/models/warrior_reference.glb", Color("#c29961"), 0.38, 1.8)
+	visual.setup(_class_spec.asset, Color(_class_spec.color), 0.38, 1.8)
 
 func _refresh_stats() -> void:
-	stat_preview = _stats.evaluate(CHARACTER_CLASS, progression.snapshot())
+	stat_preview = _stats.evaluate(character_class, progression.snapshot())
 
 func _on_progression_changed(_result: Dictionary) -> void:
 	if not calibrated: _refresh_stats()
@@ -140,7 +149,7 @@ func _execute_skill(skill: Dictionary, _cast_id: int) -> bool:
 	else:
 		var cast_stats: Dictionary = stat_preview.get("effective",{}).duplicate(true)
 		if calibrated and combat_stats_provider.is_valid():
-			var contextual: Dictionary = combat_stats_provider.call({"area":true})
+			var contextual: Dictionary = combat_stats_provider.call({"singleTarget":true} if skill.shape == "single" else {"area":true})
 			if not contextual.is_empty(): cast_stats = contextual.effective
 		var resolver := _hit_calibrated.bind(skill.id,cast_stats) if calibrated else Callable()
 		strike.emit(Targeting.resolve(self, heading, get_tree().get_nodes_in_group("enemies"), skill,resolver))
@@ -171,9 +180,9 @@ func _physics_process(delta: float) -> void:
 	if dodge_timer <= 0 and attack_timer <= 0 and hit_pause <= 0 and skill_timer <= 0:
 		if direction.length_squared() > 0.001:
 			heading = direction.normalized()
-		if Input.is_action_just_pressed("skill_1") and try_skill("warrior_cleave"):
+		if Input.is_action_just_pressed("skill_1") and try_skill(skill_ids[0]):
 			pass
-		elif Input.is_action_just_pressed("skill_2") and try_skill("warrior_guard"):
+		elif Input.is_action_just_pressed("skill_2") and try_skill(skill_ids[1]):
 			pass
 		elif not inventory_open and Input.is_action_just_pressed("dodge") and stamina >= 25:
 			stamina -= 25
@@ -184,6 +193,9 @@ func _physics_process(delta: float) -> void:
 			cooldown = attack_timer
 			_attack_hit_at = attack_timer * (0.65/1.2)
 			_attack_snapshot = stat_preview.effective.duplicate(true) if calibrated else {}
+			if calibrated and _class_spec.shape == "single" and combat_stats_provider.is_valid():
+				var contextual: Dictionary = combat_stats_provider.call({"singleTarget":true})
+				if not contextual.is_empty(): _attack_snapshot = contextual.effective
 			did_hit = false
 			visual.play("attack", true)
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(delta * 15, 1))
@@ -198,7 +210,11 @@ func _physics_process(delta: float) -> void:
 		attack_timer = maxf(0, attack_timer - delta)
 		if not did_hit and attack_timer <= _attack_hit_at:
 			did_hit = true
-			strike.emit(Combat.hit_targets(self, heading, get_tree().get_nodes_in_group("enemies"), 2.4, 28, _hit_calibrated.bind("",_attack_snapshot) if calibrated else Callable()))
+			var resolver := _hit_calibrated.bind("",_attack_snapshot) if calibrated else Callable()
+			if _class_spec.shape == "single":
+				strike.emit(Targeting.resolve(self,heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":_class_spec.reach,"damage":28},resolver))
+			else:
+				strike.emit(Combat.hit_targets(self, heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
 	elif hit_pause <= 0 and skill_timer <= 0:
 		var running := Input.is_action_pressed("run") and stamina > 0 and direction.length_squared() > 0.001
 		desired = direction * (7.0 if running else 4.0)
@@ -211,4 +227,29 @@ func _physics_process(delta: float) -> void:
 	if global_position.y < -5:
 		global_position = Vector3(0, 0.2, 0)
 		velocity = Vector3.ZERO
+	changed.emit()
+
+# New local expedition; preserve the character/progression authority.
+func reset_expedition(destination: Vector3) -> void:
+	global_position = destination
+	velocity = Vector3.ZERO
+	active = true
+	heading = Vector3(0,0,1)
+	stamina = 100.0
+	potions = 3
+	attack_timer = 0
+	cooldown = 0
+	dodge_timer = 0
+	hit_pause = 0
+	skill_timer = 0
+	did_hit = true
+	_attack_snapshot.clear()
+	last_combat_event = ""
+	effects.clear()
+	abilities = Abilities.new()
+	abilities.character_class = character_class
+	health.setup(health.maximum)
+	resonance_context_changed.emit()
+	if calibrated: apply_calibrated_stats(true)
+	visual.play("idle",true)
 	changed.emit()
