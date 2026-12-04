@@ -17,11 +17,19 @@ static func quoted(s: String) -> String:
 static func suffix(context: Dictionary, ordinal: int) -> String:
 	return "," + quoted(context.encounterId) + "," + quoted(context.rewardId) + "," + str(ordinal) + "]"
 
-func _init(seed_value: int, key_suffix: String) -> void:
-	var bytes := ("[" + str(seed_value) + key_suffix).to_utf16_buffer()
-	state = 2166136261
+func _init(seed_value: int, key_suffix: String = "") -> void:
+	# Reforja usa la semilla uint32 directamente; Loot siempre aporta su sufijo JSON.
+	if key_suffix.is_empty():
+		state = seed_value
+		return
+	state = hash_text("[" + str(seed_value) + key_suffix)
+
+static func hash_text(text: String) -> int:
+	var bytes := text.to_utf16_buffer()
+	var hash_value := 2166136261
 	for i in range(0, bytes.size(), 2):
-		state = ((state ^ bytes.decode_u16(i)) * 16777619) & MASK
+		hash_value = ((hash_value ^ bytes.decode_u16(i)) * 16777619) & MASK
+	return hash_value
 
 func sample() -> float:
 	state = (state + 0x6d2b79f5) & MASK
