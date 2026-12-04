@@ -1,0 +1,37 @@
+# Orden de instalación — GODOT-001 + 002B-pre
+La ruta recomendada es abrir el proyecto completo: no copiar scripts sueltos ni reemplazar tu proyecto personal.
+1. En GitHub Desktop: Fetch origin, seleccionar `feat/godot-002b-inventory-loot`, Pull origin.
+2. Abrir `godot-prototype` desde el Explorador. En PowerShell de esa carpeta ejecutar `powershell -NoProfile -File .\prepare-assets.ps1`. Si no tenés modelos, el prototipo usa cápsulas.
+3. En Godot (Steam), Importar `godot-prototype/project.godot`; F5.
+4. Probar WASD, Shift, Space, F/clic, Q, E (recoger/abrir cofre), I (inventario), R. El equipo todavía no modifica atributos.
+5. No copiar el directorio .godot (caché). No modificar el repositorio web. Si querés preservar tu proyecto personal, importá esta copia por separado.
+
+## Alternativa: copiar manualmente a una carpeta NUEVA
+Copiar manteniendo las rutas `res://`, no asignar cada script a un nodo manualmente.
+Orden de dependencias:
+1. `project.godot` y carpetas `scripts/`, `scripts/items/`, `scenes/`, `tests/`, `tests/fixtures/`, `assets/models/`.
+2. `scripts/input_actions.gd`, `health.gd`, `combat.gd`, `visual.gd`, `session.gd`.
+3. `scripts/items/catalog.gd`, `item.gd`, `loot_odds.gd`.
+4. `scripts/items/inventory.gd`, `rewards.gd`.
+5. `scripts/items/pickup.gd`, `chest.gd`, `inventory_panel.gd`.
+6. `scripts/player.gd`, `enemy.gd`, `hud.gd`.
+7. `scripts/arena.gd` y `scenes/arena.tscn`: la escena instancia los módulos.
+8. `prepare-assets.ps1` (requiere el repo completo), modelos GLB/GLTF o respaldo automático.
+9. `tests/smoke.gd`, `tests/inventory_smoke.gd`, `tests/loot_odds_smoke.gd`, `tests/fixtures/loot-odds.json`, `tools/loot-odds-fixtures.mjs`. Copiar también los .uid asociados cuando existan.
+10. Abrir Godot y esperar el análisis de scripts; F5.
+
+## Pruebas del PR
+Godot 4.7.2 headless: 21/21 regresiones con cápsulas, 30/30 inventario (incluye 7 clases, cofre y recogida), 497/497 contextos de probabilidad contra los módulos JavaScript de la base. El modelo real se verificó en el PR #30, no se volvió a importar en este PR. Verificación visual y GPU física pendiente.
+```sh
+godot --headless --path godot-prototype --fixed-fps 60 --script tests/smoke.gd
+godot --headless --path godot-prototype --fixed-fps 60 --script tests/inventory_smoke.gd
+godot --headless --path godot-prototype --script tests/loot_odds_smoke.gd
+node godot-prototype/tools/loot-odds-fixtures.mjs
+```
+
+## Contratos y límites
+- `godot-demo-1` es un esquema de objetos provisional. No se puede importar como Loot 2.0 real.
+- Inventario de 24 espacios, compatibilidad por clase y nivel, intercambio atómico, copia defensiva, no regalos duplicados y cofre de un solo uso por sesión.
+- La lista de 17 bases y 7 clases proviene de 007D. Las probabilidades de rareza (incluida elegibilidad de primordial) y ancestral son una migración parcial con fixtures JS. No genera afijos, calidad, sockets o presupuestos. El drop de la arena es demostrativo y no consume estas probabilidades.
+- Inventario y cofre no persisten entre sesiones. El inventario no pausa el combate. No existen estadísticas reales de equipamiento aún. No se modifica el saldo/origen de recompensas de GODOT-001.
+- PR apilado sobre #30, independiente de la migración de Balance de Codex. Tras aprobar la paridad de 002A: portar presupuestos, RNG versionado y generación/validación completas; luego conectar equipo y daño, con regresiones de ambos PR.

@@ -17,6 +17,7 @@ var dodge_timer: float = 0.0
 var did_hit: bool = false
 var hit_pause: float = 0.0
 var active: bool = true
+var inventory_open: bool = false
 
 func _ready() -> void:
 	collision_layer = 2
@@ -74,7 +75,7 @@ func _physics_process(delta: float) -> void:
 			stamina -= 25
 			dodge_timer = 0.28
 			health.invulnerable = true
-		elif (Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("attack_mouse")) and cooldown <= 0:
+		elif not inventory_open and (Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("attack_mouse")) and cooldown <= 0:
 			attack_timer = 1.2
 			cooldown = 1.2
 			did_hit = false

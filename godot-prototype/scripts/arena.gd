@@ -6,7 +6,15 @@ const Enemy = preload("res://scripts/enemy.gd")
 const Session = preload("res://scripts/session.gd")
 const Hud = preload("res://scripts/hud.gd")
 
+const Inventory = preload("res://scripts/items/inventory.gd")
+const Rewards = preload("res://scripts/items/rewards.gd")
+const Pickup = preload("res://scripts/items/pickup.gd")
+const Chest = preload("res://scripts/items/chest.gd")
+const InventoryPanel = preload("res://scripts/items/inventory_panel.gd")
+
 var player
+var inventory = Inventory.new()
+var inventory_panel = InventoryPanel.new()
 var session = Session.new()
 var hud = Hud.new()
 var remaining: int = 0
@@ -47,6 +55,11 @@ func _ready() -> void:
 	camera.current = true
 	_update_camera(1.0)
 	add_child(hud)
+	inventory_panel.inventory = inventory
+	add_child(inventory_panel)
+	var chest = Chest.new()
+	chest.position = Vector3(-3, 0, 6)
+	add_child(chest)
 	for p in [Vector3(-3, 0.1, -4), Vector3(0, 0.1, -6), Vector3(3, 0.1, -4)]:
 		_spawn(p, false)
 	hud.refresh(player, session, remaining)
@@ -83,6 +96,10 @@ func _on_enemy_defeated(enemy) -> void:
 	if not session.award(enemy.get_instance_id(), enemy.boss):
 		return
 	remaining -= 1
+	var pickup = Pickup.new()
+	pickup.payload = Rewards.enemy_drop(enemy.get_instance_id(), enemy.boss)
+	pickup.position = enemy.global_position
+	add_child(pickup)
 	if remaining == 0 and not boss_spawned and player.health.alive():
 		boss_spawned = true
 		_spawn(Vector3(0, 0.1, -9), true)
@@ -91,9 +108,27 @@ func _update_camera(delta: float) -> void:
 	var desired: Vector3 = player.global_position + Vector3(0, 10, 8.39)
 	camera.global_position = camera.global_position.lerp(desired, minf(delta * 7, 1))
 
+func _interact() -> bool:
+	if not player.health.alive():
+		return false
+	var nearest: Node3D = null
+	var distance := 2.0
+	for target in get_tree().get_nodes_in_group("interactables"):
+		if not target.available():
+			continue
+		var d: float = target.global_position.distance_to(player.global_position)
+		if d <= distance:
+			distance = d
+			nearest = target
+	return nearest.interact(inventory, player.global_position) if nearest != null else false
+
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
 		return
+	if Input.is_action_just_pressed("inventory"):
+		player.inventory_open = inventory_panel.toggle()
+	if Input.is_action_just_pressed("interact"):
+		_interact()
 	_update_camera(delta)
 	hud.refresh(player, session, remaining)

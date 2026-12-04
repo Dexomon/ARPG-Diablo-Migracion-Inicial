@@ -27,7 +27,7 @@ func _ready() -> void:
 	notice = Label.new()
 	stack.add_child(notice)
 	var controls := Label.new()
-	controls.text = "WASD mover · Shift correr · Espacio esquivar\nF / clic ataque · Q poción · R reiniciar"
+	controls.text = "WASD mover · Shift correr · Espacio esquivar\nF / clic ataque · Q poción · R reiniciar\nE recoger/cofre · I inventario"
 	stack.add_child(controls)
 
 func refresh(player, session, remaining: int) -> void:

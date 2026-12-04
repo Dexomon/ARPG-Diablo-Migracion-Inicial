@@ -36,3 +36,6 @@ Pendiente: inspección visual real en Windows y GPU, aceptación artística, tec
 
 ## Siguiente entrega propuesta para Codex
 GODOT-002A: auditar módulos JS puros de Balance 2.0, trasladar el núcleo matemático a GDScript tipado y preparar fixtures de paridad generados a partir de JavaScript. Verificar curvas de nivel, dificultad, XP, vida, poder y escenarios de frontera; no conectar todavía a la arena hasta aprobar las diferencias. Crear pruebas headless, informe de paridad y PR separado. Mantener JS y sus pruebas como oráculo. No modificar recursos de Antigravity ni el proyecto personal del propietario. No inventar parámetros ni introducir nuevos valores de balance.
+
+## Extensión GODOT-002B-pre
+Inventario, recogida, cofre, compatibilidad y probabilidades de Loot 2.0 (paridad parcial). Instrucciones y orden de scripts completos: [INSTALL_ORDER.md](INSTALL_ORDER.md). No aplica todavía los presupuestos de Balance ni conserva partidas.

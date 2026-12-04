@@ -1,0 +1,38 @@
+extends Node3D
+const Item = preload("res://scripts/items/item.gd")
+var payload: Dictionary = {}
+var collected: bool = false
+
+func _ready() -> void:
+	var mesh := MeshInstance3D.new()
+	var gem := SphereMesh.new()
+	gem.radius = 0.24
+	gem.height = 0.48
+	mesh.mesh = gem
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color("#e3bc65")
+	mat.emission_enabled = true
+	mat.emission = Color("#b37b28")
+	mesh.material_override = mat
+	mesh.position.y = 0.35
+	add_child(mesh)
+	var caption := Label3D.new()
+	caption.text = Item.label(payload)
+	caption.position.y = 0.9
+	caption.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	caption.font_size = 26
+	add_child(caption)
+	add_to_group("interactables")
+
+func available() -> bool:
+	return not collected
+
+func interact(inventory, actor_position: Vector3) -> bool:
+	if collected or global_position.distance_to(actor_position) > 2.0:
+		return false
+	if not inventory.add(payload):
+		return false
+	collected = true
+	hide()
+	queue_free()
+	return true
