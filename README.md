@@ -1,3 +1,6 @@
+# Distribución directa GODOT-028A
+Cerrá Godot y hacé Fetch/Pull en play/godot. Tab mapa local, G actos, E entradas. Campos 9 m/celda, secundarios 6 m/celda; grupos, decoración y niebla. Guardados de personaje v3 intactos. Ver docs/GODOT-028A.md.
+
 # Edran — proyecto Godot listo para abrir
 
 Esta es la rama de distribución `play/godot`. **No hace falta ejecutar Node, ensamblar ni copiar scripts.**

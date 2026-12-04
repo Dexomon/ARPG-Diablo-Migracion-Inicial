@@ -123,11 +123,22 @@ func _run() -> void:
 	await physics_frame
 	var all_ok:=true
 	var composition:=Content.compose(scene.region_layout)
+	var members := Bridge.Population.compose(scene.region_layout)
 	for mob in get_nodes_in_group("enemies"):
 		mob.set_physics_process(false)
-		var entry: Array = composition.filter(func(x): return x.spawnId==mob.get_meta("region_spawn_id",""))
-		if entry.size()!=1 or mob.creature_content!=entry[0] or mob.encounter_profile!=scene.battle.encounter(entry[0].level,0,entry[0].archetype): all_ok=false
-	verify(all_ok and composition.size()==scene.remaining,"all real actors use content and unchanged mathematics")
+		var id: String = mob.get_meta("region_spawn_id","")
+		var member := members.filter(func(x): return x.id == id)
+		if member.size()!=1:
+			all_ok=false
+			continue
+		var entry: Array = composition.filter(func(x): return x.spawnId==member[0].baseId)
+		if entry.size()!=1:
+			all_ok=false
+			continue
+		var expected: Dictionary = entry[0].duplicate(true)
+		expected.spawnId = id
+		if mob.creature_content!=expected or mob.encounter_profile!=scene.battle.encounter(expected.level,0,expected.archetype): all_ok=false
+	verify(all_ok and members.size()==scene.remaining,"all real actors use content and unchanged mathematics")
 	var near = get_nodes_in_group("enemies")[0]
 	near.global_position=scene.player.global_position+Vector3(0,0,-1)
 	scene._refresh_hud()

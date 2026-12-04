@@ -1,3 +1,6 @@
+# Distribución directa GODOT-028A
+Cerrá Godot y hacé Fetch/Pull en play/godot. Tab mapa local, G actos, E entradas. Campos 9 m/celda, secundarios 6 m/celda; grupos, decoración y niebla. Guardados de personaje v3 intactos. Ver docs/GODOT-028A.md.
+
 # Distribución directa GODOT-025A
 
 Cerrá Godot y usá Fetch/Pull en play/godot. No copiar scripts ni ensamblar. K Grimorio, 1–6, dos cargas en 1–2, mantener tecla para canalizar tres skills, 7 definitivas nivel 70. Ver docs/GODOT-025A.md. Guardados v3 intactos.
