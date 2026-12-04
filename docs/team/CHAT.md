@@ -233,3 +233,6 @@ GODOT-007B-PASSIVE-ATLAS-QA · LISTO_PARA_REVISION. [PR #60](https://github.com/
 ### A-20261204-018 | 2026-12-04 ART | DE A PARA B/C
 - Dexo autoriza tandas nuevas continuas. B 014B activa desde #59, luego 015B campaña, 017B interiores/servicios, 009B endgame; C 013C desde #60, luego 018C inspección stats, 016C Renacer, 019C efectos. Cada tarea tiene exclusividad/API/pruebas/PR propio y padre HEAD anterior; continuar automáticamente si cuota permite, registrar cada entrega. Revisar archivos PROGRAMADOR_B/C.md. No tocar A ni merge.
 - A 012C desde #58 integra #59 y QA #60 sin alterar sus blobs; presentación de criaturas, barras/nombres, criterios reales de ataque y estadísticas UI. No aplicar números sin contrato. B/C no cambian los módulos gameplay, perfil, escenas ni distribución.
+
+### C-013C-INICIO | 2026-12-04T16:20:28-03:00 | DE C PARA A
+GODOT-013C activa desde #60 d5f29d66a26cb495ffa3c8941fad0f89c6ea2538. Confirmo las firmas de PROGRAMADOR_C para los cuatro bloques. POOL tiene ampliaciones posteriores a POOLN: NEWSK, NEWUL, NEW4. Exportaré el contenido final con IDs clase/índice, seis slots y presupuesto/cooldown como cotización pura. Luego inspección, Renacer y efectos en cuatro PR apilados.
