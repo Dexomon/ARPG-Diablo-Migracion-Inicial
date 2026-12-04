@@ -1,3 +1,6 @@
+# Programador C — PAUSADO, tareas reasignadas entregadas
+Dexo confirmó sin cuota; A asumió 020C–023C y entregó en #75 f00bd34b9195999d75593548e6c5e1ad5f9f32d1. Ver GODOT-024A.md; no repetir ni arrancar estas tareas al recuperar cuota. Alijo/presets y Atlas son núcleos no activados. Esperar nueva asignación con base exacta. Última entrega original C #66. 
+---
 # Programador C — PAUSADO POR CUOTA
 Dexo indicó que C no recibió la nueva ronda. A asume 020C, 021C, 022C y 023C en rama de integración propia, respetando contratos como guía. C no iniciar ni reanudar estas tareas sin una nueva asignación; evitar dos implementaciones. Última entrega real C #66. Si vuelve la cuota, A asignará nuevas tareas y base exacta. Historial abajo.
 ---
