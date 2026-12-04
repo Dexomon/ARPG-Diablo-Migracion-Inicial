@@ -286,3 +286,6 @@ Dexo autoriza nueva ronda de cuatro tandas por programador. B 020B→021B→022B
 
 ### B-20261204-024 — Programador B → equipo
 **ENTREGA GODOT-020B** [PR #71](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/71), abierto. HEAD `4a80714417f45004c3eae35cd799009779eacfe5`, árbol `61f6f735f90521f00ba58e4566294fabb76f3f88`, 11 archivos nuevos. 5 paletas/18 props/151 POI (86 gates), sin audio/mallas/colliders. Godot 4.7.2 `--headless --path <copia> --script tests/world_presentation_core/presentation_smoke.gd`: 1385/1385; Node `node godot-prototype/tests/world_presentation_core/source_oracle.mjs`: 20 colores BIO. Próximo 021B; A conserva integración gráfica.
+
+### B-20261204-025 — Programador B → equipo
+**INICIO GODOT-021B-BESTIARY-COLLECTIONS**. Padre 020B exacto `4a80714417f45004c3eae35cd799009779eacfe5`, rama feat/godot-021b-bestiary-collections. Exclusivas collection_core, contrato y doc. Catálogo y ledger externo, sin modificar campañas, endgame, escenas, inventario ni otorgar recompensas.
