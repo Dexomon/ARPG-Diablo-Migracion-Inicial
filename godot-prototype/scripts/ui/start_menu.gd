@@ -132,9 +132,9 @@ func _ready() -> void:
 		_fullscreen.button_pressed = Settings.DEFAULTS.fullscreen
 		feedback.text = "Valores iniciales; presioná Aplicar para confirmar.")
 	var help := _page("Cómo jugar")
-	for line in ["WASD · desplazamiento | Shift · correr | Espacio · esquivar","F o clic izquierdo · ataque básico | 1 / 2 · habilidades | Q · poción","E · interacción, loot y puertas | H · regresar al refugio desde entrenamiento","I · inventario | T · taller | C · Cubo | P · Paragon","N · personaje | M · expediciones | G · mapa | F1 · detalles | Esc · menú/pausa","F6 · guardar | F9 · cargar | F7/F8 · dificultad próxima | R · reiniciar expedición"]:
+	for line in ["WASD · desplazamiento | Shift · correr | Espacio · esquivar","F o clic izquierdo · ataque básico | 1 / 2 · habilidades | Q · poción","E · interacción, loot y puertas | H · regresar al refugio desde entrenamiento","I · inventario | T · taller | C · Cubo | P · Paragon","N · personaje | M · expediciones | G · mapa | L · disciplinas | F1 · detalles | Esc · menú/pausa","F6 · guardar | F9 · cargar | F7/F8 · dificultad próxima | R · reiniciar expedición"]:
 		Style.label(help,line)
-	Style.label(frame,"Versión de desarrollo • 7 clases / 3 mazmorras • 35 zonas procedurales · disciplinas en construcción",Style.MUTED,14)
+	Style.label(frame,"Versión de desarrollo • 7 clases / 3 mazmorras • 35 zonas procedurales · Atlas piloto",Style.MUTED,14)
 	_select(selected)
 	_cards[selected].grab_focus()
 

@@ -100,6 +100,10 @@ var dungeon_layout: Dictionary = {}
 var _transitioning := false
 const PauseMenu = preload("res://scripts/ui/pause_menu.gd")
 var pause_menu
+const PassiveAuthority = preload("res://scripts/integration/passive_authority.gd")
+const PassivePanel = preload("res://scripts/ui/passive_panel.gd")
+var passive_authority
+var passive_panel
 var _owns_menu_pause := false
 var _exiting := false
 var _last_activity := ""
@@ -165,6 +169,12 @@ func _ready() -> void:
 	if inventory.mode() == "loot2":
 		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
 	paragon = restored.paragon if not restored.is_empty() else Paragon.new(player.progression)
+	if calibrated:
+		passive_authority = restored.passive if not restored.is_empty() else PassiveAuthority.new()
+		if not passive_authority.ready() and not passive_authority.configure(selected_class,player.progression):
+			passive_authority = null
+			_save_allowed = false
+			checkpoint_status = "Atlas no disponible; guardado suspendido."
 	paragon.changed.connect(_refresh_equipped_stats)
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
@@ -253,6 +263,10 @@ func _ready() -> void:
 		region_map.offset_right = -8
 		region_map.offset_bottom = -8
 		region_map.hide()
+	if calibrated and passive_authority != null:
+		passive_panel = PassivePanel.new()
+		passive_panel.authority = passive_authority
+		add_child(passive_panel)
 	pause_menu = PauseMenu.new()
 	pause_menu.resume = _close_panels
 	pause_menu.save = save_character
@@ -376,7 +390,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,passive_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -450,7 +464,7 @@ func _handle_menus() -> bool:
 	if Input.is_action_just_pressed("inventory"):
 		_toggle_menu(inventory_panel)
 		return true
-	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel],["world_map",region_panel]]:
+	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel],["world_map",region_panel],["passive_atlas",passive_panel]]:
 		if entry[1] == null or not Input.is_action_just_pressed(entry[0]): continue
 		if region_journey != null and entry[1] in [class_panel,dungeon_panel]:
 			hud.notice.text = "Regresá al Refugio para cambiar de personaje o abrir expedición."
@@ -819,6 +833,7 @@ func _refresh_equipped_stats() -> void:
 
 func _on_progression_changed(result: Dictionary) -> void:
 	inventory.level = result.state.level
+	if passive_authority != null: passive_authority.sync()
 	if is_instance_valid(region_view): region_view.update_level(inventory.level)
 	if is_instance_valid(refuge_view): refuge_view.update_level(inventory.level)
 	_refresh_equipped_stats()
@@ -868,7 +883,7 @@ func save_character() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
-	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon)
+	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority)
 	# Revalidate before writing, including all generated originals and histories.
 	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class).is_empty():
 		checkpoint_status = "Estado inválido: no se guardó."

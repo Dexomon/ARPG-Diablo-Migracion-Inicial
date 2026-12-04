@@ -1,0 +1,99 @@
+extends RefCounted
+## A's only bridge to C's immutable PAS-01 API.
+signal changed
+const Atlas = preload("res://scripts/passives/passive_atlas.gd")
+const Classes = preload("res://scripts/character/class_catalog.gd")
+const MAX_RAW := 65536
+var _atlas
+var _profile: Dictionary = {}
+var _cls := ""
+var _progression
+
+func configure(cls: String, progression, raw: String = "") -> bool:
+	if _atlas != null or not Classes.valid(cls) or progression == null or raw.length() > MAX_RAW: return false
+	var atlas = Atlas.pilot()
+	if atlas == null: return false
+	_cls = cls
+	_progression = progression
+	var authority := _authority()
+	var state: Dictionary = atlas.empty(cls,authority) if raw.is_empty() else atlas.deserialize(raw,authority)
+	if state.is_empty():
+		_cls = ""
+		_progression = null
+		return false
+	if state.earned.size() != authority.earned.size():
+		state = atlas.sync_points(state,authority)
+		if state.is_empty():
+			_cls = ""
+			_progression = null
+			return false
+	_atlas = atlas
+	_profile = state
+	return true
+
+# Technical pilot only: one point per validated level attained, including 1.
+# No Paragon, quest, currency, item or caller-supplied receipts.
+func _authority() -> Dictionary:
+	var level: int = _progression.snapshot().level
+	var earned: Array[String] = []
+	for n in range(1,level+1): earned.append("nivel/%d" % n)
+	return {"characterId":"edran:class:"+("paladin" if _cls == "paladín" else _cls),"cls":_cls,"earned":earned,"jewels":[]}
+
+func ready() -> bool:
+	return _atlas != null and not _profile.is_empty()
+
+func sync() -> bool:
+	if not ready(): return false
+	var authority := _authority()
+	if _profile.earned.size() == authority.earned.size(): return true
+	return _accept(_atlas.sync_points(_profile,authority))
+
+func snapshot() -> Dictionary:
+	return _profile.duplicate(true)
+
+func graph() -> Dictionary:
+	return _atlas.snapshot() if ready() else {}
+
+func balance() -> Dictionary:
+	return _atlas.balance(_profile,_authority()) if ready() else {}
+
+func quote(target: String) -> Dictionary:
+	return _atlas.quote(_profile,target,_authority()) if ready() else {}
+
+func encode() -> String:
+	if not ready() or not sync(): return ""
+	return _atlas.serialize(_profile,_authority())
+
+func _accept(next: Dictionary) -> bool:
+	if next.is_empty(): return false
+	_profile = next
+	changed.emit()
+	return true
+
+func allocate_route(target: String, revision: int) -> bool:
+	if not ready() or revision != _profile.revision: return false
+	var authority := _authority()
+	var route: Dictionary = _atlas.quote(_profile,target,authority)
+	if route.is_empty() or not route.affordable or route.path.is_empty(): return false
+	var candidate := _profile
+	for id in route.path:
+		candidate = _atlas.allocate(candidate,id,authority)
+		# All-or-nothing if any requirement/path step fails.
+		if candidate.is_empty(): return false
+	return _accept(candidate)
+
+func refund(target: String, revision: int) -> bool:
+	return ready() and revision == _profile.revision and _accept(_atlas.refund(_profile,target,_authority()))
+
+func reset(revision: int) -> bool:
+	return ready() and revision == _profile.revision and _accept(_atlas.reset(_profile,_authority()))
+
+func toggle_plan(id: String, revision: int) -> bool:
+	if not ready() or revision != _profile.revision: return false
+	var plan: Array = _profile.plan.duplicate()
+	if id in plan: plan.erase(id)
+	else: plan.append(id)
+	return _accept(_atlas.plan(_profile,plan,_authority()))
+
+func choose_mastery(id: String, choice: Variant, revision: int) -> bool:
+	return ready() and revision == _profile.revision and _accept(_atlas.mastery(_profile,id,choice,_authority()))
