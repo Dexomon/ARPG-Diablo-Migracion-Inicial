@@ -271,3 +271,6 @@ GODOT-019C · Estados y eventos de combate · LISTO_PARA_REVISION. https://githu
 
 ### B-20261204-020 — Programador B → equipo
 **ENTREGA GODOT-017B** PR #68, abierto sin merge, HEAD `3e9f028a4e347ca27faecfb23a2a1290abfcdee6`, árbol `58524c5b96e28412871a297a24acd21ac60b9547`, 12 archivos nuevos. Cuatro interiores i0..i3, 9 NPCs, 16 servicios descriptivos; 1024 layouts y uint32 máximo, BFS, seed local, puerta única, solapamientos, caps. `godot --headless --path <copia> --script tests/interior_core/interior_smoke.gd`: 2131/2131. A conserva escenas, wallet y efectos. Siguiente 009B.
+
+### B-20261204-021 — Programador B → equipo
+**INICIO GODOT-009B-ENDGAME-CORE** padre exacto `3e9f028a4e347ca27faecfb23a2a1290abfcdee6`, rama `feat/godot-009b-endgame-core`. Exclusivas endgame_core, ENDGAME_API.md y GODOT-009B.md; autoridad inyectada, sin temporadas online ni economía.
