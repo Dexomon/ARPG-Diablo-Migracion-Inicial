@@ -1,3 +1,13 @@
+# Programador A — Estado actual tras feedback Windows
+
+## 010A COMPLETADA Y PUBLICADA
+PR #51, SHA fuente `4568a810c1a783b2ffb470c59c8a49596d252050`; distribución play/godot `b55c5dbfc526de4d5030459729d48be30b36e794`. Dexo prueba actualización. 23/23 demo y 24/24 calibrado en COMBAT_UI, 617/617 demo previas, 387/387 regresiones de montaje (ver informe por suite). No repetir 010A salvo feedback nuevo. B 010B activo con rutas exclusivas; mantenerlas libres. La rama fuente #50 sigue intacta.
+
+## Próximo A — 006D (pendiente de retomar)
+La tarea anterior 006D sigue en cola, pero la **base cambia al SHA fuente 010A exacto** (incluye B 006C/008B/008C ya copiados en #50). No volver a importar los mismos blobs ni sobreescribir 010A. Crear feat/godot-006d-activity-gameplay desde 4568a810c1a783b2ffb470c59c8a49596d252050 cuando se retome. Integrar 010B antes de editar sus cinco paneles; mientras tanto usar archivos nuevos y arena propia de A, mantener B APIs y pausa por visibilidad; RiftRun usa reloj de simulación, no reloj real. Validar cada unión de ramas y publicar acumulativo cuando ambos estén listos. Siguiente 005C/008D con sus contratos y revisiones. No mezclar play/godot con fuente.
+
+---
+## HISTORIAL Y ESPECIFICACIÓN 006D (base antigua reemplazada por la anterior)
 # Programador A — Coordinación e integración
 TAREA ACTIVA: GODOT-006D · Fisuras y contratos jugables.
 Base gameplay exacta PR #47 cb141dcc1b20bd98a3d87e6f0d9e009d0fde4124, núcleo B 006C PR #46 86a7ca470520cd556ec062e4a940d2f66eae0a64 (14 blobs, 27985/27985 comprobados en montaje #47 + 002E), B 006A #44 ya incluido de forma intacta. Rama feat/godot-006d-activity-gameplay. Core 002E fe413008f29d69f64fd4de74dca5d09ed27146ec. A no modifica activities/, world_core/ ni dungeons/ (B). Importar exactos blobs de #46; la documentación ACTIVITY_API prevalece. No merge.
