@@ -30,7 +30,7 @@ func _ready() -> void:
 	_message = Style.label(contents,"",Style.MUTED)
 	var help := Style.section(body,"Controles")
 	Style.label(help,"WASD movimiento · Espacio esquivar · F/clic ataque · 1/2 habilidades · E interactuar")
-	Style.label(help,"I inventario · T taller · C Cubo · P Paragon · N personaje · M expedición · H refugio",Style.MUTED)
+	Style.label(help,"I inventario · T taller · C Cubo · P Paragon · N personaje · M expedición · G mapa · H refugio",Style.MUTED)
 	panel.hide()
 	Style.focus_when_open(panel,_resume)
 

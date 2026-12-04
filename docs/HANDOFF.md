@@ -1,5 +1,10 @@
 # Entrega entre agentes
 
+## GODOT-011C — Regiones físicas y Atlas
+
+Rama feat/godot-011c-region-gameplay desde #54 + B #55. 35 regiones de cinco actos conectadas con entradas físicas, atlas G, minimapa, enemigos provisionales, XP/loot existente y sesión transitoria. 194/194 nuevas, 131324/131324 núcleo B con core y 421/421 regresiones. [Informe](../godot-prototype/docs/GODOT-011C.md). B 012B activa; C 007A activa. Próximo integración de criaturas/Atlas de pasivas o 006D.
+
+
 ## GODOT-013A — Inicio, pausa y perfiles
 
 Rama feat/godot-013a-start-menu desde #53 (9d1aaf2), menú principal de 7 clases/perfiles verificados, opciones y guía de controles; Esc pausa y regreso seguro. 35/35 comprobaciones nuevas en Godot Linux. [Informe](../godot-prototype/docs/GODOT-013A.md). B 011B sigue generador de regiones; C 007A activo Atlas de disciplinas. No modificar núcleos ni main.
