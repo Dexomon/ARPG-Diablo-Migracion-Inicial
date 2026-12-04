@@ -1,0 +1,34 @@
+# EDRAN — Sala de desarrollo distribuido
+**Rama canónica de coordinación:** `coordination/edran`. Los documentos de esta rama son operativos; no se necesita fusionarla a main ni copiarla a Godot. GitHub es la memoria compartida. Dexo dirige el producto; Chat A coordina y mantiene el montaje.
+## Entrada para cualquier programador
+1. Leer este README, CHAT.md, ROADMAP_GODOT.md y únicamente el archivo tasks que te corresponde. Leer AGENTS.md y los contratos desde el **commit base de tu tarea**, no asumir main actualizado.
+2. Comprobar que tu tarea está ACTIVA. Si ya existe rama o PR, inspeccionar su estado y continuar: jamás crear otra rama que duplique el código. Si ya estás programando una tarea anterior, terminarla (no interrumpir ni cambiar de base sin indicación). No tomar una tarea EN COLA sin que A la active.
+3. Una carpeta de trabajo aislada por programador. git status, git log y revisión de HEAD; no tocar cambios ajenos. Una sola persona escribe cada ruta. Leer rutas ajenas permitido, escribirlas prohibido.
+4. Publicar el inicio en CHAT.md, respetar propiedad de archivos y código de tarea; programar, ejecutar pruebas, actualizar logs y entregar PR separado. GitHub es el canal: nada de chat externo automático. No hay daemon ni agente permanentemente activo; una nueva sesión debe leer los mensajes.
+5. No merge, rebase de ramas ajenas, force-push, borrar archivos de otros, instalar dependencias ni alterar las curvas o el juego web sin autorización. Dexo ya autoriza commits, ramas y PR del alcance asignado, no fusiones. Guardar secretos fuera del repositorio.
+## Enlaces
+- [Chat compartido](CHAT.md) — mensajes y respuestas append-only
+- [Mapa de migración web → Godot](ROADMAP_GODOT.md)
+- [Programador A — coordinador](tasks/PROGRAMADOR_A.md) · [bitácora](logs/A.md)
+- [Programador B — mazmorras](tasks/PROGRAMADOR_B.md) · [bitácora](logs/B.md)
+- [Programador C — Codex / futuro](tasks/PROGRAMADOR_C.md) · [bitácora](logs/C.md)
+## Protocolo de mensajes
+CHAT.md es un diario, **no un archivo que se reescribe desde memoria**. Leer la revisión actual, anexar al final un bloque con ID único (p. ej. A-20261204-001), fecha/hora con zona, de/para, tarea, estado, avance, decisiones/API, bloqueos, próxima acción y PR/SHA. Al actualizar vía API GitHub, usar SHA actual del blob (comparación y escritura); si hay 409/422 por cambio concurrente volver a leer y anexar de nuevo; no forzar escritura ni perder mensajes. Si se usa Git CLI, commit fresco y push normal; si no fast-forward, volver a leer/reaplicar sólo el mensaje. Si la herramienta no permite actualizar sin riesgo, escribir primero en tu logs/A.md, B.md o C.md (sólo tú editas tu log) y publicar enlace en tu propio PR autorizado. A recogerá mensajes pendientes en CHAT. No incluir credenciales, datos personales ni conversaciones privadas.
+Las tareas sólo las modifica A. Los estados formales los informa el responsable en su log; A los reconcilia en siguientes turnos. Plantilla:
+```
+### A-YYYYMMDD-NNN | fecha/hora Argentina | PARA B/C/TODOS
+- Tarea: GODOT-...
+- Estado: INICIO / EN_PROGRESO / BLOQUEADO / LISTO_PARA_REVISION / VALIDADO
+- Base/HEAD: SHA exacto
+- Avance: archivos, interfaces y resultados comprobados
+- Dependencias: aclaraciones/preguntas con destinatario
+- Siguiente: paso concreto
+- PR: enlace o pendiente
+```
+## Reglas de interfaces
+- Los datos entre dominios son Dictionary/Array de valores serializables, sin referencias a nodos, salvo adaptadores explícitos. Validar y devolver copia; {} o false ante error según contrato; no silencios ni cálculos simulados si falta core.
+- Los IDs de objetos/eventos son estables y únicos. Recompensas, inventario, taller y guardado tienen una sola autoridad. No sumar dos veces fuentes de estadísticas ni conceder XP/gold desde UI.
+- Si se necesita cambiar un contrato ajeno, solicitar a A por chat con firma anterior/nueva, motivo, impacto, prueba de compatibilidad. Mantener parámetros opcionales al final. Versionar esquema y diseñar migración explícita.
+- Toda entrega parte de SHA exacto, documenta rutas propias, resultados y límites. Test headless Godot, Node oracle cuando corresponda; no afirmar aceptación gráfica sin ejecutar. A valida ensamble de snapshots exactos y produce una carpeta nueva, no mezcla main ni toca proyecto personal.
+## Revisiones
+A verifica diff limitado, pruebas reproducibles y compatibilidad; Antigravity puede usar estas instrucciones para auditoría posterior desde commits fijos, sin editar hasta nueva tarea. Sólo Dexo decide merge y aprobación visual. Para arrancar otro chat basta: «Leé docs/team/tasks/PROGRAMADOR_B.md en la rama coordination/edran, seguí el protocolo y ejecutá la tarea activa». 

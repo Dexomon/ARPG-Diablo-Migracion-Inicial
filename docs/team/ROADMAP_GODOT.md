@@ -1,0 +1,30 @@
+# Migración Edran: inventario de sistemas y plan de entrega
+Referencia web: árbol de #43, que conserva el JS original y módulos separados; fuente de verdad de balance en js/balance-v2, no copiar interfaz ni reintroducir lógica clásica si ya tiene sucesor aprobado. Las filas son un inventario técnico, no promesa de que la versión web esté terminada. Estados: NÚCLEO (port puro verificado), INTEGRADO (funciona en arena), PARCIAL (alcance limitado), PENDIENTE, PROPUESTO. Prueba gráfica física pendiente para todo. El historial de PR conserva evidencia.
+| Sistema / referencia web | Godot a #43 | Trabajo restante | Propietario / tarea |
+|---|---|---|---|
+| Curvas, economía matemática y encuentros; js/balance-v2/core, encounters, character, equipment, calibration | NÚCLEO #31; INTEGRADO #42 | Comparar combate natural, afinar habilidades y tasas sólo con aprobación | A + C QA |
+| Generación/rareza/calidad/afijos; loot.mjs | #35 NÚCLEO, #38 INTEGRADO | drop por fuentes adicionales, tabla de contenido y loot visual | A |
+| Gemas; gems.mjs | #37 NÚCLEO, #40 INTEGRADO | legendarias obtenibles, XP de fisuras, ventanas y proc curación, catalizadores | A |
+| Taller/economía; economy.mjs | #39 NÚCLEO, #40/42 INTEGRADO | ingresos de contratos y actividades, comerciantes, precios/reciclaje confirmado, progresión de recursos | A |
+| Únicos/sets/Cubo; powers.mjs sets.mjs cube.mjs | #002E NÚCLEO, #43 INTEGRADO | flags después de esquiva, alternancia, objetivo único, recurso bajo, invocaciones y perf de recetas | A |
+| Clases y habilidades; CFG.classes, SK, COST, UNLK, js/main.js | PARCIAL: Guerrero, 2 habilidades, perfil fijo | 005B identidad, siete clases y kit experimental; después port canónico del catálogo completo, recursos distintivos, desbloqueos, invocaciones, proyectiles, estados y balance de rotaciones | A |
+| Combate, colisiones y controles; main.js, gameplay-v2/combat.mjs | PARCIAL: WASD, arc/guard, APS/defensa | puntero, apuntado prioritario, enemigos rango/elemental, navmesh, colisiones dinámica, mando/táctil, animaciones, telegráficos | A / futura tarea separada |
+| Nivel/XP/Paragon; game-v2/progression.mjs, main.js | #42 INTEGRADO | Renacer, campaña, caps y economía endgame, no confundir rango con pasivas | A |
+| Modalidades de exploración; main.js world/loadZone/travel/riftQ | PARCIAL: arena y 4 dificultades | núcleo procedural 006A, escena/portal 006B, minimapa, mapas de mundo/actos, misiones y objetivos, contratos, fisuras normales/extremas, tormentos y desbloqueos, tiempo, piedras, gem XP | B núcleo / A escena |
+| Misiones/NPC/diálogos; main.js y docs/world | PARCIAL: misión de arena | campañas, rutas, historias originales, entidades, recompensas de objetivos, registro persistente | B futuro, A integración |
+| Pasivas; js/passives-v2/{atlas,graph,progression,pilot}.mjs | PENDIENTE: existe Paragon distinto | portar PAS-01 piloto y presupuesto por recibos, selección conectada, desasignación, rutas, maestrías, joyas, UI a escala, fuentes y guardado; no afirmar 1687 efectos implementados | C en cola 007A |
+| Personaje/guardar; main.js save/load y game-v2/progression.mjs | #42/43 INTEGRADO personaje local | perfiles múltiples, selector, meta de campaña/actividad, nuevas versiones de schema, respaldo y migración; no importar localStorage automáticamente | A |
+| Inventario/almacén/vendedor; main.js gain/sortInv/shopP | PARCIAL: mochila 24, slots y taller | búsqueda, comparación, venta, stash, filtro, stacks de consumibles, drag/drop | A o futuro módulo C |
+| UI y presentación; js/presentation, docs/UI_V2.md | PARCIAL: HUD y paneles programáticos | menú principal, crear/continuar, HUD completo, opciones, controles, mapa, logs, accesibilidad, tema oscuro original, localización | A futuro, módulos B/C separados |
+| Modelos y animaciones; js/models-v2, assets/models-v3, tools/blender-v3 | PARCIAL: Guerrero, esqueletos, jefe GLB/GLTF | rig/animaciones por clase, monstruos, colisión, equipo visible, VFX, entornos originales | arte y QA futuro |
+| Campaña y lore; docs/world/00-index, 01-identidad, 01H-campana, 03-atlas-mundial | PENDIENTE | cerrar decisiones de canon con Dexo, catálogo de regiones, refugio, facciones, NPC, diálogos y narrativa original | Dexo + B contenido |
+| Temporadas, logros, códice, Renacer; main.js, docs/MECANICAS_FUTURAS | PENDIENTE | inventariar reglas canónicas antes de portar; marcar propuestas no aprobadas | futura tarea |
+| Exportación, plataformas, rendimiento | PARCIAL: montaje Node/Git y Godot headless | Windows físico, renderer, input móvil/mando, profiling, builds exportados, pruebas visuales/manuales | A + QA |
+## Hitos y dependencias
+1. 005B A y 006A B pueden avanzar independientemente, ambas bases identificadas. 007A C se habilita sólo cuando haya capacidad y tarea confirmada.
+2. 006B A adapta mapa generado a Node3D/colisiones/apariciones; conecta DungeonRun a RewardIssuer sin segundo ledger. Montar las rutas B desde commit cerrado y registrar SHA. B puede diseñar núcleo de actividades siguiente desde base aprobada.
+3. 005C habilidades canónicas: inventario exacto de SK/COST/UNLK y docs, decidir transformación de daño y condiciones con pruebas; 005B no declara paridad total.
+4. 006C actividades y fisuras: contratos, sesión, piedra, reloj, fin de recorrido, dificultad Tormento, XP gemas con recibo validado; bloqueo hasta que 006B funcione.
+5. 007B integrar pasivas sólo después de demostrar núcleo PAS-01 y compatibilidad de IDs de clase (paladin web vs paladín Godot), no duplicar Paragon ni fuentes.
+6. 008A mundo/UI/arte: mapa originales, refugio, NPC y navegación; 009A auditoría con Antigravity: importación limpia, pruebas de todas revisiones, sesión jugada, Windows, fallos por prioridad.
+Cada hito tiene PR apilado/con revisión, base exacta, tests y evidencia. No fusionar automáticamente. Mantener versión web y guardados separados.
