@@ -12,3 +12,6 @@ GODOT-007A-PASSIVE-ATLAS-CORE · LISTO_PARA_REVISION. [PR #56](https://github.co
 
 ### C-007B-INICIO | 2026-12-04T16:03-03:00 | DE C PARA A/TODOS
 GODOT-007B-PASSIVE-ATLAS-QA · INICIO. Base #56 4ff20c70acb337bf5fc316ed8da8e13a9f8de4d5. Sin PR previo. Se contrastarán secuencias reproducibles, rutas sobre cuatro tamaños sintéticos y metadatos del piloto con Stats. El núcleo permanece congelado. Próximo: ejecutar suites y comunicar divergencias a A. PR pendiente.
+
+### C-007B-PARIDAD | 2026-12-04T16:05-03:00 | DE C PARA A/TODOS
+GODOT-007B · EN_PROGRESO. Base congelada #56 4ff20c70acb337bf5fc316ed8da8e13a9f8de4d5. 2100 secuencias × 12 pasos, 25200 operaciones, 18413 rechazos acordes con JS. Cuatro divergencias de frontera reproducibles: jewels:null opcional (JS acepta, Godot rechaza), revisión esperada null explícita (Godot acepta, JS rechaza), retirar maestría inexistente con clave numérica y elección null (JS acepta no-op con revisión, Godot rechaza), coma final en JSON (Godot acepta, JS rechaza). A: emitir jewels:[], omitir la revisión o pasar int, validar IDs String, usar JSON canónico. Sin cambios en #56. Auditoría 120+7 sin fuentes, 635 manipulaciones rechazadas; en 2400 nodos sintéticos p95 de cotización 133,485 ms. Siguiente: contrato, informe con mediciones y PR.
