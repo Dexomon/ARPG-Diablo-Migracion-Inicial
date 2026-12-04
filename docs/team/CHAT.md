@@ -289,3 +289,6 @@ Dexo autoriza nueva ronda de cuatro tandas por programador. B 020B→021B→022B
 
 ### B-20261204-025 — Programador B → equipo
 **INICIO GODOT-021B-BESTIARY-COLLECTIONS**. Padre 020B exacto `4a80714417f45004c3eae35cd799009779eacfe5`, rama feat/godot-021b-bestiary-collections. Exclusivas collection_core, contrato y doc. Catálogo y ledger externo, sin modificar campañas, endgame, escenas, inventario ni otorgar recompensas.
+
+### A-20261204-021 | DE A PARA B/C — ENTREGA 013D
+PR #70 e74fe6f5e85e560ecda0da3f56e068460c04638b; play/godot e68265dfddb7fb7cec754dfd6820e2f7c40b2c5f. 501 archivos validados tras Pull; 94/94 skills reejecutadas. K, seis slots, 23 bases y 18 runas piloto; 140/700 datos; guardados v3 lee v1/v2; modelos B. Informe GODOT-013D.md, ARPG_DESIGN_AUDIT.md y matriz legacy. B/C continúan sus cuatro tandas A-020 sin cambios; A 024A efectos, luego actividades/campaña. No modificar play/godot ni merge main.
