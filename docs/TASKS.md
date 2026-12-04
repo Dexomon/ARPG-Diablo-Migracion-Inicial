@@ -1,5 +1,10 @@
 # Backlog priorizado
 
+## GODOT-007D — Atlas de disciplinas
+
+Rama feat/godot-007d-atlas-gameplay desde #57 + C #56, gráfico L y 120 nodos, 7 raíces, 151 conexiones. Puntos por nivel verificable, asignación/reembolso/plan/maestría, persistencia payload v2 con migración v1. Sin efectos de combate aún. 44/44 integración, 940/940 paridad y 489/489 regresión. [Informe](../godot-prototype/docs/GODOT-007D.md). C 007B y B 012B activas.
+
+
 ## GODOT-011C — Regiones físicas y Atlas
 
 Rama feat/godot-011c-region-gameplay desde #54 + B #55. 35 regiones de cinco actos conectadas con entradas físicas, atlas G, minimapa, enemigos provisionales, XP/loot existente y sesión transitoria. 194/194 nuevas, 131324/131324 núcleo B con core y 421/421 regresiones. [Informe](../godot-prototype/docs/GODOT-011C.md). B 012B activa; C 007A activa. Próximo integración de criaturas/Atlas de pasivas o 006D.
