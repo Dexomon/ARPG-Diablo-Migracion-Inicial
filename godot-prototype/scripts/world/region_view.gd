@@ -13,17 +13,26 @@ const COLORS := {
 var _gates: Dictionary = {}
 var _gate_labels: Dictionary = {}
 var _gate_rings: Dictionary = {}
+const Population = preload("res://scripts/integration/region_population.gd")
+const Presentation = preload("res://scripts/world_presentation_view/view.gd")
+const Styles = preload("res://scripts/world_presentation_core/biome_style.gd")
+var tile_size := 6.0
+var decoration: Node3D
+var scenery_count := 0
+var border_count := 0
 var _level := 1
 
 func configure(layout: Dictionary) -> bool:
 	if not _layout.is_empty() or not RegionValidator.validate(layout): return false
 	_layout = layout.duplicate(true)
+	tile_size = Population.tile_size(layout.zoneId)
 	return true
 
 func _ready() -> void:
 	if _layout.is_empty(): return
-	var palette: Array = COLORS[_layout.paletteId]
-	_box(Vector3(0,-.25,0),Vector3(_layout.width*TILE,.5,_layout.height*TILE),Color(palette[0]))
+	var style := Styles.get_style(_layout.paletteId)
+	var palette: Array = [style.groundColor,style.wallColor,style.ambientColor]
+	_box(Vector3(0,-.25,0),Vector3(_layout.width*tile_size,.5,_layout.height*tile_size),Color(palette[0]))
 	for y in range(_layout.height):
 		var x := 0
 		while x < _layout.width:
@@ -33,10 +42,14 @@ func _ready() -> void:
 			var first := x
 			while x < _layout.width and _layout.tiles[y][x] == 1: x += 1
 			var middle := (tile_center(Vector2i(first,y))+tile_center(Vector2i(x-1,y)))*.5
-			_box(middle+Vector3(0,.85,0),Vector3((x-first)*TILE,1.7,TILE),Color(palette[1]))
+			_box(middle+Vector3(0,.85,0),Vector3((x-first)*tile_size,1.7,tile_size),Color(palette[1]))
 			wall_bodies += 1
-	for prop in _layout.props:
-		_prop(prop,Color(palette[2]))
+	decoration = Presentation.new()
+	add_child(decoration)
+	if not decoration.build(_layout,{"tileSize":tile_size,"origin":Vector3(-_layout.width*tile_size/2,0,-_layout.height*tile_size/2)}):
+		for prop in _layout.props: _prop(prop,Color(palette[2]))
+	_add_scenery(Color(palette[2]),Color(palette[0]))
+	_add_border(Color(palette[1]),Color(palette[2]))
 	for gate in _layout.gates:
 		_gate(gate)
 	update_level(_level)
@@ -111,3 +124,103 @@ func nearby(actor: Node3D) -> String:
 			radius = distance
 			target = id
 	return target
+
+func dimensions_m() -> Vector2:
+	return Vector2(_layout.width,_layout.height)*tile_size
+
+func tile_center(cell: Vector2i) -> Vector3:
+	return Vector3((cell.x+.5-_layout.width*.5)*tile_size,0,(cell.y+.5-_layout.height*.5)*tile_size)
+
+func cell_at(pos: Vector3) -> Vector2i:
+	return Vector2i(floori(pos.x/tile_size+_layout.width*.5),floori(pos.z/tile_size+_layout.height*.5))
+
+func position_for_member(member: Dictionary) -> Vector3:
+	return position_for(member)+Vector3(member.offsetX,0,member.offsetZ)
+
+## Deterministic surface detail; no colliders in open paths, no gameplay IDs.
+func _add_scenery(accent: Color, ground: Color) -> void:
+	var reserved := {}
+	for p in _layout.spawns+_layout.gates+_layout.props+[_layout.entrance]:
+		reserved[Vector2i(p.x,p.y)] = true
+	var rng := RandomNumberGenerator.new()
+	rng.seed = _layout.seed ^ 0xFEDCA
+	var transforms: Array[Transform3D] = []
+	var colors: Array[Color] = []
+	for y in range(1,_layout.height-1):
+		for x in range(1,_layout.width-1):
+			if _layout.tiles[y][x] != 0 or reserved.has(Vector2i(x,y)): continue
+			if rng.randf() > .35: continue
+			for i in range(3):
+				var pos := tile_center(Vector2i(x,y))+Vector3(rng.randf_range(-.42,.42)*tile_size,.025,rng.randf_range(-.42,.42)*tile_size)
+				transforms.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled_local(Vector3(rng.randf_range(.4,1.4),.04,rng.randf_range(.3,1.0))),pos))
+				colors.append(ground.lerp(accent,rng.randf_range(.05,.32)))
+	var mesh := BoxMesh.new()
+	var material := StandardMaterial3D.new()
+	material.vertex_color_use_as_albedo = true
+	mesh.material = material
+	var batch := MultiMesh.new()
+	batch.transform_format = MultiMesh.TRANSFORM_3D
+	batch.use_colors = true
+	batch.mesh = mesh
+	batch.instance_count = transforms.size()
+	for i in range(transforms.size()):
+		batch.set_instance_transform(i,transforms[i])
+		batch.set_instance_color(i,colors[i])
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = batch
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+	scenery_count = transforms.size()
+
+## Vertical silhouettes placed inside existing solid terrain. The wall collision
+## remains authoritative; nothing new blocks a gate, spawn or open route.
+func _add_border(wall: Color, accent: Color) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = _layout.seed ^ 0x13579
+	var tops: Array[Transform3D] = []
+	var bases: Array[Transform3D] = []
+	for y in range(1,_layout.height-1):
+		for x in range(1,_layout.width-1):
+			var cell := Vector2i(x,y)
+			if walkable(cell) or not STEPS.any(func(step): return walkable(cell+step)): continue
+			if rng.randf() > .48: continue
+			var pos := tile_center(cell)+Vector3(rng.randf_range(-.18,.18)*tile_size,0,rng.randf_range(-.18,.18)*tile_size)
+			var height := rng.randf_range(2.0,4.0)
+			var width := rng.randf_range(1.2,2.5)
+			var basis := Basis(Vector3.UP,rng.randf()*TAU)
+			if _layout.paletteId == "forest":
+				bases.append(Transform3D(basis.scaled_local(Vector3(.48,2.5,.48)),pos+Vector3(0,2,0)))
+				tops.append(Transform3D(basis.scaled_local(Vector3(width,height,width)),pos+Vector3(0,2.4+height*.5,0)))
+			else:
+				tops.append(Transform3D(basis.scaled_local(Vector3(width,height,width)),pos+Vector3(0,1.2+height*.5,0)))
+	var spike := CylinderMesh.new()
+	spike.top_radius = .08 if _layout.paletteId != "citadel" else .5
+	spike.bottom_radius = .5
+	spike.height = 1
+	spike.radial_segments = 5 if _layout.paletteId != "citadel" else 4
+	_batch_border(spike,tops,wall.lerp(accent,.35))
+	if not bases.is_empty():
+		var trunk := CylinderMesh.new()
+		trunk.top_radius = .35
+		trunk.bottom_radius = .5
+		trunk.height = 1
+		trunk.radial_segments = 5
+		_batch_border(trunk,bases,Color("#574534"))
+	border_count = tops.size()
+
+func _batch_border(mesh: PrimitiveMesh, transforms: Array[Transform3D], color: Color) -> void:
+	if transforms.is_empty(): return
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = .95
+	mesh.material = material
+	var batch := MultiMesh.new()
+	batch.transform_format = MultiMesh.TRANSFORM_3D
+	batch.mesh = mesh
+	batch.instance_count = transforms.size()
+	for i in range(transforms.size()):
+		batch.set_instance_transform(i,transforms[i])
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = batch
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)

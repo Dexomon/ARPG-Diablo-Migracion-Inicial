@@ -80,6 +80,11 @@ var region_journey
 var region_view
 var region_map
 var region_panel
+const LocalRegionPanel = preload("res://scripts/world/local_region_panel.gd")
+var local_region_panel
+var _world_env: WorldEnvironment
+var _base_environment: Environment
+var _last_region_cell := Vector2i(-1,-1)
 var region_layout: Dictionary = {}
 var _pending_region_gate := ""
 const RefugeView = preload("res://scripts/world/refuge_view.gd")
@@ -168,6 +173,8 @@ func _ready() -> void:
 	env.ambient_light_color = Color("#bcc9db")
 	env.ambient_light_energy = 0.55
 	world.environment = env
+	_world_env = world
+	_base_environment = env
 	add_child(world)
 	player = Player.new()
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -269,6 +276,8 @@ func _ready() -> void:
 		region_panel = RegionPanel.new()
 		region_panel.enter = _start_region
 		add_child(region_panel)
+		local_region_panel = LocalRegionPanel.new()
+		add_child(local_region_panel)
 		region_map = RegionMap.new()
 		region_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hud.add_child(region_map)
@@ -399,6 +408,8 @@ func _build_arena_world() -> void:
 		_spawn(p, false)
 
 func _dispose_world() -> void:
+	if is_instance_valid(_world_env): _world_env.environment = _base_environment
+	if is_instance_valid(camera): camera.size = 13
 	if is_instance_valid(player) and player.skill_runtime!=null: player.skill_runtime.clear_flights()
 	if is_instance_valid(_zone):
 		remove_child(_zone)
@@ -414,7 +425,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,passive_panel,character_sheet,skill_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,local_region_panel,passive_panel,character_sheet,skill_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -444,6 +455,9 @@ func _toggle_menu(window) -> void:
 		window.toggle()
 	else:
 		if window == dungeon_panel: window.configure(inventory.level,next_difficulty,dungeon_layout.get("activityId",""))
+		if window == local_region_panel:
+			if region_journey == null: return
+			window.configure(region_layout,region_journey.exploration(),region_view.cell_at(player.global_position),inventory.level,region_view.dimensions_m())
 		if window == region_panel:
 			var current: String = region_journey.zone() if region_journey != null else "town"
 			var discovered: Array = region_journey.travel.snapshot().discovered if region_journey != null else ["town"]
@@ -482,6 +496,9 @@ func _handle_menus() -> bool:
 	if Input.is_action_just_pressed("close_menu"):
 		if player.inventory_open: _close_panels()
 		else: _toggle_menu(pause_menu)
+		return true
+	if Input.is_action_just_pressed("local_map") and region_journey != null:
+		_toggle_menu(local_region_panel)
 		return true
 	if Input.is_action_just_pressed("hud_details"):
 		_toggle_menu(character_sheet)
@@ -642,15 +659,19 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 		# In a continuous expedition, no free heal, potion refill or cooldown reset.
 		player.global_position = arrival
 		player.velocity = Vector3.ZERO
-	for spawn in region_layout.spawns:
+	for spawn in preparation.members:
 		if not region_journey.defeated(spawn.id):
-			_spawn(view.position_for(spawn),spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id,preparation.creatures[spawn.id])
+			_spawn(view.position_for_member(spawn),spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id,preparation.creatures[spawn.id])
 	view.update_level(inventory.level)
-	region_map.configure(region_layout)
+	_world_env.environment = RegionView.Presentation.make_environment(region_layout.paletteId)
+	camera.size = 18
+	_last_region_cell = view.cell_at(player.global_position)
+	region_journey.reveal(_last_region_cell)
+	region_map.configure(region_layout,region_journey.exploration())
 	region_map.show()
 	region_map.update_marker(view.cell_at(player.global_position),inventory.level)
 	_snap_camera()
-	hud.notice.text = "Explorá las conexiones físicas. G abre el mapa."
+	hud.notice.text = "Explorá la región · Tab mapa local · G mapa de actos."
 
 func _travel_region(destination: String) -> bool:
 	if region_journey == null or _transitioning or player.inventory_open or not player.health.alive(): return false
@@ -987,8 +1008,12 @@ func _process(delta: float) -> void:
 			"Salida abierta (E)" if dungeon_run.can_exit() else "Salida sellada"])
 		if dungeon_run.can_exit() and player.health.alive(): hud.notice.text = "Recogé tu botín y alcanzá la salida verde."
 	elif region_journey != null:
-		region_map.update_marker(region_view.cell_at(player.global_position),inventory.level)
-		hud.set_quest("%s · Enemigos: %d · E entradas · G mapa" % [RegionBridge.World.get_zone(region_layout.zoneId).name,remaining])
+		var cell: Vector2i = region_view.cell_at(player.global_position)
+		if cell != _last_region_cell:
+			_last_region_cell = cell
+			if region_journey.reveal(cell): region_map.update_exploration(region_journey.exploration())
+		region_map.update_marker(cell,inventory.level)
+		hud.set_quest("%s · Enemigos: %d · E entradas · Tab mapa" % [RegionBridge.World.get_zone(region_layout.zoneId).name,remaining])
 		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
 		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
 	elif in_refuge:

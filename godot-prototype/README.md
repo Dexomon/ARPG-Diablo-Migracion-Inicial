@@ -110,3 +110,6 @@ Diario de misión por eventos idempotentes, objetivos secuenciales, NPC de prueb
 
 ## Paquete QA acumulativo
 Rama test/godot-prealpha-completa: base jugable #47, núcleo Codex 002E y los 30 archivos originales de #46/#48/#49. Sin cambios de gameplay ni merge; B dispone de tres suites adicionales, aún sin integración física. Ver INSTALL_ORDER.md.
+
+# GODOT-028A — regiones semiabiertas
+Los cinco campos triplican su escala lineal y las zonas secundarias duplican la de 025A; hay grupos de enemigos, ambiente y decoración por bioma, niebla de exploración. Tab mapa local pausado, G mapa de campaña, E entradas. La exploración sólo se conserva durante la expedición. Actualizar play/godot con Fetch/Pull; no copiar scripts manualmente. Detalles: [GODOT-028A](docs/GODOT-028A.md).

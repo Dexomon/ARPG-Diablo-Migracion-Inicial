@@ -172,3 +172,6 @@ node godot-prototype/tools/progression-reference.mjs
 git diff --exit-code -- godot-prototype/scripts/progression/reference_data.gd
 ```
 - En copia de integración que contenga también `balance/` de #31, añadir `-- --require-balance` al comando Godot. No copiar `balance/` a esta rama ni sustituir los módulos de Codex. Ver detalles en `docs/GODOT-004A.md`.
+
+## GODOT-028A
+Usar distribución play/godot completa. Si se ensambla manualmente: copiar world_presentation_view, world_presentation_core y sus contratos; integration/region_population.gd y region_scene_bridge.gd; world/region_view.gd, region_minimap.gd, local_region_panel.gd; versiones de enemy.gd, input_actions.gd, arena.gd y todos .uid. Las vistas campaign_view, collection_view, boss_view también se incluyen sin modificar (conexión posterior). Ejecutar region_gameplay_smoke, region_world_tour_smoke y encounter_gameplay_smoke con --calibrated --no-save. No alterar layout canónico. Ver contracts/REGION_EXPANSION_API.md.

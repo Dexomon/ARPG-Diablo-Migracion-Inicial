@@ -43,7 +43,7 @@ func _walk(id: String) -> void:
 	visited[id] = true
 	for mob in get_nodes_in_group("enemies"): mob.set_physics_process(false)
 	var current: Dictionary = scene.region_layout
-	verify(scene.region_view.wall_bodies > 0 and scene.region_view.is_inside_tree() and scene.remaining == current.spawns.size(),"actual scene actors/walls "+id)
+	verify(scene.region_view.wall_bodies > 0 and scene.region_view.is_inside_tree() and scene.remaining == Bridge.Population.compose(current).size(),"actual scene actors/walls "+id)
 	verify(scene.region_view._gate_labels.size() == current.gates.size(),"physical gate markers "+id)
 	var next: Array = current.gates.map(func(g):return g.toZone)
 	for target in next:

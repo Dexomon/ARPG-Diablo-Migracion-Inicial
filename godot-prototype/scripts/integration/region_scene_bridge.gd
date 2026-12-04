@@ -6,11 +6,13 @@ const Validator = preload("res://scripts/region_core/region_validator.gd")
 const World = preload("res://scripts/world_core/world_catalog.gd")
 const Content = preload("res://scripts/encounter_core/encounter_content.gd")
 const Travel = preload("res://scripts/world_core/world_travel.gd")
+const Population = preload("res://scripts/integration/region_population.gd")
 var travel = Travel.new()
 var seed: int
 var difficulty: int
 var _prepared: Dictionary = {}
 var _defeated: Dictionary = {}
+var _explored: Dictionary = {}
 var _configured := false
 
 func configure(id: String, world_seed: int, difficulty_index: int) -> bool:
@@ -44,15 +46,20 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 		var creatures := {}
 		for entry in content: creatures[entry.spawnId] = entry
 		var profiles := {}
-		for spawn in layout.spawns:
+		var members := Population.compose(layout)
+		for spawn in members:
+			if spawn.id != spawn.baseId:
+				var companion: Dictionary = creatures[spawn.baseId].duplicate(true)
+				companion.spawnId = spawn.id
+				creatures[spawn.id] = companion
 			var profile: Dictionary = battle.encounter(spawn.level,difficulty,spawn.archetype)
 			if profile.is_empty(): return {}
 			profiles[spawn.id] = profile
-		data = {"layout":layout,"profiles":profiles,"creatures":creatures}
+		data = {"layout":layout,"profiles":profiles,"creatures":creatures,"members":members}
 	var return_id: String = World.get_gate(zone(),destination).returnGateId
 	for gate in data.layout.gates:
 		if gate.gateId == return_id:
-			return {"quote":quote,"layout":data.layout.duplicate(true),"profiles":data.profiles.duplicate(true),"creatures":data.creatures.duplicate(true),"arrival":{"x":gate.x,"y":gate.y}}
+			return {"quote":quote,"layout":data.layout.duplicate(true),"profiles":data.profiles.duplicate(true),"creatures":data.creatures.duplicate(true),"members":data.members.duplicate(true),"arrival":{"x":gate.x,"y":gate.y}}
 	return {}
 
 func commit(preparation: Dictionary, player_level: int, battle) -> bool:
@@ -63,7 +70,7 @@ func commit(preparation: Dictionary, player_level: int, battle) -> bool:
 	if expected.is_empty() or preparation != expected: return false
 	if not travel.commit_travel(expected.quote): return false
 	if destination != "town" and not _prepared.has(destination):
-		_prepared[destination] = {"layout":expected.layout.duplicate(true),"profiles":expected.profiles.duplicate(true),"creatures":expected.creatures.duplicate(true)}
+		_prepared[destination] = {"layout":expected.layout.duplicate(true),"profiles":expected.profiles.duplicate(true),"creatures":expected.creatures.duplicate(true),"members":expected.members.duplicate(true)}
 	return true
 
 func defeated(spawn_id: String) -> bool:
@@ -71,8 +78,40 @@ func defeated(spawn_id: String) -> bool:
 
 func record_defeat(spawn_id: String) -> bool:
 	if not _prepared.has(zone()) or _defeated.has(spawn_id): return false
-	for spawn in _prepared[zone()].layout.spawns:
+	for spawn in _prepared[zone()].members:
 		if spawn.id == spawn_id:
 			_defeated[spawn_id] = true
 			return true
 	return false
+
+## Local fog of war: reveal nearby cells along unobstructed rays. Expedition only.
+func exploration() -> Dictionary:
+	return _explored.get(zone(),{}).duplicate()
+
+func reveal(cell: Vector2i) -> bool:
+	var current := zone()
+	if not _prepared.has(current): return false
+	var layout: Dictionary = _prepared[current].layout
+	if not _inside(layout,cell) or layout.tiles[cell.y][cell.x] != 0: return false
+	if not _explored.has(current): _explored[current] = {}
+	var known: Dictionary = _explored[current]
+	var changed := false
+	var radius := 3
+	for dy in range(-radius,radius+1):
+		for dx in range(-radius,radius+1):
+			var end := cell+Vector2i(dx,dy)
+			if dx*dx+dy*dy > radius*radius or not _inside(layout,end): continue
+			var steps := maxi(absi(dx),absi(dy))
+			for i in range(1,steps+1):
+				var point := Vector2i(roundi(cell.x+float(dx)*i/steps),roundi(cell.y+float(dy)*i/steps))
+				if not known.has(point):
+					known[point] = true
+					changed = true
+				if layout.tiles[point.y][point.x] != 0: break
+	if not known.has(cell):
+		known[cell] = true
+		changed = true
+	return changed
+
+static func _inside(layout: Dictionary, cell: Vector2i) -> bool:
+	return cell.x >= 0 and cell.y >= 0 and cell.x < layout.width and cell.y < layout.height
