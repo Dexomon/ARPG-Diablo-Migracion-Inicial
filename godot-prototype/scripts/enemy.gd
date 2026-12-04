@@ -10,6 +10,7 @@ var health = Health.new()
 var visual = Visual.new()
 var target: CharacterBody3D
 var boss: bool = false
+var encounter_profile: Dictionary = {}
 var state: State = State.IDLE
 var timer: float = 0.0
 var heading := Vector3.FORWARD
@@ -17,18 +18,20 @@ var telegraph: MeshInstance3D
 var damage_amount: int = 12
 var reach: float = 1.7
 var move_speed: float = 2.4
+var path_provider: Callable
 
 func _ready() -> void:
 	collision_layer = 4
 	collision_mask = 1 | 2 | 4
 	add_to_group("enemies")
 	add_child(health)
-	health.setup(220 if boss else 56)
+	health.setup(roundi(encounter_profile.health) if not encounter_profile.is_empty() else (220 if boss else 56))
 	health.defeated.connect(_defeat)
 	if boss:
 		damage_amount = 25
 		reach = 2.8
 		move_speed = 1.8
+	if not encounter_profile.is_empty(): damage_amount = maxi(1,roundi(encounter_profile.damage))
 	var h := 2.5 if boss else 1.6
 	var r := 0.65 if boss else 0.35
 	var collider := CollisionShape3D.new()
@@ -88,8 +91,12 @@ func _physics_process(delta: float) -> void:
 				visual.play("attack", true)
 			else:
 				state = State.CHASE
-				heading = offset.normalized()
-				desired = heading * move_speed
+				var pursuit := offset
+				if path_provider.is_valid() and not Combat.clear_path(self,target):
+					pursuit = path_provider.call(global_position,target.global_position)-global_position
+					pursuit.y = 0
+				if pursuit.length_squared() > .0001: heading = pursuit.normalized()
+				desired = pursuit.normalized() * move_speed
 				visual.play("walk")
 		State.WINDUP:
 			timer -= delta

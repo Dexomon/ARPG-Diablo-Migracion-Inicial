@@ -19,7 +19,7 @@ func _ready() -> void:
 	stack.add_theme_constant_override("separation", 8)
 	panel.add_child(stack)
 	var title := Label.new()
-	title.text = "Inventario · Edran (experimental)"
+	title.text = "Inventario · Loot 2.0" if inventory.mode() == "loot2" else "Inventario · Edran (experimental)"
 	title.add_theme_font_size_override("font_size", 19)
 	stack.add_child(title)
 	bag_list = ItemList.new()
@@ -48,13 +48,15 @@ func refresh() -> void:
 		return
 	bag_list.clear()
 	for item in inventory.bag():
-		var index := bag_list.add_item(Item.label(item))
+		var index := bag_list.add_item(inventory.label_for(item))
 		bag_list.set_item_metadata(index, item.id)
+		bag_list.set_item_tooltip(index, inventory.details_for(item))
 	gear_list.clear()
 	var equipment: Dictionary = inventory.equipment()
 	for slot in equipment:
-		var index := gear_list.add_item(slot + ": " + Item.label(equipment[slot]))
+		var index := gear_list.add_item(slot + ": " + inventory.label_for(equipment[slot]))
 		gear_list.set_item_metadata(index, slot)
+		gear_list.set_item_tooltip(index, inventory.details_for(equipment[slot]))
 
 func toggle() -> bool:
 	panel.visible = not panel.visible
@@ -64,7 +66,7 @@ func _equip() -> void:
 	var chosen := bag_list.get_selected_items()
 	if chosen.size() > 0:
 		var id: String = bag_list.get_item_metadata(chosen[0])
-		message.text = "Equipado (sin cambio de poder)" if inventory.equip(id) else "No compatible."
+		message.text = "Equipado · vista de estadísticas actualizada" if inventory.equip(id) else "No compatible o nivel insuficiente."
 
 func _unequip() -> void:
 	var chosen := gear_list.get_selected_items()
