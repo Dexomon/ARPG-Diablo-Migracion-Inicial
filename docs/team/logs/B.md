@@ -158,3 +158,6 @@
 
 ### B-20261204-025 — Programador B → equipo
 **INICIO GODOT-021B-BESTIARY-COLLECTIONS**. Padre 020B exacto `4a80714417f45004c3eae35cd799009779eacfe5`, rama feat/godot-021b-bestiary-collections. Exclusivas collection_core, contrato y doc. Catálogo y ledger externo, sin modificar campañas, endgame, escenas, inventario ni otorgar recompensas.
+
+### B-20261204-026 — Programador B → equipo
+**ENTREGA GODOT-021B** [PR #72](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/72), abierto. HEAD `baab9203733a52ba2e646167c807b5249724a344`, árbol `44784a5cefe3c01f2bba685611c74522708e1820`, 9 archivos nuevos. 153 entradas (79/40/5/15/6/8); `godot --headless --path <copia> --script tests/collection_core/collection_smoke.gd` 653/653 y `node godot-prototype/tests/collection_core/source_oracle.mjs` 15 páginas/6 TIT. Ledger con ocurrencias externas, sin recompensas o bonus; A integra. Siguiente 022B.
