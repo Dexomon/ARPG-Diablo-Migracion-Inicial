@@ -72,6 +72,16 @@ const DungeonView = preload("res://scripts/world/dungeon_view.gd")
 const DungeonPortal = preload("res://scripts/world/dungeon_portal.gd")
 const DungeonPanel = preload("res://scripts/world/dungeon_panel.gd")
 const DungeonMap = preload("res://scripts/world/dungeon_minimap.gd")
+const RegionBridge = preload("res://scripts/integration/region_scene_bridge.gd")
+const RegionView = preload("res://scripts/world/region_view.gd")
+const RegionMap = preload("res://scripts/world/region_minimap.gd")
+const RegionPanel = preload("res://scripts/world/region_panel.gd")
+var region_journey
+var region_view
+var region_map
+var region_panel
+var region_layout: Dictionary = {}
+var _pending_region_gate := ""
 const RefugeView = preload("res://scripts/world/refuge_view.gd")
 const RefugeMap = preload("res://scripts/world/refuge_map.gd")
 @export var start_in_refuge := false
@@ -230,6 +240,19 @@ func _ready() -> void:
 		dungeon_minimap.offset_right = -8
 		dungeon_minimap.offset_bottom = -8
 		dungeon_minimap.hide()
+	if calibrated:
+		region_panel = RegionPanel.new()
+		region_panel.enter = _start_region
+		add_child(region_panel)
+		region_map = RegionMap.new()
+		region_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hud.add_child(region_map)
+		region_map.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		region_map.offset_left = -208
+		region_map.offset_top = -208
+		region_map.offset_right = -8
+		region_map.offset_bottom = -8
+		region_map.hide()
 	pause_menu = PauseMenu.new()
 	pause_menu.resume = _close_panels
 	pause_menu.save = save_character
@@ -258,6 +281,11 @@ func _ready() -> void:
 	hud.set_quest("Refugio · explorá y acercate a una entrada." if in_refuge else journal.description("arena_training"))
 
 func _build_refuge() -> void:
+	region_journey = null
+	region_view = null
+	region_layout = {}
+	_pending_region_gate = ""
+	if region_map != null: region_map.hide()
 	in_refuge = true
 	_return_refuge = false
 	_refuge_pending = false
@@ -290,7 +318,7 @@ func _open_training() -> bool:
 	return true
 
 func _go_refuge() -> bool:
-	if not calibrated or dungeon_run != null or in_refuge or _transitioning or player.inventory_open: return false
+	if not calibrated or dungeon_run != null or region_journey != null or in_refuge or _transitioning or player.inventory_open: return false
 	# Explicit two-step exit if leaving an active training field.
 	if not _refuge_pending and player.health.alive() and (remaining > 0 or get_tree().get_nodes_in_group("interactables").any(func(n): return n is Pickup and n.available())):
 		_refuge_pending = true
@@ -348,7 +376,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -371,17 +399,22 @@ func _close_panels() -> void:
 func _toggle_menu(window) -> void:
 	if window == null: return
 	var was_open: bool = window.panel.visible
+	_pending_region_gate = ""
 	for other in _menu_windows():
 		if other != window: other.panel.hide()
 	if was_open:
 		window.toggle()
 	else:
 		if window == dungeon_panel: window.configure(inventory.level,next_difficulty,dungeon_layout.get("activityId",""))
+		if window == region_panel:
+			var current: String = region_journey.zone() if region_journey != null else "town"
+			var discovered: Array = region_journey.travel.snapshot().discovered if region_journey != null else ["town"]
+			window.configure(inventory.level,current,discovered,in_refuge and refuge_view.nearby(player) == "world","" if in_refuge or region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento"))
 		window.toggle()
 	_sync_menu_pause()
 
 func _pause_context() -> Dictionary:
-	var location := "Refugio" if in_refuge else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")
+	var location: String = "Refugio" if in_refuge else (RegionBridge.World.get_zone(region_layout.zoneId).name if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento"))
 	var warning := "Se guardará el personaje. La expedición actual y el botín sin recoger se perderán." if _save_allowed else "Modo sin guardado: el personaje y la expedición se descartarán."
 	if _save_allowed and _save_blocked: warning = "El checkpoint está bloqueado; no se podrá regresar guardando."
 	return {"canSave":_save_allowed and not _save_blocked,"description":"%s · %s · Nivel %d" % [location,Classes.definition(selected_class).name,inventory.level],"warning":warning}
@@ -417,9 +450,11 @@ func _handle_menus() -> bool:
 	if Input.is_action_just_pressed("inventory"):
 		_toggle_menu(inventory_panel)
 		return true
-	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel]]:
+	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel],["world_map",region_panel]]:
 		if entry[1] == null or not Input.is_action_just_pressed(entry[0]): continue
-		if entry[1] == class_panel and dungeon_run != null:
+		if region_journey != null and entry[1] in [class_panel,dungeon_panel]:
+			hud.notice.text = "Regresá al Refugio para cambiar de personaje o abrir expedición."
+		elif entry[1] == class_panel and dungeon_run != null:
 			checkpoint_status = "Volvé a la arena antes de cambiar de personaje."
 			hud.notice.text = checkpoint_status
 		else:
@@ -428,7 +463,7 @@ func _handle_menus() -> bool:
 	return player.inventory_open or get_tree().paused
 
 func start_dungeon(activity_id: String, seed: int = -1) -> bool:
-	if not calibrated or _transitioning or dungeon_run != null or _changing_class or not player.health.alive(): return false
+	if not calibrated or _transitioning or dungeon_run != null or region_journey != null or _changing_class or not player.health.alive(): return false
 	var chosen_seed: int = randi() if seed == -1 else seed
 	var run_id := "dungeon:" + Crypto.new().generate_random_bytes(16).hex_encode()
 	var prepared := DungeonBridge.prepare(activity_id,chosen_seed,inventory.level,next_difficulty,run_id,battle)
@@ -516,6 +551,114 @@ func _return_to_arena() -> void:
 	hud.notice.text = _last_activity
 	_transitioning = false
 
+func _start_region(destination: String, seed: int = -1) -> bool:
+	if not calibrated or not in_refuge or region_journey != null or dungeon_run != null or _transitioning or not player.health.alive(): return false
+	if player.inventory_open and not region_panel.panel.visible: return false
+	if refuge_view.nearby(player) != "world" or not destination in ["f0","f1","f2","f3","f4"]: return false
+	var journey = RegionBridge.new()
+	var world_seed: int = randi() if seed == -1 else seed
+	var id := "world:" + Crypto.new().generate_random_bytes(16).hex_encode()
+	if not journey.configure(id,world_seed,next_difficulty): return false
+	var preparation: Dictionary = journey.prepare(destination,inventory.level,battle)
+	if preparation.is_empty(): return false
+	var view = RegionView.new()
+	if not view.configure(preparation.layout):
+		view.free()
+		return false
+	if _save_allowed and not save_character():
+		view.free()
+		return false
+	if not journey.commit(preparation,inventory.level,battle):
+		view.free()
+		return false
+	_transitioning = true
+	_close_panels()
+	region_journey = journey
+	_fresh_run("region")
+	_enter_region(preparation,view,true)
+	_transitioning = false
+	return true
+
+func _enter_region(preparation: Dictionary, view, first: bool) -> void:
+	_dispose_world()
+	in_refuge = false
+	refuge_view = null
+	refuge_map.hide()
+	region_view = view
+	region_layout = preparation.layout
+	_pending_region_gate = ""
+	_zone = view
+	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
+	difficulty = region_layout.difficultyIndex
+	workshop.difficulty = difficulty
+	remaining = 0
+	boss_spawned = true
+	add_child(_zone)
+	var arrival: Vector3 = view.position_for(preparation.arrival)
+	if first: player.reset_expedition(arrival)
+	else:
+		# In a continuous expedition, no free heal, potion refill or cooldown reset.
+		player.global_position = arrival
+		player.velocity = Vector3.ZERO
+	for spawn in region_layout.spawns:
+		if not region_journey.defeated(spawn.id):
+			_spawn(view.position_for(spawn),spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id)
+	view.update_level(inventory.level)
+	region_map.configure(region_layout)
+	region_map.show()
+	region_map.update_marker(view.cell_at(player.global_position),inventory.level)
+	_snap_camera()
+	hud.notice.text = "Explorá las conexiones físicas. G abre el mapa."
+
+func _travel_region(destination: String) -> bool:
+	if region_journey == null or _transitioning or player.inventory_open or not player.health.alive(): return false
+	if region_view.nearby(player) != destination or destination.is_empty(): return false
+	if player.attack_timer > 0 or player.skill_timer > 0 or player.dodge_timer > 0: return false
+	var preparation: Dictionary = region_journey.prepare(destination,inventory.level,battle)
+	if preparation.is_empty():
+		hud.notice.text = "Entrada bloqueada: nivel insuficiente o ruta no válida."
+		return false
+	var has_loot := get_tree().get_nodes_in_group("interactables").any(func(n): return n is Pickup and n.available())
+	if has_loot and _pending_region_gate != destination:
+		_pending_region_gate = destination
+		hud.notice.text = "E otra vez para viajar. El botín sin recoger queda atrás."
+		return false
+	var view
+	if destination != "town":
+		view = RegionView.new()
+		if not view.configure(preparation.layout):
+			view.free()
+			return false
+	if _save_allowed and not save_character():
+		if is_instance_valid(view): view.free()
+		return false
+	if not region_journey.commit(preparation,inventory.level,battle):
+		if is_instance_valid(view): view.free()
+		return false
+	_transitioning = true
+	if destination == "town":
+		_dispose_world()
+		_fresh_run("refuge")
+		_build_refuge()
+		player.global_position = RefugeView.LOCATIONS.world + Vector3(0,.1,0)
+		_snap_camera()
+		hud.notice.text = "Expedición finalizada. Se conserva tu progreso y botín recogido."
+	else:
+		_enter_region(preparation,view,false)
+	_transitioning = false
+	return true
+
+func _leave_regions_after_defeat() -> bool:
+	if region_journey == null or player.health.alive() or _transitioning: return false
+	if _save_allowed and not save_character(): return false
+	_transitioning = true
+	_dispose_world()
+	_fresh_run("refuge")
+	_build_refuge()
+	_snap_camera()
+	_transitioning = false
+	return true
+
 func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 	var body := StaticBody3D.new()
 	body.collision_layer = 1
@@ -542,7 +685,11 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	enemy.position = pos
 	_spawn_sequence += 1
 	enemy.set_meta("reward_id", spawn_id if not spawn_id.is_empty() else "enemy:%d" % _spawn_sequence)
-	if not spawn_id.is_empty():
+	if not spawn_id.is_empty() and region_journey != null:
+		enemy.set_meta("region_spawn_id",spawn_id)
+		enemy.set_meta("region_run_id",_run_id)
+		enemy.path_provider = region_view.next_waypoint
+	elif not spawn_id.is_empty():
 		enemy.set_meta("dungeon_spawn_id",spawn_id)
 		enemy.set_meta("dungeon_run_id",_run_id)
 		enemy.path_provider = dungeon_view.next_waypoint
@@ -559,6 +706,8 @@ func _on_enemy_defeated(enemy) -> void:
 	if dungeon_run != null:
 		if enemy.get_meta("dungeon_run_id","") != _run_id: return
 		if not dungeon_run.record_defeat(str(enemy.get_meta("dungeon_spawn_id",""))): return
+	if region_journey != null:
+		if enemy.get_meta("region_run_id","") != _run_id or not region_journey.record_defeat(str(enemy.get_meta("region_spawn_id",""))): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
 	remaining -= 1
@@ -588,7 +737,7 @@ func _on_enemy_defeated(enemy) -> void:
 		session.items[-1] = "Loot no disponible"
 	if xp > 0 and player.progression.grant(event_id, xp).is_empty():
 		push_error("XP receipt rejected: " + event_id)
-	if dungeon_run == null: journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
+	if dungeon_run == null and region_journey == null: journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
 	if not payload.is_empty():
 		var pickup = Pickup.new()
 		pickup.payload = payload
@@ -598,6 +747,7 @@ func _on_enemy_defeated(enemy) -> void:
 	if dungeon_run != null:
 		if dungeon_run.can_exit(): dungeon_portal.set_unlocked(true)
 		return
+	if region_journey != null: return
 	if remaining == 0 and not boss_spawned and player.health.alive():
 		boss_spawned = true
 		_spawn(Vector3(0, 0.1, -9), true)
@@ -669,6 +819,8 @@ func _refresh_equipped_stats() -> void:
 
 func _on_progression_changed(result: Dictionary) -> void:
 	inventory.level = result.state.level
+	if is_instance_valid(region_view): region_view.update_level(inventory.level)
+	if is_instance_valid(refuge_view): refuge_view.update_level(inventory.level)
 	_refresh_equipped_stats()
 	if inventory_panel.bag_list != null: inventory_panel.refresh()
 
@@ -681,6 +833,9 @@ func _interact() -> bool:
 		return false
 	if in_refuge:
 		var id: String = refuge_view.nearby(player)
+		if id == "world":
+			_toggle_menu(region_panel)
+			return true
 		if id == "training": return _open_training()
 		if id == "smith" and workshop_panel != null:
 			_toggle_menu(workshop_panel)
@@ -700,10 +855,13 @@ func _interact() -> bool:
 		if not target.available():
 			continue
 		var d: float = target.global_position.distance_to(player.global_position)
-		if d <= distance and (dungeon_run == null or CombatPath.clear_path(player,target)):
+		if d <= distance and ((dungeon_run == null and region_journey == null) or CombatPath.clear_path(player,target)):
 			distance = d
 			nearest = target
 	if nearest != null and nearest.interact(inventory,player.global_position): return true
+	if region_journey != null:
+		var destination: String = region_view.nearby(player)
+		return _travel_region(destination) if not destination.is_empty() else false
 	return try_dungeon_exit() if dungeon_run != null else false
 
 func save_character() -> bool:
@@ -731,7 +889,7 @@ func _has_class_checkpoint(cls: String) -> bool:
 # Explicit selector action only. Separate one-slot-per-class checkpoint paths;
 # never change the class of the live character or overwrite a different profile.
 func switch_character(cls: String) -> bool:
-	if not calibrated or dungeon_run != null or _transitioning or _changing_class or not Classes.valid(cls) or cls == selected_class: return false
+	if not calibrated or dungeon_run != null or region_journey != null or _transitioning or _changing_class or not Classes.valid(cls) or cls == selected_class: return false
 	if _save_allowed and not save_character(): return false
 	_changing_class = true
 	_close_panels()
@@ -747,8 +905,8 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("difficulty_down"): next_difficulty = maxi(0,next_difficulty-1)
 		if Input.is_action_just_pressed("difficulty_up"): next_difficulty = mini(3,next_difficulty+1)
 		if Input.is_action_just_pressed("save_character"): save_character()
-		if Input.is_action_just_pressed("load_character") and dungeon_run != null:
-			checkpoint_status = "Abandoná la mazmorra antes de cargar otro checkpoint (M)."
+		if Input.is_action_just_pressed("load_character") and (dungeon_run != null or region_journey != null):
+			checkpoint_status = "Regresá al Refugio antes de cargar otro checkpoint."
 		elif Input.is_action_just_pressed("load_character") and _save_allowed and not _save_blocked and not profile_store.candidates().is_empty():
 			get_tree().reload_current_scene()
 			return
@@ -756,6 +914,10 @@ func _process(delta: float) -> void:
 		_go_refuge()
 		return
 	if Input.is_action_just_pressed("restart"):
+		if region_journey != null:
+			if not player.health.alive(): _leave_regions_after_defeat()
+			else: hud.notice.text = "Usá la puerta de regreso. Esc permite guardar y volver al menú."
+			return
 		if in_refuge:
 			hud.notice.text = "Entrá al campo de entrenamiento o a una mazmorra."
 			return
@@ -780,9 +942,14 @@ func _process(delta: float) -> void:
 			dungeon_layout.spawns.size()-remaining,dungeon_layout.spawns.size(),
 			"Salida abierta (E)" if dungeon_run.can_exit() else "Salida sellada"])
 		if dungeon_run.can_exit() and player.health.alive(): hud.notice.text = "Recogé tu botín y alcanzá la salida verde."
+	elif region_journey != null:
+		region_map.update_marker(region_view.cell_at(player.global_position),inventory.level)
+		hud.set_quest("%s · Enemigos: %d · E entradas · G mapa" % [RegionBridge.World.get_zone(region_layout.zoneId).name,remaining])
+		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
+		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
 	elif in_refuge:
 		refuge_map.update_marker(player.global_position,inventory.level)
-		hud.set_quest("REFUGIO · C: Cripta, R: Ruinas, V: Cavernas en el mapa. Acercate y usá E.")
+		hud.set_quest("REFUGIO · W: mundo, C: Cripta, R: Ruinas, V: Cavernas. E al acercarte.")
 	else:
 		hud.set_quest(journal.description("arena_training"))
 
@@ -790,7 +957,9 @@ func _refresh_hud() -> void:
 	var wallet: int = -1
 	if calibrated and workshop.ready():
 		wallet = workshop.wallet_gold()
-	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge)
+	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge or region_journey != null)
+	if region_journey != null and remaining == 0 and player.health.alive():
+		hud.notice.text = "Zona despejada · explorá las puertas (E)." if _pending_region_gate.is_empty() else "E otra vez para viajar; botín no recogido."
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
 N personajes · M expediciones · P Paragon\nF6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición

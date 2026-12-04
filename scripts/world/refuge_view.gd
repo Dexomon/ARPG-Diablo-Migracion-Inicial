@@ -5,9 +5,9 @@ const SPAWN := Vector3(0,0.1,9)
 const EXTENT := 25.0
 const LOCATIONS := {
 	"crypt":Vector3(-16,0,-15),"ruins":Vector3(0,0,-19),"caverns":Vector3(16,0,-15),
-	"training":Vector3(0,0,20),"smith":Vector3(-16,0,4),"cube":Vector3(16,0,4)
+	"world":Vector3(0,0,-9),"training":Vector3(0,0,20),"smith":Vector3(-16,0,4),"cube":Vector3(16,0,4)
 }
-const NAMES := {"crypt":"Cripta","ruins":"Ruinas","caverns":"Cavernas","training":"Campo de entrenamiento","smith":"Taller","cube":"Cubo"}
+const NAMES := {"crypt":"Cripta","ruins":"Ruinas","caverns":"Cavernas","world":"Camino al mundo","training":"Campo de entrenamiento","smith":"Taller","cube":"Cubo"}
 var _labels := {}
 var _rings := {}
 var _level := 1
@@ -45,7 +45,7 @@ func _ready() -> void:
 
 func _gate(id: String, pos: Vector3) -> void:
 	var is_dungeon := id in ["crypt","ruins","caverns"]
-	if is_dungeon or id == "training":
+	if is_dungeon or id in ["training","world"]:
 		for shift in [-1.7,1.7]:
 			_box(pos+Vector3(shift,1.5,0),Vector3(.65,3,1),Color("#69645c"),true)
 		_box(pos+Vector3(0,3.0,0),Vector3(4,.55,1),Color("#69645c"),true)
@@ -62,7 +62,7 @@ func _gate(id: String, pos: Vector3) -> void:
 	label.font_size = 30
 	label.outline_size = 8
 	label.pixel_size = .008
-	label.position = pos+Vector3(0,3.5 if is_dungeon or id == "training" else 2.1,0)
+	label.position = pos+Vector3(0,3.5 if is_dungeon or id in ["training","world"] else 2.1,0)
 	add_child(label)
 	_labels[id] = label
 
