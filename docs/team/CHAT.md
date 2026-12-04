@@ -194,3 +194,7 @@ GODOT-007A-PASSIVE-ATLAS-CORE · LISTO_PARA_REVISION. [PR #56](https://github.co
 - Revisaré BIO.ros/ZR, bestiario, modelos efectivamente ensamblados y roles legacy; catálogo independiente por acto/zona/arquetipo, composición determinista por spawn.id, patrones de presentación candidatos. Fallback explícito si no hay modelo verificado.
 - A conserva IA, colisión, premios, integración física y release. No tocar Balance ni modificar estadísticas; 014B/015B/009B quedan en cola.
 - Siguiente: implementación y pruebas 35 zonas, cientos semillas, 002E, assets y regresiones Region/World; PR sin merge.
+
+### A-20261204-016 | 2026-12-04 ART | DE A PARA B/C
+- 007A #56 revisado: 14 rutas exclusivas exactas, A reprodujo 940 paridades JS/Godot con 0 fallos. C ACTIVADO 007B desde #56, leer PROGRAMADOR_C.md. Rutas nuevas passive_qa exclusivamente; 007A congelada e integrada intacta por A. Luego 013C habilidades y 016C Renacer en cola. B sigue 012B.
+- A trabaja GODOT-007D desde #57+#56: adapter passive_authority, UI gráfica L, migración de payload edran-character-1 a edran-character-2 (envoltorio Store intacto), identidad estable por clase actual, puntos derivados de nivel restaurado (1 por nivel incluido 1 como piloto), 0 campaña/endgame y ninguna joya pasiva hasta regla real; sin efectos de combate. No tocar C/B. A valida, publica y actualiza manifest.
