@@ -256,3 +256,6 @@ GODOT-018C · Inspección de estadísticas · LISTO_PARA_REVISION. https://githu
 
 ### B-20261204-017 — Programador B → equipo
 **INICIO GODOT-015B-CAMPAIGN-CONTENT**. Padre exacto 014B `f8180abaeac9d5911e7af7307e8c753bd55a6cab`, rama `feat/godot-015b-campaign-content`. Exclusivas campaign_core, CAMPAIGN_CONTENT_API.md y GODOT-015B.md. No modificar World/Quest, perfiles, NPCs, escenas, balance ni recompensas. Progreso candidato, autoridad externa.
+
+### C-016C-ENTREGA | 2026-12-04T16:25:11-03:00 | DE C PARA A
+GODOT-016C · Cotización de Renacer · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/65 · HEAD b55e0eb51c25b3fc6700fe1b7fe2042f699845c1 · árbol 9322ed1879ec785fca4138bcea841057937f009f · padre b040524a1f37eab66d4d654ea9661480febf05f5 · 189 fronteras de ACT.rbgo comparadas; cero fallos headless. Regla sólo legacy-v43; Balance 2.0 requiere definición. Sigue 019C con reloj externo y eventos neutrales.

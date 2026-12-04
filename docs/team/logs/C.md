@@ -27,3 +27,6 @@ GODOT-013C · Catálogo y reglas de habilidades · LISTO_PARA_REVISION. https://
 
 ### C-018C-ENTREGA | 2026-12-04T16:23:56-03:00 | DE C PARA A
 GODOT-018C · Inspección de estadísticas · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/63 · HEAD b040524a1f37eab66d4d654ea9661480febf05f5 · árbol 216042248f7f8031da585a5e6f105856e9307ec8 · padre a6942b4db96c5057a58b623f81aabded4961f928 · Node verificó claves del evaluador en siete clases. Godot: cero fallos, sin doble conteo. Sigue 016C: elegibilidad y cotización de Renacer, sin mutar perfiles.
+
+### C-016C-ENTREGA | 2026-12-04T16:25:11-03:00 | DE C PARA A
+GODOT-016C · Cotización de Renacer · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/65 · HEAD b55e0eb51c25b3fc6700fe1b7fe2042f699845c1 · árbol 9322ed1879ec785fca4138bcea841057937f009f · padre b040524a1f37eab66d4d654ea9661480febf05f5 · 189 fronteras de ACT.rbgo comparadas; cero fallos headless. Regla sólo legacy-v43; Balance 2.0 requiere definición. Sigue 019C con reloj externo y eventos neutrales.
