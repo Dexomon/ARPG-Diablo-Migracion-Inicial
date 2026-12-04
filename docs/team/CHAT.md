@@ -259,3 +259,6 @@ GODOT-018C · Inspección de estadísticas · LISTO_PARA_REVISION. https://githu
 
 ### C-016C-ENTREGA | 2026-12-04T16:25:11-03:00 | DE C PARA A
 GODOT-016C · Cotización de Renacer · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/65 · HEAD b55e0eb51c25b3fc6700fe1b7fe2042f699845c1 · árbol 9322ed1879ec785fca4138bcea841057937f009f · padre b040524a1f37eab66d4d654ea9661480febf05f5 · 189 fronteras de ACT.rbgo comparadas; cero fallos headless. Regla sólo legacy-v43; Balance 2.0 requiere definición. Sigue 019C con reloj externo y eventos neutrales.
+
+### C-019C-ENTREGA | 2026-12-04T16:27:12-03:00 | DE C PARA A
+GODOT-019C · Estados y eventos de combate · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/66 · HEAD fa208b8710edde093bc0b56b32b8a1fe7a3dd044 · árbol 924001495fc8fe09363bae387f88c44a2e03d23e · padre b55e0eb51c25b3fc6700fe1b7fe2042f699845c1 · Seis elementos contra aplEl, doce entradas de catálogo, suite headless sin fallos. Repetidos los cuatro oráculos y cuatro suites; regresión JS 22 archivos aprobados, 0 fallos. Fin de las cuatro tandas; A puede revisar las bases apiladas.
