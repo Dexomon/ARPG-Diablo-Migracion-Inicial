@@ -1,0 +1,255 @@
+extends CharacterBody3D
+
+signal strike(count: int)
+signal changed
+signal resonance_context_changed
+const Health = preload("res://scripts/health.gd")
+const Combat = preload("res://scripts/combat.gd")
+const Visual = preload("res://scripts/visual.gd")
+
+const Classes = preload("res://scripts/character/class_catalog.gd")
+const SkillCatalog = preload("res://scripts/abilities/catalog.gd")
+const Abilities = preload("res://scripts/abilities/controller.gd")
+const Status = preload("res://scripts/abilities/status_effects.gd")
+const Targeting = preload("res://scripts/abilities/targeting.gd")
+const Feedback = preload("res://scripts/abilities/feedback.gd")
+const Progression = preload("res://scripts/progression/progression.gd")
+const Stats = preload("res://scripts/progression/stats.gd")
+var progression = Progression.new()
+var stat_preview: Dictionary = {}
+var calibrated: bool = false
+var combat_stats_provider: Callable
+var combat_bridge
+var rng := RandomNumberGenerator.new()
+var _attack_hit_at: float = 0.65
+var last_combat_event := ""
+var estimated_dps := 0.0
+var _attack_snapshot: Dictionary = {}
+
+func apply_calibrated_stats(refill: bool = false) -> bool:
+	if not calibrated or not stat_preview.get("effective") is Dictionary: return false
+	var stats: Dictionary = stat_preview.effective
+	var attack_profile: Dictionary = combat_bridge.attack_profile(stats)
+	if attack_profile.is_empty(): return false
+	estimated_dps = attack_profile.dps
+	if not is_finite(stats.health) or stats.health < 1: return false
+	if refill: health.setup(roundi(stats.health))
+	else: health.resize(roundi(stats.health))
+	abilities.configure_stats(stats)
+	return true
+
+func _hit_calibrated(target, skill: String = "", committed_stats: Dictionary = {}) -> bool:
+	var stats: Dictionary = stat_preview.effective if committed_stats.is_empty() else committed_stats
+	var outcome: Dictionary = combat_bridge.outgoing(stats,skill,float(rng.randi()) / 4294967296.0)
+	if outcome.is_empty() or not target.receive_hit(outcome.damage): return false
+	last_combat_event = ("Crítico" if outcome.critical else "Golpe") + " · %d" % outcome.damage
+	return true
+
+func _attack_duration() -> float:
+	return 1.0 / stat_preview.effective.attacksPerSecond if calibrated else 1.2
+
+var _stats = Stats.new()
+const CHARACTER_CLASS := "guerrero" # compatibility default
+var character_class := Classes.DEFAULT
+var skill_ids: Array = []
+var _class_spec: Dictionary = {}
+var abilities = Abilities.new()
+var effects = Status.new()
+var feedback = Feedback.new()
+var skill_timer: float = 0.0
+var health = Health.new()
+var visual = Visual.new()
+var heading := Vector3(0, 0, 1)
+var stamina: float = 100.0
+var potions: int = 3
+var attack_timer: float = 0.0
+var cooldown: float = 0.0
+var dodge_timer: float = 0.0
+var did_hit: bool = false
+var hit_pause: float = 0.0
+var active: bool = true
+var inventory_open: bool = false
+
+func _ready() -> void:
+	rng.randomize()
+	if not Classes.valid(character_class): character_class = Classes.DEFAULT
+	_class_spec = Classes.definition(character_class)
+	abilities.character_class = character_class
+	skill_ids = SkillCatalog.for_class(character_class).map(func(skill): return skill.id)
+	collision_layer = 2
+	collision_mask = 1 | 4
+	add_to_group("player")
+	add_child(health)
+	health.setup(100)
+	health.defeated.connect(_defeat)
+	progression.changed.connect(_on_progression_changed)
+	_refresh_stats()
+	var shape := CollisionShape3D.new()
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.38
+	capsule.height = 1.8
+	shape.shape = capsule
+	shape.position.y = 0.9
+	add_child(shape)
+	add_child(visual)
+	add_child(feedback)
+	visual.setup(_class_spec.asset, Color(_class_spec.color), 0.38, 1.8)
+
+func _refresh_stats() -> void:
+	stat_preview = _stats.evaluate(character_class, progression.snapshot())
+
+func _on_progression_changed(_result: Dictionary) -> void:
+	if not calibrated: _refresh_stats()
+	changed.emit()
+
+func receive_hit(amount: int) -> bool:
+	var applied := amount
+	if calibrated and amount > 0 and not health.invulnerable and health.alive():
+		var outcome: Dictionary = combat_bridge.incoming(stat_preview.effective,progression.snapshot().level,float(amount),0.0,float(rng.randi()) / 4294967296.0,float(rng.randi()) / 4294967296.0)
+		if outcome.is_empty(): return false
+		if outcome.dodged:
+			last_combat_event = "Esquivado"
+			return false
+		last_combat_event = ("Bloqueo" if outcome.blocked else "Impacto") + " · %d" % outcome.damage
+		applied = outcome.damage
+	var final_damage: int = effects.mitigate_demo(applied)
+	if calibrated and effects.remaining("guard") > 0 and final_damage < applied:
+		last_combat_event += " · guardia: %d" % final_damage
+	if not health.damage(final_damage):
+		return false
+	if health.alive():
+		hit_pause = 0.16
+		attack_timer = 0.0
+		skill_timer = 0.0
+		did_hit = true
+		visual.play("hit", true)
+	changed.emit()
+	return true
+
+func _defeat() -> void:
+	active = false
+	effects.clear()
+	resonance_context_changed.emit()
+	velocity = Vector3.ZERO
+	visual.play("defeat", true)
+
+func try_heal() -> bool:
+	if not active or potions <= 0 or not health.heal(maxi(1,roundi(health.maximum * .35)) if calibrated else 35):
+		return false
+	potions -= 1
+	changed.emit()
+	return true
+
+func _execute_skill(skill: Dictionary, _cast_id: int) -> bool:
+	if skill.shape == "self":
+		if not effects.add_guard():
+			return false
+		resonance_context_changed.emit()
+		feedback.flash(Color("#79b4ef"), 0.9)
+	else:
+		var cast_stats: Dictionary = stat_preview.get("effective",{}).duplicate(true)
+		if calibrated and combat_stats_provider.is_valid():
+			var contextual: Dictionary = combat_stats_provider.call({"singleTarget":true} if skill.shape == "single" else {"area":true})
+			if not contextual.is_empty(): cast_stats = contextual.effective
+		var resolver := _hit_calibrated.bind(skill.id,cast_stats) if calibrated else Callable()
+		strike.emit(Targeting.resolve(self, heading, get_tree().get_nodes_in_group("enemies"), skill,resolver))
+		feedback.flash(Color("#e6b96a"), skill.reach)
+		visual.play("attack", true)
+	skill_timer = 0.35
+	return true
+
+func try_skill(id: String) -> bool:
+	if not active or inventory_open or attack_timer > 0 or dodge_timer > 0 or hit_pause > 0 or skill_timer > 0:
+		return false
+	return abilities.cast(id, _execute_skill)
+
+func _physics_process(delta: float) -> void:
+	if not active:
+		return
+	abilities.tick(delta)
+	var was_guarded: bool = effects.remaining("guard") > 0
+	effects.tick(delta)
+	if was_guarded and effects.remaining("guard") <= 0: resonance_context_changed.emit()
+	skill_timer = maxf(0, skill_timer - delta)
+	cooldown = maxf(0, cooldown - delta)
+	hit_pause = maxf(0, hit_pause - delta)
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	var direction := Vector3.ZERO if inventory_open else Vector3(input.x, 0, input.y)
+	if not inventory_open and Input.is_action_just_pressed("heal"):
+		try_heal()
+	if dodge_timer <= 0 and attack_timer <= 0 and hit_pause <= 0 and skill_timer <= 0:
+		if direction.length_squared() > 0.001:
+			heading = direction.normalized()
+		if Input.is_action_just_pressed("skill_1") and try_skill(skill_ids[0]):
+			pass
+		elif Input.is_action_just_pressed("skill_2") and try_skill(skill_ids[1]):
+			pass
+		elif not inventory_open and Input.is_action_just_pressed("dodge") and stamina >= 25:
+			stamina -= 25
+			dodge_timer = 0.28
+			health.invulnerable = true
+		elif not inventory_open and (Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("attack_mouse")) and cooldown <= 0:
+			attack_timer = _attack_duration()
+			cooldown = attack_timer
+			_attack_hit_at = attack_timer * (0.65/1.2)
+			_attack_snapshot = stat_preview.effective.duplicate(true) if calibrated else {}
+			if calibrated and _class_spec.shape == "single" and combat_stats_provider.is_valid():
+				var contextual: Dictionary = combat_stats_provider.call({"singleTarget":true})
+				if not contextual.is_empty(): _attack_snapshot = contextual.effective
+			did_hit = false
+			visual.play("attack", true)
+	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(delta * 15, 1))
+	var desired := Vector3.ZERO
+	if dodge_timer > 0:
+		dodge_timer = maxf(0, dodge_timer - delta)
+		desired = heading * 11.0
+		visual.play("run")
+		if dodge_timer == 0:
+			health.invulnerable = false
+	elif attack_timer > 0:
+		attack_timer = maxf(0, attack_timer - delta)
+		if not did_hit and attack_timer <= _attack_hit_at:
+			did_hit = true
+			var resolver := _hit_calibrated.bind("",_attack_snapshot) if calibrated else Callable()
+			if _class_spec.shape == "single":
+				strike.emit(Targeting.resolve(self,heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":_class_spec.reach,"damage":28},resolver))
+			else:
+				strike.emit(Combat.hit_targets(self, heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
+	elif hit_pause <= 0 and skill_timer <= 0:
+		var running := Input.is_action_pressed("run") and stamina > 0 and direction.length_squared() > 0.001
+		desired = direction * (7.0 if running else 4.0)
+		stamina = maxf(0, stamina - 14 * delta) if running else minf(100, stamina + 18 * delta)
+		visual.play("idle" if desired.length_squared() < 0.001 else ("run" if running else "walk"))
+	velocity.x = move_toward(velocity.x, desired.x, 35 * delta)
+	velocity.z = move_toward(velocity.z, desired.z, 35 * delta)
+	velocity.y = -2.0 if is_on_floor() else velocity.y - 9.8 * delta
+	move_and_slide()
+	if global_position.y < -5:
+		global_position = Vector3(0, 0.2, 0)
+		velocity = Vector3.ZERO
+	changed.emit()
+
+# New local expedition; preserve the character/progression authority.
+func reset_expedition(destination: Vector3) -> void:
+	global_position = destination
+	velocity = Vector3.ZERO
+	active = true
+	heading = Vector3(0,0,1)
+	stamina = 100.0
+	potions = 3
+	attack_timer = 0
+	cooldown = 0
+	dodge_timer = 0
+	hit_pause = 0
+	skill_timer = 0
+	did_hit = true
+	_attack_snapshot.clear()
+	last_combat_event = ""
+	effects.clear()
+	abilities = Abilities.new()
+	abilities.character_class = character_class
+	health.setup(health.maximum)
+	resonance_context_changed.emit()
+	if calibrated: apply_calibrated_stats(true)
+	visual.play("idle",true)
+	changed.emit()

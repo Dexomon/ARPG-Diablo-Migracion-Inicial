@@ -1,0 +1,53 @@
+# Instalación combinada (entrega GODOT-006B-DUNGEON-GAMEPLAY)
+
+Ver [INSTALL_ORDER.md](INSTALL_ORDER.md) para instalar todo en una carpeta nueva y no copiar scripts manualmente. El ensamblador fija 002E fe413008 e incluye poderes, sets, Cubo, Economía #39, Gemas #37, Loot #35 y Balance #31 sin fusionar sus ramas. T abre taller, C Cubo, I inventario, P Paragon. Combate/XP/ingresos calibrados, F6 guarda, F9 carga, F7/F8 dificultad próxima, R nueva expedición (guarda personaje). N abre selección de 7 clases con perfiles aislados y dos habilidades de entrenamiento por clase (1/2). Solo Guerrero tiene modelo propio; los demás usan respaldo de color. M abre expediciones procedurales; 3 mazmorras 3D, minimapa, jefe, salida y loot real, conservando el personaje. [GODOT-006B](docs/GODOT-006B.md). La arena, sus misiones y recursos iniciales siguen siendo experimentales. Ver [GODOT-005B](docs/GODOT-005B.md). Los detalles técnicos y contratos están en [PARALLEL_API.md](contracts/PARALLEL_API.md).
+
+---
+
+# GODOT-001 — Arena experimental de Edran
+Base de referencia: main 968ce8a, PR #29 integrado. Proyecto independiente, GDScript, renderizador Compatibility para facilitar la primera prueba. No modifica la versión web ni el proyecto personal local del propietario.
+
+## Abrir en Windows
+1. En GitHub Desktop hacer Fetch origin, seleccionar la rama de este PR y Pull origin si corresponde. No reemplazar el proyecto Godot personal.
+2. Abrir PowerShell dentro de la carpeta godot-prototype. Correr: powershell -NoProfile -File .\prepare-assets.ps1
+   Si la política local impide ejecutar scripts, no cambiarla globalmente: copiar assets/models-v3/warrior_reference.glb desde la raíz del repositorio a godot-prototype/assets/models y ejecutar desde la raíz los dos comandos Node del script manualmente.
+3. Abrir Godot desde Steam. Importar godot-prototype/project.godot.
+4. Esperar a que Godot importe los recursos. F5 para ejecutar.
+5. Sin modelos también funciona: cápsulas visibles de respaldo. No se duplican binarios en Git.
+
+## Controles
+WASD movimiento, Shift carrera, espacio esquiva, F/clic izquierdo ataque en la dirección actual, Q poción, R reinicio. Tres esqueletos y un jefe desbloqueado al vencerlos. Barra de vida, energía, oro de prueba y recuento de bajas. No hay persistencia. Los valores de daño y recompensa son exclusivamente provisionales, no Balance ni Loot 2.0.
+
+## Scripts
+- input_actions.gd: acciones de entrada, configuradas al iniciar la escena.
+- player.gd: aceleración, gravedad, colisión, dirección, carrera, ataque, esquiva e invulnerabilidad temporal.
+- health.gd: vida, daño, curación y señal de derrota única.
+- combat.gd: arco de ataque, alcance y raycast de obstáculos.
+- enemy.gd: persecución directa, anticipación circular, ataque, recuperación y jefe de referencia.
+- visual.gd: adaptador GLB/GLTF, orientación por familia, animaciones y fallback.
+- session.gd: oro y recompensas de prueba idempotentes por entidad.
+- hud.gd: HUD experimental.
+- arena.gd: mapa de prueba, obstáculos, cámara, iluminación, aparición de enemigos.
+- tests/smoke.gd: comprobaciones automatizadas.
+
+## Validación
+Godot 4.7.2 stable Linux headless. Importación y ejecución de arena sin errores; 34/34 comprobaciones con GLB del #29 (hash Git 08074cdeb347571242e8b179292121630655e95b) y dos GLTF individuales producidos por el exportador de main. Verificación de entrada, colisión, ataque único, esquiva, vida, animaciones y recompensas. Las victorias para probar recompensas se inducen con daño controlado; no constituyen victoria natural.
+
+```sh
+godot --headless --path godot-prototype --editor --import --quit
+godot --headless --path godot-prototype --fixed-fps 60 --script tests/smoke.gd
+```
+
+Pendiente: inspección visual real en Windows y GPU, aceptación artística, teclado/mando/táctil completos, navegación con navmesh y rutas alternativas (la IA actual persigue directamente), animaciones dedicadas de esquiva, efectos, combate natural completo, guardado y migración numérica. No afirmar FPS medidos ni equivalencia con los sistemas originales.
+
+## Siguiente entrega propuesta para Codex
+GODOT-002A: auditar módulos JS puros de Balance 2.0, trasladar el núcleo matemático a GDScript tipado y preparar fixtures de paridad generados a partir de JavaScript. Verificar curvas de nivel, dificultad, XP, vida, poder y escenarios de frontera; no conectar todavía a la arena hasta aprobar las diferencias. Crear pruebas headless, informe de paridad y PR separado. Mantener JS y sus pruebas como oráculo. No modificar recursos de Antigravity ni el proyecto personal del propietario. No inventar parámetros ni introducir nuevos valores de balance.
+
+## Extensión GODOT-002B-pre
+Inventario, recogida, cofre, compatibilidad y probabilidades de Loot 2.0 (paridad parcial). Instrucciones y orden de scripts completos: [INSTALL_ORDER.md](INSTALL_ORDER.md). No aplica todavía los presupuestos de Balance ni conserva partidas.
+
+## Extensión GODOT-003A
+Habilidades activas de prueba, recursos, cooldowns, estado Guardia y feedback visual; siete clases tienen fichas de ejemplo, dos habilidades del guerrero se conectan a la arena. Contratos de trabajo paralelo en [contracts/INTEGRATION.md](contracts/INTEGRATION.md), encargo Codex en [contracts/CODEX_NEXT.md](contracts/CODEX_NEXT.md). No conectado al Balance de #31. Instalación en [INSTALL_ORDER.md](INSTALL_ORDER.md).
+
+## Extensión GODOT-008A
+Diario de misión por eventos idempotentes, objetivos secuenciales, NPC de prueba y diálogo contextual. El instructor y la misión de entrenamiento no fijan canon de Edran. Ver [INSTALL_ORDER.md](INSTALL_ORDER.md).

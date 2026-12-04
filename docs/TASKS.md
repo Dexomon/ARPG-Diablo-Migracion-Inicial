@@ -160,3 +160,46 @@ PAS-01 en revisión. Núcleo aislado con siete raíces, 120 posiciones asignable
 Revisión correctiva PAS-01 en el PR #23. Esquema 3 ligado al personaje y clase autorizados, requisitos estrictos de maestría, topología inmutable y Dijkstra con cola de prioridad. [Pruebas y medición comparativa](PAS-01.md#revisión-correctiva-del-pr-23)
 
 PAS-02 en revisión externa. Laboratorio aislado en `/atlas-lab/` sobre main `7e6ab43`. Pasaron 152 pruebas Node y los recorridos de Chromium de escritorio y móvil emulado con 1.687 nodos visibles. [Uso, métricas y pendientes físicos](PAS-02.md)
+
+## GODOT-004A — Progresión del personaje
+- **Estado:** implementado para revisión externa, apilado sobre #34; independiente de #31/#35.
+- **Alcance:** nivel 1–70, XP y rango Paragon con recibos de sesión, perfiles de siete clases, vista previa en HUD, requisitos de inventario y frontera con Balance.
+- **Pruebas:** 31/31 propias, 36/36 en copia combinada, regresiones de gameplay y 163/163 Node. Aceptación visual, persistencia, daño/vida reales, asignación canónica de puntos y XP real de encuentros pendientes.
+- **Contrato:** [GODOT-004A](../godot-prototype/docs/GODOT-004A.md). Próxima propuesta: adaptador de inventario y recompensas de Loot 2.0 tras revisar #31/#35; no cambiar módulos de Codex.
+
+## GODOT-002B-INTEGRATION — Loot real e inventario
+- **Estado:** implementado para revisión sobre #36; se verifica #31/#35 sin merge.
+- **Alcance:** puente de API, recibos de sesión, piezas canónicas, drops/cofre, equipamiento, estadísticas de vista previa, inspección, contrato para gemas y ensamblador.
+- **Pruebas:** 38/38 combinadas (1.344 comparaciones de 28 builds con JS); 4/4 sin núcleo y regresiones demo. [Detalle y pendientes](../godot-prototype/docs/GODOT-002B-INTEGRATION.md).
+- **Próximo:** 004B combate real y contrato 002C, tras definir conversión de vida/daño y validar API de Codex; aceptación física y persistencia pendientes.
+
+Actualización #38: incorpora y prueba APIs publicadas #37 (Gemas); 15/15 puente de vista previa y 605 casos de paridad. Ensamblador incluye #31/#35/#37 y ambos oráculos. Codex siguiente 002D economía, especificación explícita de estado y parche de afijos; ChatGPT prepara autoridad de taller e integración de combate sin duplicar fuentes.
+
+## GODOT-002C-WORKSHOP-GAMEPLAY — Taller interactivo
+- **Estado:** implementado para revisión externa sobre #38, núcleo #39 fijado sin merge.
+- **Alcance:** autoridad de taller en sesión, panel T, ocho familias de operaciones, cambios atómicos de inventario y economía, vista previa de afijos/gemas/estrellas y ensamblador acumulado.
+- **Aceptación:** 40/40 pruebas nuevas con y sin modelos, 38/38 integración Loot, 15/15 gemas, regresiones demo y paridad de #31/#35/#37/#39 sin discrepancias. [Pruebas y límites](../godot-prototype/docs/GODOT-002C-WORKSHOP.md).
+- **Siguiente:** núcleo 002E Codex poderes/sets/Cubo, luego integración UI; combate calibrado, ingreso de economía desde eventos canónicos y persistencia pendientes.
+
+## GODOT-004B + GODOT-005A — Combate calibrado, personaje y Paragon
+- **Estado:** implementado para revisión externa, apilado sobre #40, pin #39. No merge.
+- **Alcance:** adaptador de ataques, mitigación, críticos, APS, vida, habilidades, recompensas canónicas; cuatro dificultades básicas y expediciones, persistencia de personaje con recuperación, asignación Paragon y validación de conjunto de gemas.
+- **Pruebas:** 76/76 nuevas (28+24+15+9), regresiones de arena, botín, inventario, taller y paridad matemática 3971 casos. [Detalle](../godot-prototype/docs/GODOT-004B-005A.md).
+- **Próximos:** integrar Codex 002E sin cambiar APIs de #39; UI poderes/sets, nuevos arquetipos y mapas, seleccionar clases, actividades y tormento, guardado de misión/escena si se decide. Validación Windows y combate natural pendientes.
+
+## GODOT-002F — Resonancias integradas
+- Estado: implementado sobre #42; núcleo Codex 002E fijado. Panel C, seis recetas, fuentes conjuntas, guardados compatibles, condiciones guard/area y pruebas de transacciones.
+- Pruebas: 46/46 nuevas, regresiones anteriores, 4929 casos de núcleo y 163/163 JS. [Detalle](../godot-prototype/docs/GODOT-002F.md).
+- Paralelo Chat B: 006A generación de mazmorras pura y estado de run; contrato y archivos exclusivos en PARALLEL_API. Chat A integra después; no merge.
+
+## GODOT-005B — Siete clases y perfiles aislados
+- Estado: implementado y probado en rama feat/godot-005b-character-classes, base #43, listo para revisión.
+- N selecciona clase; 1/2 habilidades de entrenamiento; ataque básico y targeting por clase. Guardados independientes, misma compatibilidad previa para Guerrero. Modo demo/training intacto.
+- Aceptación: 140/140 selección, 8/8 cambios reales de escena, regresiones con modelos reales y sin modelos, 163/163 browser. [Informe](../godot-prototype/docs/GODOT-005B.md).
+- Pendiente: GODOT-006B (integrar PR #44), GODOT-005C (SK/COST/UNLK originales; mecánicas de proyectiles, invocaciones y efectos), modelos finales para las seis clases restantes. Coordinación separada en rama coordination/edran.
+
+## GODOT-006B — Mazmorras físicas
+- Estado: implementado, probado sobre #45 + #44 intacto, listo para revisión; sin merge.
+- M selección, 3 actividades y 4 dificultades, minimapa, colisiones y BFS, jefe, loot/XP/ingreso Balance, portal físico, guardado y regreso a arena.
+- Pruebas: 46+5/51, 6910 núcleo B, 994 regresiones y 163 web. [Detalle](../godot-prototype/docs/GODOT-006B.md).
+- Próximo: 005C habilidades originales, 006D integrar contratos/fisuras cuando B entregue 006C; B 008B viaje lógico y regiones posterior. No modificar world_core, activities o dungeons de B.
