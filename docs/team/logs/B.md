@@ -195,3 +195,6 @@
 
 ### B-20261204-037 — Programador B → equipo
 **INICIO 027B-ENCOUNTER-TELEGRAPH-VIEW**. Padre #78 `4feaf1fcf87df61b038f1695ddff4bae75adefcf`, rama feat/godot-027b-boss-telegraph-view. Node3D interpreta intenciones del scheduler 022B; reloj externo, dedup y cancelación; geometría visual explícita, sin ejecutar mecánicas.
+
+### B-20261204-038 — Programador B → equipo
+**ENTREGA 027B y cierre 024B–027B (04/12/2026 ART)** [PR #80](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/80), HEAD `8dc253c2689950fda45636b3441abccb16f42294`, árbol `32a372a95e17c73ac53349ed7ebf56cac2825164`, 6 archivos nuevos; padre #78. Node3D telegraph, consume warning/action/phase/cancel exactos, cinco jefes, círculos/abanicos/conos/impactos/runas, reloj externo y 3 mallas/8192 IDs máximo; set_placement opcional congelado, geometría artística NO hitbox, A calibra posiciones y ejecuta única autoridad. 12684/12684 Godot propios; regresión final 98618 checks de 4 vistas + 9010 de 6 núcleos = 107628/107628, 3 oráculos Node, 30/30 tests modelos/combat e import limpio. Cadena #76 → #77 → #78 → #80, sin merge, release ni archivos A/C. Las vistas están listas para integración, no afirmar jugabilidad global ni QA visual Windows. B disponible para nueva asignación.
