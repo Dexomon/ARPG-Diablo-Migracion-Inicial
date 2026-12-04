@@ -174,3 +174,9 @@ PAS-02 en revisión externa. Laboratorio aislado en `/atlas-lab/` sobre main `7e
 - **Próximo:** 004B combate real y contrato 002C, tras definir conversión de vida/daño y validar API de Codex; aceptación física y persistencia pendientes.
 
 Actualización #38: incorpora y prueba APIs publicadas #37 (Gemas); 15/15 puente de vista previa y 605 casos de paridad. Ensamblador incluye #31/#35/#37 y ambos oráculos. Codex siguiente 002D economía, especificación explícita de estado y parche de afijos; ChatGPT prepara autoridad de taller e integración de combate sin duplicar fuentes.
+
+## GODOT-002C-WORKSHOP-GAMEPLAY — Taller interactivo
+- **Estado:** implementado para revisión externa sobre #38, núcleo #39 fijado sin merge.
+- **Alcance:** autoridad de taller en sesión, panel T, ocho familias de operaciones, cambios atómicos de inventario y economía, vista previa de afijos/gemas/estrellas y ensamblador acumulado.
+- **Aceptación:** 40/40 pruebas nuevas con y sin modelos, 38/38 integración Loot, 15/15 gemas, regresiones demo y paridad de #31/#35/#37/#39 sin discrepancias. [Pruebas y límites](../godot-prototype/docs/GODOT-002C-WORKSHOP.md).
+- **Siguiente:** núcleo 002E Codex poderes/sets/Cubo, luego integración UI; combate calibrado, ingreso de economía desde eventos canónicos y persistencia pendientes.

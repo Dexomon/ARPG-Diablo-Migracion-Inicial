@@ -103,3 +103,32 @@ func unequip(slot: String) -> bool:
 	_equipment.erase(slot)
 	changed.emit()
 	return true
+
+# Workshop-only commit boundary: all equipped originals must remain unchanged.
+# Call synchronously before emitting changed; caller owns the validated workshop state.
+func apply_workshop_owned(originals: Array, notify: bool = true) -> bool:
+	if _mode != MODE_LOOT2:
+		return false
+	var equipped_by_id := {}
+	for item in _equipment.values():
+		equipped_by_id[item.id] = item
+	var seen := {}
+	var next_bag: Array[Dictionary] = []
+	for item in originals:
+		if not item is Dictionary or not _valid(item) or seen.has(item.id):
+			return false
+		seen[item.id] = true
+		if equipped_by_id.has(item.id):
+			if equipped_by_id[item.id] != item:
+				return false
+		else:
+			next_bag.append(item.duplicate(true))
+	for id in equipped_by_id:
+		if not seen.has(id):
+			return false
+	if next_bag.size() > capacity:
+		return false
+	_bag = next_bag
+	if notify:
+		changed.emit()
+	return true

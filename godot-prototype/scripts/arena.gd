@@ -14,6 +14,10 @@ const InventoryPanel = preload("res://scripts/items/inventory_panel.gd")
 const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
 const RewardIssuer = preload("res://scripts/integration/reward_issuer.gd")
 const EquipmentStats = preload("res://scripts/integration/equipment_stats.gd")
+const Workshop = preload("res://scripts/workshop/workshop_authority.gd")
+const WorkshopPanel = preload("res://scripts/workshop/workshop_panel.gd")
+var workshop = Workshop.new()
+var workshop_panel
 const Progression = preload("res://scripts/progression/progression.gd")
 @export var loot2_requested: bool = false
 var loot_bridge = LootBridge.new()
@@ -39,10 +43,10 @@ const TRAINING_XP_BOSS := 1200
 func _ready() -> void:
 	Inputs.configure()
 	var args := OS.get_cmdline_user_args()
+	var run_id := Crypto.new().generate_random_bytes(16).hex_encode()
 	if "--demo" not in args and (loot2_requested or "--loot2" in args or ProjectSettings.get_setting("edran/loot2_enabled", false)):
 		if loot_bridge.enable() and equipment_stats.enable(loot_bridge):
 			inventory.configure_loot2(loot_bridge)
-			var run_id := Crypto.new().generate_random_bytes(16).hex_encode()
 			reward_issuer = RewardIssuer.new(loot_bridge, "arena-training:" + run_id, randi())
 		else:
 			inventory.configure_loot2(null)
@@ -76,6 +80,8 @@ func _ready() -> void:
 	inventory.character_class = player.CHARACTER_CLASS
 	inventory.level = player.progression.snapshot().level
 	player.progression.changed.connect(_on_progression_changed)
+	if workshop.enable(inventory, equipment_stats, "arena-workshop:" + run_id):
+		workshop.changed.connect(_refresh_equipped_stats)
 	inventory.changed.connect(_refresh_equipped_stats)
 	_refresh_equipped_stats()
 	camera = Camera3D.new()
@@ -88,6 +94,12 @@ func _ready() -> void:
 	add_child(hud)
 	inventory_panel.inventory = inventory
 	add_child(inventory_panel)
+	if workshop.ready():
+		workshop_panel = WorkshopPanel.new()
+		workshop_panel.authority = workshop
+		workshop_panel.inventory = inventory
+		add_child(workshop_panel)
+		hud.notice.text = "T: taller de entrenamiento"
 	var chest = Chest.new()
 	if inventory.mode() != "demo":
 		chest.payload_provider = _chest_payload
@@ -166,7 +178,9 @@ func _chest_payload() -> Dictionary:
 	return reward_issuer.issue("chest:arena_cache", "alijo", 1, inventory.character_class, inventory.level)
 
 func _refresh_equipped_stats() -> void:
-	if inventory.mode() == "loot2":
+	if workshop.ready():
+		player.stat_preview = workshop.preview(inventory.character_class, player.progression.snapshot())
+	elif inventory.mode() == "loot2":
 		player.stat_preview = equipment_stats.evaluate(inventory.character_class, player.progression.snapshot(), inventory.equipment())
 	elif inventory.mode() == "unavailable":
 		player.stat_preview = {}
@@ -199,8 +213,12 @@ func _process(delta: float) -> void:
 		get_tree().reload_current_scene()
 		return
 	if Input.is_action_just_pressed("inventory"):
+		if workshop_panel != null: workshop_panel.panel.hide()
 		player.inventory_open = inventory_panel.toggle()
-	if Input.is_action_just_pressed("interact"):
+	elif workshop_panel != null and Input.is_action_just_pressed("workshop"):
+		inventory_panel.panel.hide()
+		player.inventory_open = workshop_panel.toggle()
+	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)
 	hud.refresh(player, session, remaining, inventory.mode())

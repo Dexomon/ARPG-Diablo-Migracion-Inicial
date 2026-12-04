@@ -47,7 +47,7 @@ func _run() -> void:
 		verify(scene.player.progression.snapshot().xp == 600, "demo XP remains separate")
 		finish()
 		return
-	verify(scene.inventory.mode() == "loot2" and scene.player.stat_preview.mode == "balance_equipped", "real mode enabled and real preview")
+	verify(scene.inventory.mode() == "loot2" and scene.player.stat_preview.mode in ["balance_equipped","balance_workshop_preview"], "real mode enabled and real preview")
 	var issuer = Issuer.new(bridge, "test-run", 123)
 	var piece: Dictionary = issuer.issue("first", "normal", 1, "guerrero", 1)
 	verify(bridge.valid(piece) and issuer.has_receipt("first"), "validated reward")

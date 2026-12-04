@@ -1,15 +1,15 @@
-# Instalación de Edran en una sola carpeta — GODOT-002B-INTEGRATION
+# Instalación de Edran en una sola carpeta — GODOT-002C-WORKSHOP-GAMEPLAY
 
-**Recomendado para Dexo:** no pegues GDScript archivo por archivo en el editor. Descargá la rama completa y usá el ensamblador nuevo: copia gameplay + Balance + Loot reales + núcleo de Gemas + modelos originales a una carpeta NUEVA, con todas las rutas `res://` intactas. No modifica tu proyecto personal, ni fusiona ramas de GitHub.
+**Recomendado para Dexo:** no pegues GDScript archivo por archivo en el editor. Descargá la rama completa y usá el ensamblador nuevo: copia gameplay + Balance + Loot reales + Gemas + Economía + modelos originales a una carpeta NUEVA, con todas las rutas `res://` intactas. No modifica tu proyecto personal, ni fusiona ramas de GitHub.
 
-1. En GitHub Desktop: Fetch origin; seleccioná `feat/godot-002b-gameplay-integration`; Pull origin.
+1. En GitHub Desktop: Fetch origin; seleccioná `feat/godot-002c-workshop-gameplay`; Pull origin.
 2. Desde la raíz de ese repositorio abrí PowerShell o terminal. Node.js debe estar disponible; el script detecta también Git de GitHub Desktop.
 3. Ejecutá (elegí otro nombre si ya existe la carpeta):
    ```powershell
    node godot-prototype/tools/assemble-project.mjs --output "../Edran-Godot"
    ```
 4. Abrí Godot → Importar → seleccioná `Edran-Godot/project.godot` → F5. Los archivos y las escenas ya están conectados. No hay que asignar scripts a mano. Si preferís probar con cápsulas, agregar `--without-assets`.
-5. El montaje fija #37 (incluye #35 Loot y #31 Balance) y habilita Loot 2.0 de forma explícita. Incorpora los cuatro módulos de gemas y su oráculo; el taller no se activa en escena. En la rama suelta el modo predeterminado sigue siendo demo. No activa el taller de gemas ni daño basado en equipo, ni persistencia. El manifiesto `INSTALL_MANIFEST.json` contiene SHA de gameplay, core y hashes de archivos.
+5. El montaje fija #39 (incluye #37 Gemas, #35 Loot y #31 Balance) y habilita Loot 2.0 de forma explícita. Presioná T para abrir el taller de entrenamiento: huecos, gemas, estrellas, encantamiento, reforja, fabricación y reciclaje. I abre el inventario, E recoge el botín. En la rama suelta sigue siendo demo; el combate, XP y oro de arena son provisionales, separados del taller. No hay guardado entre sesiones. El manifiesto `INSTALL_MANIFEST.json` contiene SHA de gameplay, core y hashes de archivos.
 
 ## Orden de dependencias de la entrega acumulada (alternativa manual)
 
@@ -19,15 +19,17 @@
 | 2 | Codex #31: `balance/curves.gd`, `combat.gd`, `character.gd`, `power.gd`, `encounter.gd`, `rotation.gd` |
 | 3 | Codex #35: `loot/catalog.gd`, `random.gd`, `rules.gd`, `api.gd` |
 | 3b | Codex #37: `loot/gem_rules.gd`, `gem_sockets.gd`, `gem_workshop.gd`, `gems_api.gd` |
+| 3c | Codex #39: `loot/economy_history.gd`, `loot/economy_api.gd` |
 | 4 | `scripts/input_actions.gd`, `health.gd`, `combat.gd`, `visual.gd`, `session.gd` |
 | 5 | `scripts/progression/reference_data.gd`, `reference.gd`, `progression.gd`, `stats.gd`, `balance_bridge.gd` |
 | 6 | `scripts/integration/loot_bridge.gd`, `reward_issuer.gd`, `equipment_stats.gd`, `item_inspection.gd`, `gem_bridge.gd` |
 | 7 | `scripts/items/catalog.gd`, `item.gd`, `loot_odds.gd`, `inventory.gd`, `rewards.gd`, `pickup.gd`, `chest.gd`, `inventory_panel.gd` |
+| 7b | `scripts/workshop/workshop_authority.gd`, `scripts/workshop/workshop_panel.gd` |
 | 8 | `scripts/abilities/catalog.gd`, `status_effects.gd`, `controller.gd`, `targeting.gd`, `feedback.gd`; `scripts/quests/catalog.gd`, `journal.gd`, `dialogue.gd`, `npc.gd` |
 | 9 | `scripts/player.gd`, `enemy.gd`, `hud.gd`, `arena.gd`, escena `scenes/arena.tscn` |
 | 10 | `tests/`, `tools/`, `contracts/`, `docs/` (pruebas y mantenimiento) |
 
-Copiá todos juntos a una carpeta nueva antes de abrir Godot. Para activar modo real sin ensamblador, añadir `[edran]` con `loot2_enabled=true` en project.godot una sola vez, sólo después de reunir #31/#35 (y #37 para probar gemas) y esta rama. Para volver a demo puede ejecutarse `godot --path Edran-Godot -- --demo`. No copiar la caché .godot. El ensamblador fija la revisión #37 ya comprobada; no incluir cabezas de ramas nuevas sin probarlas.
+Copiá todos juntos a una carpeta nueva antes de abrir Godot. Para activar modo real sin ensamblador, añadir `[edran]` con `loot2_enabled=true` en project.godot una sola vez, sólo después de reunir #31/#35/#37/#39 y esta rama. Para volver a demo puede ejecutarse `godot --path Edran-Godot -- --demo`. No copiar la caché .godot. El ensamblador fija la revisión #39 ya comprobada; no incluir cabezas de ramas nuevas sin probarlas.
 
 ---
 

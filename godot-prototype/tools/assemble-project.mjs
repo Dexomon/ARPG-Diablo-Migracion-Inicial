@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const LOOT_CORE = 'cd0330d55d4757230e53c990bb5510072c55538e'; // #35
-const CORE = '6aea1b3b7cba9883e75a3086ad030ead64350f79'; // #37 includes #31 and #35
+const CORE = '7818be89b3db411dcccfb47e3ef5a78963009bed'; // #39 includes #31, #35 and #37
 const args = process.argv.slice(2);
 const withAssets = !args.includes('--without-assets');
 const outIdx = args.indexOf('--output');
@@ -49,7 +49,7 @@ const git = (...a) => run(gitExe,a);
 const head = git('rev-parse','HEAD').toString().trim();
 git('cat-file','-e',head+':godot-prototype/scripts/integration/loot_bridge.gd');
 try { git('cat-file','-e',CORE+'^{commit}'); }
-catch { git('fetch','origin','feat/godot-002c-gems-workshop'); git('cat-file','-e',CORE+'^{commit}'); }
+catch { git('fetch','origin','feat/godot-002d-economy-workshop'); git('cat-file','-e',CORE+'^{commit}'); }
 const parent = dirname(output);
 mkdirSync(parent,{recursive:true});
 const stage = mkdtempSync(join(parent,'.edran-build-'));
@@ -86,7 +86,7 @@ try {
     exportTree(CORE,'godot-prototype/'+path,stage,'godot-prototype/',true);
   // Exact source snapshot for generating the original model assets and JS oracle.
   exportTree(CORE,'js/balance-v2',source);
-  for (const [generator, fixture] of [['oracle.mjs','oracle.jsonl'],['gems_oracle.mjs','gems_oracle.jsonl']]) {
+  for (const [generator, fixture] of [['oracle.mjs','oracle.jsonl'],['gems_oracle.mjs','gems_oracle.jsonl'],['economy_oracle.mjs','economy_oracle.jsonl']]) {
     exportTree(CORE,'godot-prototype/tests/loot/'+generator,source);
     const oracle = run(process.execPath,[join(source,'godot-prototype/tests/loot/'+generator)],source);
     writeFileSync(join(stage,'tests/loot/'+fixture),oracle);
@@ -104,7 +104,7 @@ try {
   const config = readFileSync(project,'utf8');
   if (/^\[edran\]/m.test(config)) throw Error('Sección [edran] inesperada; revisar montaje.');
   writeFileSync(project,config.trimEnd()+'\n\n[edran]\nloot2_enabled=true\n');
-  const manifest = {schema:'edran-assembly-1', gameplayCommit:head, coreCommit:CORE, lootCoreCommit:LOOT_CORE, gemsVersion:'2.0-007E.1', lootVersion:'2.0-007D.1', loot2Enabled:true, assets:withAssets,
+  const manifest = {schema:'edran-assembly-1', gameplayCommit:head, coreCommit:CORE, lootCoreCommit:LOOT_CORE, economyVersion:'2.0-007F.1', gemsVersion:'2.0-007E.1', lootVersion:'2.0-007D.1', loot2Enabled:true, assets:withAssets,
     files:{}};
   function record(dir,base='') {
     for (const entry of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))) {
@@ -119,7 +119,7 @@ try {
   renameSync(stage,output);
   success = true;
   console.log('Proyecto preparado: '+join(output,'project.godot'));
-  console.log('Gameplay '+head+' + núcleo '+CORE+'; Loot 2.0 activo; núcleo de gemas incluido, taller no conectado a escena; daño de entrenamiento.');
+  console.log('Gameplay '+head+' + núcleo '+CORE+'; Loot 2.0 activo; taller de entrenamiento (T) activo; daño de entrenamiento.');
   console.log('Importá project.godot en Godot y presioná F5.');
 } finally {
   rmSync(source,{recursive:true,force:true});

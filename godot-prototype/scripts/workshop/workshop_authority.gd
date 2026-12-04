@@ -1,0 +1,182 @@
+extends RefCounted
+## Single session owner of the workshop; never modifies canonical item dictionaries.
+signal changed
+const GemBridge = preload("res://scripts/integration/gem_bridge.gd")
+const ECON := "res://loot/economy_api.gd"
+const GEMS := "res://loot/gems_api.gd"
+const GEM_COMMANDS := ["add", "insert", "remove", "combine"]
+const ECON_COMMANDS := ["star", "enchant", "reforge", "fabricate", "salvage"]
+var _gems: Script
+var _econ: Script
+var _preview = GemBridge.new()
+var _inventory
+var _shop := {}
+var _economy := {}
+var _run_id: String
+var _sequence := 0
+var _busy := false
+
+func enable(inventory, equipment_stats, run_id: String) -> bool:
+	if ready() or inventory.mode() != "loot2" or run_id.is_empty():
+		return false
+	if not ResourceLoader.exists(ECON) or not ResourceLoader.exists(GEMS) or not _preview.enable(equipment_stats):
+		return false
+	var econ = load(ECON)
+	var gems = load(GEMS)
+	if not econ is Script or not gems is Script:
+		return false
+	for method in ["create_economy", "verify_economy", "economy_quote", "economy_transact", "history_for", "contribution_patch", "materialize"]:
+		if not GemBridge._has_method(econ, method):
+			return false
+	_gems = gems
+	_econ = econ
+	_inventory = inventory
+	_run_id = run_id
+	var loose: Array = []
+	for i in 3:
+		loose.append({"id":"training-ruby-%d" % i,"type":"rubi","kind":"ordinary","rank":1,"xp":0})
+	loose.append({"id":"training-sapphire","type":"zafiro","kind":"ordinary","rank":1,"xp":0})
+	_shop = _gems.workshop({"items":[],"loose":loose,"wallet":{"gold":30000,"dust":20}})
+	_economy = _econ.create_economy({"metal":30,"essence":15,"shards":8})
+	if _shop.is_empty() or _economy.is_empty() or not _sync_owned():
+		_shop = {}
+		_economy = {}
+		return false
+	_inventory.changed.connect(_on_inventory_changed)
+	return true
+
+func ready() -> bool:
+	return not _shop.is_empty() and not _economy.is_empty()
+
+func snapshot() -> Dictionary:
+	return {"shop":_shop.duplicate(true),"economy":_economy.duplicate(true)} if ready() else {}
+
+func _context() -> Dictionary:
+	return {"encounterId":_run_id,"rewardId":"craft-context","source":"alijo","encounterLevel":_inventory.level,
+		"difficultyIndex":0,"cls":_inventory.character_class,"playerLevel":_inventory.level,"unlockedTorment":0,"highestRift":0}
+
+func _equipped_ids() -> Array:
+	return _inventory.equipment().values().map(func(item): return item.id)
+
+func _sync_owned() -> bool:
+	var originals: Array = _inventory.bag()
+	originals.append_array(_inventory.equipment().values())
+	var existing := {}
+	for item in _shop.items:
+		existing[item.original.id] = item
+	var next := _shop.duplicate(true)
+	next.items = []
+	for original in originals:
+		var wrapper: Dictionary = existing.get(original.id, {})
+		if wrapper.is_empty():
+			wrapper = _gems.socketed_item(original)
+		if wrapper.is_empty() or wrapper.original != original:
+			return false
+		next.items.append(wrapper)
+	# Unexpected ownership deletion must not silently lose a gem or history.
+	for old in existing:
+		if not _inventory.owns(old):
+			return false
+	next = _gems.workshop(next)
+	if next.is_empty() or _econ.verify_economy(_economy, next).is_empty():
+		return false
+	_shop = next
+	return true
+
+func _on_inventory_changed() -> void:
+	if _busy:
+		return
+	if not _sync_owned():
+		push_error("Workshop ownership mismatch")
+		return
+	changed.emit()
+
+func quote(type: String, fields: Dictionary = {}) -> Dictionary:
+	if not ready():
+		return {}
+	var cmd := fields.duplicate(true)
+	cmd.type = type
+	if type in ECON_COMMANDS:
+		return _econ.economy_quote(_economy, _shop, cmd, _context())
+	if type == "add":
+		for item in _shop.items:
+			if item.original.id == cmd.get("itemId"):
+				var cost: Dictionary = _gems.socket_quote(item, cmd.get("method","materials"), cmd.get("catalyst","universal"))
+				return {} if cost.is_empty() else {"cost":cost}
+	return {}
+
+# UI cannot grant income/rift XP or pick its own seed. Stable explicit ID is
+# accepted for retry/automation; one namespace across both core receipt ledgers.
+func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dictionary:
+	if not ready() or _busy or (type not in GEM_COMMANDS and type not in ECON_COMMANDS):
+		return {}
+	if receipt.is_empty():
+		_sequence += 1
+		receipt = "workshop/%s/%d" % [_run_id, _sequence]
+	if receipt in _shop.receipts or receipt in _economy.receipts:
+		return {}
+	var cmd := fields.duplicate(true)
+	cmd.id = receipt
+	cmd.type = type
+	if type in ["fabricate","reforge"]:
+		cmd.seed = randi()
+	var next_shop: Dictionary
+	var next_economy: Dictionary = _economy
+	var result: Dictionary
+	if type in GEM_COMMANDS:
+		result = _gems.transact(_shop, cmd)
+		if result.is_empty(): return {}
+		next_shop = result.state
+	else:
+		var equipped := _equipped_ids()
+		result = _econ.economy_transact({"shop":_shop,"economy":_economy,"context":_context(),
+			"equipped":equipped,"capacity":_inventory.capacity+equipped.size()}, cmd)
+		if result.is_empty(): return {}
+		next_shop = result.shop
+		next_economy = result.economy
+	next_shop = _gems.workshop(next_shop)
+	if next_shop.is_empty(): return {}
+	next_economy = _econ.verify_economy(next_economy, next_shop)
+	if next_economy.is_empty(): return {}
+	var originals: Array = next_shop.items.map(func(item): return item.original)
+	_busy = true
+	if not _inventory.apply_workshop_owned(originals, false):
+		_busy = false
+		return {}
+	_shop = next_shop
+	_economy = next_economy
+	_inventory.changed.emit()
+	changed.emit()
+	_busy = false
+	return {"receipt":receipt,"cost":result.get("cost",{}).duplicate(true),"gain":result.get("gain",{}).duplicate(true)}
+
+func inspect(item_id: String) -> Dictionary:
+	if not ready(): return {}
+	for item in _shop.items:
+		if item.original.id == item_id:
+			return _econ.materialize(item, _econ.history_for(_economy, item_id))
+	return {}
+
+func preview(cls: String, state: Dictionary, conditions: Dictionary = {}) -> Dictionary:
+	if not ready(): return {}
+	var wrapped := {}
+	var patches := {}
+	for item in _shop.items:
+		if item.original.id not in _equipped_ids(): continue
+		wrapped[item.original.slot] = item
+		var patch: Dictionary = _econ.contribution_patch(item, _econ.history_for(_economy, item.original.id))
+		if patch.is_empty(): return {}
+		patches[item.original.id] = patch
+	var result: Dictionary = _preview.evaluate(cls, state, wrapped, conditions, patches)
+	if not result.is_empty():
+		result.mode = "balance_workshop_preview"
+	return result
+
+func enchant_options(item_id: String) -> Array:
+	var current := inspect(item_id)
+	if current.is_empty(): return []
+	var catalog: Script = load("res://loot/catalog.gd")
+	var options: Array = catalog.get_script_constant_map().get("AFFIXES", {}).get(current.piece.slot, []).duplicate()
+	for affix in current.piece.affixes:
+		options.erase(affix.stat)
+	return options

@@ -27,9 +27,9 @@ func required(phase: String, index: int) -> float:
 func ready() -> bool:
 	return _power != null and _stats != null
 
-# Validated original pieces only. No wrapping by gems/workshop yet.
+# Only validated originals; trusted workshop patches replace, never add to, original affixes.
 # Keep exactly one source for each base value and each affix.
-func evaluate(cls: String, state: Dictionary, equipment: Dictionary, gem_sources: Array = []) -> Dictionary:
+func evaluate(cls: String, state: Dictionary, equipment: Dictionary, gem_sources: Array = [], patches: Dictionary = {}) -> Dictionary:
 	if not ready() or not state.get("level") is int:
 		return {}
 	var level: int = state.level
@@ -54,8 +54,26 @@ func evaluate(cls: String, state: Dictionary, equipment: Dictionary, gem_sources
 		elif slot in ARMOR:
 			for stat in ["health","armor","resistance"]:
 				mods.append({"id":"base-pieza/%s/%s" % [piece.id,stat],"category":"base-pieza","source":piece.id,"stat":stat,"value":base[stat]})
-		for affix in piece.affixes:
+		var affixes: Array = piece.affixes
+		if patches.has(piece.id):
+			var patch: Variant = patches[piece.id]
+			if not patch is Dictionary or patch.get("originalId") != piece.id or not patch.get("affixes") is Array or not patch.get("starContributions") is Array:
+				return {}
+			var expected: Array = piece.affixes.map(func(a): return a.id)
+			if patch.get("replaceAffixIds") != expected or patch.affixes.size() != expected.size():
+				return {}
+			affixes = patch.affixes
+			for star in patch.starContributions:
+				if not star is Dictionary or star.get("id") != "estrella/" + piece.id or star.get("source") != piece.id or star.get("category") != "estrella":
+					return {}
+				mods.append(star.duplicate(true))
+		for affix in affixes:
+			if not affix is Dictionary or affix.get("category") != "afijo" or affix.get("source") != piece.id or not affix.get("stat") is String or affix.get("id") != piece.id + "/" + affix.stat or not affix.has("value"):
+				return {}
 			mods.append({"id":affix.id,"category":affix.category,"source":affix.source,"stat":affix.stat,"value":affix.value})
+	for item_id in patches:
+		if not ids.has(item_id):
+			return {}
 	# Only the trusted GemBridge may supply verified gem sources. Recheck their
 	# boundary shape and ownership; the evaluator rejects duplicate source IDs.
 	for source in gem_sources:

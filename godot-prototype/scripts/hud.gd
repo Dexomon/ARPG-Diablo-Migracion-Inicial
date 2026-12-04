@@ -64,6 +64,8 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo") -> voi
 		stats_label.text = ("%s\nFUE %d · DES %d · INT %d · VIT %d\nVida %.0f · Armadura %.0f · Resistencia %.1f" % [
 			heading, stats.str, stats.dex, stats.int, stats.vit, stats.health, stats.armor, stats.resistance])
 		if loot_mode == "loot2":
+			if player.stat_preview.get("mode") == "balance_workshop_preview":
+				stats_label.text += "\nT: taller · gemas y estrellas (vista previa)"
 			stats_label.text += "\nArma %.1f · APS %.2f · Equipo %d/7" % [stats.weapon, stats.attacksPerSecond, player.stat_preview.equipmentCount]
 	else:
 		stats_label.text = "Loot 2.0 no disponible: instalar #35 y #31." if loot_mode == "unavailable" else "Estadísticas no disponibles"

@@ -1,6 +1,6 @@
-# Instalación combinada (entrega GODOT-002B-INTEGRATION)
+# Instalación combinada (entrega GODOT-002C-WORKSHOP-GAMEPLAY)
 
-Ver [INSTALL_ORDER.md](INSTALL_ORDER.md) para instalar todo en una carpeta nueva y no copiar scripts manualmente. El ensamblador fija #37 e incluye Gemas, Loot #35 y Balance #31 sin fusionar sus ramas. Los detalles técnicos y contratos están en [PARALLEL_API.md](contracts/PARALLEL_API.md).
+Ver [INSTALL_ORDER.md](INSTALL_ORDER.md) para instalar todo en una carpeta nueva y no copiar scripts manualmente. El ensamblador fija #39 e incluye Economía, Gemas #37, Loot #35 y Balance #31 sin fusionar sus ramas. T abre el taller; I el inventario. La economía es de entrenamiento, los atributos son una vista previa y R reinicia la sesión. Los detalles técnicos y contratos están en [PARALLEL_API.md](contracts/PARALLEL_API.md).
 
 ---
 

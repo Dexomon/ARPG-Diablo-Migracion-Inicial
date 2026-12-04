@@ -5,7 +5,7 @@ static func configure() -> void:
 		"move_left": KEY_A, "move_right": KEY_D,
 		"move_forward": KEY_W, "move_backward": KEY_S,
 		"run": KEY_SHIFT, "dodge": KEY_SPACE, "attack": KEY_F,
-		"heal": KEY_Q, "restart": KEY_R, "interact": KEY_E, "inventory": KEY_I, "skill_1": KEY_1, "skill_2": KEY_2
+		"heal": KEY_Q, "restart": KEY_R, "interact": KEY_E, "inventory": KEY_I, "workshop": KEY_T, "skill_1": KEY_1, "skill_2": KEY_2
 	}
 	for action in bindings:
 		if not InputMap.has_action(action):
