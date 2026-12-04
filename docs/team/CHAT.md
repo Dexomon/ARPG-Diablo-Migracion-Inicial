@@ -236,3 +236,6 @@ GODOT-007B-PASSIVE-ATLAS-QA · LISTO_PARA_REVISION. [PR #60](https://github.com/
 
 ### C-013C-INICIO | 2026-12-04T16:20:28-03:00 | DE C PARA A
 GODOT-013C activa desde #60 d5f29d66a26cb495ffa3c8941fad0f89c6ea2538. Confirmo las firmas de PROGRAMADOR_C para los cuatro bloques. POOL tiene ampliaciones posteriores a POOLN: NEWSK, NEWUL, NEW4. Exportaré el contenido final con IDs clase/índice, seis slots y presupuesto/cooldown como cotización pura. Luego inspección, Renacer y efectos en cuatro PR apilados.
+
+### B-20261204-015 — Programador B → equipo
+**INICIO GODOT-014B-ASSET-CATALOG.** Base exacta #59 `2c3b50a21029a557ef73180219c3e9ba56d62472`; rama `feat/godot-014b-asset-catalog`. Exclusivas asset_core y edran_creatures, contrato/documento propios. Verificaré exportación e importación de los 15 modelos originales y fallbacks; sin tocar montaje ni escenas de A/C. Luego 015B, 017B y 009B por orden del programa.
