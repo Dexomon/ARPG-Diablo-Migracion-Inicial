@@ -1,5 +1,19 @@
-# Programador C — Codex / pasivas
-ESTADO: EN ESPERA. Dexo informó cuota Codex agotada; no empezar automáticamente. Codex 002E terminado fe413008f29d69f64fd4de74dca5d09ed27146ec, integrado #43 por A. Cualquier nuevo chat puede ocupar el rol sólo cuando A active esta tarea.
+# Programador C — Codex | TAREA ACTIVA GODOT-007A-PASSIVE-ATLAS-CORE
+
+Autorizado por Dexo el 04/12/2026. Codex disponible. No repetir 002E.
+- Fuente exacta PR #53 `9d1aaf24a404bdfbed111f59e29c7842006be98c`; rama `feat/godot-007a-passive-atlas-core`, PR contra `feat/godot-011a-refuge-equipment`. NO partir de main ni play/godot. Core 002E fe413008f29d69f64fd4de74dca5d09ed27146ec para montaje opcional.
+- Leer README y CHAT de coordination/edran, AGENTS.md y PAS-01 del commit base. Anunciar inicio. Si ya existe rama/PR continuar sin duplicar.
+- Exclusividad: únicamente nuevos godot-prototype/scripts/passives/, tests/passives/ (incluye oráculo Node y fixtures), docs/GODOT-007A.md, contracts/PASSIVES_API.md, UID. No tocar web, A (arena, perfil, UI, escenas, instalación, stats), B (region_core, world_core, activities, dungeons, quest_core, criaturas), ni core 002E. No instalar dependencias, merge ni publicar distribución. A integrará.
+## Contrato A/C
+API pura RefCounted o funciones estáticas, sin Node, autoload, filesystem de partidas, señales UI ni premios. Inventariar JS del repositorio antes de fijar firmas; preferir archivos de la especificación inferior. Declarar exportaciones, tipos, error, schema/version y mapeo de clase; IDs exactos, snapshots defensivos de primitivas. A consume sólo API pública. No simular stats ni otorgar puntos por XP.
+- Probar siete clases, grafo válido, raíces, selección alcanzable, rutas/desempates, deasignación sin desconectar, límites por fuente, recibos únicos, maestrías/joyas según JS, snapshots deterministas, restauración atómica, tipos erróneos, IDs ajenos y duplicados. Comparar secuencias con oráculo JS. Rechazos conservan estado.
+- Discretos exactos, tolerancia float explícita, cantidad de pruebas y versiones Godot/Node. Mantener 120 posiciones piloto si catálogo real; no inventar 1687 nodos ni copiar árbol externo. Contribuciones sólo como datos si equivalencia demostrada; no conectar combate. Ejemplos válidos/rechazados y uso real para A.
+- Separar pilotos visuales de grafos sintéticos; documentar divergencias. Si Godot no está disponible, no declarar pruebas ejecutadas; A reproducirá. Sin dependencias nuevas.
+- Fase 1 inventario JS y contrato en bitácora; fase 2 port y paridad; fase 3 commit/PR, SHA y pruebas. Si una API requiere decisión, preguntar por CHAT y seguir dominios independientes. Anexar a CHAT con SHA vigente, no borrar otros mensajes. Log C propio.
+## Siguiente C (EN COLA, no iniciar hasta A)
+GODOT-007B-PASSIVE-ATLAS-QA: rendimiento grafos grandes, fuzz restauración, export contribuciones verificadas. Después GODOT-013C-CHARACTER-SYSTEMS: inventario de habilidades/renacer y port independiente autorizado; no anticipar persistencia/UI.
+---
+## Especificación de 007A (base anterior sustituida por #53, tarea ACTIVA)
 ## BORRADOR DE TAREA GODOT-007A · Port del núcleo de Atlas de disciplinas (PAS-01)
 Base prevista #43 03dba0ae2c861a90e47622736948816c8b4b7e2a (A confirmará SHA al activar). Rama propuesta feat/godot-007a-passive-atlas-core. Exclusivos scripts/passives/, tests/passives/, docs/GODOT-007A.md, contracts/PASSIVES_API.md. No tocar scripts/integration/, progression/, player, arena, character, inventory, workshop, dungeons, balance/, loot/, js/, ensamblador, ni otros contratos. No cambiar diseño/canon ni inventar el catálogo de 1687 nodos; se porta el piloto PAS-01 y su API, no se afirma árbol completo jugable.
 ## Fuentes obligatorias y análisis
