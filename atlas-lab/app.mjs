@@ -1,5 +1,6 @@
 import {classes} from '../js/passives-v2/atlas.mjs';
 import {pilotAtlas} from '../js/passives-v2/pilot.mjs';
+import {classCatalog,describeEffect} from '../js/passives-v2/catalog.mjs';
 import {limits} from '../js/passives-v2/progression.mjs';
 import {grant,indexAtlas,matches,pathEdges,status,statuses,stressAtlas} from './model.mjs';
 import {AtlasMap,layout} from './map.mjs';
@@ -29,10 +30,11 @@ function select(id,center){
 async function load(){
   const generation=++sequence,mode=el('mode').value,cls=el('cls').value;
   const key=mode+'/'+cls;
-  if(!catalogues.has(mode))catalogues.set(mode,mode==='pilot'?pilotAtlas():stressAtlas());
+  if(!catalogues.has(mode))catalogues.set(mode,mode==='classes'?classCatalog():
+    (mode==='pilot'?pilotAtlas():stressAtlas()).then(atlas=>({atlas,metadata:{},regions:[]})));
   const next=await catalogues.get(mode);
   if(generation!==sequence)return;
-  atlas=next;index=indexAtlas(atlas);resultIds=[];
+  atlas=next.atlas;index=indexAtlas(atlas,next.metadata,next.regions);resultIds=[];
   if(!sessions.has(key)){
     const a={cls,characterId:'atlas-lab/'+cls,earned:['nivel/1','nivel/2','nivel/3'],
       jewels:['Ámbar de ensayo','Ónice de ensayo']};
@@ -43,7 +45,7 @@ async function load(){
   options('region',atlas.regions.map(r=>[r.id,index.nodes.get(r.nodeIds[0]).discipline]),'Todas');
   strings('kind',[...new Set(atlas.nodes.map(n=>n.kind))],'Todos');
   for(const id of ['q','owner','state','json'])el(id).value='';
-  el('mapname').textContent=mode==='pilot'?'Mapa de disciplinas':'Ensayo de estrés · sintético';
+  el('mapname').textContent=mode==='classes'?'Disciplinas de clase · propuestas PAS-03A':mode==='pilot'?'Mapa de disciplinas':'Ensayo de estrés · sintético';
   el('count').textContent=(atlas.nodes.length-classes.length).toLocaleString('es-AR')+' nodos · 7 raíces';
   el('identity').textContent=session.a.characterId;
   map.center(selected);refresh();msg('');
@@ -77,6 +79,12 @@ function detail(){
   if(!n.root)try{quote=atlas.quote(s,n.id,a);}catch(error){reason=error.message;}
   el('title').textContent=cap(n.label);
   el('info').textContent=[n.discipline,cap(n.kind),status(n.id,states),s.plan.includes(n.id)?'objetivo':''].filter(Boolean).join(' · ');
+  const meta=index.metadata[n.id],effect=meta?.effect;
+  el('effect').hidden=!meta;
+  el('effect').textContent=effect?describeEffect(effect):meta?'Raíz gratuita; no concede estadísticas.':'';
+  const compatibility=effect?.type==='choice'?effect.options[0].effect.compatibility:effect?.compatibility;
+  el('compatibility').hidden=!effect;
+  el('compatibility').textContent=effect?'Propuesta sin cifras · '+(compatibility.length===classes.length?'Todas las clases':compatibility.includes(s.cls)?'Compatible: '+compatibility.join(', '):'Sin efecto para '+s.cls+'; se puede adquirir como ruta.'):'';
   el('requirements').textContent='Coste del nodo: '+n.cost+' pt.'+(n.requirements.length?' Requiere '+n.requirements.map(id=>index.nodes.get(id).label).join(' y ')+'.':'');
   el('cost').textContent=quote?.cost??(n.root?'0':'—');
   el('route').textContent=quote?.path.length?quote.path.map(id=>index.nodes.get(id).label).join(' → ')+(quote.affordable?'':' · Saldo insuficiente'):reason;
@@ -87,7 +95,8 @@ function detail(){
   el('choiceRow').hidden=!mastery&&!socket;
   if(mastery||socket){
     const current=(mastery?s.masteries:s.jewels).find(([key])=>key===n.id)?.[1]??'';
-    options('choice',(mastery?n.options:a.jewels).map(v=>[v,v]),'Sin selección');
+    options('choice',mastery&&effect?.type==='choice'?effect.options.map(o=>[o.id,o.label]):
+      (mastery?n.options:a.jewels).map(v=>[v,v]),'Sin selección');
     el('choice').value=current;
     el('apply').disabled=!s.allocated.includes(n.id);
   }

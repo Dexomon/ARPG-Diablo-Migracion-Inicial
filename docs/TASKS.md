@@ -160,3 +160,5 @@ PAS-01 en revisión. Núcleo aislado con siete raíces, 120 posiciones asignable
 Revisión correctiva PAS-01 en el PR #23. Esquema 3 ligado al personaje y clase autorizados, requisitos estrictos de maestría, topología inmutable y Dijkstra con cola de prioridad. [Pruebas y medición comparativa](PAS-01.md#revisión-correctiva-del-pr-23)
 
 PAS-02 en revisión externa. Laboratorio aislado en `/atlas-lab/` sobre main `7e6ab43`. Pasaron 152 pruebas Node y los recorridos de Chromium de escritorio y móvil emulado con 1.687 nodos visibles. [Uso, métricas y pendientes físicos](PAS-02.md)
+
+PAS-02 integrado (PR #24) con aceptación física pendiente. PAS-03A implementado para revisión: 420 posiciones de diseño, 7 raíces, 7 regiones, 42 ramas, validación de intenciones, compatibilidad y rutas, visor independiente. 160/160 pruebas Node; pendiente smoke en navegador real. [Detalles](PAS-03A.md). PAS-03B y PAS-03C expanden a 840 y 1.680; PAS-04 calibra cifras y PAS-05 integra.

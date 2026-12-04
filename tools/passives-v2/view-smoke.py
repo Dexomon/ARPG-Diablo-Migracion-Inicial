@@ -114,6 +114,44 @@ try:
                 await new Promise(requestAnimationFrame);
                 if(i>=10)samples.push(performance.now()-start);
               }return samples.sort((a,b)=>a-b)[28]}""")
+            # PAS-03A: catálogo de diseño separado del piloto y del estrés.
+            loc('mode').select_option('classes')
+            page.wait_for_function("document.querySelector('#results').options.length===427")
+            loc('fit').click()
+            page.wait_for_function("document.querySelector('#map').dataset.visible==='427'")
+            loc('owner').select_option('nigromante')
+            loc('kind').select_option('menor')
+            assert loc('results').locator('option').count()==36
+            loc('q').fill('vida de invocacion')
+            loc('results').select_option('disc-vinculos-custodia-1')
+            assert 'vida de invocación' in loc('effect').inner_text().lower()
+            assert 'Sin efecto para guerrero' in loc('compatibility').inner_text()
+            assert loc('spent').inner_text()=='0'
+            for id in ['owner','kind','q']:
+                if id=='q': loc(id).fill('')
+                else: loc(id).select_option('')
+            loc('results').select_option('disc-hierro-peso-1')
+            loc('plan').click()
+            assert loc('spent').inner_text()=='0'
+            loc('buy').click()
+            assert loc('spent').inner_text()=='1'
+            loc('export').click()
+            extended=loc('json').input_value()
+            assert json.loads(extended)['atlas'].startswith('atlas-disciplinas-03a/')
+            loc('refund').click()
+            loc('import').click()
+            assert loc('spent').inner_text()=='1'
+            loc('json').fill(raw)
+            loc('import').click()
+            assert 'incompatible' in loc('message').inner_text()
+            loc('cls').select_option('nigromante')
+            page.wait_for_function("document.querySelector('#identity').textContent.endsWith('/nigromante')")
+            loc('results').select_option('disc-vinculos-custodia-1')
+            assert 'Compatible: nigromante' in loc('compatibility').inner_text()
+            assert loc('spent').inner_text()=='0'
+            loc('cls').select_option('guerrero')
+            page.wait_for_function("document.querySelector('#spent').textContent==='1'")
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             if os.getenv('ATLAS_SCREENSHOTS'):
                 loc('mode').select_option('pilot');loc('fit').click()
                 page.screenshot(path=f'/tmp/atlas-{mobile}.png',full_page=True)

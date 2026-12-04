@@ -99,3 +99,5 @@ PAS-01 en revisión. Núcleo aislado con siete raíces, 120 posiciones asignable
 Revisión correctiva PAS-01 en el PR #23. Esquema 3 ligado al personaje y clase autorizados, requisitos estrictos de maestría, topología inmutable y Dijkstra con cola de prioridad. [Pruebas y medición comparativa](PAS-01.md#revisión-correctiva-del-pr-23)
 
 PAS-02 en revisión externa. Laboratorio aislado en `/atlas-lab/` sobre main `7e6ab43`. Pasaron 152 pruebas Node y los recorridos de Chromium de escritorio y móvil emulado con 1.687 nodos visibles. [Uso, métricas y pendientes físicos](PAS-02.md)
+
+PAS-03A — Catálogo candidato de 420 pasivas, 7 raíces y 532 conexiones. Siete disciplinas de clase, 42 ramas, ventanas y claves con intercambios declarativos. Tercer modo del Atlas con fichas de intención/compatibilidad. [PAS-03A](PAS-03A.md). Sin efectos reales.
