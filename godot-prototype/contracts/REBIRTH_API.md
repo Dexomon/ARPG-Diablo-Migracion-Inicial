@@ -1,0 +1,5 @@
+# Cotización de Renacer
+
+rebirth_rules.eligibility(authority) devuelve allowed, reason y requiredParagon cuando se conoce el esquema. quote(authority, character_snapshot) exige coincidencia de siete campos tipados: ruleset="legacy-v43", characterId, cls (ID Godot), revision, level, paragonRank, rebirthCount. Ejemplo válido: demo/paladín, revisión 7, nivel 70, Paragon 125 y un Renacer previo. La propuesta contiene reset, retain, benefits e identity. Un perfil Godot sin reglas de migración confirmadas produce unknown_ruleset o invalid.
+
+validate_quote(candidate,authority,snapshot) recalcula la cotización y compara los datos. A suministra ambas entradas desde fuentes verificadas y cambia la revisión con cada modificación del personaje. Una consulta repetida con la misma revisión es idempotente. Tras cambiar la revisión la cotización anterior caduca. Este módulo no implementa confirmación, recibos de ejecución, selección aleatoria de gema ni escritura. Una futura transacción deberá consumir la revisión de forma atómica.
