@@ -80,6 +80,8 @@ var dungeon_panel
 var dungeon_minimap
 var dungeon_layout: Dictionary = {}
 var _transitioning := false
+var _owns_menu_pause := false
+var _exiting := false
 var _last_activity := ""
 
 var camera: Camera3D
@@ -88,6 +90,8 @@ const TRAINING_XP_NORMAL := 600
 const TRAINING_XP_BOSS := 1200
 
 func _ready() -> void:
+	# Only orchestration and UI may process while menus pause the world.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	Inputs.configure()
 	var args := OS.get_cmdline_user_args()
 	_run_id = "arena:" + Crypto.new().generate_random_bytes(16).hex_encode()
@@ -136,6 +140,7 @@ func _ready() -> void:
 	world.environment = env
 	add_child(world)
 	player = Player.new()
+	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	player.character_class = selected_class
 	if inventory.mode() == "loot2":
 		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
@@ -182,7 +187,6 @@ func _ready() -> void:
 		workshop_panel.authority = workshop
 		workshop_panel.inventory = inventory
 		add_child(workshop_panel)
-		hud.notice.text = "T: taller de entrenamiento"
 	if workshop.cube_ready():
 		cube_panel = CubePanel.new()
 		cube_panel.authority = workshop
@@ -215,12 +219,16 @@ func _ready() -> void:
 		dungeon_minimap.offset_right = -8
 		dungeon_minimap.offset_bottom = -8
 		dungeon_minimap.hide()
+	for window in _menu_windows():
+		window.process_mode = Node.PROCESS_MODE_ALWAYS
+		window.panel.visibility_changed.connect(_sync_menu_pause)
 	_build_arena_world()
 	_refresh_hud()
 	hud.set_quest(journal.description("arena_training"))
 
 func _build_arena_world() -> void:
 	_zone = Node3D.new()
+	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_zone.name = "ArenaWorld"
 	add_child(_zone)
 	_make_box(Vector3(0, -0.25, 0), Vector3(28, 0.5, 28), Color("#4b5349"))
@@ -256,11 +264,63 @@ func _fresh_run(prefix: String) -> void:
 	remaining = 0
 	boss_spawned = false
 
+func _menu_windows() -> Array:
+	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+
+func _sync_menu_pause() -> void:
+	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
+	var open := _menu_windows().any(func(w): return w.panel.visible)
+	if open and not _owns_menu_pause:
+		# Only release a pause owned by this arena.
+		_owns_menu_pause = not get_tree().paused
+		get_tree().paused = true
+	elif not open and _owns_menu_pause:
+		_owns_menu_pause = false
+		get_tree().paused = false
+		player.block_menu_click = true
+	player.inventory_open = open
+	hud.set_paused(open)
+
 func _close_panels() -> void:
-	inventory_panel.panel.hide()
-	for window in [workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel]:
-		if window != null: window.panel.hide()
-	player.inventory_open = false
+	for window in _menu_windows(): window.panel.hide()
+	_sync_menu_pause()
+
+func _toggle_menu(window) -> void:
+	if window == null: return
+	var was_open: bool = window.panel.visible
+	for other in _menu_windows():
+		if other != window: other.panel.hide()
+	if was_open:
+		window.toggle()
+	else:
+		if window == dungeon_panel: window.configure(inventory.level,next_difficulty,dungeon_layout.get("activityId",""))
+		window.toggle()
+	_sync_menu_pause()
+
+func _exit_tree() -> void:
+	_exiting = true
+	if _owns_menu_pause:
+		get_tree().paused = false
+		_owns_menu_pause = false
+
+func _handle_menus() -> bool:
+	if Input.is_action_just_pressed("close_menu"):
+		if player.inventory_open: _close_panels()
+		return true
+	if Input.is_action_just_pressed("hud_details"):
+		hud.toggle_details()
+	if Input.is_action_just_pressed("inventory"):
+		_toggle_menu(inventory_panel)
+		return true
+	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel]]:
+		if entry[1] == null or not Input.is_action_just_pressed(entry[0]): continue
+		if entry[1] == class_panel and dungeon_run != null:
+			checkpoint_status = "Volvé a la arena antes de cambiar de personaje."
+			hud.notice.text = checkpoint_status
+		else:
+			_toggle_menu(entry[1])
+		return true
+	return player.inventory_open or get_tree().paused
 
 func start_dungeon(activity_id: String, seed: int = -1) -> bool:
 	if not calibrated or _transitioning or dungeon_run != null or _changing_class or not player.health.alive(): return false
@@ -286,6 +346,7 @@ func start_dungeon(activity_id: String, seed: int = -1) -> bool:
 	dungeon_run = prepared.run
 	dungeon_view = view
 	_zone = view
+	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
 	difficulty = dungeon_layout.difficultyIndex
 	workshop.difficulty = difficulty
 	remaining = 0
@@ -527,11 +588,15 @@ func switch_character(cls: String) -> bool:
 	if not calibrated or dungeon_run != null or _transitioning or _changing_class or not Classes.valid(cls) or cls == selected_class: return false
 	if _save_allowed and not save_character(): return false
 	_changing_class = true
+	_close_panels()
 	ProjectSettings.set_setting(CLASS_SETTING,cls)
 	get_tree().call_deferred("reload_current_scene")
 	return true
 
 func _process(delta: float) -> void:
+	if _handle_menus():
+		_refresh_hud()
+		return
 	if calibrated:
 		if Input.is_action_just_pressed("difficulty_down"): next_difficulty = maxi(0,next_difficulty-1)
 		if Input.is_action_just_pressed("difficulty_up"): next_difficulty = mini(3,next_difficulty+1)
@@ -546,57 +611,12 @@ func _process(delta: float) -> void:
 			if not player.health.alive():
 				if not abandon_dungeon(): checkpoint_status = "No se pudo guardar; F6 para comprobar el checkpoint."
 			else:
-				_close_panels()
-				dungeon_panel.configure(inventory.level,next_difficulty,dungeon_layout.activityId)
-				player.inventory_open = dungeon_panel.toggle()
+				_toggle_menu(dungeon_panel)
 			return
 		# In calibrated mode R starts another expedition with the saved character.
 		if not calibrated or not _save_allowed or save_character():
 			get_tree().reload_current_scene()
 		return
-	if Input.is_action_just_pressed("inventory"):
-		if dungeon_panel != null: dungeon_panel.panel.hide()
-		if class_panel != null: class_panel.panel.hide()
-		if cube_panel != null: cube_panel.panel.hide()
-		if workshop_panel != null: workshop_panel.panel.hide()
-		if paragon_panel != null: paragon_panel.panel.hide()
-		player.inventory_open = inventory_panel.toggle()
-	elif workshop_panel != null and Input.is_action_just_pressed("workshop"):
-		if dungeon_panel != null: dungeon_panel.panel.hide()
-		if class_panel != null: class_panel.panel.hide()
-		if cube_panel != null: cube_panel.panel.hide()
-		inventory_panel.panel.hide()
-		if paragon_panel != null: paragon_panel.panel.hide()
-		player.inventory_open = workshop_panel.toggle()
-	elif paragon_panel != null and Input.is_action_just_pressed("paragon"):
-		if dungeon_panel != null: dungeon_panel.panel.hide()
-		if class_panel != null: class_panel.panel.hide()
-		if cube_panel != null: cube_panel.panel.hide()
-		inventory_panel.panel.hide()
-		if workshop_panel != null: workshop_panel.panel.hide()
-		player.inventory_open = paragon_panel.toggle()
-	elif cube_panel != null and Input.is_action_just_pressed("cube"):
-		if dungeon_panel != null: dungeon_panel.panel.hide()
-		if class_panel != null: class_panel.panel.hide()
-		inventory_panel.panel.hide()
-		if workshop_panel != null: workshop_panel.panel.hide()
-		if paragon_panel != null: paragon_panel.panel.hide()
-		player.inventory_open = cube_panel.toggle()
-	elif class_panel != null and Input.is_action_just_pressed("character_select") and dungeon_run != null:
-		checkpoint_status = "Volvé a la arena antes de cambiar de personaje."
-	elif class_panel != null and Input.is_action_just_pressed("character_select"):
-		if dungeon_panel != null: dungeon_panel.panel.hide()
-		inventory_panel.panel.hide()
-		if workshop_panel != null: workshop_panel.panel.hide()
-		if paragon_panel != null: paragon_panel.panel.hide()
-		if cube_panel != null: cube_panel.panel.hide()
-		player.inventory_open = class_panel.toggle()
-	elif dungeon_panel != null and Input.is_action_just_pressed("dungeon_select"):
-		var was_open: bool = dungeon_panel.panel.visible
-		_close_panels()
-		if not was_open:
-			dungeon_panel.configure(inventory.level,next_difficulty,dungeon_layout.get("activityId",""))
-			player.inventory_open = dungeon_panel.toggle()
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)

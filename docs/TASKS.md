@@ -1,5 +1,9 @@
 # Backlog priorizado
 
+## GODOT-010A — QA combate e interfaz
+
+Rama feat/godot-010a-combat-ui desde QA #50 01a9256. Pausa real por modal, combate no interrumpido al daño no letal, HUD compacto y cuadrícula de inventario. Pruebas y límites: [GODOT-010A](../godot-prototype/docs/GODOT-010A.md). 010B de B conserva rutas exclusivas; 006D en cola. No merge a main.
+
 ## ARPG-008C2B.1 — Pipeline Blender 5.3 y Guerrero de referencia v3
 
 - **Estado:** implementado en rama `feat/arpg-008c2b1-warrior-pipeline` desde `main@2d8f07a` para revisión visual y técnica; no activado en el juego.

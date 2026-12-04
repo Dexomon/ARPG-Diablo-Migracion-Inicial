@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## Entrega 010A
+
+Rama feat/godot-010a-combat-ui desde QA #50 01a9256. Pausa real por modal, combate no interrumpido al daño no letal, HUD compacto y cuadrícula de inventario. Pruebas y límites: [GODOT-010A](../godot-prototype/docs/GODOT-010A.md). 010B de B conserva rutas exclusivas; 006D en cola. No merge a main.
+
 ## ARPG-008C2B.1 — Pipeline Blender 5.3 y Guerrero de referencia v3 (en revisión)
 
 Rama `feat/arpg-008c2b1-warrior-pipeline` desde `main@2d8f07a` (PR #26 y #28 integrados). Se construyó el pipeline modular reproducible en Blender 5.3 (`tools/blender-v3/`) y el personaje de referencia **Guerrero de Edran v3**: `15.814` triángulos, anatomía orgánica esculpida (rostro con iris/párpados/barba, manos de 5 dedos), armadura medieval multicapa, **37 huesos deformables** + 4 controles IK + 8 sockets modulares, **7 materiales PBR** (21 texturas PNG originales `BaseColor`/`Normal`/`ORM`), **6 animaciones esqueléticas NLA** (`idle`, `walk`, `run`, `attack`, `hit`, `defeat`), fuente editable `.blend` y `assets/models-v3/warrior_reference.glb` (`4,62 MB`). Se añadió cargador GLB sin dependencias para Three.js r128 (`js/models-v2/glb-loader.mjs`) y comparativa lado a lado `v3 vs v1` en `model-lab/` (con esqueleto, sockets, modos PBR/arcilla/normales, cámara lenta y equipo modular): **22 draw calls** frente a **48** de v1 (**-54%**). Motor, guardados, Balance/Loot 2.0, pasivas y modelos anteriores intactos. Node `v26.14.0`: **19/19** en `models-v2` y **163/163** en la suite general; visor WebGL verificado en `1280×800` y `390×844`. Pendiente aprobación del propietario antes de pasar a `008C2B.2`. Ver [informe ARPG-008C2B.1](ARPG-008C2B1.md).

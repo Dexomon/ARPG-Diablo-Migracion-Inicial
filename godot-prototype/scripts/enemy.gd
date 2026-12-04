@@ -4,6 +4,8 @@ signal defeated(enemy)
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Visual = preload("res://scripts/visual.gd")
+const Feedback = preload("res://scripts/abilities/feedback.gd")
+var feedback = Feedback.new()
 
 enum State { IDLE, CHASE, WINDUP, RECOVERY, DEAD }
 var health = Health.new()
@@ -42,6 +44,7 @@ func _ready() -> void:
 	collider.position.y = h * 0.5
 	add_child(collider)
 	add_child(visual)
+	add_child(feedback)
 	visual.setup("res://assets/models/rey_esqueleto.gltf" if boss else "res://assets/models/esqueleto.gltf", Color("#ad6552") if boss else Color("#c6c0a0"), r, h, true)
 	telegraph = MeshInstance3D.new()
 	var disk := CylinderMesh.new()
@@ -59,7 +62,10 @@ func _ready() -> void:
 	telegraph.hide()
 
 func receive_hit(amount: int) -> bool:
-	return health.damage(amount)
+	var before: int = health.current
+	if not health.damage(amount): return false
+	feedback.damage_number(before - health.current, Color("#f0cd8a"), 3.0 if boss else 2.0)
+	return true
 
 func _defeat() -> void:
 	state = State.DEAD
@@ -69,7 +75,7 @@ func _defeat() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	defeated.emit(self)
-	get_tree().create_timer(1.5).timeout.connect(queue_free)
+	get_tree().create_timer(1.5, false).timeout.connect(queue_free)
 
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD or not is_instance_valid(target) or not target.health.alive():
