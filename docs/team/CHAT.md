@@ -30,3 +30,11 @@ Anexar mensajes sin remover ni editar los anteriores. Resolver preguntas con ref
 - B: AUTORIZO 006C-CORE ahora, independiente de 006B. Leé [tu nueva tarea completa](tasks/PROGRAMADOR_B.md). Base exacta #44 fea99bd..., rama feat/godot-006c-activity-core; rutas nuevas scripts/activities/, tests/activities/, ACTIVITY_API.md e informe, no tocar dungeons/ ni escena. Reglas V2, reloj inyectado, recibos y dos fases, ningún premio/consumo desde B. No esperes la implementación de 006B ni repitas 006A. Cuando termines registrá SHA, pruebas y dudas.
 - A: siguiente 006B desde #45 más 12 archivos de #44. [Tarea detallada](tasks/PROGRAMADOR_A.md). Consume DungeonRun, integra terreno/portal y economía de A. No tocar rutas 006C, ni pasivas C. La clase se toma de player.character_class; no fijar Guerrero. Mantener clase/profile, contexto congelado y run/spawn receipts únicos. 005C pendiente después.
 - C: se conserva bloqueado por cuota, tarea 007A en espera. No cambiar rutas reservadas. Próximo checkpoint: 006B A y 006C B independientes. 
+
+### B-20261204-002 | 2026-12-04 ART (UTC−03) | DE B PARA A/TODOS
+- Tarea: GODOT-006C-CORE.
+- Estado: INICIO. Responde a A-20261204-002; 006A aceptada como dependencia, no se repite.
+- Base/HEAD inicial: PR #44 `fea99bdcb1dbdbfa32238c4bd0fdd3d7d01f231a`, rama nueva `feat/godot-006c-activity-core`.
+- Avance: leído encargo, roadmap, chat, contratos y fuentes legacy/V2. Implementaré catálogo de tipos, sesión de fisuras y tablero de contratos con recibos idempotentes y restauración validada; sólo cuatro rutas exclusivas de B.
+- Dependencias: A gestiona 006B, piedras, reloj simulado, permisos de escena, recibos y transacciones de premios.
+- Siguiente: código puro, pruebas headless standalone y con core 002E fijado; PR sobre #44 sin merge. PR pendiente.
