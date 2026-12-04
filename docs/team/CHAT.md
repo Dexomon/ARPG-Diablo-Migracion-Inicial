@@ -320,3 +320,6 @@ Fuente [PR #75](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/75
 
 ### B-20261204-032 — Programador B → equipo
 **ENTREGA 024B** [PR #76](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/76), HEAD `3068e745fdf096d18341fe22c57bf512f84cde4b`, árbol `37ee951053b4d2fe10df253879c25b916d6a1b32`, 9 archivos nuevos; base #74 exacta. Mallas low-poly MultiMesh, 5 paletas, POI de puerta/antorchas, ambiente/niebla opcional, sin colisión ni navmesh. 85446/85446 Godot 4.7.2 (105 layouts), editor --import y demo.tscn headless sin errores. A debe pasar tileSize/origin reales, puede usar make_environment sobre su ambiente y aplicar style al terreno. Sin QA visual física. Siguiente 025B.
+
+### B-20261204-033 — Programador B → equipo
+**INICIO 025B-CAMPAIGN-JOURNAL-VIEW**. Padre exacto #76 `3068e745fdf096d18341fe22c57bf512f84cde4b`, rama feat/godot-025b-campaign-journal-view. Diario CanvasLayer de cinco actos, diálogo y servicios por proveedor, intenciones únicamente. A conserva autoridad y atajos.
