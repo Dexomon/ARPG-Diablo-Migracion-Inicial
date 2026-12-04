@@ -5,7 +5,7 @@ Esta es la rama de distribución `play/godot`. **No hace falta ejecutar Node, en
 ## Primera vez (Windows)
 1. Cloná el repositorio en una carpeta NUEVA, por ejemplo `C:\Juegos\Edran-Directo`. En GitHub Desktop elegí la rama `play/godot`. No cambies a esta rama dentro de una copia de trabajo que uses para desarrollar la web.
 2. En Godot 4, importá `project.godot` de esa carpeta y esperá la importación inicial.
-3. F5. Incluye versión 012C: 79 variantes de criaturas regionales, cuatro formas de ataque, ficha F1, barra de habilidades, Atlas de Disciplinas (L), menú inicial, Refugio, cinco actos y 35 regiones físicas conectadas, mapa, 7 clases, loot, taller, Cubo y 3 mazmorras.
+3. F5. Incluye versión 013D: seis ranuras (1–6), Grimorio K, 140 habilidades y 700 runas catalogadas (23/18 ejecutadas en piloto), modelos originales v2, 79 variantes de criaturas regionales, cuatro formas de ataque, ficha F1, barra de habilidades, Atlas de Disciplinas (L), menú inicial, Refugio, cinco actos y 35 regiones físicas conectadas, mapa, 7 clases, loot, taller, Cubo y 3 mazmorras.
 
 ## Actualizaciones
 - Cerrá el editor y el juego.
@@ -20,10 +20,16 @@ Esta rama es una **distribución generada**, no la fuente canónica para los pro
 
 Las cuatro tablas JSONL generadas para las pruebas de paridad de Loot, Gemas, Economía y Resonancia se omiten de esta distribución para mantenerla liviana. No afectan al juego ni a sus modelos. Para esas cuatro suites, ensamblá la rama fuente QA con el procedimiento de INSTALL_ORDER.md en una carpeta separada.
 
-Proveniencia: 012C `45185393bba82ff2af023f867ff72f42fa258fbc` (PR #61, integra #58, #59 y #60) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
+Proveniencia: 013D `e74fe6f5e85e560ecda0da3f56e068460c04638b` (PR #70, integra #61, B #69 y C #66) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
 
 
-**Guardados:** 007D migra automáticamente los perfiles v1; conserva el slot previo. Después de guardar v2 no es compatible con versiones anteriores; no hagas downgrade. Atlas piloto: sin efectos de combate aún.
+**Guardados:** 013D lee perfiles v1 y v2 y guarda v3 con barra/runas; conserva el slot previo. No hagas downgrade. Atlas piloto: sin efectos de combate aún. Campaña, interiores y endgame: núcleos, todavía no jugables.
+---
+
+# GODOT-013D — Grimorio de Edran
+
+K abre el grimorio pausado, 1–6 usan las seis ranuras, F ataque y Q poción. 140 habilidades y 700 runas del legacy catalogadas, piloto ejecuta 23 habilidades y 18 variantes; el resto se marca pendiente. Perfil v3 conserva guardados v1/v2 y añade las builds. Modelos v2 originales asociados a siete clases y 21 criaturas; Guerrero conserva v3. Campaña, interiores, endgame y efectos avanzados son núcleos todavía no conectados. [Informe](docs/GODOT-013D.md) · [Auditoría](docs/ARPG_DESIGN_AUDIT.md). Instalar con play/godot, no pegar scripts individualmente. Nuevos scripts integration/skill_authority.gd, integration/skill_runtime.gd, ui/skill_panel.gd, scripts/skill_core/ y pruebas tests/ui/skill_gameplay_smoke.gd.
+
 ---
 
 # GODOT-012C — criaturas y estadísticas

@@ -52,7 +52,10 @@ var _stats = Stats.new()
 const CHARACTER_CLASS := "guerrero" # compatibility default
 var character_class := Classes.DEFAULT
 var skill_ids: Array = []
+var skill_runtime
+var skill_authority
 var _class_spec: Dictionary = {}
+const Assets=preload("res://scripts/asset_core/asset_catalog.gd")
 var abilities = Abilities.new()
 var effects = Status.new()
 var feedback = Feedback.new()
@@ -93,7 +96,14 @@ func _ready() -> void:
 	add_child(shape)
 	add_child(visual)
 	add_child(feedback)
-	visual.setup(_class_spec.asset, Color(_class_spec.color), 0.38, 1.8)
+	var asset:String=_class_spec.asset
+	var source_x:=false
+	if asset.is_empty():
+		var record:=Assets.class_asset(character_class)
+		if record.get("available",false):
+			asset=record.resourcePath
+			source_x=true
+	visual.setup(asset,Color(_class_spec.color),.38,1.8,source_x)
 
 func _refresh_stats() -> void:
 	stat_preview = _stats.evaluate(character_class, progression.snapshot())
@@ -103,6 +113,7 @@ func _on_progression_changed(_result: Dictionary) -> void:
 	changed.emit()
 
 func receive_hit(amount: int) -> bool:
+	if health.invulnerable or (skill_runtime != null and skill_runtime.inv_time>0): return false
 	var applied := amount
 	if calibrated and amount > 0 and not health.invulnerable and health.alive():
 		var outcome: Dictionary = combat_bridge.incoming(stat_preview.effective,progression.snapshot().level,float(amount),0.0,float(rng.randi()) / 4294967296.0,float(rng.randi()) / 4294967296.0)
@@ -115,6 +126,7 @@ func receive_hit(amount: int) -> bool:
 	var final_damage: int = effects.mitigate_demo(applied)
 	if calibrated and effects.remaining("guard") > 0 and final_damage < applied:
 		last_combat_event += " · guardia: %d" % final_damage
+	if skill_runtime != null: final_damage=skill_runtime.absorb(final_damage)
 	var before: int = health.current
 	if not health.damage(final_damage):
 		return false
@@ -125,6 +137,7 @@ func receive_hit(amount: int) -> bool:
 	return true
 
 func _defeat() -> void:
+	if skill_runtime != null: skill_runtime.reset()
 	active = false
 	attack_timer = 0.0
 	skill_timer = 0.0
@@ -176,6 +189,7 @@ func _physics_process(delta: float) -> void:
 	if not active:
 		return
 	abilities.tick(delta)
+	if skill_runtime != null: skill_runtime.tick(delta)
 	var was_guarded: bool = effects.remaining("guard") > 0
 	effects.tick(delta)
 	if was_guarded and effects.remaining("guard") <= 0: resonance_context_changed.emit()
@@ -189,9 +203,17 @@ func _physics_process(delta: float) -> void:
 	if dodge_timer <= 0 and attack_timer <= 0 and skill_timer <= 0:
 		if direction.length_squared() > 0.001:
 			heading = direction.normalized()
-		if Input.is_action_just_pressed("skill_1") and try_skill(skill_ids[0]):
+		var casted := false
+		if skill_runtime != null:
+			for slot in 6:
+				if Input.is_action_just_pressed("skill_%d" % (slot+1)):
+					casted = skill_runtime.cast(slot)
+					break
+		if casted:
 			pass
-		elif Input.is_action_just_pressed("skill_2") and try_skill(skill_ids[1]):
+		elif skill_runtime == null and Input.is_action_just_pressed("skill_1") and try_skill(skill_ids[0]):
+			pass
+		elif skill_runtime == null and Input.is_action_just_pressed("skill_2") and try_skill(skill_ids[1]):
 			pass
 		elif not inventory_open and Input.is_action_just_pressed("dodge") and stamina >= 25:
 			stamina -= 25
@@ -240,6 +262,7 @@ func _physics_process(delta: float) -> void:
 
 # New local expedition; preserve the character/progression authority.
 func reset_expedition(destination: Vector3) -> void:
+	if skill_runtime != null: skill_runtime.reset()
 	global_position = destination
 	velocity = Vector3.ZERO
 	active = true

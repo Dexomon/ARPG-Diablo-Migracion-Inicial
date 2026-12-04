@@ -1,6 +1,12 @@
-# Rama play/godot: instalación directa
+# Distribución directa 013D
 
-En esta rama ya está todo montado. Abrí project.godot en Godot y actualizá con Pull origin. No ejecutes el ensamblador histórico listado debajo dentro de esta rama. Para correr las suites de paridad de Loot, Gemas, Economía y Resonancia con sus tablas JSONL, usá el ensamblador desde la rama fuente QA en una copia separada.
+No ensamblar ni copiar scripts. Usá GitHub Desktop Fetch/Pull en play/godot (cerrá Godot antes), reabrí project.godot y F5. K Grimorio, 1–6 habilidades; nivel, coste y recarga reales. [Detalle](docs/GODOT-013D.md).
+
+---
+
+# GODOT-013D — Grimorio de Edran
+
+K abre el grimorio pausado, 1–6 usan las seis ranuras, F ataque y Q poción. 140 habilidades y 700 runas del legacy catalogadas, piloto ejecuta 23 habilidades y 18 variantes; el resto se marca pendiente. Perfil v3 conserva guardados v1/v2 y añade las builds. Modelos v2 originales asociados a siete clases y 21 criaturas; Guerrero conserva v3. Campaña, interiores, endgame y efectos avanzados son núcleos todavía no conectados. [Informe](docs/GODOT-013D.md) · [Auditoría](docs/ARPG_DESIGN_AUDIT.md). Instalar con play/godot, no pegar scripts individualmente. Nuevos scripts integration/skill_authority.gd, integration/skill_runtime.gd, ui/skill_panel.gd, scripts/skill_core/ y pruebas tests/ui/skill_gameplay_smoke.gd.
 
 ---
 

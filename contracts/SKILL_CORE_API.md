@@ -1,0 +1,7 @@
+# Habilidades · edran-skills-1
+
+En scripts/skill_core, skill_catalog.get_skill(id), list_for_class(cls), default_bar(cls), get_rune(id,index) y resource(cls) devuelven copias. Empaquetar catalog.json como recurso de texto al exportar. Identidad ASCII clase/índice de POOL desde cero; paladín se normaliza al entrar. Los campos legacyParams conservan todos los parámetros originales, incluidos distancia/radio en unidades web y tiempos en segundos. Falta calibrar la escala espacial antes de convertir a metros.
+
+skill_loadout.empty("demo","guerrero") inicia seis slots por defecto, incluso bloqueados. validate(state,authority) coteja characterId, cls y level entero 1..70. assign(state,slot,id,authority) intercambia si ya existe; select_rune(state,id,index,authority) usa -1 para retirar. Devuelven copia con revisión incrementada o {}. snapshot copia profundamente. El adaptador debe normalizar enteros al leer JSON y custodiar la revisión.
+
+skill_rules.quote_cast(state,slot,authority,context) consulta resource, cooldownRemaining (segundos), costReduction y cooldownReduction (fracciones). Ejemplo con guerrero/0 sin runa y reducciones cero: 15 de Furia y 4 segundos. Devuelve skillId, allowed, reason, cost, cooldownSeconds, runeIndex y effectSpec (habilidad y runa). Rechazos invalid, locked, cooldown o resource. Coste no negativo redondeado por floor(x+0.5), tope coste 50%, enfriamiento 75%. El consumidor gestiona cargas, C.free, canalización, reducción por slot y reloj.

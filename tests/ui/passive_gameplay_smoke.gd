@@ -103,6 +103,7 @@ func _run() -> void:
 	var legacy := saved.duplicate(true)
 	legacy.schema=Profile.LEGACY_SCHEMA
 	legacy.erase("passiveAtlas")
+	legacy.erase("skillLoadout")
 	var migrate: Dictionary = Profile.reconstruct(legacy,arena.loot_bridge,arena.equipment_stats,"migration","guerrero")
 	verify(not migrate.is_empty() and migrate.passive.balance().remaining==20 and migrate.passive.snapshot().allocated.is_empty(),"legacy profile migrates without losing level")
 	verify(migrate.inventory.equipment()==restored.inventory.equipment() and migrate.workshop.snapshot()==restored.workshop.snapshot() and migrate.progression.snapshot()==restored.progression.snapshot(),"legacy migration preserves other authorities")
