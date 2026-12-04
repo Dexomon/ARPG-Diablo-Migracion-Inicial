@@ -35,3 +35,13 @@ node godot-prototype/tools/loot-odds-fixtures.mjs
 - La lista de 17 bases y 7 clases proviene de 007D. Las probabilidades de rareza (incluida elegibilidad de primordial) y ancestral son una migración parcial con fixtures JS. No genera afijos, calidad, sockets o presupuestos. El drop de la arena es demostrativo y no consume estas probabilidades.
 - Inventario y cofre no persisten entre sesiones. El inventario no pausa el combate. No existen estadísticas reales de equipamiento aún. No se modifica el saldo/origen de recompensas de GODOT-001.
 - PR apilado sobre #30, independiente de la migración de Balance de Codex. Tras aprobar la paridad de 002A: portar presupuestos, RNG versionado y generación/validación completas; luego conectar equipo y daño, con regresiones de ambos PR.
+
+## Extensión GODOT-003A (habilidades)
+Después de los módulos base y antes de `player.gd`, copiar `scripts/abilities/catalog.gd`, `status_effects.gd`, `controller.gd`, `targeting.gd`, `feedback.gd`. Usar las versiones nuevas de `player.gd`, `input_actions.gd` y `hud.gd`. Copiar también `contracts/INTEGRATION.md` y `tests/abilities_smoke.gd`. La escena sigue siendo arena.tscn. Abrir el proyecto desde la rama feat/godot-003a-active-skills para obtener las entregas #30 y #32 y esta ampliación; Balance de #31 se integrará después, no es una dependencia en ejecución.
+
+Teclas: 1 Barrido, 2 Guardia. Los valores son provisionales, sólo el guerrero está conectado a la arena. Otras seis clases tienen fichas de prueba, no se afirma que sus habilidades canónicas estén migradas. El barrido aplica un impacto inmediato lógico; su anillo sólo es feedback y la forma efectiva es un arco con línea de visión. Guardia reduce daño demo 50% por dos segundos sin apilar. No hay animación exclusiva de habilidad ni daño real Balance. Recursos y enfriamientos por actor.
+
+Pruebas Godot 4.7.2 headless, sin recursos opcionales: 24/24 nuevas de habilidades, 21/21 arena, 30/30 inventario, 497/497 probabilidades. Se requiere aceptación gráfica y pruebas con todos los activos en PC.
+```sh
+godot --headless --path godot-prototype --fixed-fps 60 --script tests/abilities_smoke.gd
+```

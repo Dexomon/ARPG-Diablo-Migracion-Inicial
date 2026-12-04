@@ -39,3 +39,6 @@ GODOT-002A: auditar módulos JS puros de Balance 2.0, trasladar el núcleo matem
 
 ## Extensión GODOT-002B-pre
 Inventario, recogida, cofre, compatibilidad y probabilidades de Loot 2.0 (paridad parcial). Instrucciones y orden de scripts completos: [INSTALL_ORDER.md](INSTALL_ORDER.md). No aplica todavía los presupuestos de Balance ni conserva partidas.
+
+## Extensión GODOT-003A
+Habilidades activas de prueba, recursos, cooldowns, estado Guardia y feedback visual; siete clases tienen fichas de ejemplo, dos habilidades del guerrero se conectan a la arena. Contratos de trabajo paralelo en [contracts/INTEGRATION.md](contracts/INTEGRATION.md), encargo Codex en [contracts/CODEX_NEXT.md](contracts/CODEX_NEXT.md). No conectado al Balance de #31. Instalación en [INSTALL_ORDER.md](INSTALL_ORDER.md).

@@ -6,6 +6,14 @@ const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Visual = preload("res://scripts/visual.gd")
 
+const Abilities = preload("res://scripts/abilities/controller.gd")
+const Status = preload("res://scripts/abilities/status_effects.gd")
+const Targeting = preload("res://scripts/abilities/targeting.gd")
+const Feedback = preload("res://scripts/abilities/feedback.gd")
+var abilities = Abilities.new()
+var effects = Status.new()
+var feedback = Feedback.new()
+var skill_timer: float = 0.0
 var health = Health.new()
 var visual = Visual.new()
 var heading := Vector3(0, 0, 1)
@@ -34,14 +42,16 @@ func _ready() -> void:
 	shape.position.y = 0.9
 	add_child(shape)
 	add_child(visual)
+	add_child(feedback)
 	visual.setup("res://assets/models/warrior_reference.glb", Color("#c29961"), 0.38, 1.8)
 
 func receive_hit(amount: int) -> bool:
-	if not health.damage(amount):
+	if not health.damage(effects.mitigate_demo(amount)):
 		return false
 	if health.alive():
 		hit_pause = 0.16
 		attack_timer = 0.0
+		skill_timer = 0.0
 		did_hit = true
 		visual.play("hit", true)
 	changed.emit()
@@ -49,6 +59,7 @@ func receive_hit(amount: int) -> bool:
 
 func _defeat() -> void:
 	active = false
+	effects.clear()
 	velocity = Vector3.ZERO
 	visual.play("defeat", true)
 
@@ -59,19 +70,43 @@ func try_heal() -> bool:
 	changed.emit()
 	return true
 
+func _execute_skill(skill: Dictionary, _cast_id: int) -> bool:
+	if skill.shape == "self":
+		if not effects.add_guard():
+			return false
+		feedback.flash(Color("#79b4ef"), 0.9)
+	else:
+		strike.emit(Targeting.resolve(self, heading, get_tree().get_nodes_in_group("enemies"), skill))
+		feedback.flash(Color("#e6b96a"), skill.reach)
+		visual.play("attack", true)
+	skill_timer = 0.35
+	return true
+
+func try_skill(id: String) -> bool:
+	if not active or inventory_open or attack_timer > 0 or dodge_timer > 0 or hit_pause > 0 or skill_timer > 0:
+		return false
+	return abilities.cast(id, _execute_skill)
+
 func _physics_process(delta: float) -> void:
 	if not active:
 		return
+	abilities.tick(delta)
+	effects.tick(delta)
+	skill_timer = maxf(0, skill_timer - delta)
 	cooldown = maxf(0, cooldown - delta)
 	hit_pause = maxf(0, hit_pause - delta)
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := Vector3(input.x, 0, input.y)
 	if Input.is_action_just_pressed("heal"):
 		try_heal()
-	if dodge_timer <= 0 and attack_timer <= 0 and hit_pause <= 0:
+	if dodge_timer <= 0 and attack_timer <= 0 and hit_pause <= 0 and skill_timer <= 0:
 		if direction.length_squared() > 0.001:
 			heading = direction.normalized()
-		if Input.is_action_just_pressed("dodge") and stamina >= 25:
+		if Input.is_action_just_pressed("skill_1") and try_skill("warrior_cleave"):
+			pass
+		elif Input.is_action_just_pressed("skill_2") and try_skill("warrior_guard"):
+			pass
+		elif Input.is_action_just_pressed("dodge") and stamina >= 25:
 			stamina -= 25
 			dodge_timer = 0.28
 			health.invulnerable = true
@@ -93,7 +128,7 @@ func _physics_process(delta: float) -> void:
 		if not did_hit and attack_timer <= 0.65:
 			did_hit = true
 			strike.emit(Combat.hit_targets(self, heading, get_tree().get_nodes_in_group("enemies"), 2.4, 28))
-	elif hit_pause <= 0:
+	elif hit_pause <= 0 and skill_timer <= 0:
 		var running := Input.is_action_pressed("run") and stamina > 0 and direction.length_squared() > 0.001
 		desired = direction * (7.0 if running else 4.0)
 		stamina = maxf(0, stamina - 14 * delta) if running else minf(100, stamina + 18 * delta)
