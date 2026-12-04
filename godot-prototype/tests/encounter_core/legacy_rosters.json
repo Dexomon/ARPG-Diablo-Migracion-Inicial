@@ -1,0 +1,89 @@
+{
+  "fields": [
+    [
+      "goblin",
+      "wolf",
+      "spider",
+      "archer",
+      "treant",
+      "wolfdark",
+      "cultist"
+    ],
+    [
+      "skeleton",
+      "bat",
+      "mage",
+      "ogre",
+      "scorp",
+      "ghoul",
+      "archerS"
+    ],
+    [
+      "ghost",
+      "golem",
+      "archer",
+      "wolf",
+      "frostwolf",
+      "wraith",
+      "archerS"
+    ],
+    [
+      "skeleton",
+      "golem",
+      "mage",
+      "ghost",
+      "knight",
+      "cultist",
+      "ghoul"
+    ],
+    [
+      "imp",
+      "ogre",
+      "bat",
+      "mage",
+      "lavaImp",
+      "knight",
+      "wraith"
+    ]
+  ],
+  "cave": [
+    "spider",
+    "bat",
+    "slime",
+    "skeleton",
+    "scorp",
+    "ghoul"
+  ],
+  "house": [
+    "ghost",
+    "skeleton",
+    "imp",
+    "goblin",
+    "wraith",
+    "cultist"
+  ],
+  "bosses": [
+    "Rey Esqueleto",
+    "Matriarca Araña",
+    "Coloso de Magma",
+    "Señor del Vacío",
+    "Dragón Ancestral"
+  ],
+  "sourceModelIds": [
+    "rey-esqueleto",
+    "matriarca-arana",
+    "coloso-magma",
+    "senor-vacio",
+    "dragon-ancestral",
+    "skeleton-crypt",
+    "skeleton-citadel",
+    "goblin-forest",
+    "goblin-ash",
+    "spider-cave",
+    "spider-ash",
+    "golem-frost",
+    "golem-abyss",
+    "tharun-civil",
+    "tharun-corona"
+  ]
+}
