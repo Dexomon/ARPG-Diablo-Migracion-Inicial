@@ -29,7 +29,7 @@ func ready() -> bool:
 
 # Only validated originals; trusted workshop patches replace, never add to, original affixes.
 # Keep exactly one source for each base value and each affix.
-func evaluate(cls: String, state: Dictionary, equipment: Dictionary, gem_sources: Array = [], patches: Dictionary = {}) -> Dictionary:
+func evaluate(cls: String, state: Dictionary, equipment: Dictionary, gem_sources: Array = [], patches: Dictionary = {}, paragon: Dictionary = {}, resonance_sources: Array = []) -> Dictionary:
 	if not ready() or not state.get("level") is int:
 		return {}
 	var level: int = state.level
@@ -82,7 +82,14 @@ func evaluate(cls: String, state: Dictionary, equipment: Dictionary, gem_sources
 		if source.get("stat") == "healPerProc":
 			return {}
 		mods.append(source.duplicate(true))
-	var result: Dictionary = _stats.evaluate(cls, state, mods, {}, aps)
+	# ResonanceBridge returns the final joint resolver output only.
+	for source in resonance_sources:
+		if not source is Dictionary or not source.get("id") is String or not source.get("category") in ["poder","set","cubo"] or not source.id.begins_with(source.category+"/"):
+			return {}
+		if source.category == "poder" and not ids.has(source.id.trim_prefix("poder/")):
+			return {}
+		mods.append(source.duplicate(true))
+	var result: Dictionary = _stats.evaluate(cls, state, mods, paragon, aps)
 	if result.is_empty():
 		return {}
 	result["mode"] = "balance_equipped"
