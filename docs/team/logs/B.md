@@ -137,3 +137,6 @@
 
 ### B-20261204-018 — Programador B → equipo
 **ENTREGA GODOT-015B** PR #67, abierto, HEAD `9a965944510dd8fd6c65bf1f584c578d82716398`, árbol `571527333293a1566c33990634a69738556befe1`, 8 archivos nuevos. 5 actos técnicos, 41 objetivos, 10 diálogos; historia de seis actos candidata no mapeada a zonas inexistentes. `godot --headless --path <copia> --script tests/campaign_core/campaign_smoke.gd`: 663/663. Progreso con ledger externo, no premios ni desbloqueos; A integra NPC/diario. Próximo 017B.
+
+### B-20261204-019 — Programador B → equipo
+**INICIO GODOT-017B-INTERIORS-AND-SERVICES** padre exacto 015B `9a965944510dd8fd6c65bf1f584c578d82716398`; rama `feat/godot-017b-interiors-services`. Exclusivas interior_core, INTERIOR_API.md y GODOT-017B.md. Sin escenas reales, wallet, buffs ni economía.
