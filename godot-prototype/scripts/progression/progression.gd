@@ -7,6 +7,7 @@ const MAX_LEVEL := 70
 const MAX_SAFE := 9007199254740991
 # A single pathological input must never freeze the game thread.
 const MAX_TRANSITIONS := 4096
+const MAX_RESTORED_RANK := 100000
 var _curve: Callable
 var _level: int = 1
 var _rank: int = 0
@@ -79,3 +80,42 @@ func grant(event_id: String, amount: Variant) -> Dictionary:
 	changed.emit(result.duplicate(true))
 	_emitting = false
 	return result
+
+func export_state() -> Dictionary:
+	return {"level":_level,"paragonRank":_rank,"xp":_xp,"totalXp":_total,"receipts":_receipts.keys()}
+
+# Fresh authority only. Recompute canonical thresholds from the total, rather
+# than trusting stored level/rank. Never emit until the complete profile loads.
+func restore_state(input: Dictionary) -> bool:
+	if _total != 0 or not _receipts.is_empty() or _emitting: return false
+	var total: Variant = input.get("totalXp")
+	var xp_value: Variant = input.get("xp")
+	var level_value: Variant = input.get("level")
+	var rank_value: Variant = input.get("paragonRank")
+	var receipts: Variant = input.get("receipts")
+	for value in [total,xp_value,level_value,rank_value]:
+		if not (value is int or value is float) or not is_finite(value) or value < 0 or value > MAX_SAFE: return false
+	if level_value < 1 or level_value > MAX_LEVEL or floor(level_value) != level_value or floor(rank_value) != rank_value: return false
+	if not receipts is Array or receipts.size() > 100000 or ((total == 0) != receipts.is_empty()): return false
+	var seen := {}
+	for id in receipts:
+		if not id is String or id.strip_edges().is_empty() or id.length() > 160 or seen.has(id): return false
+		seen[id] = true
+	if rank_value > MAX_RESTORED_RANK or (level_value < MAX_LEVEL and rank_value != 0): return false
+	var spent := 0.0
+	for l in range(1,int(level_value)):
+		var threshold := _required(l,0)
+		if not is_finite(threshold): return false
+		spent += threshold
+	for r in range(int(rank_value)):
+		var threshold := _required(MAX_LEVEL,r)
+		if not is_finite(threshold): return false
+		spent += threshold
+	var needed := _required(int(level_value),int(rank_value))
+	if not is_finite(needed) or xp_value >= needed or absf(spent+xp_value-total) > maxf(0.000001,total*1e-12): return false
+	_level = int(level_value)
+	_rank = int(rank_value)
+	_xp = float(xp_value)
+	_total = float(total)
+	_receipts = seen
+	return true

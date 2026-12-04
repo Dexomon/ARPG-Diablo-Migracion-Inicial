@@ -31,3 +31,11 @@ func heal(amount: int) -> bool:
 
 func alive() -> bool:
 	return current > 0
+
+# Changing equipment never grants a free heal and cannot resurrect.
+func resize(value: int) -> void:
+	var next := maxi(1,value)
+	if next == maximum: return
+	maximum = next
+	current = mini(current,maximum)
+	changed.emit(current,maximum)
