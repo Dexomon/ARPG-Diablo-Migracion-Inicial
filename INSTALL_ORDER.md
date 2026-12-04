@@ -2,6 +2,16 @@
 
 En esta rama ya está todo montado. Abrí project.godot en Godot y actualizá con Pull origin. No ejecutes el ensamblador histórico listado debajo dentro de esta rama. Para correr las suites de paridad de Loot, Gemas, Economía y Resonancia con sus tablas JSONL, usá el ensamblador desde la rama fuente QA en una copia separada.
 
+
+## Actualización 010A
+Combate sin interrupción por daño no letal, indicadores de daño, pausa real de menús (I/T/P/C/N/M; Esc cierra), HUD compacto (F1 detalles) e inventario por casillas. Los menús secundarios de B aún están en desarrollo.
+
+---
+
+# Actualización GODOT-010A — interfaz y combate
+
+En esta entrega **I/T/P/C/N/M** pausan la simulación real mientras el menú está abierto; Escape cierra. F1 muestra detalles del personaje y controles de guardado. Los ataques ya no se cancelan al recibir daño no letal; los números sobre actores indican HP aplicado (Fallo si no hay impacto). Inventario de casillas y equipo separados. [Informe de cambios y pruebas](docs/GODOT-010A.md). Los menús secundarios serán actualizados por B; los párrafos previos sobre ausencia de pausa quedan históricos.
+
 ---
 
 # Instalación de Edran en una sola carpeta — PREALFA COMPLETA DE PRUEBAS (#47 + #49)

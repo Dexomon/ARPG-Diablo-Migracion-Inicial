@@ -43,7 +43,7 @@ func _find_animation(root: Node) -> AnimationPlayer:
 			return found
 	return null
 
-func play(clip: String, force: bool = false) -> void:
+func play(clip: String, force: bool = false, duration: float = 0.0) -> void:
 	if animation_player == null:
 		return
 	if not force and current_clip == clip:
@@ -61,7 +61,10 @@ func play(clip: String, force: bool = false) -> void:
 		return
 	# Avoid changing shared import resources; looping is handled per instance.
 	current_clip = clip
-	animation_player.play(resolved, 0.12)
+	var speed := 1.0
+	if duration > 0.0:
+		speed = maxf(0.01, animation_player.get_animation(resolved).length / duration)
+	animation_player.play(resolved, minf(0.12, duration * 0.15) if duration > 0.0 else 0.12, speed)
 	if clip in ["idle", "walk", "run"] and not animation_player.animation_finished.is_connected(_on_finished):
 		animation_player.animation_finished.connect(_on_finished)
 

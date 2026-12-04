@@ -66,9 +66,9 @@ var attack_timer: float = 0.0
 var cooldown: float = 0.0
 var dodge_timer: float = 0.0
 var did_hit: bool = false
-var hit_pause: float = 0.0
 var active: bool = true
 var inventory_open: bool = false
+var block_menu_click: bool = false
 
 func _ready() -> void:
 	rng.randomize()
@@ -115,19 +115,21 @@ func receive_hit(amount: int) -> bool:
 	var final_damage: int = effects.mitigate_demo(applied)
 	if calibrated and effects.remaining("guard") > 0 and final_damage < applied:
 		last_combat_event += " · guardia: %d" % final_damage
+	var before: int = health.current
 	if not health.damage(final_damage):
 		return false
-	if health.alive():
-		hit_pause = 0.16
-		attack_timer = 0.0
-		skill_timer = 0.0
-		did_hit = true
-		visual.play("hit", true)
+	feedback.damage_number(before - health.current, Color("#f09b92"), 2.15)
+	# Incoming nonlethal damage never interrupts a committed swing or skill.
+	# Death remains the only damage-driven cancellation.
 	changed.emit()
 	return true
 
 func _defeat() -> void:
 	active = false
+	attack_timer = 0.0
+	skill_timer = 0.0
+	did_hit = true
+	_attack_snapshot.clear()
 	effects.clear()
 	resonance_context_changed.emit()
 	velocity = Vector3.ZERO
@@ -152,14 +154,21 @@ func _execute_skill(skill: Dictionary, _cast_id: int) -> bool:
 			var contextual: Dictionary = combat_stats_provider.call({"singleTarget":true} if skill.shape == "single" else {"area":true})
 			if not contextual.is_empty(): cast_stats = contextual.effective
 		var resolver := _hit_calibrated.bind(skill.id,cast_stats) if calibrated else Callable()
-		strike.emit(Targeting.resolve(self, heading, get_tree().get_nodes_in_group("enemies"), skill,resolver))
+		_report_strike(Targeting.resolve(self, heading, get_tree().get_nodes_in_group("enemies"), skill,resolver))
 		feedback.flash(Color("#e6b96a"), skill.reach)
-		visual.play("attack", true)
+		visual.play("attack", true, 0.35)
 	skill_timer = 0.35
 	return true
 
+func _report_strike(count: int) -> void:
+	strike.emit(count)
+	if count == 0:
+		feedback.combat_text("Fallo", Color("#acb8bf"), 2.15)
+	elif not calibrated:
+		last_combat_event = "%d impacto(s)" % count
+
 func try_skill(id: String) -> bool:
-	if not active or inventory_open or attack_timer > 0 or dodge_timer > 0 or hit_pause > 0 or skill_timer > 0:
+	if not active or inventory_open or attack_timer > 0 or dodge_timer > 0 or skill_timer > 0:
 		return false
 	return abilities.cast(id, _execute_skill)
 
@@ -172,12 +181,12 @@ func _physics_process(delta: float) -> void:
 	if was_guarded and effects.remaining("guard") <= 0: resonance_context_changed.emit()
 	skill_timer = maxf(0, skill_timer - delta)
 	cooldown = maxf(0, cooldown - delta)
-	hit_pause = maxf(0, hit_pause - delta)
+	if not Input.is_action_pressed("attack_mouse"): block_menu_click = false
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := Vector3.ZERO if inventory_open else Vector3(input.x, 0, input.y)
 	if not inventory_open and Input.is_action_just_pressed("heal"):
 		try_heal()
-	if dodge_timer <= 0 and attack_timer <= 0 and hit_pause <= 0 and skill_timer <= 0:
+	if dodge_timer <= 0 and attack_timer <= 0 and skill_timer <= 0:
 		if direction.length_squared() > 0.001:
 			heading = direction.normalized()
 		if Input.is_action_just_pressed("skill_1") and try_skill(skill_ids[0]):
@@ -188,7 +197,7 @@ func _physics_process(delta: float) -> void:
 			stamina -= 25
 			dodge_timer = 0.28
 			health.invulnerable = true
-		elif not inventory_open and (Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("attack_mouse")) and cooldown <= 0:
+		elif not inventory_open and (Input.is_action_just_pressed("attack") or (not block_menu_click and Input.is_action_just_pressed("attack_mouse"))) and cooldown <= 0:
 			attack_timer = _attack_duration()
 			cooldown = attack_timer
 			_attack_hit_at = attack_timer * (0.65/1.2)
@@ -197,7 +206,7 @@ func _physics_process(delta: float) -> void:
 				var contextual: Dictionary = combat_stats_provider.call({"singleTarget":true})
 				if not contextual.is_empty(): _attack_snapshot = contextual.effective
 			did_hit = false
-			visual.play("attack", true)
+			visual.play("attack", true, attack_timer)
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(delta * 15, 1))
 	var desired := Vector3.ZERO
 	if dodge_timer > 0:
@@ -212,10 +221,10 @@ func _physics_process(delta: float) -> void:
 			did_hit = true
 			var resolver := _hit_calibrated.bind("",_attack_snapshot) if calibrated else Callable()
 			if _class_spec.shape == "single":
-				strike.emit(Targeting.resolve(self,heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":_class_spec.reach,"damage":28},resolver))
+				_report_strike(Targeting.resolve(self,heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":_class_spec.reach,"damage":28},resolver))
 			else:
-				strike.emit(Combat.hit_targets(self, heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
-	elif hit_pause <= 0 and skill_timer <= 0:
+				_report_strike(Combat.hit_targets(self, heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
+	elif skill_timer <= 0:
 		var running := Input.is_action_pressed("run") and stamina > 0 and direction.length_squared() > 0.001
 		desired = direction * (7.0 if running else 4.0)
 		stamina = maxf(0, stamina - 14 * delta) if running else minf(100, stamina + 18 * delta)
@@ -240,7 +249,6 @@ func reset_expedition(destination: Vector3) -> void:
 	attack_timer = 0
 	cooldown = 0
 	dodge_timer = 0
-	hit_pause = 0
 	skill_timer = 0
 	did_hit = true
 	_attack_snapshot.clear()
