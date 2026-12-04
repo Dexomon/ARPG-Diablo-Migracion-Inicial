@@ -102,6 +102,10 @@ const PauseMenu = preload("res://scripts/ui/pause_menu.gd")
 var pause_menu
 const CharacterSheet = preload("res://scripts/ui/character_sheet.gd")
 var character_sheet
+const SkillAuthority=preload("res://scripts/integration/skill_authority.gd")
+const SkillRuntime=preload("res://scripts/integration/skill_runtime.gd")
+const SkillPanel=preload("res://scripts/ui/skill_panel.gd")
+var skill_panel
 const PassiveAuthority = preload("res://scripts/integration/passive_authority.gd")
 const PassivePanel = preload("res://scripts/ui/passive_panel.gd")
 var passive_authority
@@ -204,6 +208,15 @@ func _ready() -> void:
 		player.calibrated = false
 		_save_allowed = false
 		checkpoint_status = "Perfil de combate inválido; entrenamiento."
+	if calibrated:
+		player.skill_authority=restored.skills if not restored.is_empty() else SkillAuthority.new()
+		if restored.is_empty() and not player.skill_authority.configure(selected_class,player.progression):
+			player.skill_authority=null
+			_save_allowed=false
+		if player.skill_authority!=null:
+			player.skill_runtime=SkillRuntime.new()
+			player.skill_runtime.configure(player,player.skill_authority)
+			player.add_child(player.skill_runtime)
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 13
@@ -278,6 +291,11 @@ func _ready() -> void:
 	character_sheet = CharacterSheet.new()
 	character_sheet.configure(player,inventory,func(): return "Dificultad: %s · próxima: %s\nF6 guardar · F9 cargar · F7/F8 dificultad\n%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
 	add_child(character_sheet)
+	if player.skill_authority!=null:
+		skill_panel=SkillPanel.new()
+		skill_panel.authority=player.skill_authority
+		skill_panel.can_edit=func(): return in_refuge and player.health.alive() and not _transitioning
+		add_child(skill_panel)
 	for window in _menu_windows():
 		window.process_mode = Node.PROCESS_MODE_ALWAYS
 		window.panel.visibility_changed.connect(_sync_menu_pause)
@@ -381,6 +399,7 @@ func _build_arena_world() -> void:
 		_spawn(p, false)
 
 func _dispose_world() -> void:
+	if is_instance_valid(player) and player.skill_runtime!=null: player.skill_runtime.clear_flights()
 	if is_instance_valid(_zone):
 		remove_child(_zone)
 		_zone.queue_free()
@@ -395,7 +414,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,passive_panel,character_sheet].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,passive_panel,character_sheet,skill_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -466,6 +485,9 @@ func _handle_menus() -> bool:
 		return true
 	if Input.is_action_just_pressed("hud_details"):
 		_toggle_menu(character_sheet)
+		return true
+	if Input.is_action_just_pressed("skills_menu") and skill_panel!=null:
+		_toggle_menu(skill_panel)
 		return true
 	if Input.is_action_just_pressed("inventory"):
 		_toggle_menu(inventory_panel)
@@ -890,7 +912,7 @@ func save_character() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
-	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority)
+	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority)
 	# Revalidate before writing, including all generated originals and histories.
 	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class).is_empty():
 		checkpoint_status = "Estado inválido: no se guardó."

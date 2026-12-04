@@ -102,16 +102,15 @@ func _run() -> void:
 	scene.character_sheet.close_button.pressed.emit()
 	await process_frame
 	verify(not paused and not scene.player.inventory_open,"close button resumes")
-	var skill_id: String = scene.player.skill_ids[0]
-	var quote: Dictionary = scene.player.abilities.inspection(skill_id)
-	verify(quote.ready and quote.cost > 0 and scene.hud._skill_status[1].text.contains("Listo"),"HUD quotes real skill readiness")
+	var quote: Dictionary=scene.player.skill_runtime.inspection(0)
+	verify(quote.allowed and quote.cost>0 and scene.hud._skill_status[1].text.contains("Coste"),"HUD quotes actual legacy skill")
 	scene.player.abilities.resource=0
 	scene._refresh_hud()
-	verify(not scene.player.abilities.inspection(skill_id).ready and scene.hud._skill_status[1].text.contains("Falta recurso"),"HUD signals insufficient resource")
+	verify(not scene.player.skill_runtime.inspection(0).allowed and scene.hud._skill_status[1].text.contains("Falta recurso"),"HUD signals insufficient resource")
 	scene.player.abilities.resource=100
-	verify(scene.player.abilities.cast(skill_id,func(_s,_i):return true),"real controller commits cost and recarga")
+	verify(scene.player.skill_runtime.cast(0),"real legacy controller commits cost and recarga")
 	scene._refresh_hud()
-	verify(scene.hud._skill_status[1].text.contains("Recarga") and scene.hud._skill_cooldown[1].value < 1,"cooldown indicator reflects controller")
+	verify(scene.hud._skill_status[1].text.ends_with("s") and scene.hud._skill_cooldown[1].value < 1,"cooldown indicator reflects controller")
 	var bridge=Bridge.new()
 	verify(bridge.configure("content-forged",713,0),"new region bridge")
 	var prepared: Dictionary=bridge.prepare("f0",1,scene.battle)

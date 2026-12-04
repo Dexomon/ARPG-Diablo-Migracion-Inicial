@@ -29,7 +29,10 @@ static func _number(v: Variant, low: float = 0.0, high: float = INF) -> bool:
 
 func attack_profile(stats: Dictionary, skill: String = "") -> Dictionary:
 	var coefficient := 1.0 if skill.is_empty() else SkillCatalog.attack_coefficient(skill)
-	if not ready() or coefficient <= 0.0: return {}
+	return _attack_coefficient(stats,coefficient,not skill.is_empty())
+
+func _attack_coefficient(stats: Dictionary, coefficient: float, skill: bool) -> Dictionary:
+	if not ready() or not _number(coefficient,.001,100): return {}
 	if not _number(stats.get("attacksPerSecond"),.5,3): return {}
 	for stat in ["weapon","flat","additive","critChance","critExtra","skillDamage"]:
 		if not _number(stats.get(stat)): return {}
@@ -39,7 +42,7 @@ func attack_profile(stats: Dictionary, skill: String = "") -> Dictionary:
 		weapon = _power.base_stats("arma",1,1.0).weapon
 	# Character.evaluate has already added mainStat to additive.
 	return _combat.attack({"weapon":weapon,"flat":stats.flat,"coefficient":coefficient,
-		"mainStat":0.0,"additive":stats.additive,"special":1.0 if skill.is_empty() else 1.0+stats.skillDamage,
+		"mainStat":0.0,"additive":stats.additive,"special":1.0+stats.skillDamage if skill else 1.0,
 		"critChance":stats.critChance,"critExtra":stats.critExtra,"attacksPerSecond":stats.attacksPerSecond,"hitsPerAttack":1})
 
 func outgoing(stats: Dictionary, skill: String, sample: float) -> Dictionary:
@@ -49,6 +52,14 @@ func outgoing(stats: Dictionary, skill: String, sample: float) -> Dictionary:
 	var critical: bool = sample < stats.critChance
 	var value: float = profile.critical if critical else profile.raw
 	return {"damage":maxi(1,roundi(value)) if value > 0 else 0,"critical":critical}
+
+func outgoing_coefficient(stats: Dictionary, coefficient: float, sample: float) -> Dictionary:
+	if not _number(sample,0.0,1.0) or sample==1.0: return {}
+	var profile:=_attack_coefficient(stats,coefficient,true)
+	if profile.is_empty(): return {}
+	var critical: bool=sample<stats.critChance
+	var value: float=profile.critical if critical else profile.raw
+	return {"damage":maxi(1,roundi(value)) if value>0 else 0,"critical":critical}
 
 func incoming(stats: Dictionary, level: int, physical: float, elemental: float, dodge_sample: float, block_sample: float) -> Dictionary:
 	if not ready() or not _number(dodge_sample,0,1) or dodge_sample == 1 or not _number(block_sample,0,1) or block_sample == 1: return {}

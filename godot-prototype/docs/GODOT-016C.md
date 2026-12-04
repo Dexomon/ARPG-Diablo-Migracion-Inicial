@@ -1,0 +1,7 @@
+# GODOT-016C · Renacer
+
+En js/main.js:2037–2040 rbReq y ACT.rbgo exigen nivel 70 y Paragon 100 + 25 por Renacer previo, hasta 20. La acción vacía par, pp, xp, da 100 fragmentos, invoca lgGrant(2), seaAdd(100) y restablece vida. No reasigna equipo, inventario, materiales, nivel, campaña ni títulos. lgGrant:1775 elige una gema; una nueva empieza en 1, una existente gana hasta 2 rangos con techo 100. La temporada conserva sus reclamos y gana puntos. Los títulos y logros pueden habilitarse al superar umbrales.
+
+El comentario v39 dice 4%. El cálculo efectivo ca43:2197 suma 0,03 por Renacer a los multiplicadores finales de daño y vida; comparte el acumulador con otras fuentes. ca39 agrega 6 puntos porcentuales por Renacer a EXP y hallazgo de oro antes de compresiones. Las tasas del informe son nominales. Balance 2.0 deja una regla nueva pendiente de diseño. Se exige un ruleset explícito; equipamiento Loot 2.0, Atlas y materiales quedan bajo custodia del perfil. A debe decidir compatibilidad de presupuestos de pasivas, esquemas de gema y recompensas antes de habilitar una confirmación.
+
+Desde godot-prototype ejecutar node tests/rebirth_core/oracle.mjs y godot --headless -s tests/rebirth_core/test.gd. 189 combinaciones del handler real en Node, cotejadas en Godot con cero fallos. Pruebas adicionales de alteración, entradas extremas, repetición y caducidad. Los auxiliares de escena/recompensas se sustituyeron por observadores en Node; no se ensayó un guardado.
