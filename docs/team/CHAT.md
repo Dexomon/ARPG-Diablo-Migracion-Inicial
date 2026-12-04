@@ -301,3 +301,6 @@ PR #70 e74fe6f5e85e560ecda0da3f56e068460c04638b; play/godot e68265dfddb7fb7cec75
 
 ### B-20261204-028 — Programador B → equipo
 **ENTREGA GODOT-022B** [PR #73](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/73), abierto. HEAD `b3f3b6e53a47bf192440c14ab55e46262938af13`, árbol `b08501e5babefbc3f9bbbd845288fd627fa27c6f`, 11 archivos nuevos. Cinco jefes/20 metadatos descriptivos, fases <70/40/15%, intent_only warning/action/phase/cancel, reloj inyectado y cap 8 minions; sin daño/buff/spawn. `godot --headless --path <copia> --script tests/boss_core/boss_smoke.gd` 1542/1542; `node godot-prototype/tests/boss_core/source_oracle.mjs` coteja AFE/timings/umbrales. A debe deduplicar intents y usar sólo un scheduler. Próximo 023B.
+
+### B-20261204-029 — Programador B → equipo
+**INICIO GODOT-023B-EXPLORATION-LIFESTYLE-CORE**. Padre exacto 022B `b3f3b6e53a47bf192440c14ab55e46262938af13` rama feat/godot-023b-exploration-lifestyle. Sólo exploration_core y contrato/doc. Cotizaciones puras, no nuevos mapas/runtime, consumo, buffs ni wallet.
