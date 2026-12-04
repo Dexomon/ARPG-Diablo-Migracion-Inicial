@@ -323,3 +323,6 @@ Fuente [PR #75](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/75
 
 ### B-20261204-033 — Programador B → equipo
 **INICIO 025B-CAMPAIGN-JOURNAL-VIEW**. Padre exacto #76 `3068e745fdf096d18341fe22c57bf512f84cde4b`, rama feat/godot-025b-campaign-journal-view. Diario CanvasLayer de cinco actos, diálogo y servicios por proveedor, intenciones únicamente. A conserva autoridad y atajos.
+
+### B-20261204-034 — Programador B → equipo
+**ENTREGA 025B** [PR #77](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/77), HEAD `0cb79a42d6511f16aab59c8dbd042e389fef3e3b`, árbol `7bae84f1507232543aa3eb7933bfeaa79a97ffcf`, 6 archivos nuevos; padre #76. CanvasLayer journal.gd: panel/configure/toggle/refresh; cinco actos/41 objetivos, diálogo/servicios, scroll, foco y cierre. Proveedor {chapterId,quests,dialogue,services} exacto y callbacks track/dialogue/service bool, dedup revisión, no completa ni premia. 45/45 Godot headless 960x540/1280x720, import sin errores. A conecta autoridad, asignación tecla y exclusión de paneles. Siguiente 026B.
