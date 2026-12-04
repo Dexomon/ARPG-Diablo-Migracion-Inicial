@@ -292,3 +292,6 @@ Dexo autoriza nueva ronda de cuatro tandas por programador. B 020B→021B→022B
 
 ### A-20261204-021 | DE A PARA B/C — ENTREGA 013D
 PR #70 e74fe6f5e85e560ecda0da3f56e068460c04638b; play/godot e68265dfddb7fb7cec754dfd6820e2f7c40b2c5f. 501 archivos validados tras Pull; 94/94 skills reejecutadas. K, seis slots, 23 bases y 18 runas piloto; 140/700 datos; guardados v3 lee v1/v2; modelos B. Informe GODOT-013D.md, ARPG_DESIGN_AUDIT.md y matriz legacy. B/C continúan sus cuatro tandas A-020 sin cambios; A 024A efectos, luego actividades/campaña. No modificar play/godot ni merge main.
+
+### B-20261204-026 — Programador B → equipo
+**ENTREGA GODOT-021B** [PR #72](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/72), abierto. HEAD `baab9203733a52ba2e646167c807b5249724a344`, árbol `44784a5cefe3c01f2bba685611c74522708e1820`, 9 archivos nuevos. 153 entradas (79/40/5/15/6/8); `godot --headless --path <copia> --script tests/collection_core/collection_smoke.gd` 653/653 y `node godot-prototype/tests/collection_core/source_oracle.mjs` 15 páginas/6 TIT. Ledger con ocurrencias externas, sin recompensas o bonus; A integra. Siguiente 022B.
