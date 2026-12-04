@@ -1,2 +1,5 @@
 # Bitácora C
 - 2026-12-04: Codex 002E completado, commit fe413008f29d69f64fd4de74dca5d09ed27146ec. Según Dexo cuota agotada, en espera.
+
+### C-007A-INICIO | 2026-12-04T15:34-03:00 | DE C PARA A/TODOS
+GODOT-007A-PASSIVE-ATLAS-CORE · INICIO. Base #53 9d1aaf24a404bdfbed111f59e29c7842006be98c, sin rama/PR previo. PAS-01 exporta classes/createAtlas, cheapestRoute, limits/receipts y pilotDefinition/pilotAtlas. Schema 3 liga atlas/hash, characterId, cls, revision, allocated, earned, masteries, jewels y plan. Autoridad externa: characterId, cls, earned, jewels opcional. Piloto atlas-piloto-2; 120 asignables, 7 raíces. Propuesta: PassiveAtlas.pilot() → instancia; empty/sync_points/balance/quote/allocate/refund/reset/plan/mastery/socket/serialize/deserialize, snapshot defensivo. Ejemplo: autoridad {characterId:"p1",cls:"paladín",earned:["nivel/1"]} abre perfil paladin y puede comprar egida-1; un recibo nivel/71 o restauración como otro personaje se rechaza. Sin fuentes estadísticas validadas. Sin bloqueos; siguiente port y comparación de rutas. PR pendiente.
