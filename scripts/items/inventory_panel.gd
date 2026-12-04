@@ -1,9 +1,14 @@
 extends CanvasLayer
 const Style = preload("res://scripts/ui/hud_theme.gd")
 const Catalog = preload("res://scripts/items/catalog.gd")
+const Symbols = preload("res://scripts/ui/item_symbols.gd")
+var _symbols = Symbols.new()
 const SLOTS := ["arma","casco","pecho","guantes","botas","anillo","amuleto"]
 const SLOT_NAMES := ["Arma","Casco","Coraza","Guantes","Botas","Anillo","Amuleto"]
 var inventory
+var compare_provider: Callable
+var _comparison: VBoxContainer
+var _compare_hint: Label
 var panel: PanelContainer
 # Keep the original selection metadata API for existing regression clients.
 var bag_list: ItemList
@@ -65,14 +70,24 @@ func _ready() -> void:
 	var detail := _stack(columns,"INSPECCIÓN",300)
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(285,340)
+	scroll.custom_minimum_size = Vector2(285,215)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	detail.add_child(scroll)
 	_detail = Style.label("Seleccioná una pieza para ver sus atributos.",15)
 	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_detail)
+	var details_stack := VBoxContainer.new()
+	details_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(details_stack)
+	_comparison = VBoxContainer.new()
+	_comparison.add_theme_constant_override("separation",4)
+	details_stack.add_child(_comparison)
+	_compare_hint = Style.label("",12,Style.MUTED)
+	_compare_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	details_stack.add_child(_compare_hint)
+	details_stack.add_child(HSeparator.new())
+	details_stack.add_child(_detail)
 	_equip_button = Button.new()
 	_equip_button.text = "Equipar"
 	_equip_button.custom_minimum_size.y = 40
@@ -118,8 +133,15 @@ func _tile(text: String, item: Dictionary, kind: String, key: String, dimensions
 	tile.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tile.clip_text = true
 	tile.disabled = item.is_empty()
+	var base_id := str(item.get("baseId",item.get("base_id","")))
+	var slot := str(item.get("slot",Catalog.base(base_id).get("slot",key if kind=="gear" else "")))
+	tile.icon = _symbols.icon(slot,base_id)
+	tile.add_theme_constant_override("icon_max_width",25)
+	if kind == "bag": tile.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if not item.is_empty():
-		tile.add_theme_color_override("font_color",_rarity(item))
+		var rarity := _rarity(item)
+		tile.add_theme_color_override("font_color",rarity)
+		tile.add_theme_stylebox_override("normal",Style.frame(Style.INK,rarity.darkened(.35),4))
 		tile.tooltip_text = inventory.label_for(item)
 		tile.pressed.connect(_select.bind(kind,key))
 		if _selected_kind == kind and _selected_key == key:
@@ -175,10 +197,35 @@ func _show_detail() -> void:
 				break
 	_equip_button.disabled = item.is_empty() or _selected_kind != "bag"
 	_remove_button.disabled = item.is_empty() or _selected_kind != "gear"
+	_show_comparison(item)
 	_detail.text = "Seleccioná una pieza para ver nivel, rareza y atributos." if item.is_empty() else inventory.details_for(item)
 	if item.is_empty():
 		_selected_kind = ""
 		_selected_key = ""
+
+func _show_comparison(item: Dictionary) -> void:
+	for node in _comparison.get_children():
+		_comparison.remove_child(node)
+		node.queue_free()
+	_compare_hint.text = ""
+	if item.is_empty() or _selected_kind != "bag" or not compare_provider.is_valid(): return
+	var result: Dictionary = compare_provider.call(str(item.id))
+	_comparison.add_child(Style.label("CAMBIO AL EQUIPAR",14,Style.BRONZE))
+	if not result.get("available",false):
+		_compare_hint.text = result.get("reason","Comparación no disponible")
+		return
+	var equipment: Dictionary = inventory.equipment()
+	var previous: Dictionary = equipment.get(item.get("slot",""),{})
+	_compare_hint.text = "Reemplaza: "+_name(previous) if not previous.is_empty() else "Ranura vacía"
+	_compare_hint.text += " · sin efectos temporales"
+	for metric in result.metrics:
+		var delta: float = metric.new-metric.old
+		var color := Color("#77c9a0") if delta > 0.00001 else (Color("#e39a90") if delta < -0.00001 else Style.MUTED)
+		var change := "+++ " if delta > 0.00001 else ("--- " if delta < -0.00001 else "= ")
+		var formatted := "%+.1f%%" % (delta/metric.old*100.0) if absf(metric.old) > 0.00001 else "%+.2f" % delta
+		var row := Style.label("%s  %s%s\n%.1f → %.1f" % [metric.name,change,formatted,metric.old,metric.new],14,color)
+		row.tooltip_text = "%.2f → %.2f" % [metric.old,metric.new]
+		_comparison.add_child(row)
 
 func toggle() -> bool:
 	panel.visible = not panel.visible

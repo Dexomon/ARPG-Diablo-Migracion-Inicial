@@ -95,7 +95,7 @@ func _ready() -> void:
 	xp_bar = Style.bar(Color("#7fbc92"),Vector2(580,5))
 	xp_bar.step = 0.01
 	action.add_child(xp_bar)
-	var shortcuts := Style.label("I Inventario    T Taller    C Cubo    N Personajes    M Expediciones    F1 Detalles",12,Style.MUTED)
+	var shortcuts := Style.label("I Inventario · T Taller · C Cubo · N Personajes · M Expedición · H Refugio · F1 Detalles",12,Style.MUTED)
 	shortcuts.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	action.add_child(shortcuts)
 	notice = Style.label("",15,Style.BRONZE)
@@ -136,7 +136,7 @@ func set_paused(value: bool) -> void:
 	_pause.visible = value
 	if value: _details.hide()
 
-func refresh(player, session, remaining: int, loot_mode: String = "demo", workshop_gold: int = -1) -> void:
+func refresh(player, session, remaining: int, loot_mode: String = "demo", workshop_gold: int = -1, safe_zone: bool = false) -> void:
 	label.text = Classes.definition(player.character_class).name if player.calibrated else "EDRAN · Entrenamiento"
 	health_bar.max_value = player.health.maximum
 	health_bar.value = player.health.current
@@ -171,7 +171,7 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	skill_bar.text = "XP %.0f / %.0f · Bajas %d\n1 %s · 2 %s" % [progress.xp,progress.required,session.kills,first.name,second.name]
 	if not player.health.alive():
 		notice.text = "Derrotado · R para volver a intentar"
-	elif remaining == 0:
+	elif remaining == 0 and not safe_zone:
 		notice.text = "Zona superada · R para repetir"
 
 func set_quest(value: String) -> void:

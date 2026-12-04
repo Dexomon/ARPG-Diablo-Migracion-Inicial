@@ -2,9 +2,13 @@
 
 En esta rama ya está todo montado. Abrí project.godot en Godot y actualizá con Pull origin. No ejecutes el ensamblador histórico listado debajo dentro de esta rama. Para correr las suites de paridad de Loot, Gemas, Economía y Resonancia con sus tablas JSONL, usá el ensamblador desde la rama fuente QA en una copia separada.
 
+---
 
-## Actualización 010A
-Combate sin interrupción por daño no letal, indicadores de daño, pausa real de menús (I/T/P/C/N/M; Esc cierra), HUD compacto (F1 detalles) e inventario por casillas. Los menús secundarios de B aún están en desarrollo.
+# GODOT-011A — Refugio inicial y comparación de equipo
+
+Inicio en refugio seguro con minimapa, puertas físicas y servicios; E interactúa, H vuelve desde el entrenamiento. I compara DPS básico, vida, resistencia y armadura (antes/después, +++/---/=); T/C/P/N/M mejorados por B. Todos los menús modales pausan. Cripta Nv. 1, Ruinas Nv. 10, Cavernas Nv. 20. Los cinco actos del catálogo siguen pendientes de integración física. [Informe](docs/GODOT-011A.md).
+
+Instalar por ensamblador o actualizar play/godot con Fetch/Pull. Nuevas rutas: `scenes/refuge_start.tscn`, `scripts/world/refuge_view.gd`, `refuge_map.gd`, `scripts/ui/item_symbols.gd`, `secondary_menu_style.gd`, y sus .uid; conservar arena y dependencias del orden acumulado.
 
 ---
 
