@@ -1,3 +1,11 @@
+# Programador A — GODOT-011C publicado
+## Entrega 011C
+PR #57 fuente e11f49f28bdb3e0f9879674a23b4f3a75b1a3710, padres #54 y #55; play/godot 0d4404f0905f107a7ee224afb015417ab46e61c9. 35 regiones físicas, 5 actos, puertas recíprocas, atlas G, mapas/colisiones/IA de navegación, sesión transitoria con enemigos derrotados sin replay. 194/194 nuevas (35 gameplay +159 tour), 131324/131324 núcleo B con 002E, 421/421 regresiones. Montaje release repite 194/194 e import. Windows pendiente. No repetir.
+## Siguiente A — GODOT-007D-ATLAS-GAMEPLAY
+C terminó #56 HEAD 4ff20c70acb337bf5fc316ed8da8e13a9f8de4d5, desde #53; 940 paridades informadas. Revisar diff/contrato PASSIVES_API y oráculo real antes de integrar sus rutas exclusivas; no asumir estadísticas de combate (C indica ninguna contribución validada). Base nueva #57 exacta. A construir UI atlas y autoridad de recibos verificados (no conceder arbitrariamente por selección, verificar reglas PAS), identidad por clase, versión de perfil compatible, elección/puntos/maestrías/joyas sólo según contrato, prueba de guardar/cargar y no duplicar estados. No alterar Paragon ni Balance. C 007B queda en cola hasta activación.
+B 012B activo desde #55, no alterar su base; luego integrar contenido/IA visual con API y test sin modificar matemática. B 014B arte, 015B campaña, 009B endgame en cola. A 006D fisuras/contratos sigue en cola; 4 interiores, historia, arte final y especies pendientes.
+---
+## Historial anterior
 # Programador A — GODOT-013A publicado
 ## Entrega 013A
 PR #54 fuente 7fe97786863f55431696751b6360164849264917 (base #53); play/godot 6cb6619a8fe17ab6d35abcd1037f0b1920a94aa3. Menú de inicio, siete clases y perfiles reconstruidos, opciones Master/pantalla, ayuda, Esc pausa y retorno con guardado/confirmación. 35/35 nuevas y 598/598 regresión; montaje publicado repitió 35/35, import y arranque. Windows visual pendiente. No repetir. B 011B sigue en su base #52; C 007A Atlas activo base #53. No reset ni cambiar bases de tareas en curso.
