@@ -160,3 +160,7 @@ PAS-01 en revisión. Núcleo aislado con siete raíces, 120 posiciones asignable
 Revisión correctiva PAS-01 en el PR #23. Esquema 3 ligado al personaje y clase autorizados, requisitos estrictos de maestría, topología inmutable y Dijkstra con cola de prioridad. [Pruebas y medición comparativa](PAS-01.md#revisión-correctiva-del-pr-23)
 
 PAS-02 en revisión externa. Laboratorio aislado en `/atlas-lab/` sobre main `7e6ab43`. Pasaron 152 pruebas Node y los recorridos de Chromium de escritorio y móvil emulado con 1.687 nodos visibles. [Uso, métricas y pendientes físicos](PAS-02.md)
+
+## GODOT-002A · Núcleo matemático en revisión
+
+Rama `feat/godot-002a` sobre e702b0c (#30). Paridad headless, escenarios, límites y siguientes adaptadores en [GODOT-002A](GODOT-002A.md). Revisar antes de integrar en la arena.
