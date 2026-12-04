@@ -1,5 +1,10 @@
 # Backlog priorizado
 
+## GODOT-025A — completar ejecución de habilidades
+
+Base #75 f00bd34b9195999d75593548e6c5e1ad5f9f32d1. 140/140 bases, 700/700 runas con adaptador piloto, 2 cargas de ranuras 1–2, canales, órbitas, marcas, búmeran, balizas, contagios, embestidas y definitivas. No tocar Balance/Loot ni perfil v3. 7 adaptaciones explícitas. B sigue 024B–027B, C pausado. [Informe](../godot-prototype/docs/GODOT-025A.md). Priorizar siguiente entrega jugable: campaña Acto I/contratos-fisuras, integrar vistas B y comprobar balance/arte de skills. No merge main.
+
+
 ## GODOT-024A — efectos, trabajo de C y B #74
 
 Desde #70 + #74. A tomó 020C–023C: 140/700 specs, 108/534 runtime piloto, 120 propuestas pasivas no activas, reglas alijo/filtro y preset. Filtros I reales; sin cambio de perfil. B 024B–027B en marcha. QA y límites [GODOT-024A](../godot-prototype/docs/GODOT-024A.md); próximos efectos especiales restantes/escenas. No merge main.

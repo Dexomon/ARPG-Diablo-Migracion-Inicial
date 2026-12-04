@@ -2,7 +2,7 @@ extends RefCounted
 ## 020C: catalog-derived plans; no actor, timer, RNG, resource or damage mutation.
 const Catalog=preload("res://scripts/skill_core/skill_catalog.gd")
 const TYPES=["aoe","dash","proj","fan","heal","shield","zone","buff"]
-const MAPPED_MX=["turret","beam","overload","totem","spiral","absorb","storm","e_barrage","e_chain","e_ring","e_meteor","e_summon","e_blink","e_blackhole","pulse","leap","rain","drain","blades","frostnova"]
+const MAPPED_MX=["turret","beam","overload","totem","spiral","absorb","storm","e_barrage","e_chain","e_ring","e_meteor","e_summon","e_blink","e_blackhole","pulse","leap","rain","drain","blades","frostnova","orbit","mark","boomer","recall","charge","contagio","ult_titan","ult_deadly","ult_cata","ult_holy","ult_shadow","ult_plague","ult_thousand"]
 const MAPPED_EF=["heal","ward","haste","summon","curse","siphon","knock","pull","zone","chain","barrage","ring","explosion","meteor","blackhole","blink"]
 const ELEMENTS=["fire","poison","ice","shock","blood","void"]
 const ADDITIVE=["inv","k"]
@@ -65,23 +65,31 @@ static func _plan(skill:Dictionary,rune:Dictionary)->Dictionary:
 	var kind:String=mx if not mx.is_empty() else skill.type
 	if not mx.is_empty() and not MAPPED_MX.has(mx): errors.append("mx:"+mx)
 	if mx.is_empty() and not TYPES.has(skill.type): errors.append("type:"+skill.type)
-	# Channel replays and two positional charges remain a separate adapter.
-	if p.get("ch",0): errors.append("channel")
+	# Channels are implemented by the held-input adapter; preserve the original type.
 	for f in fx:
 		if f not in MAPPED_EF: errors.append("fx:"+str(f))
 	if not behavior.is_empty() and behavior not in MAPPED_EF and behavior!="echo": errors.append("rune:"+behavior)
 	if element not in ELEMENTS and not element.is_empty(): errors.append("element:"+element)
 	if base_element not in ELEMENTS and not base_element.is_empty(): errors.append("element:"+base_element)
-	# Do not present a duration modifier on an instantaneous heal as a working rune.
-	if mx.is_empty() and mods.has("dur") and not skill.type in ["buff","shield","zone"]: errors.append("duration_without_timer")
-	# Legacy projectile fan explosion radius is ignored. Mark the variant pending instead.
-	if mx.is_empty() and skill.type=="fan" and mods.has("r"): errors.append("fan_radius")
+	# Two legacy rune templates have modifiers but no base field. Their
+	# explicitly adapted mechanics are not silently discarded or fabricated as parity.
+	var heal_over_time:bool=mx.is_empty() and skill.type=="heal" and mods.has("dur")
+	var fan_explosion:bool=mx.is_empty() and skill.type=="fan" and mods.has("r")
+	if mx.is_empty() and mods.has("dur") and not skill.type in ["buff","shield","zone","heal"]: errors.append("duration_without_timer")
 	var operations:Array[Dictionary]=[]
 	var info:Dictionary=MX_INFO.get(mx,{}).duplicate(true)
 	if mx.is_empty():
 		info={"coefficient":p.get("m",0),"legacyDistance":p.get("r",0),"durationMs":roundi(p.get("dur",0)*1000),"target":"nearest" if p.get("at",0) else "self","follow":bool(p.get("follow",0)),"channel":bool(p.get("ch",0))}
 		if kind=="zone": info["intervalMs"]=400
-		if kind=="heal": info["healFraction"]=p.get("pct",0)
+		if kind=="heal":
+			info["healFraction"]=p.get("pct",0)
+			if heal_over_time:
+				info["durationMs"]=roundi(1000*float(mods.dur))
+				info["ticks"]=6
+				info["adaptation"]="heal_over_time_same_total"
+		if fan_explosion:
+			info["legacyDistance"]=6.0*float(mods.r)
+			info["adaptation"]="fan_explosion_radius_from_six_px"
 		if kind=="shield": info["shieldFraction"]=.3
 		if kind=="dash": info["travelPx"]=p.get("dist",0)
 		if kind in ["fan","proj"]: info["count"]=p.get("k",1); info["pierce"]=bool(p.get("pierce",0))

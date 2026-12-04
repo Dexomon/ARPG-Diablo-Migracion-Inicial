@@ -1,3 +1,9 @@
+# GODOT-025A — las 140 habilidades y 700 variantes de runas
+
+Grimorio K pausado, seis ranuras 1–6; dos cargas secuenciales (1–2), canalización manteniendo la tecla, orbitales, marcas detonantes, búmeran, baliza de retorno, contagio, embestida y siete definitivas de nivel 70. Todas las habilidades y runas del catálogo tienen adaptador inicial. Guardados v3 intactos, no nueva matemática permanente. 7 runas sin campo base en legacy se adaptan explícitamente; ajuste visual/balance y juego natural pendientes. Consultar [informe GODOT-025A](docs/GODOT-025A.md) y [contrato](contracts/SKILL_EXECUTION_API.md). Actualizar desde play/godot con Fetch/Pull, sin copiar scripts individualmente.
+
+---
+
 # GODOT-024A — habilidades avanzadas y filtro de mochila
 
 108 habilidades y 534 runas con ejecución piloto; 140/700 especificadas. K Grimorio, 1–6, I filtros visuales de rareza/ranura. No se venden ni destruyen objetos por filtrar. Guardados v3 intactos. Nuevos núcleos: propuesta Atlas, alijo, presets, ambientación/bestiario/jefes/exploración B. Núcleo no equivale a sistema jugable. Ver [entrega y pruebas](docs/GODOT-024A.md) y contratos. Actualizá desde play/godot; no pegar archivos a mano.
