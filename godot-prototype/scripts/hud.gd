@@ -17,9 +17,18 @@ var _life: Label
 var _resource_bar: ProgressBar
 var _resource: Label
 var _skills: Array[Label] = []
+var _skill_status: Array[Label] = []
+var _skill_cooldown: Array[ProgressBar] = []
 var _details: PanelContainer
 var _pause: Label
 var _root: Control
+const RESOURCE_NAMES := {"guerrero":"Furia","cazador":"Energía","arcanista":"Maná","paladín":"Fe","asesino":"Combo","nigromante":"Esencia","monje":"Ki"}
+const RESOURCE_COLORS := {"guerrero":"#c47b43","cazador":"#d9b858","arcanista":"#579bda","paladín":"#d3b85f","asesino":"#a285cb","nigromante":"#69b887","monje":"#69b2d0"}
+var _resource_cls := ""
+var _target_panel: PanelContainer
+var _target_name: Label
+var _target_health: ProgressBar
+var _target_detail: Label
 
 func _frame(parent: Control, preset: int, offsets: Vector4) -> VBoxContainer:
 	var panel := PanelContainer.new()
@@ -54,7 +63,22 @@ func _ready() -> void:
 	quest_label = Style.label("",15)
 	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective.add_child(quest_label)
-	var action := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-324,-150,324,-12))
+	var target_stack := _frame(_root,Control.PRESET_CENTER_TOP,Vector4(-165,14,165,99))
+	_target_panel = target_stack.get_parent()
+	_target_name = Style.label("",17,Style.BRONZE)
+	_target_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_target_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	target_stack.add_child(_target_name)
+	_target_health = Style.bar(Color("#ad464e"),Vector2(210,9))
+	target_stack.add_child(_target_health)
+	_target_detail = Style.label("",12,Style.MUTED)
+	_target_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_target_detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	target_stack.add_child(_target_detail)
+	_target_panel.hide()
+	get_viewport().size_changed.connect(_fit_target)
+	_fit_target()
+	var action := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-324,-175,324,-12))
 	var bars := HBoxContainer.new()
 	bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bars.add_theme_constant_override("separation",18)
@@ -90,12 +114,26 @@ func _ready() -> void:
 		var chip := Style.label(name,13)
 		chip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		chip.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		tile.add_child(chip)
+		var group := VBoxContainer.new()
+		group.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		group.add_theme_constant_override("separation",2)
+		tile.add_child(group)
+		group.add_child(chip)
 		_skills.append(chip)
+		var caption := Style.label("",11,Style.MUTED)
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		group.add_child(caption)
+		_skill_status.append(caption)
+		var strip := Style.bar(Color("#c9aa75"),Vector2(0,4))
+		strip.max_value=1
+		strip.step=.001
+		group.add_child(strip)
+		_skill_cooldown.append(strip)
 	xp_bar = Style.bar(Color("#7fbc92"),Vector2(580,5))
 	xp_bar.step = 0.01
 	action.add_child(xp_bar)
-	var shortcuts := Style.label("I Mochila · T Taller · C Cubo · N Clase · M Exped. · G Mapa · L Atlas · Esc Pausa · F1",12,Style.MUTED)
+	var shortcuts := Style.label("I Mochila · T Taller · C Cubo · N Clase · M Exped. · G Mapa · L Atlas · Esc Pausa · F1 Ficha",12,Style.MUTED)
 	shortcuts.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	action.add_child(shortcuts)
 	notice = Style.label("",15,Style.BRONZE)
@@ -105,8 +143,8 @@ func _ready() -> void:
 	notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	notice.offset_left = -300
 	notice.offset_right = 300
-	notice.offset_top = -210
-	notice.offset_bottom = -160
+	notice.offset_top = -232
+	notice.offset_bottom = -182
 	_pause = Style.label("PAUSA · Escape para cerrar",20,Style.BRONZE)
 	_pause.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_root.add_child(_pause)
@@ -148,17 +186,32 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	var rank_text := "Nv. %d" % progress.level if progress.phase == "level" else "Nv. 70 · Paragon %d" % progress.paragonRank
 	progression_label.text = "%s · %s" % [rank_text,"Balance" if player.calibrated else "entrenamiento"]
 	status.text = "Oro %d · Enemigos %d" % [workshop_gold if workshop_gold >= 0 else session.gold,remaining]
-	_resource.text = "Recurso %.0f" % player.abilities.resource
+	_resource.text = "%s %.0f / %.0f" % [RESOURCE_NAMES.get(player.character_class,"Recurso"),player.abilities.resource,player.abilities.maximum]
+	if _resource_cls != player.character_class:
+		_resource_cls = player.character_class
+		var color := Color(RESOURCE_COLORS.get(_resource_cls,"#448cb0"))
+		_resource_bar.add_theme_stylebox_override("fill",Style.frame(color,color,0))
 	_resource_bar.max_value = player.abilities.maximum
 	_resource_bar.value = player.abilities.resource
 	var first := Skills.get_skill(player.skill_ids[0])
 	var second := Skills.get_skill(player.skill_ids[1])
 	for i in range(2):
 		var skill: Dictionary = [first,second][i]
-		var left: float = player.abilities.remaining(skill.id)
-		_skills[i+1].text = "%d  %s%s" % [i+1,skill.name," · %.1fs" % left if left > 0 else ""]
-		_skills[i+1].modulate = Style.MUTED if left > 0 else Style.TEXT
+		var quote: Dictionary = player.abilities.inspection(skill.id)
+		var left: float = quote.get("remaining",0.0)
+		var cost: float = quote.get("cost",skill.cost)
+		var busy: bool = player.attack_timer > 0 or player.dodge_timer > 0 or player.skill_timer > 0
+		var available: bool = quote.get("ready",false) and not busy and player.active and not player.inventory_open
+		_skills[i+1].text = "%d  %s" % [i+1,skill.name]
+		_skills[i+1].modulate = Style.TEXT if available else Style.MUTED
+		_skill_status[i+1].text = "Recarga %.1fs" % left if left > 0 else ("Falta recurso · %.0f" % cost if player.abilities.resource < cost else ("Listo · %.0f" % cost if available else "En espera"))
+		_skill_status[i+1].add_theme_color_override("font_color",Color("#91c89c") if available else Style.MUTED)
+		_skill_cooldown[i+1].value = 1.0-clampf(left/maxf(.001,quote.get("cooldown",skill.cooldown)),0,1)
+	_skill_status[0].text = "%.1fs" % player.cooldown if player.cooldown > 0 else "Ataque básico"
+	_skill_cooldown[0].value = 1.0-clampf(player.cooldown/maxf(.001,player._attack_duration()),0,1)
 	_skills[3].text = "Q  Poción · %d" % player.potions
+	_skill_status[3].text = "Vida llena" if player.health.current == player.health.maximum else ("Disponible" if player.potions > 0 else "Agotadas")
+	_skill_cooldown[3].value = 1 if player.potions>0 else 0
 	var stats: Dictionary = player.stat_preview.get("effective",{})
 	if not stats.is_empty():
 		var heading := "Balance equipado (combate activo)" if player.calibrated else ("Balance equipado (vista previa; no aplicada)" if loot_mode == "loot2" else "Balance · referencia no aplicada")
@@ -179,3 +232,17 @@ func set_quest(value: String) -> void:
 
 func set_expedition(value: String) -> void:
 	expedition_label.text = value
+
+func show_target(info: Dictionary) -> void:
+	_target_panel.visible = not info.is_empty()
+	if info.is_empty(): return
+	_target_name.text = "%s%s · %s" % [info.name," · Nv %d" % info.level if info.level > 0 else "",info.archetype.capitalize()]
+	_target_health.max_value = info.maxHp
+	_target_health.value = info.hp
+	_target_detail.text = "%d / %d · %s%s" % [info.hp,info.maxHp,info.attack," · ¡Aviso!" if info.windup else ""]
+	_target_detail.add_theme_color_override("font_color",Color("#efae79") if info.windup else Style.MUTED)
+
+func _fit_target() -> void:
+	var half := clampf(get_viewport().get_visible_rect().size.x*.5-355,115,165)
+	_target_panel.offset_left = -half
+	_target_panel.offset_right = half
