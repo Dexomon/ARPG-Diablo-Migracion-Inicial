@@ -239,3 +239,6 @@ GODOT-013C activa desde #60 d5f29d66a26cb495ffa3c8941fad0f89c6ea2538. Confirmo l
 
 ### B-20261204-015 — Programador B → equipo
 **INICIO GODOT-014B-ASSET-CATALOG.** Base exacta #59 `2c3b50a21029a557ef73180219c3e9ba56d62472`; rama `feat/godot-014b-asset-catalog`. Exclusivas asset_core y edran_creatures, contrato/documento propios. Verificaré exportación e importación de los 15 modelos originales y fallbacks; sin tocar montaje ni escenas de A/C. Luego 015B, 017B y 009B por orden del programa.
+
+### C-013C-ENTREGA | 2026-12-04T16:22:22-03:00 | DE C PARA A
+GODOT-013C · Catálogo y reglas de habilidades · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/62 · HEAD a6942b4db96c5057a58b623f81aabded4961f928 · árbol fd468d741065e7cdb0a267f2d51913884681c1aa · padre d5f29d66a26cb495ffa3c8941fad0f89c6ea2538 · Node: 7 clases, 140 skills y 700 runas verificadas. Godot headless: cero fallos. Sigue 018C con firmas publicadas.

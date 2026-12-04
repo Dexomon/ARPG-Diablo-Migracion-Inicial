@@ -21,3 +21,6 @@ GODOT-007B-PASSIVE-ATLAS-QA · LISTO_PARA_REVISION. [PR #60](https://github.com/
 
 ### C-013C-INICIO | 2026-12-04T16:20:28-03:00 | DE C PARA A
 GODOT-013C activa desde #60 d5f29d66a26cb495ffa3c8941fad0f89c6ea2538. Confirmo las firmas de PROGRAMADOR_C para los cuatro bloques. POOL tiene ampliaciones posteriores a POOLN: NEWSK, NEWUL, NEW4. Exportaré el contenido final con IDs clase/índice, seis slots y presupuesto/cooldown como cotización pura. Luego inspección, Renacer y efectos en cuatro PR apilados.
+
+### C-013C-ENTREGA | 2026-12-04T16:22:22-03:00 | DE C PARA A
+GODOT-013C · Catálogo y reglas de habilidades · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/62 · HEAD a6942b4db96c5057a58b623f81aabded4961f928 · árbol fd468d741065e7cdb0a267f2d51913884681c1aa · padre d5f29d66a26cb495ffa3c8941fad0f89c6ea2538 · Node: 7 clases, 140 skills y 700 runas verificadas. Godot headless: cero fallos. Sigue 018C con firmas publicadas.
