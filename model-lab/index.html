@@ -1,19 +1,28 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ARPG · Taller de modelos 3D</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div><p class="eyebrow">ARPG / PROTOTIPO DE ARTE</p><h1>Taller de modelos</h1><p>Geometría original articulada · colección 008C1 + 008C2</p></div><a href="../index.html?models=1">Probar en el mundo ↗</a></header>
+<body><header><div><p class="eyebrow">ARPG / PROTOTIPO DE ARTE · EDRAN</p><h1>Taller de modelos</h1><p>Colección 008C1 + 008C2 + Referencia 008C2B.1 (Blender PBR + Skinning)</p></div><a href="../index.html?models=1">Probar en el mundo ↗</a></header>
 <main><section class="viewport"><canvas id="canvas" aria-label="Vista 3D interactiva del modelo"></canvas><div class="overlay"><span id="status" role="status">Cargando Three.js…</span><h2 id="name">Guerrero</h2><p id="metrics">—</p><p id="perf" class="perf" aria-live="off">—</p></div><div class="ground-label">MODELO DE PRODUCCIÓN / PREVIEW</div></section>
 <aside><h2>Inspección de activos</h2>
-<label for="category">Colección</label><select id="category"><option value="character">Personajes (7)</option><option value="weapon">Armas (11)</option><option value="accessory">Accesorios (4)</option><option value="boss">Jefes (5)</option><option value="enemy">Enemigos (8)</option><option value="tharun">Tharun · Gigantes (2)</option></select>
+<label for="category">Colección</label><select id="category"><option value="character">Personajes (7)</option><option value="weapon">Armas (11)</option><option value="accessory">Accesorios (4)</option><option value="boss">Jefes (5)</option><option value="enemy">Enemigos (8)</option><option value="tharun">Tharun · Gigantes (2)</option><option value="v3">Referencia v3 · Blender (2)</option></select>
 <label for="model">Modelo</label><select id="model"></select>
 <div id="outfit"><label for="weapon">Arma equipada</label><select id="weapon"></select><label for="off">Mano secundaria</label><select id="off"></select><label for="skin">Paleta de vestimenta</label><select id="skin"><option value="0">Original</option><option value="1">Carmesí</option><option value="2">Medianoche</option><option value="3">Bosque</option><option value="4">Ocre</option></select></div>
 <div id="anim-controls"><label for="clip">Animación</label><select id="clip"></select>
 <div class="actions"><button id="play">Pausar</button><button id="restart">Reiniciar pose</button></div></div>
+<div id="v3-controls" hidden>
+<label for="speed">Velocidad de animación</label><select id="speed"><option value="1">1,0× (Normal)</option><option value="0.5">0,5× (Lenta)</option><option value="0.25">0,25× (Muy lenta)</option></select>
+<label for="preset">Cámara</label><select id="preset"><option value="iso">Isométrica (42°)</option><option value="front">Frontal</option><option value="face">Primer plano rostro</option><option value="back">Espalda</option></select>
+<label for="lighting">Iluminación PBR</label><select id="lighting"><option value="gothic">Estudio gótico</option><option value="torch">Antorcha cálida</option><option value="moon">Luz de luna</option><option value="neutral">Neutra</option></select>
+<label for="matMode">Modo de material</label><select id="matMode"><option value="pbr">PBR completo</option><option value="clay">Arcilla (geometría)</option><option value="normal">Normales</option></select>
+<div class="actions"><button id="skelBtn">Ver esqueleto</button><button id="sockBtn">Ver sockets</button></div>
+<div class="toggles"><label><input type="checkbox" id="eqHelmet" checked> Casco</label><label><input type="checkbox" id="eqWeapon" checked> Mandoble</label><label><input type="checkbox" id="eqShield" checked> Escudo</label><label><input type="checkbox" id="eqCloak" checked> Capa</label></div>
+</div>
 <label for="angle">Ángulo de cámara</label><input id="angle" type="range" min="-180" max="180" value="42">
-<label for="zoom">Acercamiento</label><input id="zoom" type="range" min="70" max="155" value="100">
+<label for="zoom">Acercamiento</label><input id="zoom" type="range" min="70" max="240" value="100">
 <div class="actions"><button id="wire">Ver aristas</button><button id="reset">Restablecer cámara</button></div>
-<p class="note">Arrastrá el modelo para girar la cámara. Las paletas y siluetas son provisionales hasta aprobar la biblia del universo. No se cambian estadísticas.</p>
+<p class="note">Arrastrá el modelo para girar la cámara. El modo v3 carga el GLB exportado desde Blender 5.3 con esqueleto real, skinning y materiales PBR sin modificar el juego.</p>
+<a class="download" href="../assets/models-v3/warrior_reference.glb" download>Descargar Guerrero v3 (GLB · Blender)</a>
 <a class="download" href="../assets/models-v2/collection.gltf" download>Descargar personajes y equipo (glTF 2.0)</a>
 <a class="download" href="../assets/models-v2/creatures.gltf" download>Descargar jefes, enemigos y Tharun (glTF 2.0)</a>
-</aside></main><footer>7 clases · 11 armas · 4 accesorios · 5 jefes · 8 variantes enemigas · 2 Tharun · sin texturas externas</footer>
+</aside></main><footer>7 clases · 11 armas · 4 accesorios · 5 jefes · 8 variantes enemigas · 2 Tharun · Guerrero v3 Blender PBR/Skinning</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script type="module" src="app.mjs"></script></body></html>
