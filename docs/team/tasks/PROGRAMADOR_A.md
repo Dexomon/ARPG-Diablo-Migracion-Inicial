@@ -1,3 +1,15 @@
+# Programador A — GODOT-011A publicado
+## Entrega
+PR #53 fuente `9d1aaf24a404bdfbed111f59e29c7842006be98c` incorpora #51 y #52 como padres. Distribución play/godot `fa38c088a3aaead16d17ad4634cfc81074305be7`. Refugio, entradas físicas a 3 mazmorras, entrenamiento, comparación de equipo real, T/C/P/N/M con 010B. 28/28, 570/570 regresiones, 657/657 demo. No repetir. QA visual Windows pendiente.
+## Próxima tarea A — GODOT-011C-REGION-GAMEPLAY (espera 011B)
+Base exacta #53; revisar HEAD de B 011B antes de crear rama `feat/godot-011c-region-gameplay`. Importar sólo sus rutas exclusivas y testear en montaje 002E; no modificar `region_core/`, `world_core/`, `quest_core/`, `activities/` ni `dungeons/`. 
+1. Auditar contrato de B: ID canónico zona/puerta, semilla reproducible, piso, spawns, límites y validación. Si un contrato falla, avisar a B (no parchear su núcleo). Crear A `scripts/integration/region_scene_bridge.gd`, `scripts/world/region_view.gd`, `region_minimap.gd`, `region_panel.gd` si necesarios. No cambiar IDs/lore de WorldCatalog. Construir colisiones, piso, props, portales, minimapa usando layout válido; primero 1 zona Acto I, luego gates geográficos y zonas restantes.
+2. Una autoridad de WorldSession por expedición, no confundir con DungeonRun o RiftRun. El Refugio sigue seguro. Entradas y salidas con proximidad y E. Validar nivel, conexiones, dificultad y unlock con la autoridad, sin duplicar XP/loot ni nueva economía. Solamente estado validado por el perfil; no guardar actores temporales ni cambiar schema sin migración. Enemigos de catálogo de 012B cuando estén revisados; mientras usar placeholders existentes con caps. 
+3. Interfaz propia de Edran: selector de acto/región por tarjeta, mapa navegable con rutas bloqueadas y motivo, foco/teclado, I/T/C/P/N/M en pausa, Escape, persistir selección no recursos. No copiar diseños externos. No afirmar 5 actos jugables hasta completar sus recorridos.
+4. Verificar inicio, tránsito, locked gates, piso conectado, entradas/salidas, recompensa exactamente una vez, continuidad de personaje, derrota/abandono, 7 clases, 3 mazmorras previas, 010A/B y 011A. Ensamblado Windows-compatible e import Linux, prueba visual pendiente Dexo, release fast-forward de play/godot sólo tras pruebas.
+5. Retomar 006D (fisuras/contratos) desde base 011C cuando sea publicada, según especificación histórica inferior; 005C/008D siguen en cola. C espera. A no interfiere con tarea 012B criaturas.
+---
+## Historial anterior
 # Programador A — Estado actual tras feedback Windows
 
 ## 010A COMPLETADA Y PUBLICADA
