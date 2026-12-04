@@ -1,3 +1,10 @@
+# Programador A — GODOT-013A publicado
+## Entrega 013A
+PR #54 fuente 7fe97786863f55431696751b6360164849264917 (base #53); play/godot 6cb6619a8fe17ab6d35abcd1037f0b1920a94aa3. Menú de inicio, siete clases y perfiles reconstruidos, opciones Master/pantalla, ayuda, Esc pausa y retorno con guardado/confirmación. 35/35 nuevas y 598/598 regresión; montaje publicado repitió 35/35, import y arranque. Windows visual pendiente. No repetir. B 011B sigue en su base #52; C 007A Atlas activo base #53. No reset ni cambiar bases de tareas en curso.
+## Siguiente A: GODOT-011C-REGION-GAMEPLAY
+Cambiar base de la especificación inferior a #54 SHA exacto, conservar cambios de inicio/pausa/guardado. Esperar y revisar PR 011B, integrar solamente rutas exclusivas; priorizar primer recorrido Acto I y luego expansión. C no toca rutas de A/B; incorporar 007A luego de validar contrato (007D UI/integración de pasivas, sin alterar reglas). Si B sigue en curso, continuar bloque independiente autorizado (p. ej. 006D con actividades existentes) sin mezclar sus núcleos. No afirmar que todo el catálogo es jugable. Actualizar ensamblador/manifest y publicar por avance rápido sólo tras test. 
+---
+## Historial anterior
 # Programador A — GODOT-011A publicado
 ## Entrega
 PR #53 fuente `9d1aaf24a404bdfbed111f59e29c7842006be98c` incorpora #51 y #52 como padres. Distribución play/godot `fa38c088a3aaead16d17ad4634cfc81074305be7`. Refugio, entradas físicas a 3 mazmorras, entrenamiento, comparación de equipo real, T/C/P/N/M con 010B. 28/28, 570/570 regresiones, 657/657 demo. No repetir. QA visual Windows pendiente.
