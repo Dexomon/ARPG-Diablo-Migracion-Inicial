@@ -233,15 +233,37 @@ func inspect(item_id: String) -> Dictionary:
 	return {}
 
 func preview(cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}) -> Dictionary:
+	return _preview_loadout(cls,state,_inventory.equipment(),conditions,paragon) if ready() else {}
+
+# Read-only equipment comparison. Resolve the same verified wrappers, stars, gems,
+# sets and cube as the live calculation. Never equip or transact for a preview.
+func preview_replacement(item_id: String, cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}) -> Dictionary:
+	if not ready() or cls != _inventory.character_class or state.get("level") != _inventory.level: return {}
+	var chosen := {}
+	for item in _inventory.bag():
+		if item.id == item_id:
+			chosen = item
+			break
+	if chosen.is_empty(): return {}
+	var equipment: Dictionary = _inventory.equipment()
+	equipment[chosen.slot] = chosen
+	if not _validate_equipment(equipment,_shop): return {}
+	return _preview_loadout(cls,state,equipment,conditions,paragon)
+
+func _preview_loadout(cls: String, state: Dictionary, equipment: Dictionary, conditions: Dictionary, paragon: Dictionary) -> Dictionary:
 	if not ready(): return {}
+	var wanted := {}
+	for original in equipment.values(): wanted[original.id] = original
 	var wrapped := {}
 	var patches := {}
 	for item in _shop.items:
-		if item.original.id not in _equipped_ids(): continue
+		if not wanted.has(item.original.id): continue
+		if wanted[item.original.id] != item.original: return {}
 		wrapped[item.original.slot] = item
 		var patch: Dictionary = _econ.contribution_patch(item, _econ.history_for(_economy, item.original.id))
 		if patch.is_empty(): return {}
 		patches[item.original.id] = patch
+	if wrapped.size() != equipment.size(): return {}
 	var resonance := {}
 	var resonance_sources: Array = []
 	var gem_conditions: Dictionary = conditions

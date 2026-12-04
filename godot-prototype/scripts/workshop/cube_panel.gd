@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 ## Presentation only: all six operations use WorkshopAuthority.execute.
 var authority
 var inventory
@@ -15,77 +16,80 @@ var status: Label
 var funds: Label
 var _pending := {}
 var _buttons := {}
+var _effects: Label
+var _sets: Label
+var _assignments: Label
+var _tabs: TabContainer
+var _power_detail: Label
+const ACTION_NAMES := {"extract":"Extraer","ascend":"Ascender","transmute":"Transmutar","distill":"Destilar","assign":"Asignar poder","clear":"Liberar familia"}
 const FAMILIES := ["weapon","armor","jewelry"]
 const STATUS := {"active":"activo","condition":"condición inactiva","budget":"sin presupuesto","class":"otra clase",
 	"pieces":"faltan piezas","level":"nivel insuficiente","duplicate":"ya equipado"}
 
 func _ready() -> void:
 	layer = 8
-	panel = PanelContainer.new()
-	add_child(panel)
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-	panel.offset_left = -570
-	panel.offset_right = -12
-	panel.offset_top = -330
-	panel.offset_bottom = 330
-	var scroll := ScrollContainer.new()
-	panel.add_child(scroll)
-	var stack := VBoxContainer.new()
-	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(stack)
-	var title := Label.new()
-	title.text = "Cubo de resonancias · C cerrar"
-	title.add_theme_font_size_override("font_size",20)
-	stack.add_child(title)
-	funds = Label.new()
-	stack.add_child(funds)
-	budget_label = Label.new()
-	budget_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stack.add_child(budget_label)
-	pieces = ItemList.new()
-	pieces.custom_minimum_size = Vector2(505,90)
-	stack.add_child(pieces)
+	panel = Style.panel(self)
+	var stack := Style.stack(panel, "Cubo de resonancias", "C · cerrar", "Consultá poderes y conjuntos o prepará una receta. Confirmá la operación dos veces.")
+	funds = Style.pin(stack, "", Style.ACCENT, 17)
+	budget_label = Style.pin(stack, "", Style.INK)
+	_tabs = TabContainer.new()
+	stack.add_child(_tabs)
+	var power_page := Style.tab(_tabs, "Poderes")
+	var power_columns := HBoxContainer.new()
+	power_page.add_child(power_columns)
+	var power_left := Style.section(power_columns, "Catálogo de poderes")
+	powers = Style.list(power_left, 2, 230, 217)
+	powers.item_selected.connect(_power_selected)
+	var power_right := Style.section(power_columns, "Poder seleccionado")
+	power_right.custom_minimum_size.x = 330
+	_power_detail = Style.label(power_right, "Seleccioná un poder.")
+	family = OptionButton.new()
+	family.custom_minimum_size.y = 44
+	for value in FAMILIES: family.add_item(value)
+	family.item_selected.connect(func(_i): _selection_changed(); _update_assign_button())
+	power_right.add_child(family)
+	_button(power_right,"Asignar poder","assign")
+	_button(power_right,"Liberar familia","clear")
+	_assignments = Style.label(power_right, "", Style.MUTED)
+	var recipes := Style.tab(_tabs, "Recetas")
+	var recipe_columns := HBoxContainer.new()
+	recipes.add_child(recipe_columns)
+	var recipe_left := Style.section(recipe_columns, "Piezas disponibles")
+	pieces = Style.list(recipe_left, 2, 230, 217)
 	pieces.item_selected.connect(func(_i): _selection_changed())
-	description = Label.new()
-	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stack.add_child(description)
-	var recipes := HBoxContainer.new()
-	stack.add_child(recipes)
-	_button(recipes,"Extraer","extract")
-	_button(recipes,"Ascender","ascend")
+	var recipe_right := Style.section(recipe_columns, "Pieza y operación")
+	recipe_right.custom_minimum_size.x = 330
+	description = Style.label(recipe_right, "Seleccioná una pieza.")
+	_button(recipe_right,"Extraer","extract")
+	_button(recipe_right,"Ascender","ascend")
 	slot = OptionButton.new()
+	slot.custom_minimum_size.y = 44
 	for value in ["casco","pecho","guantes","botas","anillo","amuleto"]: slot.add_item(value)
 	slot.item_selected.connect(func(_i): _selection_changed())
-	recipes.add_child(slot)
-	_button(recipes,"Transmutar","transmute")
-	_button(recipes,"Destilar","distill")
-	powers = ItemList.new()
-	powers.custom_minimum_size = Vector2(505,160)
-	powers.item_selected.connect(_power_selected)
-	stack.add_child(powers)
-	var assignment := HBoxContainer.new()
-	stack.add_child(assignment)
-	family = OptionButton.new()
-	for value in FAMILIES: family.add_item(value)
-	family.item_selected.connect(func(_i): _selection_changed())
-	assignment.add_child(family)
-	_button(assignment,"Asignar poder","assign")
-	_button(assignment,"Liberar familia","clear")
-	status = Label.new()
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stack.add_child(status)
-	status.text = "Elegí una acción para cotizar; repetila para confirmar."
+	recipe_right.add_child(slot)
+	_button(recipe_right,"Transmutar","transmute")
+	_button(recipe_right,"Destilar","distill")
+	var sets := Style.tab(_tabs, "Conjuntos")
+	_sets = Style.label(sets, "", Style.MUTED)
+	var state := Style.tab(_tabs, "Estado")
+	_effects = Style.label(state, "", Style.MUTED)
+	status = Style.label(stack, "Elegí una acción para cotizar; repetila para confirmar.")
+	_tabs.tab_changed.connect(func(_i): _clear_pending())
+	panel.visibility_changed.connect(_clear_pending)
+	Style.focus_when_open(panel, _tabs.get_tab_bar())
 	panel.hide()
 	authority.changed.connect(refresh)
 	progression.changed.connect(func(_event): refresh())
 	refresh()
 
 func _button(parent: Control, label: String, type: String) -> void:
-	var button := Button.new()
-	button.text = label
-	button.pressed.connect(_action.bind(type))
+	var button := Style.button(parent, label, _action.bind(type))
 	_buttons[type] = button
-	parent.add_child(button)
+
+func _clear_pending() -> void:
+	_pending = {}
+	for type in _buttons: _buttons[type].text = ACTION_NAMES[type]
+	if status != null: Style.set_feedback(status, "Elegí una acción para cotizar; repetila para confirmar.")
 
 func toggle() -> bool:
 	panel.visible = not panel.visible
@@ -100,11 +104,12 @@ func _selected(list: ItemList) -> String:
 func _append(list: ItemList, text: String, id: String, selected: String) -> void:
 	var i := list.add_item(text)
 	list.set_item_metadata(i,id)
+	Style.decorate(list, i, text)
 	if id == selected: list.select(i)
 
 func refresh() -> void:
 	if pieces == null: return
-	_pending = {}
+	_clear_pending()
 	var state: Dictionary = authority.snapshot()
 	if not state.has("cube"): return
 	var item_id := _selected(pieces)
@@ -118,44 +123,75 @@ func refresh() -> void:
 		if identity.unique != null: suffix = " · " + identity.unique.name
 		elif identity.set != null: suffix = " · " + identity.set.name
 		var prefix := "EQUIPADO · " if equipped.has(item.slot) and equipped[item.slot].id == item.id else ""
-		_append(pieces,prefix+inventory.label_for(item)+suffix,item.id,item_id)
+		var caption: String = inventory.label_for(item)
+		var parts := caption.split(" · ")
+		_append(pieces,("Eq. · " if not prefix.is_empty() else "") + parts[0] + (" · " + parts[1] if parts.size() > 1 else ""),item.id,item_id)
+		pieces.set_item_tooltip(pieces.item_count-1, prefix+caption+suffix)
 	powers.clear()
 	for power in authority.cube_catalog():
-		var label := "%s · %s · %s · %d pts · %s" % [
-			"Desbloqueado" if power.unlocked else "Bloqueado",power.name,power.family,power.cost,power.stat]
+		var label := "%s · %s" % [power.name,"Disponible" if power.unlocked else "Bloqueado"]
 		_append(powers,label,power.id,power_id)
+		powers.set_item_tooltip(powers.item_count-1, "%s · %s · %d pts · %s" % [label,power.family,power.cost,power.stat])
 	var stock: Dictionary = state.economy.stock
 	funds.text = "Oro %d · Metal %d · Esencia %d · Fragmentos %d" % [state.shop.wallet.gold,stock.metal,stock.essence,stock.shards]
-	for type in _buttons: _buttons[type].disabled = not authority.cube_unlocked() and type != "clear"
+	for type in _buttons:
+		_buttons[type].disabled = not authority.cube_unlocked() and type != "clear"
+		_buttons[type].tooltip_text = "Requiere nivel 70 y Maestro." if _buttons[type].disabled else ACTION_NAMES[type]
 	var assignments: Array = []
 	for f in FAMILIES: assignments.append("%s: %s" % [f,str(state.cube.assigned[f]) if state.cube.assigned[f] != null else "vacío"])
-	description.text = " · ".join(assignments)
+	_assignments.text = "Asignaciones\n" + "\n".join(assignments)
+	_selection_changed()
+	if powers.get_selected_items().size() == 1: _show_power(false)
+	else: _power_detail.text = "Seleccioná un poder."
+	_update_assign_button()
 	update_budget()
 
 func update_budget() -> void:
 	var result: Dictionary = stat_provider.call() if stat_provider.is_valid() else {}
 	var resonance: Dictionary = result.get("resonance",{})
 	budget_label.text = "Recetas: nivel 70 y Maestro." if not authority.cube_unlocked() else "Cubo habilitado. Retirá gemas y desequipá antes de consumir una pieza."
+	_sets.text = "Sin conjuntos equipados."
+	_effects.text = "Sin efectos de resonancia."
 	if resonance.is_empty(): return
 	budget_label.text += "\nPresupuesto conjunto: %d/%d · Cubo %d" % [resonance.spent,resonance.budget,resonance.cubeSpent]
+	_effects.text = "Poderes y condiciones"
+	if not resonance.gear.sets.is_empty(): _sets.text = "Conjuntos equipados"
 	for group in resonance.gear.sets:
-		budget_label.text += "\n%s: %d piezas" % [group.name,group.equipped]
+		_sets.text += "\n%s: %d piezas" % [group.name,group.equipped]
 		for bonus in group.bonuses:
-			budget_label.text += " · %d=%s" % [bonus.pieces,STATUS.get(bonus.status,bonus.status)]
+			_sets.text += " · %d=%s" % [bonus.pieces,STATUS.get(bonus.status,bonus.status)]
 	for power in resonance.gear.powers.effects + resonance.effects:
-		budget_label.text += "\n%s: %s" % [power.name,STATUS.get(power.status,power.status)]
+		_effects.text += "\n%s: %s" % [power.name,STATUS.get(power.status,power.status)]
 
 func _power_selected(_i: int) -> void:
-	_pending = {}
+	_clear_pending()
+	_show_power(true)
+	_update_assign_button()
+
+func _update_assign_button() -> void:
+	var reason := ""
+	if not authority.cube_unlocked(): reason = "Requiere nivel 70 y Maestro."
+	else:
+		reason = "Seleccioná un poder desbloqueado."
+		for power in authority.cube_catalog():
+			if power.id != _selected(powers): continue
+			reason = "Extraé este poder primero." if not power.unlocked else ("Elegí la familia del poder." if power.family != family.get_item_text(family.selected) else "")
+			break
+	_buttons.assign.disabled = not reason.is_empty()
+	_buttons.assign.tooltip_text = reason if not reason.is_empty() else "Asignar poder"
+
+func _show_power(select_family: bool) -> void:
 	var selected := _selected(powers)
 	for power in authority.cube_catalog():
 		if power.id != selected: continue
-		family.select(FAMILIES.find(power.family))
-		description.text = "%s · %s %.3f · %s · condición: %s" % [power.name,power.stat,power.value,power.family,str(power.condition)]
+		if select_family: family.select(FAMILIES.find(power.family))
+		_power_detail.text = "%s\n%s %.3f · %s\nCondición: %s" % [power.name,power.stat,power.value,power.family,str(power.condition)]
+		_power_detail.text += "\nCoste de presupuesto: %d puntos\n%s" % [power.cost,"Desbloqueado" if power.unlocked else "Bloqueado: extraé el poder antes de asignarlo."]
 		return
 
 func _selection_changed() -> void:
-	_pending = {}
+	_clear_pending()
+	description.text = "Seleccioná una pieza para ver sus detalles."
 	var info: Dictionary = authority.inspect(_selected(pieces))
 	if not info.is_empty():
 		var identity: Dictionary = info.get("identity",{})
@@ -164,6 +200,7 @@ func _selection_changed() -> void:
 			description.text = "%s · %s %.3f · %d pts · condición: %s" % [u.name,u.stat,u.value,u.cost,str(u.condition)]
 		elif identity.get("set") != null: description.text = "Conjunto: " + identity.set.name
 		else: description.text = "Pieza sin poder único ni conjunto."
+		description.text = pieces.get_item_tooltip(pieces.get_selected_items()[0]) + "\n\n" + description.text
 
 func _amounts(amounts: Dictionary) -> String:
 	var parts: Array = []
@@ -171,18 +208,21 @@ func _amounts(amounts: Dictionary) -> String:
 	return ", ".join(parts) if not parts.is_empty() else "sin cargo"
 
 func _action(type: String) -> void:
+	if not _buttons.has(type): return
 	var fields := {"itemId":_selected(pieces),"powerId":_selected(powers),
 		"family":family.get_item_text(family.selected),"slot":slot.get_item_text(slot.selected)}
 	var quote: Dictionary = authority.quote(type,fields)
 	if quote.is_empty() or not quote.get("affordable",false):
-		_pending = {}
-		status.text = "Receta no disponible: revisá nivel, dificultad, pieza, familia y fondos."
+		_clear_pending()
+		Style.set_feedback(status, "Receta no disponible: revisá nivel, dificultad, pieza, familia y fondos.", false, true)
 		return
 	var request := {"type":type,"fields":fields,"quote":quote}
 	if _pending != request:
+		_clear_pending()
 		_pending = request
-		status.text = "%s: %s · Ganancia: %s. Repetí el botón para confirmar." % [type,_amounts(quote.cost),_amounts(quote.gain)]
+		_buttons[type].text = "Confirmar " + ACTION_NAMES[type]
+		Style.set_feedback(status, "%s: %s · Ganancia: %s. Repetí el botón para confirmar." % [ACTION_NAMES[type],_amounts(quote.cost),_amounts(quote.gain)])
 		return
-	_pending = {}
+	_clear_pending()
 	var result: Dictionary = authority.execute(type,fields)
-	status.text = "Operación rechazada: estado intacto." if result.is_empty() else "Confirmado · Costo: %s · Ganancia: %s" % [_amounts(result.cost),_amounts(result.gain)]
+	Style.set_feedback(status, "Operación rechazada: estado intacto." if result.is_empty() else "Confirmado · Costo: %s · Ganancia: %s" % [_amounts(result.cost),_amounts(result.gain)], not result.is_empty(), result.is_empty())
