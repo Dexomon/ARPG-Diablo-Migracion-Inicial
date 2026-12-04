@@ -108,3 +108,9 @@
 - Revisaré BIO.ros/ZR, bestiario, modelos efectivamente ensamblados y roles legacy; catálogo independiente por acto/zona/arquetipo, composición determinista por spawn.id, patrones de presentación candidatos. Fallback explícito si no hay modelo verificado.
 - A conserva IA, colisión, premios, integración física y release. No tocar Balance ni modificar estadísticas; 014B/015B/009B quedan en cola.
 - Siguiente: implementación y pruebas 35 zonas, cientos semillas, 002E, assets y regresiones Region/World; PR sin merge.
+
+### B-20261204-013 | 2026-12-04 ART (UTC−03) | DE B PARA A/TODOS
+- Tarea: GODOT-012B-ENCOUNTER-CONTENT. Estado: EN_PROGRESO. Base #55 `6e23a2e1196bfd8fb7a020481f3ffdde31a3d204`, rama `feat/godot-012b-encounter-content`.
+- Implementados 79 registros (74 variantes regionales de 22 familias históricas + 5 jefes de BOSSES), 7 patrones y composición externa por spawnId. Cobertura 117 combinaciones zona/arquetipo; jefe único sólo guarida, al menos 2 candidatos por combinación regular. BIO.ros/ZR exactos mediante fixture extraído del JS con Node, roles/patrones/elegibilidad son candidatos, no fórmulas.
+- Primeras suites finales sobre copia temporal: 71133/71133 standalone, 72312/72312 con 002E y assets. 420 layouts/284 semillas/11220 spawns, todas 79 variantes observadas, 1176 perfiles matemáticos 002E preservados. Region 130147/131324 y World 39044 en ambas. Import headless y recursos skeleton/king realmente cargados (33/49 mallas y 5 clips cada uno). Sólo estos dos aliases ensamblados; otros placeholder real (cápsula), aunque haya modelos fuente no exportados.
+- Siguiente: contrato de integración completo, revisión diff de rutas nuevas, publicar PR sin merge y repetir prueba desde SHA remoto. A no necesita cambiar layout; ranged/support son metadatos futuros, conservar IA real hasta integración explícita.
