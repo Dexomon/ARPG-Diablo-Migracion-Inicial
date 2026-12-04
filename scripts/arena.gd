@@ -100,6 +100,8 @@ var dungeon_layout: Dictionary = {}
 var _transitioning := false
 const PauseMenu = preload("res://scripts/ui/pause_menu.gd")
 var pause_menu
+const CharacterSheet = preload("res://scripts/ui/character_sheet.gd")
+var character_sheet
 const PassiveAuthority = preload("res://scripts/integration/passive_authority.gd")
 const PassivePanel = preload("res://scripts/ui/passive_panel.gd")
 var passive_authority
@@ -273,6 +275,9 @@ func _ready() -> void:
 	pause_menu.return_title = _return_title
 	pause_menu.context = _pause_context
 	add_child(pause_menu)
+	character_sheet = CharacterSheet.new()
+	character_sheet.configure(player,inventory,func(): return "Dificultad: %s · próxima: %s\nF6 guardar · F9 cargar · F7/F8 dificultad\n%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
+	add_child(character_sheet)
 	for window in _menu_windows():
 		window.process_mode = Node.PROCESS_MODE_ALWAYS
 		window.panel.visibility_changed.connect(_sync_menu_pause)
@@ -390,7 +395,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,passive_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,passive_panel,character_sheet].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -460,7 +465,8 @@ func _handle_menus() -> bool:
 		else: _toggle_menu(pause_menu)
 		return true
 	if Input.is_action_just_pressed("hud_details"):
-		hud.toggle_details()
+		_toggle_menu(character_sheet)
+		return true
 	if Input.is_action_just_pressed("inventory"):
 		_toggle_menu(inventory_panel)
 		return true
@@ -616,7 +622,7 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 		player.velocity = Vector3.ZERO
 	for spawn in region_layout.spawns:
 		if not region_journey.defeated(spawn.id):
-			_spawn(view.position_for(spawn),spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id)
+			_spawn(view.position_for(spawn),spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id,preparation.creatures[spawn.id])
 	view.update_level(inventory.level)
 	region_map.configure(region_layout)
 	region_map.show()
@@ -692,9 +698,10 @@ func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 	body.add_child(collider)
 	_zone.add_child(body)
 
-func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "") -> void:
+func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "", creature: Dictionary = {}) -> void:
 	var enemy := Enemy.new()
 	enemy.boss = boss
+	enemy.creature_content = creature.duplicate(true)
 	enemy.target = player
 	enemy.position = pos
 	_spawn_sequence += 1
@@ -973,6 +980,16 @@ func _refresh_hud() -> void:
 	if calibrated and workshop.ready():
 		wallet = workshop.wallet_gold()
 	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge or region_journey != null)
+	var focus = null
+	var best := 9.0
+	if not in_refuge and not player.inventory_open and player.health.alive():
+		for enemy in get_tree().get_nodes_in_group("enemies"):
+			if not is_instance_valid(enemy) or enemy.get_parent() != _zone or not enemy.health.alive() or not camera.is_position_in_frustum(enemy.global_position+Vector3.UP): continue
+			var distance: float = player.global_position.distance_to(enemy.global_position)
+			if distance < best:
+				best = distance
+				focus = enemy
+	hud.show_target(focus.inspection() if focus != null else {})
 	if region_journey != null and remaining == 0 and player.health.alive():
 		hud.notice.text = "Zona despejada · explorá las puertas (E)." if _pending_region_gate.is_empty() else "E otra vez para viajar; botín no recogido."
 	if calibrated:

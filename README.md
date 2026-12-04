@@ -5,7 +5,7 @@ Esta es la rama de distribución `play/godot`. **No hace falta ejecutar Node, en
 ## Primera vez (Windows)
 1. Cloná el repositorio en una carpeta NUEVA, por ejemplo `C:\Juegos\Edran-Directo`. En GitHub Desktop elegí la rama `play/godot`. No cambies a esta rama dentro de una copia de trabajo que uses para desarrollar la web.
 2. En Godot 4, importá `project.godot` de esa carpeta y esperá la importación inicial.
-3. F5. Incluye versión 007D: Atlas de Disciplinas (L), menú inicial, Refugio, cinco actos y 35 regiones físicas conectadas, mapa, 7 clases, loot, taller, Cubo y 3 mazmorras.
+3. F5. Incluye versión 012C: 79 variantes de criaturas regionales, cuatro formas de ataque, ficha F1, barra de habilidades, Atlas de Disciplinas (L), menú inicial, Refugio, cinco actos y 35 regiones físicas conectadas, mapa, 7 clases, loot, taller, Cubo y 3 mazmorras.
 
 ## Actualizaciones
 - Cerrá el editor y el juego.
@@ -20,10 +20,16 @@ Esta rama es una **distribución generada**, no la fuente canónica para los pro
 
 Las cuatro tablas JSONL generadas para las pruebas de paridad de Loot, Gemas, Economía y Resonancia se omiten de esta distribución para mantenerla liviana. No afectan al juego ni a sus modelos. Para esas cuatro suites, ensamblá la rama fuente QA con el procedimiento de INSTALL_ORDER.md en una carpeta separada.
 
-Proveniencia: 007D `bc27f6608c193eec8bbbe16341a90c76c2ccf8b9` (PR #58, integra #57 y #56) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
+Proveniencia: 012C `45185393bba82ff2af023f867ff72f42fa258fbc` (PR #61, integra #58, #59 y #60) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
 
 
 **Guardados:** 007D migra automáticamente los perfiles v1; conserva el slot previo. Después de guardar v2 no es compatible con versiones anteriores; no hagas downgrade. Atlas piloto: sin efectos de combate aún.
+---
+
+# GODOT-012C — criaturas y estadísticas
+
+E desde Refugio al mundo: 79 variantes regionales, ataques con aviso coherente (cercano/arco/línea/círculo), nombres/vida del enemigo próximo en pantalla, F1 ficha modal de 21 estadísticas, recursos por clase y barra de habilidades con costo/recarga real. Dos modelos existentes y fallback tintado para otros. Sin cambiar stats matemáticos, guardados o efectos de pasivas. Consultar [informe](docs/GODOT-012C.md) y [matriz de migración](docs/LEGACY_MIGRATION_MATRIX.md). Usá el proyecto ensamblado/actualización play/godot; no copiar por partes. Nuevas rutas scripts/integration/encounter_attack.gd, scripts/encounter_core/, scripts/passive_qa/, scripts/ui/character_sheet.gd, tests respectivos y UIDs, más arena/enemy/hud/controller/start_menu actualizados.
+
 ---
 
 # GODOT-007D — Atlas de Disciplinas
