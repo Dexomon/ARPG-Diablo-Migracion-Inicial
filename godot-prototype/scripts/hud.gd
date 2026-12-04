@@ -188,6 +188,7 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	_life.text = "Vida %d / %d" % [player.health.current,player.health.maximum]
 	if player.skill_runtime!=null and player.skill_runtime.shield>0: _life.text+=" · Escudo %d"%player.skill_runtime.shield
 	if player.skill_runtime!=null and player.skill_runtime.buff_time>0: _life.text+=" · Fervor %.1fs"%player.skill_runtime.buff_time
+	if player.skill_runtime!=null and not player.skill_runtime._ultimate.is_empty(): _life.text+=" · Definitiva %.1fs"%player.skill_runtime._ultimate.left
 	stamina_bar.value = player.stamina
 	var progress: Dictionary = player.progression.snapshot()
 	xp_bar.max_value = maxf(1.0, progress.required)
@@ -219,7 +220,10 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 				"pending": caption="Pendiente"
 				"resource": caption="Falta recurso"
 				"cooldown": caption="%.1fs"%q.remaining
+				"return": caption="Volver %.1fs"%q.beaconRemaining
+				"channel": caption="Canalizando"
 				_: caption="Coste %d"%q.cost if ready else "En espera"
+			if q.get("charges",-1)>=0 and reason not in ["locked","pending","return","channel"]: caption="%d/2 · "%q.charges+caption
 			_skill_status[i+1].text=caption
 			_skills[i+1].modulate=Style.TEXT if ready else Style.MUTED
 			_skill_status[i+1].add_theme_color_override("font_color",Color("#91c89c") if ready else Style.MUTED)

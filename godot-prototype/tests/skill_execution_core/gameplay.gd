@@ -63,12 +63,12 @@ func _run()->void:
 					ck(not runtime.cast(0),"duplicate rejected")
 					# Exercise scheduled jobs, ticks and physical rays in simulation.
 					for step in 220: runtime.tick(.1)
-					ck(runtime._zones.is_empty() and runtime._allies.is_empty() and runtime._dots.is_empty(),"expiry "+skill.id)
+					ck(runtime._zones.is_empty() and runtime._allies.is_empty() and runtime._dots.is_empty() and runtime._orbitals.is_empty() and runtime._boomerangs.is_empty() and runtime._marks.is_empty() and runtime._beacons.is_empty() and runtime._ultimate.is_empty(),"expiry "+skill.id)
 				else:
 					rejected+=1
 					ck(player.abilities.resource==100 and runtime.inspection(0).remaining==0,"pending atomic")
 				runtime.reset()
-				ck(runtime._flights.is_empty() and runtime._jobs.is_empty() and runtime._zones.is_empty() and runtime._allies.is_empty(),"cleanup")
+				ck(runtime._flights.is_empty() and runtime._jobs.is_empty() and runtime._zones.is_empty() and runtime._allies.is_empty() and runtime._marks.is_empty() and runtime._infections.is_empty() and runtime._beacons.is_empty() and not runtime.channeling() and runtime._charge_recharge.is_empty(),"cleanup")
 		print("PASS CLASS ",cls)
 		root.remove_child(scene)
 		scene.queue_free()

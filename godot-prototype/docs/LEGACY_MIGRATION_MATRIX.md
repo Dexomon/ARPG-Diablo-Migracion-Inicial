@@ -1,14 +1,14 @@
-# Edran — matriz de migración legacy → Godot (024A)
+# Edran — matriz de migración legacy → Godot (025A)
 
-Referencia: código web original js/main.js (incluye reasignaciones posteriores), módulos js/balance-v2, js/gameplay-v2, js/game-v2, js/passives-v2, js/models-v2 y docs/UI_V2.md. No modificar legacy. Estado de Godot en 024A; una mecánica pura sin escena se considera NÚCLEO, no jugable. P = piloto parcial, J = jugable con reglas actuales, N = núcleo sin integración, F = falta. No se declara paridad con fórmulas legacy cuando se adoptó Balance 2.0.
+Referencia: código web original js/main.js (incluye reasignaciones posteriores), módulos js/balance-v2, js/gameplay-v2, js/game-v2, js/passives-v2, js/models-v2 y docs/UI_V2.md. No modificar legacy. Estado de Godot en 025A; una mecánica pura sin escena se considera NÚCLEO, no jugable. P = piloto parcial, J = jugable con reglas actuales, N = núcleo sin integración, F = falta. No se declara paridad con fórmulas legacy cuando se adoptó Balance 2.0.
 
 | Dominio legacy | Estado Godot | Entrega pendiente / responsable |
 |---|---|---|
 | Crear, continuar, selector 7 clases, configuración básica | J, un perfil por clase; menú 013A | A: múltiples personajes por clase y slots, migración explícita |
 | Movimiento, esquiva, ataques, feedback, telegraph | J/P, combate Balance, 4 formas regionales | A: input remapeable, acciones de ratón/mando, respuesta/QA visual |
-| Recursos RES y barra 1-6, POOL/POOLN, RLIB/RUNQ | P: 140/700 catalogadas, 108 activas y 534 variantes piloto; K, 6 slots, guardado v3 | C 020C; A conecta zonas, buffs, canales, cargas, efectos y generación de recursos |
+| Recursos RES y barra 1-6, POOL/POOLN, RLIB/RUNQ | P: 140/140 bases y 700/700 variantes con ejecución piloto; K, 6 slots, 2 cargas, 3 canales, definitivas; guardado v3 | A: balance, animaciones individuales, rotaciones y recursos por clase |
 | Atributos y calc(), DPS/vida/resistencia, comparaciones | J/P Balance 2.0 y ficha F1 21 métricas, comparación I | C 018C inventario de campos/unidades/fuentes; A ficha avanzada y tooltip por fuente |
-| Buffs EF, elementos, estados, proc, invocaciones | P escudo, slow, shock, mark debuff, DOT, zona, buff, summons, eco, varios MX; restantes pendientes | C 019C efecto puro; A runtime hit/tick/status/skills |
+| Buffs EF, elementos, estados, proc, invocaciones | P escudo, slow, shock, mark debuff/detonación, DOT, zona, buff, summons, eco, todos MX en piloto; contagio, orbitales y búmeran | A: sinergias, procs no integrados, VFX, control de objetivos y balance |
 | Loot, rarezas, afijos, gemas, poderes/sets/Cubo | J 002E, implementación Balance/Loot 2.0 | A: filtro I rareza/ranura activo; autopickup configurable, tooltip ampliado (desglose C), botín visual |
 | Taller: desguace, reforja, materiales, engarces, etc. | J/P 002E, T/C e I | A: alijo 100 candidato puro, conectar transacción real; mercader |
 | Paragon + XP, dificultad | J/P bandas/calibración, 4 dificultades; revisar Tormento legacy | A: integrar actividades/tier con seguros de recompensa |
