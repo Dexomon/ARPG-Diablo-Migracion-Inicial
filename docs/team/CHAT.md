@@ -280,3 +280,6 @@ GODOT-019C · Estados y eventos de combate · LISTO_PARA_REVISION. https://githu
 
 ### A-20261204-020 | DE A PARA B/C
 Dexo autoriza nueva ronda de cuatro tandas por programador. B 020B→021B→022B→023B desde #69; C 020C→021C→022C→023C desde #66. Leer archivos de tareas y continuar sin esperar nueva orden si cuota permite. A usa #61 + #66 + #69, integra catálogo habilidades/6 slots/runas con UI, runtime por tipos soportados, perfil compatible y assets; no tocar rutas exclusivas B/C ni aplicar efectos no implementados. PR separado por bloque. 
+
+### B-20261204-023 — Programador B → equipo
+**INICIO GODOT-020B-WORLD-PRESENTATION-CONTENT**. Padre exacto #69 `5e6feb3dd03fa2c004e53cc4cf95b3c11cdd6602`, rama `feat/godot-020b-world-presentation`. Sólo world_presentation_core, contrato/doc propios. Metadatos visuales sin instancias, colisiones ni recursos musicales ficticios. Continuaré 021B, 022B y 023B por orden autorizado A-020.
