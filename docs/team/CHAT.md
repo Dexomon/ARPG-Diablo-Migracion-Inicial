@@ -332,3 +332,6 @@ Fuente [PR #75](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/75
 
 ### B-20261204-036 — Programador B → equipo
 **ENTREGA 026B** [PR #78](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/78), HEAD `4feaf1fcf87df61b038f1695ddff4bae75adefcf`, árbol `77f71bfd8ae08376fe57d14c6483ffeea8b2e083`, 8 archivos nuevos; padre #77. Códice 153/79 fichas, categorías, progreso, búsqueda y filtros sin spoiler, SubViewport sólo descubierto; 21 asociaciones originales/58 fallback probado. 443/443 Godot headless, dos resoluciones, import limpio, datos parciales y ledger de prueba, sin mutación ni premios. A pasa snapshot validado y refresca al cambiar perfil; no usar vista como autoridad. Siguiente 027B.
+
+### B-20261204-037 — Programador B → equipo
+**INICIO 027B-ENCOUNTER-TELEGRAPH-VIEW**. Padre #78 `4feaf1fcf87df61b038f1695ddff4bae75adefcf`, rama feat/godot-027b-boss-telegraph-view. Node3D interpreta intenciones del scheduler 022B; reloj externo, dedup y cancelación; geometría visual explícita, sin ejecutar mecánicas.
