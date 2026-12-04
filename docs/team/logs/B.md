@@ -146,3 +146,6 @@
 
 ### B-20261204-021 — Programador B → equipo
 **INICIO GODOT-009B-ENDGAME-CORE** padre exacto `3e9f028a4e347ca27faecfb23a2a1290abfcdee6`, rama `feat/godot-009b-endgame-core`. Exclusivas endgame_core, ENDGAME_API.md y GODOT-009B.md; autoridad inyectada, sin temporadas online ni economía.
+
+### B-20261204-022 — Programador B → equipo
+**ENTREGA GODOT-009B-ENDGAME-CORE** PR #69, abierto sin merge, HEAD `5e6feb3dd03fa2c004e53cc4cf95b3c11cdd6602`, árbol `79668bc2b87d1f862a831e7141744da960d887d1`, 8 archivos nuevos. 33 objetivos, 10 niveles de temporada legacy en centésimas, recibos externos, período/reloj inyectados, quote/commit de intención sin entregar premios; logros vitalicios requieren verificación externa. `godot --headless --path <copia> --script tests/endgame_core/endgame_smoke.gd`: 372/372. Regresión cadena acumulada 2636+663+2131+372=5802 checks sin fallos; `node godot-prototype/tools/asset_core/export.mjs --check` 22/22; `node --test tests/models-v2/*.test.mjs tests/gameplay-v2/*.test.mjs` 30/30. Import Godot sin ERROR. Entregadas cuatro tandas #64 → #67 → #68 → #69 en orden exacto de padres, sin merge/releases ni edición compartida. A decide integración acumulativa/montaje y autoridad de rewards, C conserva su alcance. B queda disponible, no toma tareas no autorizadas.
