@@ -186,3 +186,8 @@ Actualización #38: incorpora y prueba APIs publicadas #37 (Gemas); 15/15 puente
 - **Alcance:** adaptador de ataques, mitigación, críticos, APS, vida, habilidades, recompensas canónicas; cuatro dificultades básicas y expediciones, persistencia de personaje con recuperación, asignación Paragon y validación de conjunto de gemas.
 - **Pruebas:** 76/76 nuevas (28+24+15+9), regresiones de arena, botín, inventario, taller y paridad matemática 3971 casos. [Detalle](../godot-prototype/docs/GODOT-004B-005A.md).
 - **Próximos:** integrar Codex 002E sin cambiar APIs de #39; UI poderes/sets, nuevos arquetipos y mapas, seleccionar clases, actividades y tormento, guardado de misión/escena si se decide. Validación Windows y combate natural pendientes.
+
+## GODOT-002F — Resonancias integradas
+- Estado: implementado sobre #42; núcleo Codex 002E fijado. Panel C, seis recetas, fuentes conjuntas, guardados compatibles, condiciones guard/area y pruebas de transacciones.
+- Pruebas: 46/46 nuevas, regresiones anteriores, 4929 casos de núcleo y 163/163 JS. [Detalle](../godot-prototype/docs/GODOT-002F.md).
+- Paralelo Chat B: 006A generación de mazmorras pura y estado de run; contrato y archivos exclusivos en PARALLEL_API. Chat A integra después; no merge.

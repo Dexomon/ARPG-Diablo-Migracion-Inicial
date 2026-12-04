@@ -19,5 +19,5 @@ static func describe(piece: Dictionary, eligible: bool) -> String:
 		var amount := "+%.3f%%" % (value*100) if key in FRACTIONS else "+%.2f" % value
 		lines.append("%s: %s" % [NAMES.get(key, key), amount])
 	lines.append("Engarces naturales %d / máximo %d" % [piece.naturalSockets, piece.maxSockets])
-	lines.append("Vista previa · todavía no modifica el combate")
+	lines.append("Afijos originales · las mejoras se consultan en el taller")
 	return "\n".join(lines)

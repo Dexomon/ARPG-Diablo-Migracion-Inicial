@@ -15,6 +15,8 @@ const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
 const RewardIssuer = preload("res://scripts/integration/reward_issuer.gd")
 const EquipmentStats = preload("res://scripts/integration/equipment_stats.gd")
 const Workshop = preload("res://scripts/workshop/workshop_authority.gd")
+const CubePanel = preload("res://scripts/workshop/cube_panel.gd")
+var cube_panel
 const WorkshopPanel = preload("res://scripts/workshop/workshop_panel.gd")
 var workshop = Workshop.new()
 var workshop_panel
@@ -132,6 +134,8 @@ func _ready() -> void:
 		checkpoint_status = "Combate calibrado no disponible; entrenamiento."
 	player.calibrated = calibrated
 	player.combat_bridge = battle
+	player.combat_stats_provider = _combat_snapshot
+	player.resonance_context_changed.connect(_refresh_equipped_stats)
 	if calibrated and restored.is_empty():
 		_grant_starter_weapon()
 	inventory.changed.connect(_refresh_equipped_stats)
@@ -157,6 +161,13 @@ func _ready() -> void:
 		workshop_panel.inventory = inventory
 		add_child(workshop_panel)
 		hud.notice.text = "T: taller de entrenamiento"
+	if workshop.cube_ready():
+		cube_panel = CubePanel.new()
+		cube_panel.authority = workshop
+		cube_panel.inventory = inventory
+		cube_panel.progression = player.progression
+		cube_panel.stat_provider = func(): return player.stat_preview
+		add_child(cube_panel)
 	if calibrated:
 		paragon_panel = ParagonPanel.new()
 		paragon_panel.paragon = paragon
@@ -268,10 +279,17 @@ func _chest_payload() -> Dictionary:
 		return {}
 	return reward_issuer.issue("chest:arena_cache", "alijo", inventory.level if calibrated else 1, inventory.character_class, inventory.level,difficulty)
 
+# Live flags are derived from committed gameplay, not UI. Area is per cast.
+func _combat_snapshot(extra: Dictionary = {}) -> Dictionary:
+	if not workshop.ready(): return {}
+	var flags := extra.duplicate()
+	if workshop.cube_ready(): flags.guard = player.effects.remaining("guard") > 0
+	return workshop.preview(inventory.character_class,player.progression.snapshot(),flags,paragon.snapshot() if calibrated else {})
+
 func _refresh_equipped_stats() -> void:
 	var next: Dictionary = {}
 	if workshop.ready():
-		next = workshop.preview(inventory.character_class, player.progression.snapshot(),{},paragon.snapshot() if calibrated else {})
+		next = _combat_snapshot()
 	elif inventory.mode() == "loot2":
 		next = equipment_stats.evaluate(inventory.character_class, player.progression.snapshot(), inventory.equipment())
 	elif inventory.mode() == "demo":
@@ -287,6 +305,7 @@ func _refresh_equipped_stats() -> void:
 			push_error("Rejected combat stats")
 	else:
 		player.stat_preview = next
+	if cube_panel != null and cube_panel.panel.visible: cube_panel.update_budget()
 
 func _on_progression_changed(result: Dictionary) -> void:
 	inventory.level = result.state.level
@@ -341,17 +360,25 @@ func _process(delta: float) -> void:
 			get_tree().reload_current_scene()
 		return
 	if Input.is_action_just_pressed("inventory"):
+		if cube_panel != null: cube_panel.panel.hide()
 		if workshop_panel != null: workshop_panel.panel.hide()
 		if paragon_panel != null: paragon_panel.panel.hide()
 		player.inventory_open = inventory_panel.toggle()
 	elif workshop_panel != null and Input.is_action_just_pressed("workshop"):
+		if cube_panel != null: cube_panel.panel.hide()
 		inventory_panel.panel.hide()
 		if paragon_panel != null: paragon_panel.panel.hide()
 		player.inventory_open = workshop_panel.toggle()
 	elif paragon_panel != null and Input.is_action_just_pressed("paragon"):
+		if cube_panel != null: cube_panel.panel.hide()
 		inventory_panel.panel.hide()
 		if workshop_panel != null: workshop_panel.panel.hide()
 		player.inventory_open = paragon_panel.toggle()
+	elif cube_panel != null and Input.is_action_just_pressed("cube"):
+		inventory_panel.panel.hide()
+		if workshop_panel != null: workshop_panel.panel.hide()
+		if paragon_panel != null: paragon_panel.panel.hide()
+		player.inventory_open = cube_panel.toggle()
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)

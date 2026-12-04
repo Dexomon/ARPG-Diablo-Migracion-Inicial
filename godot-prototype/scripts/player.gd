@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal strike(count: int)
 signal changed
+signal resonance_context_changed
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Visual = preload("res://scripts/visual.gd")
@@ -15,6 +16,7 @@ const Stats = preload("res://scripts/progression/stats.gd")
 var progression = Progression.new()
 var stat_preview: Dictionary = {}
 var calibrated: bool = false
+var combat_stats_provider: Callable
 var combat_bridge
 var rng := RandomNumberGenerator.new()
 var _attack_hit_at: float = 0.65
@@ -118,6 +120,7 @@ func receive_hit(amount: int) -> bool:
 func _defeat() -> void:
 	active = false
 	effects.clear()
+	resonance_context_changed.emit()
 	velocity = Vector3.ZERO
 	visual.play("defeat", true)
 
@@ -132,9 +135,14 @@ func _execute_skill(skill: Dictionary, _cast_id: int) -> bool:
 	if skill.shape == "self":
 		if not effects.add_guard():
 			return false
+		resonance_context_changed.emit()
 		feedback.flash(Color("#79b4ef"), 0.9)
 	else:
-		var resolver := _hit_calibrated.bind(skill.id,stat_preview.effective.duplicate(true)) if calibrated else Callable()
+		var cast_stats: Dictionary = stat_preview.get("effective",{}).duplicate(true)
+		if calibrated and combat_stats_provider.is_valid():
+			var contextual: Dictionary = combat_stats_provider.call({"area":true})
+			if not contextual.is_empty(): cast_stats = contextual.effective
+		var resolver := _hit_calibrated.bind(skill.id,cast_stats) if calibrated else Callable()
 		strike.emit(Targeting.resolve(self, heading, get_tree().get_nodes_in_group("enemies"), skill,resolver))
 		feedback.flash(Color("#e6b96a"), skill.reach)
 		visual.play("attack", true)
@@ -150,7 +158,9 @@ func _physics_process(delta: float) -> void:
 	if not active:
 		return
 	abilities.tick(delta)
+	var was_guarded: bool = effects.remaining("guard") > 0
 	effects.tick(delta)
+	if was_guarded and effects.remaining("guard") <= 0: resonance_context_changed.emit()
 	skill_timer = maxf(0, skill_timer - delta)
 	cooldown = maxf(0, cooldown - delta)
 	hit_pause = maxf(0, hit_pause - delta)

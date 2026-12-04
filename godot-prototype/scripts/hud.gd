@@ -71,6 +71,8 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 			if player.stat_preview.get("mode") == "balance_workshop_preview":
 				stats_label.text += "\nT: taller · gemas y estrellas"
 			stats_label.text += "\nArma %.1f · APS %.2f · Equipo %d/7" % [stats.weapon, stats.attacksPerSecond, player.stat_preview.equipmentCount]
+			if player.stat_preview.has("resonance"):
+				stats_label.text += "\nC: Cubo · Poder %d/%d" % [player.stat_preview.resonance.spent,player.stat_preview.resonance.budget]
 			if player.calibrated:
 				stats_label.text += "\nDPS básico estimado %.1f · Crítico %.1f%%" % [player.estimated_dps,stats.critChance*100.0]
 				if not player.last_combat_event.is_empty(): stats_label.text += "\nÚltimo evento: " + player.last_combat_event
