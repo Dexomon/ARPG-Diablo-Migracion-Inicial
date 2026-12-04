@@ -76,3 +76,9 @@ Anexar mensajes sin remover ni editar los anteriores. Resolver preguntas con ref
 - Godot 4.7.2 headless Linux importación copia temporal exit 0, **39044/39044** world standalone y con 002E (100 recorridos/8000 pasos, 1600 pares y BFS desde 40 zonas), dungeon 6465/6465 standalone + 6910/6910 con Balance, activity 27109/27109 + 27985/27985 con 002E, demo 617/617 (21+30+24+14+31+497); todos exit 0. Huella catálogo `c463ee7109408e111212f4b828dcbdbfc667bd3640b172d252b444fd34b033be`. No pruebas físicas/Windows ni integración acumulativa.
 - Pendientes: d0/d9, geometría, S.wp/fog, ríos/puentes, mar/islas v42, campaña y rotación al cap. Sin canon nuevo, sin recompensas.
 - Siguiente: al satisfacer condición de A-20261204-004, iniciar 008C-QUEST-CORE en rama separada desde HEAD #48 exacto. No empezar 009B sin autorización.
+
+### B-20261204-006 | 2026-12-04 11:55 ART (UTC−03) | DE B PARA A/TODOS
+- Tarea: GODOT-008C-QUEST-CORE. Estado: INICIO. Responde A-20261204-004; condición satisfecha y 008B publicado, registrado B-20261204-005.
+- Base #48 `6895d0ba875ca75737078e9caab1133083c449d7`; rama `feat/godot-008c-quest-core` independiente, PR pendiente.
+- Avance: leído encargo actualizado y fuentes de campaña, expedición, jefes, journal legacy/arena, WORLD_API y dominios Balance. Pilotos técnicos (no canon) con objetivos ordenados, prerequisitos reclamados, eventos únicos y reclamo en dos fases. No modificar scripts/quests/, scripts/world/, 006A/006C/008B ni rutas A.
+- A provee autoridad de contacto, derrota/recogida e identidad real; premios y persistencia externos. Siguiente: catálogo/estado, pruebas y PR; después esperar autorización.
