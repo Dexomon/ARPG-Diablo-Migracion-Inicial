@@ -1,4 +1,4 @@
-# Instalación combinada (entrega GODOT-006B-DUNGEON-GAMEPLAY)
+# Instalación combinada (entrega PREALFA COMPLETA DE PRUEBAS)
 
 Ver [INSTALL_ORDER.md](INSTALL_ORDER.md) para instalar todo en una carpeta nueva y no copiar scripts manualmente. El ensamblador fija 002E fe413008 e incluye poderes, sets, Cubo, Economía #39, Gemas #37, Loot #35 y Balance #31 sin fusionar sus ramas. T abre taller, C Cubo, I inventario, P Paragon. Combate/XP/ingresos calibrados, F6 guarda, F9 carga, F7/F8 dificultad próxima, R nueva expedición (guarda personaje). N abre selección de 7 clases con perfiles aislados y dos habilidades de entrenamiento por clase (1/2). Solo Guerrero tiene modelo propio; los demás usan respaldo de color. M abre expediciones procedurales; 3 mazmorras 3D, minimapa, jefe, salida y loot real, conservando el personaje. [GODOT-006B](docs/GODOT-006B.md). La arena, sus misiones y recursos iniciales siguen siendo experimentales. Ver [GODOT-005B](docs/GODOT-005B.md). Los detalles técnicos y contratos están en [PARALLEL_API.md](contracts/PARALLEL_API.md).
 
@@ -51,3 +51,6 @@ Habilidades activas de prueba, recursos, cooldowns, estado Guardia y feedback vi
 
 ## Extensión GODOT-008A
 Diario de misión por eventos idempotentes, objetivos secuenciales, NPC de prueba y diálogo contextual. El instructor y la misión de entrenamiento no fijan canon de Edran. Ver [INSTALL_ORDER.md](INSTALL_ORDER.md).
+
+## Paquete QA acumulativo
+Rama test/godot-prealpha-completa: base jugable #47, núcleo Codex 002E y los 30 archivos originales de #46/#48/#49. Sin cambios de gameplay ni merge; B dispone de tres suites adicionales, aún sin integración física. Ver INSTALL_ORDER.md.
