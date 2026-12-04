@@ -42,3 +42,6 @@ Inventario, recogida, cofre, compatibilidad y probabilidades de Loot 2.0 (parida
 
 ## Extensión GODOT-003A
 Habilidades activas de prueba, recursos, cooldowns, estado Guardia y feedback visual; siete clases tienen fichas de ejemplo, dos habilidades del guerrero se conectan a la arena. Contratos de trabajo paralelo en [contracts/INTEGRATION.md](contracts/INTEGRATION.md), encargo Codex en [contracts/CODEX_NEXT.md](contracts/CODEX_NEXT.md). No conectado al Balance de #31. Instalación en [INSTALL_ORDER.md](INSTALL_ORDER.md).
+
+## Extensión GODOT-008A
+Diario de misión por eventos idempotentes, objetivos secuenciales, NPC de prueba y diálogo contextual. El instructor y la misión de entrenamiento no fijan canon de Edran. Ver [INSTALL_ORDER.md](INSTALL_ORDER.md).

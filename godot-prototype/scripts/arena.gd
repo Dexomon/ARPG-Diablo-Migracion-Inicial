@@ -12,6 +12,9 @@ const Pickup = preload("res://scripts/items/pickup.gd")
 const Chest = preload("res://scripts/items/chest.gd")
 const InventoryPanel = preload("res://scripts/items/inventory_panel.gd")
 
+const Journal = preload("res://scripts/quests/journal.gd")
+const TrainingNPC = preload("res://scripts/quests/npc.gd")
+var journal = Journal.new()
 var player
 var inventory = Inventory.new()
 var inventory_panel = InventoryPanel.new()
@@ -23,6 +26,7 @@ var camera: Camera3D
 
 func _ready() -> void:
 	Inputs.configure()
+	journal.start("arena_training")
 	_make_box(Vector3(0, -0.25, 0), Vector3(28, 0.5, 28), Color("#4b5349"))
 	for position in [Vector3(-14, 1, 0), Vector3(14, 1, 0)]:
 		_make_box(position, Vector3(0.5, 2, 28), Color("#4a4844"))
@@ -60,9 +64,14 @@ func _ready() -> void:
 	var chest = Chest.new()
 	chest.position = Vector3(-3, 0, 6)
 	add_child(chest)
+	var npc = TrainingNPC.new()
+	npc.journal = journal
+	npc.position = Vector3(4, 0, 8)
+	add_child(npc)
 	for p in [Vector3(-3, 0.1, -4), Vector3(0, 0.1, -6), Vector3(3, 0.1, -4)]:
 		_spawn(p, false)
 	hud.refresh(player, session, remaining)
+	hud.set_quest(journal.description("arena_training"))
 
 func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 	var body := StaticBody3D.new()
@@ -96,6 +105,7 @@ func _on_enemy_defeated(enemy) -> void:
 	if not session.award(enemy.get_instance_id(), enemy.boss):
 		return
 	remaining -= 1
+	journal.record("defeat:%d" % enemy.get_instance_id(), "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
 	var pickup = Pickup.new()
 	pickup.payload = Rewards.enemy_drop(enemy.get_instance_id(), enemy.boss)
 	pickup.position = enemy.global_position
@@ -132,3 +142,4 @@ func _process(delta: float) -> void:
 		_interact()
 	_update_camera(delta)
 	hud.refresh(player, session, remaining)
+	hud.set_quest(journal.description("arena_training"))

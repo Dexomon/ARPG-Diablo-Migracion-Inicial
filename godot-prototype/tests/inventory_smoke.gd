@@ -5,6 +5,7 @@ const Item = preload("res://scripts/items/item.gd")
 const Inventory = preload("res://scripts/items/inventory.gd")
 const Rewards = preload("res://scripts/items/rewards.gd")
 const Pickup = preload("res://scripts/items/pickup.gd")
+const Chest = preload("res://scripts/items/chest.gd")
 var checks := 0
 var failures := 0
 
@@ -50,7 +51,7 @@ func _run() -> void:
 	await physics_frame
 	var chest = null
 	for obj in get_nodes_in_group("interactables"):
-		if obj.has_method("available"):
+		if obj is Chest:
 			chest = obj
 	verify(chest != null, "chest spawned")
 	verify(not chest.interact(scene.inventory, Vector3(100, 0, 0)), "remote chest rejected")

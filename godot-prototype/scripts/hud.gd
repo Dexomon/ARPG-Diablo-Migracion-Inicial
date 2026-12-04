@@ -2,6 +2,7 @@ extends CanvasLayer
 
 var health_bar: ProgressBar
 var stamina_bar: ProgressBar
+var quest_label: Label
 var skill_bar: Label
 var status: Label
 var notice: Label
@@ -29,6 +30,8 @@ func _ready() -> void:
 	stack.add_child(status)
 	notice = Label.new()
 	stack.add_child(notice)
+	quest_label = Label.new()
+	stack.add_child(quest_label)
 	var controls := Label.new()
 	controls.text = "WASD mover · Shift correr · Espacio esquivar\nF / clic ataque · Q poción · R reiniciar\nE recoger/cofre · I inventario\n1 Barrido · 2 Guardia"
 	stack.add_child(controls)
@@ -43,3 +46,6 @@ func refresh(player, session, remaining: int) -> void:
 		notice.text = "Derrotado. Presioná R para volver a intentar."
 	elif remaining == 0:
 		notice.text = "Zona superada. Botín de prueba: %d objetos. R para repetir." % session.items.size()
+
+func set_quest(text: String) -> void:
+	quest_label.text = text

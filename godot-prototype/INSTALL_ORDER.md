@@ -45,3 +45,6 @@ Pruebas Godot 4.7.2 headless, sin recursos opcionales: 24/24 nuevas de habilidad
 ```sh
 godot --headless --path godot-prototype --fixed-fps 60 --script tests/abilities_smoke.gd
 ```
+
+## Extensión GODOT-008A (misiones)
+Copiar `scripts/quests/catalog.gd`, `journal.gd`, `dialogue.gd`, `npc.gd` antes del nuevo `arena.gd` y `hud.gd`. Copiar la versión nueva de `tests/inventory_smoke.gd` y `tests/quest_smoke.gd`. La rama feat/godot-008a-quest-training incluye los lotes anteriores de ChatGPT y es la recomendada para probar el gameplay. E interactúa con el instructor; vencer a tres esqueletos, al jefe y regresar completa la misión de entrenamiento. Misión no canónica y sin premio adicional. Sin guardado persistente. Pruebas headless: 14/14 misiones, 30/30 inventario, 24/24 habilidades, 21/21 arena; 497/497 rarezas del lote anterior (módulo sin cambios).

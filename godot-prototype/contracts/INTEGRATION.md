@@ -27,3 +27,6 @@ Solicitud futura para integrar daño: evento lógico {skill_id, source_id, targe
 
 ## Gates
 Por cada PR: ejecutar pruebas locales de su módulo, regresiones headless existentes y preservar JS. No depender de módulos aún no publicados; para integración futura usar Callable/fixture inyectado, no preloads de archivos inexistentes. Verificar contratos antes de conectar. Luego auditoría Antigravity (Orchestrator Opus 5.5/Neon 4 si disponible), revisión independiente ChatGPT y prueba manual en Windows con GPU. No afirmar aceptación visual o FPS sin medir. Reportar diferencias, no ocultar errores. Revisar ruta, base, commit, pruebas, archivos y riesgo de cada PR.
+
+## Frontera de misiones
+ChatGPT posee scripts/quests/. El diario recibe `record(event_id: String, kind: String, target: String) -> int`, con event_id único en la sesión y target ID estable. El evento de derrota se emite desde la autoridad de la arena después del recibo de recompensa; una animación no puede emitirlo nuevamente. Los NPC sólo producen intenciones de diálogo; no conceden economía. Al incorporar guardados debe persistirse progreso y recibos conjuntamente. Los no jugables y los IDs de misiones reales deben proceder del canon, no de la arena de ejercicio.
