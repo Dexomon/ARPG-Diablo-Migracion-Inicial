@@ -1,6 +1,7 @@
 extends CanvasLayer
 const Style = preload("res://scripts/ui/hud_theme.gd")
 const Catalog = preload("res://scripts/items/catalog.gd")
+const Filters=preload("res://scripts/stash_core/filter_rules.gd")
 const Symbols = preload("res://scripts/ui/item_symbols.gd")
 var _symbols = Symbols.new()
 const SLOTS := ["arma","casco","pecho","guantes","botas","anillo","amuleto"]
@@ -22,6 +23,9 @@ var _equip_button: Button
 var _remove_button: Button
 var _selected_kind := ""
 var _selected_key := ""
+var _filter:=Filters.default_filter()
+var _filter_rarity:OptionButton
+var _filter_slot:OptionButton
 
 func _stack(parent: Control, heading: String, width: float) -> VBoxContainer:
 	var stack := VBoxContainer.new()
@@ -49,6 +53,26 @@ func _ready() -> void:
 	_title = Style.label("INVENTARIO",24,Style.BRONZE)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(_title)
+	_filter_rarity=OptionButton.new()
+	_filter_rarity.add_item("Todas las rarezas")
+	for rarity in Filters.RARITIES.slice(1): _filter_rarity.add_item(rarity.capitalize()+" o superior")
+	_filter_rarity.item_selected.connect(func(index):
+		_filter.minRarity=Filters.RARITIES[index]
+		_selected_kind=""
+		_selected_key=""
+		refresh())
+	header.add_child(_filter_rarity)
+	_filter_slot=OptionButton.new()
+	_filter_slot.add_item("Todas las ranuras")
+	for slot in SLOT_NAMES: _filter_slot.add_item(slot)
+	_filter_slot.item_selected.connect(func(index):
+		_filter.slots=SLOTS.duplicate() if index==0 else [SLOTS[index-1]]
+		_selected_kind=""
+		_selected_key=""
+		refresh())
+	header.add_child(_filter_slot)
+	_filter_rarity.visible=inventory.mode()=="loot2"
+	_filter_slot.visible=inventory.mode()=="loot2"
 	var close := Button.new()
 	close.text = "Cerrar  [I / Esc]"
 	close.pressed.connect(func(): panel.hide())
@@ -158,7 +182,13 @@ func refresh() -> void:
 			child.queue_free()
 	var bag: Array = inventory.bag()
 	var equipment: Dictionary = inventory.equipment()
-	_title.text = "INVENTARIO   ·   %d / %d" % [bag.size(),inventory.capacity]
+	var total:int=bag.size()
+	if inventory.mode()=="loot2": bag=bag.filter(func(item): return Filters.matches(item,_filter))
+	_title.text = "INVENTARIO · %d/%d" % [total,inventory.capacity]
+	if bag.size()!=total: _title.text+=" · %d visibles"%bag.size()
+	if _selected_kind=="bag" and not bag.any(func(item):return item.id==_selected_key):
+		_selected_kind=""
+		_selected_key=""
 	for i in range(SLOTS.size()):
 		var slot: String = SLOTS[i]
 		var item: Dictionary = equipment.get(slot,{})

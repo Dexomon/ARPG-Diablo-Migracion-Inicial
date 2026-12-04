@@ -1,6 +1,12 @@
-# Distribución directa 013D
+# Distribución directa GODOT-024A
 
-No ensamblar ni copiar scripts. Usá GitHub Desktop Fetch/Pull en play/godot (cerrá Godot antes), reabrí project.godot y F5. K Grimorio, 1–6 habilidades; nivel, coste y recarga reales. [Detalle](docs/GODOT-013D.md).
+No ensamblar ni pegar scripts: cerrar Godot, Fetch/Pull en play/godot, abrir el mismo project.godot y F5. K Grimorio 108/140 habilidades y 534/700 runas ejecutables en piloto, I filtros rareza/ranura. Guardados v3 intactos. Ver docs/GODOT-024A.md. Los 4 JSONL oráculos sólo están en ensamblado QA fuente.
+
+---
+
+# GODOT-024A — habilidades avanzadas y filtro de mochila
+
+108 habilidades y 534 runas con ejecución piloto; 140/700 especificadas. K Grimorio, 1–6, I filtros visuales de rareza/ranura. No se venden ni destruyen objetos por filtrar. Guardados v3 intactos. Nuevos núcleos: propuesta Atlas, alijo, presets, ambientación/bestiario/jefes/exploración B. Núcleo no equivale a sistema jugable. Ver [entrega y pruebas](docs/GODOT-024A.md) y contratos. Actualizá desde play/godot; no pegar archivos a mano.
 
 ---
 

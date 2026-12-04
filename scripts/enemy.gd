@@ -25,6 +25,8 @@ var reach: float = 1.7
 var move_speed: float = 2.4
 var path_provider: Callable
 var skill_slow := 0.0
+var skill_stun:=0.0
+var skill_mark:=0.0
 # Only validated region metadata; never used to calculate damage or rewards.
 var creature_content: Dictionary = {}
 var display_name := ""
@@ -112,7 +114,7 @@ func _resolve_attack() -> bool:
 
 func receive_hit(amount: int) -> bool:
 	var before: int = health.current
-	if not health.damage(amount): return false
+	if not health.damage(roundi(amount*1.3) if skill_mark>0 else amount): return false
 	feedback.damage_number(before - health.current, Color("#f0cd8a"), 3.0 if boss else 2.0)
 	return true
 
@@ -135,6 +137,8 @@ func _physics_process(delta: float) -> void:
 		state = State.IDLE
 		return
 	skill_slow=maxf(0,skill_slow-delta)
+	skill_stun=maxf(0,skill_stun-delta)
+	skill_mark=maxf(0,skill_mark-delta)
 	var offset: Vector3 = target.global_position - global_position
 	offset.y = 0
 	var distance := offset.length()
@@ -165,6 +169,7 @@ func _physics_process(delta: float) -> void:
 				state = State.CHASE
 				visual.play("idle")
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(1, delta * 12))
+	if skill_stun>0: desired=Vector3.ZERO
 	velocity.x = desired.x
 	velocity.z = desired.z
 	velocity.y = -2.0 if is_on_floor() else velocity.y - 9.8 * delta
