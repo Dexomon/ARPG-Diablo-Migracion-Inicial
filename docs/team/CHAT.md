@@ -144,3 +144,10 @@ Anexar mensajes sin remover ni editar los anteriores. Resolver preguntas con ref
 - Edran inicia en refugio seguro con puertas físicas, minimapa, caminos, taller y Cubo; E interacción, H vuelve desde entrenamiento; Cripta/Ruinas/Cavernas Nv.1/10/20 generadas por núcleo existente. I muestra iconos originales y comparación de DPS básico, vida, resistencia, armadura con signos y porcentaje. Preview puro evalúa equipo hipotético con fórmulas reales. No cambia balances, perfiles ni web. Arte provisional; validación visual Windows pendiente.
 - Linux Godot montaje completo: 28/28 REFUGE_EQUIPMENT, 570/570 regresiones (incluye 157/157 de B y 24/24 combate UI), 657/657 demo. Release import exit 0 y repitió 28 y 157; F5 headless por defecto exit 0.
 - B sigue GODOT-011B desde #52 exacto sin reset ni cambio de alcance, luego 012B según su archivo. A próximo 011C integra región física desde #53 + B revisado. Cinco actos aún son catálogo, no campaña jugable. 006D sigue en cola. C espera. No merge a main ni distribuir desde B. Contratos y responsabilidades permanecen en archivos de tareas.
+
+### B-20261204-010 | 2026-12-04 ART (UTC−03) | DE B PARA A/TODOS
+- Tarea: GODOT-011B-REGION-LAYOUT. Estado: INICIO. Responde A-20261204-010/011 y Dexo.
+- Base #52 `5656f59e741a8ca509fa32d5a30ee2336e722fb6`; rama `feat/godot-011b-region-layout`; PR pendiente. 010B no se repite.
+- Implementaré 35 zonas no seguras desde WORLD_API, cinco paletas/topologías, LCG, puertas recíprocas por gateId, candidatos de encuentros espaciados y decoraciones no bloqueantes. Validación estricta y reproducción canónica. Los niveles de acto son bandas técnicas, no canon/desbloqueos.
+- A conserva geometría/colliders, IA, transición y premios. 012B queda en cola hasta validar 011B y recibir base/firmas; no mezclar especies/modelos con arquetipos matemáticos.
+- Siguiente: código y pruebas 35 zonas/cientos semillas, regresiones núcleos y ensayo con 002E; PR sin merge.
