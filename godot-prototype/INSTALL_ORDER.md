@@ -1,3 +1,9 @@
+# Actualización GODOT-010A — interfaz y combate
+
+En esta entrega **I/T/P/C/N/M** pausan la simulación real mientras el menú está abierto; Escape cierra. F1 muestra detalles del personaje y controles de guardado. Los ataques ya no se cancelan al recibir daño no letal; los números sobre actores indican HP aplicado (Fallo si no hay impacto). Inventario de casillas y equipo separados. [Informe de cambios y pruebas](docs/GODOT-010A.md). Los menús secundarios serán actualizados por B; los párrafos previos sobre ausencia de pausa quedan históricos.
+
+---
+
 # Instalación de Edran en una sola carpeta — PREALFA COMPLETA DE PRUEBAS (#47 + #49)
 
 **Recomendado para Dexo:** no pegues GDScript archivo por archivo en el editor. Descargá la rama completa y usá el ensamblador nuevo: copia gameplay + Balance + Loot reales + Gemas + Economía + modelos originales a una carpeta NUEVA, con todas las rutas `res://` intactas. No modifica tu proyecto personal, ni fusiona ramas de GitHub.

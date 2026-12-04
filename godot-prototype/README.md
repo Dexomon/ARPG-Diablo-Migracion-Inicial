@@ -1,3 +1,9 @@
+# Actualización GODOT-010A — interfaz y combate
+
+En esta entrega **I/T/P/C/N/M** pausan la simulación real mientras el menú está abierto; Escape cierra. F1 muestra detalles del personaje y controles de guardado. Los ataques ya no se cancelan al recibir daño no letal; los números sobre actores indican HP aplicado (Fallo si no hay impacto). Inventario de casillas y equipo separados. [Informe de cambios y pruebas](docs/GODOT-010A.md). Los menús secundarios serán actualizados por B; los párrafos previos sobre ausencia de pausa quedan históricos.
+
+---
+
 # Instalación combinada (entrega PREALFA COMPLETA DE PRUEBAS)
 
 Ver [INSTALL_ORDER.md](INSTALL_ORDER.md) para instalar todo en una carpeta nueva y no copiar scripts manualmente. El ensamblador fija 002E fe413008 e incluye poderes, sets, Cubo, Economía #39, Gemas #37, Loot #35 y Balance #31 sin fusionar sus ramas. T abre taller, C Cubo, I inventario, P Paragon. Combate/XP/ingresos calibrados, F6 guarda, F9 carga, F7/F8 dificultad próxima, R nueva expedición (guarda personaje). N abre selección de 7 clases con perfiles aislados y dos habilidades de entrenamiento por clase (1/2). Solo Guerrero tiene modelo propio; los demás usan respaldo de color. M abre expediciones procedurales; 3 mazmorras 3D, minimapa, jefe, salida y loot real, conservando el personaje. [GODOT-006B](docs/GODOT-006B.md). La arena, sus misiones y recursos iniciales siguen siendo experimentales. Ver [GODOT-005B](docs/GODOT-005B.md). Los detalles técnicos y contratos están en [PARALLEL_API.md](contracts/PARALLEL_API.md).
