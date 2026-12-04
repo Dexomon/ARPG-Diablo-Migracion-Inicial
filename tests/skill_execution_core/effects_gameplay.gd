@@ -79,7 +79,7 @@ func _run()->void:
 	a.assign(0,"arcanista/6",a.snapshot().revision)
 	player.abilities.resource=100
 	player.skill_timer=0
-	ck(not r.cast(0) and player.abilities.resource==100,"unsupported orbit no payment")
+	ck(r.cast(0) and r._orbitals.size()==1 and player.abilities.resource<100,"orbital adapter now available")
 	root.remove_child(scene)
 	scene.queue_free()
 	await process_frame

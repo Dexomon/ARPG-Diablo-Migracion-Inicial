@@ -22,6 +22,17 @@ var _dots:Dictionary={}
 const MAX_JOBS:=256
 const MAX_ZONES:=32
 const MAX_ALLIES:=24
+const MAX_SPECIAL_ACTORS:=256
+const MAX_MOVING_EFFECTS:=12
+var _orbitals:Array[Dictionary]=[]
+var _boomerangs:Array[Dictionary]=[]
+var _marks:Dictionary={}
+var _infections:Dictionary={}
+var _beacons:Dictionary={}
+var _ultimate:Dictionary={}
+var _channel:Dictionary={}
+var _charges:Dictionary={}
+var _charge_recharge:Dictionary={}
 
 static func supported(skill:Dictionary,rune:Dictionary={}) -> bool:
 	return Specs.supports(skill,rune)
@@ -34,8 +45,22 @@ func inspection(slot: int) -> Dictionary:
 	var state: Dictionary=loadout.snapshot()
 	var id: String=state.slots[slot]
 	var stats: Dictionary=player.stat_preview.get("effective",{})
-	var q: Dictionary=loadout.quote(slot,{"resource":player.abilities.resource,"cooldownRemaining":_cooldowns.get(id,0.0),"costReduction":stats.get("resourceCost",0.0),"cooldownReduction":stats.get("cooldown",0.0)})
-	q["remaining"]=_cooldowns.get(id,0.0)
+	var remaining:float=_cooldowns.get(id,0.0)
+	if _charge_recharge.has(id) and (slot>=2 or _charges.get(id,2)==0):
+		remaining=maxf(remaining,_charge_recharge[id].left)
+	var q: Dictionary=loadout.quote(slot,{"resource":player.abilities.resource,"cooldownRemaining":remaining,"costReduction":stats.get("resourceCost",0.0),"cooldownReduction":stats.get("cooldown",0.0)})
+	q["remaining"]=remaining
+	q["charges"]=_charges.get(id,2) if slot<2 else -1
+	q["rechargeRemaining"]=_charge_recharge.get(id,{}).get("left",0.0)
+	var beacon:Dictionary=_beacons.get(id,{})
+	if not beacon.is_empty() and beacon.expires>_clock and beacon.rune==q.runeIndex and q.reason in ["cooldown","resource","ok"]:
+		q.allowed=true
+		q.reason="return"
+		q.cost=0
+		q["beaconRemaining"]=beacon.expires-_clock
+	if not _channel.is_empty() and _channel.id==id:
+		q.allowed=false
+		q.reason="channel"
 	if not supported(q.effectSpec.get("skill",{}),q.effectSpec.get("rune",{})):
 		q.allowed=false
 		if q.reason!="locked": q.reason="pending"
@@ -45,17 +70,66 @@ func cast(slot: int) -> bool:
 	if slot<0 or slot>=6 or not player.active or player.inventory_open or player.attack_timer>0 or player.dodge_timer>0 or player.skill_timer>0: return false
 	var q:=inspection(slot)
 	if not q.allowed: return false
+	if q.reason=="return":
+		if not _return_beacon(q.skillId):
+			player.last_combat_event="Retorno bloqueado"
+			return false
+		player.skill_timer=.35
+		player.visual.play("attack",true,.35)
+		return true
 	var plan:=Specs.compose(q.skillId,q.runeIndex)
-	var p:Dictionary=plan.legacyParams
-	# Reserve worst-case scheduled/actor/flight capacity before payment.
-	if _jobs.size()>MAX_JOBS-48 or _zones.size()>MAX_ZONES-4 or _allies.size()>MAX_ALLIES-4 or _flights.size()>MAX_FLIGHTS-16: return false
+	if not _has_capacity(): return false
 	if plan.kind=="heal" and plan.fx.is_empty() and plan.behavior.is_empty() and player.health.current==player.health.maximum: return false
+	stop_channel()
 	player.abilities.resource-=q.cost
 	_cooldowns[q.skillId]=q.cooldownSeconds
+	# Sequential recovery is tied to skill ID, not whichever slot currently holds it.
+	if slot<2:
+		var available:int=_charges.get(q.skillId,2)
+		_charges[q.skillId]=available-1
+		if not _charge_recharge.has(q.skillId): _charge_recharge[q.skillId]={"left":q.cooldownSeconds,"duration":q.cooldownSeconds}
+		_cooldowns[q.skillId]=minf(.35,q.cooldownSeconds) if available>1 else _charge_recharge[q.skillId].left
 	player.skill_timer=.35
 	_execute(plan)
+	if plan.legacyParams.get("ch",0) and Input.is_action_pressed("skill_%d"%(slot+1)):
+		_channel={"slot":slot,"id":q.skillId,"rune":q.runeIndex,"plan":plan,"cost":q.cost/3.0,"cooldown":q.cooldownSeconds,"next":_clock+.3}
 	player.visual.play("attack",true,.35)
 	return true
+
+func _has_capacity()->bool:
+	return _jobs.size()<=MAX_JOBS-90 and _zones.size()<=MAX_ZONES-4 and _allies.size()<=MAX_ALLIES-4 and _flights.size()<=MAX_FLIGHTS-20 and _orbitals.size()<MAX_MOVING_EFFECTS and _boomerangs.size()<MAX_MOVING_EFFECTS
+
+func stop_channel()->void:
+	if _channel.is_empty(): return
+	_cooldowns[_channel.id]=maxf(float(_cooldowns.get(_channel.id,0)),float(_channel.cooldown))
+	_channel.clear()
+
+func channeling()->bool: return not _channel.is_empty()
+
+func _tick_channel()->void:
+	if _channel.is_empty(): return
+	var action:="skill_%d"%(_channel.slot+1)
+	var state:Dictionary=loadout.snapshot()
+	if not Input.is_action_pressed(action) or player.inventory_open or not player.active or player.dodge_timer>0 or Input.is_action_just_pressed("dodge") or state.slots[_channel.slot]!=_channel.id or state.runes.get(_channel.id,-1)!=_channel.rune:
+		stop_channel()
+		return
+	while not _channel.is_empty() and _channel.next<=_clock:
+		if player.abilities.resource<_channel.cost or not _has_capacity():
+			stop_channel()
+			break
+		player.abilities.resource-=_channel.cost
+		var plan:Dictionary=_channel.plan
+		var p:Dictionary=plan.legacyParams
+		var c:=_context(plan.kind)
+		# A continuing whirlwind is one pulse; no stacked full-duration zones.
+		if plan.kind=="zone": _burst(player.global_position,p.r/PIXELS_PER_METER,p.m,c.stats,str(plan.element),bool(p.get("slow",0)))
+		else: _fan(c.origin,c.aim,int(p.get("k",1)),.18,p.m,plan.operations[0].params.legacyDistance/PIXELS_PER_METER,bool(p.get("pierce",0)),c.stats)
+		if not plan.element.is_empty() and plan.kind!="zone":
+			for mob in _targets(c.target,110.0/PIXELS_PER_METER): _element(mob,plan.element,c.stats)
+		_channel.next+=.3
+		player.skill_timer=maxf(player.skill_timer,.31)
+		player.visual.play("attack",true,.31)
+
 
 func _context(kind:String)->Dictionary:
 	var origin:Vector3=player.global_position
@@ -75,12 +149,14 @@ func _execute(plan:Dictionary,echo:bool=false)->void:
 	var p:Dictionary=plan.legacyParams
 	var c:=_context(plan.kind)
 	var coeff:float=p.get("m",0.0)
-	var radius:float=p.get("r",0.0)/PIXELS_PER_METER
+	var radius:float=plan.operations[0].params.get("legacyDistance",p.get("r",0.0))/PIXELS_PER_METER
 	var origin:Vector3=c.origin
-	if plan.skill.type=="buff":
+	if plan.skill.type=="buff" and not p.has("mx"):
 		buff_time=maxf(buff_time,float(p.get("dur",0)))
 	if p.has("mx"):
-		_special(plan.kind,c,c.power*plan.powerScale,p)
+		if plan.kind=="recall":
+			_set_beacon(plan,c,c.power*plan.powerScale)
+		else: _special(plan.kind,c,c.power*plan.powerScale,p)
 	else:
 		match plan.kind:
 			"aoe":
@@ -91,8 +167,16 @@ func _execute(plan:Dictionary,echo:bool=false)->void:
 				inv_time=maxf(inv_time,float(p.get("inv",0)))
 				if coeff>0: _burst(player.global_position,radius,coeff,c.stats)
 			"proj","fan":
-				_fan(origin,c.aim,int(p.get("k",1)),.18,coeff,radius if plan.kind=="proj" else 0.0,bool(p.get("pierce",0)),c.stats)
-			"heal": _heal(p.pct)
+				_fan(origin,c.aim,int(p.get("k",1)),.18,coeff,radius,bool(p.get("pierce",0)),c.stats)
+			"heal":
+				var info:Dictionary=plan.operations[0].params
+				if info.get("adaptation","")=="heal_over_time_same_total":
+					var total:int=maxi(1,roundi(player.health.maximum*p.pct))
+					var ticks:int=info.ticks
+					for i in ticks:
+						var amount:int=floori(float(total)*(i+1)/ticks)-floori(float(total)*i/ticks)
+						_schedule(float(info.durationMs)*(i+1)/(1000*ticks),"heal_tick",{"amount":amount})
+				else: _heal(p.pct)
 			"shield": _set_shield(.3,p.dur)
 			"zone": _zone(c.target if p.get("at",0) else origin,radius,coeff,p.dur,.4,bool(p.get("follow",0)),c.stats,"",bool(p.get("slow",0)))
 	for f in plan.fx: _effect(f,c,c.power)
@@ -103,9 +187,19 @@ func _execute(plan:Dictionary,echo:bool=false)->void:
 			for mob in _targets(c.target,110.0/PIXELS_PER_METER): _element(mob,plan.element,c.stats)
 
 func damage_multiplier()->float:
-	return 1.4 if buff_time>0 else 1.0
+	return (1.4 if buff_time>0 else 1.0)*(1.0+float(_ultimate.get("damage",0)))
 func attack_speed_multiplier()->float:
-	return 1.3 if buff_time>0 else 1.0
+	return (1.3 if buff_time>0 else 1.0)*(1.0+float(_ultimate.get("speed",0)))
+func movement_multiplier()->float: return 1.0+float(_ultimate.get("move",0))
+func defense_multiplier()->float: return 1.0-float(_ultimate.get("reduction",0))
+func crit_bonus()->float: return float(_ultimate.get("crit",0))
+func _ult_buff(duration:float,damage:float=0,speed:float=0,crit:float=0,move:float=0,reduction:float=0)->void:
+	_ultimate={"left":duration,"damage":damage,"speed":speed,"crit":crit,"move":move,"reduction":reduction}
+func _effective_stats(stats:Dictionary)->Dictionary:
+	if crit_bonus()<=0: return stats
+	var result:=stats.duplicate(true)
+	result.critExtra=minf(2.0,float(result.get("critExtra",0))+crit_bonus())
+	return result
 func _heal(fraction:float)->void:
 	player.health.heal(maxi(1,roundi(player.health.maximum*fraction)))
 func _set_shield(fraction:float,duration:float)->void:
@@ -121,13 +215,13 @@ func _targets(center:Vector3,radius:float)->Array:
 		if offset.length()<=radius and _clear_area_path(center,mob.global_position): result.append(mob)
 	result.sort_custom(func(a,b): return a.global_position.distance_squared_to(center)<b.global_position.distance_squared_to(center))
 	return result
-func _burst(center:Vector3,radius:float,coeff:float,stats:Dictionary,element:String="",slow:bool=false)->void:
+func _burst(center:Vector3,radius:float,coeff:float,stats:Dictionary,element:String="",slow:bool=false,report:bool=true)->void:
 	var count:=0
 	for mob in _targets(center,radius):
 		if _hit(mob,coeff,stats,element):
 			count+=1
 			if slow: mob.skill_slow=maxf(mob.skill_slow,2.5)
-	player._report_strike(count)
+	if report: player._report_strike(count)
 	_flash(center,radius)
 func _fan(origin:Vector3,aim:Vector3,count:int,step:float,coeff:float,radius:float,pierce:bool,stats:Dictionary)->void:
 	for i in count:
@@ -209,6 +303,41 @@ func _special(kind:String,c:Dictionary,power:float,p:Dictionary)->void:
 			if is_instance_valid(mob): _element(mob,element,s)
 		return
 	match kind:
+		"orbit": _add_orbit(origin,int(p.get("o3",3)),.6*power,s,element)
+		"mark":
+			var mob=_nearest(origin,10)
+			if is_instance_valid(mob): _add_mark(mob,6*power,s,element)
+		"boomer":
+			if _boomerangs.size()<MAX_MOVING_EFFECTS:
+				_boomerangs.append({"mesh":_marker(origin,.16,Color("#f6dca1"),false),"center":origin,"aim":c.aim,"elapsed":0.0,"out":{},"back":{},"coeff":2*power,"stats":s,"element":element})
+		"charge":
+			for i in 8: _schedule((i+1)*.04,"charge_step",{"aim":c.aim,"power":power,"stats":s})
+		"contagio":
+			for mob in _targets(origin,160.0/PIXELS_PER_METER): _infect(mob,s)
+		"ult_titan":
+			_ult_buff(10,1,.5)
+			_special("pulse",c,power*2.5,{})
+		"ult_deadly":
+			_ult_buff(8,.2,0,.4)
+			for i in 30: _schedule(i*.1,"deadly",{"power":power,"stats":s})
+		"ult_cata":
+			for i in 5: _schedule(i*.6,"cataclysm",{"power":power,"stats":s})
+			_special("frostnova",c,power*2,{})
+		"ult_holy":
+			_heal(.4)
+			_set_shield(.5,10)
+			_ult_buff(10,.5,0,0,0,.15)
+			_special("pulse",c,power*2,{})
+		"ult_shadow":
+			_ult_buff(10,0,.5,0,.4)
+			for i in 40: _schedule(i*.25,"burst",{"radius":75.0/PIXELS_PER_METER,"coeff":.8*power,"stats":s,"element":element})
+		"ult_plague":
+			_burst(origin,320.0/PIXELS_PER_METER,6*power,s,"poison")
+			_heal(.25)
+			_effect("summon",c,power*.5)
+		"ult_thousand":
+			_ult_buff(12,.5,1)
+			_special("blades",c,power*2.5,{})
 		"turret": _ally(origin,.9*power,12,260.0/PIXELS_PER_METER,.7,true,s)
 		"beam":
 			for mob in _targets(origin,320.0/PIXELS_PER_METER+1):
@@ -251,8 +380,23 @@ func _special(kind:String,c:Dictionary,power:float,p:Dictionary)->void:
 func _job(job:Dictionary)->void:
 	var d:Dictionary=job.data
 	match job.kind:
+		"heal_tick": player.health.heal(d.amount)
+		"charge_step":
+			player.move_and_collide(d.aim*24.0/PIXELS_PER_METER)
+			for mob in _targets(player.global_position,40.0/PIXELS_PER_METER):
+				_hit(mob,1.1*d.power,d.stats)
+				_move_mob(mob,d.aim*14.0/PIXELS_PER_METER)
+		"deadly","cataclysm":
+			var mob=_nearest(player.global_position,10)
+			var center:Vector3=mob.global_position if is_instance_valid(mob) else player.global_position
+			var scatter:float=150.0 if job.kind=="deadly" else 110.0
+			center+=Vector3(player.rng.randf_range(-scatter,scatter),0,player.rng.randf_range(-scatter,scatter))/PIXELS_PER_METER
+			if job.kind=="deadly": _burst(center,46.0/PIXELS_PER_METER,1.2*d.power,d.stats,"",false,false)
+			else:
+				_flash(center,70.0/PIXELS_PER_METER)
+				_schedule(1,"burst",{"center":center,"radius":70.0/PIXELS_PER_METER,"coeff":3.6*d.power,"stats":d.stats,"element":"fire"})
 		"echo": _execute(d.plan,true)
-		"burst": _burst(d.get("center",player.global_position),d.radius,d.coeff,d.stats,d.element)
+		"burst": _burst(d.get("center",player.global_position),d.radius,d.coeff,d.stats,d.element,false,false)
 		"projectile":
 			if _flights.size()<MAX_FLIGHTS: _launch(player.global_position,d.aim,d.coeff,0,false,d.stats)
 		"move": player.move_and_collide(d.delta)
@@ -321,6 +465,11 @@ func _ally(center:Vector3,coeff:float,duration:float,radius:float,interval:float
 func _tick_effects(delta:float)->void:
 	_clock+=delta
 	buff_time=maxf(0,buff_time-delta)
+	if not _ultimate.is_empty():
+		_ultimate.left-=delta
+		if _ultimate.left<=0: _ultimate.clear()
+	_tick_advanced(delta)
+	_tick_channel()
 	var due:Array[Dictionary]=[]
 	var pending:Array[Dictionary]=[]
 	for job in _jobs:
@@ -381,11 +530,12 @@ func _nearest(center: Vector3,max_range: float):
 	return found
 
 func _hit(mob,coefficient: float,stats: Dictionary,element:String="") -> bool:
-	var q: Dictionary=player.combat_bridge.outgoing_coefficient(stats,coefficient*damage_multiplier(),float(player.rng.randi())/4294967296.0)
+	var q: Dictionary=player.combat_bridge.outgoing_coefficient(_effective_stats(stats),coefficient*damage_multiplier(),float(player.rng.randi())/4294967296.0)
 	if q.is_empty(): return false
+	var before:int=mob.health.current
 	var ok: bool=mob.receive_hit(q.damage)
 	if ok:
-		player.last_combat_event="Crítico · %d"%q.damage if q.critical else "Habilidad · %d"%q.damage
+		player.last_combat_event="Crítico · %d"%(before-mob.health.current) if q.critical else "Habilidad · %d"%(before-mob.health.current)
 		if not element.is_empty(): _element(mob,element,stats)
 	return ok
 func _area(center: Vector3, radius: float, coeff: float,stats: Dictionary,slow: bool) -> int:
@@ -426,7 +576,23 @@ func _launch(origin:Vector3,direction:Vector3,coeff:float,radius:float,pierce:bo
 	mesh.global_position=origin+Vector3(0,.6,0)
 	_flights.append({"mesh":mesh,"direction":direction,"coeff":coeff,"radius":radius,"pierce":pierce,"stats":stats,"life":1.2,"excluded":Array([],TYPE_RID,"",null)})
 func tick(delta:float) -> void:
-	if not is_finite(delta) or delta<0: return
+	if not is_finite(delta) or delta<0 or not player.active or player.inventory_open or get_tree().paused: return
+	# Process deadlines in chronological order even when a frame is unusually long.
+	# Bound pathological externally supplied deltas; normal physics frames are <.1 s.
+	var left:=minf(delta,30.0)
+	while left>0.000001 and player.active:
+		var step:=minf(left,.1)
+		_tick_slice(step)
+		left-=step
+
+func _tick_slice(delta:float)->void:
+	for id in _charge_recharge.keys():
+		var recharge:Dictionary=_charge_recharge[id]
+		recharge.left-=delta
+		while recharge.left<=0 and _charges[id]<2:
+			_charges[id]+=1
+			recharge.left+=recharge.duration
+		if _charges[id]>=2: _charge_recharge.erase(id)
 	_tick_effects(delta)
 	for key in _cooldowns.keys():
 		_cooldowns[key]=maxf(0,_cooldowns[key]-delta)
@@ -465,6 +631,11 @@ func absorb(amount:int)->int:
 	shield-=absorbed
 	return amount-absorbed
 func clear_flights() -> void:
+	stop_channel()
+	_clear_advanced()
+	shield=0
+	shield_time=0
+	inv_time=0
 	_jobs.clear()
 	_dots.clear()
 	for z in _zones:
@@ -480,6 +651,146 @@ func clear_flights() -> void:
 func reset() -> void:
 	clear_flights()
 	_cooldowns.clear()
+	_charges.clear()
+	_charge_recharge.clear()
 	shield=0
 	shield_time=0
 	inv_time=0
+
+# Special effects exist only in the current expedition. Actors are weak references:
+# a removed scene can never be resurrected by a pending damage operation.
+func _add_orbit(origin:Vector3,count:int,coeff:float,stats:Dictionary,element:String)->void:
+	if _orbitals.size()>=MAX_MOVING_EFFECTS: return
+	var meshes:Array[MeshInstance3D]=[]
+	for i in clampi(count,1,8): meshes.append(_marker(origin,.18,Color("#efbd76"),false))
+	_orbitals.append({"meshes":meshes,"age":0.0,"coeff":coeff,"stats":stats,"element":element,"hits":{}})
+
+func _add_mark(mob,coeff:float,stats:Dictionary,element:String)->void:
+	var key:int=mob.get_instance_id()
+	if not _marks.has(key) and _marks.size()>=MAX_SPECIAL_ACTORS: return
+	if _marks.has(key): _marks[key].mesh.queue_free()
+	_marks[key]={"actor":weakref(mob),"mesh":_marker(mob.global_position,.36,Color("#db77a5"),false),"expires":_clock+3.0,"coeff":coeff,"stats":stats,"element":element}
+
+func _infect(mob,stats:Dictionary)->void:
+	var key:int=mob.get_instance_id()
+	if _infections.has(key) or _infections.size()>=MAX_SPECIAL_ACTORS: return
+	_infections[key]={"actor":weakref(mob),"mesh":_marker(mob.global_position,.22,Color("#8fb96b"),false),"stats":stats}
+
+func _set_beacon(plan:Dictionary,c:Dictionary,power:float)->void:
+	if _beacons.has(plan.id): _beacons[plan.id].mesh.queue_free()
+	_beacons[plan.id]={"point":c.origin,"mesh":_marker(c.origin,.55,Color(0.58,.36,.9,.6)),"expires":_clock+8,"power":power,"stats":c.stats,"rune":int(plan.rune.get("index",-1))}
+
+func _return_beacon(id:String)->bool:
+	var b:Dictionary=_beacons.get(id,{})
+	if b.is_empty() or b.expires<=_clock: return false
+	var origin:Vector3=player.global_position
+	var delta:Vector3=b.point-origin
+	# Test the actor's collision volume, not just a ray. No crossing a wall.
+	if not _clear_area_path(origin,b.point) or player.test_move(player.global_transform,delta): return false
+	_beacons.erase(id)
+	b.mesh.queue_free()
+	player.move_and_collide(delta)
+	_burst(origin,70.0/PIXELS_PER_METER,2*b.power,b.stats)
+	_burst(player.global_position,70.0/PIXELS_PER_METER,2*b.power,b.stats)
+	return true
+
+func _tick_advanced(delta:float)->void:
+	for key in _beacons.keys():
+		if _beacons[key].expires<=_clock:
+			_beacons[key].mesh.queue_free()
+			_beacons.erase(key)
+	for key in _marks.keys():
+		var m:Dictionary=_marks[key]
+		var mob=m.actor.get_ref()
+		if not is_instance_valid(mob):
+			m.mesh.queue_free()
+			_marks.erase(key)
+			continue
+		m.mesh.global_position=mob.global_position+Vector3(0,1.9,0)
+		if not mob.health.alive() or _clock>=m.expires:
+			# Erase before damage; a detonation cannot trigger itself twice.
+			_marks.erase(key)
+			m.mesh.queue_free()
+			_burst(mob.global_position,90.0/PIXELS_PER_METER,m.coeff,m.stats,m.element)
+	for key in _infections.keys():
+		var infection:Dictionary=_infections[key]
+		var mob=infection.actor.get_ref()
+		if not is_instance_valid(mob):
+			infection.mesh.queue_free()
+			_infections.erase(key)
+			continue
+		infection.mesh.global_position=mob.global_position+Vector3(0,1.45,0)
+		if not mob.health.alive():
+			_infections.erase(key)
+			infection.mesh.queue_free()
+			for other in _targets(mob.global_position,150.0/PIXELS_PER_METER):
+				if not _infections.has(other.get_instance_id()):
+					_infect(other,infection.stats)
+					_element(other,"poison",infection.stats)
+	# Substep moving effects to avoid skipping contact on a long simulation frame.
+	for index in range(_orbitals.size()-1,-1,-1):
+		var orbit:Dictionary=_orbitals[index]
+		var remaining:float=minf(delta,6.0-orbit.age)
+		while remaining>0.00001:
+			var step:=minf(.05,remaining)
+			orbit.age+=step
+			remaining-=step
+			for i in orbit.meshes.size():
+				var angle:float=orbit.age*4+float(i)*TAU/orbit.meshes.size()
+				var point:Vector3=player.global_position+Vector3(cos(angle),0,sin(angle))*55.0/PIXELS_PER_METER
+				orbit.meshes[i].global_position=point+Vector3(0,.65,0)
+				if not _clear_area_path(player.global_position,point): continue
+				for mob in _targets(point,.85):
+					var id:int=mob.get_instance_id()
+					if float(orbit.hits.get(id,-1))<=orbit.age:
+						orbit.hits[id]=orbit.age+.45
+						_hit(mob,orbit.coeff,orbit.stats,orbit.element)
+		if orbit.age>=5.99999:
+			for mesh in orbit.meshes: mesh.queue_free()
+			_orbitals.remove_at(index)
+	for index in range(_boomerangs.size()-1,-1,-1):
+		var b:Dictionary=_boomerangs[index]
+		var remaining:float=minf(delta,.9-b.elapsed)
+		var blocked:=false
+		while remaining>0.00001:
+			var returning:bool=b.elapsed>=.39999
+			var step:=minf(.025,remaining)
+			if not returning: step=minf(step,.4-b.elapsed)
+			var aim:Vector3=b.aim if not returning else (player.global_position-b.center)
+			aim.y=0
+			var travel:float=340.0/PIXELS_PER_METER*step
+			if returning: travel=minf(travel,aim.length())
+			var point:Vector3=b.center+aim.normalized()*travel
+			if not _clear_area_path(b.center,point):
+				blocked=true
+				break
+			b.center=point
+			b.elapsed+=step
+			remaining-=step
+			var hits:Dictionary=b.back if returning else b.out
+			for mob in _targets(point,.85):
+				var id:int=mob.get_instance_id()
+				if not hits.has(id):
+					hits[id]=true
+					_hit(mob,b.coeff,b.stats,b.element)
+			b.mesh.global_position=point+Vector3(0,.65,0)
+			if returning and travel<.001:
+				blocked=true
+				break
+		if blocked or b.elapsed>=.89999:
+			b.mesh.queue_free()
+			_boomerangs.remove_at(index)
+
+func _clear_advanced()->void:
+	for orbit in _orbitals:
+		for mesh in orbit.meshes:
+			if is_instance_valid(mesh): mesh.queue_free()
+	for b in _boomerangs:
+		if is_instance_valid(b.mesh): b.mesh.queue_free()
+	for ledger in [_marks,_infections,_beacons]:
+		for record in ledger.values():
+			if is_instance_valid(record.mesh): record.mesh.queue_free()
+		ledger.clear()
+	_orbitals.clear()
+	_boomerangs.clear()
+	_ultimate.clear()

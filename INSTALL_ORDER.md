@@ -1,6 +1,12 @@
-# Distribución directa GODOT-024A
+# Distribución directa GODOT-025A
 
-No ensamblar ni pegar scripts: cerrar Godot, Fetch/Pull en play/godot, abrir el mismo project.godot y F5. K Grimorio 108/140 habilidades y 534/700 runas ejecutables en piloto, I filtros rareza/ranura. Guardados v3 intactos. Ver docs/GODOT-024A.md. Los 4 JSONL oráculos sólo están en ensamblado QA fuente.
+Cerrá Godot y usá Fetch/Pull en play/godot. No copiar scripts ni ensamblar. K Grimorio, 1–6, dos cargas en 1–2, mantener tecla para canalizar tres skills, 7 definitivas nivel 70. Ver docs/GODOT-025A.md. Guardados v3 intactos.
+
+---
+
+# GODOT-025A — las 140 habilidades y 700 variantes de runas
+
+Grimorio K pausado, seis ranuras 1–6; dos cargas secuenciales (1–2), canalización manteniendo la tecla, orbitales, marcas detonantes, búmeran, baliza de retorno, contagio, embestida y siete definitivas de nivel 70. Todas las habilidades y runas del catálogo tienen adaptador inicial. Guardados v3 intactos, no nueva matemática permanente. 7 runas sin campo base en legacy se adaptan explícitamente; ajuste visual/balance y juego natural pendientes. Consultar [informe GODOT-025A](docs/GODOT-025A.md) y [contrato](contracts/SKILL_EXECUTION_API.md). Actualizar desde play/godot con Fetch/Pull, sin copiar scripts individualmente.
 
 ---
 

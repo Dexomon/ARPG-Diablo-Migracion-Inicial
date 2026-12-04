@@ -5,7 +5,7 @@ Esta es la rama de distribución `play/godot`. **No hace falta ejecutar Node, en
 ## Primera vez (Windows)
 1. Cloná el repositorio en una carpeta NUEVA, por ejemplo `C:\Juegos\Edran-Directo`. En GitHub Desktop elegí la rama `play/godot`. No cambies a esta rama dentro de una copia de trabajo que uses para desarrollar la web.
 2. En Godot 4, importá `project.godot` de esa carpeta y esperá la importación inicial.
-3. F5. Incluye versión 024A: seis ranuras (1–6), Grimorio K, 140 habilidades y 700 runas catalogadas (108/534 ejecutadas en piloto; faltan 32/166), modelos originales v2, 79 variantes de criaturas regionales, cuatro formas de ataque, ficha F1, barra de habilidades, Atlas de Disciplinas (L), menú inicial, Refugio, cinco actos y 35 regiones físicas conectadas, mapa, 7 clases, loot, taller, Cubo y 3 mazmorras.
+3. F5. Incluye versión 025A: seis ranuras (1–6), Grimorio K, 140 habilidades y 700 runas ejecutables en piloto, dos cargas en ranuras 1–2, canales y siete definitivas, modelos originales v2, 79 variantes de criaturas regionales, cuatro formas de ataque, ficha F1, barra de habilidades, Atlas de Disciplinas (L), menú inicial, Refugio, cinco actos y 35 regiones físicas conectadas, mapa, 7 clases, loot, taller, Cubo y 3 mazmorras.
 
 ## Actualizaciones
 - Cerrá el editor y el juego.
@@ -20,12 +20,21 @@ Esta rama es una **distribución generada**, no la fuente canónica para los pro
 
 Las cuatro tablas JSONL generadas para las pruebas de paridad de Loot, Gemas, Economía y Resonancia se omiten de esta distribución para mantenerla liviana. No afectan al juego ni a sus modelos. Para esas cuatro suites, ensamblá la rama fuente QA con el procedimiento de INSTALL_ORDER.md en una carpeta separada.
 
-Proveniencia: 024A `f00bd34b9195999d75593548e6c5e1ad5f9f32d1` (PR #75, integra #70, B #71–74 y tareas C 020C–023C asumidas por A) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
+Proveniencia: 025A `a83c94368857b19373fc76c5059e1f9fbcc5df5e` (PR #79 sobre #75; B #71–74 incorporados anteriormente) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
 
 
-**Guardados:** 024A lee perfiles v1 y v2 y guarda v3 con barra/runas; conserva el slot previo. No hagas downgrade. Atlas piloto: sin efectos de combate aún. Campaña, interiores y endgame: núcleos, todavía no jugables.
+**Guardados:** 025A lee perfiles v1 y v2 y guarda v3 con barra/runas; conserva el slot previo. No hagas downgrade. Atlas piloto: sin efectos de combate aún. Campaña, interiores y endgame: núcleos, todavía no jugables.
 
 I: filtros de rareza y tipo de equipo. Los módulos de alijo, presets, propuestas de pasivas, ambientación, bestiario, jefes y exploración están incluidos pero aún no son sistemas completos de gameplay. Resonancia 46/46 con fixture, taller 40/40, loot 38/38, clases y guardados 140/140 y cambio de clase 8/8; QA headless.
+
+
+140/140 y 700/700 adaptadores de ejecución; nivel/recarga/coste siguen aplicándose. Siete variantes de runa adaptadas expresamente, sin equivalencia exacta. QA principal 5187/5187, dirigida 77/77. B sigue trabajando en vistas y no se publican todavía.
+
+---
+
+# GODOT-025A — las 140 habilidades y 700 variantes de runas
+
+Grimorio K pausado, seis ranuras 1–6; dos cargas secuenciales (1–2), canalización manteniendo la tecla, orbitales, marcas detonantes, búmeran, baliza de retorno, contagio, embestida y siete definitivas de nivel 70. Todas las habilidades y runas del catálogo tienen adaptador inicial. Guardados v3 intactos, no nueva matemática permanente. 7 runas sin campo base en legacy se adaptan explícitamente; ajuste visual/balance y juego natural pendientes. Consultar [informe GODOT-025A](docs/GODOT-025A.md) y [contrato](contracts/SKILL_EXECUTION_API.md). Actualizar desde play/godot con Fetch/Pull, sin copiar scripts individualmente.
 
 ---
 

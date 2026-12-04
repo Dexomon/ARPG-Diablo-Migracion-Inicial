@@ -40,9 +40,13 @@ func apply_calibrated_stats(refill: bool = false) -> bool:
 
 func _hit_calibrated(target, skill: String = "", committed_stats: Dictionary = {}) -> bool:
 	var stats: Dictionary = stat_preview.effective if committed_stats.is_empty() else committed_stats
+	if skill_runtime!=null: stats=skill_runtime._effective_stats(stats)
 	var outcome: Dictionary = combat_bridge.outgoing(stats,skill,float(rng.randi()) / 4294967296.0)
-	if outcome.is_empty() or not target.receive_hit(roundi(outcome.damage*skill_runtime.damage_multiplier()) if skill_runtime!=null else outcome.damage): return false
-	last_combat_event = ("Crítico" if outcome.critical else "Golpe") + " · %d" % outcome.damage
+	if outcome.is_empty(): return false
+	var before:int=target.health.current
+	var amount:int=roundi(outcome.damage*skill_runtime.damage_multiplier()) if skill_runtime!=null else outcome.damage
+	if not target.receive_hit(amount): return false
+	last_combat_event = ("Crítico" if outcome.critical else "Golpe") + " · %d" % (before-target.health.current)
 	return true
 
 func _attack_duration() -> float:
@@ -126,7 +130,7 @@ func receive_hit(amount: int) -> bool:
 	var final_damage: int = effects.mitigate_demo(applied)
 	if calibrated and effects.remaining("guard") > 0 and final_damage < applied:
 		last_combat_event += " · guardia: %d" % final_damage
-	if skill_runtime != null: final_damage=skill_runtime.absorb(final_damage)
+	if skill_runtime != null: final_damage=skill_runtime.absorb(roundi(final_damage*skill_runtime.defense_multiplier()))
 	var before: int = health.current
 	if not health.damage(final_damage):
 		return false
@@ -189,7 +193,11 @@ func _physics_process(delta: float) -> void:
 	if not active:
 		return
 	abilities.tick(delta)
-	if skill_runtime != null: skill_runtime.tick(delta)
+	if skill_runtime != null:
+		if skill_runtime.channeling() and Input.is_action_just_pressed("dodge") and stamina>=25 and not inventory_open:
+			skill_runtime.stop_channel()
+			skill_timer=0
+		skill_runtime.tick(delta)
 	var was_guarded: bool = effects.remaining("guard") > 0
 	effects.tick(delta)
 	if was_guarded and effects.remaining("guard") <= 0: resonance_context_changed.emit()
@@ -248,7 +256,7 @@ func _physics_process(delta: float) -> void:
 				_report_strike(Combat.hit_targets(self, heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
 	elif skill_timer <= 0:
 		var running := Input.is_action_pressed("run") and stamina > 0 and direction.length_squared() > 0.001
-		desired = direction * (7.0 if running else 4.0)
+		desired = direction * (7.0 if running else 4.0)*(skill_runtime.movement_multiplier() if skill_runtime!=null else 1.0)
 		stamina = maxf(0, stamina - 14 * delta) if running else minf(100, stamina + 18 * delta)
 		visual.play("idle" if desired.length_squared() < 0.001 else ("run" if running else "walk"))
 	velocity.x = move_toward(velocity.x, desired.x, 35 * delta)

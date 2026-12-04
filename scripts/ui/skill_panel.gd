@@ -138,7 +138,12 @@ func _show_detail()->void:
 	detail.text="%s\nNivel %d · %s\nCoste base %.0f · Recarga %.1fs"%[s.name,s.unlockLevel,type_label,s.cost*plan.costScale,s.cooldownSeconds*plan.cooldownScale]
 	if not actual.has("mx") and actual.get("m",0)>0: detail.text+="\nCoeficiente de arma %.2f"%actual.m
 	if not actual.has("mx") and actual.has("dur"): detail.text+=" · Duración %.1fs"%actual.dur
+	if actual.get("ch",0): detail.text+="\nMantené pulsada la tecla para canalizar; consume recurso cada 0,3 s."
+	if plan.kind=="recall": detail.text+="\nPrimera pulsación: baliza (8 s). Segunda: regreso si el camino está libre, sin coste adicional."
 	if current>=0: detail.text+="\nRuna activa: "+plan.rune.name
+	var adaptation:String=plan.operations[0].params.get("adaptation","")
+	if adaptation=="heal_over_time_same_total": detail.text+="\nAdaptación: reparte la curación total en 6 pulsos durante 1,8 s."
+	elif adaptation=="fan_explosion_radius_from_six_px": detail.text+="\nAdaptación: cada proyectil explota al impactar (radio %.2f m)."%[plan.operations[0].params.legacyDistance/32.0]
 	detail.text+="\n"+("Disponible en combate (piloto)" if plan.status=="ready_for_adapter" else "Catálogo migrado: ejecución pendiente")
 	assign_button.disabled=not edit or level<s.unlockLevel or not supported
 	assign_button.text="Equipar en ranura %d"%(_slot+1)
@@ -148,7 +153,7 @@ func _show_detail()->void:
 		var usable:=Runtime.supported(s,r)
 		rune_buttons[i].text="%s%s · Nv %d\n%s%s"%["✓ " if current==i else "",r.name,r.unlockLevel,r.description,"" if usable else " · efecto pendiente"]
 		rune_buttons[i].disabled=not edit or level<r.unlockLevel or not usable
-	message.text="Seleccioná una ranura y una habilidad. Las variantes pendientes no se pueden equipar todavía." if edit else "Consultá el grimorio; modificá la build en el Refugio para evitar reiniciar enfriamientos."
+	message.text="Seleccioná una ranura y una habilidad. Ranuras 1–2: dos cargas recuperables. Las variantes tienen efectos y costes propios." if edit else "Consultá el grimorio; modificá la build en el Refugio para evitar reiniciar enfriamientos."
 func _assign()->void:
 	if not can_edit.call() or not Runtime.supported(Catalog.get_skill(_id)): return
 	authority.assign(_slot,_id,authority.snapshot().revision)
