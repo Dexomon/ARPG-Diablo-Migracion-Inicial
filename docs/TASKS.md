@@ -166,3 +166,9 @@ PAS-02 en revisión externa. Laboratorio aislado en `/atlas-lab/` sobre main `7e
 - **Alcance:** nivel 1–70, XP y rango Paragon con recibos de sesión, perfiles de siete clases, vista previa en HUD, requisitos de inventario y frontera con Balance.
 - **Pruebas:** 31/31 propias, 36/36 en copia combinada, regresiones de gameplay y 163/163 Node. Aceptación visual, persistencia, daño/vida reales, asignación canónica de puntos y XP real de encuentros pendientes.
 - **Contrato:** [GODOT-004A](../godot-prototype/docs/GODOT-004A.md). Próxima propuesta: adaptador de inventario y recompensas de Loot 2.0 tras revisar #31/#35; no cambiar módulos de Codex.
+
+## GODOT-002B-INTEGRATION — Loot real e inventario
+- **Estado:** implementado para revisión sobre #36; se verifica #31/#35 sin merge.
+- **Alcance:** puente de API, recibos de sesión, piezas canónicas, drops/cofre, equipamiento, estadísticas de vista previa, inspección, contrato para gemas y ensamblador.
+- **Pruebas:** 38/38 combinadas (1.344 comparaciones de 28 builds con JS); 4/4 sin núcleo y regresiones demo. [Detalle y pendientes](../godot-prototype/docs/GODOT-002B-INTEGRATION.md).
+- **Próximo:** 004B combate real y contrato 002C, tras definir conversión de vida/daño y validar API de Codex; aceptación física y persistencia pendientes.

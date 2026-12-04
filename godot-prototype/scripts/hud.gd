@@ -49,7 +49,7 @@ func _ready() -> void:
 	controls.text = "WASD mover · Shift correr · Espacio esquivar\nF / clic ataque · Q poción · R reiniciar\nE recoger/cofre · I inventario\n1 Barrido · 2 Guardia"
 	stack.add_child(controls)
 
-func refresh(player, session, remaining: int) -> void:
+func refresh(player, session, remaining: int, loot_mode: String = "demo") -> void:
 	health_bar.max_value = player.health.maximum
 	health_bar.value = player.health.current
 	stamina_bar.value = player.stamina
@@ -60,16 +60,22 @@ func refresh(player, session, remaining: int) -> void:
 	progression_label.text = "%s | XP %.0f / %.0f (entrenamiento)" % [rank_text, progress.xp, progress.required]
 	var stats: Dictionary = player.stat_preview.get("effective", {})
 	if not stats.is_empty():
-		stats_label.text = "Referencia Balance sin equipo (no aplicada)\nFUE %d · DES %d · INT %d · VIT %d\nVida %.0f · Armadura %.0f · Resistencia %.1f" % [
-			stats.str, stats.dex, stats.int, stats.vit, stats.health, stats.armor, stats.resistance]
+		var heading := "Balance equipado (vista previa; no aplicado)" if loot_mode == "loot2" else "Referencia Balance sin equipo (no aplicada)"
+		stats_label.text = ("%s\nFUE %d · DES %d · INT %d · VIT %d\nVida %.0f · Armadura %.0f · Resistencia %.1f" % [
+			heading, stats.str, stats.dex, stats.int, stats.vit, stats.health, stats.armor, stats.resistance])
+		if loot_mode == "loot2":
+			stats_label.text += "\nArma %.1f · APS %.2f · Equipo %d/7" % [stats.weapon, stats.attacksPerSecond, player.stat_preview.equipmentCount]
 	else:
-		stats_label.text = "Estadísticas no disponibles"
+		stats_label.text = "Loot 2.0 no disponible: instalar #35 y #31." if loot_mode == "unavailable" else "Estadísticas no disponibles"
 	skill_bar.text = "Recurso %.0f | Barrido %.1fs | Guardia %.1fs" % [player.abilities.resource, player.abilities.remaining("warrior_cleave"), player.abilities.remaining("warrior_guard")]
 	status.text = "Oro: %d  |  Bajas: %d  |  Pociones: %d  |  Enemigos: %d" % [session.gold, session.kills, player.potions, remaining]
 	if not player.health.alive():
 		notice.text = "Derrotado. Presioná R para volver a intentar."
 	elif remaining == 0:
-		notice.text = "Zona superada. Botín de prueba: %d objetos. R para repetir." % session.items.size()
+		if loot_mode == "demo":
+			notice.text = "Zona superada. Botín de prueba: %d objetos. R para repetir." % session.items.size()
+		else:
+			notice.text = "Zona superada. R para repetir."
 
 func set_quest(text: String) -> void:
 	quest_label.text = text

@@ -1,3 +1,9 @@
+# Instalación combinada (entrega GODOT-002B-INTEGRATION)
+
+Ver [INSTALL_ORDER.md](INSTALL_ORDER.md) para instalar todo en una carpeta nueva y no copiar scripts manualmente. El ensamblador fija #35 e incluye Balance #31 sin fusionar sus ramas. Los detalles técnicos y contratos están en [PARALLEL_API.md](contracts/PARALLEL_API.md).
+
+---
+
 # GODOT-001 — Arena experimental de Edran
 Base de referencia: main 968ce8a, PR #29 integrado. Proyecto independiente, GDScript, renderizador Compatibility para facilitar la primera prueba. No modifica la versión web ni el proyecto personal local del propietario.
 

@@ -3,6 +3,9 @@ const Rewards = preload("res://scripts/items/rewards.gd")
 var opened: bool = false
 var chest_id: String = "arena_cache"
 var caption: Label3D
+# Provider is injected before scene entry; cache on first interaction, even with a full bag.
+var payload_provider: Callable
+var _cached_payload: Dictionary = {}
 
 func _ready() -> void:
 	var mesh := MeshInstance3D.new()
@@ -27,7 +30,9 @@ func available() -> bool:
 func interact(inventory, actor_position: Vector3) -> bool:
 	if opened or global_position.distance_to(actor_position) > 2.0:
 		return false
-	if not inventory.add(Rewards.chest_drop(chest_id)):
+	if _cached_payload.is_empty():
+		_cached_payload = payload_provider.call() if payload_provider.is_valid() else Rewards.chest_drop(chest_id)
+	if _cached_payload.is_empty() or not inventory.add(_cached_payload):
 		return false
 	opened = true
 	caption.text = "Cofre abierto"

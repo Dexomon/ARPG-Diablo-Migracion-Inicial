@@ -11,6 +11,15 @@ const Rewards = preload("res://scripts/items/rewards.gd")
 const Pickup = preload("res://scripts/items/pickup.gd")
 const Chest = preload("res://scripts/items/chest.gd")
 const InventoryPanel = preload("res://scripts/items/inventory_panel.gd")
+const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
+const RewardIssuer = preload("res://scripts/integration/reward_issuer.gd")
+const EquipmentStats = preload("res://scripts/integration/equipment_stats.gd")
+const Progression = preload("res://scripts/progression/progression.gd")
+@export var loot2_requested: bool = false
+var loot_bridge = LootBridge.new()
+var equipment_stats = EquipmentStats.new()
+var reward_issuer
+var _spawn_sequence: int = 0
 
 const Journal = preload("res://scripts/quests/journal.gd")
 const TrainingNPC = preload("res://scripts/quests/npc.gd")
@@ -29,6 +38,14 @@ const TRAINING_XP_BOSS := 1200
 
 func _ready() -> void:
 	Inputs.configure()
+	var args := OS.get_cmdline_user_args()
+	if "--demo" not in args and (loot2_requested or "--loot2" in args or ProjectSettings.get_setting("edran/loot2_enabled", false)):
+		if loot_bridge.enable() and equipment_stats.enable(loot_bridge):
+			inventory.configure_loot2(loot_bridge)
+			var run_id := Crypto.new().generate_random_bytes(16).hex_encode()
+			reward_issuer = RewardIssuer.new(loot_bridge, "arena-training:" + run_id, randi())
+		else:
+			inventory.configure_loot2(null)
 	journal.start("arena_training")
 	_make_box(Vector3(0, -0.25, 0), Vector3(28, 0.5, 28), Color("#4b5349"))
 	for position in [Vector3(-14, 1, 0), Vector3(14, 1, 0)]:
@@ -52,11 +69,15 @@ func _ready() -> void:
 	world.environment = env
 	add_child(world)
 	player = Player.new()
+	if inventory.mode() == "loot2":
+		player.progression = Progression.new(equipment_stats.required)
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
 	inventory.character_class = player.CHARACTER_CLASS
 	inventory.level = player.progression.snapshot().level
 	player.progression.changed.connect(_on_progression_changed)
+	inventory.changed.connect(_refresh_equipped_stats)
+	_refresh_equipped_stats()
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 13
@@ -68,6 +89,8 @@ func _ready() -> void:
 	inventory_panel.inventory = inventory
 	add_child(inventory_panel)
 	var chest = Chest.new()
+	if inventory.mode() != "demo":
+		chest.payload_provider = _chest_payload
 	chest.position = Vector3(-3, 0, 6)
 	add_child(chest)
 	var npc = TrainingNPC.new()
@@ -76,7 +99,7 @@ func _ready() -> void:
 	add_child(npc)
 	for p in [Vector3(-3, 0.1, -4), Vector3(0, 0.1, -6), Vector3(3, 0.1, -4)]:
 		_spawn(p, false)
-	hud.refresh(player, session, remaining)
+	hud.refresh(player, session, remaining, inventory.mode())
 	hud.set_quest(journal.description("arena_training"))
 
 func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
@@ -103,6 +126,8 @@ func _spawn(pos: Vector3, boss: bool) -> void:
 	enemy.boss = boss
 	enemy.target = player
 	enemy.position = pos
+	_spawn_sequence += 1
+	enemy.set_meta("reward_id", "enemy:%d" % _spawn_sequence)
 	enemy.defeated.connect(_on_enemy_defeated)
 	add_child(enemy)
 	remaining += 1
@@ -111,20 +136,45 @@ func _on_enemy_defeated(enemy) -> void:
 	if not session.award(enemy.get_instance_id(), enemy.boss):
 		return
 	remaining -= 1
+	# Capture pre-reward level; later level-ups must not reroll a generated item.
+	var payload: Dictionary = {}
+	if inventory.mode() == "demo":
+		payload = Rewards.enemy_drop(enemy.get_instance_id(), enemy.boss)
+	elif inventory.mode() == "loot2":
+		payload = reward_issuer.issue(str(enemy.get_meta("reward_id")), "jefe" if enemy.boss else "normal",
+			2 if enemy.boss else 1, inventory.character_class, inventory.level)
+		session.items[-1] = inventory.label_for(payload) if not payload.is_empty() else "Sin botín"
+	else:
+		session.items[-1] = "Loot no disponible"
 	var event_id := "defeat:%d" % enemy.get_instance_id()
 	if player.progression.grant(event_id, TRAINING_XP_BOSS if enemy.boss else TRAINING_XP_NORMAL).is_empty():
 		push_error("Training XP receipt rejected: " + event_id)
 	journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
-	var pickup = Pickup.new()
-	pickup.payload = Rewards.enemy_drop(enemy.get_instance_id(), enemy.boss)
-	pickup.position = enemy.global_position
-	add_child(pickup)
+	if not payload.is_empty():
+		var pickup = Pickup.new()
+		pickup.payload = payload
+		pickup.display_name = inventory.label_for(payload)
+		pickup.position = enemy.global_position
+		add_child(pickup)
 	if remaining == 0 and not boss_spawned and player.health.alive():
 		boss_spawned = true
 		_spawn(Vector3(0, 0.1, -9), true)
 
+func _chest_payload() -> Dictionary:
+	if inventory.mode() != "loot2":
+		return {}
+	return reward_issuer.issue("chest:arena_cache", "alijo", 1, inventory.character_class, inventory.level)
+
+func _refresh_equipped_stats() -> void:
+	if inventory.mode() == "loot2":
+		player.stat_preview = equipment_stats.evaluate(inventory.character_class, player.progression.snapshot(), inventory.equipment())
+	elif inventory.mode() == "unavailable":
+		player.stat_preview = {}
+
 func _on_progression_changed(result: Dictionary) -> void:
 	inventory.level = result.state.level
+	_refresh_equipped_stats()
+	inventory_panel.refresh()
 
 func _update_camera(delta: float) -> void:
 	var desired: Vector3 = player.global_position + Vector3(0, 10, 8.39)
@@ -153,5 +203,5 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)
-	hud.refresh(player, session, remaining)
+	hud.refresh(player, session, remaining, inventory.mode())
 	hud.set_quest(journal.description("arena_training"))

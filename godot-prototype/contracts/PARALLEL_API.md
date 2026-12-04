@@ -1,0 +1,133 @@
+# Contrato de integración compartido v1 · GODOT-002B/002C/004A
+Fecha 2026-12-04. Especificación de fronteras entre agentes, no de las variables internas de cada archivo. Git es la autoridad. Núcleo publicado #35 `cd0330d55d4757230e53c990bb5510072c55538e`, gameplay #36 `e3857399ef323aa9970a378e9e1e810af34e5dc4`. Las firmas de Loot/Balance publicadas se mantienen. La interfaz de gemas que sigue es una **propuesta contractual para confirmar con Codex**, no código ya existente. Si Codex ya desarrolló otra firma, conservarla y añadir una fachada compatible o documentar una discrepancia; no renombrar a ciegas.
+
+## 1. Propiedad y dependencias
+
+| Ruta | Dueño | Importa / consume | No debe importar |
+|---|---|---|---|
+| `balance/` | Codex | tablas y funciones puras | nodos, inventario, escenas |
+| `loot/api.gd` y otros módulos Loot | Codex | Balance | gameplay |
+| `loot/gems_api.gd` | Codex | Loot API, Balance; opcional módulos privados | gameplay, UI |
+| `scripts/integration/loot_bridge.gd` | ChatGPT | API pública Loot | internos de RNG |
+| `scripts/integration/reward_issuer.gd` | ChatGPT | bridge; contexto autorizado | animaciones |
+| `scripts/integration/equipment_stats.gd` | ChatGPT | bridge, Balance public API | efectos de UI |
+| `scripts/items/`, `progression/`, escenas | ChatGPT | adaptadores, estado y señales | internos privados de Codex |
+| `assets/` y preparación Blender | Antigravity | contrato de nombres y animaciones | fórmulas de balance |
+| `contracts/`, `INSTALL_ORDER.md`, ensamblador | ChatGPT | firmas públicas confirmadas | estado mutable de una escena |
+
+Las flechas no son bidireccionales. Nodes → adaptadores → funciones puras. No usar autoload/globales para ocultar dependencias. No escribir fuera de rutas asignadas ni fusionar ramas sin autorización. Cualquier cambio rompedor requiere nuevo contrato/versionado. Las funciones se llaman por nombre y tipo, no por orden de pegado.
+
+## 2. Convenciones
+
+- `String` no vacío para ID, clase, ranura y códigos. IDs con identidad exacta; no localizarlos ni convertir a int. IDs Loot pueden superar 120 caracteres y contener JSON escapado.
+- `int` para contadores, niveles, cantidades, recibos; rango seguro de JS 0…9007199254740991 salvo límites específicos. Validar JSON numérico integral **antes** de convertir. `float` finito para estadísticas, XP y porcentajes (0.05 = 5%).
+- `Dictionary` y `Array` intercambiados por copias profundas; no retener/mutar entradas. Funciones estáticas puras; ante dominio inválido devolver `{}` (o `false` para predicados); nunca una pieza simulada como válida.
+- Clases: guerrero, cazador, arcanista, paladín, asesino, nigromante, monje. Ranuras: arma, casco, pecho, guantes, botas, anillo, amuleto. Niveles 1–70. El término "demo" no equivale a Loot 2.0.
+
+## 3. Loot 2.0 (publicado) — contexto y objeto canónico
+
+`res://loot/api.gd` (RefCounted, métodos estáticos):
+
+```gdscript
+generate(context: Dictionary, seed: int, ordinal: int = 0) -> Dictionary
+verify_generated(item: Dictionary) -> bool
+can_equip(item: Dictionary, character_class: String, level: int) -> bool
+base_catalog() -> Array[Dictionary]
+rarity_probabilities(context: Dictionary) -> Dictionary
+```
+
+| Campo contexto | Tipo | Dominio |
+|---|---|---|
+| encounterId | String | 1…128 unidades UTF-16 tras validar no vacío |
+| rewardId | String | 1…128 unidades UTF-16, único por emisor |
+| source | String | normal, élite, minijefe, jefe, contrato, alijo, fisura, fisura-extrema |
+| encounterLevel | int | 1–70 |
+| difficultyIndex | int | 0–23; 4+ Tormento exige nivel 70 y desbloqueo |
+| cls | String | clase autorizada |
+| playerLevel | int | 1–70, snapshot previo a premio |
+| unlockedTorment | int | 0–20, predeterminado 0 |
+| highestRift | int | 0–100, predeterminado 0 |
+| seed (argumento) | int | uint32 0–4294967295 |
+| ordinal (argumento) | int | uint32 0–4294967295, distingue premios de un evento |
+
+Pieza canónica (no renombrar camelCase):
+
+| Campo | Tipo/contrato |
+|---|---|
+| id | String, identidad de encounterId/rewardId/ordinal; no incluye seed |
+| baseId, name, slot | String, base y etiqueta del catálogo |
+| ilvl | int 1–130 |
+| requiredLevel | int 1–70 |
+| rarity | String común/poco común/épico/legendario/mítico |
+| quality | String ordinaria/ancestral/primordial |
+| displayRarity | String, etiqueta visible |
+| budget, spent | float finito, presupuesto y gasto |
+| allocation | Dictionary stat → float puntos |
+| affixes | Array[Dictionary], cada elemento {id:String,stat:String,points:float,value:float,category:String,source:String} |
+| rolls | Array[Dictionary] de {stat:String,roll:float,maxPoints:float} |
+| weapon | float, base de arma histórica (NO sumar a baseWeaponDps) |
+| baseWeaponDps | float, DPS calibrado |
+| baseAPS | float, ataques/segundo de base |
+| smart | bool |
+| naturalSockets, maxSockets | int 0–3 |
+| sockets | Array de null, tamaño naturalSockets en original |
+| schemaVersion | int, 2 |
+| rulesVersion | String, "2.0-007D.1" |
+| origin | Dictionary: contexto normalizado + originalItemLevel:int + seed:int + ordinal:int + rulesVersion:String |
+
+`allocation` falta en el objeto JS devuelto: materialícese sólo desde los puntos de afijos antes de validación Godot; no eliminarlo de originales Godot. El adaptador de gameplay no importa JS ni altera piezas. Serializar con `JSON.stringify(item, "", false, true)`. No redondear el objeto almacenado.
+
+## 4. Gameplay (implementado en GODOT-002B-INTEGRATION)
+
+`loot_bridge.gd`: `enable()->bool`, `ready()->bool`, `generate(context:Dictionary,seed:Variant,ordinal:Variant=0)->Dictionary`, `valid(piece:Variant)->bool`, `can_equip(piece:Dictionary,cls:String,level:int)->bool`, `view(piece:Dictionary)->Dictionary`. view contiene id, slot, baseId, name, requiredLevel, ilvl, displayRarity, quality, naturalSockets, maxSockets. Sólo presentación, nunca objeto original.
+
+`reward_issuer.gd`: constructor (bridge, encounter_id:String, seed:int), instancia por sesión; `issue(reward_id:String,source:String,encounter_level:int,cls:String,player_level:int)->Dictionary`, `has_receipt(reward_id:String)->bool`, `count()->int`. Fuente normal/jefe/alijo en la arena. ID de recompensa se consume sólo si se devuelve pieza verificada; el emisor guarda ID de pieza, no reemite. El cofre conserva pieza pendiente al llenarse la mochila. No se persiste. El ID de sesión es aleatorio, único en la práctica; las bajas reciben ID estable de spawn. XP y oro existentes aún son de entrenamiento.
+
+`inventory.gd`: `mode()->String` (demo|loot2|unavailable), `configure_loot2(bridge)->bool` (antes de crear objetos), `capacity:int` (24 demo), `character_class:String`, `level:int`, `bag()->Array[Dictionary]`, `equipment()->Dictionary` (slot → original canónico en loot2), `owns(id:String)->bool`, `add(item:Dictionary)->bool`, `equip(id:String)->bool`, `unequip(slot:String)->bool`, `label_for(item:Dictionary)->String`, `details_for(item:Dictionary)->String`. Señal `changed` sin argumentos al confirmar mutación. Nunca mezclar esquema demo y real. No exponer punteros a objetos internos.
+
+`progression.snapshot()->Dictionary`: level:int, paragonRank:int, xp:float, required:float, totalXp:float, phase:String (level/paragon), receiptCount:int. `grant(event_id:String,amount:Variant)->Dictionary`: eventId:String, amount:float, levelUps:int, paragonUps:int, state:Dictionary; {} si inválido.
+
+`equipment_stats.gd`: `enable(loot_bridge)->bool`, `ready()->bool`, `required(phase:String,index:int)->float`, `evaluate(cls:String,state:Dictionary,equipment:Dictionary)->Dictionary`. Salida: mode="balance_equipped", raw:Dictionary stat→float, effective:Dictionary stat→float, equipmentCount:int, contributions:Array de {id:String,category:String,source:String,stat:String,value:float}. Base de cada pieza vía `balance/power.gd.base_stats(slot:String,ilvl:Variant,aps:float)`, arma calibrada y cuatro bases de armadura; afijos se agregan exactamente una vez. Evaluador `balance/character.gd.evaluate(cls:String,level:Variant,modifiers:Array,paragon:Dictionary,base_aps:float)->Dictionary` devuelve raw/effective; no duplicar estadísticas de entrada. Estado de salud/daño real sigue separado.
+
+## 5. Próximo contrato propuesto — gemas (GODOT-002C)
+
+Fachada estática propuesta `res://loot/gems_api.gd` (RefCounted). Los nombres de JS pueden mantenerse con wrappers para estas firmas; confirmar con Codex:
+
+```gdscript
+gem(input: Dictionary) -> Dictionary
+gem_effect(input: Dictionary, slot: String, conditions: Dictionary = {}) -> Dictionary
+rank_cost(rank: Variant) -> int
+socketed_item(original: Dictionary) -> Dictionary
+verify_socketed(input: Dictionary) -> Dictionary
+socket_quote(input: Dictionary, method: String = "catalyst", catalyst: String = "universal") -> Dictionary
+workshop(input: Dictionary) -> Dictionary
+transact(state: Dictionary, command: Dictionary) -> Dictionary
+contributions(equipment: Array, cls: String, level: Variant, conditions: Dictionary = {}) -> Dictionary
+```
+
+rank_cost devuelve -1 si inválido. Los demás devuelven {} si inválido (un coste válido puede ser vacío dentro de resultado exitoso). Copias defensivas. No aceptar objetos demo ni modificar originales. `verify_socketed` devuelve envoltorio validado, no bool. `contributions` devuelve sólo aportes de gemas y efectos, NO vuelve a sumar bases de equipo; ChatGPT compone con `equipment_stats` cuando se apruebe la integración.
+
+| Tipo | Campos exactos |
+|---|---|
+| Gem | id:String, type:String, kind:String (ordinary/legendary), rank:int, xp:int |
+| Gem.type | rubi, zafiro, esmeralda, topacio, amatista, diamante; coloso, depredador, abismo, invocador, corona, pulso |
+| Gem.rank/xp | ordinaria 1–10 y xp=0; legendaria 0–100 y xp dentro del siguiente umbral, 0 en 100 |
+| Socketed | version:String "2.0-007E.1", original:Dictionary canónico 007D.1, added:int, sockets:Array[Gem o null] de longitud original.naturalSockets+added |
+| Conditions | Dictionary de flags booleanos afterDodge, area, summon, alternating; predeterminado false |
+| GemEffect | stat:String, value:float, active:bool |
+| Wallet | gold,dust,weapon,armor,jewelry,universal: todos int no negativos |
+| Workshop | items:Array[Socketed], loose:Array[Gem], wallet:Wallet, receipts:Array[String], rifts:Array[String] |
+| TransactionSuccess | state:Workshop, cost:Dictionary moneda→int |
+| ContributionOutput | contributions:Array[Dictionary {id,category,source,stat,value}], effects:Array[Dictionary {gemId,stat,value,active}], healPerProc:float, legendaryCount:int |
+
+Cada comando contiene id:String y type:String. Añade:
+- add: itemId:String, method:String (catalyst/materials, default catalyst), catalyst:String (weapon/armor/jewelry/universal, default universal).
+- insert: itemId:String, index:int (base cero), gemId:String.
+- remove: itemId:String, index:int.
+- combine: gemIds:Array[String] exactamente tres distintos.
+- riftXp: riftId:String, tier:int 1–100, inTime:bool, gemId:String.
+
+Gemas legendarias: una por pieza, origen nivel 70; hasta tres activas por personaje nivel 70 sin tipo repetido. Gemas ordinarias no consumen afijos. Aportes de gema: `id="gema/"+gem.id`, category="gema", source=original.id. Curación potencial `healPerProc` no entra en Balance. No entregar wallet ni premios a gameplay hasta tener un único registro de transacciones y comprobación de autoridad de fisuras. La economía posterior debe decidir juntos cómo versionar objetos mejorados, consumos/recibos y contribuciones: no tratar pieza mejorada como generación original.
+
+## 6. Pruebas y entrega
+Codex prueba módulos puros contra JS y no importa rutas de gameplay. ChatGPT prueba la frontera con el código publicado mediante ensamblado temporal; nunca copia los archivos privados a la rama de gameplay. Antigravity revisa arte, rendimiento y pruebas externas. Usar el manifiesto `INSTALL_MANIFEST.json` del ensamblador para identificar los commits exactos. Un contrato propuesto no equivale a una API ya disponible: no activar gemas o economía hasta que se prueben con el núcleo y se documenten firmas reales.

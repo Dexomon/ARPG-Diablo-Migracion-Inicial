@@ -1,0 +1,65 @@
+extends RefCounted
+
+const Bridge = preload("res://scripts/integration/loot_bridge.gd")
+const BalanceBridge = preload("res://scripts/progression/balance_bridge.gd")
+const Stats = preload("res://scripts/progression/stats.gd")
+const POWER_PATH := "res://balance/power.gd"
+const ARMOR := ["casco", "pecho", "guantes", "botas"]
+var _loot
+var _balance = BalanceBridge.new()
+var _power: Script
+var _stats
+
+func enable(loot_bridge) -> bool:
+	if not loot_bridge.ready() or not ResourceLoader.exists(POWER_PATH) or not _balance.enable():
+		return false
+	var candidate = load(POWER_PATH)
+	if not candidate is Script or not candidate.has_method("base_stats"):
+		return false
+	_loot = loot_bridge
+	_power = candidate
+	_stats = Stats.new(_balance.evaluate)
+	return true
+
+func required(phase: String, index: int) -> float:
+	return _balance.required(phase, index)
+
+func ready() -> bool:
+	return _power != null and _stats != null
+
+# Validated original pieces only. No wrapping by gems/workshop yet.
+# Keep exactly one source for each base value and each affix.
+func evaluate(cls: String, state: Dictionary, equipment: Dictionary) -> Dictionary:
+	if not ready() or not state.get("level") is int:
+		return {}
+	var level: int = state.level
+	var ids := {}
+	var mods: Array = []
+	var aps: float = 1.0
+	if equipment.has("arma"):
+		var weapon: Variant = equipment.arma
+		if not _loot.valid(weapon) or weapon.slot != "arma":
+			return {}
+		aps = float(weapon.baseAPS)
+	for slot in equipment:
+		var piece: Variant = equipment[slot]
+		if slot not in Bridge.SLOTS or not _loot.valid(piece) or piece.slot != slot or ids.has(piece.id) or not _loot.can_equip(piece, cls, level):
+			return {}
+		ids[piece.id] = true
+		var base: Dictionary = _power.base_stats(slot, piece.ilvl, aps)
+		if base.is_empty():
+			return {}
+		if slot == "arma":
+			mods.append({"id":"arma/%s/weapon" % piece.id,"category":"arma","source":piece.id,"stat":"weapon","value":base.weapon})
+		elif slot in ARMOR:
+			for stat in ["health","armor","resistance"]:
+				mods.append({"id":"base-pieza/%s/%s" % [piece.id,stat],"category":"base-pieza","source":piece.id,"stat":stat,"value":base[stat]})
+		for affix in piece.affixes:
+			mods.append({"id":affix.id,"category":affix.category,"source":affix.source,"stat":affix.stat,"value":affix.value})
+	var result: Dictionary = _stats.evaluate(cls, state, mods, {}, aps)
+	if result.is_empty():
+		return {}
+	result["mode"] = "balance_equipped"
+	result["equipmentCount"] = equipment.size()
+	result["contributions"] = mods.duplicate(true)
+	return result

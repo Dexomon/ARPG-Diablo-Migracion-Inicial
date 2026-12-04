@@ -3,6 +3,52 @@ extends RefCounted
 signal changed
 const Item = preload("res://scripts/items/item.gd")
 const Catalog = preload("res://scripts/items/catalog.gd")
+const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
+const Inspection = preload("res://scripts/integration/item_inspection.gd")
+const MODE_DEMO := "demo"
+const MODE_LOOT2 := "loot2"
+const MODE_UNAVAILABLE := "unavailable"
+var _mode: String = MODE_DEMO
+var _loot
+
+func mode() -> String:
+	return _mode
+
+# Set once on the empty session before any item can be added.
+func configure_loot2(bridge) -> bool:
+	if _mode != MODE_DEMO or not _bag.is_empty() or not _equipment.is_empty():
+		return false
+	if bridge == null or not bridge.ready():
+		_mode = MODE_UNAVAILABLE
+		return false
+	_loot = bridge
+	_mode = MODE_LOOT2
+	return true
+
+func label_for(item: Dictionary) -> String:
+	if _mode == MODE_LOOT2:
+		return LootBridge.label_from_view(_loot.view(item))
+	return Item.label(item) if Item.valid(item) else "Pieza no disponible"
+
+func details_for(item: Dictionary) -> String:
+	if not _valid(item):
+		return "Pieza no disponible"
+	if _mode == MODE_LOOT2:
+		return Inspection.describe(item, _eligible(item))
+	return "%s\nNivel requerido %d · objeto de prueba" % [Item.label(item), item.required_level]
+
+func _valid(item: Dictionary) -> bool:
+	if _mode == MODE_LOOT2:
+		return _loot.valid(item)
+	return _mode == MODE_DEMO and Item.valid(item)
+
+func _eligible(item: Dictionary) -> bool:
+	if _mode == MODE_LOOT2:
+		return _loot.can_equip(item, character_class, level)
+	return _mode == MODE_DEMO and level >= item.required_level and Catalog.compatible(item.base_id, character_class)
+
+func _slot(item: Dictionary) -> String:
+	return item.slot if _mode == MODE_LOOT2 else Catalog.base(item.base_id).slot
 
 var capacity: int = 24
 var character_class: String = "guerrero"
@@ -26,7 +72,7 @@ func owns(id: String) -> bool:
 	return false
 
 func add(item: Dictionary) -> bool:
-	if not Item.valid(item) or owns(item.id) or _bag.size() >= capacity:
+	if not _valid(item) or owns(item.id) or _bag.size() >= capacity:
 		return false
 	_bag.append(item.duplicate(true))
 	changed.emit()
@@ -37,9 +83,9 @@ func equip(id: String) -> bool:
 		var item := _bag[i]
 		if item.id != id:
 			continue
-		if level < item.required_level or not Catalog.compatible(item.base_id, character_class):
+		if not _eligible(item):
 			return false
-		var slot: String = Catalog.base(item.base_id).slot
+		var slot: String = _slot(item)
 		# Atomic swap: an occupied slot replaces the selected bag position.
 		if _equipment.has(slot):
 			_bag[i] = _equipment[slot]
