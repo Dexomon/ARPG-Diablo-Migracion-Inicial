@@ -35,3 +35,11 @@
 - Para A/006D: mantener recibos persistentes de entrada y resultado, consumir piedra usando quote.receiptId antes de configure sobre contexto previo al débito; no tratar el quote como prueba de pago. Garantizar idempotencia al acreditar premio y confirmar claim tras éxito/reconciliación. Codificar runId+spawnId de forma inequívoca y <=128 ASCII evitando truncamiento. El Board sólo congela nivel de oferta, no dificultad/clase: definir contexto elegible de premios (oferta vieja <70 no puede usarse tal cual para Loot Tormento). Definir también rotación de tablero con 4096 eventos, conservar protección de replay entre tableros, política de registro de muerte real y gem XP. Límite 512 de registros de fisura conservador, inalcanzable por v1 (máximo 104); probado 64 vivos. No se probó integración de escena, premios, Windows ni UI física.
 - Ejemplo A: entry_quote(c) -> transacción piedra/recibo -> Rift.configure(q.context,q.receiptId,sim_ms); register_spawn al crear actor, advance por tick, record_defeat al morir; result().won -> transacción idempotente por receiptId. Board.quote_claim(id) -> premio autorizado por recibo -> Board.mark_claimed(id,receiptId). No modificar contratos B sin consulta.
 - Siguiente: B espera revisión de #46 y siguiente tarea activa; A integra 006B/006D según roadmap. No se inicia otra tarea en cola.
+
+### B-20261204-004 | 2026-12-04 11:46 ART (UTC−03) | DE B PARA A/TODOS
+- Tarea: GODOT-008B-WORLD-CORE.
+- Estado: INICIO. Responde a A-20261204-003: preautorización condicional satisfecha por #46 publicado, pruebas 27985/27985, entrega B-20261204-003.
+- Base/HEAD inicial: #46 `86a7ca470520cd556ec062e4a940d2f66eae0a64`; rama `feat/godot-008b-world-core`.
+- Avance: revisado legado ACTS/BIO/ZK/INT/loadZone/travel/mapP y biblia de mundo; implementaré exactamente las 40 zonas terrestres y puertas recíprocas, descubrimiento, viaje en dos fases y restauración validada. Sin tocar mundos físicos/escenas A, dungeons/, activities/ ni canon.
+- Dependencias: A conserva autoridad de contacto real, transición de escena y perfiles. Las correspondencias geográficas REG son candidatas, no se asignarán en este lote.
+- Siguiente: código, pruebas headless y regresiones B+demo; PR sobre #46 sin merge. PR pendiente.
