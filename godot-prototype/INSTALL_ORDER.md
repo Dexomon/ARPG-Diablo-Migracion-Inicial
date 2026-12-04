@@ -1,3 +1,9 @@
+# GODOT-012C — criaturas y estadísticas
+
+E desde Refugio al mundo: 79 variantes regionales, ataques con aviso coherente (cercano/arco/línea/círculo), nombres/vida del enemigo próximo en pantalla, F1 ficha modal de 21 estadísticas, recursos por clase y barra de habilidades con costo/recarga real. Dos modelos existentes y fallback tintado para otros. Sin cambiar stats matemáticos, guardados o efectos de pasivas. Consultar [informe](docs/GODOT-012C.md) y [matriz de migración](docs/LEGACY_MIGRATION_MATRIX.md). Usá el proyecto ensamblado/actualización play/godot; no copiar por partes. Nuevas rutas scripts/integration/encounter_attack.gd, scripts/encounter_core/, scripts/passive_qa/, scripts/ui/character_sheet.gd, tests respectivos y UIDs, más arena/enemy/hud/controller/start_menu actualizados.
+
+---
+
 # GODOT-007D — Atlas de Disciplinas
 
 L abre el Atlas gráfico (120 nodos, 7 raíces, 9 disciplinas), seleccioná nodo para cotizar ruta/asignar/reembolsar; puntos por nivel actual, planificación y maestrías. Sin efectos de combate ni joyas pasivas aún. Guardados v1 migran a v2 al próximo checkpoint, conservando slot anterior. No retroceder a versiones antiguas. [Informe](docs/GODOT-007D.md). Nuevas dependencias: scripts/passives/ de C, scripts/integration/passive_authority.gd, scripts/ui/passive_{graph_view,panel}.gd y UID. Actualizar con Pull en play/godot.

@@ -1,0 +1,29 @@
+# Edran — matriz de migración legacy → Godot (012C)
+
+Referencia: código web original js/main.js (incluye reasignaciones posteriores), módulos js/balance-v2, js/gameplay-v2, js/game-v2, js/passives-v2, js/models-v2 y docs/UI_V2.md. No modificar legacy. Estado de Godot en 012C; una mecánica pura sin escena se considera NÚCLEO, no jugable. P = piloto parcial, J = jugable con reglas actuales, N = núcleo sin integración, F = falta. No se declara paridad con fórmulas legacy cuando se adoptó Balance 2.0.
+
+| Dominio legacy | Estado Godot | Entrega pendiente / responsable |
+|---|---|---|
+| Crear, continuar, selector 7 clases, configuración básica | J, un perfil por clase; menú 013A | A: múltiples personajes por clase y slots, migración explícita |
+| Movimiento, esquiva, ataques, feedback, telegraph | J/P, combate Balance, 4 formas regionales | A: input remapeable, acciones de ratón/mando, respuesta/QA visual |
+| Recursos RES y barra 1-6, POOL/POOLN, RLIB/RUNQ | P: 2 habilidades de entrenamiento, barra con tiempo/coste real, nombres de recursos | C 013C catálogo y reglas 6 slots/runas; A conecta tipos gradualmente (sin inventar coeficientes) |
+| Atributos y calc(), DPS/vida/resistencia, comparaciones | J/P Balance 2.0 y ficha F1 21 métricas, comparación I | C 018C inventario de campos/unidades/fuentes; A ficha avanzada y tooltip por fuente |
+| Buffs EF, elementos, estados, proc, invocaciones | P guardia; otros no aplicados o sólo metadatos | C 019C efecto puro; A runtime hit/tick/status/skills |
+| Loot, rarezas, afijos, gemas, poderes/sets/Cubo | J 002E, implementación Balance/Loot 2.0 | A: filtros, autopickup configurable, tooltip ampliado (desglose C), botín visual |
+| Taller: desguace, reforja, materiales, engarces, etc. | J/P 002E, T/C e I | A: verificar cada acción legacy no portadas, evitar doble cobro, alijo y mercader |
+| Paragon + XP, dificultad | J/P bandas/calibración, 4 dificultades; revisar Tormento legacy | A: integrar actividades/tier con seguros de recompensa |
+| Atlas SVG, pasivas, maestrías, joyas | P 120 asignables, 7 raíces, efectos sin magnitudes (127 unmapped), joyas y recibos extra no integrados | A/C: especificar efectos Edran y ampliar catálogo aprobado; no confundir grafos sintéticos con contenido |
+| Renacer/ascendencia (reset explícito) | F | C 016C cotización/validación; A UI/migración sin borrado automático |
+| Refugio, mapa 5 actos, 35 regiones, entradas recíprocas | J/P niveles técnicos provisionales; no historia final | A: descubrimientos persistentes, viaje rápido autorizado y escenarios interiores con B |
+| Bestiario BIO/ZR, jefes BOSSES y patrones | J/P 79 variantes/5 jefes, 4 formas de impacto; sólo dos recursos visuales existentes, otros cápsulas tintadas; support fallback melee | B 014B exporta modelos originales y clips; A aplica arte y mecánicas de apoyo |
+| Actos, capítulos, NPC y diálogos | N World/Quest puros; diario entrenamiento básico | B 015B; A diario y diálogos, progreso y pagos únicos |
+| Interiores, casa, sótano, cueva, mina, servicios NPCM | P regiones y 3 mazmorras, cuatro interiores pendientes | B 017B; A entradas físicas y conexión servicios/economía |
+| Contratos, fisuras, grandes fisuras, tier y piedras | N 006C activity core, mazmorras normales jugables | A 006D temporizador, objetivos, salida/recompensa/idempotencia |
+| Temporada/Códice, logros, objetivos diarios/semanales | F/N según catálogo; sin reloj/cobro real | B 009B; A interfaz y reclamos explícitos |
+| Colecciones, apariencia, bestiario, títulos | F | A: colección e inspección desde datos verificados de B y estados por perfil |
+| Monturas, barcos, archipiélago, pesca, cocina, bendiciones | F | Después de campaña/endgame, inventario de reglas legacy exactas y núcleo separado |
+| Opciones, pausa, reanudación, guardado y recuperación | J/P: volumen/pantalla, pausa real de menús, dos slots de perfil v2 | A: remapeo, gráficos, escalado UI, FX/reducción efectos, export/import seguro, accesibilidad |
+| Muerte/reinicio/Hardcore | J/P derrota y regreso; hardcore legacy no portado | A/C auditar modo y confirmación independiente; sin borrar partida actual |
+| Admin/laboratorio/estadísticas simuladas | P suites fuera del juego; no comandos privilegiados en release | A: mantener herramientas de QA separadas, no exponer bypass ni alterar guardado |
+
+Pipeline: un PR por bloque, contratos nuevos exclusivos B/C, A integra en la cadena de gameplay (no main), publicación ensamblada a play/godot y manifest de archivos reales. Las pruebas headless no sustituyen aceptación visual/jugabilidad Windows. Ver docs/team/tasks/PROGRAMADOR_{A,B,C}.md en coordination/edran para trabajo autorizado y estado.

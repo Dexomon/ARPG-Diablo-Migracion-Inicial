@@ -1,5 +1,8 @@
 # Backlog priorizado
 
+## GODOT-012C — criaturas y estadísticas
+Desde #58 + #59 B + #60 C, 79 variantes congeladas por visita, avisos de disco/arco/línea/círculo y daño real según Balance, F1 ficha 21 métricas, HUD de enemigo y estados de habilidades. 36/36 nuevas, 72424/72424 B y 25200/25200 pasos C, 742/742 regresiones. [Informe](../godot-prototype/docs/GODOT-012C.md), [matriz legacy](../godot-prototype/docs/LEGACY_MIGRATION_MATRIX.md). B 014B→015B→017B→009B y C 013C→018C→016C→019C autorizadas por tandas independientes en coordination/edran. A sigue 006D o arte/habilidades cuando haya PR y revisión. No merge main.
+
 ## GODOT-007D — Atlas de disciplinas
 
 Rama feat/godot-007d-atlas-gameplay desde #57 + C #56, gráfico L y 120 nodos, 7 raíces, 151 conexiones. Puntos por nivel verificable, asignación/reembolso/plan/maestría, persistencia payload v2 con migración v1. Sin efectos de combate aún. 44/44 integración, 940/940 paridad y 489/489 regresión. [Informe](../godot-prototype/docs/GODOT-007D.md). C 007B y B 012B activas.

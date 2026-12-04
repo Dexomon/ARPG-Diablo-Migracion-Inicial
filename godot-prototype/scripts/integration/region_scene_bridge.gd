@@ -4,6 +4,7 @@ const Catalog = preload("res://scripts/region_core/region_catalog.gd")
 const Generator = preload("res://scripts/region_core/region_generator.gd")
 const Validator = preload("res://scripts/region_core/region_validator.gd")
 const World = preload("res://scripts/world_core/world_catalog.gd")
+const Content = preload("res://scripts/encounter_core/encounter_content.gd")
 const Travel = preload("res://scripts/world_core/world_travel.gd")
 var travel = Travel.new()
 var seed: int
@@ -38,16 +39,20 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 		var meta := Catalog.get_region(destination)
 		var layout := Generator.generate(destination,seed,mini(player_level,meta.maxLevel),difficulty)
 		if not Validator.validate(layout): return {}
+		var content := Content.compose(layout)
+		if content.is_empty() or content.size() != layout.spawns.size(): return {}
+		var creatures := {}
+		for entry in content: creatures[entry.spawnId] = entry
 		var profiles := {}
 		for spawn in layout.spawns:
 			var profile: Dictionary = battle.encounter(spawn.level,difficulty,spawn.archetype)
 			if profile.is_empty(): return {}
 			profiles[spawn.id] = profile
-		data = {"layout":layout,"profiles":profiles}
+		data = {"layout":layout,"profiles":profiles,"creatures":creatures}
 	var return_id: String = World.get_gate(zone(),destination).returnGateId
 	for gate in data.layout.gates:
 		if gate.gateId == return_id:
-			return {"quote":quote,"layout":data.layout.duplicate(true),"profiles":data.profiles.duplicate(true),"arrival":{"x":gate.x,"y":gate.y}}
+			return {"quote":quote,"layout":data.layout.duplicate(true),"profiles":data.profiles.duplicate(true),"creatures":data.creatures.duplicate(true),"arrival":{"x":gate.x,"y":gate.y}}
 	return {}
 
 func commit(preparation: Dictionary, player_level: int, battle) -> bool:
@@ -58,7 +63,7 @@ func commit(preparation: Dictionary, player_level: int, battle) -> bool:
 	if expected.is_empty() or preparation != expected: return false
 	if not travel.commit_travel(expected.quote): return false
 	if destination != "town" and not _prepared.has(destination):
-		_prepared[destination] = {"layout":expected.layout.duplicate(true),"profiles":expected.profiles.duplicate(true)}
+		_prepared[destination] = {"layout":expected.layout.duplicate(true),"profiles":expected.profiles.duplicate(true),"creatures":expected.creatures.duplicate(true)}
 	return true
 
 func defeated(spawn_id: String) -> bool:

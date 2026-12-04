@@ -4,6 +4,8 @@ signal defeated(enemy)
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Visual = preload("res://scripts/visual.gd")
+const Attacks = preload("res://scripts/integration/encounter_attack.gd")
+const Creatures = preload("res://scripts/encounter_core/creature_catalog.gd")
 const Feedback = preload("res://scripts/abilities/feedback.gd")
 var feedback = Feedback.new()
 
@@ -21,6 +23,22 @@ var damage_amount: int = 12
 var reach: float = 1.7
 var move_speed: float = 2.4
 var path_provider: Callable
+# Only validated region metadata; never used to calculate damage or rewards.
+var creature_content: Dictionary = {}
+var display_name := ""
+var attack_spec: Dictionary = {}
+var attack_plan: Dictionary = {}
+
+func attack_label() -> String:
+	match attack_spec.get("shape","disk"):
+		"arc": return "Barrido frontal"
+		"line": return "Disparo dirigido"
+		"circle": return "Impacto de área"
+	return "Golpe cercano"
+
+func inspection() -> Dictionary:
+	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP}
+
 
 func _ready() -> void:
 	collision_layer = 4
@@ -45,21 +63,48 @@ func _ready() -> void:
 	add_child(collider)
 	add_child(visual)
 	add_child(feedback)
-	visual.setup("res://assets/models/rey_esqueleto.gltf" if boss else "res://assets/models/esqueleto.gltf", Color("#ad6552") if boss else Color("#c6c0a0"), r, h, true)
+	var asset := "res://assets/models/rey_esqueleto.gltf" if boss else "res://assets/models/esqueleto.gltf"
+	var tint := Color("#ad6552") if boss else Color("#c6c0a0")
+	display_name = "Guardián de entrenamiento" if boss else "Esqueleto"
+	if not creature_content.is_empty():
+		var creature := Creatures.get_creature(creature_content.creatureId)
+		display_name = creature.name
+		tint = Color(creature_content.tint)
+		match creature_content.modelKey:
+			"skeleton": asset = "res://assets/models/esqueleto.gltf"
+			"skeleton_king": asset = "res://assets/models/rey_esqueleto.gltf"
+			_: asset = ""
+	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
+	reach = attack_spec.range
+	visual.setup(asset,tint,r,h,true)
 	telegraph = MeshInstance3D.new()
-	var disk := CylinderMesh.new()
-	disk.top_radius = reach
-	disk.bottom_radius = reach
-	disk.height = 0.025
-	telegraph.mesh = disk
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.9, 0.18, 0.10, 0.32)
+	mat.albedo_color = Color(0.92, 0.25, 0.10, 0.42)
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	telegraph.material_override = mat
-	telegraph.position.y = 0.02
 	add_child(telegraph)
+	telegraph.top_level = true
 	telegraph.hide()
+
+func _begin_attack() -> void:
+	state = State.WINDUP
+	timer = attack_spec.windup
+	attack_plan = Attacks.plan(attack_spec,global_position,target.global_position)
+	heading = attack_plan.forward
+	Attacks.visualize(telegraph,attack_plan)
+	visual.play("attack", true,timer)
+
+func _resolve_attack() -> bool:
+	telegraph.hide()
+	var hit := false
+	if is_instance_valid(target) and target.health.alive() and Attacks.contains(attack_plan,target.global_position) and Combat.clear_path(self,target):
+		hit = target.receive_hit(damage_amount)
+	attack_plan = {}
+	state = State.RECOVERY
+	timer = attack_spec.recovery
+	return hit
 
 func receive_hit(amount: int) -> bool:
 	var before: int = health.current
@@ -69,6 +114,7 @@ func receive_hit(amount: int) -> bool:
 
 func _defeat() -> void:
 	state = State.DEAD
+	attack_plan = {}
 	velocity = Vector3.ZERO
 	telegraph.hide()
 	visual.play("defeat", true)
@@ -78,7 +124,11 @@ func _defeat() -> void:
 	get_tree().create_timer(1.5, false).timeout.connect(queue_free)
 
 func _physics_process(delta: float) -> void:
-	if state == State.DEAD or not is_instance_valid(target) or not target.health.alive():
+	if state == State.DEAD: return
+	if not is_instance_valid(target) or not target.health.alive():
+		telegraph.hide()
+		attack_plan = {}
+		state = State.IDLE
 		return
 	var offset: Vector3 = target.global_position - global_position
 	offset.y = 0
@@ -90,11 +140,7 @@ func _physics_process(delta: float) -> void:
 				state = State.IDLE
 				visual.play("idle")
 			elif distance <= reach and Combat.clear_path(self, target):
-				state = State.WINDUP
-				timer = 1.05 if boss else 0.70
-				heading = offset.normalized() if distance > 0.001 else heading
-				telegraph.show()
-				visual.play("attack", true)
+				_begin_attack()
 			else:
 				state = State.CHASE
 				var pursuit := offset
@@ -107,12 +153,7 @@ func _physics_process(delta: float) -> void:
 		State.WINDUP:
 			timer -= delta
 			if timer <= 0:
-				telegraph.hide()
-				# Circular preview matches circular damage; line of sight still required.
-				if distance <= reach and Combat.clear_path(self, target):
-					target.receive_hit(damage_amount)
-				state = State.RECOVERY
-				timer = 1.20 if boss else 0.55
+				_resolve_attack()
 		State.RECOVERY:
 			timer -= delta
 			if timer <= 0:
