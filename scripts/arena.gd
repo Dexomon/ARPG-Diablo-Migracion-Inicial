@@ -88,6 +88,8 @@ var dungeon_panel
 var dungeon_minimap
 var dungeon_layout: Dictionary = {}
 var _transitioning := false
+const PauseMenu = preload("res://scripts/ui/pause_menu.gd")
+var pause_menu
 var _owns_menu_pause := false
 var _exiting := false
 var _last_activity := ""
@@ -228,6 +230,12 @@ func _ready() -> void:
 		dungeon_minimap.offset_right = -8
 		dungeon_minimap.offset_bottom = -8
 		dungeon_minimap.hide()
+	pause_menu = PauseMenu.new()
+	pause_menu.resume = _close_panels
+	pause_menu.save = save_character
+	pause_menu.return_title = _return_title
+	pause_menu.context = _pause_context
+	add_child(pause_menu)
 	for window in _menu_windows():
 		window.process_mode = Node.PROCESS_MODE_ALWAYS
 		window.panel.visibility_changed.connect(_sync_menu_pause)
@@ -340,7 +348,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -372,6 +380,27 @@ func _toggle_menu(window) -> void:
 		window.toggle()
 	_sync_menu_pause()
 
+func _pause_context() -> Dictionary:
+	var location := "Refugio" if in_refuge else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")
+	var warning := "Se guardará el personaje. La expedición actual y el botín sin recoger se perderán." if _save_allowed else "Modo sin guardado: el personaje y la expedición se descartarán."
+	if _save_allowed and _save_blocked: warning = "El checkpoint está bloqueado; no se podrá regresar guardando."
+	return {"canSave":_save_allowed and not _save_blocked,"description":"%s · %s · Nivel %d" % [location,Classes.definition(selected_class).name,inventory.level],"warning":warning}
+
+func _return_title() -> bool:
+	if _transitioning or _changing_class or not is_instance_valid(pause_menu) or not pause_menu.panel.visible: return false
+	var title := load("res://scenes/start_menu.tscn") as PackedScene
+	if title == null: return false
+	if _save_allowed and not save_character(): return false
+	_transitioning = true
+	_close_panels()
+	ProjectSettings.set_setting("edran/title_from_game",true)
+	if get_tree().change_scene_to_packed(title) != OK:
+		ProjectSettings.set_setting("edran/title_from_game",false)
+		_transitioning = false
+		pause_menu.panel.show()
+		return false
+	return true
+
 func _exit_tree() -> void:
 	_exiting = true
 	if _owns_menu_pause:
@@ -381,6 +410,7 @@ func _exit_tree() -> void:
 func _handle_menus() -> bool:
 	if Input.is_action_just_pressed("close_menu"):
 		if player.inventory_open: _close_panels()
+		else: _toggle_menu(pause_menu)
 		return true
 	if Input.is_action_just_pressed("hud_details"):
 		hud.toggle_details()

@@ -5,7 +5,7 @@ Esta es la rama de distribución `play/godot`. **No hace falta ejecutar Node, en
 ## Primera vez (Windows)
 1. Cloná el repositorio en una carpeta NUEVA, por ejemplo `C:\Juegos\Edran-Directo`. En GitHub Desktop elegí la rama `play/godot`. No cambies a esta rama dentro de una copia de trabajo que uses para desarrollar la web.
 2. En Godot 4, importá `project.godot` de esa carpeta y esperá la importación inicial.
-3. F5. Incluye versión 011A: refugio inicial, comparación de equipo, menús mejorados, 7 clases, loot, taller, Cubo y 3 mazmorras.
+3. F5. Incluye versión 013A: menú de inicio, selección de personaje, opciones y pausa; refugio inicial, comparación de equipo, 7 clases, loot, taller, Cubo y 3 mazmorras.
 
 ## Actualizaciones
 - Cerrá el editor y el juego.
@@ -20,7 +20,13 @@ Esta rama es una **distribución generada**, no la fuente canónica para los pro
 
 Las cuatro tablas JSONL generadas para las pruebas de paridad de Loot, Gemas, Economía y Resonancia se omiten de esta distribución para mantenerla liviana. No afectan al juego ni a sus modelos. Para esas cuatro suites, ensamblá la rama fuente QA con el procedimiento de INSTALL_ORDER.md en una carpeta separada.
 
-Proveniencia: 011A `9d1aaf24a404bdfbed111f59e29c7842006be98c` (PR #53, integra B #52) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
+Proveniencia: 013A `7fe97786863f55431696751b6360164849264917` (PR #54, incorpora #53 y B #52) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
+
+---
+
+# GODOT-013A — Menú principal y pausa
+
+F5 ahora abre el menú de personajes; elegir clase y Comenzar/Continuar aventura. Perfil validado por clase, opciones de volumen y pantalla, guía de controles. Dentro del juego Esc abre pausa (o cierra el menú actual); regreso al menú principal con confirmación y guardado cuando habilitado. No cambia archivos de personaje. `--direct` salta el menú inicial; `--demo` y `--training` conservan acceso directo de pruebas. Nuevos archivos `scenes/start_menu.tscn`, `scripts/ui/{start_menu,pause_menu,profile_summary,menu_settings}.gd` y .uid. Ver [GODOT-013A](docs/GODOT-013A.md).
 
 ---
 

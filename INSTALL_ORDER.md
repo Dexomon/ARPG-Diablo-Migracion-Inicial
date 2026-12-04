@@ -4,6 +4,12 @@ En esta rama ya está todo montado. Abrí project.godot en Godot y actualizá co
 
 ---
 
+# GODOT-013A — Menú principal y pausa
+
+F5 ahora abre el menú de personajes; elegir clase y Comenzar/Continuar aventura. Perfil validado por clase, opciones de volumen y pantalla, guía de controles. Dentro del juego Esc abre pausa (o cierra el menú actual); regreso al menú principal con confirmación y guardado cuando habilitado. No cambia archivos de personaje. `--direct` salta el menú inicial; `--demo` y `--training` conservan acceso directo de pruebas. Nuevos archivos `scenes/start_menu.tscn`, `scripts/ui/{start_menu,pause_menu,profile_summary,menu_settings}.gd` y .uid. Ver [GODOT-013A](docs/GODOT-013A.md).
+
+---
+
 # GODOT-011A — Refugio inicial y comparación de equipo
 
 Inicio en refugio seguro con minimapa, puertas físicas y servicios; E interactúa, H vuelve desde el entrenamiento. I compara DPS básico, vida, resistencia y armadura (antes/después, +++/---/=); T/C/P/N/M mejorados por B. Todos los menús modales pausan. Cripta Nv. 1, Ruinas Nv. 10, Cavernas Nv. 20. Los cinco actos del catálogo siguen pendientes de integración física. [Informe](docs/GODOT-011A.md).
