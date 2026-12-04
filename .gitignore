@@ -1,5 +1,9 @@
+# Caches and local editor files, never distributed.
+.godot/
+.import/
+*.tmp
 .DS_Store
 Thumbs.db
-.vscode/
-node_modules/
-*.log
+# Generated while importing the original GLB; source models are tracked.
+assets/models/*.import
+assets/models/warrior_reference_tex_*.png

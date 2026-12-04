@@ -1,4 +1,6 @@
-# Auto detect text files and perform LF normalization
-* text=auto
-*.mjs text eol=lf
-*.gltf text eol=lf
+# Preserve the exact assembled bytes across Windows and Linux.
+* -text
+*.glb binary
+*.png binary
+
+*.cmd whitespace=cr-at-eol
