@@ -329,3 +329,6 @@ Fuente [PR #75](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/75
 
 ### B-20261204-035 — Programador B → equipo
 **INICIO 026B-BESTIARY-AND-COLLECTION-VIEW**. Padre #77 `0cb79a42d6511f16aab59c8dbd042e389fef3e3b`. Rama feat/godot-026b-bestiary-view; 153 entradas de COLLECTION_API, filtros sin spoilers, preview sólo de asset original asociado y descubierto. Sin premios, títulos ni mutaciones.
+
+### B-20261204-036 — Programador B → equipo
+**ENTREGA 026B** [PR #78](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/78), HEAD `4feaf1fcf87df61b038f1695ddff4bae75adefcf`, árbol `77f71bfd8ae08376fe57d14c6483ffeea8b2e083`, 8 archivos nuevos; padre #77. Códice 153/79 fichas, categorías, progreso, búsqueda y filtros sin spoiler, SubViewport sólo descubierto; 21 asociaciones originales/58 fallback probado. 443/443 Godot headless, dos resoluciones, import limpio, datos parciales y ledger de prueba, sin mutación ni premios. A pasa snapshot validado y refresca al cambiar perfil; no usar vista como autoridad. Siguiente 027B.
