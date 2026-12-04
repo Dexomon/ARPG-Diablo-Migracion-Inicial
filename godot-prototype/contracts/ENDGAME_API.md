@@ -1,0 +1,29 @@
+# ENDGAME_API — GODOT-009B v1
+
+Módulos estáticos RefCounted bajo scripts/endgame_core, sin nodos, autoload, clock del sistema, wallet, persistencia directa, rewards ni servicios de red. Estados y resultados nuevos. A es autoridad del reloj, período, personaje, recibos y concesión atómica de recompensas. No temporadas online, ni reiniciar el progreso principal.
+
+## Catálogo
+list_objectives()->Array[Dictionary] (33 en orden estable); get_objective(id:String)->Dictionary ({} desconocido). Objective {id:String,kind:String,target:String,threshold:int,minLevel:int,source:String,description:String}. Defeat all/élite/boss; level (nivel máximo observado); campaign (actos técnicos únicos); activity (rift o contract completados); rift_tier (máximo tier extreme_rift, no suma); quest (misión piloto única); season_score (puntos × 100, enteros). Threshold 1..225000, minLevel 1..70. No premios embebidos. Legacy ACH es vitalicio; conservar elegibilidad histórica en autoridad si se vincula a premio real (no convertirlo en logro recompensable mensual). 10 hitos locales de temporada con IDs nuevos season-tier-1..10, sin premio definido.
+
+## Estado y autoridad
+empty(character_id:String,period_id:String)->Dictionary: State o {}. ID ASCII seguro [A-Za-z0-9:_/-] 1..80; período exacto YYYY-MM, año 0001..9999/mes 01..12; tiempo inyectado entero 0..9007199254740991, unidad ms elegida por el integrador, todos mismos epoch/unidad. A determina límites del período, no se calcula por calendario ni time global. No cambia de período automáticamente, archivar y crear nuevo sólo por A.
+
+State {version:"edran-endgame-1",characterId:String,periodId:String,revision:int,progress:Dictionary,receipts:Array[Dictionary],claimed:Dictionary,lastAt:int}. progress ID -> int saturado al umbral, sólo positivos; receipts {type:String ("event"/"claim"),id:String} en orden cronológico; claimed ID -> receiptId; lastAt=0 vacío, luego tiempo del último recibo aceptado, no decreciente; revision = receipts.size <= 4096; máximo 33 claims. Sin podar recibos; A agrupa bajas verificadas y debe reconciliar antes de cap. Ledger externo inmutable por período, retenido para restore; snapshot no es prueba.
+
+Authority exactamente {characterId:String,activeCharacterId:String,periodId:String,level:int (1..70),opensAt:int,closesAt:int,now:int,events:Dictionary,claims:Dictionary}. Ambos IDs iguales al perfil y período igual. opensAt < closesAt, ventana [opensAt,closesAt). events mapa event.id -> {event:Event,at:int,level:int}, <=4097; claims mapa Quote.receiptId -> {quote:Quote,at:int,level:int}, <=33. Recibos históricos validados dentro de ventana, at <= now, orden no decreciente. Nuevos eventos/claims exigen nivel de recibo igual al nivel real actual. A confirma que la evidencia no se reutiliza bajo otro ID o período (también batches); nunca aceptar ledger de UI o perfil sin autorización. A garantiza reloj y período vigentes y ledger canónico; el núcleo no autentica criptográficamente. A concilia renacer/niveles con historial; validación de archivo cerrado no exige período abierto, mutación sí.
+
+Event exactamente {id:String ASCII 1..128,kind:String,target:String,count:int,tier:int}.
+- defeat: arquetipo Balance frágil/normal/resistente/élite/minijefe/jefe/jefe de acto, count 1..1000 bajas nuevas verificadas, tier=0.
+- level: target level, count=level confirmado 1..70, tier=0, observación absoluta.
+- campaign: target f0..f4, count=1,tier=0, acto terminado real; no confundir visita. Cada acto único aunque cambie ID.
+- quest: target ID de QuestCatalog, count=1,tier=0, nivel >= minLevel y recibo cierre auténtico, una por misión.
+- activity: target ActivityCatalog contract/rift/extreme_rift, count=1, tier=0 salvo extreme_rift 1..100 y nivel 70; prueba Result won/claim válido verificada externamente, no aceptar abandono/timeout, apertura ni payout como victoria. A verifica entrada y reglas de Activity.
+Season_score: +4 centésimas por baja común, +200 élite, +800 minijefe,+1000 jefe; normal +2000, extrema +(30+tier)*100. Sólo eventos auténticos, no sumar otra vez mismo recibo; no pilones por falta de API. No altera XP, daño ni loot.
+
+## Firmas
+- apply(state:Dictionary,event:Dictionary,authority:Dictionary)->Dictionary: copia nueva, {} rechazo; repetición exacta con recibo autenticado retorna copia inalterada durante ventana abierta. Mismo ID diferente datos, período vencido, retroceso nuevo, nivel/contexto dudoso, act/quest repetido o límite => {}.
+- validate(state:Dictionary,authority:Dictionary)->bool: reconstrucción por replay del ledger, incluidas reclamaciones, estricta igualdad canónica. No aceptar float ni StringName en campos; adaptador A normaliza JSON antes de llamar sin truncamiento.
+- quote_claim(state:Dictionary,id:String,authority:Dictionary)->Dictionary: Quote o {}; requiere progreso y nivel reales, ventana vigente, no reclamado, espacio de recibos. Quote {version:"edran-endgame-claim-1",characterId:String,periodId:String,objectiveId:String,revision:int,receiptId:String}. receiptId=claim/<periodo>/<id>, único **en personaje**, no global. Quote no paga ni reserva.
+- commit_claim(state:Dictionary,quote:Dictionary,authority:Dictionary)->Dictionary: registra intención autorizada sólo si quote exacta de revisión actual, evidencia aprobada claims, personaje/periodo/nivel vigentes, no usado; {} repetición o quote obsoleta. Registra ID, no toca recompensas. A debe garantizar operación atómica con su autoridad (idempotencia externa, registro final y recompensa si corresponde); una quote no prueba merecimiento sin ledger ni permite conceder premio sola.
+
+Todos los campos exactos y tipos estrictos en diccionarios; coerción en argumentos tipados debe validarla consumidor. No mutar argumentos ni retener referencias. No concesión real, no integración con escena ni reemplazo de Balance/Rewards/Quest/Rift.
