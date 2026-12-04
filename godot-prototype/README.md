@@ -1,6 +1,6 @@
-# Instalación combinada (entrega GODOT-002C-WORKSHOP-GAMEPLAY)
+# Instalación combinada (entrega GODOT-004B-COMBAT-CHARACTER-SESSION)
 
-Ver [INSTALL_ORDER.md](INSTALL_ORDER.md) para instalar todo en una carpeta nueva y no copiar scripts manualmente. El ensamblador fija #39 e incluye Economía, Gemas #37, Loot #35 y Balance #31 sin fusionar sus ramas. T abre el taller; I el inventario. La economía es de entrenamiento, los atributos son una vista previa y R reinicia la sesión. Los detalles técnicos y contratos están en [PARALLEL_API.md](contracts/PARALLEL_API.md).
+Ver [INSTALL_ORDER.md](INSTALL_ORDER.md) para instalar todo en una carpeta nueva y no copiar scripts manualmente. El ensamblador fija #39 e incluye Economía, Gemas #37, Loot #35 y Balance #31 sin fusionar sus ramas. T abre taller, I inventario, P Paragon. Combate/XP/ingresos calibrados, F6 guarda, F9 carga, F7/F8 dificultad próxima, R nueva expedición (guarda personaje). La arena, sus misiones y recursos iniciales siguen siendo experimentales. Los detalles técnicos y contratos están en [PARALLEL_API.md](contracts/PARALLEL_API.md).
 
 ---
 

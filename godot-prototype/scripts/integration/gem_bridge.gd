@@ -45,7 +45,7 @@ func wrap_equipment(equipment: Dictionary) -> Dictionary:
 		wrapped[slot] = item
 	return wrapped
 
-func evaluate(cls: String, state: Dictionary, wrapped: Dictionary, conditions: Dictionary = {}, patches: Dictionary = {}) -> Dictionary:
+func evaluate(cls: String, state: Dictionary, wrapped: Dictionary, conditions: Dictionary = {}, patches: Dictionary = {}, paragon: Dictionary = {}) -> Dictionary:
 	if not ready() or not state.get("level") is int:
 		return {}
 	var originals := {}
@@ -61,7 +61,7 @@ func evaluate(cls: String, state: Dictionary, wrapped: Dictionary, conditions: D
 	var gems: Dictionary = _api.contributions(ordered, cls, state.level, conditions)
 	if gems.is_empty():
 		return {}
-	var result: Dictionary = _equipment_stats.evaluate(cls, state, originals, gems.contributions, patches)
+	var result: Dictionary = _equipment_stats.evaluate(cls, state, originals, gems.contributions, patches, paragon)
 	if result.is_empty():
 		return {}
 	result["mode"] = "balance_gems_preview"

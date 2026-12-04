@@ -10,6 +10,7 @@ var health = Health.new()
 var visual = Visual.new()
 var target: CharacterBody3D
 var boss: bool = false
+var encounter_profile: Dictionary = {}
 var state: State = State.IDLE
 var timer: float = 0.0
 var heading := Vector3.FORWARD
@@ -23,12 +24,13 @@ func _ready() -> void:
 	collision_mask = 1 | 2 | 4
 	add_to_group("enemies")
 	add_child(health)
-	health.setup(220 if boss else 56)
+	health.setup(roundi(encounter_profile.health) if not encounter_profile.is_empty() else (220 if boss else 56))
 	health.defeated.connect(_defeat)
 	if boss:
 		damage_amount = 25
 		reach = 2.8
 		move_speed = 1.8
+	if not encounter_profile.is_empty(): damage_amount = maxi(1,roundi(encounter_profile.damage))
 	var h := 2.5 if boss else 1.6
 	var r := 0.65 if boss else 0.35
 	var collider := CollisionShape3D.new()

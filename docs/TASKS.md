@@ -180,3 +180,9 @@ Actualización #38: incorpora y prueba APIs publicadas #37 (Gemas); 15/15 puente
 - **Alcance:** autoridad de taller en sesión, panel T, ocho familias de operaciones, cambios atómicos de inventario y economía, vista previa de afijos/gemas/estrellas y ensamblador acumulado.
 - **Aceptación:** 40/40 pruebas nuevas con y sin modelos, 38/38 integración Loot, 15/15 gemas, regresiones demo y paridad de #31/#35/#37/#39 sin discrepancias. [Pruebas y límites](../godot-prototype/docs/GODOT-002C-WORKSHOP.md).
 - **Siguiente:** núcleo 002E Codex poderes/sets/Cubo, luego integración UI; combate calibrado, ingreso de economía desde eventos canónicos y persistencia pendientes.
+
+## GODOT-004B + GODOT-005A — Combate calibrado, personaje y Paragon
+- **Estado:** implementado para revisión externa, apilado sobre #40, pin #39. No merge.
+- **Alcance:** adaptador de ataques, mitigación, críticos, APS, vida, habilidades, recompensas canónicas; cuatro dificultades básicas y expediciones, persistencia de personaje con recuperación, asignación Paragon y validación de conjunto de gemas.
+- **Pruebas:** 76/76 nuevas (28+24+15+9), regresiones de arena, botín, inventario, taller y paridad matemática 3971 casos. [Detalle](../godot-prototype/docs/GODOT-004B-005A.md).
+- **Próximos:** integrar Codex 002E sin cambiar APIs de #39; UI poderes/sets, nuevos arquetipos y mapas, seleccionar clases, actividades y tormento, guardado de misión/escena si se decide. Validación Windows y combate natural pendientes.

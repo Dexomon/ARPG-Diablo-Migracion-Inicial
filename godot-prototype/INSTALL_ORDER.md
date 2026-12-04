@@ -1,15 +1,15 @@
-# Instalación de Edran en una sola carpeta — GODOT-002C-WORKSHOP-GAMEPLAY
+# Instalación de Edran en una sola carpeta — GODOT-004B-COMBAT-CHARACTER-SESSION
 
 **Recomendado para Dexo:** no pegues GDScript archivo por archivo en el editor. Descargá la rama completa y usá el ensamblador nuevo: copia gameplay + Balance + Loot reales + Gemas + Economía + modelos originales a una carpeta NUEVA, con todas las rutas `res://` intactas. No modifica tu proyecto personal, ni fusiona ramas de GitHub.
 
-1. En GitHub Desktop: Fetch origin; seleccioná `feat/godot-002c-workshop-gameplay`; Pull origin.
+1. En GitHub Desktop: Fetch origin; seleccioná `feat/godot-004b-combat-character-session`; Pull origin.
 2. Desde la raíz de ese repositorio abrí PowerShell o terminal. Node.js debe estar disponible; el script detecta también Git de GitHub Desktop.
 3. Ejecutá (elegí otro nombre si ya existe la carpeta):
    ```powershell
    node godot-prototype/tools/assemble-project.mjs --output "../Edran-Godot"
    ```
 4. Abrí Godot → Importar → seleccioná `Edran-Godot/project.godot` → F5. Los archivos y las escenas ya están conectados. No hay que asignar scripts a mano. Si preferís probar con cápsulas, agregar `--without-assets`.
-5. El montaje fija #39 (incluye #37 Gemas, #35 Loot y #31 Balance) y habilita Loot 2.0 de forma explícita. Presioná T para abrir el taller de entrenamiento: huecos, gemas, estrellas, encantamiento, reforja, fabricación y reciclaje. I abre el inventario, E recoge el botín. En la rama suelta sigue siendo demo; el combate, XP y oro de arena son provisionales, separados del taller. No hay guardado entre sesiones. El manifiesto `INSTALL_MANIFEST.json` contiene SHA de gameplay, core y hashes de archivos.
+5. El montaje fija #39 (incluye #37 Gemas, #35 Loot y #31 Balance) y habilita Loot 2.0 de forma explícita. Presioná T para abrir el taller de entrenamiento: huecos, gemas, estrellas, encantamiento, reforja, fabricación y reciclaje. I abre el inventario, E recoge el botín. Activa combate calibrado: daño, defensa, APS, XP e ingresos por enemigo con las fórmulas publicadas. F6 guarda personaje, F9 carga último checkpoint válido, P abre Paragon, F7/F8 eligen la próxima dificultad y R inicia otra expedición guardando personaje. Se conservan equipo, mochila, gemas, mejoras, wallet, nivel, XP y puntos Paragon; posiciones, enemigos, quests, vida y pociones se reinician. Usá --training para Loot real con combate anterior, --demo para demo completo o --no-save para calibrado descartable. Recursos iniciales del taller y coeficientes de habilidades experimentales; sin tormentos ni fisuras todavía. El manifiesto `INSTALL_MANIFEST.json` contiene SHA de gameplay, core y hashes de archivos.
 
 ## Orden de dependencias de la entrega acumulada (alternativa manual)
 
@@ -22,16 +22,20 @@
 | 3c | Codex #39: `loot/economy_history.gd`, `loot/economy_api.gd` |
 | 4 | `scripts/input_actions.gd`, `health.gd`, `combat.gd`, `visual.gd`, `session.gd` |
 | 5 | `scripts/progression/reference_data.gd`, `reference.gd`, `progression.gd`, `stats.gd`, `balance_bridge.gd` |
-| 6 | `scripts/integration/loot_bridge.gd`, `reward_issuer.gd`, `equipment_stats.gd`, `item_inspection.gd`, `gem_bridge.gd` |
+| 5b | `scripts/progression/paragon_allocation.gd`, `paragon_panel.gd` |
+| 6 | `scripts/integration/loot_bridge.gd`, `reward_issuer.gd`, `equipment_stats.gd`, `item_inspection.gd`, `gem_bridge.gd`, `combat_bridge.gd` |
 | 7 | `scripts/items/catalog.gd`, `item.gd`, `loot_odds.gd`, `inventory.gd`, `rewards.gd`, `pickup.gd`, `chest.gd`, `inventory_panel.gd` |
 | 7b | `scripts/workshop/workshop_authority.gd`, `scripts/workshop/workshop_panel.gd` |
 | 8 | `scripts/abilities/catalog.gd`, `status_effects.gd`, `controller.gd`, `targeting.gd`, `feedback.gd`; `scripts/quests/catalog.gd`, `journal.gd`, `dialogue.gd`, `npc.gd` |
+| 8b | `scripts/character/character_profile.gd`, `profile_store.gd` |
 | 9 | `scripts/player.gd`, `enemy.gd`, `hud.gd`, `arena.gd`, escena `scenes/arena.tscn` |
 | 10 | `tests/`, `tools/`, `contracts/`, `docs/` (pruebas y mantenimiento) |
 
-Copiá todos juntos a una carpeta nueva antes de abrir Godot. Para activar modo real sin ensamblador, añadir `[edran]` con `loot2_enabled=true` en project.godot una sola vez, sólo después de reunir #31/#35/#37/#39 y esta rama. Para volver a demo puede ejecutarse `godot --path Edran-Godot -- --demo`. No copiar la caché .godot. El ensamblador fija la revisión #39 ya comprobada; no incluir cabezas de ramas nuevas sin probarlas.
+Copiá todos juntos a una carpeta nueva antes de abrir Godot. Para activar modo real sin ensamblador, añadir `[edran]` con `loot2_enabled=true` y `calibrated_combat=true` en project.godot una sola vez, sólo después de reunir #31/#35/#37/#39 y esta rama. Para volver a demo puede ejecutarse `godot --path Edran-Godot -- --demo`. No copiar la caché .godot. El ensamblador fija la revisión #39 ya comprobada; no incluir cabezas de ramas nuevas sin probarlas.
 
 ---
+
+**Guardados:** Godot escribe en `user://edran-character/profile_0.json` y `profile_1.json`. En Windows normalmente dentro de la carpeta de datos de la aplicación Godot; usá Proyecto → Abrir carpeta de datos del usuario. El montaje no copia, borra ni modifica esos archivos. Si ambos checkpoints son incompatibles/dañados, el juego preserva los archivos y bloquea guardado. La recuperación alterna dos slots con checksum, no es un sistema anti-cheat ni un guardado de toda la expedición.
 
 ## Historial de instalación de lotes previos
 # Orden de instalación — GODOT-001 + 002B-pre

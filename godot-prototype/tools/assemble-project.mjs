@@ -103,8 +103,8 @@ try {
   const project = join(stage,'project.godot');
   const config = readFileSync(project,'utf8');
   if (/^\[edran\]/m.test(config)) throw Error('Sección [edran] inesperada; revisar montaje.');
-  writeFileSync(project,config.trimEnd()+'\n\n[edran]\nloot2_enabled=true\n');
-  const manifest = {schema:'edran-assembly-1', gameplayCommit:head, coreCommit:CORE, lootCoreCommit:LOOT_CORE, economyVersion:'2.0-007F.1', gemsVersion:'2.0-007E.1', lootVersion:'2.0-007D.1', loot2Enabled:true, assets:withAssets,
+  writeFileSync(project,config.trimEnd()+'\n\n[edran]\nloot2_enabled=true\ncalibrated_combat=true\n');
+  const manifest = {schema:'edran-assembly-1', gameplayCommit:head, coreCommit:CORE, lootCoreCommit:LOOT_CORE, economyVersion:'2.0-007F.1', gemsVersion:'2.0-007E.1', lootVersion:'2.0-007D.1', loot2Enabled:true, calibratedCombat:true, assets:withAssets,
     files:{}};
   function record(dir,base='') {
     for (const entry of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))) {
@@ -119,7 +119,7 @@ try {
   renameSync(stage,output);
   success = true;
   console.log('Proyecto preparado: '+join(output,'project.godot'));
-  console.log('Gameplay '+head+' + núcleo '+CORE+'; Loot 2.0 activo; taller de entrenamiento (T) activo; daño de entrenamiento.');
+  console.log('Gameplay '+head+' + núcleo '+CORE+'; Loot 2.0 activo; taller (T), combate calibrado y guardado de personaje activos; --training para el modo anterior.');
   console.log('Importá project.godot en Godot y presioná F5.');
 } finally {
   rmSync(source,{recursive:true,force:true});

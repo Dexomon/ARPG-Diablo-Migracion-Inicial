@@ -15,6 +15,7 @@ var _economy := {}
 var _run_id: String
 var _sequence := 0
 var _busy := false
+var difficulty: int = 0
 
 func enable(inventory, equipment_stats, run_id: String) -> bool:
 	if ready() or inventory.mode() != "loot2" or run_id.is_empty():
@@ -42,18 +43,22 @@ func enable(inventory, equipment_stats, run_id: String) -> bool:
 		_shop = {}
 		_economy = {}
 		return false
+	_inventory.bind_equipment_validator(_valid_equipment)
 	_inventory.changed.connect(_on_inventory_changed)
 	return true
 
 func ready() -> bool:
 	return not _shop.is_empty() and not _economy.is_empty()
 
+func wallet_gold() -> int:
+	return int(_shop.wallet.gold) if ready() else 0
+
 func snapshot() -> Dictionary:
 	return {"shop":_shop.duplicate(true),"economy":_economy.duplicate(true)} if ready() else {}
 
 func _context() -> Dictionary:
 	return {"encounterId":_run_id,"rewardId":"craft-context","source":"alijo","encounterLevel":_inventory.level,
-		"difficultyIndex":0,"cls":_inventory.character_class,"playerLevel":_inventory.level,"unlockedTorment":0,"highestRift":0}
+		"difficultyIndex":difficulty,"cls":_inventory.character_class,"playerLevel":_inventory.level,"unlockedTorment":0,"highestRift":0}
 
 func _equipped_ids() -> Array:
 	return _inventory.equipment().values().map(func(item): return item.id)
@@ -82,6 +87,22 @@ func _sync_owned() -> bool:
 		return false
 	_shop = next
 	return true
+
+# The canonical gems API checks cross-slot legendary count/type and class/level.
+# Validate before inventory equip or shop commit; never retain stale combat stats.
+func _valid_equipment(equipment: Dictionary) -> bool:
+	return _validate_equipment(equipment,_shop)
+
+func _validate_equipment(equipment: Dictionary, shop: Dictionary) -> bool:
+	var wanted := {}
+	for original in equipment.values(): wanted[original.id] = original
+	var wrappers: Array = []
+	for item in shop.items:
+		if wanted.has(item.original.id):
+			if wanted[item.original.id] != item.original: return false
+			wrappers.append(item)
+	if wrappers.size() != wanted.size(): return false
+	return not _gems.contributions(wrappers,_inventory.character_class,_inventory.level,{}).is_empty()
 
 func _on_inventory_changed() -> void:
 	if _busy:
@@ -137,7 +158,7 @@ func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dic
 	next_shop = _gems.workshop(next_shop)
 	if next_shop.is_empty(): return {}
 	next_economy = _econ.verify_economy(next_economy, next_shop)
-	if next_economy.is_empty(): return {}
+	if next_economy.is_empty() or not _validate_equipment(_inventory.equipment(),next_shop): return {}
 	var originals: Array = next_shop.items.map(func(item): return item.original)
 	_busy = true
 	if not _inventory.apply_workshop_owned(originals, false):
@@ -157,7 +178,7 @@ func inspect(item_id: String) -> Dictionary:
 			return _econ.materialize(item, _econ.history_for(_economy, item_id))
 	return {}
 
-func preview(cls: String, state: Dictionary, conditions: Dictionary = {}) -> Dictionary:
+func preview(cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}) -> Dictionary:
 	if not ready(): return {}
 	var wrapped := {}
 	var patches := {}
@@ -167,7 +188,7 @@ func preview(cls: String, state: Dictionary, conditions: Dictionary = {}) -> Dic
 		var patch: Dictionary = _econ.contribution_patch(item, _econ.history_for(_economy, item.original.id))
 		if patch.is_empty(): return {}
 		patches[item.original.id] = patch
-	var result: Dictionary = _preview.evaluate(cls, state, wrapped, conditions, patches)
+	var result: Dictionary = _preview.evaluate(cls, state, wrapped, conditions, patches, paragon)
 	if not result.is_empty():
 		result.mode = "balance_workshop_preview"
 	return result
@@ -180,3 +201,41 @@ func enchant_options(item_id: String) -> Array:
 	for affix in current.piece.affixes:
 		options.erase(affix.stat)
 	return options
+
+# Arena owns the encounter event and supplies its frozen context. No UI access
+# through execute(); transaction IDs share the existing receipt namespace.
+func credit_encounter(context: Dictionary, claim_id: String) -> Dictionary:
+	if not ready() or _busy or claim_id.is_empty(): return {}
+	if context.get("cls") != _inventory.character_class or context.get("playerLevel") != _inventory.level: return {}
+	var receipt := "income/" + claim_id
+	if receipt in _shop.receipts or receipt in _economy.receipts: return {}
+	var result: Dictionary = _econ.economy_transact({"shop":_shop,"economy":_economy,"context":context,
+		"equipped":_equipped_ids(),"capacity":_inventory.capacity+_equipped_ids().size()},
+		{"id":receipt,"type":"income","claimId":claim_id})
+	if result.is_empty(): return {}
+	_shop = result.shop
+	_economy = result.economy
+	_busy = true
+	changed.emit()
+	_busy = false
+	return result.gain.duplicate(true)
+
+# On a fresh authority, the restored wrapper IDs must be exactly the inventory's
+# owned IDs. Both ledgers and every gem/affix history are validated together.
+func restore_state(input: Dictionary) -> bool:
+	if not ready() or _busy or not _shop.receipts.is_empty() or not _economy.receipts.is_empty(): return false
+	if not input.get("shop") is Dictionary or not input.get("economy") is Dictionary: return false
+	var next_shop: Dictionary = _gems.workshop(input.shop)
+	if next_shop.is_empty(): return false
+	var next_economy: Dictionary = _econ.verify_economy(input.economy,next_shop)
+	if next_economy.is_empty() or not _validate_equipment(_inventory.equipment(),next_shop): return false
+	for id in next_shop.receipts:
+		if id in next_economy.receipts: return false
+	var expected := {}
+	for item in _shop.items: expected[item.original.id] = item.original
+	if next_shop.items.size() != expected.size(): return false
+	for item in next_shop.items:
+		if not expected.has(item.original.id) or expected[item.original.id] != item.original: return false
+	_shop = next_shop
+	_economy = next_economy
+	return true

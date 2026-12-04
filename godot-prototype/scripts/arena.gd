@@ -18,12 +18,33 @@ const Workshop = preload("res://scripts/workshop/workshop_authority.gd")
 const WorkshopPanel = preload("res://scripts/workshop/workshop_panel.gd")
 var workshop = Workshop.new()
 var workshop_panel
+const Paragon = preload("res://scripts/progression/paragon_allocation.gd")
+const ParagonPanel = preload("res://scripts/progression/paragon_panel.gd")
+var paragon
+var paragon_panel
 const Progression = preload("res://scripts/progression/progression.gd")
 @export var loot2_requested: bool = false
 var loot_bridge = LootBridge.new()
 var equipment_stats = EquipmentStats.new()
 var reward_issuer
 var _spawn_sequence: int = 0
+const CombatBridge = preload("res://scripts/integration/combat_bridge.gd")
+const Profile = preload("res://scripts/character/character_profile.gd")
+const Store = preload("res://scripts/character/profile_store.gd")
+var battle = CombatBridge.new()
+var profile_store = Store.new()
+@export var calibrated_requested: bool = false
+@export var checkpoints_enabled: bool = true
+var calibrated: bool = false
+var difficulty: int = 0
+var next_difficulty: int = 0
+var _run_id: String
+var _profile_slot := -1
+var _save_blocked := false
+var checkpoint_status := ""
+var _save_allowed := false
+const DIFFICULTIES := ["Normal","Difícil","Experto","Maestro"]
+
 
 const Journal = preload("res://scripts/quests/journal.gd")
 const TrainingNPC = preload("res://scripts/quests/npc.gd")
@@ -43,13 +64,32 @@ const TRAINING_XP_BOSS := 1200
 func _ready() -> void:
 	Inputs.configure()
 	var args := OS.get_cmdline_user_args()
-	var run_id := Crypto.new().generate_random_bytes(16).hex_encode()
-	if "--demo" not in args and (loot2_requested or "--loot2" in args or ProjectSettings.get_setting("edran/loot2_enabled", false)):
+	_run_id = "arena:" + Crypto.new().generate_random_bytes(16).hex_encode()
+	var requested: bool = "--demo" not in args and "--training" not in args and (calibrated_requested or "--calibrated" in args or ProjectSettings.get_setting("edran/calibrated_combat",false))
+	if "--demo" not in args and (requested or loot2_requested or "--loot2" in args or ProjectSettings.get_setting("edran/loot2_enabled", false)):
 		if loot_bridge.enable() and equipment_stats.enable(loot_bridge):
 			inventory.configure_loot2(loot_bridge)
-			reward_issuer = RewardIssuer.new(loot_bridge, "arena-training:" + run_id, randi())
+			reward_issuer = RewardIssuer.new(loot_bridge, _run_id, randi())
 		else:
 			inventory.configure_loot2(null)
+	calibrated = requested and inventory.mode() == "loot2" and battle.enable()
+	_save_allowed = calibrated and checkpoints_enabled and "--no-save" not in args
+	var restored := {}
+	if _save_allowed:
+		for entry in profile_store.candidates():
+			restored = Profile.reconstruct(entry.profile,loot_bridge,equipment_stats,_run_id)
+			if not restored.is_empty():
+				_profile_slot = entry.slot
+				checkpoint_status = "Personaje cargado · expedición nueva"
+				break
+		if restored.is_empty() and profile_store.has_files():
+			_save_blocked = true
+			checkpoint_status = "Guardado incompatible/dañado; no se sobrescribirá."
+	if not restored.is_empty():
+		inventory = restored.inventory
+		workshop = restored.workshop
+		difficulty = restored.difficulty
+	next_difficulty = difficulty
 	journal.start("arena_training")
 	_make_box(Vector3(0, -0.25, 0), Vector3(28, 0.5, 28), Color("#4b5349"))
 	for position in [Vector3(-14, 1, 0), Vector3(14, 1, 0)]:
@@ -74,16 +114,33 @@ func _ready() -> void:
 	add_child(world)
 	player = Player.new()
 	if inventory.mode() == "loot2":
-		player.progression = Progression.new(equipment_stats.required)
+		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
+	paragon = restored.paragon if not restored.is_empty() else Paragon.new(player.progression)
+	paragon.changed.connect(_refresh_equipped_stats)
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
 	inventory.character_class = player.CHARACTER_CLASS
 	inventory.level = player.progression.snapshot().level
 	player.progression.changed.connect(_on_progression_changed)
-	if workshop.enable(inventory, equipment_stats, "arena-workshop:" + run_id):
+	if workshop.ready() or workshop.enable(inventory, equipment_stats, _run_id):
+		workshop.difficulty = difficulty
 		workshop.changed.connect(_refresh_equipped_stats)
+	if calibrated and not workshop.ready():
+		calibrated = false
+		_save_allowed = false
+	if requested and not calibrated:
+		checkpoint_status = "Combate calibrado no disponible; entrenamiento."
+	player.calibrated = calibrated
+	player.combat_bridge = battle
+	if calibrated and restored.is_empty():
+		_grant_starter_weapon()
 	inventory.changed.connect(_refresh_equipped_stats)
 	_refresh_equipped_stats()
+	if calibrated and not player.apply_calibrated_stats(true):
+		calibrated = false
+		player.calibrated = false
+		_save_allowed = false
+		checkpoint_status = "Perfil de combate inválido; entrenamiento."
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 13
@@ -100,6 +157,11 @@ func _ready() -> void:
 		workshop_panel.inventory = inventory
 		add_child(workshop_panel)
 		hud.notice.text = "T: taller de entrenamiento"
+	if calibrated:
+		paragon_panel = ParagonPanel.new()
+		paragon_panel.paragon = paragon
+		paragon_panel.progression = player.progression
+		add_child(paragon_panel)
 	var chest = Chest.new()
 	if inventory.mode() != "demo":
 		chest.payload_provider = _chest_payload
@@ -111,7 +173,7 @@ func _ready() -> void:
 	add_child(npc)
 	for p in [Vector3(-3, 0.1, -4), Vector3(0, 0.1, -6), Vector3(3, 0.1, -4)]:
 		_spawn(p, false)
-	hud.refresh(player, session, remaining, inventory.mode())
+	_refresh_hud()
 	hud.set_quest(journal.description("arena_training"))
 
 func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
@@ -140,27 +202,43 @@ func _spawn(pos: Vector3, boss: bool) -> void:
 	enemy.position = pos
 	_spawn_sequence += 1
 	enemy.set_meta("reward_id", "enemy:%d" % _spawn_sequence)
+	if calibrated:
+		var encounter_level := mini(70, inventory.level + (1 if boss else 0))
+		enemy.encounter_profile = battle.encounter(encounter_level,difficulty,"minijefe" if boss else "normal")
 	enemy.defeated.connect(_on_enemy_defeated)
 	add_child(enemy)
 	remaining += 1
 
 func _on_enemy_defeated(enemy) -> void:
-	if not session.award(enemy.get_instance_id(), enemy.boss):
+	if not is_instance_valid(enemy) or enemy.health.alive():
+		return
+	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
 	remaining -= 1
-	# Capture pre-reward level; later level-ups must not reroll a generated item.
+	var event_id := "defeat:%d" % enemy.get_instance_id()
+	var reward_id := str(enemy.get_meta("reward_id"))
+	var source := "jefe" if enemy.boss else "normal"
+	var encounter_level := 2 if enemy.boss else 1
+	var xp: float = TRAINING_XP_BOSS if enemy.boss else TRAINING_XP_NORMAL
+	if calibrated:
+		# Snapshot from spawn, not a recalculation using a level after the kill.
+		encounter_level = int(enemy.encounter_profile.level)
+		source = enemy.encounter_profile.archetype
+		event_id = _run_id + "/" + reward_id
+		xp = battle.xp(enemy.encounter_profile, inventory.level)
+		var gain: Dictionary = workshop.credit_encounter(_context(reward_id,source,encounter_level),event_id)
+		if gain.is_empty(): push_error("Canonical income rejected: " + event_id)
+	# Capture pre-reward level; later level-ups cannot reroll a generated item.
 	var payload: Dictionary = {}
 	if inventory.mode() == "demo":
 		payload = Rewards.enemy_drop(enemy.get_instance_id(), enemy.boss)
 	elif inventory.mode() == "loot2":
-		payload = reward_issuer.issue(str(enemy.get_meta("reward_id")), "jefe" if enemy.boss else "normal",
-			2 if enemy.boss else 1, inventory.character_class, inventory.level)
+		payload = reward_issuer.issue(reward_id,source,encounter_level,inventory.character_class,inventory.level,difficulty)
 		session.items[-1] = inventory.label_for(payload) if not payload.is_empty() else "Sin botín"
 	else:
 		session.items[-1] = "Loot no disponible"
-	var event_id := "defeat:%d" % enemy.get_instance_id()
-	if player.progression.grant(event_id, TRAINING_XP_BOSS if enemy.boss else TRAINING_XP_NORMAL).is_empty():
-		push_error("Training XP receipt rejected: " + event_id)
+	if xp > 0 and player.progression.grant(event_id, xp).is_empty():
+		push_error("XP receipt rejected: " + event_id)
 	journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
 	if not payload.is_empty():
 		var pickup = Pickup.new()
@@ -172,23 +250,48 @@ func _on_enemy_defeated(enemy) -> void:
 		boss_spawned = true
 		_spawn(Vector3(0, 0.1, -9), true)
 
+func _context(reward_id: String, source: String, encounter_level: int) -> Dictionary:
+	return {"encounterId":_run_id,"rewardId":reward_id,"source":source,"encounterLevel":encounter_level,
+		"difficultyIndex":difficulty,"cls":inventory.character_class,"playerLevel":inventory.level,"unlockedTorment":0,"highestRift":0}
+
+func _grant_starter_weapon() -> void:
+	var context := _context("starter-weapon","alijo",1)
+	for seed in range(512):
+		var candidate: Dictionary = loot_bridge.generate(context,seed,0)
+		if not candidate.is_empty() and candidate.slot == "arma" and loot_bridge.can_equip(candidate,inventory.character_class,inventory.level):
+			inventory.add(candidate)
+			inventory.equip(candidate.id)
+			return
+
 func _chest_payload() -> Dictionary:
 	if inventory.mode() != "loot2":
 		return {}
-	return reward_issuer.issue("chest:arena_cache", "alijo", 1, inventory.character_class, inventory.level)
+	return reward_issuer.issue("chest:arena_cache", "alijo", inventory.level if calibrated else 1, inventory.character_class, inventory.level,difficulty)
 
 func _refresh_equipped_stats() -> void:
+	var next: Dictionary = {}
 	if workshop.ready():
-		player.stat_preview = workshop.preview(inventory.character_class, player.progression.snapshot())
+		next = workshop.preview(inventory.character_class, player.progression.snapshot(),{},paragon.snapshot() if calibrated else {})
 	elif inventory.mode() == "loot2":
-		player.stat_preview = equipment_stats.evaluate(inventory.character_class, player.progression.snapshot(), inventory.equipment())
-	elif inventory.mode() == "unavailable":
-		player.stat_preview = {}
+		next = equipment_stats.evaluate(inventory.character_class, player.progression.snapshot(), inventory.equipment())
+	elif inventory.mode() == "demo":
+		return
+	if calibrated:
+		if next.is_empty():
+			push_error("Invalid equipped combat profile; kept last valid snapshot.")
+			return
+		var previous: Dictionary = player.stat_preview
+		player.stat_preview = next
+		if not player.apply_calibrated_stats():
+			player.stat_preview = previous
+			push_error("Rejected combat stats")
+	else:
+		player.stat_preview = next
 
 func _on_progression_changed(result: Dictionary) -> void:
 	inventory.level = result.state.level
 	_refresh_equipped_stats()
-	inventory_panel.refresh()
+	if inventory_panel.bag_list != null: inventory_panel.refresh()
 
 func _update_camera(delta: float) -> void:
 	var desired: Vector3 = player.global_position + Vector3(0, 10, 8.39)
@@ -208,18 +311,61 @@ func _interact() -> bool:
 			nearest = target
 	return nearest.interact(inventory, player.global_position) if nearest != null else false
 
+func save_character() -> bool:
+	if not _save_allowed or _save_blocked:
+		checkpoint_status = "Guardado desactivado o bloqueado."
+		return false
+	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon)
+	# Revalidate before writing, including all generated originals and histories.
+	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate").is_empty():
+		checkpoint_status = "Estado inválido: no se guardó."
+		return false
+	if not profile_store.save(profile,_profile_slot):
+		checkpoint_status = "No se pudo guardar; punto anterior conservado."
+		return false
+	_profile_slot = profile_store.candidates()[0].slot
+	checkpoint_status = "Personaje guardado · próxima expedición: " + DIFFICULTIES[next_difficulty]
+	return true
+
 func _process(delta: float) -> void:
+	if calibrated:
+		if Input.is_action_just_pressed("difficulty_down"): next_difficulty = maxi(0,next_difficulty-1)
+		if Input.is_action_just_pressed("difficulty_up"): next_difficulty = mini(3,next_difficulty+1)
+		if Input.is_action_just_pressed("save_character"): save_character()
+		if Input.is_action_just_pressed("load_character") and _save_allowed and not _save_blocked and not profile_store.candidates().is_empty():
+			get_tree().reload_current_scene()
+			return
 	if Input.is_action_just_pressed("restart"):
-		get_tree().reload_current_scene()
+		# In calibrated mode R starts another expedition with the saved character.
+		if not calibrated or not _save_allowed or save_character():
+			get_tree().reload_current_scene()
 		return
 	if Input.is_action_just_pressed("inventory"):
 		if workshop_panel != null: workshop_panel.panel.hide()
+		if paragon_panel != null: paragon_panel.panel.hide()
 		player.inventory_open = inventory_panel.toggle()
 	elif workshop_panel != null and Input.is_action_just_pressed("workshop"):
 		inventory_panel.panel.hide()
+		if paragon_panel != null: paragon_panel.panel.hide()
 		player.inventory_open = workshop_panel.toggle()
+	elif paragon_panel != null and Input.is_action_just_pressed("paragon"):
+		inventory_panel.panel.hide()
+		if workshop_panel != null: workshop_panel.panel.hide()
+		player.inventory_open = paragon_panel.toggle()
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)
-	hud.refresh(player, session, remaining, inventory.mode())
+	_refresh_hud()
 	hud.set_quest(journal.description("arena_training"))
+
+func _refresh_hud() -> void:
+	var wallet: int = -1
+	if calibrated and workshop.ready():
+		wallet = workshop.wallet_gold()
+	hud.refresh(player,session,remaining,inventory.mode(),wallet)
+	if calibrated:
+		hud.set_expedition("Dificultad: %s · próxima: %s
+P Paragon · F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
+%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
+	elif not checkpoint_status.is_empty():
+		hud.set_expedition(checkpoint_status)
