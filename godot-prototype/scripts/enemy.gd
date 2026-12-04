@@ -123,6 +123,7 @@ func _defeat() -> void:
 	attack_plan = {}
 	velocity = Vector3.ZERO
 	telegraph.hide()
+	if visual.animation_player != null: visual.animation_player.active = true
 	visual.play("defeat", true)
 	collision_layer = 0
 	collision_mask = 0
@@ -142,6 +143,15 @@ func _physics_process(delta: float) -> void:
 	var offset: Vector3 = target.global_position - global_position
 	offset.y = 0
 	var distance := offset.length()
+	# Leave ongoing attacks/status timers intact, but skip distant idle actors.
+	if has_meta("region_spawn_id") and distance > 32 and state in [State.IDLE,State.CHASE]:
+		state = State.IDLE
+		velocity = Vector3.ZERO
+		visual.play("idle")
+		if visual.animation_player != null: visual.animation_player.active = false
+		return
+	if visual.animation_player != null and not visual.animation_player.active:
+		visual.animation_player.active = true
 	var desired := Vector3.ZERO
 	match state:
 		State.IDLE, State.CHASE:

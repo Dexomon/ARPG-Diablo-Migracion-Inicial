@@ -52,11 +52,23 @@ func _run() -> void:
 	var layout: Dictionary = scene.region_layout.duplicate(true)
 	var gate: Dictionary = layout.gates.filter(func(g):return g.toZone=="town")[0]
 	verify(scene.region_view.cell_at(player.global_position) == Vector2i(gate.x,gate.y),"arrival is reciprocal town gate")
-	verify(scene.region_map.visible and not scene.refuge_map.visible and scene.remaining == layout.spawns.size(),"physical enemies and minimap")
+	verify(scene.region_map.visible and not scene.refuge_map.visible and scene.remaining == Bridge.Population.compose(layout).size(),"physical enemies and minimap")
+	var initial: Dictionary = journey.exploration()
+	verify(initial.size() > 0 and initial.size() < layout.width*layout.height and initial.has(Vector2i(gate.x,gate.y)),"arrival reveals local terrain only")
+	verify(scene.region_view.tile_size == 9.0 and scene.region_view.dimensions_m() == Vector2(layout.width,layout.height)*9.0,"field physical size tripled")
+	verify(scene.region_view.decoration.inspection().paletteId == layout.paletteId and scene.region_view.scenery_count > 0 and scene.region_view.border_count > 0,"biome presentation and batched scenery")
+	verify(scene.region_map._known_floors > 0 and scene.region_map.percent() < 100,"local map shows actual exploration")
+	scene._toggle_menu(scene.local_region_panel)
+	verify(paused and scene.local_region_panel.panel.visible and scene.local_region_panel._map.overview,"local map pauses with full regional overview")
+	scene.local_region_panel.close_button.pressed.emit()
+	await process_frame
+	verify(not paused and not player.inventory_open,"local map close resumes")
+	var bad: Vector2i = Vector2i(-1,-1)
+	verify(not journey.reveal(bad) and journey.exploration() == initial,"invalid reveal rejected")
 	verify(scene.region_view.wall_bodies > 0 and scene.region_view.distance_tiles(Vector2i(gate.x,gate.y),Vector2i(layout.entrance.x,layout.entrance.y)) >= 0,"geometry/collision and shared pathfinding")
 	verify(not scene.switch_character("cazador") and not scene.start_dungeon("crypt") and not scene._go_refuge(),"no teleport into other activities")
 	for enemy in get_nodes_in_group("enemies"): enemy.set_physics_process(false)
-	var enemy = get_nodes_in_group("enemies")[0]
+	var enemy = get_nodes_in_group("enemies").filter(func(n): return str(n.get_meta("region_spawn_id","")).contains("/wing/"))[0]
 	var defeated_id: String = enemy.get_meta("region_spawn_id")
 	enemy.receive_hit(enemy.health.current)
 	var xp: float = player.progression.snapshot().totalXp
@@ -75,6 +87,8 @@ func _run() -> void:
 		verify(scene._pending_region_gate == "c0","uncollected loot requires confirmation")
 		verify(scene._travel_region("c0"),"confirmed physical passage")
 	verify(scene.region_layout.zoneId == "c0" and scene.region_journey == journey,"same expedition in cave")
+	verify(scene.region_view.tile_size == 6.0,"secondary region doubled")
+	verify(not journey.record_defeat(defeated_id),"foreign region member rejected")
 	for mob in get_nodes_in_group("enemies"): mob.set_physics_process(false)
 	var back: Dictionary = scene.region_layout.gates.filter(func(g):return g.toZone=="f0")[0]
 	verify(scene.region_view.cell_at(player.global_position) == Vector2i(back.x,back.y),"reciprocal cave gate arrival")
@@ -82,10 +96,14 @@ func _run() -> void:
 	verify(scene._travel_region("f0"),"travel back")
 	for mob in get_nodes_in_group("enemies"): mob.set_physics_process(false)
 	verify(scene.region_layout == layout and scene.remaining == remaining and not get_nodes_in_group("enemies").any(func(n):return n.get_meta("region_spawn_id","")==defeated_id),"return uses identical layout and defeated actor stays absent")
+	verify(initial.keys().all(func(c): return journey.exploration().has(c)),"exploration retained on return")
 	verify(scene.inventory == inv and scene.workshop == workshop and scene.player == player,"character authorities unchanged")
 	verify(journey.travel.snapshot().discovered == ["town","f0","c0"],"discovered zones recorded without duplicates")
 	# All 35 map projections: instantiate at legal technical level and verify path field/gates.
 	var all_count := 0
+	var field_sizes: Array[String] = []
+	var population_count := 0
+	var canonical_count := 0
 	for meta in Bridge.Catalog.list_regions():
 		var sample := Bridge.Generator.generate(meta.zoneId,713,meta.minLevel,0)
 		var view = View.new()
@@ -94,9 +112,25 @@ func _run() -> void:
 			var valid := true
 			for point in sample.gates:
 				valid = valid and view.distance_tiles(start,Vector2i(point.x,point.y)) >= 0
+			var members := Bridge.Population.compose(sample)
+			var seen := {}
+			var bosses := 0
+			for member in members:
+				var cell := Vector2i(member.x,member.y)
+				var vpos: Vector3 = view.position_for_member(member)
+				valid = valid and not seen.has(member.id) and view.cell_at(vpos) == cell and view.walkable(cell)
+				seen[member.id] = true
+				if member.archetype == "jefe": bosses += 1
+			var factor := 3 if meta.kind == "field" else 2
+			var expected_bosses: int = sample.spawns.filter(func(s): return s.archetype == "jefe").size()
+			valid = valid and bosses == expected_bosses and members.size() == (sample.spawns.size()-bosses)*factor+bosses and members == Bridge.Population.compose(sample)
 			if valid: all_count += 1
+			population_count += members.size()
+			canonical_count += sample.spawns.size()
+			if meta.kind == "field": field_sizes.append("%s=%s" % [meta.zoneId,str(view.dimensions_m())])
 		view.free()
-	verify(all_count == 35,"all 35 layouts supported by physical view pathfinder")
+	verify(all_count == 35,"all 35 layouts supported with deterministic group positions and unique bosses")
+	print("REGION_SCALE: ",field_sizes," ; members ",population_count," vs ",canonical_count)
 	player.global_position = scene.region_view.position_for(gate)
 	await physics_frame
 	verify(scene._travel_region("town") and scene.in_refuge and scene.region_journey == null and scene.refuge_map.visible,"return to refuge ends expedition")
