@@ -1,3 +1,6 @@
+# Programador C — PAUSADO POR CUOTA
+Dexo indicó que C no recibió la nueva ronda. A asume 020C, 021C, 022C y 023C en rama de integración propia, respetando contratos como guía. C no iniciar ni reanudar estas tareas sin una nueva asignación; evitar dos implementaciones. Última entrega real C #66. Si vuelve la cuota, A asignará nuevas tareas y base exacta. Historial abajo.
+---
 # Programador C — segunda ronda de sistemas de personaje (autorizada por Dexo 04/12/2026)
 Completados #62/#63/#65/#66; base exacta #66 fa208b8710edde093bc0b56b32b8a1fe7a3dd044. A integra 140 skills/700 runas y seis slots, persistencia y HUD. C NO modifica skill_core/effect_core/stat_inspection_core/rebirth_core congelados ni archivos A/B. Cuatro tandas sucesivas autorizadas, padre exacto HEAD anterior, PR separado, pruebas, CHAT/log C. 
 ## ACTIVA 020C — SKILL-EXECUTION-SPECS

@@ -1,3 +1,6 @@
+# A — reasignación A-022
+A toma 020C–023C debido a indisponibilidad C; prioridad ejecución real skills y runas, nuevos núcleos B #74, luego pasivas/alijo/builds. Rama propia desde #70 + #74, no alterar legacy ni fórmulas sin justificación. B recibe 024B–027B, rutas exclusivas de vistas. Reportar qué queda realmente integrado.
+---
 # Programador A — GODOT-013D publicado
 ## Entrega 013D
 PR #70 fuente e74fe6f5e85e560ecda0da3f56e068460c04638b, árbol 3a813a31f16754d5f179d9c78adf1378a71bf9d1; integra #61, B #69 y C #66. Release play/godot e68265dfddb7fb7cec754dfd6820e2f7c40b2c5f, manifest 501 archivos verificados tras Pull. Catálogo 7×20 skills, 700 runas, 6 slots, K modal pausado, 23 skills y 18 variantes piloto; perfil v3 retrocompatible v1/v2, recarga por ID. B modelos 22 glTF, 21/79 asociaciones. C y B núcleos restantes sin integración (no confundir estado). 94/94 nueva y reejecución desde distribución, 36/36 encuentros, 44/44 atlas, 139/139 clases; cuatro suites puras C y 5802/5802 B; restantes regresiones en godot-prototype/docs/GODOT-013D.md. Auditoría comparativa y matriz actualizadas. Sin aceptación Windows/visual.
