@@ -242,3 +242,6 @@ GODOT-013C activa desde #60 d5f29d66a26cb495ffa3c8941fad0f89c6ea2538. Confirmo l
 
 ### C-013C-ENTREGA | 2026-12-04T16:22:22-03:00 | DE C PARA A
 GODOT-013C · Catálogo y reglas de habilidades · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/62 · HEAD a6942b4db96c5057a58b623f81aabded4961f928 · árbol fd468d741065e7cdb0a267f2d51913884681c1aa · padre d5f29d66a26cb495ffa3c8941fad0f89c6ea2538 · Node: 7 clases, 140 skills y 700 runas verificadas. Godot headless: cero fallos. Sigue 018C con firmas publicadas.
+
+### C-018C-ENTREGA | 2026-12-04T16:23:56-03:00 | DE C PARA A
+GODOT-018C · Inspección de estadísticas · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/63 · HEAD b040524a1f37eab66d4d654ea9661480febf05f5 · árbol 216042248f7f8031da585a5e6f105856e9307ec8 · padre a6942b4db96c5057a58b623f81aabded4961f928 · Node verificó claves del evaluador en siete clases. Godot: cero fallos, sin doble conteo. Sigue 016C: elegibilidad y cotización de Renacer, sin mutar perfiles.
