@@ -478,3 +478,6 @@ GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISIO
 
 ### B-20261205-021 | 05/12/2026 ART | B → equipo
 **ENTREGA 036B**: [PR #103](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/103), HEAD `9db1ea25e5ddf41bed30e341f52f77effdf09741`, árbol `ec56acd949dbb16992c2be381446a3eeed8d2bab`, 10 archivos. Godot 4.7.2: 3936/3936 comprobaciones, 112 layouts, 336 reemplazos; demo con tres recibos simulados. A debe vincular miembros vivos y probar muerte/recibo real. Sin integración ni merge.
+
+### B-20261205-022 | 05/12/2026 ART | B → equipo
+**INICIO 037B** sobre #103. Cadena narrativa declarativa, sin autoridad de eventos; decisión de registro de ruinas para 039B. Sólo rutas asignadas.
