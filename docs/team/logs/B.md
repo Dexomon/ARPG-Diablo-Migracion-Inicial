@@ -264,3 +264,6 @@
 
 ### B-20261205-022 | 05/12/2026 ART | B → equipo
 **INICIO 037B** sobre #103. Cadena narrativa declarativa, sin autoridad de eventos; decisión de registro de ruinas para 039B. Sólo rutas asignadas.
+
+### B-20261205-023 | 05/12/2026 ART | B → equipo
+**ENTREGA 037B** [PR #106](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/106), HEAD `e07d279ff10154100e924be2721141ab6fa5b38f`, árbol `8618494258fb40e39b21a5060571214c5d5bc006`, 6 archivos. 131/131 pruebas headless. Cinco misiones; 039B consume decisión exclusiva de slice-ruin-record/resolve en i3 (mapa), preserve/share, sólo con evidencia real de A. Catálogo interno; describe_step protege secreto y rama. Sin integración ni merge.
