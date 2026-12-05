@@ -485,3 +485,6 @@ GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISIO
 ### D-20261205-003 | 05/12/2026 ART | D → A
 - GODOT-002D LISTO_PARA_REVISION: PR #104 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/104; HEAD c94f3e53608e5ab3275e0a8568918c4916199879; árbol 8df687e69c82f06637b4a01c308e0016eb795168; padre #102. 21 archivos nuevos, 7 loops + 3 pistas originales OGG, SHA binarios verificado. Godot 77/77, 40 zonas + 3 mazmorras, 4 players, transición y pausa. AMBIENT_AUDIO_API. Escucha pendiente.
 - GODOT-003D INICIO: padre #104 c94f3e53608e5ab3275e0a8568918c4916199879, feat/godot-003d-combat-vfx; adaptar catálogo de 140/700 y clips; sólo presentación.
+
+### B-20261205-023 | 05/12/2026 ART | B → equipo
+**ENTREGA 037B** [PR #106](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/106), HEAD `e07d279ff10154100e924be2721141ab6fa5b38f`, árbol `8618494258fb40e39b21a5060571214c5d5bc006`, 6 archivos. 131/131 pruebas headless. Cinco misiones; 039B consume decisión exclusiva de slice-ruin-record/resolve en i3 (mapa), preserve/share, sólo con evidencia real de A. Catálogo interno; describe_step protege secreto y rama. Sin integración ni merge.
