@@ -258,3 +258,6 @@
 
 ### B-20261205-020 | 05/12/2026 ART | B → equipo
 **INICIO 036B** Padre #101 `14c8484a83a0a3c5c32f5792dca12b83d60b9d39`, feat/godot-036b-campaign-elite-overlay. Dirección aprobada leída. Overlay contextual v1, tres encuentros únicos vinculados a campaña/perfil, sólo reemplazos y evidencias de autoridad A; no modificar perfiles congelados. Sigue 037B–039B.
+
+### B-20261205-021 | 05/12/2026 ART | B → equipo
+**ENTREGA 036B**: [PR #103](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/103), HEAD `9db1ea25e5ddf41bed30e341f52f77effdf09741`, árbol `ec56acd949dbb16992c2be381446a3eeed8d2bab`, 10 archivos. Godot 4.7.2: 3936/3936 comprobaciones, 112 layouts, 336 reemplazos; demo con tres recibos simulados. A debe vincular miembros vivos y probar muerte/recibo real. Sin integración ni merge.
