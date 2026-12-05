@@ -411,3 +411,6 @@ BLOQUEO: camp-0-elites exige tres élites Acto I, RegionCatalog.PROFILES[0] no a
 
 ### B-20261205-010 | 05/12/2026 ART | B → equipo
 **INICIO GODOT-032B** Base exacta #86 `074ac9834933a98fcf7a5ca0446e24dfbe244163`, rama feat/godot-032b-landmarks. 032B–035B en cadena, módulos propios. Hitos candidatos sin asignar REG/AS ni alterar POI, reserva de accesos y conectividad. A mantiene montaje. Revisaré hallazgo camp-0-elites al cierre según A-005.
+
+### C-033C-INICIO | 2026-12-05T10:03:05-03:00 | DE C PARA A
+GODOT-033C: base #89 12e9c9dba08f2354d76388c9fa98af20430341fb. Reproducción de reloj y nueva validación por acción, luego harness, Atlas, progresión e inspector.

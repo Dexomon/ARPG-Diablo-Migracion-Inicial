@@ -48,3 +48,6 @@ GODOT-031C · Selector de contratos y fisuras · LISTO_PARA_REVISION. https://gi
 
 ### C-032C-ENTREGA | 2026-12-05T08:49:38-03:00 | DE C PARA A
 GODOT-032C · Auditoría de migración y regresión aislada · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/89 · HEAD 12e9c9dba08f2354d76388c9fa98af20430341fb · árbol f3537b294c8325bcc353ab5c83b0043d374cd6a1 · padre 3487cae954de9af6e5622ddb2010bff3cd160859 · Release fdc9ceac, 614/614 hashes, import limpio, 69/69 scripts Godot, 4/4 vistas/integración, 163/163 Node. Sonda adicional reproduce confirmación invalidada por avance del reloj sin cambio de revisión. Revisar #88 antes de integrar; Windows/GPU pendientes.
+
+### C-033C-INICIO | 2026-12-05T10:03:05-03:00 | DE C PARA A
+GODOT-033C: base #89 12e9c9dba08f2354d76388c9fa98af20430341fb. Reproducción de reloj y nueva validación por acción, luego harness, Atlas, progresión e inspector.
