@@ -6,12 +6,28 @@ const Enemy = preload("res://scripts/enemy.gd")
 const CombatPath = preload("res://scripts/combat.gd")
 const Session = preload("res://scripts/session.gd")
 const Hud = preload("res://scripts/hud.gd")
+const Audiovisual = preload("res://scripts/integration/audiovisual_session.gd")
+var audiovisual
+const Collection = preload("res://scripts/integration/collection_session.gd")
+const CodexView = preload("res://scripts/collection_view/collection.gd")
+var collection = Collection.new()
+var codex
 
 const Inventory = preload("res://scripts/items/inventory.gd")
 const Rewards = preload("res://scripts/items/rewards.gd")
 const Pickup = preload("res://scripts/items/pickup.gd")
 const Chest = preload("res://scripts/items/chest.gd")
 const InventoryPanel = preload("res://scripts/items/inventory_panel.gd")
+const BuildInspector = preload("res://scripts/build_inspector_view/inspector.gd")
+const ProgressionView = preload("res://scripts/progression_view/progression_view.gd")
+const MenuStyle = preload("res://scripts/ui/hud_theme.gd")
+var build_inspector
+var progression_view
+var _inspect_item_id := ""
+var _inspect_revision := 0
+var _inspect_last := {}
+var _progression_revision := 0
+var _progression_last := {}
 const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
 const RewardIssuer = preload("res://scripts/integration/reward_issuer.gd")
 const EquipmentStats = preload("res://scripts/integration/equipment_stats.gd")
@@ -72,6 +88,42 @@ const DungeonView = preload("res://scripts/world/dungeon_view.gd")
 const DungeonPortal = preload("res://scripts/world/dungeon_portal.gd")
 const DungeonPanel = preload("res://scripts/world/dungeon_panel.gd")
 const DungeonMap = preload("res://scripts/world/dungeon_minimap.gd")
+const RegionBridge = preload("res://scripts/integration/region_scene_bridge.gd")
+const RegionView = preload("res://scripts/world/region_view.gd")
+const RegionMap = preload("res://scripts/world/region_minimap.gd")
+const RegionPanel = preload("res://scripts/world/region_panel.gd")
+const Discovery = preload("res://scripts/integration/regional/discovery_session.gd")
+var discovery
+const CampaignSession = preload("res://scripts/integration/campaign/campaign_session.gd")
+const CampaignJournal = preload("res://scripts/campaign_view/journal.gd")
+const Interior = preload("res://scripts/world/interior_pilot.gd")
+const ServiceCatalog = preload("res://scripts/interior_core/service_catalog.gd")
+var campaign
+var campaign_panel
+var interior_view
+var _campaign_npc := ""
+var _campaign_dialogue := {}
+var _campaign_context_revision := 0
+var _campaign_sent := {}
+var region_journey
+var region_view
+var region_map
+var region_panel
+const LocalRegionPanel = preload("res://scripts/world/local_region_panel.gd")
+var local_region_panel
+var _world_env: WorldEnvironment
+var _base_environment: Environment
+var _last_region_cell := Vector2i(-1,-1)
+var region_layout: Dictionary = {}
+var _pending_region_gate := ""
+const RefugeView = preload("res://scripts/world/refuge_view.gd")
+const RefugeMap = preload("res://scripts/world/refuge_map.gd")
+@export var start_in_refuge := false
+var in_refuge := false
+var _return_refuge := false
+var _refuge_pending := false
+var refuge_view
+var refuge_map
 var _zone: Node3D
 var dungeon_run
 var dungeon_view
@@ -80,6 +132,18 @@ var dungeon_panel
 var dungeon_minimap
 var dungeon_layout: Dictionary = {}
 var _transitioning := false
+const PauseMenu = preload("res://scripts/ui/pause_menu.gd")
+var pause_menu
+const CharacterSheet = preload("res://scripts/ui/character_sheet.gd")
+var character_sheet
+const SkillAuthority=preload("res://scripts/integration/skill_authority.gd")
+const SkillRuntime=preload("res://scripts/integration/skill_runtime.gd")
+const SkillPanel=preload("res://scripts/ui/skill_panel.gd")
+var skill_panel
+const PassiveAuthority = preload("res://scripts/integration/passive_authority.gd")
+const PassivePanel = preload("res://scripts/ui/passive_panel.gd")
+var passive_authority
+var passive_panel
 var _owns_menu_pause := false
 var _exiting := false
 var _last_activity := ""
@@ -138,6 +202,8 @@ func _ready() -> void:
 	env.ambient_light_color = Color("#bcc9db")
 	env.ambient_light_energy = 0.55
 	world.environment = env
+	_world_env = world
+	_base_environment = env
 	add_child(world)
 	player = Player.new()
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -145,9 +211,21 @@ func _ready() -> void:
 	if inventory.mode() == "loot2":
 		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
 	paragon = restored.paragon if not restored.is_empty() else Paragon.new(player.progression)
+	if calibrated:
+		passive_authority = restored.passive if not restored.is_empty() else PassiveAuthority.new()
+		if not passive_authority.ready() and not passive_authority.configure(selected_class,player.progression):
+			passive_authority = null
+			_save_allowed = false
+			checkpoint_status = "Atlas no disponible; guardado suspendido."
 	paragon.changed.connect(_refresh_equipped_stats)
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
+	audiovisual = Audiovisual.new()
+	add_child(audiovisual)
+	player.presentation_event.connect(audiovisual.emit_event)
+	var listener := AudioListener3D.new()
+	player.add_child(listener)
+	listener.make_current()
 	inventory.character_class = player.character_class
 	inventory.level = player.progression.snapshot().level
 	player.progression.changed.connect(_on_progression_changed)
@@ -172,6 +250,15 @@ func _ready() -> void:
 		player.calibrated = false
 		_save_allowed = false
 		checkpoint_status = "Perfil de combate inválido; entrenamiento."
+	if calibrated:
+		player.skill_authority=restored.skills if not restored.is_empty() else SkillAuthority.new()
+		if restored.is_empty() and not player.skill_authority.configure(selected_class,player.progression):
+			player.skill_authority=null
+			_save_allowed=false
+		if player.skill_authority!=null:
+			player.skill_runtime=SkillRuntime.new()
+			player.skill_runtime.configure(player,player.skill_authority)
+			player.add_child(player.skill_runtime)
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 13
@@ -181,6 +268,8 @@ func _ready() -> void:
 	_update_camera(1.0)
 	add_child(hud)
 	inventory_panel.inventory = inventory
+	inventory_panel.compare_provider = _compare_item
+	if calibrated: inventory_panel.inspect_selected = _open_build_inspector
 	add_child(inventory_panel)
 	if workshop.ready():
 		workshop_panel = WorkshopPanel.new()
@@ -219,14 +308,145 @@ func _ready() -> void:
 		dungeon_minimap.offset_right = -8
 		dungeon_minimap.offset_bottom = -8
 		dungeon_minimap.hide()
+	if calibrated:
+		campaign = restored.campaign if not restored.is_empty() else CampaignSession.new()
+		if restored.is_empty() and not campaign.configure(Profile.campaign_id(selected_class)):
+			_save_allowed = false
+			checkpoint_status = "Diario no disponible; guardado suspendido."
+		campaign_panel = CampaignJournal.new()
+		add_child(campaign_panel)
+		campaign_panel.configure(_campaign_snapshot,_campaign_action)
+		build_inspector = BuildInspector.new()
+		build_inspector.layer = 23
+		build_inspector.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(build_inspector)
+		build_inspector.panel.theme = MenuStyle.theme()
+		build_inspector.configure(_inspection_snapshot,_inspection_action)
+		progression_view = ProgressionView.new()
+		progression_view.layer = 23
+		progression_view.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(progression_view)
+		progression_view.panel.theme = MenuStyle.theme()
+		progression_view.configure(_progression_snapshot,func(_intent): return false)
+		progression_view.heading.text = "PROGRESIÓN · Renacer pendiente de integración"
+		region_panel = RegionPanel.new()
+		region_panel.enter = _start_region
+		add_child(region_panel)
+		local_region_panel = LocalRegionPanel.new()
+		add_child(local_region_panel)
+		region_map = RegionMap.new()
+		region_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hud.add_child(region_map)
+		region_map.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		region_map.offset_left = -208
+		region_map.offset_top = -208
+		region_map.offset_right = -8
+		region_map.offset_bottom = -8
+		region_map.hide()
+	if calibrated and passive_authority != null:
+		passive_panel = PassivePanel.new()
+		passive_panel.authority = passive_authority
+		add_child(passive_panel)
+	pause_menu = PauseMenu.new()
+	pause_menu.resume = _close_panels
+	pause_menu.save = save_character
+	pause_menu.return_title = _return_title
+	pause_menu.context = _pause_context
+	add_child(pause_menu)
+	character_sheet = CharacterSheet.new()
+	character_sheet.configure(player,inventory,func(): return "Dificultad: %s · próxima: %s\nF6 guardar · F9 cargar · F7/F8 dificultad\n%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
+	add_child(character_sheet)
+	if player.skill_authority!=null:
+		skill_panel=SkillPanel.new()
+		skill_panel.authority=player.skill_authority
+		skill_panel.can_edit=func(): return in_refuge and player.health.alive() and not _transitioning
+		add_child(skill_panel)
+	if campaign != null:
+		codex = CodexView.new()
+		add_child(codex)
+		codex.configure(func(): return collection.snapshot(campaign))
 	for window in _menu_windows():
 		window.process_mode = Node.PROCESS_MODE_ALWAYS
 		window.panel.visibility_changed.connect(_sync_menu_pause)
-	_build_arena_world()
+	if calibrated:
+		refuge_map = RefugeMap.new()
+		refuge_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hud.add_child(refuge_map)
+		refuge_map.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		refuge_map.offset_left = -208
+		refuge_map.offset_top = -208
+		refuge_map.offset_right = -8
+		refuge_map.offset_bottom = -8
+		refuge_map.hide()
+	if calibrated and start_in_refuge:
+		_build_refuge()
+		_snap_camera()
+	else:
+		_build_arena_world()
 	_refresh_hud()
-	hud.set_quest(journal.description("arena_training"))
+	hud.set_quest("Refugio · explorá y acercate a una entrada." if in_refuge else journal.description("arena_training"))
+
+func _build_refuge() -> void:
+	interior_view = null
+	region_journey = null
+	region_view = null
+	region_layout = {}
+	_pending_region_gate = ""
+	if region_map != null: region_map.hide()
+	in_refuge = true
+	_return_refuge = false
+	_refuge_pending = false
+	remaining = 0
+	refuge_view = RefugeView.new()
+	refuge_view.configure(inventory.level)
+	_zone = refuge_view
+	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(_zone)
+	player.reset_expedition(RefugeView.SPAWN)
+	refuge_map.show()
+	refuge_map.update_marker(player.global_position,inventory.level)
+	hud.notice.text = "Refugio · acercate a una entrada y presioná E. J: diario (sesión)."
+	_campaign_visit("town")
+
+func _open_training() -> bool:
+	if not in_refuge or _transitioning or player.inventory_open: return false
+	if _save_allowed and not save_character(): return false
+	_transitioning = true
+	_dispose_world()
+	_fresh_run("arena")
+	difficulty = next_difficulty
+	workshop.difficulty = difficulty
+	journal = Journal.new()
+	journal.start("arena_training")
+	player.reset_expedition(Vector3(0,.1,4))
+	_build_arena_world()
+	hud.notice.text = "Campo de entrenamiento · H para volver al Refugio."
+	_snap_camera()
+	_transitioning = false
+	return true
+
+func _go_refuge() -> bool:
+	if interior_view != null: return false
+	if not calibrated or dungeon_run != null or region_journey != null or in_refuge or _transitioning or player.inventory_open: return false
+	# Explicit two-step exit if leaving an active training field.
+	if not _refuge_pending and player.health.alive() and (remaining > 0 or get_tree().get_nodes_in_group("interactables").any(func(n): return n is Pickup and n.available())):
+		_refuge_pending = true
+		hud.notice.text = "H otra vez: volver al Refugio, dejar botín sin recoger."
+		return false
+	if _save_allowed and not save_character(): return false
+	_transitioning = true
+	_dispose_world()
+	_fresh_run("refuge")
+	_build_refuge()
+	_snap_camera()
+	_transitioning = false
+	return true
 
 func _build_arena_world() -> void:
+	in_refuge = false
+	_refuge_pending = false
+	refuge_view = null
+	if refuge_map != null: refuge_map.hide()
 	_zone = Node3D.new()
 	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_zone.name = "ArenaWorld"
@@ -251,6 +471,16 @@ func _build_arena_world() -> void:
 		_spawn(p, false)
 
 func _dispose_world() -> void:
+	if is_instance_valid(audiovisual): audiovisual.clear_world()
+	_clear_campaign_context()
+	interior_view = null
+	if is_instance_valid(discovery):
+		discovery.cancel()
+		discovery = null
+	if is_instance_valid(hud.quest_label): hud.quest_label.get_parent().get_parent().show()
+	if is_instance_valid(_world_env): _world_env.environment = _base_environment
+	if is_instance_valid(camera): camera.size = 13
+	if is_instance_valid(player) and player.skill_runtime!=null: player.skill_runtime.clear_flights()
 	if is_instance_valid(_zone):
 		remove_child(_zone)
 		_zone.queue_free()
@@ -265,7 +495,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -279,23 +509,59 @@ func _sync_menu_pause() -> void:
 		get_tree().paused = false
 		player.block_menu_click = true
 	player.inventory_open = open
+	if campaign_panel != null and not campaign_panel.panel.visible and not _campaign_npc.is_empty(): _clear_campaign_context()
 	hud.set_paused(open)
 
 func _close_panels() -> void:
-	for window in _menu_windows(): window.panel.hide()
+	for window in _menu_windows():
+		if window == codex and window.panel.visible: window.toggle()
+		else: window.panel.hide()
 	_sync_menu_pause()
 
 func _toggle_menu(window) -> void:
 	if window == null: return
 	var was_open: bool = window.panel.visible
+	_pending_region_gate = ""
 	for other in _menu_windows():
-		if other != window: other.panel.hide()
+		if other != window:
+			if other == codex and other.panel.visible: other.toggle()
+			else: other.panel.hide()
 	if was_open:
 		window.toggle()
 	else:
+		if window == campaign_panel: window.refresh()
 		if window == dungeon_panel: window.configure(inventory.level,next_difficulty,dungeon_layout.get("activityId",""))
+		if window == local_region_panel:
+			if region_journey == null: return
+			window.configure(region_layout,region_journey.exploration(),region_view.cell_at(player.global_position),inventory.level,region_view.dimensions_m(),region_view.site_placements,region_journey.discovered_sites())
+		if window == region_panel:
+			var current: String = region_journey.zone() if region_journey != null else "town"
+			var discovered: Array = region_journey.travel.snapshot().discovered if region_journey != null else ["town"]
+			window.configure(inventory.level,current,discovered,in_refuge and refuge_view.nearby(player) == "world","" if in_refuge or region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento"))
 		window.toggle()
 	_sync_menu_pause()
+
+func _pause_context() -> Dictionary:
+	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else ("Refugio" if in_refuge else (RegionBridge.World.get_zone(region_layout.zoneId).name if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
+	var warning := "Se guardará el personaje. La expedición actual y el botín sin recoger se perderán." if _save_allowed else "Modo sin guardado: el personaje y la expedición se descartarán."
+	if campaign != null: warning += " El diario se guardará con el personaje." if _save_allowed else " El diario de campaña no se conservará."
+	if _save_allowed and _save_blocked: warning = "El checkpoint está bloqueado; no se podrá regresar guardando."
+	return {"canSave":_save_allowed and not _save_blocked,"description":"%s · %s · Nivel %d" % [location,Classes.definition(selected_class).name,inventory.level],"warning":warning}
+
+func _return_title() -> bool:
+	if _transitioning or _changing_class or not is_instance_valid(pause_menu) or not pause_menu.panel.visible: return false
+	var title := load("res://scenes/start_menu.tscn") as PackedScene
+	if title == null: return false
+	if _save_allowed and not save_character(): return false
+	_transitioning = true
+	_close_panels()
+	ProjectSettings.set_setting("edran/title_from_game",true)
+	if get_tree().change_scene_to_packed(title) != OK:
+		ProjectSettings.set_setting("edran/title_from_game",false)
+		_transitioning = false
+		pause_menu.panel.show()
+		return false
+	return true
 
 func _exit_tree() -> void:
 	_exiting = true
@@ -306,15 +572,34 @@ func _exit_tree() -> void:
 func _handle_menus() -> bool:
 	if Input.is_action_just_pressed("close_menu"):
 		if player.inventory_open: _close_panels()
+		else: _toggle_menu(pause_menu)
+		return true
+	if Input.is_action_just_pressed("local_map") and region_journey != null:
+		_toggle_menu(local_region_panel)
+		return true
+	if Input.is_action_just_pressed("collection_codex") and codex != null:
+		_toggle_menu(codex)
+		return true
+	if Input.is_action_just_pressed("progression_details") and progression_view != null:
+		_toggle_menu(progression_view)
 		return true
 	if Input.is_action_just_pressed("hud_details"):
-		hud.toggle_details()
+		_toggle_menu(character_sheet)
+		return true
+	if Input.is_action_just_pressed("skills_menu") and skill_panel!=null:
+		_toggle_menu(skill_panel)
+		return true
+	if Input.is_action_just_pressed("campaign_journal") and campaign_panel != null:
+		_toggle_menu(campaign_panel)
+		return true
 	if Input.is_action_just_pressed("inventory"):
 		_toggle_menu(inventory_panel)
 		return true
-	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel]]:
+	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel],["world_map",region_panel],["passive_atlas",passive_panel]]:
 		if entry[1] == null or not Input.is_action_just_pressed(entry[0]): continue
-		if entry[1] == class_panel and dungeon_run != null:
+		if (region_journey != null or interior_view != null) and entry[1] in [class_panel,dungeon_panel]:
+			hud.notice.text = "Regresá al Refugio para cambiar de personaje o abrir expedición."
+		elif entry[1] == class_panel and dungeon_run != null:
 			checkpoint_status = "Volvé a la arena antes de cambiar de personaje."
 			hud.notice.text = checkpoint_status
 		else:
@@ -323,7 +608,8 @@ func _handle_menus() -> bool:
 	return player.inventory_open or get_tree().paused
 
 func start_dungeon(activity_id: String, seed: int = -1) -> bool:
-	if not calibrated or _transitioning or dungeon_run != null or _changing_class or not player.health.alive(): return false
+	if interior_view != null: return false
+	if not calibrated or _transitioning or dungeon_run != null or region_journey != null or _changing_class or not player.health.alive(): return false
 	var chosen_seed: int = randi() if seed == -1 else seed
 	var run_id := "dungeon:" + Crypto.new().generate_random_bytes(16).hex_encode()
 	var prepared := DungeonBridge.prepare(activity_id,chosen_seed,inventory.level,next_difficulty,run_id,battle)
@@ -336,6 +622,10 @@ func start_dungeon(activity_id: String, seed: int = -1) -> bool:
 		view.free()
 		return false
 	_transitioning = true
+	_return_refuge = in_refuge
+	in_refuge = false
+	refuge_view = null
+	if refuge_map != null: refuge_map.hide()
 	_close_panels()
 	_dispose_world()
 	_run_id = run_id
@@ -399,10 +689,132 @@ func _return_to_arena() -> void:
 	journal = Journal.new()
 	journal.start("arena_training")
 	player.reset_expedition(Vector3(0,.1,4))
-	_build_arena_world()
+	if _return_refuge:
+		_build_refuge()
+	else:
+		_build_arena_world()
 	_snap_camera()
 	hud.notice.text = _last_activity
 	_transitioning = false
+
+func _start_region(destination: String, seed: int = -1) -> bool:
+	if not calibrated or not in_refuge or region_journey != null or dungeon_run != null or _transitioning or not player.health.alive(): return false
+	if player.inventory_open and not region_panel.panel.visible: return false
+	if refuge_view.nearby(player) != "world" or not destination in ["f0","f1","f2","f3","f4"]: return false
+	var journey = RegionBridge.new()
+	journey.campaign = campaign
+	var world_seed: int = randi() if seed == -1 else seed
+	var id := "world:" + Crypto.new().generate_random_bytes(16).hex_encode()
+	if not journey.configure(id,world_seed,next_difficulty): return false
+	var preparation: Dictionary = journey.prepare(destination,inventory.level,battle)
+	if preparation.is_empty(): return false
+	var view = RegionView.new()
+	if not view.configure(preparation.layout):
+		view.free()
+		return false
+	if _save_allowed and not save_character():
+		view.free()
+		return false
+	if not journey.commit(preparation,inventory.level,battle):
+		view.free()
+		return false
+	_transitioning = true
+	_close_panels()
+	region_journey = journey
+	_fresh_run("region")
+	_enter_region(preparation,view,true)
+	_transitioning = false
+	return true
+
+func _enter_region(preparation: Dictionary, view, first: bool) -> void:
+	_dispose_world()
+	in_refuge = false
+	refuge_view = null
+	refuge_map.hide()
+	region_view = view
+	region_layout = preparation.layout
+	_pending_region_gate = ""
+	_zone = view
+	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
+	difficulty = region_layout.difficultyIndex
+	workshop.difficulty = difficulty
+	remaining = 0
+	boss_spawned = true
+	add_child(_zone)
+	var arrival: Vector3 = view.position_for(preparation.arrival)
+	if first: player.reset_expedition(arrival)
+	else:
+		# In a continuous expedition, no free heal, potion refill or cooldown reset.
+		player.global_position = arrival
+		player.velocity = Vector3.ZERO
+	for spawn in preparation.members:
+		if not region_journey.defeated(spawn.id):
+			_spawn(view.position_for_member(spawn),spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id,preparation.creatures[spawn.id],spawn.get("campaignEliteId",""))
+	view.update_level(inventory.level)
+	discovery = Discovery.new()
+	view.add_child(discovery)
+	discovery.configure(region_journey,view,player,func(): return inventory.level)
+	_world_env.environment = RegionView.Presentation.make_environment(region_layout.paletteId)
+	camera.size = 18
+	_last_region_cell = view.cell_at(player.global_position)
+	region_journey.reveal(_last_region_cell)
+	region_map.configure(region_layout,region_journey.exploration())
+	region_map.show()
+	region_map.set_sites(view.site_placements,region_journey.discovered_sites())
+	region_map.update_marker(view.cell_at(player.global_position),inventory.level)
+	_campaign_visit(region_layout.zoneId)
+	_snap_camera()
+	hud.notice.text = "Explorá la región · Tab mapa local · G mapa de actos."
+
+func _travel_region(destination: String) -> bool:
+	if region_journey == null or _transitioning or player.inventory_open or not player.health.alive(): return false
+	if region_view.nearby(player) != destination or destination.is_empty(): return false
+	if player.attack_timer > 0 or player.skill_timer > 0 or player.dodge_timer > 0: return false
+	var preparation: Dictionary = region_journey.prepare(destination,inventory.level,battle)
+	if preparation.is_empty():
+		hud.notice.text = "Entrada bloqueada: nivel insuficiente o ruta no válida."
+		return false
+	var has_loot := get_tree().get_nodes_in_group("interactables").any(func(n): return n is Pickup and n.available())
+	if has_loot and _pending_region_gate != destination:
+		_pending_region_gate = destination
+		hud.notice.text = "E otra vez para viajar. El botín sin recoger queda atrás."
+		return false
+	var view
+	if destination != "town":
+		view = RegionView.new()
+		if not view.configure(preparation.layout):
+			view.free()
+			return false
+	if _save_allowed and not save_character():
+		if is_instance_valid(view): view.free()
+		return false
+	if is_instance_valid(discovery): discovery.cancel()
+	if not region_journey.commit(preparation,inventory.level,battle):
+		if is_instance_valid(view): view.free()
+		return false
+	_transitioning = true
+	if destination == "town":
+		_dispose_world()
+		_fresh_run("refuge")
+		_build_refuge()
+		player.global_position = RefugeView.LOCATIONS.world + Vector3(0,.1,0)
+		_snap_camera()
+		hud.notice.text = "Expedición finalizada. Se conserva tu progreso y botín recogido."
+	else:
+		_enter_region(preparation,view,false)
+	_transitioning = false
+	return true
+
+func _leave_regions_after_defeat() -> bool:
+	if region_journey == null or player.health.alive() or _transitioning: return false
+	if _save_allowed and not save_character(): return false
+	_transitioning = true
+	_dispose_world()
+	_fresh_run("refuge")
+	_build_refuge()
+	_snap_camera()
+	_transitioning = false
+	return true
 
 func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 	var body := StaticBody3D.new()
@@ -423,14 +835,20 @@ func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 	body.add_child(collider)
 	_zone.add_child(body)
 
-func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "") -> void:
+func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "", creature: Dictionary = {}, campaign_elite_id: String = "") -> void:
 	var enemy := Enemy.new()
+	if not campaign_elite_id.is_empty(): enemy.set_meta("campaign_elite_id",campaign_elite_id)
 	enemy.boss = boss
+	enemy.creature_content = creature.duplicate(true)
 	enemy.target = player
 	enemy.position = pos
 	_spawn_sequence += 1
 	enemy.set_meta("reward_id", spawn_id if not spawn_id.is_empty() else "enemy:%d" % _spawn_sequence)
-	if not spawn_id.is_empty():
+	if not spawn_id.is_empty() and region_journey != null:
+		enemy.set_meta("region_spawn_id",spawn_id)
+		enemy.set_meta("region_run_id",_run_id)
+		enemy.path_provider = region_view.next_waypoint
+	elif not spawn_id.is_empty():
 		enemy.set_meta("dungeon_spawn_id",spawn_id)
 		enemy.set_meta("dungeon_run_id",_run_id)
 		enemy.path_provider = dungeon_view.next_waypoint
@@ -438,6 +856,7 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 		var encounter_level := mini(70, inventory.level + (1 if boss else 0))
 		enemy.encounter_profile = profile.duplicate(true) if not profile.is_empty() else battle.encounter(encounter_level,difficulty,"minijefe" if boss else "normal")
 	enemy.defeated.connect(_on_enemy_defeated)
+	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
 	remaining += 1
 
@@ -447,8 +866,33 @@ func _on_enemy_defeated(enemy) -> void:
 	if dungeon_run != null:
 		if enemy.get_meta("dungeon_run_id","") != _run_id: return
 		if not dungeon_run.record_defeat(str(enemy.get_meta("dungeon_spawn_id",""))): return
+	if region_journey != null:
+		var spawn_id: String = enemy.get_meta("region_spawn_id","")
+		if enemy.get_meta("region_run_id","") != _run_id or region_journey.defeated(spawn_id) or session.awarded.has(enemy.get_instance_id()): return
+		if enemy.has_meta("campaign_elite_id"):
+			# All three ledgers share this synchronous transaction. Reject a stale or
+			# substituted actor before recording a regional defeat or awarding loot.
+			var prepared: Dictionary = region_journey._prepared.get(region_layout.zoneId,{})
+			var member: Array = prepared.get("members",[]).filter(func(m): return m.id==spawn_id and m.get("campaignEliteId","")==enemy.get_meta("campaign_elite_id"))
+			if campaign==null or get_tree().paused or member.size()!=1 or prepared.profiles.get(spawn_id)!=enemy.encounter_profile or prepared.creatures.get(spawn_id)!=enemy.creature_content: return
+			if not campaign.elites.claim(campaign,region_layout,enemy.get_meta("campaign_elite_id"),spawn_id,enemy.creature_content.creatureId):
+				push_error("Campaign elite proof rejected")
+				return
+		if not region_journey.record_defeat(spawn_id): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
+	audiovisual.emit_event("death", enemy.global_position)
+	if not enemy.creature_content.is_empty(): collection.defeat(enemy.creature_content.creatureId,enemy.encounter_profile.get("archetype",""))
+	if region_journey != null and campaign != null and not get_tree().paused:
+		var obj: Dictionary = campaign.current()
+		if obj.get("kind","") == "defeat":
+			var target: String = obj.targetId
+			var archetype: String = enemy.encounter_profile.get("archetype","")
+			var matches: bool = (target == region_layout.zoneId and archetype != "jefe") or (target == "élite" and archetype == "élite") or (enemy.boss and archetype == "jefe" and target == enemy.creature_content.get("creatureId",""))
+			if matches and obj.id != "camp-0-elites" and not enemy.has_meta("campaign_elite_id"):
+				campaign.record("defeat",target,region_layout.zoneId,_run_id+"/"+str(enemy.get_meta("region_spawn_id","")))
+	if is_instance_valid(discovery) and discovery.record_defeat(enemy) and discovery._state.status == "success":
+		hud.notice.text = "Encargo completado · bajas registradas en esta expedición."
 	remaining -= 1
 	var event_id := "defeat:%d" % enemy.get_instance_id()
 	var reward_id := str(enemy.get_meta("reward_id"))
@@ -476,7 +920,7 @@ func _on_enemy_defeated(enemy) -> void:
 		session.items[-1] = "Loot no disponible"
 	if xp > 0 and player.progression.grant(event_id, xp).is_empty():
 		push_error("XP receipt rejected: " + event_id)
-	if dungeon_run == null: journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
+	if dungeon_run == null and region_journey == null: journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
 	if not payload.is_empty():
 		var pickup = Pickup.new()
 		pickup.payload = payload
@@ -486,6 +930,7 @@ func _on_enemy_defeated(enemy) -> void:
 	if dungeon_run != null:
 		if dungeon_run.can_exit(): dungeon_portal.set_unlocked(true)
 		return
+	if region_journey != null: return
 	if remaining == 0 and not boss_spawned and player.health.alive():
 		boss_spawned = true
 		_spawn(Vector3(0, 0.1, -9), true)
@@ -509,6 +954,76 @@ func _chest_payload() -> Dictionary:
 	return reward_issuer.issue("chest:arena_cache", "alijo", inventory.level if calibrated else 1, inventory.character_class, inventory.level,difficulty)
 
 # Live flags are derived from committed gameplay, not UI. Area is per cast.
+# Comparison uses neutral conditions for both full loadouts; never changes live stats.
+func _compare_item(id: String) -> Dictionary:
+	if not calibrated or not workshop.ready() or not battle.ready():
+		return {"available":false,"reason":"Comparación real disponible en combate calibrado."}
+	var state: Dictionary = player.progression.snapshot()
+	var allocation: Dictionary = paragon.snapshot()
+	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation)
+	var next: Dictionary = workshop.preview_replacement(id,inventory.character_class,state,{},allocation)
+	if old.is_empty() or next.is_empty():
+		return {"available":false,"reason":"No equipable: clase, nivel o combinación de gemas/equipo."}
+	var old_attack: Dictionary = battle.attack_profile(old.effective)
+	var next_attack: Dictionary = battle.attack_profile(next.effective)
+	if old_attack.is_empty() or next_attack.is_empty(): return {"available":false,"reason":"No se pudo calcular el perfil."}
+	return {"available":true,"metrics":[
+		{"name":"DPS básico","old":old_attack.dps,"new":next_attack.dps},
+		{"name":"Vida máxima","old":old.effective.health,"new":next.effective.health},
+		{"name":"Resistencia","old":old.effective.resistance,"new":next.effective.resistance},
+		{"name":"Armadura","old":old.effective.armor,"new":next.effective.armor}]}
+
+# Read-only connection to C's published 036C/037C views. The same live
+# evaluator backs both this panel and inventory comparison.
+func _find_bag_item(id: String) -> Dictionary:
+	for item in inventory.bag():
+		if item.id == id: return item
+	return {}
+
+func _open_build_inspector(id: String) -> bool:
+	if build_inspector == null or not inventory_panel.panel.visible or _transitioning or not player.health.alive() or _find_bag_item(id).is_empty(): return false
+	_inspect_item_id = id
+	_toggle_menu(build_inspector)
+	return build_inspector.panel.visible
+
+func _inspection_snapshot() -> Dictionary:
+	if not calibrated or not workshop.ready(): return {}
+	var item := _find_bag_item(_inspect_item_id)
+	if item.is_empty(): return {}
+	var state: Dictionary = player.progression.snapshot()
+	var allocation: Dictionary = paragon.snapshot()
+	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation)
+	var next: Dictionary = workshop.preview_replacement(item.id,inventory.character_class,state,{},allocation)
+	var model := {"characterId":Profile.campaign_id(selected_class),"cls":selected_class,"candidateId":item.id,"slot":item.slot,"targetSlot":item.slot,"twoHand":item.get("twoHand",false),"twoHandVerified":false,
+		"comparison":_compare_item(item.id),"before":old.get("contributions",[]),"after":next.get("contributions",[])}
+	if model != _inspect_last:
+		_inspect_last = model.duplicate(true)
+		_inspect_revision += 1
+	model.revision = _inspect_revision
+	return model
+
+func _inspection_action(intent: Dictionary) -> bool:
+	if not is_instance_valid(build_inspector) or not build_inspector.panel.visible or _transitioning or not player.health.alive() or intent.size()!=4 or intent.get("kind")!="quote": return false
+	var model := _inspection_snapshot()
+	if model.is_empty() or intent.get("characterId")!=model.characterId or intent.get("revision")!=model.revision or intent.get("itemId")!=model.candidateId: return false
+	if model.twoHand or not model.comparison.available: return false
+	# A consultation: never calls equip, workshop.execute or profile_store.
+	return true
+
+func _progression_snapshot() -> Dictionary:
+	if not calibrated or not workshop.ready(): return {}
+	var state: Dictionary = player.progression.snapshot()
+	var model := {"characterId":Profile.campaign_id(selected_class),"progression":state,"preview":_combat_snapshot()}
+	if model != _progression_last:
+		_progression_last = model.duplicate(true)
+		_progression_revision += 1
+	model.revision = _progression_revision
+	# There is no active Godot Renacer schema; do not pretend legacy rewards
+	# exist or allow resetting Paragon. Only actual level/stat data is displayed.
+	model.authority = {"characterId":model.characterId,"cls":selected_class,"level":state.level,"paragonRank":state.paragonRank,"revision":model.revision,"ruleset":"godot-pending"}
+	model.snapshot = model.authority.duplicate(true)
+	return model
+
 func _combat_snapshot(extra: Dictionary = {}) -> Dictionary:
 	if not workshop.ready(): return {}
 	var flags := extra.duplicate()
@@ -538,6 +1053,9 @@ func _refresh_equipped_stats() -> void:
 
 func _on_progression_changed(result: Dictionary) -> void:
 	inventory.level = result.state.level
+	if passive_authority != null: passive_authority.sync()
+	if is_instance_valid(region_view): region_view.update_level(inventory.level)
+	if is_instance_valid(refuge_view): refuge_view.update_level(inventory.level)
 	_refresh_equipped_stats()
 	if inventory_panel.bag_list != null: inventory_panel.refresh()
 
@@ -546,7 +1064,31 @@ func _update_camera(delta: float) -> void:
 	camera.global_position = camera.global_position.lerp(desired, minf(delta * 7, 1))
 
 func _interact() -> bool:
-	if not player.health.alive():
+	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning:
+		return false
+	if interior_view != null:
+		var contact: String = interior_view.nearby(player)
+		if contact == "town": return _leave_interior()
+		if not contact.is_empty(): return _talk_interior(contact)
+		return false
+	if in_refuge:
+		var id: String = refuge_view.nearby(player)
+		if id in ["i0","i1","i2","i3"]: return _enter_interior(id)
+		if id == "world":
+			_toggle_menu(region_panel)
+			return true
+		if id == "training": return _open_training()
+		if id == "smith" and workshop_panel != null:
+			_toggle_menu(workshop_panel)
+			return true
+		if id == "cube" and cube_panel != null:
+			_toggle_menu(cube_panel)
+			return true
+		if id in ["crypt","ruins","caverns"]:
+			if not start_dungeon(id):
+				hud.notice.text = "Entrada bloqueada: nivel insuficiente o guardado no válido."
+				return false
+			return true
 		return false
 	var nearest: Node3D = null
 	var distance := 2.0
@@ -554,17 +1096,29 @@ func _interact() -> bool:
 		if not target.available():
 			continue
 		var d: float = target.global_position.distance_to(player.global_position)
-		if d <= distance and (dungeon_run == null or CombatPath.clear_path(player,target)):
+		if d <= distance and ((dungeon_run == null and region_journey == null) or CombatPath.clear_path(player,target)):
 			distance = d
 			nearest = target
-	if nearest != null and nearest.interact(inventory,player.global_position): return true
+	if nearest != null and nearest.interact(inventory,player.global_position):
+		if nearest is Pickup: audiovisual.collected_item(nearest.payload)
+		return true
+	if region_journey != null:
+		var destination: String = region_view.nearby(player)
+		if not destination.is_empty(): return _travel_region(destination)
+		if is_instance_valid(discovery):
+			var message: String = discovery.interact()
+			if not message.is_empty():
+				hud.notice.text = message
+				region_map.set_sites(region_view.site_placements,region_journey.discovered_sites())
+				return true
+		return false
 	return try_dungeon_exit() if dungeon_run != null else false
 
 func save_character() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
-	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon)
+	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign)
 	# Revalidate before writing, including all generated originals and histories.
 	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class).is_empty():
 		checkpoint_status = "Estado inválido: no se guardó."
@@ -573,7 +1127,7 @@ func save_character() -> bool:
 		checkpoint_status = "No se pudo guardar; punto anterior conservado."
 		return false
 	_profile_slot = profile_store.candidates()[0].slot
-	checkpoint_status = "Personaje guardado · próxima expedición: " + DIFFICULTIES[next_difficulty]
+	checkpoint_status = "Personaje y diario guardados · próxima expedición: " + DIFFICULTIES[next_difficulty]
 	return true
 
 func _has_class_checkpoint(cls: String) -> bool:
@@ -585,7 +1139,8 @@ func _has_class_checkpoint(cls: String) -> bool:
 # Explicit selector action only. Separate one-slot-per-class checkpoint paths;
 # never change the class of the live character or overwrite a different profile.
 func switch_character(cls: String) -> bool:
-	if not calibrated or dungeon_run != null or _transitioning or _changing_class or not Classes.valid(cls) or cls == selected_class: return false
+	if interior_view != null: return false
+	if not calibrated or dungeon_run != null or region_journey != null or _transitioning or _changing_class or not Classes.valid(cls) or cls == selected_class: return false
 	if _save_allowed and not save_character(): return false
 	_changing_class = true
 	_close_panels()
@@ -594,19 +1149,37 @@ func switch_character(cls: String) -> bool:
 	return true
 
 func _process(delta: float) -> void:
-	if _handle_menus():
+	var menu_open := _handle_menus()
+	_update_audiovisual(delta)
+	if menu_open:
+		if is_instance_valid(discovery):
+			discovery.advance(0)
+			hud.quest_label.get_parent().get_parent().show()
 		_refresh_hud()
 		return
 	if calibrated:
 		if Input.is_action_just_pressed("difficulty_down"): next_difficulty = maxi(0,next_difficulty-1)
 		if Input.is_action_just_pressed("difficulty_up"): next_difficulty = mini(3,next_difficulty+1)
 		if Input.is_action_just_pressed("save_character"): save_character()
-		if Input.is_action_just_pressed("load_character") and dungeon_run != null:
-			checkpoint_status = "Abandoná la mazmorra antes de cargar otro checkpoint (M)."
+		if Input.is_action_just_pressed("load_character") and (dungeon_run != null or region_journey != null or interior_view != null):
+			checkpoint_status = "Regresá al Refugio antes de cargar otro checkpoint."
 		elif Input.is_action_just_pressed("load_character") and _save_allowed and not _save_blocked and not profile_store.candidates().is_empty():
 			get_tree().reload_current_scene()
 			return
+	if calibrated and Input.is_action_just_pressed("refuge"):
+		_go_refuge()
+		return
 	if Input.is_action_just_pressed("restart"):
+		if interior_view != null:
+			hud.notice.text = "Usá la salida del interior (E)."
+			return
+		if region_journey != null:
+			if not player.health.alive(): _leave_regions_after_defeat()
+			else: hud.notice.text = "Usá la puerta de regreso. Esc permite guardar y volver al menú."
+			return
+		if in_refuge:
+			hud.notice.text = "Entrá al campo de entrenamiento o a una mazmorra."
+			return
 		if dungeon_run != null:
 			if not player.health.alive():
 				if not abandon_dungeon(): checkpoint_status = "No se pudo guardar; F6 para comprobar el checkpoint."
@@ -628,17 +1201,164 @@ func _process(delta: float) -> void:
 			dungeon_layout.spawns.size()-remaining,dungeon_layout.spawns.size(),
 			"Salida abierta (E)" if dungeon_run.can_exit() else "Salida sellada"])
 		if dungeon_run.can_exit() and player.health.alive(): hud.notice.text = "Recogé tu botín y alcanzá la salida verde."
+	elif region_journey != null:
+		var cell: Vector2i = region_view.cell_at(player.global_position)
+		if cell != _last_region_cell:
+			_last_region_cell = cell
+			if region_journey.reveal(cell): region_map.update_exploration(region_journey.exploration())
+		region_map.update_marker(cell,inventory.level)
+		var hint := ""
+		if is_instance_valid(discovery):
+			discovery.advance(delta)
+			hud.quest_label.get_parent().get_parent().visible = not discovery.hud_visible()
+			hint = discovery.nearby_hint()
+		hud.set_quest("%s · Enemigos: %d · %s" % [RegionBridge.World.get_zone(region_layout.zoneId).name,remaining,hint if not hint.is_empty() else campaign.hint()])
+		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
+		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
+	elif interior_view != null:
+		hud.set_quest(Interior.Catalog.get_interior(interior_view.layout.id).name + " · " + campaign.hint())
+	elif in_refuge:
+		refuge_map.update_marker(player.global_position,inventory.level)
+		hud.set_quest("REFUGIO · " + campaign.hint())
 	else:
 		hud.set_quest(journal.description("arena_training"))
+
+func _update_audiovisual(delta: float) -> void:
+	# Training shares the refuge soundscape, not its travel or quest identity.
+	var zone := "town"
+	var biome := "refuge"
+	if interior_view != null:
+		zone = interior_view.layout.id
+		biome = "interior"
+	elif region_journey != null:
+		zone = region_layout.zoneId
+		biome = region_layout.paletteId
+	elif dungeon_run != null:
+		zone = dungeon_layout.activityId
+		biome = "interior"
+	audiovisual.tick(delta,get_tree().paused,zone,biome,player,_zone)
 
 func _refresh_hud() -> void:
 	var wallet: int = -1
 	if calibrated and workshop.ready():
 		wallet = workshop.wallet_gold()
-	hud.refresh(player,session,remaining,inventory.mode(),wallet)
+	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge or region_journey != null or interior_view != null)
+	var focus = null
+	var best := 9.0
+	if not in_refuge and not player.inventory_open and player.health.alive():
+		for enemy in get_tree().get_nodes_in_group("enemies"):
+			if not is_instance_valid(enemy) or enemy.get_parent() != _zone or not enemy.health.alive() or not camera.is_position_in_frustum(enemy.global_position+Vector3.UP): continue
+			var distance: float = player.global_position.distance_to(enemy.global_position)
+			if distance < best:
+				best = distance
+				focus = enemy
+	hud.show_target(focus.inspection() if focus != null else {})
+	if region_journey != null and remaining == 0 and player.health.alive():
+		hud.notice.text = "Zona despejada · explorá las puertas (E)." if _pending_region_gate.is_empty() else "E otra vez para viajar; botín no recogido."
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
-N personajes · M expediciones · P Paragon\nF6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
+N personajes · M expediciones · P Paragon\nJ diario · B códice (sesión) · F2 progresión
+F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
 %s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
 	elif not checkpoint_status.is_empty():
 		hud.set_expedition(checkpoint_status)
+
+
+# Campaign pilot: physical contacts and committed transitions are the sole sources.
+# The profile v4 checkpoint couples progress with its validated event ledger.
+func _campaign_visit(zone: String) -> void:
+	if campaign == null: return
+	collection.visit(zone)
+	campaign.record("discover",zone,zone,_run_id+"/visit/"+zone+"/"+str(campaign._state.revision))
+
+func _clear_campaign_context() -> void:
+	_campaign_npc = ""
+	_campaign_dialogue = {}
+	_campaign_context_revision += 1
+	_campaign_sent.clear()
+
+func _campaign_snapshot() -> Dictionary:
+	if campaign == null: return {}
+	var services: Array = []
+	if interior_view != null and not _campaign_npc.is_empty() and interior_view.nearby(player) == _campaign_npc and player.health.alive():
+		for service in ServiceCatalog.list_for_npc(_campaign_npc):
+			services.append({"id":service.id,"available":true,"revision":_campaign_context_revision})
+		return campaign.snapshot(_campaign_dialogue,services)
+	return campaign.snapshot()
+
+func _campaign_action(intent: Dictionary) -> bool:
+	if campaign == null or campaign_panel == null or not campaign_panel.panel.visible or _transitioning or not player.health.alive(): return false
+	if intent.get("kind") == "track" and intent.size() == 3:
+		if not intent.get("id") is String or not intent.get("revision") is int: return false
+		return campaign.track(intent.id,intent.revision)
+	if interior_view == null or _campaign_npc.is_empty() or interior_view.nearby(player) != _campaign_npc or not intent.get("revision") is int or intent.revision != _campaign_context_revision or not intent.get("id") is String: return false
+	if intent.get("kind") == "dialogue" and intent.size() == 4:
+		if _campaign_dialogue.is_empty() or intent.get("id") != _campaign_dialogue.id or intent.get("choice") != "close": return false
+		_campaign_dialogue = {}
+		return true
+	if intent.get("kind") == "service" and intent.size() == 3:
+		var service := ServiceCatalog.get_service(intent.id)
+		if service.is_empty() or service.npcId != _campaign_npc or _campaign_sent.has(service.id): return false
+		_campaign_sent[service.id] = true
+		if service.id == "mapa-routes":
+			campaign.record("interact","mapa",interior_view.layout.id,_run_id+"/npc/mapa/"+str(campaign._state.revision))
+		# A consultation, not a purchase, buff, teleport, or reward.
+		hud.notice.text = service.name + " · " + service.description
+		return true
+	return false
+
+func _enter_interior(id: String) -> bool:
+	if not calibrated or not in_refuge or _transitioning or player.inventory_open or not player.health.alive() or get_tree().paused or refuge_view.nearby(player) != id: return false
+	if Interior.Catalog.get_interior(id).is_empty(): return false
+	var view = Interior.new()
+	if not view.configure(id,713+int(id.substr(1))):
+		view.free()
+		return false
+	if _save_allowed and not save_character():
+		view.free()
+		return false
+	_transitioning = true
+	_dispose_world()
+	_fresh_run("interior")
+	in_refuge = false
+	refuge_view = null
+	refuge_map.hide()
+	interior_view = view
+	_zone = view
+	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(view)
+	player.global_position = view.position_for(view.layout.entrance)
+	player.velocity = Vector3.ZERO
+	_campaign_visit(id)
+	_snap_camera()
+	hud.notice.text = "Interior seguro · acercate a un personaje para conversar (E)."
+	_transitioning = false
+	return true
+
+func _leave_interior() -> bool:
+	if interior_view == null or _transitioning or player.inventory_open or get_tree().paused or not player.health.alive() or interior_view.nearby(player) != "town": return false
+	var id: String = interior_view.layout.id
+	if _save_allowed and not save_character(): return false
+	_transitioning = true
+	_dispose_world()
+	_fresh_run("refuge")
+	_build_refuge()
+	player.global_position = RefugeView.LOCATIONS[id]+Vector3(0,.1,0)
+	_snap_camera()
+	_transitioning = false
+	return true
+
+func _talk_interior(npc: String) -> bool:
+	if campaign == null or interior_view == null or _transitioning or player.inventory_open or get_tree().paused or not player.health.alive() or interior_view.nearby(player) != npc or not interior_view.markers.has(npc): return false
+	_clear_campaign_context()
+	_campaign_npc = npc
+	var obj: Dictionary = campaign.current()
+	if npc == "tablon":
+		var chapter: int = obj.get("act",4)
+		var is_report: bool = obj.get("id","").ends_with("-report")
+		if obj.get("kind","") == "talk" and obj.get("targetId","") == npc:
+			campaign.record("talk",npc,interior_view.layout.id,_run_id+"/npc/"+npc+"/"+str(campaign._state.revision))
+		_campaign_dialogue = {"id":"camp-%d-%s" % [chapter,"report" if is_report else "brief"],"revision":_campaign_context_revision}
+	campaign_panel.configure(_campaign_snapshot,_campaign_action)
+	_toggle_menu(campaign_panel)
+	return true

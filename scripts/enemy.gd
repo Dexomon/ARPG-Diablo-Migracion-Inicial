@@ -1,9 +1,13 @@
 extends CharacterBody3D
 
 signal defeated(enemy)
+signal presentation_event(kind: String, position: Vector3, direction: Vector3)
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Visual = preload("res://scripts/visual.gd")
+const Attacks = preload("res://scripts/integration/encounter_attack.gd")
+const Assets=preload("res://scripts/asset_core/asset_catalog.gd")
+const Creatures = preload("res://scripts/encounter_core/creature_catalog.gd")
 const Feedback = preload("res://scripts/abilities/feedback.gd")
 var feedback = Feedback.new()
 
@@ -21,6 +25,25 @@ var damage_amount: int = 12
 var reach: float = 1.7
 var move_speed: float = 2.4
 var path_provider: Callable
+var skill_slow := 0.0
+var skill_stun:=0.0
+var skill_mark:=0.0
+# Only validated region metadata; never used to calculate damage or rewards.
+var creature_content: Dictionary = {}
+var display_name := ""
+var attack_spec: Dictionary = {}
+var attack_plan: Dictionary = {}
+
+func attack_label() -> String:
+	match attack_spec.get("shape","disk"):
+		"arc": return "Barrido frontal"
+		"line": return "Disparo dirigido"
+		"circle": return "Impacto de área"
+	return "Golpe cercano"
+
+func inspection() -> Dictionary:
+	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP}
+
 
 func _ready() -> void:
 	collision_layer = 4
@@ -45,32 +68,68 @@ func _ready() -> void:
 	add_child(collider)
 	add_child(visual)
 	add_child(feedback)
-	visual.setup("res://assets/models/rey_esqueleto.gltf" if boss else "res://assets/models/esqueleto.gltf", Color("#ad6552") if boss else Color("#c6c0a0"), r, h, true)
+	var asset := "res://assets/models/rey_esqueleto.gltf" if boss else "res://assets/models/esqueleto.gltf"
+	var tint := Color("#ad6552") if boss else Color("#c6c0a0")
+	display_name = "Guardián de entrenamiento" if boss else "Esqueleto"
+	if not creature_content.is_empty():
+		var creature := Creatures.get_creature(creature_content.creatureId)
+		display_name = creature_content.get("name",creature.name)
+		tint = Color(creature_content.tint)
+		match creature_content.modelKey:
+			"skeleton": asset = "res://assets/models/esqueleto.gltf"
+			"skeleton_king": asset = "res://assets/models/rey_esqueleto.gltf"
+			_: asset = ""
+		var record:=Assets.creature_asset(creature_content.creatureId)
+		if record.get("available",false) and ResourceLoader.exists(record.resourcePath): asset=record.resourcePath
+		# Art upgrade only. Existing catalog, combat/collision/loot stay canonical.
+		if creature_content.creatureId == "frost-golem" and ResourceLoader.exists("res://assets/edran_world_detail/frost_guardian.glb"):
+			asset = "res://assets/edran_world_detail/frost_guardian.glb"
+	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
+	reach = attack_spec.range
+	visual.setup(asset,tint,r,h,true)
 	telegraph = MeshInstance3D.new()
-	var disk := CylinderMesh.new()
-	disk.top_radius = reach
-	disk.bottom_radius = reach
-	disk.height = 0.025
-	telegraph.mesh = disk
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.9, 0.18, 0.10, 0.32)
+	mat.albedo_color = Color(0.92, 0.25, 0.10, 0.42)
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	telegraph.material_override = mat
-	telegraph.position.y = 0.02
 	add_child(telegraph)
+	telegraph.top_level = true
 	telegraph.hide()
+
+func _begin_attack() -> void:
+	state = State.WINDUP
+	timer = attack_spec.windup
+	attack_plan = Attacks.plan(attack_spec,global_position,target.global_position)
+	heading = attack_plan.forward
+	Attacks.visualize(telegraph,attack_plan)
+	if boss or encounter_profile.get("archetype","") == "élite":
+		presentation_event.emit("boss_warning" if boss else "elite_warning",global_position,heading)
+	visual.play("attack", true,timer)
+
+func _resolve_attack() -> bool:
+	telegraph.hide()
+	var hit := false
+	if is_instance_valid(target) and target.health.alive() and Attacks.contains(attack_plan,target.global_position) and Combat.clear_path(self,target):
+		hit = target.receive_hit(damage_amount)
+	attack_plan = {}
+	state = State.RECOVERY
+	timer = attack_spec.recovery
+	return hit
 
 func receive_hit(amount: int) -> bool:
 	var before: int = health.current
-	if not health.damage(amount): return false
+	if not health.damage(roundi(amount*1.3) if skill_mark>0 else amount): return false
 	feedback.damage_number(before - health.current, Color("#f0cd8a"), 3.0 if boss else 2.0)
 	return true
 
 func _defeat() -> void:
 	state = State.DEAD
+	attack_plan = {}
 	velocity = Vector3.ZERO
 	telegraph.hide()
+	if visual.animation_player != null: visual.animation_player.active = true
 	visual.play("defeat", true)
 	collision_layer = 0
 	collision_mask = 0
@@ -78,11 +137,27 @@ func _defeat() -> void:
 	get_tree().create_timer(1.5, false).timeout.connect(queue_free)
 
 func _physics_process(delta: float) -> void:
-	if state == State.DEAD or not is_instance_valid(target) or not target.health.alive():
+	if state == State.DEAD: return
+	if not is_instance_valid(target) or not target.health.alive():
+		telegraph.hide()
+		attack_plan = {}
+		state = State.IDLE
 		return
+	skill_slow=maxf(0,skill_slow-delta)
+	skill_stun=maxf(0,skill_stun-delta)
+	skill_mark=maxf(0,skill_mark-delta)
 	var offset: Vector3 = target.global_position - global_position
 	offset.y = 0
 	var distance := offset.length()
+	# Leave ongoing attacks/status timers intact, but skip distant idle actors.
+	if has_meta("region_spawn_id") and distance > 32 and state in [State.IDLE,State.CHASE]:
+		state = State.IDLE
+		velocity = Vector3.ZERO
+		visual.play("idle")
+		if visual.animation_player != null: visual.animation_player.active = false
+		return
+	if visual.animation_player != null and not visual.animation_player.active:
+		visual.animation_player.active = true
 	var desired := Vector3.ZERO
 	match state:
 		State.IDLE, State.CHASE:
@@ -90,11 +165,7 @@ func _physics_process(delta: float) -> void:
 				state = State.IDLE
 				visual.play("idle")
 			elif distance <= reach and Combat.clear_path(self, target):
-				state = State.WINDUP
-				timer = 1.05 if boss else 0.70
-				heading = offset.normalized() if distance > 0.001 else heading
-				telegraph.show()
-				visual.play("attack", true)
+				_begin_attack()
 			else:
 				state = State.CHASE
 				var pursuit := offset
@@ -102,23 +173,19 @@ func _physics_process(delta: float) -> void:
 					pursuit = path_provider.call(global_position,target.global_position)-global_position
 					pursuit.y = 0
 				if pursuit.length_squared() > .0001: heading = pursuit.normalized()
-				desired = pursuit.normalized() * move_speed
+				desired = pursuit.normalized() * move_speed * (.4 if skill_slow>0 else 1.0)
 				visual.play("walk")
 		State.WINDUP:
 			timer -= delta
 			if timer <= 0:
-				telegraph.hide()
-				# Circular preview matches circular damage; line of sight still required.
-				if distance <= reach and Combat.clear_path(self, target):
-					target.receive_hit(damage_amount)
-				state = State.RECOVERY
-				timer = 1.20 if boss else 0.55
+				_resolve_attack()
 		State.RECOVERY:
 			timer -= delta
 			if timer <= 0:
 				state = State.CHASE
 				visual.play("idle")
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(1, delta * 12))
+	if skill_stun>0: desired=Vector3.ZERO
 	velocity.x = desired.x
 	velocity.z = desired.z
 	velocity.y = -2.0 if is_on_floor() else velocity.y - 9.8 * delta

@@ -1,9 +1,17 @@
 extends CanvasLayer
 const Style = preload("res://scripts/ui/hud_theme.gd")
 const Catalog = preload("res://scripts/items/catalog.gd")
+const Filters=preload("res://scripts/stash_core/filter_rules.gd")
+const Symbols = preload("res://scripts/ui/item_symbols.gd")
+var _symbols = Symbols.new()
 const SLOTS := ["arma","casco","pecho","guantes","botas","anillo","amuleto"]
 const SLOT_NAMES := ["Arma","Casco","Coraza","Guantes","Botas","Anillo","Amuleto"]
 var inventory
+var compare_provider: Callable
+var inspect_selected: Callable
+var _inspect_button: Button
+var _comparison: VBoxContainer
+var _compare_hint: Label
 var panel: PanelContainer
 # Keep the original selection metadata API for existing regression clients.
 var bag_list: ItemList
@@ -17,6 +25,9 @@ var _equip_button: Button
 var _remove_button: Button
 var _selected_kind := ""
 var _selected_key := ""
+var _filter:=Filters.default_filter()
+var _filter_rarity:OptionButton
+var _filter_slot:OptionButton
 
 func _stack(parent: Control, heading: String, width: float) -> VBoxContainer:
 	var stack := VBoxContainer.new()
@@ -44,6 +55,26 @@ func _ready() -> void:
 	_title = Style.label("INVENTARIO",24,Style.BRONZE)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(_title)
+	_filter_rarity=OptionButton.new()
+	_filter_rarity.add_item("Todas las rarezas")
+	for rarity in Filters.RARITIES.slice(1): _filter_rarity.add_item(rarity.capitalize()+" o superior")
+	_filter_rarity.item_selected.connect(func(index):
+		_filter.minRarity=Filters.RARITIES[index]
+		_selected_kind=""
+		_selected_key=""
+		refresh())
+	header.add_child(_filter_rarity)
+	_filter_slot=OptionButton.new()
+	_filter_slot.add_item("Todas las ranuras")
+	for slot in SLOT_NAMES: _filter_slot.add_item(slot)
+	_filter_slot.item_selected.connect(func(index):
+		_filter.slots=SLOTS.duplicate() if index==0 else [SLOTS[index-1]]
+		_selected_kind=""
+		_selected_key=""
+		refresh())
+	header.add_child(_filter_slot)
+	_filter_rarity.visible=inventory.mode()=="loot2"
+	_filter_slot.visible=inventory.mode()=="loot2"
 	var close := Button.new()
 	close.text = "Cerrar  [I / Esc]"
 	close.pressed.connect(func(): panel.hide())
@@ -65,19 +96,36 @@ func _ready() -> void:
 	var detail := _stack(columns,"INSPECCIÓN",300)
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(285,340)
+	scroll.custom_minimum_size = Vector2(285,215)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	detail.add_child(scroll)
 	_detail = Style.label("Seleccioná una pieza para ver sus atributos.",15)
 	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_detail)
+	var details_stack := VBoxContainer.new()
+	details_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(details_stack)
+	_comparison = VBoxContainer.new()
+	_comparison.add_theme_constant_override("separation",4)
+	details_stack.add_child(_comparison)
+	_compare_hint = Style.label("",12,Style.MUTED)
+	_compare_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	details_stack.add_child(_compare_hint)
+	details_stack.add_child(HSeparator.new())
+	details_stack.add_child(_detail)
 	_equip_button = Button.new()
 	_equip_button.text = "Equipar"
 	_equip_button.custom_minimum_size.y = 40
 	_equip_button.pressed.connect(_equip)
 	detail.add_child(_equip_button)
+	_inspect_button = Button.new()
+	_inspect_button.text = "Comparación detallada"
+	_inspect_button.custom_minimum_size.y = 36
+	_inspect_button.visible = inspect_selected.is_valid()
+	_inspect_button.pressed.connect(func():
+		if _selected_kind == "bag" and inspect_selected.is_valid(): inspect_selected.call(_selected_key))
+	detail.add_child(_inspect_button)
 	_remove_button = Button.new()
 	_remove_button.text = "Desequipar"
 	_remove_button.custom_minimum_size.y = 40
@@ -118,8 +166,15 @@ func _tile(text: String, item: Dictionary, kind: String, key: String, dimensions
 	tile.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tile.clip_text = true
 	tile.disabled = item.is_empty()
+	var base_id := str(item.get("baseId",item.get("base_id","")))
+	var slot := str(item.get("slot",Catalog.base(base_id).get("slot",key if kind=="gear" else "")))
+	tile.icon = _symbols.icon(slot,base_id)
+	tile.add_theme_constant_override("icon_max_width",25)
+	if kind == "bag": tile.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if not item.is_empty():
-		tile.add_theme_color_override("font_color",_rarity(item))
+		var rarity := _rarity(item)
+		tile.add_theme_color_override("font_color",rarity)
+		tile.add_theme_stylebox_override("normal",Style.frame(Style.INK,rarity.darkened(.35),4))
 		tile.tooltip_text = inventory.label_for(item)
 		tile.pressed.connect(_select.bind(kind,key))
 		if _selected_kind == kind and _selected_key == key:
@@ -136,7 +191,13 @@ func refresh() -> void:
 			child.queue_free()
 	var bag: Array = inventory.bag()
 	var equipment: Dictionary = inventory.equipment()
-	_title.text = "INVENTARIO   ·   %d / %d" % [bag.size(),inventory.capacity]
+	var total:int=bag.size()
+	if inventory.mode()=="loot2": bag=bag.filter(func(item): return Filters.matches(item,_filter))
+	_title.text = "INVENTARIO · %d/%d" % [total,inventory.capacity]
+	if bag.size()!=total: _title.text+=" · %d visibles"%bag.size()
+	if _selected_kind=="bag" and not bag.any(func(item):return item.id==_selected_key):
+		_selected_kind=""
+		_selected_key=""
 	for i in range(SLOTS.size()):
 		var slot: String = SLOTS[i]
 		var item: Dictionary = equipment.get(slot,{})
@@ -175,10 +236,36 @@ func _show_detail() -> void:
 				break
 	_equip_button.disabled = item.is_empty() or _selected_kind != "bag"
 	_remove_button.disabled = item.is_empty() or _selected_kind != "gear"
+	_inspect_button.disabled = item.is_empty() or _selected_kind != "bag"
+	_show_comparison(item)
 	_detail.text = "Seleccioná una pieza para ver nivel, rareza y atributos." if item.is_empty() else inventory.details_for(item)
 	if item.is_empty():
 		_selected_kind = ""
 		_selected_key = ""
+
+func _show_comparison(item: Dictionary) -> void:
+	for node in _comparison.get_children():
+		_comparison.remove_child(node)
+		node.queue_free()
+	_compare_hint.text = ""
+	if item.is_empty() or _selected_kind != "bag" or not compare_provider.is_valid(): return
+	var result: Dictionary = compare_provider.call(str(item.id))
+	_comparison.add_child(Style.label("CAMBIO AL EQUIPAR",14,Style.BRONZE))
+	if not result.get("available",false):
+		_compare_hint.text = result.get("reason","Comparación no disponible")
+		return
+	var equipment: Dictionary = inventory.equipment()
+	var previous: Dictionary = equipment.get(item.get("slot",""),{})
+	_compare_hint.text = "Reemplaza: "+_name(previous) if not previous.is_empty() else "Ranura vacía"
+	_compare_hint.text += " · sin efectos temporales"
+	for metric in result.metrics:
+		var delta: float = metric.new-metric.old
+		var color := Color("#77c9a0") if delta > 0.00001 else (Color("#e39a90") if delta < -0.00001 else Style.MUTED)
+		var change := "+++ " if delta > 0.00001 else ("--- " if delta < -0.00001 else "= ")
+		var formatted := "%+.1f%%" % (delta/metric.old*100.0) if absf(metric.old) > 0.00001 else "%+.2f" % delta
+		var row := Style.label("%s  %s%s\n%.1f → %.1f" % [metric.name,change,formatted,metric.old,metric.new],14,color)
+		row.tooltip_text = "%.2f → %.2f" % [metric.old,metric.new]
+		_comparison.add_child(row)
 
 func toggle() -> bool:
 	panel.visible = not panel.visible

@@ -1,0 +1,5 @@
+# Vista de alijo
+
+Instanciar scripts/stash_view/stash_view.gd en el árbol. configure(provider,action) vincula el personaje hasta la siguiente configuración. toggle() abre/cierra; refresh() descarta selección. panel es PanelContainer. El proveedor entrega characterId, revision entera combinada de mochila/alijo, atRefuge booleano, inventory y stash como listas de vistas verificadas de Loot, capacity (mochila) y filter de FilterRules. Cada vista incluye ownerId, equipped booleano e ID del original. El inventario incluye las piezas equipadas marcadas; esas piezas ocupan sus slots propios. A verifica procedencia antes de construir el proveedor.
+
+stash_adapter.plan devuelve {} o {kind:"move",itemId,from,to,revision}. Usa quote_move y compara identidad, capacidad y revisiones. El panel vuelve a leer la autoridad al confirmar. La acción síncrona debe validar y guardar el traslado atómicamente y devolver bool. Un true bloquea otro envío sobre la misma revisión. A conserva el original, sus gemas e historial. El filtro visual y la selección sólo leen copias.

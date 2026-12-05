@@ -1,0 +1,156 @@
+extends CanvasLayer
+## Read-only modal of actual effective values. No stat rules or writes here.
+const Style = preload("res://scripts/ui/hud_theme.gd")
+const Classes = preload("res://scripts/character/class_catalog.gd")
+const GROUPS := [
+	["ATRIBUTOS",[["str","Fuerza",false],["dex","Destreza",false],["int","Inteligencia",false],["vit","Vitalidad",false]]],
+	["OFENSIVA",[["weapon","Daño de arma",false],["attacksPerSecond","Ataques / s",false],["critChance","Prob. de crítico",true],["critExtra","Daño crítico adicional",true],["additive","Bono de daño aditivo",true],["skillDamage","Daño de habilidad adicional",true]]],
+	["DEFENSA",[["armor","Armadura",false],["resistance","Resistencia",false],["health","Vida máxima evaluada",false],["physicalMitigation","Mitigación física (evaluador)",true],["elementalMitigation","Mitigación elemental (evaluador)",true],["dodge","Esquiva",true],["block","Prob. de bloqueo",true],["reduction","Reducción adicional",true]]],
+	["UTILIDAD",[["cooldown","Reducción de recarga",true],["resourceCost","Reducción de coste",true],["resourceGeneration","Generación adicional",true]]]
+]
+var panel: PanelContainer
+var heading: Label
+var disclaimer: Label
+var grid: GridContainer
+var scroll: ScrollContainer
+var close_button: Button
+var cards: Dictionary = {}
+var values: Dictionary = {}
+var breakdown: Label
+var _player
+var _inventory
+var _context: Callable
+
+func _ready() -> void:
+	layer = 22
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	panel = PanelContainer.new()
+	add_child(panel)
+	panel.theme = Style.theme()
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.offset_left = -370
+	panel.offset_right = 370
+	panel.offset_top = -230
+	panel.offset_bottom = 230
+	panel.add_theme_stylebox_override("panel",Style.frame(Color("#17202a"),Style.BRONZE,14))
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation",8)
+	panel.add_child(stack)
+	var top := HBoxContainer.new()
+	stack.add_child(top)
+	heading = Style.label("FICHA DEL PERSONAJE",21,Style.BRONZE)
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(heading)
+	close_button = Button.new()
+	close_button.text = "Cerrar · Esc"
+	close_button.pressed.connect(panel.hide)
+	top.add_child(close_button)
+	disclaimer = Style.label("",13,Style.MUTED)
+	disclaimer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	stack.add_child(disclaimer)
+	var summary := HBoxContainer.new()
+	summary.add_theme_constant_override("separation",8)
+	stack.add_child(summary)
+	for row in [["dps","DPS BÁSICO EST."],["hp","VIDA ACTUAL"],["resource","RECURSO"]]:
+		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel",Style.frame(Style.INK,Color("#665b46"),8))
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		summary.add_child(card)
+		var body := VBoxContainer.new()
+		card.add_child(body)
+		body.add_child(Style.label(row[1],12,Style.MUTED))
+		var value := Style.label("—",21,Style.TEXT)
+		body.add_child(value)
+		cards[row[0]] = value
+	scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	stack.add_child(scroll)
+	var content := VBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(content)
+	grid = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation",8)
+	grid.add_theme_constant_override("v_separation",8)
+	content.add_child(grid)
+	for group in GROUPS:
+		var section := PanelContainer.new()
+		section.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		section.add_theme_stylebox_override("panel",Style.frame(Style.INK,Color("#4b5660"),8))
+		grid.add_child(section)
+		var rows := VBoxContainer.new()
+		section.add_child(rows)
+		rows.add_child(Style.label(group[0],15,Style.BRONZE))
+		for row in group[1]:
+			var line := HBoxContainer.new()
+			rows.add_child(line)
+			var label := Style.label(row[1],13)
+			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			line.add_child(label)
+			var value := Style.label("—",14)
+			value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			line.add_child(value)
+			values[row[0]] = value
+	breakdown = Style.label("",13,Style.MUTED)
+	breakdown.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(breakdown)
+	panel.hide()
+	get_viewport().size_changed.connect(_fit)
+	_fit()
+
+func _fit() -> void:
+	var screen := get_viewport().get_visible_rect().size
+	var w := minf(740,screen.x-32)
+	var h := minf(460,screen.y-32)
+	panel.offset_left = -w*.5
+	panel.offset_right = w*.5
+	panel.offset_top = -h*.5
+	panel.offset_bottom = h*.5
+	grid.columns = 2 if w >= 640 else 1
+
+func configure(player, inventory, context: Callable) -> void:
+	_player = player
+	_inventory = inventory
+	_context = context
+
+func toggle() -> bool:
+	if panel.visible:
+		panel.hide()
+	else:
+		refresh()
+		scroll.scroll_vertical = 0
+		panel.show()
+		close_button.grab_focus()
+	return panel.visible
+
+static func _number(value: Variant, percent: bool) -> String:
+	if not (value is int or value is float) or not is_finite(value): return "—"
+	return "%.1f%%" % (value*100.0) if percent else "%.2f" % value
+
+func refresh() -> void:
+	if not is_instance_valid(_player): return
+	var progress: Dictionary = _player.progression.snapshot()
+	var stats: Dictionary = _player.stat_preview.get("effective",{})
+	heading.text = "%s · NIVEL %d%s" % [Classes.definition(_player.character_class).name.to_upper(),progress.level," · Paragon %d" % progress.paragonRank if progress.level == 70 else ""]
+	disclaimer.text = "Valores efectivos del equipo y Balance activo. DPS básico es una estimación, no daño real por segundo." if _player.calibrated else "Vista previa de referencia: estas cifras no gobiernan el combate de entrenamiento."
+	cards.dps.text = _number(_player.estimated_dps,false) if _player.calibrated else "—"
+	cards.hp.text = "%d / %d" % [_player.health.current,_player.health.maximum]
+	cards.resource.text = "%.0f / %.0f" % [_player.abilities.resource,_player.abilities.maximum]
+	var raw: Dictionary = _player.stat_preview.get("raw",{})
+	for group in GROUPS:
+		for row in group[1]:
+			var label: Label = values[row[0]]
+			label.text = _number(stats.get(row[0]),row[2])
+			var capped: bool = raw.has(row[0]) and stats.has(row[0]) and raw[row[0]] > stats[row[0]] + .00001
+			label.add_theme_color_override("font_color",Style.BRONZE if capped else Style.TEXT)
+			label.tooltip_text = "Antes del límite: "+_number(raw[row[0]],row[2]) if capped else ("Dato no disponible" if not stats.has(row[0]) else "Valor efectivo del evaluador")
+			label.mouse_filter = Control.MOUSE_FILTER_PASS
+			if capped: label.text += " (límite)"
+	var sources: Dictionary = {}
+	for contribution in _player.stat_preview.get("contributions",[]):
+		var category: String = str(contribution.get("category",""))
+		sources[category] = sources.get(category,0)+1
+	var parts: Array[String] = []
+	for key in sources: parts.append("%s: %d" % [key,sources[key]])
+	breakdown.text = "Fuentes de equipo: "+(" · ".join(parts) if not parts.is_empty() else "ninguna registrada")+".\nAtlas de Disciplinas: efectos de combate todavía pendientes.\n"+str(_context.call() if _context.is_valid() else "")

@@ -1,0 +1,16 @@
+{
+  "schema": "edran-creature-detail-1",
+  "creatureId": "frost-golem",
+  "file": "frost_guardian.glb",
+  "vertices": 1525,
+  "triangles": 2814,
+  "bones": 11,
+  "clips": [
+    "guardian_idle",
+    "guardian_walk",
+    "guardian_attack",
+    "guardian_defeat",
+    "guardian_dodge"
+  ],
+  "sourceForward": "+X"
+}

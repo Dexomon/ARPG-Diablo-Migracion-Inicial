@@ -1,0 +1,34 @@
+{
+  "origin": "Edran D original synthesis/composition; no samples or external melody",
+  "generator": "tools/ambient_audio/generate_loops.py",
+  "encoder": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "loops": [
+    {
+      "id": "exploration",
+      "file": "exploration.ogg",
+      "seconds": 24.0,
+      "rateHz": 22050,
+      "channels": 1,
+      "peakPCMDbFS": -4.73,
+      "sha256": "87aa023097e8599a588a25624247832ecd00403ce546833913c0b8928cb8fc9d"
+    },
+    {
+      "id": "combat",
+      "file": "combat.ogg",
+      "seconds": 20.0,
+      "rateHz": 22050,
+      "channels": 1,
+      "peakPCMDbFS": -4.73,
+      "sha256": "ad01bbf143402702c8f042620645f33177ab32d2bbc8c07ad7ac4c39cac60c98"
+    },
+    {
+      "id": "boss",
+      "file": "boss.ogg",
+      "seconds": 24.0,
+      "rateHz": 22050,
+      "channels": 1,
+      "peakPCMDbFS": -4.73,
+      "sha256": "b3d39790a0273568980c9446b90b4c1c40f442044c6a9453ce2ac5352513f12e"
+    }
+  ]
+}

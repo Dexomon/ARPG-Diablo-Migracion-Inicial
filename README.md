@@ -1,3 +1,21 @@
+# GODOT-035A — Edran prealfa consolidada
+Fetch/Pull en `play/godot`, abrir `project.godot` y F5. Incluye música contextual, siete ambientes y efectos de combate/botín, Códice B de sesión, 3 élites de campaña con reservas durables, cierre técnico del Acto I y hitos compatibles en el Bosque. Guardados anteriores v4 compatibles; no retroceder a 032A luego de guardar las reservas nuevas. Si el objetivo de élites aparece durante una expedición, explorá una región nueva; si agotaste los candidatos regresá al Refugio y comenzá otra. No se necesita Blender, Node.js ni copiar archivos. [Alcance, pruebas y límites](docs/GODOT-035A.md).
+
+## GODOT-032A — Diario persistente y paneles de personaje
+F6 y guardar desde pausa conserva personaje y diario de campaña en perfil v4. Compatible v1–v3: no se inventa avance de diarios anteriores que no eran persistentes; se conserva slot de respaldo. Al cargar volvés al Refugio y no se conserva la expedición ni botín de suelo. No hagas downgrade. F2 muestra progreso real (Renacer pendiente), I → pieza de mochila → Comparación detallada presenta métricas y fuentes reales sin cambiar el equipo; J diario. Acto I sigue 10/13 hasta integrar élites 036B. Las notas anteriores sobre esquema v3 y diario transitorio son históricas. [Informe y pruebas](docs/GODOT-032A.md).
+
+## GODOT-031A — Campaña piloto y servicios
+J para diario de campaña. E cerca de las cuatro puertas (Herrería, Tienda, Gremio, Templo), NPC y salida; seguí los objetivos en orden. Diez de los trece objetivos técnicos del Acto I son alcanzables, hasta el bloqueo de élites que aún no existen en el catálogo de ese acto. Nueve NPC y consultas descriptivas, no compras ni buffs. El diario dura la sesión y no se conserva al recargar; los guardados v3 de personaje están intactos. [Detalle y QA](docs/GODOT-031A.md).
+
+## GODOT-030A — Exploración jugable
+E sobre lugares de interés del mundo, Tab cartografía con caminos y sitios descubiertos, señales de investigación/encargo. 300 sites propuestos en 35 regiones y cuatro familias de actividad piloto; no todos disponibles en todas las semillas (amenazas reales suficientes). Se mantiene el desplazamiento físico y la pausa. Sin recompensa de actividad adicional ni persistencia de exploración; el loot individual de enemigos no cambia. [Detalle y QA](docs/GODOT-030A.md).
+
+# Distribución directa GODOT-029A
+Fetch/Pull en play/godot, abrir project.godot y F5. Nuevos caminos, 12 modelos Blender (gólem de hielo con rig), casas del Refugio, arte por bioma. Ver docs/GODOT-029A.md y auditoría. No hay dependencia Blender ni cambio de guardados.
+
+# Distribución directa GODOT-028A
+Cerrá Godot y hacé Fetch/Pull en play/godot. Tab mapa local, G actos, E entradas. Campos 9 m/celda, secundarios 6 m/celda; grupos, decoración y niebla. Guardados de personaje v3 intactos. Ver docs/GODOT-028A.md.
+
 # Edran — proyecto Godot listo para abrir
 
 Esta es la rama de distribución `play/godot`. **No hace falta ejecutar Node, ensamblar ni copiar scripts.**
@@ -5,7 +23,7 @@ Esta es la rama de distribución `play/godot`. **No hace falta ejecutar Node, en
 ## Primera vez (Windows)
 1. Cloná el repositorio en una carpeta NUEVA, por ejemplo `C:\Juegos\Edran-Directo`. En GitHub Desktop elegí la rama `play/godot`. No cambies a esta rama dentro de una copia de trabajo que uses para desarrollar la web.
 2. En Godot 4, importá `project.godot` de esa carpeta y esperá la importación inicial.
-3. F5. Incluye la versión de pruebas de PR #50: juego 3D, 7 clases, loot, taller, Cubo, 3 mazmorras y núcleos B de actividades/mundo/misiones sin integración física.
+3. F5. Incluye versión 025A: seis ranuras (1–6), Grimorio K, 140 habilidades y 700 runas ejecutables en piloto, dos cargas en ranuras 1–2, canales y siete definitivas, modelos originales v2, 79 variantes de criaturas regionales, cuatro formas de ataque, ficha F1, barra de habilidades, Atlas de Disciplinas (L), menú inicial, Refugio, cinco actos y 35 regiones físicas conectadas, mapa, 7 clases, loot, taller, Cubo y 3 mazmorras.
 
 ## Actualizaciones
 - Cerrá el editor y el juego.
@@ -20,11 +38,65 @@ Esta rama es una **distribución generada**, no la fuente canónica para los pro
 
 Las cuatro tablas JSONL generadas para las pruebas de paridad de Loot, Gemas, Economía y Resonancia se omiten de esta distribución para mantenerla liviana. No afectan al juego ni a sus modelos. Para esas cuatro suites, ensamblá la rama fuente QA con el procedimiento de INSTALL_ORDER.md en una carpeta separada.
 
-Proveniencia: 010A `4568a810c1a783b2ffb470c59c8a49596d252050` (base QA #50) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
+Proveniencia: 025A `a83c94368857b19373fc76c5059e1f9fbcc5df5e` (PR #79 sobre #75; B #71–74 incorporados anteriormente) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
 
 
-## Actualización 010A
-Combate sin interrupción por daño no letal, indicadores de daño, pausa real de menús (I/T/P/C/N/M; Esc cierra), HUD compacto (F1 detalles) e inventario por casillas. Los menús secundarios de B aún están en desarrollo.
+**Guardados:** 025A lee perfiles v1 y v2 y guarda v3 con barra/runas; conserva el slot previo. No hagas downgrade. Atlas piloto: sin efectos de combate aún. Campaña, interiores y endgame: núcleos, todavía no jugables.
+
+I: filtros de rareza y tipo de equipo. Los módulos de alijo, presets, propuestas de pasivas, ambientación, bestiario, jefes y exploración están incluidos pero aún no son sistemas completos de gameplay. Resonancia 46/46 con fixture, taller 40/40, loot 38/38, clases y guardados 140/140 y cambio de clase 8/8; QA headless.
+
+
+140/140 y 700/700 adaptadores de ejecución; nivel/recarga/coste siguen aplicándose. Siete variantes de runa adaptadas expresamente, sin equivalencia exacta. QA principal 5187/5187, dirigida 77/77. B sigue trabajando en vistas y no se publican todavía.
+
+---
+
+# GODOT-025A — las 140 habilidades y 700 variantes de runas
+
+Grimorio K pausado, seis ranuras 1–6; dos cargas secuenciales (1–2), canalización manteniendo la tecla, orbitales, marcas detonantes, búmeran, baliza de retorno, contagio, embestida y siete definitivas de nivel 70. Todas las habilidades y runas del catálogo tienen adaptador inicial. Guardados v3 intactos, no nueva matemática permanente. 7 runas sin campo base en legacy se adaptan explícitamente; ajuste visual/balance y juego natural pendientes. Consultar [informe GODOT-025A](docs/GODOT-025A.md) y [contrato](contracts/SKILL_EXECUTION_API.md). Actualizar desde play/godot con Fetch/Pull, sin copiar scripts individualmente.
+
+---
+
+# GODOT-024A — habilidades avanzadas y filtro de mochila
+
+108 habilidades y 534 runas con ejecución piloto; 140/700 especificadas. K Grimorio, 1–6, I filtros visuales de rareza/ranura. No se venden ni destruyen objetos por filtrar. Guardados v3 intactos. Nuevos núcleos: propuesta Atlas, alijo, presets, ambientación/bestiario/jefes/exploración B. Núcleo no equivale a sistema jugable. Ver [entrega y pruebas](docs/GODOT-024A.md) y contratos. Actualizá desde play/godot; no pegar archivos a mano.
+
+---
+
+# GODOT-013D — Grimorio de Edran
+
+K abre el grimorio pausado, 1–6 usan las seis ranuras, F ataque y Q poción. 140 habilidades y 700 runas del legacy catalogadas, piloto ejecuta 23 habilidades y 18 variantes; el resto se marca pendiente. Perfil v3 conserva guardados v1/v2 y añade las builds. Modelos v2 originales asociados a siete clases y 21 criaturas; Guerrero conserva v3. Campaña, interiores, endgame y efectos avanzados son núcleos todavía no conectados. [Informe](docs/GODOT-013D.md) · [Auditoría](docs/ARPG_DESIGN_AUDIT.md). Instalar con play/godot, no pegar scripts individualmente. Nuevos scripts integration/skill_authority.gd, integration/skill_runtime.gd, ui/skill_panel.gd, scripts/skill_core/ y pruebas tests/ui/skill_gameplay_smoke.gd.
+
+---
+
+# GODOT-012C — criaturas y estadísticas
+
+E desde Refugio al mundo: 79 variantes regionales, ataques con aviso coherente (cercano/arco/línea/círculo), nombres/vida del enemigo próximo en pantalla, F1 ficha modal de 21 estadísticas, recursos por clase y barra de habilidades con costo/recarga real. Dos modelos existentes y fallback tintado para otros. Sin cambiar stats matemáticos, guardados o efectos de pasivas. Consultar [informe](docs/GODOT-012C.md) y [matriz de migración](docs/LEGACY_MIGRATION_MATRIX.md). Usá el proyecto ensamblado/actualización play/godot; no copiar por partes. Nuevas rutas scripts/integration/encounter_attack.gd, scripts/encounter_core/, scripts/passive_qa/, scripts/ui/character_sheet.gd, tests respectivos y UIDs, más arena/enemy/hud/controller/start_menu actualizados.
+
+---
+
+# GODOT-007D — Atlas de Disciplinas
+
+L abre el Atlas gráfico (120 nodos, 7 raíces, 9 disciplinas), seleccioná nodo para cotizar ruta/asignar/reembolsar; puntos por nivel actual, planificación y maestrías. Sin efectos de combate ni joyas pasivas aún. Guardados v1 migran a v2 al próximo checkpoint, conservando slot anterior. No retroceder a versiones antiguas. [Informe](docs/GODOT-007D.md). Nuevas dependencias: scripts/passives/ de C, scripts/integration/passive_authority.gd, scripts/ui/passive_{graph_view,panel}.gd y UID. Actualizar con Pull en play/godot.
+
+---
+
+# GODOT-011C — Mundo de Edran
+
+Refugio: E junto al arco Camino al mundo (W del minimapa), elegí acto y confirmá. G mapa gráfico. Cinco actos con 35 zonas procedurales; niveles mínimos técnicos 1/15/29/43/57. Las entradas físicas conectan zonas, conservan personaje y derrotas dentro de una expedición. Regresar a Refugio finaliza expedición; R tras derrota. Los nuevos mapas tienen geometría y enemigos provisionales, no historia de campaña ni interiores aún. [GODOT-011C](docs/GODOT-011C.md). Se incluyen region_core de B, adapter region_scene_bridge.gd y scripts/world/region_{view,minimap,panel,atlas_map}.gd más UID. Actualizar play/godot con Pull.
+
+---
+
+# GODOT-013A — Menú principal y pausa
+
+F5 ahora abre el menú de personajes; elegir clase y Comenzar/Continuar aventura. Perfil validado por clase, opciones de volumen y pantalla, guía de controles. Dentro del juego Esc abre pausa (o cierra el menú actual); regreso al menú principal con confirmación y guardado cuando habilitado. No cambia archivos de personaje. `--direct` salta el menú inicial; `--demo` y `--training` conservan acceso directo de pruebas. Nuevos archivos `scenes/start_menu.tscn`, `scripts/ui/{start_menu,pause_menu,profile_summary,menu_settings}.gd` y .uid. Ver [GODOT-013A](docs/GODOT-013A.md).
+
+---
+
+# GODOT-011A — Refugio inicial y comparación de equipo
+
+Inicio en refugio seguro con minimapa, puertas físicas y servicios; E interactúa, H vuelve desde el entrenamiento. I compara DPS básico, vida, resistencia y armadura (antes/después, +++/---/=); T/C/P/N/M mejorados por B. Todos los menús modales pausan. Cripta Nv. 1, Ruinas Nv. 10, Cavernas Nv. 20. Los cinco actos del catálogo siguen pendientes de integración física. [Informe](docs/GODOT-011A.md).
+
+Instalar por ensamblador o actualizar play/godot con Fetch/Pull. Nuevas rutas: `scenes/refuge_start.tscn`, `scripts/world/refuge_view.gd`, `refuge_map.gd`, `scripts/ui/item_symbols.gd`, `secondary_menu_style.gd`, y sus .uid; conservar arena y dependencias del orden acumulado.
 
 ---
 

@@ -92,7 +92,7 @@ func _run() -> void:
 		verify(saved.cls == cls and not Profile.reconstruct(saved,scene.loot_bridge,scene.equipment_stats,"test",cls).is_empty(),"reconstruct selected class " + cls)
 		verify(Profile.reconstruct(saved,scene.loot_bridge,scene.equipment_stats,"test",Classes.IDS[(i+1)%7]).is_empty(),"cannot load foreign profile " + cls)
 		await process_frame
-		verify(scene.hud.skill_bar.text.contains(kit[0].name) and scene.hud.label.text.contains(Classes.definition(cls).name),"HUD shows class and skills " + cls)
+		verify((scene.hud.skill_bar.text.contains(kit[0].name) if scene.player.skill_runtime==null else scene.hud._skills[1].text.contains(preload("res://scripts/skill_core/skill_catalog.gd").get_skill(scene.player.skill_authority.snapshot().slots[0]).name)) and scene.hud.label.text.contains(Classes.definition(cls).name),"HUD shows class and skills " + cls)
 		if i == 0:
 			var panel = scene.class_panel
 			panel.select_character = func(id): selected = id; return true

@@ -1,0 +1,5 @@
+# Inspección de estadísticas
+
+stat_catalog.list_stats() / get_stat(id) devuelven copias, {} para ID desconocido. stat_report.report(preview,progression) recibe el resultado de workshop.preview o Stats.evaluate y el snapshot de progresión; emite groups con filas y warnings. Cada fila informa id, label, source, unit, status, value, raw, cap y contributions. Campos ausentes o no numéricos se muestran como null. Los topes reflejan el contrato de character.mjs y encounters.mjs. Fracciones 0.1 = 10%. healPerProc es una previsión. status describe la disponibilidad del campo en la arquitectura; comprobar value antes de mostrar un número.
+
+compare(before,after) recibe dos previews y devuelve filas con before, after, delta y status. Ejemplo: effective.health 130 y 140 produce delta 10. No infiere DPS. contributions recoge exactamente una copia por ID desde equipment_stats, sin agregar de nuevo gemContributions o resonance.modifiers. Un ID repetido produce aviso. La lista describe las fuentes expuestas por el adaptador; no reconstruye fuentes innatas ausentes.

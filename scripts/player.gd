@@ -3,6 +3,7 @@ extends CharacterBody3D
 signal strike(count: int)
 signal changed
 signal resonance_context_changed
+signal presentation_event(kind: String, position: Vector3, direction: Vector3)
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Visual = preload("res://scripts/visual.gd")
@@ -40,19 +41,27 @@ func apply_calibrated_stats(refill: bool = false) -> bool:
 
 func _hit_calibrated(target, skill: String = "", committed_stats: Dictionary = {}) -> bool:
 	var stats: Dictionary = stat_preview.effective if committed_stats.is_empty() else committed_stats
+	if skill_runtime!=null: stats=skill_runtime._effective_stats(stats)
 	var outcome: Dictionary = combat_bridge.outgoing(stats,skill,float(rng.randi()) / 4294967296.0)
-	if outcome.is_empty() or not target.receive_hit(outcome.damage): return false
-	last_combat_event = ("Crítico" if outcome.critical else "Golpe") + " · %d" % outcome.damage
+	if outcome.is_empty(): return false
+	var before:int=target.health.current
+	var amount:int=roundi(outcome.damage*skill_runtime.damage_multiplier()) if skill_runtime!=null else outcome.damage
+	if not target.receive_hit(amount): return false
+	last_combat_event = ("Crítico" if outcome.critical else "Golpe") + " · %d" % (before-target.health.current)
+	presentation_event.emit("critical" if outcome.critical else "impact", target.global_position, heading)
 	return true
 
 func _attack_duration() -> float:
-	return 1.0 / stat_preview.effective.attacksPerSecond if calibrated else 1.2
+	return 1.0 / (stat_preview.effective.attacksPerSecond*(skill_runtime.attack_speed_multiplier() if skill_runtime!=null else 1.0)) if calibrated else 1.2
 
 var _stats = Stats.new()
 const CHARACTER_CLASS := "guerrero" # compatibility default
 var character_class := Classes.DEFAULT
 var skill_ids: Array = []
+var skill_runtime
+var skill_authority
 var _class_spec: Dictionary = {}
+const Assets=preload("res://scripts/asset_core/asset_catalog.gd")
 var abilities = Abilities.new()
 var effects = Status.new()
 var feedback = Feedback.new()
@@ -93,7 +102,14 @@ func _ready() -> void:
 	add_child(shape)
 	add_child(visual)
 	add_child(feedback)
-	visual.setup(_class_spec.asset, Color(_class_spec.color), 0.38, 1.8)
+	var asset:String=_class_spec.asset
+	var source_x:=false
+	if asset.is_empty():
+		var record:=Assets.class_asset(character_class)
+		if record.get("available",false):
+			asset=record.resourcePath
+			source_x=true
+	visual.setup(asset,Color(_class_spec.color),.38,1.8,source_x)
 
 func _refresh_stats() -> void:
 	stat_preview = _stats.evaluate(character_class, progression.snapshot())
@@ -103,6 +119,7 @@ func _on_progression_changed(_result: Dictionary) -> void:
 	changed.emit()
 
 func receive_hit(amount: int) -> bool:
+	if health.invulnerable or (skill_runtime != null and skill_runtime.inv_time>0): return false
 	var applied := amount
 	if calibrated and amount > 0 and not health.invulnerable and health.alive():
 		var outcome: Dictionary = combat_bridge.incoming(stat_preview.effective,progression.snapshot().level,float(amount),0.0,float(rng.randi()) / 4294967296.0,float(rng.randi()) / 4294967296.0)
@@ -115,6 +132,7 @@ func receive_hit(amount: int) -> bool:
 	var final_damage: int = effects.mitigate_demo(applied)
 	if calibrated and effects.remaining("guard") > 0 and final_damage < applied:
 		last_combat_event += " · guardia: %d" % final_damage
+	if skill_runtime != null: final_damage=skill_runtime.absorb(roundi(final_damage*skill_runtime.defense_multiplier()))
 	var before: int = health.current
 	if not health.damage(final_damage):
 		return false
@@ -125,6 +143,7 @@ func receive_hit(amount: int) -> bool:
 	return true
 
 func _defeat() -> void:
+	if skill_runtime != null: skill_runtime.reset()
 	active = false
 	attack_timer = 0.0
 	skill_timer = 0.0
@@ -139,6 +158,7 @@ func try_heal() -> bool:
 	if not active or potions <= 0 or not health.heal(maxi(1,roundi(health.maximum * .35)) if calibrated else 35):
 		return false
 	potions -= 1
+	presentation_event.emit("heal", global_position, heading)
 	changed.emit()
 	return true
 
@@ -176,6 +196,11 @@ func _physics_process(delta: float) -> void:
 	if not active:
 		return
 	abilities.tick(delta)
+	if skill_runtime != null:
+		if skill_runtime.channeling() and Input.is_action_just_pressed("dodge") and stamina>=25 and not inventory_open:
+			skill_runtime.stop_channel()
+			skill_timer=0
+		skill_runtime.tick(delta)
 	var was_guarded: bool = effects.remaining("guard") > 0
 	effects.tick(delta)
 	if was_guarded and effects.remaining("guard") <= 0: resonance_context_changed.emit()
@@ -189,13 +214,22 @@ func _physics_process(delta: float) -> void:
 	if dodge_timer <= 0 and attack_timer <= 0 and skill_timer <= 0:
 		if direction.length_squared() > 0.001:
 			heading = direction.normalized()
-		if Input.is_action_just_pressed("skill_1") and try_skill(skill_ids[0]):
+		var casted := false
+		if skill_runtime != null:
+			for slot in 6:
+				if Input.is_action_just_pressed("skill_%d" % (slot+1)):
+					casted = skill_runtime.cast(slot)
+					break
+		if casted:
 			pass
-		elif Input.is_action_just_pressed("skill_2") and try_skill(skill_ids[1]):
+		elif skill_runtime == null and Input.is_action_just_pressed("skill_1") and try_skill(skill_ids[0]):
+			pass
+		elif skill_runtime == null and Input.is_action_just_pressed("skill_2") and try_skill(skill_ids[1]):
 			pass
 		elif not inventory_open and Input.is_action_just_pressed("dodge") and stamina >= 25:
 			stamina -= 25
 			dodge_timer = 0.28
+			presentation_event.emit("dash", global_position, heading)
 			health.invulnerable = true
 		elif not inventory_open and (Input.is_action_just_pressed("attack") or (not block_menu_click and Input.is_action_just_pressed("attack_mouse"))) and cooldown <= 0:
 			attack_timer = _attack_duration()
@@ -207,6 +241,7 @@ func _physics_process(delta: float) -> void:
 				if not contextual.is_empty(): _attack_snapshot = contextual.effective
 			did_hit = false
 			visual.play("attack", true, attack_timer)
+			if _class_spec.shape == "arc": presentation_event.emit("melee", global_position, heading)
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(delta * 15, 1))
 	var desired := Vector3.ZERO
 	if dodge_timer > 0:
@@ -226,7 +261,7 @@ func _physics_process(delta: float) -> void:
 				_report_strike(Combat.hit_targets(self, heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
 	elif skill_timer <= 0:
 		var running := Input.is_action_pressed("run") and stamina > 0 and direction.length_squared() > 0.001
-		desired = direction * (7.0 if running else 4.0)
+		desired = direction * (7.0 if running else 4.0)*(skill_runtime.movement_multiplier() if skill_runtime!=null else 1.0)
 		stamina = maxf(0, stamina - 14 * delta) if running else minf(100, stamina + 18 * delta)
 		visual.play("idle" if desired.length_squared() < 0.001 else ("run" if running else "walk"))
 	velocity.x = move_toward(velocity.x, desired.x, 35 * delta)
@@ -240,6 +275,7 @@ func _physics_process(delta: float) -> void:
 
 # New local expedition; preserve the character/progression authority.
 func reset_expedition(destination: Vector3) -> void:
+	if skill_runtime != null: skill_runtime.reset()
 	global_position = destination
 	velocity = Vector3.ZERO
 	active = true

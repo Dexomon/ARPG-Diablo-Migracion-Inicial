@@ -7,3 +7,6 @@ Thumbs.db
 # Generated while importing the original GLB; source models are tracked.
 assets/models/*.import
 assets/models/warrior_reference_tex_*.png
+
+# Godot cache metadata for original creature exports
+assets/edran_creatures/*.gltf.import

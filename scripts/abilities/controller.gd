@@ -30,14 +30,23 @@ func tick(delta: float) -> void:
 		else:
 			_cooldowns[key] = duration
 
+# Read-only quote for the HUD, shares the exact cost/cooldown used by cast.
+func inspection(id: String) -> Dictionary:
+	var skill := Catalog.get_skill(id)
+	if skill.is_empty() or skill.cls != character_class: return {}
+	var cost: float = skill.cost * _cost_factor
+	var duration: float = skill.cooldown * _cooldown_factor
+	var left := remaining(id)
+	return {"id":id,"cost":cost,"cooldown":duration,"remaining":left,"ready":not _casting and left <= 0.0 and resource >= cost}
+
 func cast(id: String, execute: Callable) -> bool:
 	var skill := Catalog.get_skill(id)
 	if _casting or skill.is_empty() or skill.cls != character_class or not execute.is_valid():
 		return false
-	var cost: float = skill.cost * _cost_factor
-	var duration: float = skill.cooldown * _cooldown_factor
-	if resource < cost or remaining(id) > 0.0:
-		return false
+	var quote := inspection(id)
+	if quote.is_empty() or not quote.ready: return false
+	var cost: float = quote.cost
+	var duration: float = quote.cooldown
 	_casting = true
 	# Executor must be synchronous and return false without side effects on rejection.
 	var next_id := _serial + 1

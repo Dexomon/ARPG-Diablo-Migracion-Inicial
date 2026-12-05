@@ -1,0 +1,241 @@
+{
+  "origin": "Edran D original synthesized PCM; no samples or external assets",
+  "seed": 20261205,
+  "generator": "tools/audio_feedback/generate_sfx.py",
+  "cues": {
+    "melee": {
+      "path": "melee.wav",
+      "durationMs": 180,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "28e1744ce20015f266cb572dfe05019cc6468264aa29fb2a6ad22baab6251195"
+    },
+    "melee_alt": {
+      "path": "melee_alt.wav",
+      "durationMs": 150,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "5f0e927512a7ac42574a1641cd55bf337842fca1c66fa4d6b859f2c815f1782c"
+    },
+    "projectile": {
+      "path": "projectile.wav",
+      "durationMs": 240,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "4a92ee838e59f52b6b58ec692ca932de028c6b547841dd076dd4363fba21f3e8"
+    },
+    "impact": {
+      "path": "impact.wav",
+      "durationMs": 180,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "0771a01eee871f51a07a4fd3c306b5e30cc5fe1c07449539f1df525f47087568"
+    },
+    "impact_alt": {
+      "path": "impact_alt.wav",
+      "durationMs": 150,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "4863e91cd11f856857ace4086cdcb85f5e1e6e04da6016b61be7d08b67f2ac95"
+    },
+    "block": {
+      "path": "block.wav",
+      "durationMs": 220,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "e63fbd68942dc02107cf9d820f879fe04d940b58b90567ae667b3380292a9e89"
+    },
+    "critical": {
+      "path": "critical.wav",
+      "durationMs": 320,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "ab7ce9eca226cf59d0c09ad58860e2de0e1dd92af2437cc6a83978fb8a986b38"
+    },
+    "dodge": {
+      "path": "dodge.wav",
+      "durationMs": 230,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "e63b1de707fbf47a876a8f3267c7c02624b4a800b29d1a2e64c1fc48c5a00517"
+    },
+    "fire": {
+      "path": "fire.wav",
+      "durationMs": 370,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "fc3c0e00c27330823e90c019347b1ddb09ca9bbd48e95d61bee169e4037ef5f7"
+    },
+    "ice": {
+      "path": "ice.wav",
+      "durationMs": 380,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "ec2ae58c74b700915b1d596bf6279861fdf4f8c148df9fbeeb76c504501d792a"
+    },
+    "shock": {
+      "path": "shock.wav",
+      "durationMs": 280,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "53d83f7a94d95e8894479a2211414a3037c8e98b64d78eccfb66bd2b13d8ee8b"
+    },
+    "poison": {
+      "path": "poison.wav",
+      "durationMs": 390,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "dde03c6933f1ec7b3cdc68e4ae721172a3b68bb6f6fa10e655950e83a427a956"
+    },
+    "void": {
+      "path": "void.wav",
+      "durationMs": 450,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "52fcd4837e1915f3c46bbacde5a2e425284d6bb1d2b172955772b66a5dbd0c7a"
+    },
+    "blood": {
+      "path": "blood.wav",
+      "durationMs": 300,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "997ca948d8b244fab86b679a96de393aff36a9995684dbed792955c8fd1e772c"
+    },
+    "arcane": {
+      "path": "arcane.wav",
+      "durationMs": 360,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "ad5289743729fdd589ac634ccad56d08c22fd81ce6fdc83c413f46283c46b7f5"
+    },
+    "elite_warning": {
+      "path": "elite_warning.wav",
+      "durationMs": 480,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "5a00ebee675c7c2ce39db90f52321bdc869084c1e5e2c526d1420a58cf0da692"
+    },
+    "boss_warning": {
+      "path": "boss_warning.wav",
+      "durationMs": 650,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "99494c01322b65df3b4a0c5b562adc9d72fd45b7a6d145934db4a6da613e42ef"
+    },
+    "death": {
+      "path": "death.wav",
+      "durationMs": 350,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "4b0b23916b1564068f2c07ddf5bfc3bdf74419b72860b017f6c59b2a0006a37a"
+    },
+    "loot_common": {
+      "path": "loot_common.wav",
+      "durationMs": 190,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "7a08104411c9661a5b274991271b8b32512fcf5c939a3be9683a90ad90d5f5af"
+    },
+    "loot_magic": {
+      "path": "loot_magic.wav",
+      "durationMs": 240,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "6655c1a662b76d88fb814f889c2bbcc02de2a0072a6c5147f162fdf286d06d4b"
+    },
+    "loot_rare": {
+      "path": "loot_rare.wav",
+      "durationMs": 320,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "6dc7b0f23fb14aef4c603b30f02cbf8a186f49a928a8f1c0e675ab4e2933522b"
+    },
+    "loot_legendary": {
+      "path": "loot_legendary.wav",
+      "durationMs": 520,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "3dc695bbc7f0eded8b83149d77a639727d6a6b0d7fbff23c44c3a182e52fc1b2"
+    },
+    "loot_set": {
+      "path": "loot_set.wav",
+      "durationMs": 480,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "936c3df58640bd02b6e8e378ceb34363fedc3297c6c4359c8ec9349be5e510f7"
+    },
+    "ui_confirm": {
+      "path": "ui_confirm.wav",
+      "durationMs": 120,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "a3a86f81d959e73637b13c07785009bc0c44d9ff11e059a15d6e533179caa703"
+    },
+    "ui_error": {
+      "path": "ui_error.wav",
+      "durationMs": 190,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "23b940809203c07b95f4dd24bf54ac65ce0895efa8d8aa514682d69c8ac39df4"
+    },
+    "heal": {
+      "path": "heal.wav",
+      "durationMs": 350,
+      "rateHz": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -3.35,
+      "sha256": "1428947af41511e736a463369587c7636eb0b98b374710de1732ae63f536a760"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Estados temporales · edran-effects-1
+
+effect_catalog.get_effect(id), list_effects() devuelven datos independientes. durationMs=0 para instantáneos y para duraciones dependientes de potencia (ward, haste). effect_state.empty(actor_id), apply(state,spec,event_id,now_ms), snapshot(state) devuelven estados independientes o {} por error. advance(state,now_ms) devuelve {state,events} o {}. Toda marca de tiempo es entera en ms de simulación.
+
+Ejemplo: empty("mob"), apply(state,{"kind":"fire","sourceId":"hero","targetId":"mob"},"cast1",1000), advance(state,1500). En el último paso se emiten dos fire.tick (1000 y 1500). Cada evento tiene id, kind, sourceId, targetId, at y expiresAt. Sin amount: son marcadores; A decide si tiene contexto validado para resolver la magnitud. Para ward/haste agregar power numérico finito no negativo. El núcleo rechaza magnitudes arbitrarias y receptores ajenos.
+
+Con efectos activos, avanzar y consumir los eventos antes de aplicar en otro instante. Es posible aplicar varias veces en el mismo instante. Un reloj detenido no emite ticks repetidos. Se conservan hasta 1024 recibos por actor y encuentro, 32 efectos vivos, IDs de hasta 128 caracteres. Al alcanzar la capacidad se rechaza la entrada atómicamente. Crear estado nuevo sólo para una instancia nueva. El intervalo periódico más largo permite doce ticks por aplicación; fuego/veneno ocupan una sola ranura. El reloj máximo es 9007199254730000. Los snapshots son datos transitorios de una autoridad confiable.

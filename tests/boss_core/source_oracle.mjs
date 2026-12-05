@@ -1,0 +1,18 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const read = p => readFileSync(new URL(p,import.meta.url),'utf8');
+const js = read('../../../js/main.js');
+const affix = read('../../scripts/boss_core/affix_catalog.gd');
+const bosses = read('../../scripts/boss_core/boss_catalog.gd');
+const tick = js.slice(js.indexOf('function bossTick(dt)'),js.indexOf('const z1=zoneTick'));
+assert.match(tick,/undefined\?5:e\.u/);
+assert.match(tick,/e\.u=6/);
+assert.ok(bosses.includes('"firstMs":5000') && bosses.includes('"intervalMs":6000'));
+assert.match(js,/r<\.15\?3:r<\.4\?2:r<\.7\?1:0/);
+assert.ok(bosses.includes('[0.7,0.4,0.15]'));
+const afe=js.match(/const AFE=\{([^}]+)\}/)[1];
+const keys=[...afe.matchAll(/(\w+):'/g)].map(m=>m[1]);
+assert.equal(keys.length,8);
+for(const key of keys) assert.ok(affix.includes('["'+key+'"'));
+for(const [code,count] of [['minN(e)<8',4],['j=-3;j<=3',7],['j=0;j<4',4],['j=-5;j<=5',11]]) assert.ok(tick.includes(code),String(count));
+console.log('BOSS_ORACLE: 8 AFE IDs, 5 boss timings/phase thresholds and source patterns checked');

@@ -1,0 +1,47 @@
+extends Control
+## A's read-only diagram; edges from WorldCatalog, never an alternate graph.
+const World = preload("res://scripts/world_core/world_catalog.gd")
+const POS := {"town":Vector2(.5,.86),"f":Vector2(.5,.49),"c":Vector2(.23,.28),"m":Vector2(.12,.08),"h":Vector2(.77,.28),"s":Vector2(.88,.08),"l":Vector2(.34,.08),"r":Vector2(.66,.08)}
+const LABELS := {"town":"Refugio","f":"Campos","c":"Cueva","m":"Mina","h":"Casa","s":"Sótano","l":"Guarida","r":"Ruinas"}
+var _act := 0
+var _current := "town"
+var _seen: Array = []
+
+func configure(act: int, current: String, discovered: Array) -> void:
+	_act = clampi(act,0,4)
+	_current = current
+	_seen = discovered.duplicate()
+	queue_redraw()
+
+func _ready() -> void:
+	custom_minimum_size = Vector2(360,235)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func _position(key: String) -> Vector2:
+	return Vector2(16,12)+POS[key]*(size-Vector2(32,30))
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO,size),Color("#172229"))
+	for key in POS:
+		var source: String = "town" if key == "town" else key+str(_act)
+		for other in World.list_neighbors(source):
+			var neighbor: String = "town" if other == "town" else other.substr(0,1)
+			if not POS.has(neighbor) or (neighbor != "town" and other != neighbor+str(_act)): continue
+			if source > other: continue
+			draw_line(_position(key),_position(neighbor),Color("#75694e"),2.5,true)
+	for key in POS:
+		var id: String = "town" if key == "town" else key+str(_act)
+		var point := _position(key)
+		var color := Color("#d3b67e") if id == _current else (Color("#7bbfa5") if id in _seen else Color("#6a7b83"))
+		draw_circle(point,8,color,true)
+		draw_arc(point,12,0,TAU,24,color,1.4,true)
+		var caption: String = LABELS[key]
+		draw_string(ThemeDB.fallback_font,point+Vector2(-45,24),caption,HORIZONTAL_ALIGNMENT_CENTER,90,13,Color("#e4e4df"))
+	# Field-to-field routes continue to neighboring acts (not teleport buttons).
+	var field := _position("f")
+	if _act > 0:
+		draw_line(field+Vector2(-12,0),Vector2(25,field.y),Color("#75694e"),2,true)
+		draw_string(ThemeDB.fallback_font,Vector2(22,field.y-8),"Acto %d" % _act,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("#a0aeb5"))
+	if _act < 4:
+		draw_line(field+Vector2(12,0),Vector2(size.x-25,field.y),Color("#75694e"),2,true)
+		draw_string(ThemeDB.fallback_font,Vector2(size.x-75,field.y-8),"Acto %d" % (_act+2),HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("#a0aeb5"))

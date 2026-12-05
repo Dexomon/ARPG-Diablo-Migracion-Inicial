@@ -1,0 +1,18 @@
+# CAMPAIGN_CONTENT_API — GODOT-015B v1
+Núcleos RefCounted estáticos: scripts/campaign_core/campaign_catalog.gd y campaign_progress.gd. Sin nodos, archivos, premios, perfil, desbloqueos ni reloj. Coerción posible de argumentos tipados GDScript; campos internos de tipo estricto. IDs sensibles a mayúsculas.
+
+Catalog:
+- act(id:int)->Dictionary: {id:int (0..4),name:String,entryZone:String,objectives:Array[String]}; {} fuera del rango. list_acts()->Array[Dictionary], cinco regiones técnicas.
+- npc(id:String)->Dictionary: {id,name,zoneId,status,source} todos String. legacy = NPC/rol técnico real de INT/NPCM/CAMP; candidate = NPC de biblia sin zona implementada (zoneId=""). {} desconocido.
+- dialogue(id:String)->Dictionary: {id:String,npcId:String,lines:Array[Dictionary] de {speaker:String,text:String},nextId:String}; diez diálogos originales camp-0-brief a camp-4-report; nextId="" (fin). {} desconocido.
+- objectives(act:int)->Array[Dictionary]: {id:String,act:int,kind:String,targetId:String,count:int,prerequisites:Array[String],title:String,description:String,source:String}. [] fuera de rango. all_objectives()->Array[Dictionary] concatena los cinco (41).
+- kinds discover/talk/defeat/interact. Discover = World ID; talk/interact = NPC legacy ID; defeat = campo/cueva World ID, perfil Balance "élite" del acto o CreatureCatalog ID de su jefe técnico. Identificador de objetivo camp-N-paso nuevo, nunca ID narrativo. Orden lineal de piloto, prerequisitos previos.
+
+Progress:
+- empty(character_id:String)->Dictionary: State o {}.
+- apply(state:Dictionary,event:Dictionary,authority:Dictionary)->Dictionary: copia de siguiente estado; repetición idéntica de recibo devuelve copia inalterada; {} rechazo (incluyendo mismo ID con datos distintos). No acepta eventos no pertinentes.
+- validate(state:Dictionary,authority:Dictionary)->bool: replay completo, tipos, recibos y autenticidad inyectada.
+- available(state:Dictionary)->Array[String]: 0/1 siguiente objetivo, validación estructural por replay sin autoridad; sólo indicación UI, no autorización.
+- State claves exactas {version:"edran-campaign-1",characterId:String,revision:int,completed:Array[String],progress:Dictionary (ID->int),receipts:Array[Event]}. revision = cantidad de recibos, máx. 512; completed es prefijo canónico; progreso incluye sólo objetivos con avance; no saltos ni exceso. ID perfil/evento ASCII [A-Za-z0-9:_/-] 1..128. Event {id:String,kind:String,targetId:String,count:int 1..100}; discover/talk/interact y jefe sólo 1. Defeat batch <= restante; A verifica cada baja no repetida y agrega identificador único. No aceptar float ni StringName; adaptador de guardado A normaliza JSON antes de validar, sin truncar.
+- Authority claves exactas {characterId:String,activeCharacterId:String,events:Dictionary}; ambos IDs deben igualar perfil, events mapa de event.id a {event:Event,objectiveId:String,zoneId:String}, máximo 513. Recibo vincula las mismas claves y datos del evento, objetivo esperado y zona real. Autoridad de escena emite recibos sólo tras verificar actor activo, evento auténtico, target y contexto (p.ej. élite real o boss de CreatureCatalog, no sólo pertenencia a zona), pruebas de interacción/visita y unicidad de las bajas. Nunca confiar en authority aportada por UI/archivo de personaje. Ledger externo retenido para replay/restauración; no se inventan recibos al cargar. Este núcleo valida consistencia, no autentica criptográficamente al emisor.
+- Todos los resultados independientes, no modificar state/event/authority. Prerrequisitos del catálogo son DAG lineal, no se aceptan objetivos futuros. Estado terminal no avanza. Ni recompensas ni viajes reales se ejecutan.

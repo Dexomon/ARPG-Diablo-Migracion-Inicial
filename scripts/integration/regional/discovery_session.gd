@@ -1,0 +1,283 @@
+extends Node3D
+## A's live interaction authority. One visit, one active event, no economic rewards.
+const Sites = preload("res://scripts/open_world_content/catalog.gd")
+const Events = preload("res://scripts/regional_event_core/event_catalog.gd")
+const State = preload("res://scripts/regional_event_core/event_state.gd")
+const Hud = preload("res://scripts/discovery_view/event_hud.gd")
+const Combat = preload("res://scripts/combat.gd")
+const CONTACT := 1.6
+const TARGET_RADIUS := 2.05
+const PILOT := {"shrine":"relic","camp":"clear","enclave":"defend","watchtower":"roaming"}
+var _journey
+var _view
+var _player
+var _level: Callable
+var _visit: String
+var _clock := 0.0
+var _refresh_at := 0
+var _state: Dictionary = {}
+var _proofs: Dictionary = {}
+var _frozen_level := 1
+var _targets: Dictionary = {}
+var _hud
+var _site_nodes: Dictionary = {}
+var _marker_root: Node3D
+var _terminal := false
+var _combat_targets: Dictionary = {}
+var _combat_labels: Dictionary = {}
+
+func configure(journey, view, actor, level_provider: Callable) -> void:
+	_journey = journey
+	_view = view
+	_player = actor
+	_level = level_provider
+	_visit = "visit:%d" % journey.travel.snapshot().revision
+	for placement in view.site_placements:
+		var n := Node3D.new()
+		n.position = view.position_for(placement)
+		add_child(n)
+		_site_nodes[placement.siteId] = n
+	_hud = Hud.new()
+	add_child(_hud)
+	_hud.configure(snapshot, action)
+	_hud.panel.offset_left = -350
+	_hud.panel.offset_right = -16
+	_hud.panel.offset_top = 16
+	_hud.panel.offset_bottom = 16
+
+func _valid_contact(node: Node3D, radius: float = CONTACT) -> bool:
+	return is_instance_valid(node) and is_instance_valid(_player) and _player.health.alive() and not _player.inventory_open and not get_tree().paused and _player.global_position.distance_to(node.global_position) <= radius and Combat.clear_path(_player,node)
+
+func nearest_site() -> String:
+	var best := ""
+	var distance := CONTACT
+	for id in _site_nodes:
+		var n: Node3D = _site_nodes[id]
+		var d: float = _player.global_position.distance_to(n.global_position)
+		if d <= distance and _valid_contact(n):
+			best = id
+			distance = d
+	return best
+
+func nearby_hint() -> String:
+	if not _state.is_empty() and _state.status == "active":
+		for id in _targets:
+			if _valid_contact(_targets[id],.85):
+				return "E · " + str(_targets[id].get_meta("caption"))
+	var id := nearest_site()
+	if id.is_empty(): return ""
+	return "E · " + Sites.get_site(id).name
+
+func interact() -> String:
+	if get_tree().paused or not _player.health.alive() or _player.inventory_open: return ""
+	if not _state.is_empty() and _state.status == "active":
+		for id in _targets:
+			if _valid_contact(_targets[id],.85):
+				var phase: Dictionary = Events.get_event(_state.eventId).phases[_state.phaseIndex]
+				var selected: Array = []
+				var phases: Array = Events.get_event(_state.eventId).phases
+				var next_index: int = _state.phaseIndex+1
+				if _state.progress+1 == phase.targetCount and next_index < phases.size() and phases[next_index].kind == "defeat":
+					var needed: int = phases[next_index].targetCount
+					selected = _eligible_enemies(_state.siteId,needed)
+					if selected.size() < needed: return "Ya no quedan suficientes amenazas cercanas. Abandoná el encargo."
+				if _emit(phase.kind,1,"target/"+id):
+					if not selected.is_empty(): _mark_combat_targets(selected)
+					_sync_targets()
+					if _state.status == "success": return "Encargo completado · registrado en esta expedición."
+					return "Exploración registrada · eliminá las amenazas señaladas." if not selected.is_empty() else "Inscripción registrada · buscá la siguiente señal."
+				return ""
+	var id := nearest_site()
+	if id.is_empty(): return ""
+	_journey.discover_site(id)
+	var site := Sites.get_site(id)
+	if not PILOT.has(site.kind): return site.name + " · " + site.description
+	if _journey.site_result(id) != "": return site.name + " · " + ("Completado" if _journey.site_result(id) == "success" else "Actividad finalizada")
+	if not _state.is_empty() and _state.status == "active": return "Terminá o abandoná la investigación activa."
+	if _state.is_empty() or _state.siteId != id:
+		var spec_id := "event/%s/%s" % [site.tags[0],PILOT[site.kind]]
+		_state = State.empty(spec_id,_visit,id)
+		_proofs = {}
+		_frozen_level = int(_level.call())
+		_terminal = false
+	_hud.refresh()
+	var needed := _combat_count()
+	if needed > 0 and _eligible_enemies(id,needed).size() < needed: return site.name + " · No hay suficientes amenazas vivas cercanas."
+	return site.name + " · Aceptá el encargo en el panel."
+
+func snapshot() -> Dictionary:
+	if _state.is_empty() or not is_instance_valid(_player) or _player.inventory_open or get_tree().paused or not _player.health.alive(): return {}
+	if _state.status != "active" and not _valid_contact(_site_nodes.get(_state.siteId)): return {}
+	var s := {}
+	for key in ["eventId","visitId","siteId","status","phaseIndex","progress","revision","deadlineMs"]:
+		s[key] = _state[key]
+	s.nowMs = int(_clock)
+	s.canAccept = _state.status == "locked" and _valid_contact(_site_nodes.get(_state.siteId)) and int(_level.call()) >= int(Events.get_event(_state.eventId).minLevel) and _journey.site_result(_state.siteId) == ""
+	if s.canAccept:
+		var needed := _combat_count()
+		if needed > 0: s.canAccept = _eligible_enemies(_state.siteId,needed).size() >= needed
+	s.canAbandon = _state.status == "active"
+	return s
+
+func action(intent: Dictionary) -> bool:
+	var s := snapshot()
+	if s.is_empty() or intent.size() != 5: return false
+	for k in ["eventId","visitId","siteId","revision"]:
+		if intent.get(k) != s[k]: return false
+	var kind = intent.get("kind")
+	if kind == "accept" and s.canAccept:
+		_frozen_level = int(_level.call())
+		if not _emit("accept",0,"accept"): return false
+		_sync_targets()
+		return true
+	if kind == "abandon" and s.canAbandon:
+		if not _emit("abandon",0,"abandon"): return false
+		_sync_targets()
+		return true
+	return false
+
+func _emit(kind: String, count: int, occurrence: String) -> bool:
+	if _state.is_empty(): return false
+	var spec := Events.get_event(_state.eventId)
+	var id := "receipt:%d" % (_state.revision+1)
+	var event := {"id":id,"kind":kind,"phaseId":spec.phases[_state.phaseIndex].id,"targetId":_state.siteId,"count":count,"nowMs":int(_clock)}
+	var candidate := _proofs.duplicate(true)
+	candidate[id] = {"event":event,"eventId":_state.eventId,"visitId":_visit,"siteId":_state.siteId,"occurrenceId":occurrence}
+	var authority := {"eventId":_state.eventId,"visitId":_visit,"siteId":_state.siteId,"level":_frozen_level,"nowMs":int(_clock),"occurrences":candidate}
+	var next := State.apply(_state,event,authority)
+	if next.is_empty(): return false
+	_state = next
+	_proofs = candidate
+	if _state.status in ["success","failure"] and not _terminal:
+		_terminal = true
+		_journey.finish_site(_state.siteId,_state.status)
+	return true
+
+func _sync_targets() -> void:
+	if is_instance_valid(_marker_root):
+		remove_child(_marker_root)
+		_marker_root.queue_free()
+	_marker_root = null
+	_targets.clear()
+	if _state.status != "active":
+		_clear_combat_targets()
+		return
+	var phase: Dictionary = Events.get_event(_state.eventId).phases[_state.phaseIndex]
+	if phase.kind == "defeat": return
+	_marker_root = Node3D.new()
+	add_child(_marker_root)
+	var center: Vector3 = _site_nodes[_state.siteId].position
+	for i in range(_state.progress,phase.targetCount):
+		var index: int = _state.phaseIndex*3+i
+		var angle := TAU*float(index)/7.0
+		var marker := Node3D.new()
+		marker.position = center + Vector3(cos(angle)*TARGET_RADIUS,0,sin(angle)*TARGET_RADIUS)
+		_marker_root.add_child(marker)
+		var label := Label3D.new()
+		label.position.y = .9
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.font_size = 28
+		label.pixel_size = .007
+		label.outline_size = 6
+		var caption := "Señal %d" % (i+1)
+		if _state.eventId.ends_with("/relic"): caption = "Sellar pedestal" if phase.kind == "interact" else "Inscripción %d" % (i+1)
+		elif phase.kind == "interact": caption = "Informar" if _state.phaseIndex>0 else "Activar señal"
+		else: caption = "Reconocer pista %d" % (i+1)
+		label.text = "E · "+caption
+		label.modulate = Color("#f0ce88")
+		marker.add_child(label)
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = .22
+		mesh.bottom_radius = .34
+		mesh.height = .46
+		mesh.radial_segments = 7
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("#9ba39d")
+		mat.emission_enabled = true
+		mat.emission = Color("#b49354")
+		mat.emission_energy_multiplier = .45
+		mesh.material = mat
+		var art := MeshInstance3D.new()
+		art.mesh = mesh
+		art.position.y = .23
+		marker.add_child(art)
+		marker.set_meta("caption",caption)
+		_targets["%d/%d" % [_state.phaseIndex,i]] = marker
+
+func advance(delta: float) -> void:
+	if get_tree().paused or _player.inventory_open: 
+		_hud.panel.hide()
+		return
+	_clock += maxf(0,delta)*1000.0
+	if not _state.is_empty() and _state.status == "active":
+		if not _player.health.alive():
+			cancel()
+		elif int(_clock) >= _state.deadlineMs:
+			if _emit("timeout",0,"timeout"): _sync_targets()
+	if int(_clock) >= _refresh_at:
+		_refresh_at = int(_clock)+150
+		_hud.refresh()
+
+func cancel() -> void:
+	if not _state.is_empty() and _state.status == "active":
+		if _emit("abandon",0,"abandon"): _sync_targets()
+
+func hud_visible() -> bool:
+	return is_instance_valid(_hud) and _hud.panel.visible
+
+
+## Real encounter members only. Path distance from the camp bounds the objective.
+func _combat_count() -> int:
+	for phase in Events.get_event(_state.eventId).phases:
+		if phase.kind == "defeat": return phase.targetCount
+	return 0
+
+func _eligible_enemies(site_id: String, count: int = 8) -> Array:
+	if not _site_nodes.has(site_id): return []
+	var site: Node3D = _site_nodes[site_id]
+	var cell: Vector2i = _view.cell_at(site.global_position)
+	var candidates: Array = []
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if enemy.get_parent()!=_view or enemy.boss or not enemy.health.alive(): continue
+		var id: String = enemy.get_meta("region_spawn_id","")
+		if id.is_empty() or _journey.defeated(id): continue
+		var distance: int = _view.distance_tiles(_view.cell_at(enemy.global_position),cell)
+		if distance < 0 or distance > 12: continue
+		candidates.append({"id":id,"node":enemy,"distance":distance})
+	candidates.sort_custom(func(a,b): return a.distance < b.distance if a.distance != b.distance else a.id < b.id)
+	return candidates.slice(0,count)
+
+func _mark_combat_targets(candidates: Array) -> void:
+	_clear_combat_targets()
+	for candidate in candidates:
+		var node: Node3D = candidate.node
+		_combat_targets[candidate.id] = node
+		var label := Label3D.new()
+		label.text = "◆ Encargo"
+		label.position.y = 2.6
+		label.font_size = 26
+		label.pixel_size = .007
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.modulate = Color("#f0ce88")
+		node.add_child(label)
+		_combat_labels[candidate.id] = label
+
+func _clear_combat_targets() -> void:
+	for label in _combat_labels.values():
+		if is_instance_valid(label): label.queue_free()
+	_combat_labels.clear()
+	_combat_targets.clear()
+
+## Called only after arena validates and records the actual defeated actor.
+func record_defeat(enemy: Node3D) -> bool:
+	if _state.is_empty() or _state.status != "active" or Events.get_event(_state.eventId).phases[_state.phaseIndex].kind != "defeat": return false
+	if not is_instance_valid(enemy) or enemy.get_parent()!=_view or enemy.health.alive() or get_tree().paused: return false
+	var id: String = enemy.get_meta("region_spawn_id","")
+	if not _combat_targets.has(id) or _combat_targets[id] != enemy or not _journey.defeated(id): return false
+	var previous_phase: int = _state.phaseIndex
+	if not _emit("defeat",1,"defeat/"+id): return false
+	if is_instance_valid(_combat_labels.get(id)): _combat_labels[id].queue_free()
+	_combat_labels.erase(id)
+	_combat_targets.erase(id)
+	if _state.status=="success" or _state.phaseIndex != previous_phase: _sync_targets()
+	return true

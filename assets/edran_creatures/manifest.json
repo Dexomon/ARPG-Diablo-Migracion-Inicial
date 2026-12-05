@@ -1,0 +1,244 @@
+{
+  "rey-esqueleto": {
+    "bytes": 47727,
+    "triangles": 2584,
+    "clips": [
+      "rey-esqueleto/idle",
+      "rey-esqueleto/walk",
+      "rey-esqueleto/attack",
+      "rey-esqueleto/hit",
+      "rey-esqueleto/defeat"
+    ]
+  },
+  "matriarca-arana": {
+    "bytes": 47862,
+    "triangles": 1720,
+    "clips": [
+      "matriarca-arana/idle",
+      "matriarca-arana/walk",
+      "matriarca-arana/attack",
+      "matriarca-arana/hit",
+      "matriarca-arana/defeat"
+    ]
+  },
+  "coloso-magma": {
+    "bytes": 32193,
+    "triangles": 1500,
+    "clips": [
+      "coloso-magma/idle",
+      "coloso-magma/walk",
+      "coloso-magma/attack",
+      "coloso-magma/hit",
+      "coloso-magma/defeat"
+    ]
+  },
+  "senor-vacio": {
+    "bytes": 38158,
+    "triangles": 1372,
+    "clips": [
+      "senor-vacio/idle",
+      "senor-vacio/walk",
+      "senor-vacio/attack",
+      "senor-vacio/hit",
+      "senor-vacio/defeat"
+    ]
+  },
+  "dragon-ancestral": {
+    "bytes": 45361,
+    "triangles": 1908,
+    "clips": [
+      "dragon-ancestral/idle",
+      "dragon-ancestral/walk",
+      "dragon-ancestral/attack",
+      "dragon-ancestral/hit",
+      "dragon-ancestral/defeat"
+    ]
+  },
+  "skeleton-crypt": {
+    "bytes": 33147,
+    "triangles": 1948,
+    "clips": [
+      "skeleton-crypt/idle",
+      "skeleton-crypt/walk",
+      "skeleton-crypt/attack",
+      "skeleton-crypt/hit",
+      "skeleton-crypt/defeat"
+    ]
+  },
+  "skeleton-citadel": {
+    "bytes": 38176,
+    "triangles": 1992,
+    "clips": [
+      "skeleton-citadel/idle",
+      "skeleton-citadel/walk",
+      "skeleton-citadel/attack",
+      "skeleton-citadel/hit",
+      "skeleton-citadel/defeat"
+    ]
+  },
+  "goblin-forest": {
+    "bytes": 40606,
+    "triangles": 1788,
+    "clips": [
+      "goblin-forest/idle",
+      "goblin-forest/walk",
+      "goblin-forest/attack",
+      "goblin-forest/hit",
+      "goblin-forest/defeat"
+    ]
+  },
+  "goblin-ash": {
+    "bytes": 35048,
+    "triangles": 1872,
+    "clips": [
+      "goblin-ash/idle",
+      "goblin-ash/walk",
+      "goblin-ash/attack",
+      "goblin-ash/hit",
+      "goblin-ash/defeat"
+    ]
+  },
+  "spider-cave": {
+    "bytes": 47455,
+    "triangles": 1720,
+    "clips": [
+      "spider-cave/idle",
+      "spider-cave/walk",
+      "spider-cave/attack",
+      "spider-cave/hit",
+      "spider-cave/defeat"
+    ]
+  },
+  "spider-ash": {
+    "bytes": 47715,
+    "triangles": 1720,
+    "clips": [
+      "spider-ash/idle",
+      "spider-ash/walk",
+      "spider-ash/attack",
+      "spider-ash/hit",
+      "spider-ash/defeat"
+    ]
+  },
+  "golem-frost": {
+    "bytes": 35808,
+    "triangles": 1436,
+    "clips": [
+      "golem-frost/idle",
+      "golem-frost/walk",
+      "golem-frost/attack",
+      "golem-frost/hit",
+      "golem-frost/defeat"
+    ]
+  },
+  "golem-abyss": {
+    "bytes": 31161,
+    "triangles": 1452,
+    "clips": [
+      "golem-abyss/idle",
+      "golem-abyss/walk",
+      "golem-abyss/attack",
+      "golem-abyss/hit",
+      "golem-abyss/defeat"
+    ]
+  },
+  "tharun-civil": {
+    "bytes": 40548,
+    "triangles": 1860,
+    "clips": [
+      "tharun-civil/idle",
+      "tharun-civil/walk",
+      "tharun-civil/attack",
+      "tharun-civil/hit",
+      "tharun-civil/defeat"
+    ]
+  },
+  "tharun-corona": {
+    "bytes": 41065,
+    "triangles": 2024,
+    "clips": [
+      "tharun-corona/idle",
+      "tharun-corona/walk",
+      "tharun-corona/attack",
+      "tharun-corona/hit",
+      "tharun-corona/defeat"
+    ]
+  },
+  "class-guerrero": {
+    "bytes": 47142,
+    "triangles": 2504,
+    "clips": [
+      "guerrero/idle",
+      "guerrero/walk",
+      "guerrero/attack",
+      "guerrero/dodge",
+      "guerrero/defeat"
+    ]
+  },
+  "class-cazador": {
+    "bytes": 44710,
+    "triangles": 2576,
+    "clips": [
+      "cazador/idle",
+      "cazador/walk",
+      "cazador/attack",
+      "cazador/dodge",
+      "cazador/defeat"
+    ]
+  },
+  "class-arcanista": {
+    "bytes": 44955,
+    "triangles": 2600,
+    "clips": [
+      "arcanista/idle",
+      "arcanista/walk",
+      "arcanista/attack",
+      "arcanista/dodge",
+      "arcanista/defeat"
+    ]
+  },
+  "class-paladin": {
+    "bytes": 47566,
+    "triangles": 2756,
+    "clips": [
+      "paladin/idle",
+      "paladin/walk",
+      "paladin/attack",
+      "paladin/dodge",
+      "paladin/defeat"
+    ]
+  },
+  "class-asesino": {
+    "bytes": 42443,
+    "triangles": 3016,
+    "clips": [
+      "asesino/idle",
+      "asesino/walk",
+      "asesino/attack",
+      "asesino/dodge",
+      "asesino/defeat"
+    ]
+  },
+  "class-nigromante": {
+    "bytes": 46125,
+    "triangles": 2936,
+    "clips": [
+      "nigromante/idle",
+      "nigromante/walk",
+      "nigromante/attack",
+      "nigromante/dodge",
+      "nigromante/defeat"
+    ]
+  },
+  "class-monje": {
+    "bytes": 40533,
+    "triangles": 2588,
+    "clips": [
+      "monje/idle",
+      "monje/walk",
+      "monje/attack",
+      "monje/dodge",
+      "monje/defeat"
+    ]
+  }
+}
