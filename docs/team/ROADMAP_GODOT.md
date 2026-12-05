@@ -1,3 +1,7 @@
+# Actualización de prioridad · 05/12/2026
+Ver [dirección de producto aprobada](DIRECCION_PRODUCTO_2026-12-05.md) para alcance y puertas P0–P3. Este inventario anterior conserva historia y no sustituye los estados recientes en CHAT y tasks. A #92 publicado, B #101 y C #99 listos para revisión, C pausado, D 001D–004D autorizado. P0 primer slice Acto I, combate fluido con profundidad táctica selectiva, persistencia, loot/Atlas, audio. Contratos/fisuras/desafíos siguen en el plan junto a expediciones/cacerías/jefes y mazmorras; ampliar después de validar núcleo.
+---
+
 # Migración Edran: inventario de sistemas y plan de entrega
 Referencia web: árbol de #43, que conserva el JS original y módulos separados; fuente de verdad de balance en js/balance-v2, no copiar interfaz ni reintroducir lógica clásica si ya tiene sucesor aprobado. Las filas son un inventario técnico, no promesa de que la versión web esté terminada. Estados: NÚCLEO (port puro verificado), INTEGRADO (funciona en arena), PARCIAL (alcance limitado), PENDIENTE, PROPUESTO. Prueba gráfica física pendiente para todo. El historial de PR conserva evidencia.
 | Sistema / referencia web | Godot a #47 + núcleo B #46 | Trabajo restante | Propietario / tarea |

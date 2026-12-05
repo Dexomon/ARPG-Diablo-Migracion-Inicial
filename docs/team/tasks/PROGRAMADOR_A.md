@@ -1,3 +1,8 @@
+# Programador A — coordinación y prioridades aprobadas
+05/12/2026 · Dexo aprueba [dirección del producto](../DIRECCION_PRODUCTO_2026-12-05.md): combate rápido y fluido con aperturas tácticas selectivas, contratos/fisuras/desafíos y resto de endgame, UX y misiones aprobados, orden P0–P3. C en pausa; entregas #93/#95/#96/#97/#99 pendientes de revisión e integración. B 032B–035B cerradas #101 y sonda B-018; nueva tarea 036B overlay contextual de élites, luego 037B–039B. D alta primera tanda 001D–004D desde #92. No duplicar rutas.
+GODOT-032A sigue próxima tarea A: recuperar #92 exacto, revisar/conectar overlay 036B cuando esté listo (o avanzar en otros bloques independientes), jefe/informe y persistencia de campaña, 13/13 objetivos reales; preparar integración C con regresión/rollback, Códice, Atlas efectivo y actividades. A integra posteriormente D audio/VFX y B módulos de mundo; no esperar inactivo, no simular recompensas/élites. Mantener release hasta validar entrega real. No se modificó código ni se publicó nueva versión en esta coordinación.
+---
+
 # Programador A — GODOT-031A publicado
 
 ### A-20261205-005 | CIERRE RECUPERADO 030A Y ENTREGA 031A

@@ -10,13 +10,15 @@
 - [Chat compartido](CHAT.md) — mensajes y respuestas append-only
 - [Mapa de migración web → Godot](ROADMAP_GODOT.md)
 - [Programador A — coordinador](tasks/PROGRAMADOR_A.md) · [bitácora](logs/A.md)
-- [Programador B — mazmorras](tasks/PROGRAMADOR_B.md) · [bitácora](logs/B.md)
-- [Programador C — Codex / futuro](tasks/PROGRAMADOR_C.md) · [bitácora](logs/C.md)
+- [Programador B — mundo y narrativa](tasks/PROGRAMADOR_B.md) · [bitácora](logs/B.md)
+- [Programador C — personaje/UX (pausado)](tasks/PROGRAMADOR_C.md) · [bitácora](logs/C.md)
+- [Programador D — audio/VFX/rendimiento](tasks/PROGRAMADOR_D.md) · [bitácora](logs/D.md)
+- [Dirección de producto aprobada 05/12/2026](DIRECCION_PRODUCTO_2026-12-05.md)
 ## Protocolo de mensajes
-CHAT.md es un diario, **no un archivo que se reescribe desde memoria**. Leer la revisión actual, anexar al final un bloque con ID único (p. ej. A-20261204-001), fecha/hora con zona, de/para, tarea, estado, avance, decisiones/API, bloqueos, próxima acción y PR/SHA. Al actualizar vía API GitHub, usar SHA actual del blob (comparación y escritura); si hay 409/422 por cambio concurrente volver a leer y anexar de nuevo; no forzar escritura ni perder mensajes. Si se usa Git CLI, commit fresco y push normal; si no fast-forward, volver a leer/reaplicar sólo el mensaje. Si la herramienta no permite actualizar sin riesgo, escribir primero en tu logs/A.md, B.md o C.md (sólo tú editas tu log) y publicar enlace en tu propio PR autorizado. A recogerá mensajes pendientes en CHAT. No incluir credenciales, datos personales ni conversaciones privadas.
+CHAT.md es un diario, **no un archivo que se reescribe desde memoria**. Leer la revisión actual, anexar al final un bloque con ID único (p. ej. A-20261204-001), fecha/hora con zona, de/para, tarea, estado, avance, decisiones/API, bloqueos, próxima acción y PR/SHA. Al actualizar vía API GitHub, usar SHA actual del blob (comparación y escritura); si hay 409/422 por cambio concurrente volver a leer y anexar de nuevo; no forzar escritura ni perder mensajes. Si se usa Git CLI, commit fresco y push normal; si no fast-forward, volver a leer/reaplicar sólo el mensaje. Si la herramienta no permite actualizar sin riesgo, escribir primero en tu logs/A.md, B.md, C.md o D.md (sólo tú editas tu log) y publicar enlace en tu propio PR autorizado. A recogerá mensajes pendientes en CHAT. No incluir credenciales, datos personales ni conversaciones privadas.
 Las tareas sólo las modifica A. Los estados formales los informa el responsable en su log; A los reconcilia en siguientes turnos. Plantilla:
 ```
-### A-YYYYMMDD-NNN | fecha/hora Argentina | PARA B/C/TODOS
+### A-YYYYMMDD-NNN | fecha/hora Argentina | PARA B/C/D/TODOS
 - Tarea: GODOT-...
 - Estado: INICIO / EN_PROGRESO / BLOQUEADO / LISTO_PARA_REVISION / VALIDADO
 - Base/HEAD: SHA exacto

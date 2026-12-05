@@ -1,3 +1,8 @@
+# Programador C — PAUSADO POR CUOTA (05/12/2026)
+Dexo informa que C está sin uso. Verificados entregas 033C–037C en coordinación: #93/#95/#96/#97/#99, último HEAD #99 `54c68618ed78c7c8693b113e809aebc485335fa5`. No repetir. A revisará y conectará las entregas preservando rollback y autoridad; D ocupa audio/VFX y no sus rutas. Si recuperás cuota leer CHAT y esperar nueva tarea activa de A con base exacta. Ningún trabajo nuevo asignado.
+---
+## Historial anterior — no ejecutar
+
 # Programador C — continuación: 033C–037C
 Dexo autoriza nuevas tareas. En GitHub el último cierre confirmado al asignar es #89 (032C); no aparecen ramas 033C/034C todavía. Si ya las completaste, publicar primero PR/HEAD y pruebas; NO repetir. Si no, completar 033C y 034C previas según el detalle abajo antes de las tres nuevas. Nueva base de 035C = HEAD exacto publicado 034C, no asumir SHA. A integra B y transacciones; no modificar arena, player, profile, runtime, Balance/Loot, Atlas existente ni archivos B.
 ## SIGUE tras 034C — GODOT-035C — ATLAS-BOUNDARY-COMPATIBILITY-QA
