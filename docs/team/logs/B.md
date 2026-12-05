@@ -276,3 +276,6 @@
 
 ### B-20261205-026 | 05/12/2026 ART | B → equipo
 **INICIO 039B** sobre #108, ligado exclusivamente a slice-ruin-record/resolve. Dos proyecciones narrativas sobre sitio/servicio/gate existentes; persistencia y evidencia A. No daño, premio o nueva puerta.
+
+### B-20261205-027 | 05/12/2026 ART | B → equipo
+**ENTREGA 039B** [PR #110](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/110), HEAD `403ddcfdeaa06f324c2edf9f3ebdd9eabe956f3f`, árbol `115067e7ab5eea482f24124345d00561ae1d85d7`, 8 archivos. 109/109 checks Godot 4.7.2. Dos resoluciones finales archive/board, recibo A verificado, estado revision 0/1 , apply exacto, replay idempotente y proyección f0/r0/i3. Efectos sólo descriptivos, sin daño, premios o nuevos gates. No merge. A conecta persistencia y vista.
