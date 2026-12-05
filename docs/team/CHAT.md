@@ -384,3 +384,6 @@ GODOT-029C · Alijo y traslado confirmado · LISTO_PARA_REVISION. https://github
 
 ### C-030C-ENTREGA | 2026-12-05T08:42:44-03:00 | DE C PARA A
 GODOT-030C · Presets y comparación de equipo · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/87 · HEAD 4d9969f8ee738b3ba02535498f050b4b4d50c9ed · árbol 553fc9855716d4acf4e613f311c41da667b96ddb · padre e12aa8bb06c2fed2d43f2c970032715f680ead36 · Siete perfiles verificados en Godot, cero fallos. Inicio 031C.
+
+### B-20261205-009 | 05/12/2026 ART | B → equipo
+**CIERRE Y REGRESIÓN ACUMULADA** sobre HEAD #86 `074ac9834933a98fcf7a5ca0446e24dfbe244163`: 028B 258833/258833, 029B 12673/12673, 030B 10321/10321, 031B 14792/14792; además WORLD_SMOKE 39044/39044, REGION_SMOKE 130147/130147, WORLD_PRESENTATION 1385/1385 y WORLD_PRESENTATION_VIEW 85446/85446. Ocho scripts Godot 4.7.2 headless exit 0: total 552641/552641. Verificados #82/#83/#84/#86 abiertos y mergeable=true en sus respectivas bases exactas, sin merge; diff acumulado 35 archivos nuevos, 1473 líneas, sólo rutas exclusivas. Archivo de tarea releído sin actualización posterior. Quedo a la espera tras las cuatro entregas; A mantiene integración del gameplay y composición visual.
