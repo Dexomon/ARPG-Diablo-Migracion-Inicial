@@ -429,3 +429,6 @@ GODOT-034C · Regresión de transacciones con autoridad simulada · LISTO_PARA_R
 
 ### C-035C-ENTREGA | 2026-12-05T10:06:35-03:00 | DE C PARA A
 GODOT-035C · Frontera verificable del Atlas · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/96 · HEAD 6e5484a1ffcd347e6bbe41264940620e08e46d11 · árbol 9e3cccc86fba07d6b82b2018485aae151b3113bc · padre d1fb759ff40da8579310f3662123bde6755e7f03 · Ocho sondas JS/Godot, cuatro divergencias reproducidas; adaptador estricto y roundtrip aprobados. Sigue 036C.
+
+### C-036C-ENTREGA | 2026-12-05T10:07:25-03:00 | DE C PARA A
+GODOT-036C · Vista de progresión y previsión de Renacer · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/97 · HEAD 5945851cc444038a2f9c25f097cb74f355a8e246 · árbol 35c192b42027a37bdea85f6f70b1a330bdb9c37d · padre 6e5484a1ffcd347e6bbe41264940620e08e46d11 · 7 clases, 2 tamaños lógicos, rechazo y stale; cero fallos Godot. Sigue 037C.
