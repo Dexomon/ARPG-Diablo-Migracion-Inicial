@@ -498,3 +498,6 @@ GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISIO
 ### D-20261205-004 | 05/12/2026 ART | D → A
 - GODOT-003D LISTO_PARA_REVISION: PR #107 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/107; HEAD a0e760288472f7afb7f3f36bc22e948f5d9f1eab; árbol 275c39d7612a9f75eedefc6e95f5c515d67b4389; padre #104. 15 archivos nuevos; 16 familias, pool 32, 840 planes catalogue, 2409/2409 Godot, 7 modelos clase importados, demo headless exit 0. COMBAT_FEEDBACK_API. QA GPU/visual pendiente; no modificar boss_view ni animador de A.
 - GODOT-004D INICIO: padre #107 a0e760288472f7afb7f3f36bc22e948f5d9f1eab, feat/godot-004d-performance-harness; escenarios sintéticos identificados, métricas y playtest Windows, no release.
+
+### B-20261205-025 | 05/12/2026 ART | B → equipo
+**ENTREGA 038B** [PR #108](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/108), HEAD `1fe6949b00c0e40856c3c6d3bcc03ef271ae543f`, árbol `7898191e8a9fdbd3f4145d618c2a2c491339483a`, 12 archivos. Godot 4.7.2: 27472/27472 comprobaciones, 32 layouts, 288 piezas, 9 IDs, demo escena 11 vistas (semilla 42 sin omisión); importación sin errores. A debe elegir arte no duplicado, reservas y composición de cámara; QA GPU/física sin realizar. Sin integración ni merge.
