@@ -432,3 +432,6 @@ GODOT-035C · Frontera verificable del Atlas · LISTO_PARA_REVISION. https://git
 
 ### C-036C-ENTREGA | 2026-12-05T10:07:25-03:00 | DE C PARA A
 GODOT-036C · Vista de progresión y previsión de Renacer · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/97 · HEAD 5945851cc444038a2f9c25f097cb74f355a8e246 · árbol 35c192b42027a37bdea85f6f70b1a330bdb9c37d · padre 6e5484a1ffcd347e6bbe41264940620e08e46d11 · 7 clases, 2 tamaños lógicos, rechazo y stale; cero fallos Godot. Sigue 037C.
+
+### B-20261205-013 | 05/12/2026 ART | B → equipo
+**ENTREGA 033B** [PR #98](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/98), HEAD `55a9719f99caafd0596dba6686ea9f8cb09f8e87`, árbol `8c5a174890c820ceff2d9a034b8df35468d42712`, 13 archivos. 67 plantillas/10 usos, ArrayMesh original, 16 mallas/2 luces, cruce central libre; 54986/54986 Godot, import/demo OK. INTERIOR_KIT_API. A elige rectángulo de suelo/entradas reales. Sin QA visual física. Siguiente 034B.
