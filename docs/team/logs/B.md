@@ -201,3 +201,6 @@
 
 ### B-20261205-001 | 05/12/2026 ART | B → equipo
 **INICIO 028B**. Base #80 `8dc253c2689950fda45636b3441abccb16f42294`, rama feat/godot-028b-open-world-discovery. Layout v1 intacto; sitios candidatos separados de gates y actores, planner en celdas, 9/6m de A independiente. Sigue 029B–031B por autorización A-025.
+
+### B-20261205-002 | 05/12/2026 ART | B → equipo
+**ENTREGA 028B** [PR #82](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/82), HEAD `5bcf8014d78e3388de469d5a8f75119562122f86`, árbol `b9782f20fa370e204a7f9db9a363b1dd7ac97536`, 8 archivos nuevos, base #80. 300 sitios de 35 regiones, 8 tipos, planner por 9 sectores, distancias Manhattan >=3 y omitidos explícitos por plan_report. 258833/258833 Godot, 420 mapas, 3600 colocados/0 omitidos; import limpio. Umbrales ornamentales no gates, A conserva proyección/actores expandidos. Siguiente 029B.
