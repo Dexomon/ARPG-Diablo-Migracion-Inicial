@@ -1,0 +1,70 @@
+{
+  "origin": "Edran D original synthesis/composition; no samples or external melody",
+  "generator": "tools/ambient_audio/generate_loops.py",
+  "encoder": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "loops": [
+    {
+      "id": "refuge",
+      "file": "refuge.ogg",
+      "seconds": 12.0,
+      "rateHz": 22050,
+      "channels": 1,
+      "peakPCMDbFS": -6.38,
+      "sha256": "0fd6e15c92b6b125f268feec3bbd6e27dd21c439910635bfdec1edea26750130"
+    },
+    {
+      "id": "forest",
+      "file": "forest.ogg",
+      "seconds": 12.0,
+      "rateHz": 22050,
+      "channels": 1,
+      "peakPCMDbFS": -6.38,
+      "sha256": "2802879dadfd975c915c85ca59b15e468b605a15491f950b6f16f66de1368cbd"
+    },
+    {
+      "id": "ash",
+      "file": "ash.ogg",
+      "seconds": 12.0,
+      "rateHz": 22050,
+      "channels": 1,
+      "peakPCMDbFS": -6.38,
+      "sha256": "e4df20bfa290a18c8c638aa9d40304aa6efb62ac0692aacfad91a0e941c7a689"
+    },
+    {
+      "id": "frost",
+      "file": "frost.ogg",
+      "seconds": 12.0,
+      "rateHz": 22050,
+      "channels": 1,
+      "peakPCMDbFS": -6.38,
+      "sha256": "e1daae7d4b0475030a2d4c731a3c2025e56c0dbef1679766660ab70525151366"
+    },
+    {
+      "id": "citadel",
+      "file": "citadel.ogg",
+      "seconds": 12.0,
+      "rateHz": 22050,
+      "channels": 1,
+      "peakPCMDbFS": -6.38,
+      "sha256": "ddc394224dadddaa2ddbcdc41f7040ce0a9ef9a6e03e0240142b8735c13b0b5b"
+    },
+    {
+      "id": "abyss",
+      "file": "abyss.ogg",
+      "seconds": 12.0,
+      "rateHz": 22050,
+      "channels": 1,
+      "peakPCMDbFS": -6.38,
+      "sha256": "d266608c88deb306328ab8b3bc20fe3f81997d32012f1cd857a1aa6f4f34f738"
+    },
+    {
+      "id": "interior",
+      "file": "interior.ogg",
+      "seconds": 12.0,
+      "rateHz": 22050,
+      "channels": 1,
+      "peakPCMDbFS": -6.38,
+      "sha256": "8b649bbff8a10ac82bfc8961349706022f0b7b74034f7dd5d47258c467aefbf8"
+    }
+  ]
+}
