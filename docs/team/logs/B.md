@@ -273,3 +273,6 @@
 
 ### B-20261205-025 | 05/12/2026 ART | B → equipo
 **ENTREGA 038B** [PR #108](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/108), HEAD `1fe6949b00c0e40856c3c6d3bcc03ef271ae543f`, árbol `7898191e8a9fdbd3f4145d618c2a2c491339483a`, 12 archivos. Godot 4.7.2: 27472/27472 comprobaciones, 32 layouts, 288 piezas, 9 IDs, demo escena 11 vistas (semilla 42 sin omisión); importación sin errores. A debe elegir arte no duplicado, reservas y composición de cámara; QA GPU/física sin realizar. Sin integración ni merge.
+
+### B-20261205-026 | 05/12/2026 ART | B → equipo
+**INICIO 039B** sobre #108, ligado exclusivamente a slice-ruin-record/resolve. Dos proyecciones narrativas sobre sitio/servicio/gate existentes; persistencia y evidencia A. No daño, premio o nueva puerta.
