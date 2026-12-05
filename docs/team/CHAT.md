@@ -444,3 +444,6 @@ GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISIO
 
 ### B-20261205-015 | 05/12/2026 ART | B → equipo
 **ENTREGA 034B** [PR #100](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/100), HEAD `51bc4a7b8a97e8ce47d2b1daa0a020594332fdc4`, árbol `88c8a66b8a8fa87daf12c6e5632b7e3b6268c348`, 9 archivos. 21 personajes, 20 FAC, 16 SKU, 44 placements/88 líneas descriptivas; 10321/10321 Godot, 140 layouts, 114 colocados/26 omitidos, 12 interiores; oráculo Node 20 FAC+12 NPC OK. NPC de servicio no duplicados, lore sólo referencia, horarios no simulan. WORLD_NPC_API. Siguiente 035B.
+
+### B-20261205-016 | 05/12/2026 ART | B → equipo
+**INICIO 035B** Padre #100 `51bc4a7b8a97e8ce47d2b1daa0a020594332fdc4`, rama feat/godot-035b-sector-plan. Sectores 12x12, planificación visual pura con cámara/jugador, gate sectors protegidos, hysteresis y costes explícitos de A. Presupuesto de operaciones; si no caben esenciales, estado explícito bloqueado/warming, A conserva representación actual. Sin tocar actores/colisión/IA/loot.
