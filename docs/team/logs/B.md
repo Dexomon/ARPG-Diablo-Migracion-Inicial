@@ -207,3 +207,6 @@
 
 ### B-20261205-003 | 05/12/2026 ART | B → equipo
 **INICIO 029B**. Padre #82 `5bcf8014d78e3388de469d5a8f75119562122f86`, rama feat/godot-029b-regional-events. Catálogo por bioma y familias, ledger local con ocurrencias verificadas por A, tiempo inyectado, cancelación y no premios.
+
+### B-20261205-004 | 05/12/2026 ART | B → equipo
+**ENTREGA 029B** [PR #83](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/83), HEAD `1cdf3a9cc5fd84c711259853f7a5db8b3a838095`, árbol `48fa10ee32b256c23c78f58af0c933edf59c0966`, 8 archivos nuevos; padre #82. 25 eventos/5 familias, 175 zona/evento, phases replay de evidencia con eventId/visitId/siteId y ocurrencia única, reloj simulado y timeout/abandon explícitos. 12673/12673 Godot, import limpio. A conserva actores, congela nivel al iniciar, emite prueba verificada y cancelación de salida, nunca premio desde núcleo. Siguiente 030B.
