@@ -6,6 +6,8 @@ const Enemy = preload("res://scripts/enemy.gd")
 const CombatPath = preload("res://scripts/combat.gd")
 const Session = preload("res://scripts/session.gd")
 const Hud = preload("res://scripts/hud.gd")
+const Audiovisual = preload("res://scripts/integration/audiovisual_session.gd")
+var audiovisual
 
 const Inventory = preload("res://scripts/items/inventory.gd")
 const Rewards = preload("res://scripts/items/rewards.gd")
@@ -214,6 +216,12 @@ func _ready() -> void:
 	paragon.changed.connect(_refresh_equipped_stats)
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
+	audiovisual = Audiovisual.new()
+	add_child(audiovisual)
+	player.presentation_event.connect(audiovisual.emit_event)
+	var listener := AudioListener3D.new()
+	player.add_child(listener)
+	listener.make_current()
 	inventory.character_class = player.character_class
 	inventory.level = player.progression.snapshot().level
 	player.progression.changed.connect(_on_progression_changed)
@@ -455,6 +463,7 @@ func _build_arena_world() -> void:
 		_spawn(p, false)
 
 func _dispose_world() -> void:
+	if is_instance_valid(audiovisual): audiovisual.clear_world()
 	_clear_campaign_context()
 	interior_view = null
 	if is_instance_valid(discovery):
@@ -830,6 +839,7 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 		var encounter_level := mini(70, inventory.level + (1 if boss else 0))
 		enemy.encounter_profile = profile.duplicate(true) if not profile.is_empty() else battle.encounter(encounter_level,difficulty,"minijefe" if boss else "normal")
 	enemy.defeated.connect(_on_enemy_defeated)
+	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
 	remaining += 1
 
@@ -843,6 +853,7 @@ func _on_enemy_defeated(enemy) -> void:
 		if enemy.get_meta("region_run_id","") != _run_id or not region_journey.record_defeat(str(enemy.get_meta("region_spawn_id",""))): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
+	audiovisual.emit_event("death", enemy.global_position)
 	if region_journey != null and campaign != null and not get_tree().paused:
 		var obj: Dictionary = campaign.current()
 		if obj.get("kind","") == "defeat":
@@ -1107,7 +1118,9 @@ func switch_character(cls: String) -> bool:
 	return true
 
 func _process(delta: float) -> void:
-	if _handle_menus():
+	var menu_open := _handle_menus()
+	_update_audiovisual(delta)
+	if menu_open:
 		if is_instance_valid(discovery):
 			discovery.advance(0)
 			hud.quest_label.get_parent().get_parent().show()
@@ -1178,6 +1191,21 @@ func _process(delta: float) -> void:
 		hud.set_quest("REFUGIO · " + campaign.hint())
 	else:
 		hud.set_quest(journal.description("arena_training"))
+
+func _update_audiovisual(delta: float) -> void:
+	# Training shares the refuge soundscape, not its travel or quest identity.
+	var zone := "town"
+	var biome := "refuge"
+	if interior_view != null:
+		zone = interior_view.layout.id
+		biome = "interior"
+	elif region_journey != null:
+		zone = region_layout.zoneId
+		biome = region_layout.paletteId
+	elif dungeon_run != null:
+		zone = dungeon_layout.activityId
+		biome = "interior"
+	audiovisual.tick(delta,get_tree().paused,zone,biome,player,_zone)
 
 func _refresh_hud() -> void:
 	var wallet: int = -1

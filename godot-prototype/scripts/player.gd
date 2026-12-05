@@ -3,6 +3,7 @@ extends CharacterBody3D
 signal strike(count: int)
 signal changed
 signal resonance_context_changed
+signal presentation_event(kind: String, position: Vector3, direction: Vector3)
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Visual = preload("res://scripts/visual.gd")
@@ -47,6 +48,7 @@ func _hit_calibrated(target, skill: String = "", committed_stats: Dictionary = {
 	var amount:int=roundi(outcome.damage*skill_runtime.damage_multiplier()) if skill_runtime!=null else outcome.damage
 	if not target.receive_hit(amount): return false
 	last_combat_event = ("Crítico" if outcome.critical else "Golpe") + " · %d" % (before-target.health.current)
+	presentation_event.emit("critical" if outcome.critical else "impact", target.global_position, heading)
 	return true
 
 func _attack_duration() -> float:
@@ -156,6 +158,7 @@ func try_heal() -> bool:
 	if not active or potions <= 0 or not health.heal(maxi(1,roundi(health.maximum * .35)) if calibrated else 35):
 		return false
 	potions -= 1
+	presentation_event.emit("heal", global_position, heading)
 	changed.emit()
 	return true
 
@@ -226,6 +229,7 @@ func _physics_process(delta: float) -> void:
 		elif not inventory_open and Input.is_action_just_pressed("dodge") and stamina >= 25:
 			stamina -= 25
 			dodge_timer = 0.28
+			presentation_event.emit("dash", global_position, heading)
 			health.invulnerable = true
 		elif not inventory_open and (Input.is_action_just_pressed("attack") or (not block_menu_click and Input.is_action_just_pressed("attack_mouse"))) and cooldown <= 0:
 			attack_timer = _attack_duration()
@@ -237,6 +241,7 @@ func _physics_process(delta: float) -> void:
 				if not contextual.is_empty(): _attack_snapshot = contextual.effective
 			did_hit = false
 			visual.play("attack", true, attack_timer)
+			if _class_spec.shape == "arc": presentation_event.emit("melee", global_position, heading)
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(delta * 15, 1))
 	var desired := Vector3.ZERO
 	if dodge_timer > 0:
