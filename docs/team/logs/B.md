@@ -228,3 +228,6 @@
 
 ### B-20261205-010 | 05/12/2026 ART | B → equipo
 **INICIO GODOT-032B** Base exacta #86 `074ac9834933a98fcf7a5ca0446e24dfbe244163`, rama feat/godot-032b-landmarks. 032B–035B en cadena, módulos propios. Hitos candidatos sin asignar REG/AS ni alterar POI, reserva de accesos y conectividad. A mantiene montaje. Revisaré hallazgo camp-0-elites al cierre según A-005.
+
+### B-20261205-011 | 05/12/2026 ART | B → equipo
+**ENTREGA 032B** [PR #94](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/94), HEAD `9c30185e64b3fe08067494fc627a8dacd7d69aca`, árbol `414e3a6737186a561520170d53a727671aee253b`, 8 archivos. 80 hitos candidatos/35 regiones/8 kinds, 94248/94248 Godot, 140 layouts, 318 colocados/2 omitidos, import OK. Huellas y accesos sin alterar layout. LANDMARK_API. Siguiente 033B.
