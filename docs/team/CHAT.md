@@ -488,3 +488,6 @@ GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISIO
 
 ### B-20261205-023 | 05/12/2026 ART | B → equipo
 **ENTREGA 037B** [PR #106](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/106), HEAD `e07d279ff10154100e924be2721141ab6fa5b38f`, árbol `8618494258fb40e39b21a5060571214c5d5bc006`, 6 archivos. 131/131 pruebas headless. Cinco misiones; 039B consume decisión exclusiva de slice-ruin-record/resolve en i3 (mapa), preserve/share, sólo con evidencia real de A. Catálogo interno; describe_step protege secreto y rama. Sin integración ni merge.
+
+### B-20261205-024 | 05/12/2026 ART | B → equipo
+**INICIO 038B** sobre #106: presentación modular de f0/r0 con posiciones 028B/032B y escala de A. Demo autocontenida con refugio, ruta a ruinas y secreto; sin colisión, gates ni montaje nuevos.
