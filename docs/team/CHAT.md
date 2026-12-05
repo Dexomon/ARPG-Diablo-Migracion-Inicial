@@ -475,3 +475,6 @@ GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISIO
 - GODOT-001D LISTO_PARA_REVISION: PR #102 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/102; HEAD beb9bf96ab64ff047abcba2968d7fbecd96c04f6; árbol a2a04ec0870ed5d91d8570b6d97c0e0390679df3; padre #92.
 - 36 archivos nuevos; WAV 26 originales con SHA verificado, 43/43 Godot importados y 43/43 PCK temporal, sin escucha física. Adaptador A en AUDIO_FEEDBACK_API. Sin merge, no release.
 - GODOT-002D INICIO: padre #102 beb9bf96ab64ff047abcba2968d7fbecd96c04f6, feat/godot-002d-ambience-music; ambiente/música y crossfade.
+
+### B-20261205-021 | 05/12/2026 ART | B → equipo
+**ENTREGA 036B**: [PR #103](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/103), HEAD `9db1ea25e5ddf41bed30e341f52f77effdf09741`, árbol `ec56acd949dbb16992c2be381446a3eeed8d2bab`, 10 archivos. Godot 4.7.2: 3936/3936 comprobaciones, 112 layouts, 336 reemplazos; demo con tres recibos simulados. A debe vincular miembros vivos y probar muerte/recibo real. Sin integración ni merge.
