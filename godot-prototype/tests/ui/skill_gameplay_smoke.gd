@@ -77,10 +77,11 @@ func _run()->void:
 			var saved:Dictionary=Profile.capture(player.progression,scene.inventory,scene.workshop,scene.difficulty,scene.paragon,scene.passive_authority,a)
 			var round_trip:Dictionary=JSON.parse_string(JSON.stringify(saved,"",false,true))
 			var restored:Dictionary=Profile.reconstruct(round_trip,scene.loot_bridge,scene.equipment_stats,"skill-test",cls)
-			verify(not restored.is_empty() and restored.skills.snapshot()==a.snapshot(),"v3 JSON round trip")
+			verify(not restored.is_empty() and restored.skills.snapshot()==a.snapshot(),"v4 JSON round trip")
 			var legacy:Dictionary=saved.duplicate(true)
 			legacy.schema=Profile.ATLAS_SCHEMA
 			legacy.erase("skillLoadout")
+			legacy.erase("campaign")
 			var migrated:Dictionary=Profile.reconstruct(legacy,scene.loot_bridge,scene.equipment_stats,"skill-migrate",cls)
 			verify(not migrated.is_empty() and migrated.skills.snapshot().slots==Catalog.default_bar(cls) and migrated.progression.snapshot()==player.progression.snapshot(),"v2 upgrade preserves progress")
 			var bad:Dictionary=round_trip.duplicate(true)

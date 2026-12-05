@@ -12,6 +12,16 @@ const Rewards = preload("res://scripts/items/rewards.gd")
 const Pickup = preload("res://scripts/items/pickup.gd")
 const Chest = preload("res://scripts/items/chest.gd")
 const InventoryPanel = preload("res://scripts/items/inventory_panel.gd")
+const BuildInspector = preload("res://scripts/build_inspector_view/inspector.gd")
+const ProgressionView = preload("res://scripts/progression_view/progression_view.gd")
+const MenuStyle = preload("res://scripts/ui/hud_theme.gd")
+var build_inspector
+var progression_view
+var _inspect_item_id := ""
+var _inspect_revision := 0
+var _inspect_last := {}
+var _progression_revision := 0
+var _progression_last := {}
 const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
 const RewardIssuer = preload("res://scripts/integration/reward_issuer.gd")
 const EquipmentStats = preload("res://scripts/integration/equipment_stats.gd")
@@ -247,6 +257,7 @@ func _ready() -> void:
 	add_child(hud)
 	inventory_panel.inventory = inventory
 	inventory_panel.compare_provider = _compare_item
+	if calibrated: inventory_panel.inspect_selected = _open_build_inspector
 	add_child(inventory_panel)
 	if workshop.ready():
 		workshop_panel = WorkshopPanel.new()
@@ -286,11 +297,26 @@ func _ready() -> void:
 		dungeon_minimap.offset_bottom = -8
 		dungeon_minimap.hide()
 	if calibrated:
-		campaign = CampaignSession.new()
-		campaign.configure("class-%d" % Classes.IDS.find(selected_class))
+		campaign = restored.campaign if not restored.is_empty() else CampaignSession.new()
+		if restored.is_empty() and not campaign.configure(Profile.campaign_id(selected_class)):
+			_save_allowed = false
+			checkpoint_status = "Diario no disponible; guardado suspendido."
 		campaign_panel = CampaignJournal.new()
 		add_child(campaign_panel)
 		campaign_panel.configure(_campaign_snapshot,_campaign_action)
+		build_inspector = BuildInspector.new()
+		build_inspector.layer = 23
+		build_inspector.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(build_inspector)
+		build_inspector.panel.theme = MenuStyle.theme()
+		build_inspector.configure(_inspection_snapshot,_inspection_action)
+		progression_view = ProgressionView.new()
+		progression_view.layer = 23
+		progression_view.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(progression_view)
+		progression_view.panel.theme = MenuStyle.theme()
+		progression_view.configure(_progression_snapshot,func(_intent): return false)
+		progression_view.heading.text = "PROGRESIÓN · Renacer pendiente de integración"
 		region_panel = RegionPanel.new()
 		region_panel.enter = _start_region
 		add_child(region_panel)
@@ -452,7 +478,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -497,7 +523,7 @@ func _toggle_menu(window) -> void:
 func _pause_context() -> Dictionary:
 	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else ("Refugio" if in_refuge else (RegionBridge.World.get_zone(region_layout.zoneId).name if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
 	var warning := "Se guardará el personaje. La expedición actual y el botín sin recoger se perderán." if _save_allowed else "Modo sin guardado: el personaje y la expedición se descartarán."
-	if campaign != null: warning += " El diario de campaña piloto sólo dura esta sesión."
+	if campaign != null: warning += " El diario se guardará con el personaje." if _save_allowed else " El diario de campaña no se conservará."
 	if _save_allowed and _save_blocked: warning = "El checkpoint está bloqueado; no se podrá regresar guardando."
 	return {"canSave":_save_allowed and not _save_blocked,"description":"%s · %s · Nivel %d" % [location,Classes.definition(selected_class).name,inventory.level],"warning":warning}
 
@@ -529,6 +555,9 @@ func _handle_menus() -> bool:
 		return true
 	if Input.is_action_just_pressed("local_map") and region_journey != null:
 		_toggle_menu(local_region_panel)
+		return true
+	if Input.is_action_just_pressed("progression_details") and progression_view != null:
+		_toggle_menu(progression_view)
 		return true
 	if Input.is_action_just_pressed("hud_details"):
 		_toggle_menu(character_sheet)
@@ -904,6 +933,57 @@ func _compare_item(id: String) -> Dictionary:
 		{"name":"Resistencia","old":old.effective.resistance,"new":next.effective.resistance},
 		{"name":"Armadura","old":old.effective.armor,"new":next.effective.armor}]}
 
+# Read-only connection to C's published 036C/037C views. The same live
+# evaluator backs both this panel and inventory comparison.
+func _find_bag_item(id: String) -> Dictionary:
+	for item in inventory.bag():
+		if item.id == id: return item
+	return {}
+
+func _open_build_inspector(id: String) -> bool:
+	if build_inspector == null or not inventory_panel.panel.visible or _transitioning or not player.health.alive() or _find_bag_item(id).is_empty(): return false
+	_inspect_item_id = id
+	_toggle_menu(build_inspector)
+	return build_inspector.panel.visible
+
+func _inspection_snapshot() -> Dictionary:
+	if not calibrated or not workshop.ready(): return {}
+	var item := _find_bag_item(_inspect_item_id)
+	if item.is_empty(): return {}
+	var state: Dictionary = player.progression.snapshot()
+	var allocation: Dictionary = paragon.snapshot()
+	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation)
+	var next: Dictionary = workshop.preview_replacement(item.id,inventory.character_class,state,{},allocation)
+	var model := {"characterId":Profile.campaign_id(selected_class),"cls":selected_class,"candidateId":item.id,"slot":item.slot,"targetSlot":item.slot,"twoHand":item.get("twoHand",false),"twoHandVerified":false,
+		"comparison":_compare_item(item.id),"before":old.get("contributions",[]),"after":next.get("contributions",[])}
+	if model != _inspect_last:
+		_inspect_last = model.duplicate(true)
+		_inspect_revision += 1
+	model.revision = _inspect_revision
+	return model
+
+func _inspection_action(intent: Dictionary) -> bool:
+	if not is_instance_valid(build_inspector) or not build_inspector.panel.visible or _transitioning or not player.health.alive() or intent.size()!=4 or intent.get("kind")!="quote": return false
+	var model := _inspection_snapshot()
+	if model.is_empty() or intent.get("characterId")!=model.characterId or intent.get("revision")!=model.revision or intent.get("itemId")!=model.candidateId: return false
+	if model.twoHand or not model.comparison.available: return false
+	# A consultation: never calls equip, workshop.execute or profile_store.
+	return true
+
+func _progression_snapshot() -> Dictionary:
+	if not calibrated or not workshop.ready(): return {}
+	var state: Dictionary = player.progression.snapshot()
+	var model := {"characterId":Profile.campaign_id(selected_class),"progression":state,"preview":_combat_snapshot()}
+	if model != _progression_last:
+		_progression_last = model.duplicate(true)
+		_progression_revision += 1
+	model.revision = _progression_revision
+	# There is no active Godot Renacer schema; do not pretend legacy rewards
+	# exist or allow resetting Paragon. Only actual level/stat data is displayed.
+	model.authority = {"characterId":model.characterId,"cls":selected_class,"level":state.level,"paragonRank":state.paragonRank,"revision":model.revision,"ruleset":"godot-pending"}
+	model.snapshot = model.authority.duplicate(true)
+	return model
+
 func _combat_snapshot(extra: Dictionary = {}) -> Dictionary:
 	if not workshop.ready(): return {}
 	var flags := extra.duplicate()
@@ -996,7 +1076,7 @@ func save_character() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
-	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority)
+	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign)
 	# Revalidate before writing, including all generated originals and histories.
 	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class).is_empty():
 		checkpoint_status = "Estado inválido: no se guardó."
@@ -1005,7 +1085,7 @@ func save_character() -> bool:
 		checkpoint_status = "No se pudo guardar; punto anterior conservado."
 		return false
 	_profile_slot = profile_store.candidates()[0].slot
-	checkpoint_status = "Personaje guardado · próxima expedición: " + DIFFICULTIES[next_difficulty]
+	checkpoint_status = "Personaje y diario guardados · próxima expedición: " + DIFFICULTIES[next_difficulty]
 	return true
 
 func _has_class_checkpoint(cls: String) -> bool:
@@ -1118,14 +1198,14 @@ func _refresh_hud() -> void:
 		hud.notice.text = "Zona despejada · explorá las puertas (E)." if _pending_region_gate.is_empty() else "E otra vez para viajar; botín no recogido."
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
-N personajes · M expediciones · P Paragon\nJ diario · F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
+N personajes · M expediciones · P Paragon\nJ diario · F2 progresión · F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
 %s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
 	elif not checkpoint_status.is_empty():
 		hud.set_expedition(checkpoint_status)
 
 
 # Campaign pilot: physical contacts and committed transitions are the sole sources.
-# State is deliberately session-scoped; do not add an unversioned field to v3 saves.
+# The profile v4 checkpoint couples progress with its validated event ledger.
 func _campaign_visit(zone: String) -> void:
 	if campaign == null: return
 	campaign.record("discover",zone,zone,_run_id+"/visit/"+zone+"/"+str(campaign._state.revision))
