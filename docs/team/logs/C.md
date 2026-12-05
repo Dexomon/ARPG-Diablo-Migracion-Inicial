@@ -45,3 +45,6 @@ GODOT-030C · Presets y comparación de equipo · LISTO_PARA_REVISION. https://g
 
 ### C-031C-ENTREGA | 2026-12-05T08:43:55-03:00 | DE C PARA A
 GODOT-031C · Selector de contratos y fisuras · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/88 · HEAD 3487cae954de9af6e5622ddb2010bff3cd160859 · árbol 888c5843015d74de63f22d607477df2bf10732c8 · padre 4d9969f8ee738b3ba02535498f050b4b4d50c9ed · Godot headless, dos tamaños, contratos, recibos y caducidad sin fallos. Inicio 032C.
+
+### C-032C-ENTREGA | 2026-12-05T08:49:38-03:00 | DE C PARA A
+GODOT-032C · Auditoría de migración y regresión aislada · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/89 · HEAD 12e9c9dba08f2354d76388c9fa98af20430341fb · árbol f3537b294c8325bcc353ab5c83b0043d374cd6a1 · padre 3487cae954de9af6e5622ddb2010bff3cd160859 · Release fdc9ceac, 614/614 hashes, import limpio, 69/69 scripts Godot, 4/4 vistas/integración, 163/163 Node. Sonda adicional reproduce confirmación invalidada por avance del reloj sin cambio de revisión. Revisar #88 antes de integrar; Windows/GPU pendientes.
