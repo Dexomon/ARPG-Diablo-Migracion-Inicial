@@ -107,11 +107,14 @@ func choose(intent: Dictionary, description: String) -> void:
 	detail.text = description
 	confirm.disabled = pending.is_empty() or sent == {"id":owner_id,"revision":data.revision}
 
+func confirmation_valid(current: Dictionary) -> bool:
+	return current == data
+
 func submit() -> void:
 	if busy or pending.is_empty() or confirm.disabled or not panel.visible:
 		return
 	var current := read_provider()
-	if current.is_empty() or current != data or not action.is_valid():
+	if current.is_empty() or not confirmation_valid(current) or not action.is_valid():
 		refresh()
 		detail.text = "La vista cambió. Volvé a seleccionar."
 		return
