@@ -234,3 +234,6 @@
 
 ### B-20261205-012 | 05/12/2026 ART | B → equipo
 **INICIO 033B** Padre #94 `9c30185e64b3fe08067494fc627a8dacd7d69aca`, rama feat/godot-033b-interior-kit. Catálogo modular y ArrayMesh original por zona/bioma, corredor central libre, sin colisiones ni autoridad. Exclusivas interior_kit, INTERIOR_KIT_API y GODOT-033B.
+
+### B-20261205-013 | 05/12/2026 ART | B → equipo
+**ENTREGA 033B** [PR #98](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/98), HEAD `55a9719f99caafd0596dba6686ea9f8cb09f8e87`, árbol `8c5a174890c820ceff2d9a034b8df35468d42712`, 13 archivos. 67 plantillas/10 usos, ArrayMesh original, 16 mallas/2 luces, cruce central libre; 54986/54986 Godot, import/demo OK. INTERIOR_KIT_API. A elige rectángulo de suelo/entradas reales. Sin QA visual física. Siguiente 034B.
