@@ -1,0 +1,116 @@
+{
+  "schema": "edran-world-detail-1",
+  "generator": "tools/world_detail/generate.py",
+  "models": [
+    {
+      "file": "forest_oak.glb",
+      "vertices": 2286,
+      "triangles": 3124,
+      "bounds": [
+        4.442,
+        4.228,
+        6.312
+      ]
+    },
+    {
+      "file": "forest_mossrock.glb",
+      "vertices": 186,
+      "triangles": 360,
+      "bounds": [
+        3.274,
+        2.58,
+        2.54
+      ]
+    },
+    {
+      "file": "ash_deadwood.glb",
+      "vertices": 630,
+      "triangles": 1148,
+      "bounds": [
+        2.721,
+        2.642,
+        5.169
+      ]
+    },
+    {
+      "file": "ash_strata.glb",
+      "vertices": 186,
+      "triangles": 360,
+      "bounds": [
+        3.046,
+        2.257,
+        2.535
+      ]
+    },
+    {
+      "file": "frost_pine.glb",
+      "vertices": 3690,
+      "triangles": 5696,
+      "bounds": [
+        3.284,
+        3.632,
+        5.213
+      ]
+    },
+    {
+      "file": "frost_crystal.glb",
+      "vertices": 208,
+      "triangles": 380,
+      "bounds": [
+        3.03,
+        1.798,
+        2.367
+      ]
+    },
+    {
+      "file": "citadel_ruin.glb",
+      "vertices": 1080,
+      "triangles": 2004,
+      "bounds": [
+        2.802,
+        1.858,
+        2.992
+      ]
+    },
+    {
+      "file": "citadel_rubble.glb",
+      "vertices": 186,
+      "triangles": 360,
+      "bounds": [
+        3.208,
+        2.588,
+        2.503
+      ]
+    },
+    {
+      "file": "abyss_fracture.glb",
+      "vertices": 438,
+      "triangles": 824,
+      "bounds": [
+        2.814,
+        2.517,
+        2.396
+      ]
+    },
+    {
+      "file": "abyss_basalt.glb",
+      "vertices": 186,
+      "triangles": 360,
+      "bounds": [
+        3.223,
+        2.384,
+        2.542
+      ]
+    },
+    {
+      "file": "refuge_house.glb",
+      "vertices": 4326,
+      "triangles": 7466,
+      "bounds": [
+        7.811,
+        6.22,
+        5.297
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 extends Node3D
 ## Original technical hub. No enemies, rewards or travel authority.
 const Catalog = preload("res://scripts/dungeons/dungeon_catalog.gd")
+const Detail = preload("res://scripts/world_detail/detail.gd")
 const SPAWN := Vector3(0,0.1,9)
 const EXTENT := 25.0
 const LOCATIONS := {
@@ -11,6 +12,7 @@ const NAMES := {"crypt":"Cripta","ruins":"Ruinas","caverns":"Cavernas","world":"
 var _labels := {}
 var _rings := {}
 var _level := 1
+var detailed_objects := 0
 
 func configure(level: int) -> void:
 	_level = level
@@ -145,6 +147,8 @@ func _cylinder(pos: Vector3, radius: float, height: float, color: Color, solid: 
 
 func _building(pos: Vector3, roof: Color) -> void:
 	_box(pos+Vector3(0,1.8,0),Vector3(7,3.6,5.5),Color("#726c60"),true)
+	if _use_detailed("refuge_house",pos,1.0):
+		return
 	# Two slopes with an original silhouette, no external art.
 	for side in [-1,1]:
 		var top := MeshInstance3D.new()
@@ -159,6 +163,8 @@ func _building(pos: Vector3, roof: Color) -> void:
 
 func _tree(pos: Vector3) -> void:
 	_cylinder(pos+Vector3(0,1.1,0),.25,2.2,Color("#6a5140"),true)
+	if _use_detailed("forest_oak",pos,.78):
+		return
 	_cylinder(pos+Vector3(0,2.5,0),1.3,2.8,Color("#3c5b46"),false,.15)
 	_cylinder(pos+Vector3(0,3.7,0),.86,2.0,Color("#426951"),false,.08)
 
@@ -171,3 +177,18 @@ func _lantern(pos: Vector3) -> void:
 	light.light_energy = .8
 	light.omni_range = 5
 	add_child(light)
+
+func _use_detailed(id: String,pos: Vector3,scale_: float) -> bool:
+	var mesh := Detail.model_mesh(id)
+	if mesh == null: return false
+	# The last child is the original solid block/trunk; keep its collider.
+	var old := get_child(get_child_count()-1)
+	var old_mesh := old.get_child(1) as MeshInstance3D
+	if old_mesh != null: old_mesh.hide()
+	var visual := MeshInstance3D.new()
+	visual.mesh = mesh
+	visual.position = pos
+	visual.scale = Vector3.ONE*scale_
+	add_child(visual)
+	detailed_objects += 1
+	return true

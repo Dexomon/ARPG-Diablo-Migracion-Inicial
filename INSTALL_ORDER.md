@@ -1,3 +1,6 @@
+# Distribución directa GODOT-029A
+Fetch/Pull en play/godot, abrir project.godot y F5. Nuevos caminos, 12 modelos Blender (gólem de hielo con rig), casas del Refugio, arte por bioma. Ver docs/GODOT-029A.md y auditoría. No hay dependencia Blender ni cambio de guardados.
+
 # Distribución directa GODOT-028A
 Cerrá Godot y hacé Fetch/Pull en play/godot. Tab mapa local, G actos, E entradas. Campos 9 m/celda, secundarios 6 m/celda; grupos, decoración y niebla. Guardados de personaje v3 intactos. Ver docs/GODOT-028A.md.
 
