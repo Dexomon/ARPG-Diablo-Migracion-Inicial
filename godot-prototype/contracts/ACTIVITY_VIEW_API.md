@@ -1,0 +1,5 @@
+# Selector de actividades
+
+activity_view.gd extiende el panel de 029C. configure(provider,action), toggle, refresh, panel. El proveedor entrega {characterId,revision,offers,receipts,activeId,nowMs,paused}. offers enumera las opciones reales de dificultad/tier: cada fila {context,progress,status,deadlineMs?,claimReceipt?,objectiveId?}. context es el contexto congelado de ACTIVITY_API, con saldo anterior al pago. runId único por oferta, activeId vacío cuando corresponde. Los contratos incluyen boardId y offer exacta del catálogo. objectiveId opcional se resuelve en ENDGAME_API. status: offered, active, won, failed, claimed. A acredita victoria, progreso, vencimiento y recibos; nowMs es tiempo monotónico de simulación, detenido en pausa. Llamar refresh al cambiar la oferta; la vista no instala timers.
+
+Las intenciones {kind,characterId,revision,runId,receiptId,contractId?} son quote/start/abandon/claim. Una acción aceptada publica revisión nueva. Al reclamar, A entrega claimReceipt desde Board.quote_claim o Rift.result ganado y vuelve a comprobarlo antes de liquidar. El panel comprueba forma, revisión, costo, recibos y disponibilidad; no concede recompensas.
