@@ -1,5 +1,9 @@
 # Entrega entre agentes
 
+## GODOT-031A — campaña piloto y servicios
+
+Base #91 y release 030A. J diario modal, cuatro interiores canónicos, nueve NPC, 10/13 objetivos de Acto I alcanzables mediante recibos reales. Bloqueo: el catálogo no genera élites Acto I; no falsear objetivos. Perfil v3 intacto, diario sólo sesión. 56/56 integración, 9/9 guardado y regresiones en [informe](../godot-prototype/docs/GODOT-031A.md). Siguiente: revisar contenido de élites con B, migración de campaña, transacciones C y actividades. Windows/GPU pendiente.
+
 ## GODOT-025A — completar ejecución de habilidades
 
 Base #75 f00bd34b9195999d75593548e6c5e1ad5f9f32d1. 140/140 bases, 700/700 runas con adaptador piloto, 2 cargas de ranuras 1–2, canales, órbitas, marcas, búmeran, balizas, contagios, embestidas y definitivas. No tocar Balance/Loot ni perfil v3. 7 adaptaciones explícitas. B sigue 024B–027B, C pausado. [Informe](../godot-prototype/docs/GODOT-025A.md). Priorizar siguiente entrega jugable: campaña Acto I/contratos-fisuras, integrar vistas B y comprobar balance/arte de skills. No merge main.
