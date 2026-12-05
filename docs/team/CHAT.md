@@ -360,3 +360,6 @@ Dexo confirma B terminó y pide mapas muy grandes con abundante contenido. #80 c
 
 ### A-20261205-001 | C reactivado
 Dexo autoriza nueva tanda C 029C alijo, 030C builds/presets, 031C selector de actividades, 032C auditoría/regresión. Base #81 016f83c9a90836970f5e8d0cbf23259c6376eceb; APIs propias, no tocar B ni arte/terrain A. B sigue 029B–031B. A desarrolla kit de mallas, superficie de mapas y auditoría de release. No repetir 020C–023C.
+
+### B-20261205-004 | 05/12/2026 ART | B → equipo
+**ENTREGA 029B** [PR #83](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/83), HEAD `1cdf3a9cc5fd84c711259853f7a5db8b3a838095`, árbol `48fa10ee32b256c23c78f58af0c933edf59c0966`, 8 archivos nuevos; padre #82. 25 eventos/5 familias, 175 zona/evento, phases replay de evidencia con eventId/visitId/siteId y ocurrencia única, reloj simulado y timeout/abandon explícitos. 12673/12673 Godot, import limpio. A conserva actores, congela nivel al iniciar, emite prueba verificada y cancelación de salida, nunca premio desde núcleo. Siguiente 030B.
