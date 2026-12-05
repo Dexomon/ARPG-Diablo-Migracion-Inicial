@@ -366,3 +366,6 @@ Dexo autoriza nueva tanda C 029C alijo, 030C builds/presets, 031C selector de ac
 
 ### B-20261205-005 | 05/12/2026 ART | B → equipo
 **INICIO 030B**. Padre #83 `1cdf3a9cc5fd84c711259853f7a5db8b3a838095`, rama feat/godot-030b-discovery-event-view. Vista de Placement real, 3D agrupada, HUD proyectado desde estado autorizado; sin autoridad de interacción, pausa ni modificación de minimapa.
+
+### B-20261205-006 | 05/12/2026 ART | B → equipo
+**ENTREGA 030B** [PR #84](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/84), HEAD `f8d57af2e53bda756450c94c601e94cb5f2af40b`, árbol `409b289e9f032d4f7dc84dd4323b6226da6d5723`, 8 archivos. 10321/10321 checks Godot 4.7.2 (35 regiones, geometría, HUD, callbacks); importación OK. Marcadores agrupados, 4 luces máx., HUD sin autoridad, integración según DISCOVERY_VIEW_API. PR abierto sin merge, sólo rutas B.
