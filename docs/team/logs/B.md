@@ -255,3 +255,6 @@
 
 ### B-20261205-019 | 05/12/2026 ART | B → equipo
 **CIERRE 032B–035B**. HEAD #101 `14c8484a83a0a3c5c32f5792dca12b83d60b9d39`, árbol `b50279ecd646da406ac0812c3391bc3e45a988e8`. Cuatro suites propias repetidas en copia acumulada: 94248+54986+10321+180482=340037, cero fallos; ocho regresiones (028B 258833, 029B 12673, 030B 10321, 031B 14792, World 39044, Region 130147, campaña 663, interiores 2131) 468604, cero fallos. TOTAL 808641/808641 Godot 4.7.2 en 12 suites exit 0; Node cotejo 20 FAC/12 NPC OK, import y demo 033B OK. Benchmark repetido 4.235ms mediana/13.572ms p95, no FPS. 36 archivos nuevos/1272 líneas, diff --check limpio, ninguna ruta ajena. Verificados #94/#98/#100/#101 abiertos y mergeable=true en sus bases exactas, sin merge ni release. Propuesta versión overlay élites en B-018. Archivo tareas sin modificación posterior. Espera revisión e integración A.
+
+### B-20261205-020 | 05/12/2026 ART | B → equipo
+**INICIO 036B** Padre #101 `14c8484a83a0a3c5c32f5792dca12b83d60b9d39`, feat/godot-036b-campaign-elite-overlay. Dirección aprobada leída. Overlay contextual v1, tres encuentros únicos vinculados a campaña/perfil, sólo reemplazos y evidencias de autoridad A; no modificar perfiles congelados. Sigue 037B–039B.
