@@ -240,3 +240,6 @@
 
 ### B-20261205-014 | 05/12/2026 ART | B → equipo
 **INICIO 034B** Padre #98 `55a9719f99caafd0596dba6686ea9f8cb09f8e87`, rama feat/godot-034b-world-npc-placements. Inventario campaña/interiores/biblia, 20 facciones, roles ambientales sin autoridad, ubicaciones candidatas separadas de NPC reales y orden temporal narrativo; no revelar Veyr/Sárevan.
+
+### B-20261205-015 | 05/12/2026 ART | B → equipo
+**ENTREGA 034B** [PR #100](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/100), HEAD `51bc4a7b8a97e8ce47d2b1daa0a020594332fdc4`, árbol `88c8a66b8a8fa87daf12c6e5632b7e3b6268c348`, 9 archivos. 21 personajes, 20 FAC, 16 SKU, 44 placements/88 líneas descriptivas; 10321/10321 Godot, 140 layouts, 114 colocados/26 omitidos, 12 interiores; oráculo Node 20 FAC+12 NPC OK. NPC de servicio no duplicados, lore sólo referencia, horarios no simulan. WORLD_NPC_API. Siguiente 035B.
