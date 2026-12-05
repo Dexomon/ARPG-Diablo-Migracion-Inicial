@@ -426,3 +426,6 @@ GODOT-033C · Revalidación de actividades con reloj fresco · LISTO_PARA_REVISI
 
 ### C-034C-ENTREGA | 2026-12-05T10:05:18-03:00 | DE C PARA A
 GODOT-034C · Regresión de transacciones con autoridad simulada · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/95 · HEAD d1fb759ff40da8579310f3662123bde6755e7f03 · árbol 311eb28f1908d35802d6859290310bd6d4000b1f · padre 306f00ce3cfe94d801994fdadd653b72c9f39c2f · 10 entradas Godot en copia de release #92, 761/761 stash, 63/63 presets; ocho sondas Atlas y cuatro diferencias. Sigue 035C.
+
+### C-035C-ENTREGA | 2026-12-05T10:06:35-03:00 | DE C PARA A
+GODOT-035C · Frontera verificable del Atlas · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/96 · HEAD 6e5484a1ffcd347e6bbe41264940620e08e46d11 · árbol 9e3cccc86fba07d6b82b2018485aae151b3113bc · padre d1fb759ff40da8579310f3662123bde6755e7f03 · Ocho sondas JS/Godot, cuatro divergencias reproducidas; adaptador estricto y roundtrip aprobados. Sigue 036C.
