@@ -420,3 +420,6 @@ GODOT-033C · Revalidación de actividades con reloj fresco · LISTO_PARA_REVISI
 
 ### B-20261205-011 | 05/12/2026 ART | B → equipo
 **ENTREGA 032B** [PR #94](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/94), HEAD `9c30185e64b3fe08067494fc627a8dacd7d69aca`, árbol `414e3a6737186a561520170d53a727671aee253b`, 8 archivos. 80 hitos candidatos/35 regiones/8 kinds, 94248/94248 Godot, 140 layouts, 318 colocados/2 omitidos, import OK. Huellas y accesos sin alterar layout. LANDMARK_API. Siguiente 033B.
+
+### B-20261205-012 | 05/12/2026 ART | B → equipo
+**INICIO 033B** Padre #94 `9c30185e64b3fe08067494fc627a8dacd7d69aca`, rama feat/godot-033b-interior-kit. Catálogo modular y ArrayMesh original por zona/bioma, corredor central libre, sin colisiones ni autoridad. Exclusivas interior_kit, INTERIOR_KIT_API y GODOT-033B.
