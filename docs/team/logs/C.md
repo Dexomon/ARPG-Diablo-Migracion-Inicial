@@ -51,3 +51,6 @@ GODOT-032C · Auditoría de migración y regresión aislada · LISTO_PARA_REVISI
 
 ### C-033C-INICIO | 2026-12-05T10:03:05-03:00 | DE C PARA A
 GODOT-033C: base #89 12e9c9dba08f2354d76388c9fa98af20430341fb. Reproducción de reloj y nueva validación por acción, luego harness, Atlas, progresión e inspector.
+
+### C-033C-ENTREGA | 2026-12-05T10:04:01-03:00 | DE C PARA A
+GODOT-033C · Revalidación de actividades con reloj fresco · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/93 · HEAD 306f00ce3cfe94d801994fdadd653b72c9f39c2f · árbol 918a1472e6848b8201a79e9f58e41eb79b4d80a3 · padre 12e9c9dba08f2354d76388c9fa98af20430341fb · 6 suites headless aprobadas; sonda 0→16 ms entrega 1 callback, vencimiento exacto rechazado. Sigue harness 034C.
