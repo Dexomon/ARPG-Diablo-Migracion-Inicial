@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 signal defeated(enemy)
+signal presentation_event(kind: String, position: Vector3, direction: Vector3)
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Visual = preload("res://scripts/visual.gd")
@@ -72,7 +73,7 @@ func _ready() -> void:
 	display_name = "Guardián de entrenamiento" if boss else "Esqueleto"
 	if not creature_content.is_empty():
 		var creature := Creatures.get_creature(creature_content.creatureId)
-		display_name = creature.name
+		display_name = creature_content.get("name",creature.name)
 		tint = Color(creature_content.tint)
 		match creature_content.modelKey:
 			"skeleton": asset = "res://assets/models/esqueleto.gltf"
@@ -103,6 +104,8 @@ func _begin_attack() -> void:
 	attack_plan = Attacks.plan(attack_spec,global_position,target.global_position)
 	heading = attack_plan.forward
 	Attacks.visualize(telegraph,attack_plan)
+	if boss or encounter_profile.get("archetype","") == "élite":
+		presentation_event.emit("boss_warning" if boss else "elite_warning",global_position,heading)
 	visual.play("attack", true,timer)
 
 func _resolve_attack() -> bool:

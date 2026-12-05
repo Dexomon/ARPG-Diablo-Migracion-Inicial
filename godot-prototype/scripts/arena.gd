@@ -6,6 +6,12 @@ const Enemy = preload("res://scripts/enemy.gd")
 const CombatPath = preload("res://scripts/combat.gd")
 const Session = preload("res://scripts/session.gd")
 const Hud = preload("res://scripts/hud.gd")
+const Audiovisual = preload("res://scripts/integration/audiovisual_session.gd")
+var audiovisual
+const Collection = preload("res://scripts/integration/collection_session.gd")
+const CodexView = preload("res://scripts/collection_view/collection.gd")
+var collection = Collection.new()
+var codex
 
 const Inventory = preload("res://scripts/items/inventory.gd")
 const Rewards = preload("res://scripts/items/rewards.gd")
@@ -214,6 +220,12 @@ func _ready() -> void:
 	paragon.changed.connect(_refresh_equipped_stats)
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
+	audiovisual = Audiovisual.new()
+	add_child(audiovisual)
+	player.presentation_event.connect(audiovisual.emit_event)
+	var listener := AudioListener3D.new()
+	player.add_child(listener)
+	listener.make_current()
 	inventory.character_class = player.character_class
 	inventory.level = player.progression.snapshot().level
 	player.progression.changed.connect(_on_progression_changed)
@@ -349,6 +361,10 @@ func _ready() -> void:
 		skill_panel.authority=player.skill_authority
 		skill_panel.can_edit=func(): return in_refuge and player.health.alive() and not _transitioning
 		add_child(skill_panel)
+	if campaign != null:
+		codex = CodexView.new()
+		add_child(codex)
+		codex.configure(func(): return collection.snapshot(campaign))
 	for window in _menu_windows():
 		window.process_mode = Node.PROCESS_MODE_ALWAYS
 		window.panel.visibility_changed.connect(_sync_menu_pause)
@@ -455,6 +471,7 @@ func _build_arena_world() -> void:
 		_spawn(p, false)
 
 func _dispose_world() -> void:
+	if is_instance_valid(audiovisual): audiovisual.clear_world()
 	_clear_campaign_context()
 	interior_view = null
 	if is_instance_valid(discovery):
@@ -478,7 +495,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -496,7 +513,9 @@ func _sync_menu_pause() -> void:
 	hud.set_paused(open)
 
 func _close_panels() -> void:
-	for window in _menu_windows(): window.panel.hide()
+	for window in _menu_windows():
+		if window == codex and window.panel.visible: window.toggle()
+		else: window.panel.hide()
 	_sync_menu_pause()
 
 func _toggle_menu(window) -> void:
@@ -504,7 +523,9 @@ func _toggle_menu(window) -> void:
 	var was_open: bool = window.panel.visible
 	_pending_region_gate = ""
 	for other in _menu_windows():
-		if other != window: other.panel.hide()
+		if other != window:
+			if other == codex and other.panel.visible: other.toggle()
+			else: other.panel.hide()
 	if was_open:
 		window.toggle()
 	else:
@@ -555,6 +576,9 @@ func _handle_menus() -> bool:
 		return true
 	if Input.is_action_just_pressed("local_map") and region_journey != null:
 		_toggle_menu(local_region_panel)
+		return true
+	if Input.is_action_just_pressed("collection_codex") and codex != null:
+		_toggle_menu(codex)
 		return true
 	if Input.is_action_just_pressed("progression_details") and progression_view != null:
 		_toggle_menu(progression_view)
@@ -678,6 +702,7 @@ func _start_region(destination: String, seed: int = -1) -> bool:
 	if player.inventory_open and not region_panel.panel.visible: return false
 	if refuge_view.nearby(player) != "world" or not destination in ["f0","f1","f2","f3","f4"]: return false
 	var journey = RegionBridge.new()
+	journey.campaign = campaign
 	var world_seed: int = randi() if seed == -1 else seed
 	var id := "world:" + Crypto.new().generate_random_bytes(16).hex_encode()
 	if not journey.configure(id,world_seed,next_difficulty): return false
@@ -724,7 +749,7 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 		player.velocity = Vector3.ZERO
 	for spawn in preparation.members:
 		if not region_journey.defeated(spawn.id):
-			_spawn(view.position_for_member(spawn),spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id,preparation.creatures[spawn.id])
+			_spawn(view.position_for_member(spawn),spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id,preparation.creatures[spawn.id],spawn.get("campaignEliteId",""))
 	view.update_level(inventory.level)
 	discovery = Discovery.new()
 	view.add_child(discovery)
@@ -810,8 +835,9 @@ func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 	body.add_child(collider)
 	_zone.add_child(body)
 
-func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "", creature: Dictionary = {}) -> void:
+func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "", creature: Dictionary = {}, campaign_elite_id: String = "") -> void:
 	var enemy := Enemy.new()
+	if not campaign_elite_id.is_empty(): enemy.set_meta("campaign_elite_id",campaign_elite_id)
 	enemy.boss = boss
 	enemy.creature_content = creature.duplicate(true)
 	enemy.target = player
@@ -830,6 +856,7 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 		var encounter_level := mini(70, inventory.level + (1 if boss else 0))
 		enemy.encounter_profile = profile.duplicate(true) if not profile.is_empty() else battle.encounter(encounter_level,difficulty,"minijefe" if boss else "normal")
 	enemy.defeated.connect(_on_enemy_defeated)
+	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
 	remaining += 1
 
@@ -840,16 +867,29 @@ func _on_enemy_defeated(enemy) -> void:
 		if enemy.get_meta("dungeon_run_id","") != _run_id: return
 		if not dungeon_run.record_defeat(str(enemy.get_meta("dungeon_spawn_id",""))): return
 	if region_journey != null:
-		if enemy.get_meta("region_run_id","") != _run_id or not region_journey.record_defeat(str(enemy.get_meta("region_spawn_id",""))): return
+		var spawn_id: String = enemy.get_meta("region_spawn_id","")
+		if enemy.get_meta("region_run_id","") != _run_id or region_journey.defeated(spawn_id) or session.awarded.has(enemy.get_instance_id()): return
+		if enemy.has_meta("campaign_elite_id"):
+			# All three ledgers share this synchronous transaction. Reject a stale or
+			# substituted actor before recording a regional defeat or awarding loot.
+			var prepared: Dictionary = region_journey._prepared.get(region_layout.zoneId,{})
+			var member: Array = prepared.get("members",[]).filter(func(m): return m.id==spawn_id and m.get("campaignEliteId","")==enemy.get_meta("campaign_elite_id"))
+			if campaign==null or get_tree().paused or member.size()!=1 or prepared.profiles.get(spawn_id)!=enemy.encounter_profile or prepared.creatures.get(spawn_id)!=enemy.creature_content: return
+			if not campaign.elites.claim(campaign,region_layout,enemy.get_meta("campaign_elite_id"),spawn_id,enemy.creature_content.creatureId):
+				push_error("Campaign elite proof rejected")
+				return
+		if not region_journey.record_defeat(spawn_id): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
+	audiovisual.emit_event("death", enemy.global_position)
+	if not enemy.creature_content.is_empty(): collection.defeat(enemy.creature_content.creatureId,enemy.encounter_profile.get("archetype",""))
 	if region_journey != null and campaign != null and not get_tree().paused:
 		var obj: Dictionary = campaign.current()
 		if obj.get("kind","") == "defeat":
 			var target: String = obj.targetId
 			var archetype: String = enemy.encounter_profile.get("archetype","")
 			var matches: bool = (target == region_layout.zoneId and archetype != "jefe") or (target == "élite" and archetype == "élite") or (enemy.boss and archetype == "jefe" and target == enemy.creature_content.get("creatureId",""))
-			if matches:
+			if matches and obj.id != "camp-0-elites" and not enemy.has_meta("campaign_elite_id"):
 				campaign.record("defeat",target,region_layout.zoneId,_run_id+"/"+str(enemy.get_meta("region_spawn_id","")))
 	if is_instance_valid(discovery) and discovery.record_defeat(enemy) and discovery._state.status == "success":
 		hud.notice.text = "Encargo completado · bajas registradas en esta expedición."
@@ -1059,7 +1099,9 @@ func _interact() -> bool:
 		if d <= distance and ((dungeon_run == null and region_journey == null) or CombatPath.clear_path(player,target)):
 			distance = d
 			nearest = target
-	if nearest != null and nearest.interact(inventory,player.global_position): return true
+	if nearest != null and nearest.interact(inventory,player.global_position):
+		if nearest is Pickup: audiovisual.collected_item(nearest.payload)
+		return true
 	if region_journey != null:
 		var destination: String = region_view.nearby(player)
 		if not destination.is_empty(): return _travel_region(destination)
@@ -1107,7 +1149,9 @@ func switch_character(cls: String) -> bool:
 	return true
 
 func _process(delta: float) -> void:
-	if _handle_menus():
+	var menu_open := _handle_menus()
+	_update_audiovisual(delta)
+	if menu_open:
 		if is_instance_valid(discovery):
 			discovery.advance(0)
 			hud.quest_label.get_parent().get_parent().show()
@@ -1179,6 +1223,21 @@ func _process(delta: float) -> void:
 	else:
 		hud.set_quest(journal.description("arena_training"))
 
+func _update_audiovisual(delta: float) -> void:
+	# Training shares the refuge soundscape, not its travel or quest identity.
+	var zone := "town"
+	var biome := "refuge"
+	if interior_view != null:
+		zone = interior_view.layout.id
+		biome = "interior"
+	elif region_journey != null:
+		zone = region_layout.zoneId
+		biome = region_layout.paletteId
+	elif dungeon_run != null:
+		zone = dungeon_layout.activityId
+		biome = "interior"
+	audiovisual.tick(delta,get_tree().paused,zone,biome,player,_zone)
+
 func _refresh_hud() -> void:
 	var wallet: int = -1
 	if calibrated and workshop.ready():
@@ -1198,7 +1257,8 @@ func _refresh_hud() -> void:
 		hud.notice.text = "Zona despejada · explorá las puertas (E)." if _pending_region_gate.is_empty() else "E otra vez para viajar; botín no recogido."
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
-N personajes · M expediciones · P Paragon\nJ diario · F2 progresión · F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
+N personajes · M expediciones · P Paragon\nJ diario · B códice (sesión) · F2 progresión
+F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
 %s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
 	elif not checkpoint_status.is_empty():
 		hud.set_expedition(checkpoint_status)
@@ -1208,6 +1268,7 @@ N personajes · M expediciones · P Paragon\nJ diario · F2 progresión · F6 gu
 # The profile v4 checkpoint couples progress with its validated event ledger.
 func _campaign_visit(zone: String) -> void:
 	if campaign == null: return
+	collection.visit(zone)
 	campaign.record("discover",zone,zone,_run_id+"/visit/"+zone+"/"+str(campaign._state.revision))
 
 func _clear_campaign_context() -> void:

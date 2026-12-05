@@ -1,3 +1,6 @@
+## GODOT-035A — consolidación jugable
+Integra D audio y B élites de campaña, Códice de sesión y decoración compatible. [Alcance/QA](../godot-prototype/docs/GODOT-035A.md). No fusionar en main web; distribución play/godot separada. Pendiente: narrativa/decisiones, actividades y transacciones, QA Windows.
+
 # Backlog priorizado
 
 ## GODOT-032A — diario persistente y paneles C
