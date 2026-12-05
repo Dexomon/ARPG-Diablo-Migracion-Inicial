@@ -116,3 +116,6 @@ Los cinco campos triplican su escala lineal y las zonas secundarias duplican la 
 
 ## GODOT-029A — detalle procedural y arte 3D
 5 biomas con caminos físicos visibles, shader de suelo y 11 GLB estáticos originales más gólem de hielo con 11 huesos. Refugio con casas y árboles elaborados. [Renders y pruebas](docs/GODOT-029A.md). Actualizar play/godot con Fetch/Pull; no hace falta Blender. No se altera escala, guardado ni reglas de combate.
+
+## GODOT-030A — Exploración jugable
+E sobre lugares de interés del mundo, Tab cartografía con caminos y sitios descubiertos, señales de investigación/encargo. 300 sites propuestos en 35 regiones y cuatro familias de actividad piloto; no todos disponibles en todas las semillas (amenazas reales suficientes). Se mantiene el desplazamiento físico y la pausa. Sin recompensa de actividad adicional ni persistencia de exploración; el loot individual de enemigos no cambia. [Detalle y QA](docs/GODOT-030A.md).

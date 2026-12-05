@@ -221,3 +221,6 @@ Escala de proyección 9m campos / 6m secundarias, población por miembros, niebl
 
 ## GODOT-029A — A, 05/12/2026
 Base #81. Mapa visual con caminos deterministas y shader de terreno, 11 mallas estáticas originales + 1 gólem rigged, Refugio con casas y árboles, tests y previews Blender. 161 scripts parseados; 69 suites correctas + guardian 11/11. 45.419/45.419 art kit, 70 layouts; sin alterar colisión ni Balance. [Informe](../godot-prototype/docs/GODOT-029A.md), [auditoría](../godot-prototype/docs/GODOT-029A-AUDIT.md). C activo 029C–032C, B 028B–031B. GPU/Windows, contenido conectado y calidad final pendientes.
+
+## GODOT-030A — A
+Padres #90 y #86 (35 archivos B intactos). 300 sitios integrados, 73 entradas regionales y caminos en mundo/minimapa. Cuatro familias de encargos con contacto, actores y recibos reales; transitorio, no XP extra ni guardado. 740/740 mundo + 68/68 investigación + 30/30 campamento + 24/24 enclave/atalaya, regresiones en [informe](../godot-prototype/docs/GODOT-030A.md). No campaña final ni rescate. B 032B–035B y C 033C–037C coordinados; A siguiente integra interiores y diario, C transacciones, conservar perfil.

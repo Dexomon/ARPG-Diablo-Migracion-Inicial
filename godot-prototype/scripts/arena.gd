@@ -76,6 +76,8 @@ const RegionBridge = preload("res://scripts/integration/region_scene_bridge.gd")
 const RegionView = preload("res://scripts/world/region_view.gd")
 const RegionMap = preload("res://scripts/world/region_minimap.gd")
 const RegionPanel = preload("res://scripts/world/region_panel.gd")
+const Discovery = preload("res://scripts/integration/regional/discovery_session.gd")
+var discovery
 var region_journey
 var region_view
 var region_map
@@ -408,6 +410,10 @@ func _build_arena_world() -> void:
 		_spawn(p, false)
 
 func _dispose_world() -> void:
+	if is_instance_valid(discovery):
+		discovery.cancel()
+		discovery = null
+	if is_instance_valid(hud.quest_label): hud.quest_label.get_parent().get_parent().show()
 	if is_instance_valid(_world_env): _world_env.environment = _base_environment
 	if is_instance_valid(camera): camera.size = 13
 	if is_instance_valid(player) and player.skill_runtime!=null: player.skill_runtime.clear_flights()
@@ -457,7 +463,7 @@ func _toggle_menu(window) -> void:
 		if window == dungeon_panel: window.configure(inventory.level,next_difficulty,dungeon_layout.get("activityId",""))
 		if window == local_region_panel:
 			if region_journey == null: return
-			window.configure(region_layout,region_journey.exploration(),region_view.cell_at(player.global_position),inventory.level,region_view.dimensions_m())
+			window.configure(region_layout,region_journey.exploration(),region_view.cell_at(player.global_position),inventory.level,region_view.dimensions_m(),region_view.site_placements,region_journey.discovered_sites())
 		if window == region_panel:
 			var current: String = region_journey.zone() if region_journey != null else "town"
 			var discovered: Array = region_journey.travel.snapshot().discovered if region_journey != null else ["town"]
@@ -663,12 +669,16 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 		if not region_journey.defeated(spawn.id):
 			_spawn(view.position_for_member(spawn),spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id,preparation.creatures[spawn.id])
 	view.update_level(inventory.level)
+	discovery = Discovery.new()
+	view.add_child(discovery)
+	discovery.configure(region_journey,view,player,func(): return inventory.level)
 	_world_env.environment = RegionView.Presentation.make_environment(region_layout.paletteId)
 	camera.size = 18
 	_last_region_cell = view.cell_at(player.global_position)
 	region_journey.reveal(_last_region_cell)
 	region_map.configure(region_layout,region_journey.exploration())
 	region_map.show()
+	region_map.set_sites(view.site_placements,region_journey.discovered_sites())
 	region_map.update_marker(view.cell_at(player.global_position),inventory.level)
 	_snap_camera()
 	hud.notice.text = "Explorá la región · Tab mapa local · G mapa de actos."
@@ -695,6 +705,7 @@ func _travel_region(destination: String) -> bool:
 	if _save_allowed and not save_character():
 		if is_instance_valid(view): view.free()
 		return false
+	if is_instance_valid(discovery): discovery.cancel()
 	if not region_journey.commit(preparation,inventory.level,battle):
 		if is_instance_valid(view): view.free()
 		return false
@@ -774,6 +785,8 @@ func _on_enemy_defeated(enemy) -> void:
 		if enemy.get_meta("region_run_id","") != _run_id or not region_journey.record_defeat(str(enemy.get_meta("region_spawn_id",""))): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
+	if is_instance_valid(discovery) and discovery.record_defeat(enemy) and discovery._state.status == "success":
+		hud.notice.text = "Encargo completado · bajas registradas en esta expedición."
 	remaining -= 1
 	var event_id := "defeat:%d" % enemy.get_instance_id()
 	var reward_id := str(enemy.get_meta("reward_id"))
@@ -926,7 +939,14 @@ func _interact() -> bool:
 	if nearest != null and nearest.interact(inventory,player.global_position): return true
 	if region_journey != null:
 		var destination: String = region_view.nearby(player)
-		return _travel_region(destination) if not destination.is_empty() else false
+		if not destination.is_empty(): return _travel_region(destination)
+		if is_instance_valid(discovery):
+			var message: String = discovery.interact()
+			if not message.is_empty():
+				hud.notice.text = message
+				region_map.set_sites(region_view.site_placements,region_journey.discovered_sites())
+				return true
+		return false
 	return try_dungeon_exit() if dungeon_run != null else false
 
 func save_character() -> bool:
@@ -964,6 +984,9 @@ func switch_character(cls: String) -> bool:
 
 func _process(delta: float) -> void:
 	if _handle_menus():
+		if is_instance_valid(discovery):
+			discovery.advance(0)
+			hud.quest_label.get_parent().get_parent().show()
 		_refresh_hud()
 		return
 	if calibrated:
@@ -1013,7 +1036,12 @@ func _process(delta: float) -> void:
 			_last_region_cell = cell
 			if region_journey.reveal(cell): region_map.update_exploration(region_journey.exploration())
 		region_map.update_marker(cell,inventory.level)
-		hud.set_quest("%s · Enemigos: %d · E entradas · Tab mapa" % [RegionBridge.World.get_zone(region_layout.zoneId).name,remaining])
+		var hint := ""
+		if is_instance_valid(discovery):
+			discovery.advance(delta)
+			hud.quest_label.get_parent().get_parent().visible = not discovery.hud_visible()
+			hint = discovery.nearby_hint()
+		hud.set_quest("%s · Enemigos: %d · %s" % [RegionBridge.World.get_zone(region_layout.zoneId).name,remaining,hint if not hint.is_empty() else "E entradas y sitios · Tab mapa"])
 		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
 		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
 	elif in_refuge:

@@ -14,6 +14,9 @@ var _prepared: Dictionary = {}
 var _defeated: Dictionary = {}
 var _explored: Dictionary = {}
 var _configured := false
+var _sites_found: Dictionary = {}
+var _site_results: Dictionary = {}
+const Sites = preload("res://scripts/open_world_content/catalog.gd")
 
 func configure(id: String, world_seed: int, difficulty_index: int) -> bool:
 	if _configured or world_seed < 0 or world_seed > 4294967295 or difficulty_index not in [0,1,2,3]: return false
@@ -115,3 +118,22 @@ func reveal(cell: Vector2i) -> bool:
 
 static func _inside(layout: Dictionary, cell: Vector2i) -> bool:
 	return cell.x >= 0 and cell.y >= 0 and cell.x < layout.width and cell.y < layout.height
+
+
+## Discoveries and outcomes are expedition-local, never profile currency.
+func discover_site(id: String) -> bool:
+	var site := Sites.get_site(id)
+	if site.is_empty() or site.zoneId != zone() or _sites_found.has(id): return false
+	_sites_found[id] = true
+	return true
+
+func discovered_sites() -> Dictionary:
+	return _sites_found.duplicate()
+
+func site_result(id: String) -> String:
+	return _site_results.get(id,"")
+
+func finish_site(id: String, status: String) -> bool:
+	if not _sites_found.has(id) or Sites.get_site(id).get("zoneId","") != zone() or _site_results.has(id) or status not in ["success","failure"]: return false
+	_site_results[id] = status
+	return true

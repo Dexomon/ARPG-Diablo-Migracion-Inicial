@@ -250,3 +250,6 @@ Actualización #38: incorpora y prueba APIs publicadas #37 (Gemas); 15/15 puente
 - Estado: implementado y verificado headless en 05/12/2026, base #81. 11 GLB estáticos / 1 criatura con rig y clips, caminos procedurales y shader, arte de refugio, QA global.
 - 161 scripts sin error de parse, 70 suites exitosas con modos/oráculos correctos; 4 fronteras Atlas documentadas, no ocultadas. [Informe](../godot-prototype/docs/GODOT-029A.md), [auditoría](../godot-prototype/docs/GODOT-029A-AUDIT.md).
 - Próximo A: integrar sitios B y actividades, campaña, bestiario, boss scheduler; ampliar arte/LOD y probar shader/FPS en Windows. C 029C–032C trabaja vistas alijo/presets/actividades/auditoría; B 028B–031B sólo sus rutas.
+
+- [x] GODOT-030A: montar B #82–#86, descubrir sitios, roads, umbrales reales y cuatro familias de encargos regionales en piloto; QA detallada en GODOT-030A.md.
+- [ ] A: interiores i0–i3 físicamente visitables, diario y campaña, servicios; luego Códice, alijo/presets y actividades con autoridad C validada. Persistencia y recompensas de sitios después de esquema explícito.
