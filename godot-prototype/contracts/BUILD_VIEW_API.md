@@ -1,0 +1,5 @@
+# Presets en el Refugio
+
+build_view.gd extiende el panel de autoridad de 029C. configure(provider, action), toggle(), refresh(), panel. El proveedor de A devuelve characterId, revision combinada, authority de BUILD_API, current (preset capturado), preview de estadísticas, ownedIds verificados y presets (hasta ocho filas {id,name,preset,gearIds,preview}). Los IDs de equipo son referencias informativas. A entrega stats preevaluadas, las actualiza al cambiar de equipo y valida la pertenencia.
+
+Las intenciones {kind,presetId,characterId,revision} pueden ser capture (presetId vacío), rename (ambos con name), delete, quote o apply. Se solicita confirmación para las cinco. apply requiere quote autorizada en Refugio. La vista compara seis habilidades y runas, Atlas, Paragon y previews disponibles. A custodia costes, recibos, revisiones de equipo/Atlas/skills y transacción. Las referencias de equipo no equipan una pieza automáticamente. Reconfigurar al cambiar de personaje. Una acción aceptada debería publicar una nueva revisión incluso si sólo reservó una cotización.

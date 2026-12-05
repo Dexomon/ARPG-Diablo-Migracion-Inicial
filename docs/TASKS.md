@@ -1,5 +1,8 @@
 # Backlog priorizado
 
+## GODOT-032A — diario persistente y paneles C
+Perfil v4 con migración v1–v3, ledger de campaña validado, fallback semántico a slot previo. F2 progresión e I comparación detallada desde evaluador real. 38 archivos C de #99 incorporados sin cambios, sólo 036C/037C conectadas. [QA y límites](../godot-prototype/docs/GODOT-032A.md). Próximo: overlay 036B, jefe/informe, Códice, transacciones y endgame. B/D activos. No merge main.
+
 ## GODOT-031A — campaña piloto y servicios
 
 Base #91 y release 030A. J diario modal, cuatro interiores canónicos, nueve NPC, 10/13 objetivos de Acto I alcanzables mediante recibos reales. Bloqueo: el catálogo no genera élites Acto I; no falsear objetivos. Perfil v3 intacto, diario sólo sesión. 56/56 integración, 9/9 guardado y regresiones en [informe](../godot-prototype/docs/GODOT-031A.md). Siguiente: revisar contenido de élites con B, migración de campaña, transacciones C y actividades. Windows/GPU pendiente.

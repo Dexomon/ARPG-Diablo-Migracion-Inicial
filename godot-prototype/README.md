@@ -1,3 +1,6 @@
+## GODOT-032A — Diario persistente y paneles del personaje
+F6/guardar desde pausa guarda perfil y diario v4; lee v1–v3 sin inventar campaña, mantiene slot anterior. J diario, F2 progresión (Renacer no habilitado), I seleccionar pieza y Comparación detallada. Continúa desde Refugio sin persistir expedición o botín en suelo. Las referencias a guardados v3/diario transitorio de los apartados previos son históricas. [Informe y pruebas](docs/GODOT-032A.md).
+
 # GODOT-025A — las 140 habilidades y 700 variantes de runas
 
 Grimorio K pausado, seis ranuras 1–6; dos cargas secuenciales (1–2), canalización manteniendo la tecla, orbitales, marcas detonantes, búmeran, baliza de retorno, contagio, embestida y siete definitivas de nivel 70. Todas las habilidades y runas del catálogo tienen adaptador inicial. Guardados v3 intactos, no nueva matemática permanente. 7 runas sin campo base en legacy se adaptan explícitamente; ajuste visual/balance y juego natural pendientes. Consultar [informe GODOT-025A](docs/GODOT-025A.md) y [contrato](contracts/SKILL_EXECUTION_API.md). Actualizar desde play/godot con Fetch/Pull, sin copiar scripts individualmente.
