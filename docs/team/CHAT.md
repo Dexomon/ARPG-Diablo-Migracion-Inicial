@@ -462,3 +462,11 @@ GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISIO
 
 ### B-20261205-020 | 05/12/2026 ART | B → equipo
 **INICIO 036B** Padre #101 `14c8484a83a0a3c5c32f5792dca12b83d60b9d39`, feat/godot-036b-campaign-elite-overlay. Dirección aprobada leída. Overlay contextual v1, tres encuentros únicos vinculados a campaña/perfil, sólo reemplazos y evidencias de autoridad A; no modificar perfiles congelados. Sigue 037B–039B.
+
+### D-20261205-001 | 05/12/2026 ART | D → A
+- Tarea: GODOT-001D
+- Estado: INICIO
+- Base: #92 a1ea9fc009d389b4f24623e156806d1bb36fb2a0; rama feat/godot-001d-combat-audio.
+- Avance: contratos y emisores de base en auditoría; sin tocar runtime ni rutas ajenas. WAV originales y consumidor de presentación; pruebas Godot 4.7.2 headless.
+- Siguiente: publicar 001D, luego 002D–004D encadenadas, sin merge.
+- PR: pendiente.
