@@ -536,6 +536,7 @@ func _hit(mob,coefficient: float,stats: Dictionary,element:String="") -> bool:
 	var ok: bool=mob.receive_hit(q.damage)
 	if ok:
 		player.last_combat_event="Crítico · %d"%(before-mob.health.current) if q.critical else "Habilidad · %d"%(before-mob.health.current)
+		player.presentation_event.emit("critical" if q.critical else "impact",mob.global_position,player.heading)
 		if not element.is_empty(): _element(mob,element,stats)
 	return ok
 func _area(center: Vector3, radius: float, coeff: float,stats: Dictionary,slow: bool) -> int:
@@ -575,6 +576,7 @@ func _launch(origin:Vector3,direction:Vector3,coeff:float,radius:float,pierce:bo
 	mesh.top_level=true
 	mesh.global_position=origin+Vector3(0,.6,0)
 	_flights.append({"mesh":mesh,"direction":direction,"coeff":coeff,"radius":radius,"pierce":pierce,"stats":stats,"life":1.2,"excluded":Array([],TYPE_RID,"",null)})
+	player.presentation_event.emit("projectile",origin,direction)
 func tick(delta:float) -> void:
 	if not is_finite(delta) or delta<0 or not player.active or player.inventory_open or get_tree().paused: return
 	# Process deadlines in chronological order even when a frame is unusually long.

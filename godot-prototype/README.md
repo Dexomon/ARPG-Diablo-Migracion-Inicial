@@ -1,3 +1,6 @@
+## GODOT-034A — Audio y efectos iniciales
+Música contextual, ambientes regionales y sonidos/VFX de combate confirmados. Volumen maestro del menú; pausa y transición respetadas. Sin cambio de perfil v4 o recompensas. Sonido físico, GPU y ajuste de las 840 variantes visuales pendientes; [entrega y pruebas](docs/GODOT-034A.md).
+
 ## GODOT-032A — Diario persistente y paneles del personaje
 F6/guardar desde pausa guarda perfil y diario v4; lee v1–v3 sin inventar campaña, mantiene slot anterior. J diario, F2 progresión (Renacer no habilitado), I seleccionar pieza y Comparación detallada. Continúa desde Refugio sin persistir expedición o botín en suelo. Las referencias a guardados v3/diario transitorio de los apartados previos son históricas. [Informe y pruebas](docs/GODOT-032A.md).
 
