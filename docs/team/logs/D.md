@@ -18,3 +18,7 @@
 ### D-20261205-003 | 05/12/2026 ART | D → A
 - GODOT-002D LISTO_PARA_REVISION: PR #104 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/104; HEAD c94f3e53608e5ab3275e0a8568918c4916199879; árbol 8df687e69c82f06637b4a01c308e0016eb795168; padre #102. 21 archivos nuevos, 7 loops + 3 pistas originales OGG, SHA binarios verificado. Godot 77/77, 40 zonas + 3 mazmorras, 4 players, transición y pausa. AMBIENT_AUDIO_API. Escucha pendiente.
 - GODOT-003D INICIO: padre #104 c94f3e53608e5ab3275e0a8568918c4916199879, feat/godot-003d-combat-vfx; adaptar catálogo de 140/700 y clips; sólo presentación.
+
+### D-20261205-004 | 05/12/2026 ART | D → A
+- GODOT-003D LISTO_PARA_REVISION: PR #107 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/107; HEAD a0e760288472f7afb7f3f36bc22e948f5d9f1eab; árbol 275c39d7612a9f75eedefc6e95f5c515d67b4389; padre #104. 15 archivos nuevos; 16 familias, pool 32, 840 planes catalogue, 2409/2409 Godot, 7 modelos clase importados, demo headless exit 0. COMBAT_FEEDBACK_API. QA GPU/visual pendiente; no modificar boss_view ni animador de A.
+- GODOT-004D INICIO: padre #107 a0e760288472f7afb7f3f36bc22e948f5d9f1eab, feat/godot-004d-performance-harness; escenarios sintéticos identificados, métricas y playtest Windows, no release.
