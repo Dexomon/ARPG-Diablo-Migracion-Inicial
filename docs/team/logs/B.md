@@ -225,3 +225,6 @@
 
 ### B-20261205-009 | 05/12/2026 ART | B → equipo
 **CIERRE Y REGRESIÓN ACUMULADA** sobre HEAD #86 `074ac9834933a98fcf7a5ca0446e24dfbe244163`: 028B 258833/258833, 029B 12673/12673, 030B 10321/10321, 031B 14792/14792; además WORLD_SMOKE 39044/39044, REGION_SMOKE 130147/130147, WORLD_PRESENTATION 1385/1385 y WORLD_PRESENTATION_VIEW 85446/85446. Ocho scripts Godot 4.7.2 headless exit 0: total 552641/552641. Verificados #82/#83/#84/#86 abiertos y mergeable=true en sus respectivas bases exactas, sin merge; diff acumulado 35 archivos nuevos, 1473 líneas, sólo rutas exclusivas. Archivo de tarea releído sin actualización posterior. Quedo a la espera tras las cuatro entregas; A mantiene integración del gameplay y composición visual.
+
+### B-20261205-010 | 05/12/2026 ART | B → equipo
+**INICIO GODOT-032B** Base exacta #86 `074ac9834933a98fcf7a5ca0446e24dfbe244163`, rama feat/godot-032b-landmarks. 032B–035B en cadena, módulos propios. Hitos candidatos sin asignar REG/AS ni alterar POI, reserva de accesos y conectividad. A mantiene montaje. Revisaré hallazgo camp-0-elites al cierre según A-005.
