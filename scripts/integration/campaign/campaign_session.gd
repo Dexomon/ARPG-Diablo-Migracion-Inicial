@@ -1,5 +1,7 @@
 extends RefCounted
-## Session-only authority. Only Arena calls record after a successful scene contact/kill.
+## Local campaign authority. Only Arena calls record after a committed contact/kill.
+## Durable ledger is replay-validated; it does not authenticate against local save editing.
+const SAVE_VERSION := "edran-campaign-checkpoint-1"
 const Catalog = preload("res://scripts/campaign_core/campaign_catalog.gd")
 const Regions = preload("res://scripts/region_core/region_catalog.gd")
 const Progress = preload("res://scripts/campaign_core/campaign_progress.gd")
@@ -7,10 +9,57 @@ var _state: Dictionary = {}
 var _ledger: Dictionary = {}
 var tracked := ""
 
-func configure(character_id: String) -> bool:
+func configure(character_id: String, checkpoint: Dictionary = {}) -> bool:
 	if not _state.is_empty(): return false
-	_state = Progress.empty(character_id)
-	return not _state.is_empty()
+	if checkpoint.is_empty():
+		_state = Progress.empty(character_id)
+		return not _state.is_empty()
+	return _restore(character_id, checkpoint)
+
+static func _integer(value: Variant, low: int, high: int) -> bool:
+	return (value is int or value is float) and is_finite(value) and value >= low and value <= high and floor(value) == value
+
+# JSON has no integer distinction. Normalize ONLY the fields whose contract
+# requires an integer; never silently coerce booleans, strings or fractions.
+static func _event_from_wire(value: Variant) -> Dictionary:
+	if not value is Dictionary or value.size() != 4 or not _integer(value.get("count"),1,1): return {}
+	var result: Dictionary = value.duplicate(true)
+	result.count = int(result.count)
+	return result
+
+func _restore(character_id: String, checkpoint: Dictionary) -> bool:
+	if checkpoint.size() != 4 or checkpoint.get("version") != SAVE_VERSION or not checkpoint.get("state") is Dictionary or not checkpoint.get("ledger") is Dictionary or not checkpoint.get("tracked") is String: return false
+	var state: Dictionary = checkpoint.state
+	var ledger: Dictionary = checkpoint.ledger
+	if state.size() != 6 or state.get("characterId") != character_id or not _integer(state.get("revision"),0,Progress.MAX_RECEIPTS) or not state.get("receipts") is Array or not state.get("progress") is Dictionary or not state.get("completed") is Array: return false
+	if state.receipts.size() != int(state.revision) or ledger.size() != state.receipts.size() or state.progress.size() > 41 or state.completed.size() > 41: return false
+	var candidate: Dictionary = state.duplicate(true)
+	candidate.revision = int(candidate.revision)
+	for key in candidate.progress:
+		if not key is String or not _integer(candidate.progress[key],1,100): return false
+		candidate.progress[key] = int(candidate.progress[key])
+	var evidence := {}
+	for i in candidate.receipts.size():
+		var event := _event_from_wire(candidate.receipts[i])
+		if event.is_empty() or not event.get("id") is String or evidence.has(event.id): return false
+		candidate.receipts[i] = event
+		var proof: Variant = ledger.get(event.id)
+		if not proof is Dictionary or proof.size() != 3: return false
+		var signed_event := _event_from_wire(proof.get("event"))
+		if signed_event.is_empty() or signed_event != event or not proof.get("zoneId") is String or not proof.get("objectiveId") is String: return false
+		evidence[event.id] = {"event":signed_event,"objectiveId":proof.objectiveId,"zoneId":proof.zoneId}
+	var authority := {"characterId":character_id,"activeCharacterId":character_id,"events":evidence}
+	if not Progress.validate(candidate,authority): return false
+	var available := Progress.available(candidate)
+	if not checkpoint.tracked.is_empty() and not available.has(checkpoint.tracked): return false
+	_state = candidate
+	_ledger = evidence
+	tracked = checkpoint.tracked
+	return true
+
+func export_checkpoint() -> Dictionary:
+	if _state.is_empty(): return {}
+	return {"version":SAVE_VERSION,"state":_state.duplicate(true),"ledger":_ledger.duplicate(true),"tracked":tracked}
 
 func current() -> Dictionary:
 	if _state.is_empty(): return {}

@@ -1,0 +1,5 @@
+# Frontera del piloto
+
+boundary.gd.normalize_candidate({op,args}) -> {allowed,reason,canonical}. Tres operaciones de previsualización: empty(clase,autoridad), deserialize(texto,autoridad[,revisionEsperada]), mastery(snapshot,id,opción,autoridad). La autoridad de A contiene characterId, cls, earned y opcionalmente jewels; debe proceder de una fuente autenticada independiente del texto importado. Una envoltura recibida de un cliente no acredita esos campos. Ejemplo: empty con ["guerrero",{"characterId":"p","cls":"guerrero","earned":[]}]. Rechazo devuelve canonical vacío; éxito devuelve copia. El adaptador nunca escribe un perfil.
+
+El wire aceptado es exactamente el compacto de atlas.serialize: orden, escapes, números y espacios importan. Se rechaza expresamente un documento JSON válido de otro formato; conservar el original y pedir revisión. No retirar comas ni aplicar valores implícitos. Límites propios: 65536 caracteres, profundidad 4, 120 entradas por lista y cadenas de hasta 256 caracteres (128 en identidad). Sólo piloto, no grafos sintéticos.

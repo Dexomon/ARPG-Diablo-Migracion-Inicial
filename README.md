@@ -1,3 +1,6 @@
+## GODOT-032A — Diario persistente y paneles de personaje
+F6 y guardar desde pausa conserva personaje y diario de campaña en perfil v4. Compatible v1–v3: no se inventa avance de diarios anteriores que no eran persistentes; se conserva slot de respaldo. Al cargar volvés al Refugio y no se conserva la expedición ni botín de suelo. No hagas downgrade. F2 muestra progreso real (Renacer pendiente), I → pieza de mochila → Comparación detallada presenta métricas y fuentes reales sin cambiar el equipo; J diario. Acto I sigue 10/13 hasta integrar élites 036B. Las notas anteriores sobre esquema v3 y diario transitorio son históricas. [Informe y pruebas](docs/GODOT-032A.md).
+
 ## GODOT-031A — Campaña piloto y servicios
 J para diario de campaña. E cerca de las cuatro puertas (Herrería, Tienda, Gremio, Templo), NPC y salida; seguí los objetivos en orden. Diez de los trece objetivos técnicos del Acto I son alcanzables, hasta el bloqueo de élites que aún no existen en el catálogo de ese acto. Nueve NPC y consultas descriptivas, no compras ni buffs. El diario dura la sesión y no se conserva al recargar; los guardados v3 de personaje están intactos. [Detalle y QA](docs/GODOT-031A.md).
 

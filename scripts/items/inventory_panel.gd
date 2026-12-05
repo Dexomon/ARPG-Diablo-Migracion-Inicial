@@ -8,6 +8,8 @@ const SLOTS := ["arma","casco","pecho","guantes","botas","anillo","amuleto"]
 const SLOT_NAMES := ["Arma","Casco","Coraza","Guantes","Botas","Anillo","Amuleto"]
 var inventory
 var compare_provider: Callable
+var inspect_selected: Callable
+var _inspect_button: Button
 var _comparison: VBoxContainer
 var _compare_hint: Label
 var panel: PanelContainer
@@ -117,6 +119,13 @@ func _ready() -> void:
 	_equip_button.custom_minimum_size.y = 40
 	_equip_button.pressed.connect(_equip)
 	detail.add_child(_equip_button)
+	_inspect_button = Button.new()
+	_inspect_button.text = "Comparación detallada"
+	_inspect_button.custom_minimum_size.y = 36
+	_inspect_button.visible = inspect_selected.is_valid()
+	_inspect_button.pressed.connect(func():
+		if _selected_kind == "bag" and inspect_selected.is_valid(): inspect_selected.call(_selected_key))
+	detail.add_child(_inspect_button)
 	_remove_button = Button.new()
 	_remove_button.text = "Desequipar"
 	_remove_button.custom_minimum_size.y = 40
@@ -227,6 +236,7 @@ func _show_detail() -> void:
 				break
 	_equip_button.disabled = item.is_empty() or _selected_kind != "bag"
 	_remove_button.disabled = item.is_empty() or _selected_kind != "gear"
+	_inspect_button.disabled = item.is_empty() or _selected_kind != "bag"
 	_show_comparison(item)
 	_detail.text = "Seleccioná una pieza para ver nivel, rareza y atributos." if item.is_empty() else inventory.details_for(item)
 	if item.is_empty():

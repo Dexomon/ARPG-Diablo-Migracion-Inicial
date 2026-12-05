@@ -94,7 +94,7 @@ func _run() -> void:
 	verify(paused and not p.panel.visible and arena.inventory_panel.panel.visible,"atlas and inventory exclusive")
 	arena._close_panels()
 	var state: Dictionary = a.snapshot()
-	verify(arena.save_character(),"live v2 checkpoint")
+	verify(arena.save_character(),"live checkpoint")
 	var store = arena.profile_store
 	var saved: Dictionary = store.candidates()[0].profile
 	verify(saved.schema==Profile.SCHEMA and saved.has("passiveAtlas"),"new schema includes atlas")
@@ -104,6 +104,7 @@ func _run() -> void:
 	legacy.schema=Profile.LEGACY_SCHEMA
 	legacy.erase("passiveAtlas")
 	legacy.erase("skillLoadout")
+	legacy.erase("campaign")
 	var migrate: Dictionary = Profile.reconstruct(legacy,arena.loot_bridge,arena.equipment_stats,"migration","guerrero")
 	verify(not migrate.is_empty() and migrate.passive.balance().remaining==20 and migrate.passive.snapshot().allocated.is_empty(),"legacy profile migrates without losing level")
 	verify(migrate.inventory.equipment()==restored.inventory.equipment() and migrate.workshop.snapshot()==restored.workshop.snapshot() and migrate.progression.snapshot()==restored.progression.snapshot(),"legacy migration preserves other authorities")
@@ -113,7 +114,7 @@ func _run() -> void:
 	var old_slot: Dictionary=legacy_store.candidates()[0]
 	var old_bytes:=FileAccess.get_file_as_bytes(legacy_store._path(old_slot.slot))
 	var migrated: Dictionary=Profile.capture(migrate.progression,migrate.inventory,migrate.workshop,migrate.difficulty,migrate.paragon,migrate.passive)
-	verify(legacy_store.save(migrated,old_slot.slot) and FileAccess.get_file_as_bytes(legacy_store._path(old_slot.slot))==old_bytes and legacy_store.candidates()[0].profile.schema==Profile.SCHEMA,"v2 write preserves previous v1 slot")
+	verify(legacy_store.save(migrated,old_slot.slot) and FileAccess.get_file_as_bytes(legacy_store._path(old_slot.slot))==old_bytes and legacy_store.candidates()[0].profile.schema==Profile.SCHEMA,"migration preserves previous v1 slot")
 	var altered := saved.duplicate(true)
 	var raw: Dictionary = JSON.parse_string(altered.passiveAtlas)
 	raw.earned.append("campaña/1")
@@ -125,7 +126,7 @@ func _run() -> void:
 	verify(Profile.reconstruct(altered,arena.loot_bridge,arena.equipment_stats,"forged","guerrero").is_empty(),"foreign passive identity rejected")
 	altered=saved.duplicate(true)
 	altered.erase("passiveAtlas")
-	verify(Profile.reconstruct(altered,arena.loot_bridge,arena.equipment_stats,"bad","guerrero").is_empty(),"v2 missing atlas rejected instead of reset")
+	verify(Profile.reconstruct(altered,arena.loot_bridge,arena.equipment_stats,"bad","guerrero").is_empty(),"missing atlas rejected instead of reset")
 	root.remove_child(arena)
 	arena.queue_free()
 	arena=load("res://scenes/refuge_start.tscn").instantiate()
