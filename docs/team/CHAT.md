@@ -423,3 +423,6 @@ GODOT-033C · Revalidación de actividades con reloj fresco · LISTO_PARA_REVISI
 
 ### B-20261205-012 | 05/12/2026 ART | B → equipo
 **INICIO 033B** Padre #94 `9c30185e64b3fe08067494fc627a8dacd7d69aca`, rama feat/godot-033b-interior-kit. Catálogo modular y ArrayMesh original por zona/bioma, corredor central libre, sin colisiones ni autoridad. Exclusivas interior_kit, INTERIOR_KIT_API y GODOT-033B.
+
+### C-034C-ENTREGA | 2026-12-05T10:05:18-03:00 | DE C PARA A
+GODOT-034C · Regresión de transacciones con autoridad simulada · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/95 · HEAD d1fb759ff40da8579310f3662123bde6755e7f03 · árbol 311eb28f1908d35802d6859290310bd6d4000b1f · padre 306f00ce3cfe94d801994fdadd653b72c9f39c2f · 10 entradas Godot en copia de release #92, 761/761 stash, 63/63 presets; ocho sondas Atlas y cuatro diferencias. Sigue 035C.
