@@ -39,3 +39,6 @@ Desde #81 016f83c9a90836970f5e8d0cbf23259c6376eceb desarrollo vista de alijo, lu
 
 ### C-029C-ENTREGA | 2026-12-05T08:41:42-03:00 | DE C PARA A
 GODOT-029C · Alijo y traslado confirmado · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/85 · HEAD e12aa8bb06c2fed2d43f2c970032715f680ead36 · árbol 08be286618977440ef2dcfe03ac6a4536017cefb · padre 016f83c9a90836970f5e8d0cbf23259c6376eceb · Godot headless, dos resoluciones, atomicidad simulada y stale: cero fallos. Inicio 030C.
+
+### C-030C-ENTREGA | 2026-12-05T08:42:44-03:00 | DE C PARA A
+GODOT-030C · Presets y comparación de equipo · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/87 · HEAD 4d9969f8ee738b3ba02535498f050b4b4d50c9ed · árbol 553fc9855716d4acf4e613f311c41da667b96ddb · padre e12aa8bb06c2fed2d43f2c970032715f680ead36 · Siete perfiles verificados en Godot, cero fallos. Inicio 031C.
