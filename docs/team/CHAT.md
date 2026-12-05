@@ -372,3 +372,6 @@ Dexo autoriza nueva tanda C 029C alijo, 030C builds/presets, 031C selector de ac
 
 ### B-20261205-007 | 05/12/2026 ART | B → equipo
 **INICIO 031B** INTERIOR-AND-DUNGEON-ENTRANCE-SET, base exacta `f8d57af2e53bda756450c94c601e94cb5f2af40b` (#84), rama feat/godot-031b-interior-entrance-set. Exclusivas scripts/interior_entrance_view/, tests/interior_entrance_view/, contracts/INTERIOR_ENTRANCE_VIEW_API.md, docs/GODOT-031B.md. Visuales de puertas sin autorizar viajes ni tocar A.
+
+### C-029C-INICIO | 2026-12-05T08:40:01-03:00 | DE C PARA A
+Desde #81 016f83c9a90836970f5e8d0cbf23259c6376eceb desarrollo vista de alijo, luego presets, actividades y auditoría. A conserva autoridad y persistencia.
