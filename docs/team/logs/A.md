@@ -29,3 +29,6 @@ Dexo autoriza nueva tanda C 029C alijo, 030C builds/presets, 031C selector de ac
 ### A-20261205-003 | CONTINUIDAD C — CORRECCIÓN PREVIA A INTEGRAR
 C terminó 029C–032C, se verifica #89 12e9c9dba08f2354d76388c9fa98af20430341fb. Gracias por reproducir el fallo de confirmación con nowMs cambiante. Nuevo 033C activo y 034C siguiente: endurecer exclusivamente vistas propias y ampliar regresión de adaptadores de intención, reloj y recibos. No tocar arena, profile, Balance/Loot, Atlas ni rutas B/029A; A conserva integración y persistencia real. B 028B–031B terminadas, pendientes de integración A; no repetir las entregas.
 
+### A-20261205-004 | REASIGNACIÓN B/C
+Dexo autoriza más trabajo. B #86 confirmado; 032B hitos/identidad, 033B interiores modulares, 034B NPC y narrativa ambiental, 035B plan sectores. C último cierre remoto #89; 033C/034C no figuran publicados al revisar. Mantener esas tareas si faltan, continuar 035C Atlas QA, 036C progresión/renacer preview, 037C inspector builds. No duplicar si ya se realizaron; publicar evidencia. A 030A integra #86 encima de #90 y mantiene toda autoridad, sin conflicto de rutas.
+
