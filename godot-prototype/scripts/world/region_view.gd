@@ -16,6 +16,11 @@ var _gate_rings: Dictionary = {}
 const Population = preload("res://scripts/integration/region_population.gd")
 const Presentation = preload("res://scripts/world_presentation_view/view.gd")
 const Styles = preload("res://scripts/world_presentation_core/biome_style.gd")
+const Detail = preload("res://scripts/world_detail/detail.gd")
+var road_plan: Dictionary = {}
+var detail_report: Dictionary = {}
+var _ground_material: ShaderMaterial
+var _wall_material: ShaderMaterial
 var tile_size := 6.0
 var decoration: Node3D
 var scenery_count := 0
@@ -32,6 +37,10 @@ func _ready() -> void:
 	if _layout.is_empty(): return
 	var style := Styles.get_style(_layout.paletteId)
 	var palette: Array = [style.groundColor,style.wallColor,style.ambientColor]
+	road_plan = Detail.road_plan(_layout)
+	var accent := Color(Detail.KIT[_layout.paletteId][2])
+	_ground_material = Detail.material(_layout,tile_size,Color(palette[0]),accent,road_plan,false)
+	_wall_material = Detail.material(_layout,tile_size,Color(palette[1]).darkened(.3),accent,{},true)
 	_box(Vector3(0,-.25,0),Vector3(_layout.width*tile_size,.5,_layout.height*tile_size),Color(palette[0]))
 	for y in range(_layout.height):
 		var x := 0
@@ -48,8 +57,16 @@ func _ready() -> void:
 	add_child(decoration)
 	if not decoration.build(_layout,{"tileSize":tile_size,"origin":Vector3(-_layout.width*tile_size/2,0,-_layout.height*tile_size/2)}):
 		for prop in _layout.props: _prop(prop,Color(palette[2]))
-	_add_scenery(Color(palette[2]),Color(palette[0]))
-	_add_border(Color(palette[1]),Color(palette[2]))
+	var art := Node3D.new()
+	art.name = "DetailedBiome"
+	add_child(art)
+	detail_report = Detail.build(art,_layout,tile_size,road_plan)
+	if detail_report.is_empty():
+		_add_scenery(Color(palette[2]),Color(palette[0]))
+		_add_border(Color(palette[1]),Color(palette[2]))
+	else:
+		scenery_count = detail_report.groundCount
+		border_count = detail_report.borderCount
 	for gate in _layout.gates:
 		_gate(gate)
 	update_level(_level)
@@ -224,3 +241,10 @@ func _batch_border(mesh: PrimitiveMesh, transforms: Array[Transform3D], color: C
 	node.multimesh = batch
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
+
+## Keep the original axis-aligned physics boxes; only replace their materials.
+func _box(pos: Vector3, size: Vector3, color: Color) -> void:
+	super._box(pos,size,color)
+	var body := get_child(get_child_count()-1)
+	var visual := body.get_child(1) as MeshInstance3D
+	if visual != null: visual.material_override = _ground_material if pos.y < 0 else _wall_material

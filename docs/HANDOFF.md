@@ -218,3 +218,6 @@ Base #45 1e872ff2cfa96ba124a419074abf1bac48095637; importa 12 blobs intactos #44
 
 ## GODOT-028A — A
 Escala de proyección 9m campos / 6m secundarias, población por miembros, niebla y Tab, biomas B en escena. 35 regiones recorridas; 45/45, 159/159, 36/36 pruebas de gameplay. [Informe](../godot-prototype/docs/GODOT-028A.md), [API](../godot-prototype/contracts/REGION_EXPANSION_API.md). B 028B–031B desarrolla sitios y eventos por contrato, no editar sus carpetas. A integra tras verificar.
+
+## GODOT-029A — A, 05/12/2026
+Base #81. Mapa visual con caminos deterministas y shader de terreno, 11 mallas estáticas originales + 1 gólem rigged, Refugio con casas y árboles, tests y previews Blender. 161 scripts parseados; 69 suites correctas + guardian 11/11. 45.419/45.419 art kit, 70 layouts; sin alterar colisión ni Balance. [Informe](../godot-prototype/docs/GODOT-029A.md), [auditoría](../godot-prototype/docs/GODOT-029A-AUDIT.md). C activo 029C–032C, B 028B–031B. GPU/Windows, contenido conectado y calidad final pendientes.

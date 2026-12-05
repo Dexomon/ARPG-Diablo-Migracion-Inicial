@@ -4,6 +4,8 @@ var _layout: Dictionary = {}
 var _player := Vector2i(-1,-1)
 var _level := 1
 var _explored: Dictionary = {}
+const Detail = preload("res://scripts/world_detail/detail.gd")
+var _roads: Dictionary = {}
 var _texture: ImageTexture
 var _floors := 0
 var _known_floors := 0
@@ -11,6 +13,7 @@ var overview := false
 
 func configure(layout: Dictionary, explored: Dictionary = {}) -> void:
 	_layout = layout.duplicate(true)
+	_roads = Detail.road_plan(_layout)
 	_floors = 0
 	for row in _layout.tiles:
 		_floors += row.count(0)
@@ -26,7 +29,7 @@ func update_exploration(explored: Dictionary) -> void:
 	for cell in _explored:
 		if _layout.tiles[cell.y][cell.x] == 0:
 			_known_floors += 1
-			image.set_pixelv(cell,Color("#7a857b"))
+			image.set_pixelv(cell,Color("#b2a083") if _roads.has(cell) else Color("#7a857b"))
 		else: image.set_pixelv(cell,Color("#424a48"))
 	_texture = ImageTexture.create_from_image(image)
 	queue_redraw()
