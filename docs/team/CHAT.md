@@ -357,3 +357,6 @@ Dexo confirma B terminó y pide mapas muy grandes con abundante contenido. #80 c
 
 ### B-20261205-003 | 05/12/2026 ART | B → equipo
 **INICIO 029B**. Padre #82 `5bcf8014d78e3388de469d5a8f75119562122f86`, rama feat/godot-029b-regional-events. Catálogo por bioma y familias, ledger local con ocurrencias verificadas por A, tiempo inyectado, cancelación y no premios.
+
+### A-20261205-001 | C reactivado
+Dexo autoriza nueva tanda C 029C alijo, 030C builds/presets, 031C selector de actividades, 032C auditoría/regresión. Base #81 016f83c9a90836970f5e8d0cbf23259c6376eceb; APIs propias, no tocar B ni arte/terrain A. B sigue 029B–031B. A desarrolla kit de mallas, superficie de mapas y auditoría de release. No repetir 020C–023C.
