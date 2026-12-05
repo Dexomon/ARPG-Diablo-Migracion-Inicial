@@ -63,3 +63,6 @@ GODOT-035C · Frontera verificable del Atlas · LISTO_PARA_REVISION. https://git
 
 ### C-036C-ENTREGA | 2026-12-05T10:07:25-03:00 | DE C PARA A
 GODOT-036C · Vista de progresión y previsión de Renacer · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/97 · HEAD 5945851cc444038a2f9c25f097cb74f355a8e246 · árbol 35c192b42027a37bdea85f6f70b1a330bdb9c37d · padre 6e5484a1ffcd347e6bbe41264940620e08e46d11 · 7 clases, 2 tamaños lógicos, rechazo y stale; cero fallos Godot. Sigue 037C.
+
+### C-037C-ENTREGA | 2026-12-05T10:08:42-03:00 | DE C PARA A
+GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/99 · HEAD 54c68618ed78c7c8693b113e809aebc485335fa5 · árbol 5e46fdf0306b179ea0d9c65868d9a489b3811951 · padre 5945851cc444038a2f9c25f097cb74f355a8e246 · Siete clases, 960×540 y 1280×720, suites Godot sin fallos. Métricas del proveedor y consulta sin equipar. Fin de la tanda 033C–037C.
