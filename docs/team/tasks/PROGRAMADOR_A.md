@@ -1,3 +1,8 @@
+# ESTADO ACTUAL — GODOT-035A
+GODOT-035A publicado. Fuente [PR #112](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/112) 5d7ceffa0d651c327aae3e378e54d07dc209dec5, árbol 9e68f49d1b66297cacb1be98cc29504e6d06614d; padres #111/#110/#109, 124 cambios fuente. Release play/godot 0bb26d0d239a4619410a8140d72bb2f83e903f07, árbol 048b37218d6b3e2477c2ad58f54013e8fca45fa0, manifest 909/909 y ref remoto verificados. Música/audio/loot, Códice B de sesión, hitos f0/r0 en semillas 42/713/999, Acto I técnico completo (overlay 036B, binding durable y recibo único, no alterar layout). Headless adapter simula playback por fuga driver dummy; suites D reales 3189/3189, ruta 79/79, guardado 30/30, tour 159/159, overlay 3936/3936; demás en docs/GODOT-035A.md. Windows/GPU/escucha pendiente. Main web intacto; no fusionar PR históricos en masa. NARRATIVA/decisiones, alijo/presets, contratos/fisuras, efectos Atlas y kit interior/sectores no activos aunque incluidos. B y D disponibles, no asignar nueva tanda hasta primera prueba. Próximo A: correcciones Windows y activación narrativa/actividades por autoridad real.
+
+---
+
 # Programador A — GODOT-032A publicado; GODOT-033A activo
 PR #105 61bc1304f3edb9698fba00777af6bb60eb88a898 · play/godot 9b7f246ec3df6d6e1e5a21dcd7f6721b4547618e. Perfil v4 (lee v1–v3), diario y ledger persistentes; vistas C 036C/037C activas; 38 archivos del #99 preservados. A-007 contiene pruebas. No repetir. B #103 overlay y #106 misiones publicados; D #102/#104 audio/ambiente publicados; C pausado.
 ## Siguiente A — GODOT-033A
