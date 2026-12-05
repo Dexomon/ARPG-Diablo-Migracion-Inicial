@@ -73,7 +73,7 @@ func _ready() -> void:
 	display_name = "Guardián de entrenamiento" if boss else "Esqueleto"
 	if not creature_content.is_empty():
 		var creature := Creatures.get_creature(creature_content.creatureId)
-		display_name = creature.name
+		display_name = creature_content.get("name",creature.name)
 		tint = Color(creature_content.tint)
 		match creature_content.modelKey:
 			"skeleton": asset = "res://assets/models/esqueleto.gltf"

@@ -18,6 +18,10 @@ var _mode := "exploration"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# The dummy driver can leak OGG playback resources when tests exit within one frame.
+	# Headless tests validate real imported streams, routing and timing, not sound output.
+	sfx.simulate_playback = DisplayServer.get_name() == "headless"
+	ambient.simulate_playback = sfx.simulate_playback
 	add_child(sfx)
 	add_child(ambient)
 	add_child(effects)
@@ -56,6 +60,14 @@ func emit_event(kind: String, position: Vector3, direction: Vector3 = Vector3.BA
 		sfx.consume(event.merged({"kind":"dodge"},true))
 	if VFX.has(kind):
 		effects.consume(event)
+
+func collected_item(payload: Dictionary) -> void:
+	var kind := "loot_common"
+	match str(payload.get("rarity","común")):
+		"poco común": kind = "loot_magic"
+		"épico": kind = "loot_rare"
+		"legendario", "mítico": kind = "loot_legendary"
+	emit_event(kind,Vector3.ZERO)
 
 func clear_world() -> void:
 	sfx.clear()

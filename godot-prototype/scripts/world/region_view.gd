@@ -21,12 +21,14 @@ const Sites = preload("res://scripts/open_world_content/catalog.gd")
 const SitePlanner = preload("res://scripts/open_world_content/planner.gd")
 const SiteView = preload("res://scripts/discovery_view/view.gd")
 const EntranceCatalog = preload("res://scripts/interior_entrance_view/catalog.gd")
+const SliceLandmarks = preload("res://scripts/slice_landmark_view/view.gd")
 const EntranceView = preload("res://scripts/interior_entrance_view/view.gd")
 var site_placements: Array = []
 var site_view: Node3D
 var entrance_views: Dictionary = {}
 var road_plan: Dictionary = {}
 var detail_report: Dictionary = {}
+var slice_landmark_report: Dictionary = {}
 var _ground_material: ShaderMaterial
 var _wall_material: ShaderMaterial
 var tile_size := 6.0
@@ -73,7 +75,26 @@ func _ready() -> void:
 	var art := Node3D.new()
 	art.name = "DetailedBiome"
 	add_child(art)
-	detail_report = Detail.build(art,_layout,tile_size,road_plan,site_placements)
+	var preserved := site_placements.duplicate(true)
+	var planned := SliceLandmarks.plan(_layout)
+	if not planned.is_empty():
+		var blocked: Array[Vector2i] = []
+		for cell in _layout.gates+_layout.spawns+_layout.props+[_layout.entrance]+site_placements:
+			var point:=Vector2i(cell.x,cell.y)
+			if point not in blocked: blocked.append(point)
+		for cell in road_plan:
+			if cell not in blocked: blocked.append(cell)
+		if blocked.size()<=512:
+			var landmarks := SliceLandmarks.new()
+			add_child(landmarks)
+			if landmarks.build(_layout,planned,{"origin":Vector3(-_layout.width*tile_size/2,0,-_layout.height*tile_size/2),"tileSize":tile_size,"protectedCells":blocked}):
+				slice_landmark_report=landmarks.inspection()
+				for piece in slice_landmark_report.pieces:
+					var footprint: Rect2i = piece.footprint
+					for y in range(footprint.position.y,footprint.end.y):
+						for x in range(footprint.position.x,footprint.end.x): preserved.append({"x":x,"y":y})
+			else: landmarks.queue_free()
+	detail_report = Detail.build(art,_layout,tile_size,road_plan,preserved)
 	if detail_report.is_empty():
 		_add_scenery(Color(palette[2]),Color(palette[0]))
 		_add_border(Color(palette[1]),Color(palette[2]))

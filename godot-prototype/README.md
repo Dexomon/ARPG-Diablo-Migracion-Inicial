@@ -1,3 +1,6 @@
+# GODOT-035A — Edran prealfa consolidada
+Fetch/Pull en `play/godot`, abrir `project.godot` y F5. Incluye música contextual, siete ambientes y efectos de combate/botín, Códice B de sesión, 3 élites de campaña con reservas durables, cierre técnico del Acto I y hitos compatibles en el Bosque. Guardados anteriores v4 compatibles; no retroceder a 032A luego de guardar las reservas nuevas. Si el objetivo de élites aparece durante una expedición, explorá una región nueva; si agotaste los candidatos regresá al Refugio y comenzá otra. No se necesita Blender, Node.js ni copiar archivos. [Alcance, pruebas y límites](docs/GODOT-035A.md).
+
 ## GODOT-034A — Audio y efectos iniciales
 Música contextual, ambientes regionales y sonidos/VFX de combate confirmados. Volumen maestro del menú; pausa y transición respetadas. Sin cambio de perfil v4 o recompensas. Sonido físico, GPU y ajuste de las 840 variantes visuales pendientes; [entrega y pruebas](docs/GODOT-034A.md).
 

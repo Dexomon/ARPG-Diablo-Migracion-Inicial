@@ -4,6 +4,7 @@ const Region := preload("res://scripts/region_core/region_catalog.gd")
 const Dungeon := preload("res://scripts/dungeons/dungeon_catalog.gd")
 const ROOT := "res://assets/edran_audio/"
 const MODES := ["exploration","combat","boss"]
+var simulate_playback := false # only the headless gameplay adapter opts in
 var _settings := {"master":1.0,"music":0.55,"ambience":0.6,"muted":false,"paused":false,"fadeMs":800}
 var _slots := {"ambience":[],"music":[]}
 var _target := {"ambience":"","music":""}
@@ -82,7 +83,7 @@ func _switch(channel: String,id: String,stream: AudioStream,now: int) -> void:
 		winner.id=id
 		winner.weight=0.0
 		winner.player.volume_db=-80
-		winner.player.play()
+		if not simulate_playback: winner.player.play()
 		_starts+=1
 	for slot in slots:
 		slot.from=slot.weight
@@ -127,6 +128,6 @@ func inspection() -> Dictionary:
 	for c in _slots:
 		var rows := []
 		for slot in _slots[c]:
-			rows.append({"id":slot.id,"weight":slot.weight,"db":slot.player.volume_db,"paused":slot.player.stream_paused,"loop":slot.player.stream != null and slot.player.stream.loop})
+			rows.append({"id":slot.id,"weight":slot.weight,"db":slot.player.volume_db,"paused":_settings.paused if simulate_playback else slot.player.stream_paused,"loop":slot.player.stream != null and slot.player.stream.loop})
 		channels[c]=rows
 	return {"context":_context.duplicate(),"target":_target.duplicate(),"channels":channels,"settings":_settings.duplicate(),"starts":_starts,"missing":_missing,"clock":_clock,"players":get_child_count()}

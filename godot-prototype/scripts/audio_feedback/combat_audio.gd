@@ -9,6 +9,7 @@ const KINDS := {
 	"loot_common":["loot_common"], "loot_magic":["loot_magic"], "loot_rare":["loot_rare"],
 	"loot_legendary":["loot_legendary"], "loot_set":["loot_set"], "ui_confirm":["ui_confirm"], "ui_error":["ui_error"]
 }
+var simulate_playback := false # only the headless gameplay adapter opts in
 var _settings := {"master":1.0,"sfx":0.8,"ui":0.7,"muted":false,"paused":false,"spatial":true,"maxVoices":16}
 var _clock := -1
 var _seen := {}
@@ -113,7 +114,7 @@ func consume(event: Dictionary) -> bool:
 	var voice := {"player":p,"priority":priority,"ui":ui,"end":now+ceili(p.stream.get_length()*1000.0),"cue":cue}
 	_voices.append(voice)
 	_mix(voice)
-	p.play()
+	if not simulate_playback: p.play()
 	_last[kind] = now
 	_counts.played += 1
 	return true
