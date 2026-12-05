@@ -1,3 +1,6 @@
+## GODOT-030A — Exploración jugable
+E sobre lugares de interés del mundo, Tab cartografía con caminos y sitios descubiertos, señales de investigación/encargo. 300 sites propuestos en 35 regiones y cuatro familias de actividad piloto; no todos disponibles en todas las semillas (amenazas reales suficientes). Se mantiene el desplazamiento físico y la pausa. Sin recompensa de actividad adicional ni persistencia de exploración; el loot individual de enemigos no cambia. [Detalle y QA](docs/GODOT-030A.md).
+
 # Distribución directa GODOT-029A
 Fetch/Pull en play/godot, abrir project.godot y F5. Nuevos caminos, 12 modelos Blender (gólem de hielo con rig), casas del Refugio, arte por bioma. Ver docs/GODOT-029A.md y auditoría. No hay dependencia Blender ni cambio de guardados.
 

@@ -6,12 +6,16 @@ var _level := 1
 var _explored: Dictionary = {}
 const Detail = preload("res://scripts/world_detail/detail.gd")
 var _roads: Dictionary = {}
+var _sites: Array = []
+var _found: Dictionary = {}
 var _texture: ImageTexture
 var _floors := 0
 var _known_floors := 0
 var overview := false
 
 func configure(layout: Dictionary, explored: Dictionary = {}) -> void:
+	_sites.clear()
+	_found.clear()
 	_layout = layout.duplicate(true)
 	_roads = Detail.road_plan(_layout)
 	_floors = 0
@@ -32,6 +36,14 @@ func update_exploration(explored: Dictionary) -> void:
 			image.set_pixelv(cell,Color("#b2a083") if _roads.has(cell) else Color("#7a857b"))
 		else: image.set_pixelv(cell,Color("#424a48"))
 	_texture = ImageTexture.create_from_image(image)
+	queue_redraw()
+
+func set_sites(placements: Array, found: Dictionary) -> void:
+	if _sites != placements:
+		_sites = placements.duplicate(true)
+		_roads = Detail.road_plan(_layout,_sites)
+		update_exploration(_explored)
+	_found = found.duplicate()
 	queue_redraw()
 
 func percent() -> int:
@@ -59,6 +71,11 @@ func _draw() -> void:
 		if not _explored.has(cell) or not Rect2(source_origin,source_size).has_point(Vector2(cell)): continue
 		var point := origin+(Vector2(cell)-source_origin+Vector2(.5,.5))*scale
 		draw_circle(point,clampf(scale*.6,3,7),Color("#73c8a1") if Bridge.eligible(gate.toZone,_level) else Color("#da8a78"))
+	for site in _sites:
+		var c := Vector2i(site.x,site.y)
+		if not _found.has(site.siteId) or not _explored.has(c) or not Rect2(source_origin,source_size).has_point(Vector2(c)): continue
+		var point := origin+(Vector2(c)-source_origin+Vector2(.5,.5))*scale
+		draw_circle(point,clampf(scale*.45,2.5,5),Color("#c8b38a"))
 	if _player.x >= 0: draw_circle(origin+(Vector2(_player)-source_origin+Vector2(.5,.5))*scale,4.5,Color("#f4d07d"))
 	var name_text: String = Bridge.World.get_zone(_layout.zoneId).name if overview else "TAB · Mapa local"
 	draw_string(ThemeDB.fallback_font,Vector2(8,16),name_text,HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("#e4e4df"))

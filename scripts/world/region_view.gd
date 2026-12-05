@@ -17,6 +17,14 @@ const Population = preload("res://scripts/integration/region_population.gd")
 const Presentation = preload("res://scripts/world_presentation_view/view.gd")
 const Styles = preload("res://scripts/world_presentation_core/biome_style.gd")
 const Detail = preload("res://scripts/world_detail/detail.gd")
+const Sites = preload("res://scripts/open_world_content/catalog.gd")
+const SitePlanner = preload("res://scripts/open_world_content/planner.gd")
+const SiteView = preload("res://scripts/discovery_view/view.gd")
+const EntranceCatalog = preload("res://scripts/interior_entrance_view/catalog.gd")
+const EntranceView = preload("res://scripts/interior_entrance_view/view.gd")
+var site_placements: Array = []
+var site_view: Node3D
+var entrance_views: Dictionary = {}
 var road_plan: Dictionary = {}
 var detail_report: Dictionary = {}
 var _ground_material: ShaderMaterial
@@ -37,7 +45,12 @@ func _ready() -> void:
 	if _layout.is_empty(): return
 	var style := Styles.get_style(_layout.paletteId)
 	var palette: Array = [style.groundColor,style.wallColor,style.ambientColor]
-	road_plan = Detail.road_plan(_layout)
+	site_placements = SitePlanner.plan(_layout,Sites.list_for_zone(_layout.zoneId))
+	site_view = SiteView.new()
+	add_child(site_view)
+	if not site_view.build(site_placements,tile_size,Vector3(-_layout.width*tile_size/2,0,-_layout.height*tile_size/2)):
+		site_placements.clear()
+	road_plan = Detail.road_plan(_layout,site_placements)
 	var accent := Color(Detail.KIT[_layout.paletteId][2])
 	_ground_material = Detail.material(_layout,tile_size,Color(palette[0]),accent,road_plan,false)
 	_wall_material = Detail.material(_layout,tile_size,Color(palette[1]).darkened(.3),accent,{},true)
@@ -60,7 +73,7 @@ func _ready() -> void:
 	var art := Node3D.new()
 	art.name = "DetailedBiome"
 	add_child(art)
-	detail_report = Detail.build(art,_layout,tile_size,road_plan)
+	detail_report = Detail.build(art,_layout,tile_size,road_plan,site_placements)
 	if detail_report.is_empty():
 		_add_scenery(Color(palette[2]),Color(palette[0]))
 		_add_border(Color(palette[1]),Color(palette[2]))
@@ -119,11 +132,19 @@ func _gate(gate: Dictionary) -> void:
 	add_child(label)
 	_gate_labels[gate.toZone] = label
 	_gates[gate.toZone] = gate.duplicate()
+	var canonical := World.get_gate(_layout.zoneId,gate.toZone)
+	var entrance := EntranceView.new()
+	add_child(entrance)
+	if entrance.build(canonical,EntranceCatalog.biome_for_gate(canonical),tile_size,origin):
+		entrance_views[gate.toZone] = entrance
+	else:
+		entrance.queue_free()
 
 func update_level(level: int) -> void:
 	_level = level
 	for id in _gates:
 		var allowed := Bridge.eligible(id,level)
+		if entrance_views.has(id): entrance_views[id].set_available(allowed,"accessible" if allowed else "level_required")
 		var material: StandardMaterial3D = _gate_rings[id].material_override
 		material.albedo_color = Color("#75c9a4") if allowed else Color("#c77b72")
 		material.emission_enabled = true
@@ -157,7 +178,7 @@ func position_for_member(member: Dictionary) -> Vector3:
 ## Deterministic surface detail; no colliders in open paths, no gameplay IDs.
 func _add_scenery(accent: Color, ground: Color) -> void:
 	var reserved := {}
-	for p in _layout.spawns+_layout.gates+_layout.props+[_layout.entrance]:
+	for p in _layout.spawns+_layout.gates+_layout.props+[_layout.entrance]+site_placements:
 		reserved[Vector2i(p.x,p.y)] = true
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _layout.seed ^ 0xFEDCA

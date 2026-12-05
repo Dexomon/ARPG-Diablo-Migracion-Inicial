@@ -1,3 +1,6 @@
+## GODOT-030A
+Usar play/godot completo. Para montaje manual desde fuente, copiar primero scripts/{open_world_content,regional_event_core,discovery_view,interior_entrance_view}/ con contratos y UIDs B, luego scripts/integration/regional/, region_scene_bridge.gd, world_detail/detail.gd, world/{region_view,region_minimap,local_region_panel}.gd y arena.gd. Añadir tests/regional_gameplay/ y tests B correspondientes. Mantener GLB 029A y Balance/Loot existentes. Pruebas con --calibrated --no-save; ver docs/GODOT-030A.md.
+
 # Distribución directa GODOT-029A
 Fetch/Pull en play/godot, abrir project.godot y F5. Nuevos caminos, 12 modelos Blender (gólem de hielo con rig), casas del Refugio, arte por bioma. Ver docs/GODOT-029A.md y auditoría. No hay dependencia Blender ni cambio de guardados.
 
