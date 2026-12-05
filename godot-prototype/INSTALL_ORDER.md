@@ -1,3 +1,6 @@
+## GODOT-031A — campaña piloto
+J abre diario. E en Herrería, Tienda, Gremio o Templo (Refugio); E en NPC/salida. Seguí los objetivos en orden. Avance técnico hasta élites Acto I (bloqueo de catálogo; no campaña completa). Diario sólo sesión; perfil v3 intacto. QA y oráculo de Resonancia: [GODOT-031A](docs/GODOT-031A.md).
+
 # GODOT-025A — las 140 habilidades y 700 variantes de runas
 
 Grimorio K pausado, seis ranuras 1–6; dos cargas secuenciales (1–2), canalización manteniendo la tecla, orbitales, marcas detonantes, búmeran, baliza de retorno, contagio, embestida y siete definitivas de nivel 70. Todas las habilidades y runas del catálogo tienen adaptador inicial. Guardados v3 intactos, no nueva matemática permanente. 7 runas sin campo base en legacy se adaptan explícitamente; ajuste visual/balance y juego natural pendientes. Consultar [informe GODOT-025A](docs/GODOT-025A.md) y [contrato](contracts/SKILL_EXECUTION_API.md). Actualizar desde play/godot con Fetch/Pull, sin copiar scripts individualmente.
