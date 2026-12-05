@@ -8,6 +8,8 @@ const Progress = preload("res://scripts/campaign_core/campaign_progress.gd")
 var _state: Dictionary = {}
 var _ledger: Dictionary = {}
 var tracked := ""
+const Elite = preload("res://scripts/integration/campaign/elite_session.gd")
+var elites = Elite.new()
 
 func configure(character_id: String, checkpoint: Dictionary = {}) -> bool:
 	if not _state.is_empty(): return false
@@ -28,7 +30,7 @@ static func _event_from_wire(value: Variant) -> Dictionary:
 	return result
 
 func _restore(character_id: String, checkpoint: Dictionary) -> bool:
-	if checkpoint.size() != 4 or checkpoint.get("version") != SAVE_VERSION or not checkpoint.get("state") is Dictionary or not checkpoint.get("ledger") is Dictionary or not checkpoint.get("tracked") is String: return false
+	if checkpoint.size() not in [4,5] or (checkpoint.size()==5 and not checkpoint.has("eliteBindings")) or checkpoint.get("version") != SAVE_VERSION or not checkpoint.get("state") is Dictionary or not checkpoint.get("ledger") is Dictionary or not checkpoint.get("tracked") is String: return false
 	var state: Dictionary = checkpoint.state
 	var ledger: Dictionary = checkpoint.ledger
 	if state.size() != 6 or state.get("characterId") != character_id or not _integer(state.get("revision"),0,Progress.MAX_RECEIPTS) or not state.get("receipts") is Array or not state.get("progress") is Dictionary or not state.get("completed") is Array: return false
@@ -55,11 +57,13 @@ func _restore(character_id: String, checkpoint: Dictionary) -> bool:
 	_state = candidate
 	_ledger = evidence
 	tracked = checkpoint.tracked
-	return true
+	return elites.restore(self,checkpoint.get("eliteBindings",[]))
 
 func export_checkpoint() -> Dictionary:
 	if _state.is_empty(): return {}
-	return {"version":SAVE_VERSION,"state":_state.duplicate(true),"ledger":_ledger.duplicate(true),"tracked":tracked}
+	var result := {"version":SAVE_VERSION,"state":_state.duplicate(true),"ledger":_ledger.duplicate(true),"tracked":tracked}
+	if not elites.bindings.is_empty(): result.eliteBindings = elites.bindings.duplicate(true)
+	return result
 
 func current() -> Dictionary:
 	if _state.is_empty(): return {}
@@ -100,5 +104,5 @@ func hint() -> String:
 	var obj := current()
 	if obj.is_empty(): return "Campaña técnica completada"
 	if obj.id == "camp-0-elites" and not Regions.list_regions().any(func(r): return r.actIndex == 0 and r.enemyArchetypes.has("élite")):
-		return "Élites del Acto I pendientes de contenido · J diario"
+		return "Élites del Acto I: explorá otra región del bosque; buscá los vigías de campaña · J diario"
 	return "%s%s (%d/%d) · J diario" % ["Siguiendo: " if tracked == obj.id else "",obj.title,_state.progress.get(obj.id,0),obj.count]

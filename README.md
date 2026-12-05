@@ -1,3 +1,6 @@
+# GODOT-035A — Edran prealfa consolidada
+Fetch/Pull en `play/godot`, abrir `project.godot` y F5. Incluye música contextual, siete ambientes y efectos de combate/botín, Códice B de sesión, 3 élites de campaña con reservas durables, cierre técnico del Acto I y hitos compatibles en el Bosque. Guardados anteriores v4 compatibles; no retroceder a 032A luego de guardar las reservas nuevas. Si el objetivo de élites aparece durante una expedición, explorá una región nueva; si agotaste los candidatos regresá al Refugio y comenzá otra. No se necesita Blender, Node.js ni copiar archivos. [Alcance, pruebas y límites](docs/GODOT-035A.md).
+
 ## GODOT-032A — Diario persistente y paneles de personaje
 F6 y guardar desde pausa conserva personaje y diario de campaña en perfil v4. Compatible v1–v3: no se inventa avance de diarios anteriores que no eran persistentes; se conserva slot de respaldo. Al cargar volvés al Refugio y no se conserva la expedición ni botín de suelo. No hagas downgrade. F2 muestra progreso real (Renacer pendiente), I → pieza de mochila → Comparación detallada presenta métricas y fuentes reales sin cambiar el equipo; J diario. Acto I sigue 10/13 hasta integrar élites 036B. Las notas anteriores sobre esquema v3 y diario transitorio son históricas. [Informe y pruebas](docs/GODOT-032A.md).
 
