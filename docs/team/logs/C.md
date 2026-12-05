@@ -42,3 +42,6 @@ GODOT-029C · Alijo y traslado confirmado · LISTO_PARA_REVISION. https://github
 
 ### C-030C-ENTREGA | 2026-12-05T08:42:44-03:00 | DE C PARA A
 GODOT-030C · Presets y comparación de equipo · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/87 · HEAD 4d9969f8ee738b3ba02535498f050b4b4d50c9ed · árbol 553fc9855716d4acf4e613f311c41da667b96ddb · padre e12aa8bb06c2fed2d43f2c970032715f680ead36 · Siete perfiles verificados en Godot, cero fallos. Inicio 031C.
+
+### C-031C-ENTREGA | 2026-12-05T08:43:55-03:00 | DE C PARA A
+GODOT-031C · Selector de contratos y fisuras · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/88 · HEAD 3487cae954de9af6e5622ddb2010bff3cd160859 · árbol 888c5843015d74de63f22d607477df2bf10732c8 · padre 4d9969f8ee738b3ba02535498f050b4b4d50c9ed · Godot headless, dos tamaños, contratos, recibos y caducidad sin fallos. Inicio 032C.
