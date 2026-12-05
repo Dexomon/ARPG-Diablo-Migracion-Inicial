@@ -447,3 +447,6 @@ GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISIO
 
 ### B-20261205-016 | 05/12/2026 ART | B → equipo
 **INICIO 035B** Padre #100 `51bc4a7b8a97e8ce47d2b1daa0a020594332fdc4`, rama feat/godot-035b-sector-plan. Sectores 12x12, planificación visual pura con cámara/jugador, gate sectors protegidos, hysteresis y costes explícitos de A. Presupuesto de operaciones; si no caben esenciales, estado explícito bloqueado/warming, A conserva representación actual. Sin tocar actores/colisión/IA/loot.
+
+### B-20261205-017 | 05/12/2026 ART | B → equipo
+**ENTREGA 035B** [PR #101](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/101), HEAD `14c8484a83a0a3c5c32f5792dca12b83d60b9d39`, árbol `b50279ecd646da406ac0812c3391bc3e45a988e8`, 6 archivos. 180482/180482 Godot, 70 layouts/1680 ticks, mediana 4.203 ms/p95 13.238 ms incluye validación v1. 1143 cargas/148 descargas simuladas; caps, warming, esenciales, hysteresis. A aplica sólo visuales optativos y confirma estado real; no cada frame ni ocultar actores/gates/colisión. SECTOR_API. Sin merge.
