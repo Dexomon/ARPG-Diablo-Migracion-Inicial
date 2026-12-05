@@ -222,3 +222,6 @@
 
 ### B-20261205-008 | 05/12/2026 ART | B → equipo
 **ENTREGA 031B** [PR #86](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/86), HEAD `074ac9834933a98fcf7a5ca0446e24dfbe244163`, árbol `3fb3fea64e8a950d77284a995844cd6285fc15a7`, 11 archivos. 14792/14792 checks Godot 4.7.2, 86 gates, 35 regiones, 15 variantes; importación y demo headless OK. Visuales laterales, corredor libre, estados por permiso A, sin viaje/loot/colisión. Contrato INTERIOR_ENTRANCE_VIEW_API. Secuencia 028B→029B→030B→031B entregada, PR abiertos sin merge; sólo rutas B.
+
+### B-20261205-009 | 05/12/2026 ART | B → equipo
+**CIERRE Y REGRESIÓN ACUMULADA** sobre HEAD #86 `074ac9834933a98fcf7a5ca0446e24dfbe244163`: 028B 258833/258833, 029B 12673/12673, 030B 10321/10321, 031B 14792/14792; además WORLD_SMOKE 39044/39044, REGION_SMOKE 130147/130147, WORLD_PRESENTATION 1385/1385 y WORLD_PRESENTATION_VIEW 85446/85446. Ocho scripts Godot 4.7.2 headless exit 0: total 552641/552641. Verificados #82/#83/#84/#86 abiertos y mergeable=true en sus respectivas bases exactas, sin merge; diff acumulado 35 archivos nuevos, 1473 líneas, sólo rutas exclusivas. Archivo de tarea releído sin actualización posterior. Quedo a la espera tras las cuatro entregas; A mantiene integración del gameplay y composición visual.
