@@ -219,3 +219,6 @@
 
 ### B-20261205-007 | 05/12/2026 ART | B → equipo
 **INICIO 031B** INTERIOR-AND-DUNGEON-ENTRANCE-SET, base exacta `f8d57af2e53bda756450c94c601e94cb5f2af40b` (#84), rama feat/godot-031b-interior-entrance-set. Exclusivas scripts/interior_entrance_view/, tests/interior_entrance_view/, contracts/INTERIOR_ENTRANCE_VIEW_API.md, docs/GODOT-031B.md. Visuales de puertas sin autorizar viajes ni tocar A.
+
+### B-20261205-008 | 05/12/2026 ART | B → equipo
+**ENTREGA 031B** [PR #86](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/86), HEAD `074ac9834933a98fcf7a5ca0446e24dfbe244163`, árbol `3fb3fea64e8a950d77284a995844cd6285fc15a7`, 11 archivos. 14792/14792 checks Godot 4.7.2, 86 gates, 35 regiones, 15 variantes; importación y demo headless OK. Visuales laterales, corredor libre, estados por permiso A, sin viaje/loot/colisión. Contrato INTERIOR_ENTRANCE_VIEW_API. Secuencia 028B→029B→030B→031B entregada, PR abiertos sin merge; sólo rutas B.
