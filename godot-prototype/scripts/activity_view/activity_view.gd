@@ -3,6 +3,31 @@ const Catalog = preload("../activities/activity_catalog.gd")
 const Contracts = preload("../activities/contract_catalog.gd")
 const Endgame = preload("../endgame_core/endgame_catalog.gd")
 
+var latest_clock := -1
+var latest_revision := -1
+
+func configure(p: Callable, a: Callable) -> void:
+	latest_clock = -1
+	latest_revision = -1
+	super.configure(p,a)
+
+func read_provider() -> Dictionary:
+	var model := super.read_provider()
+	if model.is_empty() or model.nowMs < latest_clock or model.revision < latest_revision:
+		return {}
+	latest_clock = model.nowMs
+	latest_revision = model.revision
+	return model
+
+func confirmation_valid(current: Dictionary) -> bool:
+	var comparable := current.duplicate()
+	comparable.nowMs = data.nowMs
+	if comparable != data: return false
+	for offer in current.offers:
+		if offer.context.runId == pending.get("runId"):
+			return _intent(current,offer,pending.get("kind","")) == pending
+	return false
+
 func setup() -> void:
 	heading.text = "Expediciones y contratos"
 
@@ -56,22 +81,25 @@ func draw_rows() -> void:
 			b.disabled = cmd.is_empty()
 
 func intent(o: Dictionary, kind: String) -> Dictionary:
+	return _intent(data,o,kind)
+
+func _intent(model: Dictionary, o: Dictionary, kind: String) -> Dictionary:
 	var c: Dictionary = o.context
 	var q := Catalog.entry_quote(c)
-	if q.is_empty() or data.paused: return {}
-	var cmd := {"kind":kind,"characterId":owner_id,"revision":data.revision,"runId":c.runId,"receiptId":q.receiptId}
+	if q.is_empty() or model.paused: return {}
+	var cmd := {"kind":kind,"characterId":owner_id,"revision":model.revision,"runId":c.runId,"receiptId":q.receiptId}
 	if c.activityType == "contract": cmd.contractId = o.offer.id
 	if kind in ["quote","start"]:
-		if o.status != "offered" or not data.activeId.is_empty() or q.receiptId in data.receipts: return {}
+		if o.status != "offered" or not model.activeId.is_empty() or q.receiptId in model.receipts: return {}
 	elif kind in ["abandon","claim"]:
-		if q.receiptId not in data.receipts: return {}
+		if q.receiptId not in model.receipts: return {}
 		if kind == "abandon":
-			if o.status != "active" or data.activeId != c.runId: return {}
-			if q.timeLimitMs and (not o.get("deadlineMs") is int or data.nowMs >= o.deadlineMs): return {}
+			if o.status != "active" or model.activeId != c.runId: return {}
+			if q.timeLimitMs and (not o.get("deadlineMs") is int or model.nowMs >= o.deadlineMs): return {}
 		else:
 			if o.status != "won": return {}
 			var receipt: String = "contract-result/"+str(o.offer.id) if c.activityType=="contract" else "activity-result/"+str(c.runId)
-			if o.get("claimReceipt") != receipt or receipt in data.receipts: return {}
+			if o.get("claimReceipt") != receipt or receipt in model.receipts: return {}
 			cmd.receiptId = receipt
 	else: return {}
 	return cmd

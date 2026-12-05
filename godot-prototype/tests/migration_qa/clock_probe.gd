@@ -1,5 +1,5 @@
 extends SceneTree
-## Characterization probe: print observed policy without prescribing a permanent behavior.
+## A clock tick alone must preserve a current offer.
 const View = preload("../../scripts/activity_view/activity_view.gd")
 var view := View.new()
 var model := {}
@@ -17,4 +17,4 @@ func run()->void:
 	model.nowMs=16
 	view.submit()
 	print("Clock-only change: callbacks=",calls," message=",view.detail.text)
-	quit()
+	quit(int(calls != 1))
