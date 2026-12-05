@@ -1,3 +1,6 @@
+## GODOT-031A — Campaña piloto y servicios
+J para diario de campaña. E cerca de las cuatro puertas (Herrería, Tienda, Gremio, Templo), NPC y salida; seguí los objetivos en orden. Diez de los trece objetivos técnicos del Acto I son alcanzables, hasta el bloqueo de élites que aún no existen en el catálogo de ese acto. Nueve NPC y consultas descriptivas, no compras ni buffs. El diario dura la sesión y no se conserva al recargar; los guardados v3 de personaje están intactos. [Detalle y QA](docs/GODOT-031A.md).
+
 ## GODOT-030A
 Usar play/godot completo. Para montaje manual desde fuente, copiar primero scripts/{open_world_content,regional_event_core,discovery_view,interior_entrance_view}/ con contratos y UIDs B, luego scripts/integration/regional/, region_scene_bridge.gd, world_detail/detail.gd, world/{region_view,region_minimap,local_region_panel}.gd y arena.gd. Añadir tests/regional_gameplay/ y tests B correspondientes. Mantener GLB 029A y Balance/Loot existentes. Pruebas con --calibrated --no-save; ver docs/GODOT-030A.md.
 

@@ -1,3 +1,6 @@
+## GODOT-031A — Campaña piloto y servicios
+J para diario de campaña. E cerca de las cuatro puertas (Herrería, Tienda, Gremio, Templo), NPC y salida; seguí los objetivos en orden. Diez de los trece objetivos técnicos del Acto I son alcanzables, hasta el bloqueo de élites que aún no existen en el catálogo de ese acto. Nueve NPC y consultas descriptivas, no compras ni buffs. El diario dura la sesión y no se conserva al recargar; los guardados v3 de personaje están intactos. [Detalle y QA](docs/GODOT-031A.md).
+
 ## GODOT-030A — Exploración jugable
 E sobre lugares de interés del mundo, Tab cartografía con caminos y sitios descubiertos, señales de investigación/encargo. 300 sites propuestos en 35 regiones y cuatro familias de actividad piloto; no todos disponibles en todas las semillas (amenazas reales suficientes). Se mantiene el desplazamiento físico y la pausa. Sin recompensa de actividad adicional ni persistencia de exploración; el loot individual de enemigos no cambia. [Detalle y QA](docs/GODOT-030A.md).
 
