@@ -1,6 +1,6 @@
-# Edran — matriz de migración legacy → Godot (029A)
+# Edran — matriz de migración legacy → Godot (030A)
 
-Referencia: código web original js/main.js (incluye reasignaciones posteriores), módulos js/balance-v2, js/gameplay-v2, js/game-v2, js/passives-v2, js/models-v2 y docs/UI_V2.md. No modificar legacy. Estado de Godot en 029A; una mecánica pura sin escena se considera NÚCLEO, no jugable. P = piloto parcial, J = jugable con reglas actuales, N = núcleo sin integración, F = falta. No se declara paridad con fórmulas legacy cuando se adoptó Balance 2.0.
+Referencia: código web original js/main.js (incluye reasignaciones posteriores), módulos js/balance-v2, js/gameplay-v2, js/game-v2, js/passives-v2, js/models-v2 y docs/UI_V2.md. No modificar legacy. Estado de Godot en 030A; una mecánica pura sin escena se considera NÚCLEO, no jugable. P = piloto parcial, J = jugable con reglas actuales, N = núcleo sin integración, F = falta. No se declara paridad con fórmulas legacy cuando se adoptó Balance 2.0.
 
 | Dominio legacy | Estado Godot | Entrega pendiente / responsable |
 |---|---|---|
@@ -14,7 +14,7 @@ Referencia: código web original js/main.js (incluye reasignaciones posteriores)
 | Paragon + XP, dificultad | J/P bandas/calibración, 4 dificultades; revisar Tormento legacy | A: integrar actividades/tier con seguros de recompensa |
 | Atlas SVG, pasivas, maestrías, joyas | P 120 asignables, 7 raíces, efectos sin magnitudes (127 unmapped), joyas y recibos extra no integrados | A: 120 propuestas cuantitativas 021C no activas, probar y aprobar; no confundir grafos sintéticos con contenido |
 | Renacer/ascendencia (reset explícito) | N | C 016C cotización/validación; A UI/migración sin borrado automático |
-| Refugio, mapa 5 actos, 35 regiones, entradas recíprocas | J/P escala semiabierta 9/6 m por celda, niebla, caminos y arte 029A; niveles técnicos, no historia final | A: descubrimientos persistentes, viaje rápido autorizado y escenarios interiores con B |
+| Refugio, mapa 5 actos, 35 regiones, entradas recíprocas | J/P escala semiabierta 9/6 m por celda, niebla, caminos a sitios, 300 POI, 73 umbrales y arte 029A/030A; niveles técnicos, no historia final | A: descubrimientos persistentes, viaje rápido autorizado y escenarios interiores con B |
 | Bestiario BIO/ZR, jefes BOSSES y patrones | J/P 79 variantes/5 jefes, 4 formas de impacto; 21/79 asociaciones artísticas, 15 modelos previos + gólem de hielo 029A, fallback restante; support fallback melee | B 022B y A mecánicas de apoyo |
 | Actos, capítulos, NPC y diálogos | N 10 diálogos y 41 objetivos; diario entrenamiento básico | B 015B; A diario y diálogos, progreso y pagos únicos |
 | Interiores, casa, sótano, cueva, mina, servicios NPCM | P regiones y 3 mazmorras, cuatro interiores y 16 servicios como núcleo | B 017B; A entradas físicas y conexión servicios/economía |
@@ -28,4 +28,4 @@ Referencia: código web original js/main.js (incluye reasignaciones posteriores)
 
 Pipeline: un PR por bloque, contratos nuevos exclusivos B/C, A integra en la cadena de gameplay (no main), publicación ensamblada a play/godot y manifest de archivos reales. Las pruebas headless no sustituyen aceptación visual/jugabilidad Windows. Ver docs/team/tasks/PROGRAMADOR_{A,B,C}.md en coordination/edran para trabajo autorizado y estado.
 
-**Auditoría 029A:** 161 scripts parseados y 70 suites ejecutadas, incluida prueba de art kit y rig, con modos y oráculos correctos. [Estado y resultados por suite](GODOT-029A-AUDIT.md). B 028B entregó catálogo de 300 sitios; todavía no está integrado. C reactivado 029C alijo, 030C presets, 031C actividades y 032C QA.
+**Auditoría 029A:** 161 scripts parseados y 70 suites ejecutadas, incluida prueba de art kit y rig, con modos y oráculos correctos. [Estado y resultados por suite](GODOT-029A-AUDIT.md). B 028B–031B se integra en 030A: 300 sitios, 73 enlaces regionales, cuatro familias de eventos piloto con objetivos físicos, sin premio extra ni persistencia. C reactivado 029C alijo, 030C presets, 031C actividades y 032C QA.

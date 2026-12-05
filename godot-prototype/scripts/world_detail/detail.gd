@@ -18,7 +18,7 @@ static func _open(layout: Dictionary,c: Vector2i) -> bool:
 
 ## A single shortest-path tree from the entrance; each road is made up of
 ## reciprocal cardinal edges, never crosses a solid cell or relocates a gate.
-static func road_plan(layout: Dictionary) -> Dictionary:
+static func road_plan(layout: Dictionary, sites: Array = []) -> Dictionary:
 	if not Validator.validate(layout): return {}
 	var start := Vector2i(layout.entrance.x,layout.entrance.y)
 	var queue: Array[Vector2i] = [start]
@@ -33,7 +33,7 @@ static func road_plan(layout: Dictionary) -> Dictionary:
 				parents[nxt] = c
 				queue.append(nxt)
 	var roads := {}
-	for gate in layout.gates:
+	for gate in layout.gates+sites:
 		var cur := Vector2i(gate.x,gate.y)
 		while cur != start and parents.has(cur):
 			var next: Vector2i = parents[cur]
@@ -97,14 +97,14 @@ static func _batch(owner: Node3D, mesh: Mesh, transforms: Array[Transform3D], na
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if name_text.begins_with("Border") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	owner.add_child(node)
 
-static func build(owner: Node3D,layout: Dictionary,tile_size: float,roads: Dictionary) -> Dictionary:
+static func build(owner: Node3D,layout: Dictionary,tile_size: float,roads: Dictionary, sites: Array = []) -> Dictionary:
 	if not KIT.has(layout.paletteId): return {}
 	var model_ids: Array = KIT[layout.paletteId]
 	var main := model_mesh(model_ids[0])
 	var secondary := model_mesh(model_ids[1])
 	if main == null or secondary == null: return {}
 	var reserved := {}
-	for p in layout.gates+layout.spawns+layout.props+[layout.entrance]:
+	for p in layout.gates+layout.spawns+layout.props+[layout.entrance]+sites:
 		reserved[Vector2i(p.x,p.y)] = true
 	var rng := RandomNumberGenerator.new()
 	rng.seed = layout.seed ^ 0x6D9F8

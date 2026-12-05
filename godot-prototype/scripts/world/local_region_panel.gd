@@ -16,14 +16,15 @@ func _ready() -> void:
 	_map.overview = true
 	_map.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(_map)
-	Style.label(frame,"Oro: vos · Verde: entrada disponible · Rojo: entrada bloqueada · Oscuro: sin explorar",Style.MUTED)
+	Style.label(frame,"Oro: vos · Verde: entrada disponible · Rojo: entrada bloqueada · Beige: sitio visitado · Oscuro: sin explorar",Style.MUTED)
 	close_button = Style.button(frame,"Cerrar mapa · Tab / Esc",func(): panel.hide())
 	panel.hide()
 	Style.focus_when_open(panel,close_button)
 
-func configure(layout: Dictionary, explored: Dictionary, cell: Vector2i, level: int, dimensions: Vector2) -> void:
+func configure(layout: Dictionary, explored: Dictionary, cell: Vector2i, level: int, dimensions: Vector2, sites: Array = [], found: Dictionary = {}) -> void:
 	_map.configure(layout,explored)
 	_map.update_marker(cell,level)
+	_map.set_sites(sites,found)
 	_info.text = "%d × %d m · %d%% del terreno transitable descubierto · No permite teletransporte" % [dimensions.x,dimensions.y,_map.percent()]
 
 func toggle() -> void:
