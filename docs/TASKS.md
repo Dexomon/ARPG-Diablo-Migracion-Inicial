@@ -245,3 +245,8 @@ Actualización #38: incorpora y prueba APIs publicadas #37 (Gemas); 15/15 puente
 - M selección, 3 actividades y 4 dificultades, minimapa, colisiones y BFS, jefe, loot/XP/ingreso Balance, portal físico, guardado y regreso a arena.
 - Pruebas: 46+5/51, 6910 núcleo B, 994 regresiones y 163 web. [Detalle](../godot-prototype/docs/GODOT-006B.md).
 - Próximo: 005C habilidades originales, 006D integrar contratos/fisuras cuando B entregue 006C; B 008B viaje lógico y regiones posterior. No modificar world_core, activities o dungeons de B.
+
+## GODOT-029A — detalle de mapas y auditoría
+- Estado: implementado y verificado headless en 05/12/2026, base #81. 11 GLB estáticos / 1 criatura con rig y clips, caminos procedurales y shader, arte de refugio, QA global.
+- 161 scripts sin error de parse, 70 suites exitosas con modos/oráculos correctos; 4 fronteras Atlas documentadas, no ocultadas. [Informe](../godot-prototype/docs/GODOT-029A.md), [auditoría](../godot-prototype/docs/GODOT-029A-AUDIT.md).
+- Próximo A: integrar sitios B y actividades, campaña, bestiario, boss scheduler; ampliar arte/LOD y probar shader/FPS en Windows. C 029C–032C trabaja vistas alijo/presets/actividades/auditoría; B 028B–031B sólo sus rutas.

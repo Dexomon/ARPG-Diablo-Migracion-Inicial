@@ -113,3 +113,6 @@ Rama test/godot-prealpha-completa: base jugable #47, núcleo Codex 002E y los 30
 
 # GODOT-028A — regiones semiabiertas
 Los cinco campos triplican su escala lineal y las zonas secundarias duplican la de 025A; hay grupos de enemigos, ambiente y decoración por bioma, niebla de exploración. Tab mapa local pausado, G mapa de campaña, E entradas. La exploración sólo se conserva durante la expedición. Actualizar play/godot con Fetch/Pull; no copiar scripts manualmente. Detalles: [GODOT-028A](docs/GODOT-028A.md).
+
+## GODOT-029A — detalle procedural y arte 3D
+5 biomas con caminos físicos visibles, shader de suelo y 11 GLB estáticos originales más gólem de hielo con 11 huesos. Refugio con casas y árboles elaborados. [Renders y pruebas](docs/GODOT-029A.md). Actualizar play/godot con Fetch/Pull; no hace falta Blender. No se altera escala, guardado ni reglas de combate.

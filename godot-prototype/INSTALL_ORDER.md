@@ -175,3 +175,6 @@ git diff --exit-code -- godot-prototype/scripts/progression/reference_data.gd
 
 ## GODOT-028A
 Usar distribución play/godot completa. Si se ensambla manualmente: copiar world_presentation_view, world_presentation_core y sus contratos; integration/region_population.gd y region_scene_bridge.gd; world/region_view.gd, region_minimap.gd, local_region_panel.gd; versiones de enemy.gd, input_actions.gd, arena.gd y todos .uid. Las vistas campaign_view, collection_view, boss_view también se incluyen sin modificar (conexión posterior). Ejecutar region_gameplay_smoke, region_world_tour_smoke y encounter_gameplay_smoke con --calibrated --no-save. No alterar layout canónico. Ver contracts/REGION_EXPANSION_API.md.
+
+## GODOT-029A (arte y verificación)
+Distribución completa play/godot: copiar assets/edran_world_detail/ (12 GLB y manifiestos), scripts/world_detail/ (detail.gd, terrain.gdshader y UIDs) antes de scripts/world/{refuge_view,region_view,region_minimap}.gd y enemy.gd. Tests/world_detail, tools/world_detail, docs/ y contrato WORLD_DETAIL_API. Godot importa los GLB al abrir. Blender sólo para regenerar; no dependencia del jugador. Ver docs/GODOT-029A.md. Requiere QA de GPU Windows.

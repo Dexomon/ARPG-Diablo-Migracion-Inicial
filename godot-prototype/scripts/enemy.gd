@@ -80,6 +80,9 @@ func _ready() -> void:
 			_: asset = ""
 		var record:=Assets.creature_asset(creature_content.creatureId)
 		if record.get("available",false) and ResourceLoader.exists(record.resourcePath): asset=record.resourcePath
+		# Art upgrade only. Existing catalog, combat/collision/loot stay canonical.
+		if creature_content.creatureId == "frost-golem" and ResourceLoader.exists("res://assets/edran_world_detail/frost_guardian.glb"):
+			asset = "res://assets/edran_world_detail/frost_guardian.glb"
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	reach = attack_spec.range
 	visual.setup(asset,tint,r,h,true)
