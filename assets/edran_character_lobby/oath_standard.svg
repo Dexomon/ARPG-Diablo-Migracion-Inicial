@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="256" viewBox="0 0 192 256">
+  <defs>
+    <linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#1b363b"/><stop offset=".47" stop-color="#34555a"/><stop offset="1" stop-color="#182c33"/></linearGradient>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#ebc986"/><stop offset="1" stop-color="#94704b"/></linearGradient>
+  </defs>
+  <path fill="url(#cloth)" d="M0 0h192v256H0z"/>
+  <path fill="none" stroke="#9a8053" stroke-width="2" d="M12 12h168v232H12z M18 18h156v220H18z"/>
+  <path fill="none" stroke="#4a6b67" d="M28 18v220M164 18v220M32 18v220M160 18v220"/>
+  <path fill="#17282d" stroke="url(#metal)" stroke-width="3" d="M96 37 145 72v89l-49 57-49-57V72z"/>
+  <path fill="none" stroke="#9d8b60" stroke-width="2" d="M96 48 134 78v79l-38 47-38-47V78z"/>
+  <path fill="url(#metal)" d="m96 66 12 44 28 18-28 18-12 44-12-44-28-18 28-18z"/>
+  <path fill="#233e43" d="m96 89 7 28 18 11-18 11-7 28-7-28-18-11 18-11z"/>
+  <path fill="none" stroke="#d2b377" stroke-width="2" d="M36 54v29M156 54v29M36 175v29M156 175v29M28 34l8 8 8-8M148 34l8 8 8-8M28 222l8-8 8 8M148 222l8-8 8 8"/>
+  <circle cx="96" cy="128" r="5" fill="#e7cb91"/>
+  <path stroke="#7a7556" d="M50 231h92M50 25h92"/>
+</svg>
