@@ -41,7 +41,7 @@ func _run() -> void:
 	await physics_frame
 	var player = scene.player
 	verify(scene.remaining == 3, "three initial enemies")
-	verify(player.health.current == 100 and player.potions == 3, "initial player")
+	verify(player.health.current == 100 and player.potion_cooldown == 0, "initial player")
 	if ResourceLoader.exists("res://assets/models/warrior_reference.glb"):
 		verify(player.visual.model != null and player.visual.animation_player != null, "real GLB loaded")
 		for clip in ["idle", "walk", "run", "attack", "hit", "defeat"]:
@@ -110,6 +110,6 @@ func _run() -> void:
 		boss.receive_hit(1000)
 	verify(scene.remaining == 0 and scene.session.gold == 105 and scene.session.kills == 4, "reward and completion")
 	player.receive_hit(40)
-	verify(player.try_heal() and player.potions == 2 and player.health.current == 95, "potion")
+	verify(player.try_heal() and player.potion_cooldown == player.POTION_RECHARGE_SECONDS and player.health.current == 95, "potion")
 	print("GODOT_SMOKE: ", checks - failures, "/", checks)
 	quit(0 if failures == 0 else 1)

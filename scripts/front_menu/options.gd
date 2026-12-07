@@ -220,8 +220,10 @@ func _back()->void:
 
 func _unhandled_input(event:InputEvent)->void:
 	if event.is_action_pressed("ui_cancel") and is_visible_in_tree():
+		var viewport := get_viewport()
+		if viewport == null: return
+		viewport.set_input_as_handled()
 		_back()
-		get_viewport().set_input_as_handled()
 
 func _exit_tree()->void:
 	for control in [volume,volume_label,fullscreen,admin]:

@@ -436,9 +436,12 @@ func _emit_request(kind:String,fields:Dictionary) -> bool:
 
 func _unhandled_key_input(event:InputEvent) -> void:
 	if is_visible_in_tree() and event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
-		if _model.get("mode")=="create" and _creation.edit_review():
-			get_viewport().set_input_as_handled()
-		elif request_action("back"): get_viewport().set_input_as_handled()
+		# Navigation signals are synchronous: the receiver can remove this view.
+		var viewport := get_viewport()
+		if viewport == null: return
+		viewport.set_input_as_handled()
+		if _model.get("mode")=="create" and _creation.edit_review(): return
+		request_action("back")
 
 func inspection() -> Dictionary:
 	var rects:Dictionary={}

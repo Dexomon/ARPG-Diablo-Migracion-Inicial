@@ -81,7 +81,7 @@ func _run() -> void:
 	player.global_position = scene.region_view.position_for(forward)
 	await physics_frame
 	player.health.current = maxi(1,player.health.maximum/2)
-	player.potions = 1
+	player.potion_cooldown = 19.0
 	var hp: int = player.health.current
 	if not scene._travel_region("c0"):
 		verify(scene._pending_region_gate == "c0","uncollected loot requires confirmation")
@@ -92,7 +92,7 @@ func _run() -> void:
 	for mob in get_nodes_in_group("enemies"): mob.set_physics_process(false)
 	var back: Dictionary = scene.region_layout.gates.filter(func(g):return g.toZone=="f0")[0]
 	verify(scene.region_view.cell_at(player.global_position) == Vector2i(back.x,back.y),"reciprocal cave gate arrival")
-	verify(player.health.current == hp and player.potions == 1,"travel does not refill health or potions")
+	verify(player.health.current == hp and is_equal_approx(player.potion_cooldown,19.0),"travel does not refill health or reset potion cooldown")
 	verify(scene._travel_region("f0"),"travel back")
 	for mob in get_nodes_in_group("enemies"): mob.set_physics_process(false)
 	verify(scene.region_layout == layout and scene.remaining == remaining and not get_nodes_in_group("enemies").any(func(n):return n.get_meta("region_spawn_id","")==defeated_id),"return uses identical layout and defeated actor stays absent")
