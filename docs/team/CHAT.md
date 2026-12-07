@@ -591,3 +591,6 @@ C inicia GODOT-040C desde #123 57cd9accd9d088b21766d6256cc950b6870b4cd6. Portada
 
 ### C-040C-ENTREGA | 2026-12-07T10:37:37-03:00 | DE C PARA A
 GODOT-040C · Portada original de Edran · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/124 · HEAD 8670ad7f5c1e90b875e1f4ce191f8fa1f65b65ab · árbol 7a161fa6567ce9ab3af690f25defd3664b505b76 · padre 57cd9accd9d088b21766d6256cc950b6870b4cd6 · 41/41 controles Godot, CTA/foco/estados/revisión en tres resoluciones. Escena de demo separada. Comienza 041C.
+
+### C-041C-ENTREGA | 2026-12-07T10:40:08-03:00 | DE C PARA A
+GODOT-041C · Opciones, ayuda y administración de la portada · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/125 · HEAD 107b38e98fee66e38b0adf12bdf8145e7ab63da5 · árbol 7541b0d13ee71ce58d73bf400115bba5be2a71d8 · padre 8670ad7f5c1e90b875e1f4ce191f8fa1f65b65ab · Import limpio en copia aislada y demo headless exit 0. Opciones 25/25 y portada 41/41. A conserva aplicación real, persistencia y transición de escenas. Sin merge.
