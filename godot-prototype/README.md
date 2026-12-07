@@ -1,3 +1,6 @@
+# GODOT-041A — correcciones del primer playtest
+F5 (Ejecutar proyecto) abre portada; quitar `--training`, `--demo` y `--direct` de argumentos de ejecución normales. F6 ejecuta escena actual, no proyecto; el antiguo `arena.tscn` abierto directamente en escritorio ahora redirige a portada salvo diagnóstico explícito. Escape en salón y opciones reparado. Shift agotado espera al menos 1 segundo y más del 35% de energía; Q reutilizable, 35% vida máxima, recarga 30 s en juego (pausa congela). No cambios de perfil. [Informe y límites](docs/GODOT-041A.md).
+
 # GODOT-040A — Portada, salón 3D y creación jugables
 Actualizá play/godot: F5 abre la nueva portada, Personajes lleva al salón 3D y Crear permite nombre, clase y dificultad; Continuar carga el perfil real. Música y sonidos UI conectados. Se conservan guardados v1–v4 (un personaje por clase por ahora, no sobrescribe). Favoritos/presets incluidos como módulos aún no conectados. [Alcance y pruebas](docs/GODOT-040A.md).
 
