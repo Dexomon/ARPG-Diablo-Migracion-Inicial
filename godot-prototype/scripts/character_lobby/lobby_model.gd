@@ -41,8 +41,18 @@ static func validate(model:Dictionary) -> bool:
 	if not text_value(model.get("selectedId"),128,true): return false
 	if model.has("message") and not text_value(model.message,220,true): return false
 	var caps:Dictionary=model.capabilities
-	for key in ["preview3d","reducedMotion","canCreate","canEnter"]:
+	for key in ["preview3d","reducedMotion","canCreate","canEnter","multiplePerClass"]:
 		if caps.has(key) and not caps[key] is bool: return false
+	for key in ["creatableClassIds","difficultyIndices"]:
+		if not caps.has(key): continue
+		if not caps[key] is Array: return false
+		var seen:Dictionary={}
+		for value in caps[key]:
+			if key=="creatableClassIds":
+				if not Catalog.Classes.valid(value): return false
+			elif not value is int or value<0 or value>3: return false
+			if seen.has(value): return false
+			seen[value]=true
 	var ids:Dictionary={}
 	for row in model.characters:
 		if not row is Dictionary: return false

@@ -15,6 +15,7 @@ var _reduced := false
 var _view_size := Vector2(640,360)
 var _stone: Node3D
 var _actors: Node3D
+var _workshop:Node3D
 var _camera_target := Vector3(0,1.35,9.8)
 var _camera_size_target:=5.0
 var _create := false
@@ -35,6 +36,10 @@ func _ready() -> void:
 	heraldry.albedo_texture=preload("res://assets/edran_character_lobby/oath_standard.svg")
 	_materials["banner"]=heraldry
 	_build_hall()
+	_workshop=Node3D.new()
+	add_child(_workshop)
+	_build_workshop()
+	_workshop.hide()
 	var environment := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode=Environment.BG_COLOR
@@ -125,6 +130,27 @@ func _build_hall() -> void:
 	for x in [-8.0,8.0]:
 		_box(_stone,Vector3(x,0.025,0),Vector3(0.055,0.04,7),"bronze")
 
+func _build_workshop() -> void:
+	# An original lit oath alcove, revealed only during creation.
+	for x in [-1.63,1.63]:
+		_box(_workshop,Vector3(x,1.76,-2.1),Vector3(0.20,3.52,0.24),"stone")
+		_disc(_workshop,Vector3(x,0.40,-0.84),0.30,0.8,"stone")
+		_disc(_workshop,Vector3(x,0.85,-0.84),0.36,0.15,"bronze")
+		_disc(_workshop,Vector3(x,0.97,-0.84),0.18,0.12,"fire",8)
+	var inlay:=_material("#ffffff")
+	inlay.albedo_texture=preload("res://assets/edran_character_lobby/workshop_seal.svg")
+	inlay.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	var seal:=QuadMesh.new()
+	seal.size=Vector2(2.65,2.65)
+	var floor_seal:=_mesh(_workshop,seal,Vector3(0,0.026,0),inlay)
+	floor_seal.rotation_degrees.x=-90
+	var torus:=TorusMesh.new()
+	torus.inner_radius=0.91
+	torus.outer_radius=0.97
+	torus.rings=24
+	torus.ring_segments=8
+	_mesh(_workshop,torus,Vector3(0,0.03,0),_materials.bronze)
+
 func resize_view(dims:Vector2) -> void:
 	_view_size=Vector2(maxf(1,dims.x),maxf(1,dims.y))
 	if _camera==null: return
@@ -142,6 +168,7 @@ func set_roster(rows:Array, selected:String, reduced_motion:bool, creation:bool=
 		_clear_actors()
 		_signature=signature.duplicate(true)
 		_create=creation
+		_workshop.visible=creation
 		_rotation=0.0
 		var total:=1 if creation else CAP
 		var count:=mini(rows.size(),total)
@@ -259,7 +286,7 @@ func _update_target() -> void:
 	var x:=0.0
 	for slot in _slots:
 		if slot.id==_selected and not _selected.is_empty(): x=clampf(slot.pivot.position.x*0.08,-0.46,0.46)
-	_camera_target=Vector3(x,1.44,9.8)
+	_camera_target=Vector3(x,2.52,9.8)
 	var aspect:=_view_size.x/_view_size.y
 	var occupied:=_slots.filter(func(slot): return not slot.id.is_empty()).size()
 	var width:=14.2
@@ -281,21 +308,39 @@ func _process(delta:float) -> void:
 	_camera.look_at(Vector3(_camera.position.x,1.44,0))
 
 func rotate_preview(degrees:float) -> bool:
-	if not _create or _slots.size()!=1 or not is_instance_valid(_slots[0].model) or _slots[0].fallback: return false
+	if not is_finite(degrees) or not _create or _slots.size()!=1 or not is_instance_valid(_slots[0].model) or _slots[0].fallback: return false
 	_rotation=fposmod(_rotation+degrees,360)
 	_slots[0].model.rotation_degrees.y=_rotation
 	return true
 
 func pick_at(point:Vector2) -> String:
 	if _camera==null: return ""
+	var closest:=""
+	var distance:=INF
 	for slot in _slots:
 		if slot.id.is_empty(): continue
-		var at:Vector3=slot.pivot.position
-		var left:=_camera.unproject_position(at+Vector3(-0.82,PLINTH,0))
-		var right:=_camera.unproject_position(at+Vector3(0.82,PLINTH+maxf(slot.height,1.8),0))
-		var bounds:=Rect2(Vector2(left.x,right.y),Vector2(right.x-left.x,left.y-right.y+11))
-		if bounds.has_point(point): return slot.id
-	return ""
+		var rect:=_body_rect(slot)
+		var plinth:=_project_bounds(slot.pivot,AABB(Vector3(-0.77,0,-0.77),Vector3(1.54,PLINTH,1.54)))
+		if rect.grow(3.0).has_point(point) or plinth.has_point(point):
+			var d:=point.distance_squared_to(rect.get_center())
+			if d<distance:
+				distance=d
+				closest=slot.id
+	return closest
+
+func _body_rect(slot:Dictionary) -> Rect2:
+	var pivot:Node3D=slot.pivot
+	var bounds:=AABB(Vector3(-0.77,PLINTH, -0.1),Vector3(1.54,maxf(slot.height,0.1),0.2))
+	if is_instance_valid(slot.model) and not slot.fallback:
+		var measured:=_bounds(slot.model,pivot)
+		if measured.has_volume(): bounds=measured
+	return _project_bounds(pivot,bounds)
+
+func _project_bounds(pivot:Node3D,bounds:AABB) -> Rect2:
+	var rect:=Rect2(_camera.unproject_position(pivot.global_transform*bounds.get_endpoint(0)),Vector2.ZERO)
+	for i in range(1,8):
+		rect=rect.expand(_camera.unproject_position(pivot.global_transform*bounds.get_endpoint(i)))
+	return rect
 
 func _clear_actors() -> void:
 	_slots.clear()
@@ -304,9 +349,7 @@ func _clear_actors() -> void:
 func inspection() -> Dictionary:
 	var entries:Array=[]
 	for slot in _slots:
-		var point:=_camera.unproject_position(slot.pivot.position+Vector3(0,PLINTH+slot.height*0.5,0))
-		var left:=_camera.unproject_position(slot.pivot.position+Vector3(-0.82,PLINTH,0))
-		var right:=_camera.unproject_position(slot.pivot.position+Vector3(0.82,PLINTH+slot.height,0))
-		var body_rect:=Rect2(Vector2(left.x,right.y),Vector2(right.x-left.x,left.y-right.y))
-		entries.append({"id":slot.id,"classId":slot.classId,"idle":slot.clip,"playing":is_instance_valid(slot.player) and slot.player.is_playing(),"fallback":slot.fallback,"height":slot.height,"center":point,"bodyRect":body_rect,"position":slot.pivot.position})
+		var body_rect:=_body_rect(slot)
+		var point:=body_rect.get_center()
+		entries.append({"id":slot.id,"classId":slot.classId,"idle":slot.clip,"playing":is_instance_valid(slot.player) and slot.player.is_playing(),"fallback":slot.fallback,"height":slot.height,"center":point,"bodyRect":body_rect,"plinthPoint":_camera.unproject_position(slot.pivot.position+Vector3(0,0.13,0)),"position":slot.pivot.position})
 	return {"slots":entries,"models":entries.filter(func(row):return not row.id.is_empty() and not row.fallback).size(),"selected":_selected,"reducedMotion":_reduced,"cameraSize":_camera.size,"viewportSize":_view_size,"rotation":_rotation}
