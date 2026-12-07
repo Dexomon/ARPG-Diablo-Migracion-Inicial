@@ -1,0 +1,1062 @@
+{
+	"actIndex": 0,
+	"pilot": [
+		"town",
+		"f0",
+		"c0"
+	],
+	"regions": [
+		{
+			"actIndex": 0,
+			"activityTemplateCandidates": [
+				"camp-hunt",
+				"enclave-defense",
+				"relic-research",
+				"ruin-research",
+				"search-rescue",
+				"shelter-rescue",
+				"timed-patrol",
+				"timed-signals",
+				"trail-hunt",
+				"watch-defense"
+			],
+			"arrivalFrom": "f0",
+			"biome": "forest",
+			"criteria": {
+				"addedFeatureMax": 10,
+				"addedFeatureMin": 5,
+				"annexNonBossBaseMaxPermille": 550,
+				"annexNonBossBaseMinPermille": 350,
+				"areaRatioPermilleMax": 2200,
+				"areaRatioPermilleMin": 1800,
+				"canonicalLandmarks": 2,
+				"canonicalSites": 8,
+				"gateCount": 1,
+				"independentRoutePairs": 1,
+				"maxBfsDistanceCells": 24,
+				"maxCells": 8192,
+				"maxHeight": 64,
+				"maxWidth": 128,
+				"minPoiClearance": 3,
+				"minSpawnArrivalManhattan": 4,
+				"softBfsDistanceCells": 16
+			},
+			"gates": [
+				{
+					"id": "gate/r0/f0",
+					"returnGateId": "gate/f0/r0",
+					"role": "arrival-return",
+					"toZone": "f0"
+				}
+			],
+			"identity": {
+				"alternateRoute": "claustro lateral",
+				"bossPolicy": "no-new-boss",
+				"composition": "plazas partidas, arcos fuera de pasos y retornos",
+				"encounterPolicy": "keep-all-bases-and-boss-no-new-actors",
+				"environmentalStory": "rastros de resina y talla de madera",
+				"explorationBeat": "La arcada rota guía al claustro; la columna hendida marca el regreso.",
+				"orientationLandmarkId": "landmark/r0/arch",
+				"primaryRoute": "avenida de pilares",
+				"routePolicy": "paired-rejoining",
+				"secretPolicy": "hidden-until-authority-discovery",
+				"settlementCandidate": "site/r0/enclave",
+				"settlementPolicy": "abandoned-candidate-no-service",
+				"terrain": "raíces antiguas, corteza y alisos"
+			},
+			"kind": "ruins",
+			"landmarks": [
+				{
+					"id": "landmark/r0/arch",
+					"kind": "ruin",
+					"motif": "arch",
+					"name": "Acueducto de las hiedras"
+				},
+				{
+					"id": "landmark/r0/pillar",
+					"kind": "tower",
+					"motif": "pillar",
+					"name": "Columna hendida"
+				}
+			],
+			"levelMax": 14,
+			"levelMin": 1,
+			"name": "Ruinas · Bosque Maldito",
+			"priority": 1,
+			"samples": [
+				{
+					"baseArchetypeCounts": {
+						"frágil": 8,
+						"normal": 4,
+						"resistente": 4
+					},
+					"baseFloorCells": 467,
+					"baseSpawnCount": 16,
+					"baseWalkableM2": 16812,
+					"difficultyIndex": 0,
+					"height": 44,
+					"level": 1,
+					"minBaseSpawnsPer10000M2": 4.32759926430812,
+					"minVisibleMarkersPer10000M2": 3.78664935626961,
+					"seed": 0,
+					"targetMaxFloorCells": 1027,
+					"targetMaxM2": 36972,
+					"targetMinFloorCells": 841,
+					"targetMinM2": 30276,
+					"width": 44
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 5,
+						"normal": 6,
+						"resistente": 5
+					},
+					"baseFloorCells": 658,
+					"baseSpawnCount": 16,
+					"baseWalkableM2": 23688,
+					"difficultyIndex": 0,
+					"height": 50,
+					"level": 1,
+					"minBaseSpawnsPer10000M2": 3.07148890424633,
+					"minVisibleMarkersPer10000M2": 2.68755279121554,
+					"seed": 42,
+					"targetMaxFloorCells": 1447,
+					"targetMaxM2": 52092,
+					"targetMinFloorCells": 1185,
+					"targetMinM2": 42660,
+					"width": 44
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 8,
+						"normal": 8,
+						"resistente": 12
+					},
+					"baseFloorCells": 686,
+					"baseSpawnCount": 28,
+					"baseWalkableM2": 24696,
+					"difficultyIndex": 3,
+					"height": 47,
+					"level": 14,
+					"minBaseSpawnsPer10000M2": 5.15425962742066,
+					"minVisibleMarkersPer10000M2": 2.57712981371033,
+					"seed": 713,
+					"targetMaxFloorCells": 1509,
+					"targetMaxM2": 54324,
+					"targetMinFloorCells": 1235,
+					"targetMinM2": 44460,
+					"width": 47
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 9,
+						"normal": 10,
+						"resistente": 9
+					},
+					"baseFloorCells": 621,
+					"baseSpawnCount": 28,
+					"baseWalkableM2": 22356,
+					"difficultyIndex": 3,
+					"height": 47,
+					"level": 14,
+					"minBaseSpawnsPer10000M2": 5.69383439075972,
+					"minVisibleMarkersPer10000M2": 2.84691719537986,
+					"seed": 4294967295,
+					"targetMaxFloorCells": 1366,
+					"targetMaxM2": 49176,
+					"targetMinFloorCells": 1118,
+					"targetMinM2": 40248,
+					"width": 44
+				}
+			],
+			"sites": [
+				{
+					"id": "site/r0/altar",
+					"kind": "shrine",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/r0/camp",
+					"kind": "camp",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/r0/ruin",
+					"kind": "ruin",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/r0/secret",
+					"kind": "secret",
+					"visibility": "authority-discovery-only"
+				},
+				{
+					"id": "site/r0/shelter",
+					"kind": "shelter",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/r0/threshold",
+					"kind": "entrance",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/r0/enclave",
+					"kind": "enclave",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/r0/tower",
+					"kind": "watchtower",
+					"visibility": "after-discovery"
+				}
+			],
+			"tileSizeReference": 6,
+			"zoneId": "r0"
+		},
+		{
+			"actIndex": 0,
+			"activityTemplateCandidates": [
+				"camp-hunt",
+				"enclave-defense",
+				"relic-research",
+				"ruin-research",
+				"search-rescue",
+				"shelter-rescue",
+				"timed-patrol",
+				"timed-signals",
+				"trail-hunt",
+				"watch-defense"
+			],
+			"arrivalFrom": "f0",
+			"biome": "forest",
+			"criteria": {
+				"addedFeatureMax": 8,
+				"addedFeatureMin": 4,
+				"annexNonBossBaseMaxPermille": 550,
+				"annexNonBossBaseMinPermille": 350,
+				"areaRatioPermilleMax": 2100,
+				"areaRatioPermilleMin": 1700,
+				"canonicalLandmarks": 2,
+				"canonicalSites": 8,
+				"gateCount": 2,
+				"independentRoutePairs": 1,
+				"maxBfsDistanceCells": 24,
+				"maxCells": 8192,
+				"maxHeight": 64,
+				"maxWidth": 128,
+				"minPoiClearance": 3,
+				"minSpawnArrivalManhattan": 4,
+				"softBfsDistanceCells": 16
+			},
+			"gates": [
+				{
+					"id": "gate/h0/f0",
+					"returnGateId": "gate/f0/h0",
+					"role": "arrival-return",
+					"toZone": "f0"
+				},
+				{
+					"id": "gate/h0/s0",
+					"returnGateId": "gate/s0/h0",
+					"role": "canonical-link",
+					"toZone": "s0"
+				}
+			],
+			"identity": {
+				"alternateRoute": "pasaje de servicio",
+				"bossPolicy": "no-new-boss",
+				"composition": "alas de habitaciones, patio y corredor de regreso",
+				"encounterPolicy": "keep-all-bases-and-boss-no-new-actors",
+				"environmentalStory": "rastros de resina y talla de madera",
+				"explorationBeat": "Patio de las teas como cruce entre trabajo de tonelería y estancias vacías.",
+				"orientationLandmarkId": "landmark/h0/gallery",
+				"primaryRoute": "vestíbulo y patio",
+				"routePolicy": "paired-rejoining",
+				"secretPolicy": "hidden-until-authority-discovery",
+				"settlementCandidate": "site/h0/enclave",
+				"settlementPolicy": "abandoned-candidate-no-service",
+				"terrain": "raíces antiguas, corteza y alisos"
+			},
+			"kind": "house",
+			"landmarks": [
+				{
+					"id": "landmark/h0/gallery",
+					"kind": "ruin",
+					"motif": "gallery",
+					"name": "Galería de los toneleros"
+				},
+				{
+					"id": "landmark/h0/court",
+					"kind": "district",
+					"motif": "court",
+					"name": "Patio de las teas"
+				}
+			],
+			"levelMax": 14,
+			"levelMin": 1,
+			"name": "Casa abandonada · Bosque Maldito",
+			"priority": 2,
+			"samples": [
+				{
+					"baseArchetypeCounts": {
+						"frágil": 6,
+						"normal": 4,
+						"resistente": 2
+					},
+					"baseFloorCells": 377,
+					"baseSpawnCount": 12,
+					"baseWalkableM2": 13572,
+					"difficultyIndex": 0,
+					"height": 35,
+					"level": 1,
+					"minBaseSpawnsPer10000M2": 4.21407501053519,
+					"minVisibleMarkersPer10000M2": 4.56524792807979,
+					"seed": 0,
+					"targetMaxFloorCells": 791,
+					"targetMaxM2": 28476,
+					"targetMinFloorCells": 641,
+					"targetMinM2": 23076,
+					"width": 38
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 2,
+						"normal": 5,
+						"resistente": 5
+					},
+					"baseFloorCells": 347,
+					"baseSpawnCount": 12,
+					"baseWalkableM2": 12492,
+					"difficultyIndex": 0,
+					"height": 32,
+					"level": 1,
+					"minBaseSpawnsPer10000M2": 4.57875457875458,
+					"minVisibleMarkersPer10000M2": 4.96031746031746,
+					"seed": 42,
+					"targetMaxFloorCells": 728,
+					"targetMaxM2": 26208,
+					"targetMinFloorCells": 590,
+					"targetMinM2": 21240,
+					"width": 38
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 9,
+						"normal": 11,
+						"resistente": 4
+					},
+					"baseFloorCells": 430,
+					"baseSpawnCount": 24,
+					"baseWalkableM2": 15480,
+					"difficultyIndex": 3,
+					"height": 38,
+					"level": 14,
+					"minBaseSpawnsPer10000M2": 7.3827980804725,
+					"minVisibleMarkersPer10000M2": 3.9990156269226,
+					"seed": 713,
+					"targetMaxFloorCells": 903,
+					"targetMaxM2": 32508,
+					"targetMinFloorCells": 731,
+					"targetMinM2": 26316,
+					"width": 38
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 12,
+						"normal": 8,
+						"resistente": 4
+					},
+					"baseFloorCells": 366,
+					"baseSpawnCount": 24,
+					"baseWalkableM2": 13176,
+					"difficultyIndex": 3,
+					"height": 38,
+					"level": 14,
+					"minBaseSpawnsPer10000M2": 8.68055555555556,
+					"minVisibleMarkersPer10000M2": 4.70196759259259,
+					"seed": 4294967295,
+					"targetMaxFloorCells": 768,
+					"targetMaxM2": 27648,
+					"targetMinFloorCells": 623,
+					"targetMinM2": 22428,
+					"width": 38
+				}
+			],
+			"sites": [
+				{
+					"id": "site/h0/altar",
+					"kind": "shrine",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/h0/camp",
+					"kind": "camp",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/h0/ruin",
+					"kind": "ruin",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/h0/secret",
+					"kind": "secret",
+					"visibility": "authority-discovery-only"
+				},
+				{
+					"id": "site/h0/shelter",
+					"kind": "shelter",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/h0/threshold",
+					"kind": "entrance",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/h0/enclave",
+					"kind": "enclave",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/h0/tower",
+					"kind": "watchtower",
+					"visibility": "after-discovery"
+				}
+			],
+			"tileSizeReference": 6,
+			"zoneId": "h0"
+		},
+		{
+			"actIndex": 0,
+			"activityTemplateCandidates": [
+				"camp-hunt",
+				"enclave-defense",
+				"relic-research",
+				"ruin-research",
+				"search-rescue",
+				"shelter-rescue",
+				"timed-patrol",
+				"timed-signals",
+				"trail-hunt",
+				"watch-defense"
+			],
+			"arrivalFrom": "c0",
+			"biome": "forest",
+			"criteria": {
+				"addedFeatureMax": 9,
+				"addedFeatureMin": 4,
+				"annexNonBossBaseMaxPermille": 550,
+				"annexNonBossBaseMinPermille": 350,
+				"areaRatioPermilleMax": 2200,
+				"areaRatioPermilleMin": 1700,
+				"canonicalLandmarks": 2,
+				"canonicalSites": 8,
+				"gateCount": 1,
+				"independentRoutePairs": 1,
+				"maxBfsDistanceCells": 24,
+				"maxCells": 8192,
+				"maxHeight": 64,
+				"maxWidth": 128,
+				"minPoiClearance": 3,
+				"minSpawnArrivalManhattan": 4,
+				"softBfsDistanceCells": 16
+			},
+			"gates": [
+				{
+					"id": "gate/m0/c0",
+					"returnGateId": "gate/c0/m0",
+					"role": "arrival-return",
+					"toZone": "c0"
+				}
+			],
+			"identity": {
+				"alternateRoute": "galería de inspección",
+				"bossPolicy": "no-new-boss",
+				"composition": "ramales que se reúnen sin falso pozo transitable",
+				"encounterPolicy": "keep-all-bases-and-boss-no-new-actors",
+				"environmentalStory": "rastros de resina y talla de madera",
+				"explorationBeat": "Las terrazas de mineral verde preceden a dos ramales de inspección reunidos.",
+				"orientationLandmarkId": "landmark/m0/terrace",
+				"primaryRoute": "galería de extracción",
+				"routePolicy": "paired-rejoining",
+				"secretPolicy": "hidden-until-authority-discovery",
+				"settlementCandidate": "site/m0/enclave",
+				"settlementPolicy": "abandoned-candidate-no-service",
+				"terrain": "raíces antiguas, corteza y alisos"
+			},
+			"kind": "mine",
+			"landmarks": [
+				{
+					"id": "landmark/m0/terrace",
+					"kind": "ruin",
+					"motif": "terraces",
+					"name": "Terrazas del mineral verde"
+				},
+				{
+					"id": "landmark/m0/vein",
+					"kind": "natural",
+					"motif": "vein",
+					"name": "Veta de la lluvia"
+				}
+			],
+			"levelMax": 14,
+			"levelMin": 1,
+			"name": "Mina · Bosque Maldito",
+			"priority": 3,
+			"samples": [
+				{
+					"baseArchetypeCounts": {
+						"frágil": 6,
+						"normal": 4,
+						"resistente": 8
+					},
+					"baseFloorCells": 497,
+					"baseSpawnCount": 18,
+					"baseWalkableM2": 17892,
+					"difficultyIndex": 0,
+					"height": 41,
+					"level": 1,
+					"minBaseSpawnsPer10000M2": 4.57456541628545,
+					"minVisibleMarkersPer10000M2": 3.3038528006506,
+					"seed": 0,
+					"targetMaxFloorCells": 1093,
+					"targetMaxM2": 39348,
+					"targetMinFloorCells": 845,
+					"targetMinM2": 30420,
+					"width": 41
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 9,
+						"normal": 3,
+						"resistente": 6
+					},
+					"baseFloorCells": 661,
+					"baseSpawnCount": 18,
+					"baseWalkableM2": 23796,
+					"difficultyIndex": 0,
+					"height": 47,
+					"level": 1,
+					"minBaseSpawnsPer10000M2": 3.43878954607978,
+					"minVisibleMarkersPer10000M2": 2.48357022772429,
+					"seed": 42,
+					"targetMaxFloorCells": 1454,
+					"targetMaxM2": 52344,
+					"targetMinFloorCells": 1124,
+					"targetMinM2": 40464,
+					"width": 41
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 10,
+						"normal": 8,
+						"resistente": 12
+					},
+					"baseFloorCells": 648,
+					"baseSpawnCount": 30,
+					"baseWalkableM2": 23328,
+					"difficultyIndex": 3,
+					"height": 47,
+					"level": 14,
+					"minBaseSpawnsPer10000M2": 5.84795321637427,
+					"minVisibleMarkersPer10000M2": 2.53411306042885,
+					"seed": 713,
+					"targetMaxFloorCells": 1425,
+					"targetMaxM2": 51300,
+					"targetMinFloorCells": 1102,
+					"targetMinM2": 39672,
+					"width": 41
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 9,
+						"normal": 11,
+						"resistente": 10
+					},
+					"baseFloorCells": 484,
+					"baseSpawnCount": 30,
+					"baseWalkableM2": 17424,
+					"difficultyIndex": 3,
+					"height": 41,
+					"level": 14,
+					"minBaseSpawnsPer10000M2": 7.83208020050125,
+					"minVisibleMarkersPer10000M2": 3.39390142021721,
+					"seed": 4294967295,
+					"targetMaxFloorCells": 1064,
+					"targetMaxM2": 38304,
+					"targetMinFloorCells": 823,
+					"targetMinM2": 29628,
+					"width": 44
+				}
+			],
+			"sites": [
+				{
+					"id": "site/m0/altar",
+					"kind": "shrine",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/m0/camp",
+					"kind": "camp",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/m0/ruin",
+					"kind": "ruin",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/m0/secret",
+					"kind": "secret",
+					"visibility": "authority-discovery-only"
+				},
+				{
+					"id": "site/m0/shelter",
+					"kind": "shelter",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/m0/threshold",
+					"kind": "entrance",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/m0/enclave",
+					"kind": "enclave",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/m0/tower",
+					"kind": "watchtower",
+					"visibility": "after-discovery"
+				}
+			],
+			"tileSizeReference": 6,
+			"zoneId": "m0"
+		},
+		{
+			"actIndex": 0,
+			"activityTemplateCandidates": [
+				"camp-hunt",
+				"enclave-defense",
+				"relic-research",
+				"ruin-research",
+				"search-rescue",
+				"shelter-rescue",
+				"timed-patrol",
+				"timed-signals",
+				"trail-hunt",
+				"watch-defense"
+			],
+			"arrivalFrom": "h0",
+			"biome": "forest",
+			"criteria": {
+				"addedFeatureMax": 7,
+				"addedFeatureMin": 3,
+				"annexNonBossBaseMaxPermille": 550,
+				"annexNonBossBaseMinPermille": 350,
+				"areaRatioPermilleMax": 2000,
+				"areaRatioPermilleMin": 1600,
+				"canonicalLandmarks": 2,
+				"canonicalSites": 8,
+				"gateCount": 1,
+				"independentRoutePairs": 1,
+				"maxBfsDistanceCells": 24,
+				"maxCells": 8192,
+				"maxHeight": 64,
+				"maxWidth": 128,
+				"minPoiClearance": 3,
+				"minSpawnArrivalManhattan": 4,
+				"softBfsDistanceCells": 16
+			},
+			"gates": [
+				{
+					"id": "gate/s0/h0",
+					"returnGateId": "gate/h0/s0",
+					"role": "arrival-return",
+					"toZone": "h0"
+				}
+			],
+			"identity": {
+				"alternateRoute": "nave de servicio",
+				"bossPolicy": "no-new-boss",
+				"composition": "almacenes y anillo corto, sin sótano adicional",
+				"encounterPolicy": "keep-all-bases-and-boss-no-new-actors",
+				"environmentalStory": "rastros de resina y talla de madera",
+				"explorationBeat": "Arcos del alambique, barriles y corredor de servicio que regresa al inventario.",
+				"orientationLandmarkId": "landmark/s0/vault",
+				"primaryRoute": "corredor de inventario",
+				"routePolicy": "paired-rejoining",
+				"secretPolicy": "hidden-until-authority-discovery",
+				"settlementCandidate": "site/s0/enclave",
+				"settlementPolicy": "abandoned-candidate-no-service",
+				"terrain": "raíces antiguas, corteza y alisos"
+			},
+			"kind": "basement",
+			"landmarks": [
+				{
+					"id": "landmark/s0/vault",
+					"kind": "ruin",
+					"motif": "vault",
+					"name": "Arcos del alambique"
+				},
+				{
+					"id": "landmark/s0/marker",
+					"kind": "monument",
+					"motif": "marker",
+					"name": "Piedra de los barriles"
+				}
+			],
+			"levelMax": 14,
+			"levelMin": 1,
+			"name": "Sótano · Bosque Maldito",
+			"priority": 4,
+			"samples": [
+				{
+					"baseArchetypeCounts": {
+						"frágil": 2,
+						"normal": 4,
+						"resistente": 6
+					},
+					"baseFloorCells": 334,
+					"baseSpawnCount": 12,
+					"baseWalkableM2": 12024,
+					"difficultyIndex": 0,
+					"height": 38,
+					"level": 1,
+					"minBaseSpawnsPer10000M2": 4.99001996007984,
+					"minVisibleMarkersPer10000M2": 4.99001996007984,
+					"seed": 0,
+					"targetMaxFloorCells": 668,
+					"targetMaxM2": 24048,
+					"targetMinFloorCells": 535,
+					"targetMinM2": 19260,
+					"width": 32
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 6,
+						"normal": 3,
+						"resistente": 3
+					},
+					"baseFloorCells": 340,
+					"baseSpawnCount": 12,
+					"baseWalkableM2": 12240,
+					"difficultyIndex": 0,
+					"height": 35,
+					"level": 1,
+					"minBaseSpawnsPer10000M2": 4.90196078431373,
+					"minVisibleMarkersPer10000M2": 4.90196078431373,
+					"seed": 42,
+					"targetMaxFloorCells": 680,
+					"targetMaxM2": 24480,
+					"targetMinFloorCells": 544,
+					"targetMinM2": 19584,
+					"width": 32
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 7,
+						"normal": 6,
+						"resistente": 11
+					},
+					"baseFloorCells": 325,
+					"baseSpawnCount": 24,
+					"baseWalkableM2": 11700,
+					"difficultyIndex": 3,
+					"height": 38,
+					"level": 14,
+					"minBaseSpawnsPer10000M2": 10.2564102564103,
+					"minVisibleMarkersPer10000M2": 5.12820512820513,
+					"seed": 713,
+					"targetMaxFloorCells": 650,
+					"targetMaxM2": 23400,
+					"targetMinFloorCells": 520,
+					"targetMinM2": 18720,
+					"width": 32
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 9,
+						"normal": 7,
+						"resistente": 8
+					},
+					"baseFloorCells": 323,
+					"baseSpawnCount": 24,
+					"baseWalkableM2": 11628,
+					"difficultyIndex": 3,
+					"height": 35,
+					"level": 14,
+					"minBaseSpawnsPer10000M2": 10.3199174406605,
+					"minVisibleMarkersPer10000M2": 5.15995872033024,
+					"seed": 4294967295,
+					"targetMaxFloorCells": 646,
+					"targetMaxM2": 23256,
+					"targetMinFloorCells": 517,
+					"targetMinM2": 18612,
+					"width": 32
+				}
+			],
+			"sites": [
+				{
+					"id": "site/s0/altar",
+					"kind": "shrine",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/s0/camp",
+					"kind": "camp",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/s0/ruin",
+					"kind": "ruin",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/s0/secret",
+					"kind": "secret",
+					"visibility": "authority-discovery-only"
+				},
+				{
+					"id": "site/s0/shelter",
+					"kind": "shelter",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/s0/threshold",
+					"kind": "entrance",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/s0/enclave",
+					"kind": "enclave",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/s0/tower",
+					"kind": "watchtower",
+					"visibility": "after-discovery"
+				}
+			],
+			"tileSizeReference": 6,
+			"zoneId": "s0"
+		},
+		{
+			"actIndex": 0,
+			"activityTemplateCandidates": [
+				"camp-hunt",
+				"enclave-defense",
+				"relic-research",
+				"ruin-research",
+				"search-rescue",
+				"shelter-rescue",
+				"timed-patrol",
+				"timed-signals",
+				"trail-hunt",
+				"watch-defense"
+			],
+			"arrivalFrom": "f0",
+			"biome": "forest",
+			"criteria": {
+				"addedFeatureMax": 6,
+				"addedFeatureMin": 3,
+				"annexNonBossBaseMaxPermille": 550,
+				"annexNonBossBaseMinPermille": 350,
+				"areaRatioPermilleMax": 1700,
+				"areaRatioPermilleMin": 1300,
+				"canonicalLandmarks": 2,
+				"canonicalSites": 8,
+				"gateCount": 1,
+				"independentRoutePairs": 1,
+				"maxBfsDistanceCells": 24,
+				"maxCells": 8192,
+				"maxHeight": 64,
+				"maxWidth": 128,
+				"minPoiClearance": 3,
+				"minSpawnArrivalManhattan": 4,
+				"softBfsDistanceCells": 16
+			},
+			"gates": [
+				{
+					"id": "gate/l0/f0",
+					"returnGateId": "gate/f0/l0",
+					"role": "arrival-return",
+					"toZone": "f0"
+				}
+			],
+			"identity": {
+				"alternateRoute": "circuito de reconocimiento",
+				"bossPolicy": "unique-boss-retain-access",
+				"composition": "anillo previo al jefe; no atajo que eluda objetivo",
+				"encounterPolicy": "keep-all-bases-and-boss-no-new-actors",
+				"environmentalStory": "rastros de resina y talla de madera",
+				"explorationBeat": "Surcos en piedra antes del recinto; agujas de corteza señalan el retorno sin eludir al jefe.",
+				"orientationLandmarkId": "landmark/l0/stele",
+				"primaryRoute": "atrio al recinto",
+				"routePolicy": "paired-before-boss",
+				"secretPolicy": "hidden-until-authority-discovery",
+				"settlementCandidate": "site/l0/enclave",
+				"settlementPolicy": "abandoned-candidate-no-service",
+				"terrain": "raíces antiguas, corteza y alisos"
+			},
+			"kind": "lair",
+			"landmarks": [
+				{
+					"id": "landmark/l0/stele",
+					"kind": "monument",
+					"motif": "stele",
+					"name": "Piedra de los surcos"
+				},
+				{
+					"id": "landmark/l0/spires",
+					"kind": "natural",
+					"motif": "spires",
+					"name": "Agujas de corteza"
+				}
+			],
+			"levelMax": 14,
+			"levelMin": 1,
+			"name": "Guarida · Bosque Maldito",
+			"priority": 5,
+			"samples": [
+				{
+					"baseArchetypeCounts": {
+						"frágil": 6,
+						"jefe": 1,
+						"normal": 6,
+						"resistente": 4
+					},
+					"baseFloorCells": 648,
+					"baseSpawnCount": 17,
+					"baseWalkableM2": 23328,
+					"difficultyIndex": 0,
+					"height": 47,
+					"level": 1,
+					"minBaseSpawnsPer10000M2": 4.28903017458876,
+					"minVisibleMarkersPer10000M2": 3.02755071147442,
+					"seed": 0,
+					"targetMaxFloorCells": 1101,
+					"targetMaxM2": 39636,
+					"targetMinFloorCells": 843,
+					"targetMinM2": 30348,
+					"width": 44
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 6,
+						"jefe": 1,
+						"normal": 5,
+						"resistente": 5
+					},
+					"baseFloorCells": 656,
+					"baseSpawnCount": 17,
+					"baseWalkableM2": 23616,
+					"difficultyIndex": 0,
+					"height": 47,
+					"level": 1,
+					"minBaseSpawnsPer10000M2": 4.23517688091679,
+					"minVisibleMarkersPer10000M2": 2.98953662182362,
+					"seed": 42,
+					"targetMaxFloorCells": 1115,
+					"targetMaxM2": 40140,
+					"targetMinFloorCells": 853,
+					"targetMinM2": 30708,
+					"width": 44
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 9,
+						"jefe": 1,
+						"normal": 8,
+						"resistente": 11
+					},
+					"baseFloorCells": 523,
+					"baseSpawnCount": 29,
+					"baseWalkableM2": 18828,
+					"difficultyIndex": 3,
+					"height": 44,
+					"level": 14,
+					"minBaseSpawnsPer10000M2": 9.06136732908386,
+					"minVisibleMarkersPer10000M2": 3.74953130858643,
+					"seed": 713,
+					"targetMaxFloorCells": 889,
+					"targetMaxM2": 32004,
+					"targetMinFloorCells": 680,
+					"targetMinM2": 24480,
+					"width": 44
+				},
+				{
+					"baseArchetypeCounts": {
+						"frágil": 7,
+						"jefe": 1,
+						"normal": 5,
+						"resistente": 16
+					},
+					"baseFloorCells": 616,
+					"baseSpawnCount": 29,
+					"baseWalkableM2": 22176,
+					"difficultyIndex": 3,
+					"height": 50,
+					"level": 14,
+					"minBaseSpawnsPer10000M2": 7.69394035869681,
+					"minVisibleMarkersPer10000M2": 3.18369945877109,
+					"seed": 4294967295,
+					"targetMaxFloorCells": 1047,
+					"targetMaxM2": 37692,
+					"targetMinFloorCells": 801,
+					"targetMinM2": 28836,
+					"width": 44
+				}
+			],
+			"sites": [
+				{
+					"id": "site/l0/altar",
+					"kind": "shrine",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/l0/camp",
+					"kind": "camp",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/l0/ruin",
+					"kind": "ruin",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/l0/secret",
+					"kind": "secret",
+					"visibility": "authority-discovery-only"
+				},
+				{
+					"id": "site/l0/shelter",
+					"kind": "shelter",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/l0/threshold",
+					"kind": "entrance",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/l0/enclave",
+					"kind": "enclave",
+					"visibility": "after-discovery"
+				},
+				{
+					"id": "site/l0/tower",
+					"kind": "watchtower",
+					"visibility": "after-discovery"
+				}
+			],
+			"tileSizeReference": 6,
+			"zoneId": "l0"
+		}
+	],
+	"status": "planning-only",
+	"version": "edran-expansion-roadmap-1"
+}
