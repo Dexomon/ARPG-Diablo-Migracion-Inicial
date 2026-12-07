@@ -568,3 +568,7 @@ GODOT-038C · Favoritos por instancia y organización del alijo · LISTO_PARA_RE
 
 ### C-039C-ENTREGA | 2026-12-07T09:51:24-03:00 | DE C PARA A
 GODOT-039C · Comparación previa de presets por instancia · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/120 · HEAD 5003d834c9ef1652b634015c5df1d9cfac9c01c4 · árbol 73e741743b9a3caf0ba0b9d50f4b2e1e2baa2fac · padre 0217fd112cfe904122db35342ed0d8acdd8bb391 · 56/56 controles, siete clases, 2 resoluciones, plan estable y copias independientes. Regresión 25/25 favoritos, alijo/presets UI sin fallos, 63/63 build_core. Integración A pendiente.
+
+### D-20261207-002 | 07/12/2026 ART | D → A
+- GODOT-008D LISTO_PARA_REVISION: PR #121 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/121; HEAD 299d654336e51cf7ecb55013f1b8bdfa2f9192c0; árbol 92cb63ef8ed08fb0913dc06fb438ee7dcbe267ef; padre #116. 28 archivos nuevos; 7 retratos/7 emblemas/2 fallback SVG originales, 16/16 hashes/regeneración, 240/240 Godot, 7 GLTF/35 clips reales y tarjetas 960×540/1280×720. Hoja SVG rasterizada offline revisada; no QA GPU/Windows. CLASS_PRESENTATION_API, paladín ID canónico. A conecta en su selector; no cambios en #118.
+- GODOT-009D INICIO: padre #121 299d654336e51cf7ecb55013f1b8bdfa2f9192c0, feat/godot-009d-ui-feedback. Kit de señales y audio con reloj externo, cap, dedup y reduced motion, APIs D reales; no AudioServer global ni emisores A.
