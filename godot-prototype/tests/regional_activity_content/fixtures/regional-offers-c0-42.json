@@ -1,0 +1,143 @@
+{
+	"authority": {
+		"blockedSiteIds": [],
+		"capabilities": [
+			"event/roaming",
+			"event/clear",
+			"event/defend",
+			"event/relic"
+		],
+		"characterLevel": 1,
+		"excludedCandidateIds": [],
+		"recentTemplateIds": [],
+		"revision": 7,
+		"siteAvailability": {
+			"site/c0/altar": [
+				"spawn/c0/07",
+				"spawn/c0/08",
+				"spawn/c0/09",
+				"spawn/c0/16",
+				"spawn/c0/17",
+				"spawn/c0/18",
+				"spawn/c0/26",
+				"spawn/c0/27",
+				"spawn/c0/28",
+				"spawn/c0/29"
+			],
+			"site/c0/camp": [
+				"spawn/c0/00",
+				"spawn/c0/01",
+				"spawn/c0/02",
+				"spawn/c0/03",
+				"spawn/c0/13",
+				"spawn/c0/14",
+				"spawn/c0/15"
+			],
+			"site/c0/enclave": [],
+			"site/c0/ruin": [
+				"spawn/c0/07",
+				"spawn/c0/10",
+				"spawn/c0/11",
+				"spawn/c0/12"
+			],
+			"site/c0/secret": [
+				"spawn/c0/02",
+				"spawn/c0/18",
+				"spawn/c0/19",
+				"spawn/c0/20",
+				"spawn/c0/21",
+				"spawn/c0/29"
+			],
+			"site/c0/shelter": [
+				"spawn/c0/00",
+				"spawn/c0/01",
+				"spawn/c0/02",
+				"spawn/c0/03",
+				"spawn/c0/19",
+				"spawn/c0/20",
+				"spawn/c0/21"
+			],
+			"site/c0/threshold": [
+				"spawn/c0/10",
+				"spawn/c0/11",
+				"spawn/c0/12",
+				"spawn/c0/22",
+				"spawn/c0/23",
+				"spawn/c0/24",
+				"spawn/c0/25"
+			],
+			"site/c0/tower": [
+				"spawn/c0/04",
+				"spawn/c0/05",
+				"spawn/c0/06"
+			]
+		},
+		"visitId": "qa/c0"
+	},
+	"inputs": {
+		"difficultyIndex": 3,
+		"level": 1,
+		"seed": 42,
+		"zoneId": "c0"
+	},
+	"selection": {
+		"offers": [
+			{
+				"candidate": {
+					"capability": "event/relic",
+					"difficultyIndex": 3,
+					"eventId": "event/forest/relic",
+					"family": "research",
+					"id": "regional/relic-research/site/c0/altar",
+					"level": 1,
+					"minDifficultyIndex": 0,
+					"minLevel": 1,
+					"primaryObjectiveId": "read",
+					"seed": 42,
+					"siteId": "site/c0/altar",
+					"siteName": "Altar de la galería de Raíz de Niebla",
+					"source": "existing-event",
+					"steps": [
+						{
+							"archetype": "",
+							"count": 2,
+							"id": "read",
+							"kind": "inspect",
+							"targetId": "site/c0/altar",
+							"text": "Inspeccioná las señales indicadas.",
+							"timeoutSeconds": 50
+						},
+						{
+							"archetype": "",
+							"count": 3,
+							"id": "study",
+							"kind": "inspect",
+							"targetId": "site/c0/altar",
+							"text": "Inspeccioná las señales indicadas.",
+							"timeoutSeconds": 60
+						},
+						{
+							"archetype": "",
+							"count": 1,
+							"id": "seal",
+							"kind": "interact",
+							"targetId": "site/c0/altar",
+							"text": "Interactuá con el punto señalado.",
+							"timeoutSeconds": 30
+						}
+					],
+					"templateId": "relic-research",
+					"title": "Lectura del relicario",
+					"version": "edran-regional-activity-content-1",
+					"zoneId": "c0"
+				},
+				"offerId": "regional-offer/70bf06f81b0b63cb8beedf729df100576479def3438f90cfc303a18634c03dc0"
+			}
+		],
+		"revision": 7,
+		"seed": 42,
+		"version": "edran-regional-offers-1",
+		"visitId": "qa/c0",
+		"zoneId": "c0"
+	}
+}

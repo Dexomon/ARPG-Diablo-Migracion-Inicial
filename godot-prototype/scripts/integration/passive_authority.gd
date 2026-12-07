@@ -7,13 +7,15 @@ const MAX_RAW := 65536
 var _atlas
 var _profile: Dictionary = {}
 var _cls := ""
+var _character_id := ""
 var _progression
 
-func configure(cls: String, progression, raw: String = "") -> bool:
+func configure(cls: String, progression, raw: String = "", character_id: String = "") -> bool:
 	if _atlas != null or not Classes.valid(cls) or progression == null or raw.length() > MAX_RAW: return false
 	var atlas = Atlas.pilot()
 	if atlas == null: return false
 	_cls = cls
+	_character_id = character_id
 	_progression = progression
 	var authority := _authority()
 	var state: Dictionary = atlas.empty(cls,authority) if raw.is_empty() else atlas.deserialize(raw,authority)
@@ -37,7 +39,7 @@ func _authority() -> Dictionary:
 	var level: int = _progression.snapshot().level
 	var earned: Array[String] = []
 	for n in range(1,level+1): earned.append("nivel/%d" % n)
-	return {"characterId":"edran:class:"+("paladin" if _cls == "paladín" else _cls),"cls":_cls,"earned":earned,"jewels":[]}
+	return {"characterId":_character_id if not _character_id.is_empty() else "edran:class:"+("paladin" if _cls == "paladín" else _cls),"cls":_cls,"earned":earned,"jewels":[]}
 
 func ready() -> bool:
 	return _atlas != null and not _profile.is_empty()

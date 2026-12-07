@@ -1,0 +1,428 @@
+{
+  "schema": "edran-equipment-3d-1",
+  "provenance": "Original fantasy game geometry by D; Edran 039A art palette and base identities; no external geometry or art.",
+  "lootVersion": "2.0-007D.1",
+  "artRef": "57cd9accd9d088b21766d6256cc950b6870b4cd6",
+  "runtimeCatalogRef": "118acc7e3297dbc3b3445912e39a725c868490f5",
+  "axes": "Y up, Z face, pivot at grip; game presentation units only",
+  "models": {
+    "mandoble": {
+      "baseId": "mandoble",
+      "slot": "arma",
+      "name": "Mandoble Furia",
+      "classes": [
+        "guerrero"
+      ],
+      "path": "weapons/mandoble.glb",
+      "preview": "weapons/previews/mandoble.png",
+      "sha256": "f4a46d749c77e375c6c59c04a8df2845c438a35432052af82970fd5a6000047e",
+      "previewSha256": "850d8a483579d970f106d905fff6af21d8a1e24b4455f3fec5a926c724519e1d",
+      "triangles": 1408,
+      "materialCount": 7,
+      "bounds": [
+        [
+          -0.20805,
+          -0.2283,
+          -0.069
+        ],
+        [
+          0.20805,
+          1.39,
+          0.074
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "bronze_collars",
+        "faceted_steel",
+        "grip_wrapped",
+        "inlaid_guard"
+      ],
+      "artSha256": "b45ddb17a44cdc5b38db825fb57e8b371061e357d0f255eadf80e797d2d57e42"
+    },
+    "martillo": {
+      "baseId": "martillo",
+      "slot": "arma",
+      "name": "Martillo Colosal",
+      "classes": [
+        "guerrero"
+      ],
+      "path": "weapons/martillo.glb",
+      "preview": "weapons/previews/martillo.png",
+      "sha256": "37488d80d8ed432347f6d897225c325eafccedb14648538e1dcecf38dd75d1e6",
+      "previewSha256": "c03ac9f1a0646784628f30556537bb13596436bb14bf473ff82b38dd802f7116",
+      "triangles": 1594,
+      "materialCount": 7,
+      "bounds": [
+        [
+          -0.317,
+          -0.22,
+          -0.233
+        ],
+        [
+          0.317,
+          0.93,
+          0.233
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "bronze_collars",
+        "contrasting_end_caps",
+        "grip_wrapped",
+        "octagonal_engraved_head"
+      ],
+      "artSha256": "dcee460d5a83f7c06bd610428ecb91bc831a5e41ea90b36a35b8cecd16c47b04"
+    },
+    "hacha": {
+      "baseId": "hacha",
+      "slot": "arma",
+      "name": "Hacha de Guerra",
+      "classes": [
+        "guerrero",
+        "paladín"
+      ],
+      "path": "weapons/hacha.glb",
+      "preview": "weapons/previews/hacha.png",
+      "sha256": "96f04700cab613d1bbc9ae510669e7d2edd844a19f01cb1fb96b422f2c491ee3",
+      "previewSha256": "86347c36211e683086500e31ea43793c798eade2a6356d560b9eb42347a9e360",
+      "triangles": 1522,
+      "materialCount": 7,
+      "bounds": [
+        [
+          -0.1,
+          -0.19,
+          -0.08
+        ],
+        [
+          0.43,
+          0.91,
+          0.13
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "bronze_collars",
+        "decorative_inlay",
+        "faceted_steel",
+        "grip_wrapped"
+      ],
+      "artSha256": "e3e7a7fe018a5f91e957d1f521ba2855db45f7b4ffa6e8be9bb195166e994cab"
+    },
+    "maza": {
+      "baseId": "maza",
+      "slot": "arma",
+      "name": "Maza Sagrada",
+      "classes": [
+        "paladín"
+      ],
+      "path": "weapons/maza.glb",
+      "preview": "weapons/previews/maza.png",
+      "sha256": "9344ed52126d580bca28d26bf973cd4648f101e7358de41b3e2b6e0b75fecade",
+      "previewSha256": "bca2a2b6623e0fc64051ccb726cf6e83d963970b070facf22f5589c3e4815527",
+      "triangles": 1638,
+      "materialCount": 7,
+      "bounds": [
+        [
+          -0.175,
+          -0.15,
+          -0.151554
+        ],
+        [
+          0.175,
+          0.94,
+          0.151554
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "bronze_collars",
+        "grip_wrapped",
+        "six_radial_flanges"
+      ],
+      "artSha256": "4406feac05287b74e700c2cc032bce3db253927ed3236d9dbe2bc0847011e8bc"
+    },
+    "daga": {
+      "baseId": "daga",
+      "slot": "arma",
+      "name": "Daga",
+      "classes": [
+        "cazador",
+        "asesino"
+      ],
+      "path": "weapons/daga.glb",
+      "preview": "weapons/previews/daga.png",
+      "sha256": "2b7cb67b6a937ef75b282b1228e851206289ebfcdb83806574061d8cfd3724b5",
+      "previewSha256": "f4295f35733092cfc50e2797d396b1eb1f8b17c6bc2700902cfde2d54ca49f09",
+      "triangles": 1236,
+      "materialCount": 7,
+      "bounds": [
+        [
+          -0.112728,
+          -0.1365,
+          -0.05121
+        ],
+        [
+          0.112728,
+          0.54,
+          0.074
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "bronze_collars",
+        "faceted_steel",
+        "grip_wrapped",
+        "inlaid_guard"
+      ],
+      "artSha256": "8e1bb907b0ba8b4a78d8cd9a44dda0c2db71aadfaba4b0aebf2fcee483f6bcee"
+    },
+    "garras": {
+      "baseId": "garras",
+      "slot": "arma",
+      "name": "Garras del Asesino",
+      "classes": [
+        "asesino"
+      ],
+      "path": "weapons/garras.glb",
+      "preview": "weapons/previews/garras.png",
+      "sha256": "431816dc7932b034217177107f11ff7184110259364882267995c95d2dca8c93",
+      "previewSha256": "c4e24713dd7c5be7970ac5c66cb360ca697f1debf5ac118b82b466a7898725e5",
+      "triangles": 280,
+      "materialCount": 6,
+      "bounds": [
+        [
+          -0.108,
+          -0.115,
+          -0.078
+        ],
+        [
+          0.121,
+          0.36,
+          0.113
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "articulated_cuff_reference",
+        "faceted_steel",
+        "three_raised_ornaments"
+      ],
+      "artSha256": "66686a09e2f377608b5e12ad20b39bea0c765f892e53f57fc75f3dfe571aaa3f"
+    },
+    "nudillos": {
+      "baseId": "nudillos",
+      "slot": "arma",
+      "name": "Guantes de Monje",
+      "classes": [
+        "monje"
+      ],
+      "path": "weapons/nudillos.glb",
+      "preview": "weapons/previews/nudillos.png",
+      "sha256": "0be8331671fe6a79a7dac5346177dbf19d96c2e4156c3afcedd147635722bd27",
+      "previewSha256": "2435ce9e23466f3afb8b07fbc20189f7f3de6151d297255d68b6d9187f0d1c24",
+      "triangles": 328,
+      "materialCount": 5,
+      "bounds": [
+        [
+          -0.108,
+          -0.115,
+          -0.078
+        ],
+        [
+          0.108,
+          0.135,
+          0.113
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "articulated_cuff_reference",
+        "three_raised_ornaments"
+      ],
+      "artSha256": "b9996df10484334766b2b2a4ee8f2593c5a158c896cc419b05ecca4f0d1afc05"
+    },
+    "arco": {
+      "baseId": "arco",
+      "slot": "arma",
+      "name": "Arco Rúnico",
+      "classes": [
+        "cazador"
+      ],
+      "path": "weapons/arco.glb",
+      "preview": "weapons/previews/arco.png",
+      "sha256": "55fd98bac1d3388c460be3f30ff725116d12d3c72475e2bd48279b969257d4b5",
+      "previewSha256": "cce84a9b1cd00f70e31e950baee51d7b6b8331b2c1927f3d7f76a1427ec46fcd",
+      "triangles": 1498,
+      "materialCount": 6,
+      "bounds": [
+        [
+          -0.310875,
+          -0.710331,
+          -0.047193
+        ],
+        [
+          0.047193,
+          0.710331,
+          0.091
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "bronze_collars",
+        "curved_laminated_silhouette",
+        "decorative_fixed_cord",
+        "grip_wrapped"
+      ],
+      "artSha256": "e0817495239a26a9d3dbf5f78debd4e3371dd531cd3b98131b51b1bb20f20c9e"
+    },
+    "baculo": {
+      "baseId": "baculo",
+      "slot": "arma",
+      "name": "Báculo",
+      "classes": [
+        "arcanista",
+        "nigromante"
+      ],
+      "path": "weapons/baculo.glb",
+      "preview": "weapons/previews/baculo.png",
+      "sha256": "ecec2dd19f9106f1ed252afa1a522f490b18c499cc64d3e71ca9a138193da2f3",
+      "previewSha256": "b5e375a096b114aa2bac0af8b9dce2b0f1baa9b6488bc1360aa70a4c798dbf8c",
+      "triangles": 1738,
+      "materialCount": 5,
+      "bounds": [
+        [
+          -0.2904,
+          -0.88,
+          -0.1128
+        ],
+        [
+          0.2904,
+          1.3504,
+          0.1128
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "bronze_collars",
+        "faceted_crystal",
+        "grip_wrapped",
+        "open_runic_crown"
+      ],
+      "artSha256": "f4fdc0b954299b7cbe61102d79f4216a882b34a485a5a1d9549c8295d2d45b43"
+    },
+    "guadana": {
+      "baseId": "guadana",
+      "slot": "arma",
+      "name": "Guadaña",
+      "classes": [
+        "arcanista",
+        "nigromante"
+      ],
+      "path": "weapons/guadana.glb",
+      "preview": "weapons/previews/guadana.png",
+      "sha256": "e23dcd630e41484546b131c59fb52ad72dbf700657c68baa20f1ad150c1a18e4",
+      "previewSha256": "178c46e499e47b7206295725b49c34f571b748912ed994d8dc635b456552e262",
+      "triangles": 1466,
+      "materialCount": 7,
+      "bounds": [
+        [
+          -0.91,
+          -0.6,
+          -0.047193
+        ],
+        [
+          0.055,
+          0.99581,
+          0.107
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "bronze_collars",
+        "faceted_steel",
+        "grip_wrapped"
+      ],
+      "artSha256": "18e839464e6c02abf84aba70cac0b2df6183f4b846674f2ce9f0b1bb6842c8da"
+    },
+    "varita": {
+      "baseId": "varita",
+      "slot": "arma",
+      "name": "Varita Arcana",
+      "classes": [
+        "arcanista",
+        "nigromante"
+      ],
+      "path": "weapons/varita.glb",
+      "preview": "weapons/previews/varita.png",
+      "sha256": "e488790965d8474cbd6659b6acbcf07327158e263009aacd5a54557e4e8084c3",
+      "previewSha256": "8b9cb4878e83a6891e537a64d9c6c8bc9268d2d250c40dab586ef8fa3cbb788f",
+      "triangles": 1674,
+      "materialCount": 5,
+      "bounds": [
+        [
+          -0.14762,
+          -0.188,
+          -0.05734
+        ],
+        [
+          0.14762,
+          0.63762,
+          0.05734
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "bronze_collars",
+        "faceted_crystal",
+        "grip_wrapped",
+        "open_runic_crown"
+      ],
+      "artSha256": "6126da5f92d4dfeeb72d68d865c677196a9ac0d6444ba6def0f613aaa07867f8"
+    }
+  }
+}

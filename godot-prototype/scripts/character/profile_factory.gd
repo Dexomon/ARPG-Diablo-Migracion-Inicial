@@ -12,11 +12,11 @@ const Progress = preload("res://scripts/progression/progression.gd")
 const Paragon = preload("res://scripts/progression/paragon_allocation.gd")
 const Workshop = preload("res://scripts/workshop/workshop_authority.gd")
 
-static func create(root_path: String, cls: String, display_name: String, difficulty: int) -> bool:
+static func create(root_path: String, cls: String, display_name: String, difficulty: int, character_id: String = "", explicit_directory: String = "") -> bool:
 	if not Classes.valid(cls) or not Profile.valid_display_name(display_name) or difficulty not in [0,1,2,3] or root_path.is_empty(): return false
 	var store=Store.new()
-	store.directory=Classes.profile_directory(root_path,cls)
-	if store.has_files(): return false
+	store.directory=explicit_directory if not explicit_directory.is_empty() else Classes.profile_directory(root_path,cls)
+	if store.has_files() or FileAccess.file_exists(store.directory.path_join(".edran-archived")): return false
 	var loot=Loot.new()
 	var stats=Stats.new()
 	var combat=Combat.new()
@@ -39,7 +39,7 @@ static func create(root_path: String, cls: String, display_name: String, difficu
 			equipped=inv.add(candidate) and inv.equip(candidate.id)
 			break
 	if not equipped:return false
-	var profile:=Profile.capture(progress,inv,workshop,difficulty,paragon,null,null,null,display_name)
-	if profile.is_empty() or Profile.reconstruct(profile,loot,stats,run_id+":verify",cls).is_empty(): return false
-	if store.has_files(): return false
+	var profile:=Profile.capture(progress,inv,workshop,difficulty,paragon,null,null,null,display_name,character_id)
+	if profile.is_empty() or Profile.reconstruct(profile,loot,stats,run_id+":verify",cls,character_id).is_empty(): return false
+	if store.has_files() or FileAccess.file_exists(store.directory.path_join(".edran-archived")): return false
 	return store.save(profile)

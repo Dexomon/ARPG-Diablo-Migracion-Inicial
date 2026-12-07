@@ -17,6 +17,10 @@ const Inventory = preload("res://scripts/items/inventory.gd")
 const Rewards = preload("res://scripts/items/rewards.gd")
 const Pickup = preload("res://scripts/items/pickup.gd")
 const Chest = preload("res://scripts/items/chest.gd")
+const ArsenalPanel=preload("res://scripts/ui/arsenal_panel.gd")
+const SocketPanel=preload("res://scripts/ui/socket_panel.gd")
+var legacy_inventory_panel
+var legacy_workshop_panel
 const InventoryPanel = preload("res://scripts/items/inventory_panel.gd")
 const BuildInspector = preload("res://scripts/build_inspector_view/inspector.gd")
 const ProgressionView = preload("res://scripts/progression_view/progression_view.gd")
@@ -50,6 +54,8 @@ var _spawn_sequence: int = 0
 const CombatBridge = preload("res://scripts/integration/combat_bridge.gd")
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const ClassPanel = preload("res://scripts/character/class_panel.gd")
+const Roster=preload("res://scripts/character/character_roster.gd")
+var character_id: String = ""
 const CLASS_SETTING := "edran/session_class"
 var display_name := ""
 var _presented_menu_id:int=0
@@ -94,6 +100,13 @@ const DungeonMap = preload("res://scripts/world/dungeon_minimap.gd")
 const RegionBridge = preload("res://scripts/integration/region_scene_bridge.gd")
 const RegionView = preload("res://scripts/world/region_view.gd")
 const RegionMap = preload("res://scripts/world/region_minimap.gd")
+const WaypointPanel=preload("res://scripts/ui/transit_panel.gd")
+const WaypointProjection=preload("res://scripts/waypoint_core/projection.gd")
+var waypoint_panel
+var waypoint_node:Node3D
+var waypoint_zones:Array=[]
+var waypoint_revision:=0
+
 const RegionPanel = preload("res://scripts/world/region_panel.gd")
 const Discovery = preload("res://scripts/integration/regional/discovery_session.gd")
 var discovery
@@ -181,7 +194,13 @@ func _ready() -> void:
 	_profile_root = profile_store.directory
 	var candidate: Variant = requested_class if not requested_class.is_empty() else ProjectSettings.get_setting(CLASS_SETTING,Classes.DEFAULT)
 	if calibrated and Classes.valid(candidate): selected_class = candidate
-	profile_store.directory = Classes.profile_directory(_profile_root,selected_class)
+	var roster_id:Variant=ProjectSettings.get_setting("edran/session_character_id","")
+	if _save_allowed and requested_class.is_empty() and Roster.valid_id(roster_id):
+		character_id=roster_id
+	profile_store.directory = Roster.directory(_profile_root,character_id if not character_id.is_empty() else selected_class)
+	if Roster.archived(profile_store.directory):
+		_save_allowed=false
+		_save_blocked=true
 	var restored := {}
 	var temporary: Variant = ProjectSettings.get_setting("edran/temporary_character",{})
 	ProjectSettings.set_setting("edran/temporary_character",{})
@@ -190,7 +209,7 @@ func _ready() -> void:
 		difficulty=temporary.difficulty
 	if _save_allowed:
 		for entry in profile_store.candidates():
-			restored = Profile.reconstruct(entry.profile,loot_bridge,equipment_stats,_run_id,selected_class)
+			restored = Profile.reconstruct(entry.profile,loot_bridge,equipment_stats,_run_id,selected_class,character_id)
 			if not restored.is_empty():
 				_profile_slot = entry.slot
 				checkpoint_status = "Personaje cargado · expedición nueva"
@@ -200,6 +219,7 @@ func _ready() -> void:
 			checkpoint_status = "Guardado incompatible/dañado; no se sobrescribirá."
 	if not restored.is_empty():
 		display_name = restored.displayName
+		waypoint_zones=restored.waypointZones
 		inventory = restored.inventory
 		workshop = restored.workshop
 		difficulty = restored.difficulty
@@ -222,6 +242,7 @@ func _ready() -> void:
 	_base_environment = env
 	add_child(world)
 	player = Player.new()
+	player.attack_mode = clampi(int(ProjectSettings.get_setting("edran/attack_mode",1)),0,2)
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	player.character_class = selected_class
 	if inventory.mode() == "loot2":
@@ -229,7 +250,7 @@ func _ready() -> void:
 	paragon = restored.paragon if not restored.is_empty() else Paragon.new(player.progression)
 	if calibrated:
 		passive_authority = restored.passive if not restored.is_empty() else PassiveAuthority.new()
-		if not passive_authority.ready() and not passive_authority.configure(selected_class,player.progression):
+		if not passive_authority.ready() and not passive_authority.configure(selected_class,player.progression,"",character_id):
 			passive_authority = null
 			_save_allowed = false
 			checkpoint_status = "Atlas no disponible; guardado suspendido."
@@ -268,7 +289,7 @@ func _ready() -> void:
 		checkpoint_status = "Perfil de combate inválido; entrenamiento."
 	if calibrated:
 		player.skill_authority=restored.skills if not restored.is_empty() else SkillAuthority.new()
-		if restored.is_empty() and not player.skill_authority.configure(selected_class,player.progression):
+		if restored.is_empty() and not player.skill_authority.configure(selected_class,player.progression,null,character_id):
 			player.skill_authority=null
 			_save_allowed=false
 		if player.skill_authority!=null:
@@ -285,13 +306,34 @@ func _ready() -> void:
 	add_child(hud)
 	hud.menu_requested.connect(func():
 		if not player.inventory_open and not _transitioning: _toggle_menu(pause_menu))
+	if calibrated and "--legacy-ui" not in args:
+		legacy_inventory_panel=inventory_panel
+		legacy_inventory_panel.inventory=inventory
+		legacy_inventory_panel.compare_provider=_compare_item
+		legacy_inventory_panel.identity_provider=workshop.identity
+		legacy_inventory_panel.inspect_selected=_open_build_inspector
+		add_child(legacy_inventory_panel)
+		inventory_panel=ArsenalPanel.new()
+		inventory_panel.workshop=workshop
+		inventory_panel.open_legacy=func():_toggle_menu(legacy_inventory_panel)
+		inventory_panel.open_gem=func(id):
+			if workshop_panel is SocketPanel:
+				_toggle_menu(workshop_panel)
+				workshop_panel.focus_gem(id)
 	inventory_panel.inventory = inventory
 	inventory_panel.compare_provider = _compare_item
 	if workshop.cube_ready(): inventory_panel.identity_provider = workshop.identity
 	if calibrated: inventory_panel.inspect_selected = _open_build_inspector
 	add_child(inventory_panel)
 	if workshop.ready():
-		workshop_panel = WorkshopPanel.new()
+		if calibrated and "--legacy-ui" not in args:
+			legacy_workshop_panel=WorkshopPanel.new()
+			legacy_workshop_panel.authority=workshop
+			legacy_workshop_panel.inventory=inventory
+			add_child(legacy_workshop_panel)
+			workshop_panel=SocketPanel.new()
+			workshop_panel.open_legacy=func():_toggle_menu(legacy_workshop_panel)
+		else:workshop_panel=WorkshopPanel.new()
 		workshop_panel.authority = workshop
 		workshop_panel.inventory = inventory
 		add_child(workshop_panel)
@@ -329,7 +371,7 @@ func _ready() -> void:
 		dungeon_minimap.hide()
 	if calibrated:
 		campaign = restored.campaign if not restored.is_empty() else CampaignSession.new()
-		if restored.is_empty() and not campaign.configure(Profile.campaign_id(selected_class)):
+		if restored.is_empty() and not campaign.configure(Profile.campaign_id(selected_class,character_id)):
 			_save_allowed = false
 			checkpoint_status = "Diario no disponible; guardado suspendido."
 		campaign_panel = CampaignJournal.new()
@@ -351,6 +393,10 @@ func _ready() -> void:
 		region_panel = RegionPanel.new()
 		region_panel.enter = _start_region
 		add_child(region_panel)
+		waypoint_panel=WaypointPanel.new()
+		waypoint_panel.snapshot=_waypoint_snapshot
+		waypoint_panel.request=_waypoint_intent
+		add_child(waypoint_panel)
 		local_region_panel = LocalRegionPanel.new()
 		add_child(local_region_panel)
 		region_map = RegionMap.new()
@@ -375,7 +421,7 @@ func _ready() -> void:
 	pause_menu.destinations = _pause_destinations
 	add_child(pause_menu)
 	character_sheet = CharacterSheet.new()
-	character_sheet.configure(player,inventory,func(): return "Dificultad: %s · próxima: %s\nF6 guardar · F9 cargar · F7/F8 dificultad\n%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
+	character_sheet.configure(player,inventory,func(): return "Dificultad: %s · próxima: %s\nF6 guardar · F9 cargar · F7/F8 dificultad\n%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],["Clásico","Manual móvil","Automático móvil"][player.attack_mode],checkpoint_status])
 	add_child(character_sheet)
 	if player.skill_authority!=null:
 		skill_panel=SkillPanel.new()
@@ -435,11 +481,117 @@ func _build_refuge() -> void:
 	_zone = refuge_view
 	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_zone)
+	_build_waypoint(Vector3.ZERO)
 	player.reset_expedition(RefugeView.SPAWN)
 	refuge_map.show()
 	refuge_map.update_marker(player.global_position,inventory.level)
 	hud.notice.text = "Acercate a una puerta · E"
 	_campaign_visit("town")
+
+var _return_time:=0.0
+var _return_origin:=Vector3.ZERO
+var _return_health:=0
+
+func _build_waypoint(pos:Vector3)->void:
+	if waypoint_panel==null:return
+	waypoint_node=Node3D.new()
+	waypoint_node.name="TransitStone"
+	_zone.add_child(waypoint_node)
+	waypoint_node.position=pos
+	var stone:=MeshInstance3D.new()
+	var cylinder:=CylinderMesh.new()
+	cylinder.top_radius=1.1;cylinder.bottom_radius=1.3;cylinder.height=.25
+	stone.mesh=cylinder
+	stone.position.y=.13
+	var mat:=StandardMaterial3D.new()
+	mat.albedo_color=Color("#396b7a")
+	mat.emission_enabled=true
+	mat.emission=Color("#73c9df")
+	mat.emission_energy_multiplier=.65
+	stone.material_override=mat
+	waypoint_node.add_child(stone)
+	var sign:=Label3D.new()
+	sign.text="Piedra de tránsito · E"
+	sign.position.y=1.4
+	sign.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	sign.font_size=42
+	waypoint_node.add_child(sign)
+
+func _near_waypoint()->bool:
+	return is_instance_valid(waypoint_node) and (in_refuge or region_journey!=null) and interior_view==null and player.global_position.distance_to(waypoint_node.global_position)<2.4
+
+func _waypoint_snapshot()->Dictionary:
+	waypoint_revision+=1
+	var zone:String=region_journey.zone() if region_journey!=null else ("town" if in_refuge and interior_view==null else "arena")
+	var discovered:Array=["town"]
+	for z in waypoint_zones:discovered.append(z)
+	if region_journey!=null:
+		for z in region_journey.travel.snapshot().discovered:
+			if z not in discovered:discovered.append(z)
+	var unlocked:Array=["waypoint/town"]
+	for z in waypoint_zones:unlocked.append("waypoint/"+z)
+	var at: String="waypoint/"+zone if _near_waypoint() and "waypoint/"+zone in unlocked else ""
+	var available:Array=[]
+	var reasons:Dictionary={}
+	if zone=="town" and not at.is_empty():
+		for z in waypoint_zones:
+			if RegionBridge.eligible(z,inventory.level):available.append("waypoint/"+z)
+			else:reasons["waypoint/"+z]="Requiere mayor nivel."
+	var safe:bool=region_journey!=null and _return_safe()
+	return {"characterId":Profile.campaign_id(selected_class,character_id),"revision":waypoint_revision,"currentZone":zone,"discoveredZoneIds":discovered,"unlockedWaypointIds":unlocked,"availableWaypointIds":available,"destinationReasons":reasons,"atWaypointId":at,"actorAlive":player.health.alive(),"inCombat":region_journey!=null and not safe,"travelBlocked":zone=="arena" or admin_training,"canReturn":safe and zone in ["f0","f1","f2","f3","f4"],"returnReason":"Regreso no disponible","channelState":"idle","channelRemainingMs":0,"channelReason":""}
+
+func _waypoint_intent(intent:Dictionary)->void:
+	if not waypoint_panel.panel.visible or intent.get("revision")!=waypoint_revision or intent.get("characterId")!=Profile.campaign_id(selected_class,character_id):return
+	var kind:String=intent.get("kind","")
+	var z:String=intent.get("zoneId","")
+	if kind=="travel" and in_refuge and _near_waypoint() and z in waypoint_zones:
+		if _start_region(z,-1,true):return
+	elif kind=="return" and z=="town" and _return_safe():
+		_close_panels()
+		_begin_field_return()
+		return
+	waypoint_panel.refresh()
+
+func _return_safe() -> bool:
+	if region_journey == null or region_journey.zone() not in ["f0","f1","f2","f3","f4"] or interior_view != null or _transitioning or not player.health.alive() or player.attack_timer>0 or player.skill_timer>0 or player.dodge_timer>0: return false
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(enemy) and enemy.get_parent()==_zone and enemy.health.alive() and player.global_position.distance_to(enemy.global_position)<12.0: return false
+	return true
+
+func _begin_field_return() -> bool:
+	if not _return_safe() or player.inventory_open:
+		hud.notice.text="Alejate de los enemigos para regresar al Refugio."
+		return false
+	if _return_time>0:
+		_return_time=0
+		hud.notice.text="Regreso cancelado."
+		return false
+	_return_time=3.0
+	_return_origin=player.global_position
+	_return_health=player.health.current
+	hud.notice.text="Regreso al Refugio · no te muevas (3 s). El botín del suelo queda atrás."
+	return true
+
+func _tick_field_return(delta:float) -> void:
+	if _return_time<=0: return
+	if not _return_safe() or player.inventory_open or player.global_position.distance_to(_return_origin)>.25 or player.health.current<_return_health:
+		_return_time=0
+		hud.notice.text="Regreso cancelado."
+		return
+	_return_time=maxf(0.,_return_time-delta)
+	if _return_time>0:
+		hud.notice.text="Regreso al Refugio · %.1f s"%_return_time
+		return
+	if _save_allowed and not save_character():
+		hud.notice.text="No se pudo guardar; regreso cancelado."
+		return
+	_transitioning=true
+	_dispose_world()
+	_fresh_run("refuge")
+	_build_refuge()
+	_snap_camera()
+	_transitioning=false
+	hud.notice.text="Regresaste al Refugio."
 
 func _go_refuge() -> bool:
 	if admin_training: return false
@@ -488,6 +640,8 @@ func _build_arena_world() -> void:
 		_spawn(p, false)
 
 func _dispose_world() -> void:
+	waypoint_node=null
+	_return_time=0
 	if is_instance_valid(audiovisual): audiovisual.clear_world()
 	_clear_campaign_context()
 	interior_view = null
@@ -512,7 +666,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -567,7 +721,7 @@ func _toggle_menu(window) -> void:
 
 func _pause_targets() -> Dictionary:
 	return {"inventory":inventory_panel,"skills":skill_panel,"sheet":character_sheet,"atlas":passive_panel,
-		"paragon":paragon_panel,"progression":progression_view,"world":region_panel,"journal":campaign_panel,
+		"paragon":paragon_panel,"progression":progression_view,"world":waypoint_panel if waypoint_panel!=null else region_panel,"journal":campaign_panel,
 		"activities":dungeon_panel,"codex":codex,"workshop":workshop_panel,"cube":cube_panel,
 		"local":local_region_panel}
 
@@ -642,14 +796,17 @@ func _handle_menus() -> bool:
 	if Input.is_action_just_pressed("inventory"):
 		_toggle_menu(inventory_panel)
 		return true
-	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel],["world_map",region_panel],["passive_atlas",passive_panel]]:
+	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel],["world_map",waypoint_panel if waypoint_panel!=null else region_panel],["passive_atlas",passive_panel]]:
 		if entry[1] == null or not Input.is_action_just_pressed(entry[0]): continue
-		if admin_training and entry[1] in [class_panel,dungeon_panel,region_panel]: return true
+		if admin_training and entry[1] in [class_panel,dungeon_panel,region_panel,waypoint_panel]: return true
 		if (region_journey != null or interior_view != null) and entry[1] in [class_panel,dungeon_panel]:
 			hud.notice.text = "Regresá al Refugio para cambiar de personaje o abrir expedición."
 		elif entry[1] == class_panel and dungeon_run != null:
 			checkpoint_status = "Volvé a la arena antes de cambiar de personaje."
 			hud.notice.text = checkpoint_status
+		elif entry[1] == class_panel and _save_allowed and "--legacy-ui" not in OS.get_cmdline_user_args():
+			_toggle_menu(pause_menu)
+			hud.notice.text = "Elegí Volver al menú principal para cambiar de personaje."
 		else:
 			_toggle_menu(entry[1])
 		return true
@@ -746,10 +903,13 @@ func _return_to_arena() -> void:
 	hud.notice.text = _last_activity
 	_transitioning = false
 
-func _start_region(destination: String, seed: int = -1) -> bool:
+func _start_region(destination: String, seed: int = -1, via_waypoint:bool=false) -> bool:
 	if not calibrated or not in_refuge or region_journey != null or dungeon_run != null or _transitioning or not player.health.alive(): return false
-	if player.inventory_open and not region_panel.panel.visible: return false
-	if refuge_view.nearby(player) != "world" or not destination in ["f0","f1","f2","f3","f4"]: return false
+	if player.inventory_open and not region_panel.panel.visible and not (via_waypoint and waypoint_panel.panel.visible): return false
+	if destination not in ["f0","f1","f2","f3","f4"]:return false
+	if via_waypoint:
+		if destination not in waypoint_zones or not _near_waypoint():return false
+	elif refuge_view.nearby(player) != "world":return false
 	var journey = RegionBridge.new()
 	journey.campaign = campaign
 	var world_seed: int = randi() if seed == -1 else seed
@@ -772,6 +932,9 @@ func _start_region(destination: String, seed: int = -1) -> bool:
 	region_journey = journey
 	_fresh_run("region")
 	_enter_region(preparation,view,true)
+	if via_waypoint and is_instance_valid(waypoint_node):
+		player.global_position=waypoint_node.global_position+Vector3(0,.1,0)
+		_snap_camera()
 	_transitioning = false
 	return true
 
@@ -790,6 +953,8 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 	remaining = 0
 	boss_spawned = true
 	add_child(_zone)
+	var stone:=WaypointProjection.project_region(region_layout,view.site_placements)
+	if not stone.is_empty():_build_waypoint(view.position_for(stone.cell))
 	var arrival: Vector3 = view.position_for(preparation.arrival)
 	if first: player.reset_expedition(arrival)
 	else:
@@ -1031,7 +1196,7 @@ func _find_bag_item(id: String) -> Dictionary:
 	return {}
 
 func _open_build_inspector(id: String) -> bool:
-	if build_inspector == null or not inventory_panel.panel.visible or _transitioning or not player.health.alive() or _find_bag_item(id).is_empty(): return false
+	if build_inspector == null or not (inventory_panel.panel.visible or (is_instance_valid(legacy_inventory_panel) and legacy_inventory_panel.panel.visible)) or _transitioning or not player.health.alive() or _find_bag_item(id).is_empty(): return false
 	_inspect_item_id = id
 	_toggle_menu(build_inspector)
 	return build_inspector.panel.visible
@@ -1044,7 +1209,7 @@ func _inspection_snapshot() -> Dictionary:
 	var allocation: Dictionary = paragon.snapshot()
 	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation)
 	var next: Dictionary = workshop.preview_replacement(item.id,inventory.character_class,state,{},allocation)
-	var model := {"characterId":Profile.campaign_id(selected_class),"cls":selected_class,"candidateId":item.id,"slot":item.slot,"targetSlot":item.slot,"twoHand":item.get("twoHand",false),"twoHandVerified":false,
+	var model := {"characterId":Profile.campaign_id(selected_class,character_id),"cls":selected_class,"candidateId":item.id,"slot":item.slot,"targetSlot":item.slot,"twoHand":item.get("twoHand",false),"twoHandVerified":false,
 		"comparison":_compare_item(item.id),"before":old.get("contributions",[]),"after":next.get("contributions",[])}
 	if model != _inspect_last:
 		_inspect_last = model.duplicate(true)
@@ -1063,7 +1228,7 @@ func _inspection_action(intent: Dictionary) -> bool:
 func _progression_snapshot() -> Dictionary:
 	if not calibrated or not workshop.ready(): return {}
 	var state: Dictionary = player.progression.snapshot()
-	var model := {"characterId":Profile.campaign_id(selected_class),"progression":state,"preview":_combat_snapshot()}
+	var model := {"characterId":Profile.campaign_id(selected_class,character_id),"progression":state,"preview":_combat_snapshot()}
 	if model != _progression_last:
 		_progression_last = model.duplicate(true)
 		_progression_revision += 1
@@ -1132,6 +1297,7 @@ func _prompt(text: String, enabled: bool = true) -> Dictionary:
 
 func _interaction_prompt() -> Dictionary:
 	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning: return {}
+	if _near_waypoint():return _prompt("Piedra de tránsito · activar / viajar")
 	if interior_view != null:
 		var npc: String = interior_view.nearby(player)
 		if npc == "town": return _prompt("Regresar al Refugio")
@@ -1182,6 +1348,14 @@ func _interaction_prompt() -> Dictionary:
 func _interact() -> bool:
 	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning:
 		return false
+	if _near_waypoint() and waypoint_panel!=null:
+		if region_journey!=null and not _return_safe():
+			hud.notice.text="Despejá la zona para activar la piedra.";return false
+		if region_journey!=null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and region_journey.zone() not in waypoint_zones:
+			waypoint_zones.append(region_journey.zone())
+			if _save_allowed and not save_character():waypoint_zones.pop_back();return false
+		_toggle_menu(waypoint_panel)
+		return true
 	if interior_view != null:
 		var contact: String = interior_view.nearby(player)
 		if contact == "town": return _leave_interior()
@@ -1225,9 +1399,9 @@ func save_character() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
-	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name)
+	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name,character_id,waypoint_zones)
 	# Revalidate before writing, including all generated originals and histories.
-	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class).is_empty():
+	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class,character_id).is_empty():
 		checkpoint_status = "Estado inválido: no se guardó."
 		return false
 	if not profile_store.save(profile,_profile_slot):
@@ -1241,22 +1415,25 @@ func _has_class_checkpoint(cls: String) -> bool:
 	if not Classes.valid(cls) or not _save_allowed: return false
 	var store = Store.new()
 	store.directory = Classes.profile_directory(_profile_root,cls)
-	return store.has_files()
+	return store.has_files() and not Roster.archived(store.directory)
 
 # Explicit selector action only. Separate one-slot-per-class checkpoint paths;
 # never change the class of the live character or overwrite a different profile.
 func switch_character(cls: String) -> bool:
+	if _save_allowed and "--legacy-ui" not in OS.get_cmdline_user_args(): return false
 	if interior_view != null: return false
 	if not calibrated or dungeon_run != null or region_journey != null or _transitioning or _changing_class or not Classes.valid(cls) or cls == selected_class: return false
 	if _save_allowed and not save_character(): return false
 	_changing_class = true
 	_close_panels()
 	ProjectSettings.set_setting(CLASS_SETTING,cls)
+	ProjectSettings.set_setting("edran/session_character_id","")
 	get_tree().call_deferred("reload_current_scene")
 	return true
 
 func _process(delta: float) -> void:
 	var menu_open := _handle_menus()
+	_tick_field_return(delta)
 	_update_audiovisual(delta)
 	if menu_open:
 		if is_instance_valid(discovery):
@@ -1265,6 +1442,10 @@ func _process(delta: float) -> void:
 		_refresh_hud()
 		return
 	if calibrated:
+		if Input.is_action_just_pressed("combat_mode"):
+			player.attack_mode=(player.attack_mode+1)%3
+			ProjectSettings.set_setting("edran/attack_mode",player.attack_mode)
+			hud.notice.text="Combate: "+["Clásico","Manual móvil","Automático móvil"][player.attack_mode]
 		if Input.is_action_just_pressed("difficulty_down"): next_difficulty = maxi(0,next_difficulty-1)
 		if Input.is_action_just_pressed("difficulty_up"): next_difficulty = mini(3,next_difficulty+1)
 		if Input.is_action_just_pressed("save_character"): save_character()
@@ -1274,7 +1455,8 @@ func _process(delta: float) -> void:
 			get_tree().reload_current_scene()
 			return
 	if calibrated and Input.is_action_just_pressed("refuge"):
-		_go_refuge()
+		if region_journey != null: _begin_field_return()
+		else: _go_refuge()
 		return
 	if Input.is_action_just_pressed("restart"):
 		if interior_view != null:
@@ -1359,13 +1541,14 @@ func _refresh_hud() -> void:
 				best = distance
 				focus = enemy
 	hud.show_target(focus.inspection() if focus != null else {})
-	if region_journey != null and remaining == 0 and player.health.alive():
+	if region_journey != null and remaining == 0 and player.health.alive() and _return_time<=0:
 		hud.notice.text = "Zona despejada · explorá las puertas (E)." if _pending_region_gate.is_empty() else "E otra vez para viajar; botín no recogido."
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
-N personajes · M expediciones · P Paragon\nJ diario · B códice (sesión) · F2 progresión
+N personajes · M expediciones · P Paragon
+F3 combate: %s · H regreso\nJ diario · B códice (sesión) · F2 progresión
 F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
-%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
+%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],["Clásico","Manual móvil","Automático móvil"][player.attack_mode],checkpoint_status])
 	elif not checkpoint_status.is_empty():
 		hud.set_expedition(checkpoint_status)
 	hud.set_interaction(_interaction_prompt())

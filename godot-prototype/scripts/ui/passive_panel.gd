@@ -1,4 +1,6 @@
 extends CanvasLayer
+const NodeDetails=preload("res://scripts/atlas_tooltips/node_details.gd")
+var _node_details=NodeDetails.new()
 const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 const Graph = preload("res://scripts/ui/passive_graph_view.gd")
 var authority
@@ -77,6 +79,8 @@ func _ready() -> void:
 	var graph: Dictionary = authority.graph()
 	for n in graph.nodes: _nodes[n.id] = n
 	_graph_view.configure(graph)
+	_node_details.configure(authority)
+	_graph_view.details_provider=_node_details
 	_graph_view.selected.connect(_select)
 	for region in graph.regions:
 		_region_selector.add_item(str(_nodes[region.nodeIds[0]].discipline),region.id)
@@ -176,6 +180,8 @@ func _refresh() -> void:
 	var path: Array = quote.get("path",[])
 	_graph_view.update_state(state,_target,path)
 	_detail.text = "%s\n%s · %s\nCoste: %d" % [node.label,node.discipline,node.kind,node.cost]
+	var info:Dictionary=_node_details.describe(_target)
+	if not info.is_empty():_detail.text+="\n"+info.effects+"\n"+info.requirement
 	_route.tooltip_text=""
 	if root: _route.text = "Tu raíz gratuita." if node.root == state.cls else "Raíz de otra clase. No se compra."
 	elif owned: _route.text = "Asignado. Se puede reembolsar si no desconecta otras compras."
