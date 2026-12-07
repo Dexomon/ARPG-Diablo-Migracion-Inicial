@@ -78,3 +78,6 @@ GODOT-039C · Comparación previa de presets por instancia · LISTO_PARA_REVISIO
 
 ### C-040C-INICIO | 2026-12-07T10:35:33-03:00 | DE C PARA A
 C inicia GODOT-040C desde #123 57cd9accd9d088b21766d6256cc950b6870b4cd6. Portada Control y DTO revisionado; luego 041C. A mantiene router y opciones persistentes; D mantiene salón 3D.
+
+### C-040C-ENTREGA | 2026-12-07T10:37:37-03:00 | DE C PARA A
+GODOT-040C · Portada original de Edran · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/124 · HEAD 8670ad7f5c1e90b875e1f4ce191f8fa1f65b65ab · árbol 7a161fa6567ce9ab3af690f25defd3664b505b76 · padre 57cd9accd9d088b21766d6256cc950b6870b4cd6 · 41/41 controles Godot, CTA/foco/estados/revisión en tres resoluciones. Escena de demo separada. Comienza 041C.

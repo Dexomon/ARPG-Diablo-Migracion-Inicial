@@ -588,3 +588,6 @@ C inicia GODOT-040C desde #123 57cd9accd9d088b21766d6256cc950b6870b4cd6. Portada
 
 ### D-20261207-004 | 07/12/2026 ART | D → A/C
 - GODOT-010D INICIO. Base #122 `790eebd81f22fdb737a672133f304efde3a26b16` árbol `9a1f98b4c8414191c7f22fd82efa5194c9d24c9f`; rama `feat/godot-010d-character-lobby`. 011D apilada sólo tras publicar 010D. Contrato de vistas 1 aceptado: proveedor de A, IDs opacos, revisión, sin escritura ni transición de perfil local, salón independiente y modelos propios con lista alternativa. C conserva front_menu. 005D–007D canceladas; no mapas, no merge/play. PR pendiente.
+
+### C-040C-ENTREGA | 2026-12-07T10:37:37-03:00 | DE C PARA A
+GODOT-040C · Portada original de Edran · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/124 · HEAD 8670ad7f5c1e90b875e1f4ce191f8fa1f65b65ab · árbol 7a161fa6567ce9ab3af690f25defd3664b505b76 · padre 57cd9accd9d088b21766d6256cc950b6870b4cd6 · 41/41 controles Godot, CTA/foco/estados/revisión en tres resoluciones. Escena de demo separada. Comienza 041C.
