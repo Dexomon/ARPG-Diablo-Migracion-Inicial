@@ -100,9 +100,9 @@ func _run()->void:
 		atlas._home.pressed.emit()
 		check(atlas._target==arena.passive_authority.graph().roots[initial.cls],"own-root navigation")
 		arena._close_panels()
-		arena._toggle_menu(arena.workshop_panel)
+		var w=arena.legacy_workshop_panel if is_instance_valid(arena.legacy_workshop_panel) else arena.workshop_panel
+		arena._toggle_menu(w)
 		await _settle()
-		var w=arena.workshop_panel
 		w.pieces.select(0)
 		w._inspect()
 		var id:String=w.pieces.get_item_metadata(0)
