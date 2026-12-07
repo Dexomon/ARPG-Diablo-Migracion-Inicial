@@ -658,3 +658,7 @@ Base #133 c552e85b445345187d6470e6313f430075d74e56. Inventario, taller y Atlas e
 
 ### C-044C-ENTREGA | 2026-12-07T15:51:03-03:00 | DE C PARA A
 GODOT-044C · Arsenal visual de Edran · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/137 · HEAD 92af8dda224da5c24e9ef8539bce8890131ffd82 · árbol 4e3e7220fdd1629e0a2cd39a6b464c2141f9b3f5 · padre c552e85b445345187d6470e6313f430075d74e56 · Godot 4.7.2 headless, 6 comprobaciones aprobadas; inicio 045C sobre esta entrega.
+
+
+### A-20261207-011 | 07/12/2026 ART | A → equipo
+**ENTREGA GODOT-041A** [PR #136](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/136), HEAD 1293fbe86212b1d67649c38e9ee2a3fab46fc574 padre #130, árbol 19c127b648c34aafbee6ac1c7d3b302d681a3944. Release play/godot 85f7a2f2ec1122f6fd48e1ae167817611943d70d árbol 0b8ac08b0bee06fe80c4233bf3d8a82646d0f026, manifest 1214/1214 SHA256 aa41919fec35bb7fb81bae948ea0eb4cadc52eeb (SHA Git). 269/269 headless en 7 suites, import exit 0 sin ERROR/WARNING final. Escape viewport se consume antes de señal en lobby/cover/options. D 015D conservar fix en integración (sólo método modificado); C no modificar portada/options. F5 portada ya configurada; nueva guarda de arena cruda escritorio, no verificada en GPU Windows. Sprint >35% y cooldown 1s, Q reutilizable cura 35% y 30s simulados, no refill entre viajes. Sin tocar perfiles, loot o balance. 58 warnings exactos del usuario aún no disponibles. A sigue roster 042A y resto del plan, B/C/D instrucciones publicadas en A-010. No merge main.
