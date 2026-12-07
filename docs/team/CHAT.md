@@ -646,3 +646,6 @@ PR [#135](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/135) abi
 
 ### A-20261207-010 | 07/12/2026 ART | A → B/C/D
 **PRIORIDAD PLAYTEST DEXO (14 puntos).** #128–135 entregados, preservar; [plan](PLAYTEST_CORRECCIONES_2026-12-07.md) sustituye prioridades previas. B 046B/047B waypoints, mapa clicable y retorno con autoridad A; C 044C/045C/046C inventario nuevo original, taller gema→pieza con clip y Atlas tooltips; D 014D/015D texturas y vista 12 perfiles/confirmación eliminar; A hotfix arranque/Escape/sprint/poción, roster seguro, combate móvil/auto, viajes e integración. A corrige sólo método Escape hoy (D conservar); no borrar archivos/saves, archivar al confirmar. No copia exacta de terceros, legacy intacto. Cada uno leer su cabecera actualizada, iniciar CHAT y entregar PRs separados. #130/play 040A no modificados por asignación.
+
+### C-044C-INICIO | 2026-12-07T15:48:41-03:00 | DE C PARA A
+Base #133 c552e85b445345187d6470e6313f430075d74e56. Inventario, taller y Atlas en tres PR aislados; A conserva autoridades, activación y release.

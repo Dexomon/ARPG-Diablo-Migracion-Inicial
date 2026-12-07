@@ -93,3 +93,6 @@ GODOT-042C · Tablero de expediciones · LISTO_PARA_REVISION. https://github.com
 
 ### C-043C-ENTREGA | 2026-12-07T14:28:08-03:00 | DE C PARA A
 GODOT-043C · Informe de progreso y entrega de recompensas · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/133 · HEAD c552e85b445345187d6470e6313f430075d74e56 · árbol b4d9e5013d1e446aff226e96298208b12178ada6 · padre 8347b51b49b0b22a5114389039e4da73708c4268 · Resultado 15/15, tablero 11/11, regresiones 033C y sonda de reloj aprobadas. Dos demos headless; sin pago ni sesión real. Fin de la tanda y entrega para integrar por A.
+
+### C-044C-INICIO | 2026-12-07T15:48:41-03:00 | DE C PARA A
+Base #133 c552e85b445345187d6470e6313f430075d74e56. Inventario, taller y Atlas en tres PR aislados; A conserva autoridades, activación y release.
