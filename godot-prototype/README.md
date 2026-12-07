@@ -1,3 +1,6 @@
+# GODOT-036A — Inventario, habilidades y navegación UX
+Actualizá `play/godot` y abrí el mismo proyecto. Esc o botón Menú para acceder a sistemas, I inventario visual, K habilidades y runas compactas. El campo de entrenamiento pasa a Menú principal → Opciones → Administración → Abrir laboratorio de combate (personaje temporal, sin guardado). Los perfiles anteriores se conservan. [Detalle y QA](docs/GODOT-036A.md).
+
 # GODOT-035A — Edran prealfa consolidada
 Fetch/Pull en `play/godot`, abrir `project.godot` y F5. Incluye música contextual, siete ambientes y efectos de combate/botín, Códice B de sesión, 3 élites de campaña con reservas durables, cierre técnico del Acto I y hitos compatibles en el Bosque. Guardados anteriores v4 compatibles; no retroceder a 032A luego de guardar las reservas nuevas. Si el objetivo de élites aparece durante una expedición, explorá una región nueva; si agotaste los candidatos regresá al Refugio y comenzá otra. No se necesita Blender, Node.js ni copiar archivos. [Alcance, pruebas y límites](docs/GODOT-035A.md).
 
