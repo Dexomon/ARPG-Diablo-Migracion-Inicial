@@ -1,0 +1,14 @@
+{
+  "status": "schema-example-only-not-a-valid-layout",
+  "supported": ["town", "f0", "c0"],
+  "version": "edran-expanded-map-2",
+  "tileSizeByZone": {"town": 3, "f0": 9, "c0": 6},
+  "source": {"version": "edran-region-1", "width": 53, "height": 53},
+  "origin": {"x": -238.5, "y": 0.0, "z": -238.5},
+  "baseSpawn": {"id": "spawn/f0/00", "x": 12, "y": 8, "archetype": "normal", "level": 1},
+  "projectedSpawn": {"id": "spawn/f0/00", "x": 66, "y": 8, "archetype": "normal", "level": 1},
+  "memberOffsetMeters": {"offsetX": 2.43, "offsetZ": 2.43},
+  "projectedCenterMeters": {"x": 360.0, "y": 0.0, "z": -162.0},
+  "returnGateExample": {"gateId": "gate/f0/town", "toZone": "town", "x": 26, "y": 51},
+  "note": "IDs and coordinate convention illustrative. Regenerate canonical data in 041B; never use this as battle authority."
+}
