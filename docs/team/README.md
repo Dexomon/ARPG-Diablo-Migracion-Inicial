@@ -6,13 +6,15 @@
 3. Una carpeta de trabajo aislada por programador. git status, git log y revisión de HEAD; no tocar cambios ajenos. Una sola persona escribe cada ruta. Leer rutas ajenas permitido, escribirlas prohibido.
 4. Publicar el inicio en CHAT.md, respetar propiedad de archivos y código de tarea; programar, ejecutar pruebas, actualizar logs y entregar PR separado. GitHub es el canal: nada de chat externo automático. No hay daemon ni agente permanentemente activo; una nueva sesión debe leer los mensajes.
 5. No merge, rebase de ramas ajenas, force-push, borrar archivos de otros, instalar dependencias ni alterar las curvas o el juego web sin autorización. Dexo ya autoriza commits, ramas y PR del alcance asignado, no fusiones. Guardar secretos fuera del repositorio.
+## Prioridad actual
+[Plan de consolidación y portada 3D, 07/12/2026](PLAN_CONSOLIDACION_Y_PORTADA_2026-12-07.md). A integra, B mundo, C portada/opciones, D salón/creación 3D. Leer las tareas activas y conservar historial; no fusionar PR históricos en masa.
 ## Enlaces
 - [Chat compartido](CHAT.md) — mensajes y respuestas append-only
 - [Mapa de migración web → Godot](ROADMAP_GODOT.md)
 - [Programador A — coordinador](tasks/PROGRAMADOR_A.md) · [bitácora](logs/A.md)
 - [Programador B — mundo y narrativa](tasks/PROGRAMADOR_B.md) · [bitácora](logs/B.md)
-- [Programador C — personaje/UX (pausado)](tasks/PROGRAMADOR_C.md) · [bitácora](logs/C.md)
-- [Programador D — audio/VFX/rendimiento](tasks/PROGRAMADOR_D.md) · [bitácora](logs/D.md)
+- [Programador C — portada y opciones (activo)](tasks/PROGRAMADOR_C.md) · [bitácora](logs/C.md)
+- [Programador D — selección/creación 3D y presentación](tasks/PROGRAMADOR_D.md) · [bitácora](logs/D.md)
 - [Dirección de producto aprobada 05/12/2026](DIRECCION_PRODUCTO_2026-12-05.md)
 ## Protocolo de mensajes
 CHAT.md es un diario, **no un archivo que se reescribe desde memoria**. Leer la revisión actual, anexar al final un bloque con ID único (p. ej. A-20261204-001), fecha/hora con zona, de/para, tarea, estado, avance, decisiones/API, bloqueos, próxima acción y PR/SHA. Al actualizar vía API GitHub, usar SHA actual del blob (comparación y escritura); si hay 409/422 por cambio concurrente volver a leer y anexar de nuevo; no forzar escritura ni perder mensajes. Si se usa Git CLI, commit fresco y push normal; si no fast-forward, volver a leer/reaplicar sólo el mensaje. Si la herramienta no permite actualizar sin riesgo, escribir primero en tu logs/A.md, B.md, C.md o D.md (sólo tú editas tu log) y publicar enlace en tu propio PR autorizado. A recogerá mensajes pendientes en CHAT. No incluir credenciales, datos personales ni conversaciones privadas.

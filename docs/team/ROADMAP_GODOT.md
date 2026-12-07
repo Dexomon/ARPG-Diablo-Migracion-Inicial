@@ -1,3 +1,7 @@
+# Actualización operativa · 07/12/2026
+Ver [consolidación y portada 3D](PLAN_CONSOLIDACION_Y_PORTADA_2026-12-07.md): estado actualizado al juego 039A, A integración escalonada, B mundo/actividades, C portada/opciones, D selección y creación 3D; mapa piloto #117 pendiente físico, C/D nuevas entregas pendientes de conexión. El inventario histórico inferior no es estado actual.
+
+---
 # Actualización de prioridad · 05/12/2026
 Ver [dirección de producto aprobada](DIRECCION_PRODUCTO_2026-12-05.md) para alcance y puertas P0–P3. Este inventario anterior conserva historia y no sustituye los estados recientes en CHAT y tasks. A #92 publicado, B #101 y C #99 listos para revisión, C pausado, D 001D–004D autorizado. P0 primer slice Acto I, combate fluido con profundidad táctica selectiva, persistencia, loot/Atlas, audio. Contratos/fisuras/desafíos siguen en el plan junto a expediciones/cacerías/jefes y mazmorras; ampliar después de validar núcleo.
 ---

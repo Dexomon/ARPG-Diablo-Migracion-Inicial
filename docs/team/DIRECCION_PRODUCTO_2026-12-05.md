@@ -1,3 +1,7 @@
+# Adenda operativa 07/12/2026
+Dexo prioriza integrar entregas y nueva portada + selección/creación 3D; ver [plan vigente](PLAN_CONSOLIDACION_Y_PORTADA_2026-12-07.md). A integra y publica, B continúa mundo, C activo en portada/opciones, D salón 3D (mapas detenidos para D). Se preservan las decisiones de gameplay P0–P3 y la identidad original descritas abajo.
+
+---
 # Edran — Dirección de producto aprobada por Dexo · 05/12/2026
 Este documento complementa GAME_DESIGN, UI_V2, MASTER_ROADMAP, MASTER_BACKLOG, MECANICAS_FUTURAS y ROADMAP_GODOT; prevalece para priorización y alcance de nuevas tareas. No afirma que las propuestas estén implementadas. A valida e integra; B/D entregan módulos separados; C en pausa por cuota. Mantener arte, personajes, interfaz, música, textos y mecánicas de identidad propios: referentes del género, no reproducción de ningún juego existente.
 
