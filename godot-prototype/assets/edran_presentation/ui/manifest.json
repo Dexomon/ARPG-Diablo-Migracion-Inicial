@@ -1,0 +1,80 @@
+{
+  "schema": "edran-ui-sfx-1",
+  "origin": "Original Edran D synthesized UI audio, no external samples or music",
+  "generator": "tools/ui_feedback_view/generate.py",
+  "seed": 241207,
+  "cues": {
+    "open": {
+      "file": "open.wav",
+      "durationMs": 200,
+      "channels": 1,
+      "rateHz": 22050,
+      "bits": 16,
+      "peakDbFS": -9.37,
+      "sha256": "b085aba19bbd0783f82864e88203200d8f71f800e9073e405f71281277307217"
+    },
+    "close": {
+      "file": "close.wav",
+      "durationMs": 170,
+      "channels": 1,
+      "rateHz": 22050,
+      "bits": 16,
+      "peakDbFS": -9.37,
+      "sha256": "617147b02a8f469345a0370e230ab4823d1b84baaea50d9303e066082282fe6c"
+    },
+    "section": {
+      "file": "section.wav",
+      "durationMs": 85,
+      "channels": 1,
+      "rateHz": 22050,
+      "bits": 16,
+      "peakDbFS": -9.37,
+      "sha256": "6272f73e80092620cde2a1d5b58a67616bba9cb8763fe8c0f3699f7f0fa665b0"
+    },
+    "equip": {
+      "file": "equip.wav",
+      "durationMs": 230,
+      "channels": 1,
+      "rateHz": 22050,
+      "bits": 16,
+      "peakDbFS": -9.37,
+      "sha256": "d6e813df85f0bc9441263850ba591797a47d70676fc4340ea9f73785e89fca75"
+    },
+    "confirm": {
+      "file": "confirm.wav",
+      "durationMs": 210,
+      "channels": 1,
+      "rateHz": 22050,
+      "bits": 16,
+      "peakDbFS": -9.37,
+      "sha256": "4ec467dea49d2e1832fc3085fc2590c61b3b1d4b3c1e688e209ac5adf20885b6"
+    },
+    "deny": {
+      "file": "deny.wav",
+      "durationMs": 210,
+      "channels": 1,
+      "rateHz": 22050,
+      "bits": 16,
+      "peakDbFS": -9.37,
+      "sha256": "46371e3f1252baf422301721aca3ff0548624141f1e05964428ebf4cdf2c1409"
+    },
+    "proximity": {
+      "file": "proximity.wav",
+      "durationMs": 180,
+      "channels": 1,
+      "rateHz": 22050,
+      "bits": 16,
+      "peakDbFS": -9.37,
+      "sha256": "0f36deaaf8e8e976bba6909bb765bff93fa24721656fd12da7a4133f1b6c97cf"
+    },
+    "objective": {
+      "file": "objective.wav",
+      "durationMs": 380,
+      "channels": 1,
+      "rateHz": 22050,
+      "bits": 16,
+      "peakDbFS": -9.37,
+      "sha256": "546b7a7d7c3c59ec085a91810a75a2500f27f207d4195e5862addbcf2088c79c"
+    }
+  }
+}

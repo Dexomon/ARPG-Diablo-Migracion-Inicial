@@ -3,9 +3,12 @@ extends Node3D
 ## XP, loot or objective progress. The master bus is owned by menu_settings.
 const Audio = preload("res://scripts/audio_feedback/combat_audio.gd")
 const Ambient = preload("res://scripts/ambient_audio/ambient_director.gd")
+const UiFeedback = preload("res://scripts/ui_feedback_view/ui_feedback.gd")
 const Effects = preload("res://scripts/combat_feedback_view/feedback_view.gd")
 const VFX := ["melee","area","dash","guard","heal","impact","critical","death"]
 var sfx = Audio.new()
+var ui = UiFeedback.new()
+var _ui_sequence:=0
 var ambient = Ambient.new()
 var effects = Effects.new()
 var _elapsed := 0.0
@@ -23,6 +26,10 @@ func _ready() -> void:
 	sfx.simulate_playback = DisplayServer.get_name() == "headless"
 	ambient.simulate_playback = sfx.simulate_playback
 	add_child(sfx)
+	sfx.configure({"maxVoices":13})
+	ui.simulate_playback=sfx.simulate_playback
+	add_child(ui)
+	ui.bind_combat_audio(sfx)
 	add_child(ambient)
 	add_child(effects)
 
@@ -46,9 +53,14 @@ func tick(delta: float, paused: bool, zone: String, biome: String, player, world
 	var context := {"zoneId":zone,"biome":biome,"mode":_mode,"paused":paused}
 	if context != _context and ambient.set_context(context.merged({"nowMs":_clock})):
 		_context = context
+	ui.advance(Time.get_ticks_msec())
 	sfx.advance(_clock)
 	ambient.advance(_clock)
 	effects.advance(_clock)
+
+func menu_event(kind:String)->void:
+	_ui_sequence+=1
+	ui.consume({"id":"game-ui:%d"%_ui_sequence,"kind":kind,"nowMs":Time.get_ticks_msec()})
 
 func emit_event(kind: String, position: Vector3, direction: Vector3 = Vector3.BACK) -> void:
 	if _paused or get_tree().paused: return
