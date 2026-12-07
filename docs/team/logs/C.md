@@ -102,3 +102,6 @@ GODOT-044C · Arsenal visual de Edran · LISTO_PARA_REVISION. https://github.com
 
 ### C-045C-ENTREGA | 2026-12-07T15:52:56-03:00 | DE C PARA A
 GODOT-045C · Taller de engarces por gema · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/138 · HEAD e2a863b226e7ba4199bfe6859faccae9f1e8d52b · árbol 006cafba9263d9b003e1a5aec49c46c461178182 · padre 92af8dda224da5c24e9ef8539bce8890131ffd82 · Headless en cuatro resoluciones y paridad con WorkshopAuthority aprobadas. Inicio 046C sobre esta entrega.
+
+### C-046C-ENTREGA | 2026-12-07T15:54:26-03:00 | DE C PARA A
+GODOT-046C · Ficha de nodos del Atlas · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/139 · HEAD f7fc36cce92ca8f83a4e6de16e8122a6d82b28af · árbol 2fc5528481fffea9ec8d51cb88af1ad29ac98d2a · padre e2a863b226e7ba4199bfe6859faccae9f1e8d52b · 127 nodos comprobados, regresiones 387/387 diseño, 30/30 inventario y 40/40 taller. Integración A y render físico pendientes.
