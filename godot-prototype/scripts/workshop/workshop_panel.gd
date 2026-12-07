@@ -13,6 +13,10 @@ var affix_index: OptionButton
 var enchant_stat: OptionButton
 var craft_slot: OptionButton
 var wallet: Label
+var _wallet_icons:Dictionary={}
+var _wallet_values:Dictionary={}
+var _catalyst_icons:Dictionary={}
+var _catalyst_values:Dictionary={}
 var details: Label
 var message: Label
 var confirm: Button
@@ -25,7 +29,24 @@ func _ready() -> void:
 	layer = 6
 	panel = Style.panel(self)
 	var stack := Style.stack(panel, "Taller de Edran", "T · cerrar", "Elegí una pieza, una operación y revisá el coste.")
-	wallet = Style.pin(stack, "", Style.ACCENT, 17)
+	wallet = Style.pin(stack, "", Style.ACCENT, 14)
+	var resources:=HBoxContainer.new()
+	stack.get_parent().get_parent().add_child(resources)
+	stack.get_parent().get_parent().move_child(resources,wallet.get_index()+1)
+	for key in ["gold","dust","metal","essence","shards"]:
+		var cell:=HBoxContainer.new()
+		cell.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		resources.add_child(cell)
+		var pic:=TextureRect.new()
+		pic.texture=_symbols.resource_icon(key)
+		pic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size=Vector2(26,26)
+		cell.add_child(pic)
+		_wallet_icons[key]=pic
+		var amount:=Style.label(cell,"",Style.INK,14)
+		amount.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		_wallet_values[key]=amount
 	var columns := HBoxContainer.new()
 	stack.add_child(columns)
 	var equipment := Style.section(columns, "Tus piezas")
@@ -39,6 +60,21 @@ func _ready() -> void:
 	work.add_child(_tabs)
 	var gem_page := Style.tab(_tabs, "Gemas")
 	Style.label(gem_page, "Engaste y combinación", Style.ACCENT)
+	var catalysts:=HBoxContainer.new()
+	gem_page.add_child(catalysts)
+	for key in ["weapon","armor","jewelry","universal"]:
+		var cell:=HBoxContainer.new()
+		cell.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		catalysts.add_child(cell)
+		var pic:=TextureRect.new()
+		pic.texture=_symbols.resource_icon(key)
+		pic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size=Vector2(24,24)
+		cell.add_child(pic)
+		_catalyst_icons[key]=pic
+		var amount:=Style.label(cell,"",Style.INK,13)
+		_catalyst_values[key]=amount
 	gems = Style.list(gem_page, 2, 135, 173)
 	gems.select_mode = ItemList.SELECT_MULTI
 	gems.multi_selected.connect(func(_i, _selected): _cancel())
@@ -99,6 +135,7 @@ func _index(parent: Control, caption: String) -> OptionButton:
 	option.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	option.custom_minimum_size.y=44
 	option.clip_text=true
+	option.add_theme_constant_override("icon_max_width",26)
 	parent.add_child(option)
 	return option
 
@@ -132,22 +169,38 @@ func refresh() -> void:
 	var equipped: Array = inventory.equipment().values().map(func(item): return item.id)
 	var w: Dictionary = state.shop.wallet
 	var stock: Dictionary = state.economy.stock
-	wallet.text = "Oro taller: %d · Polvo: %d · Metal: %d · Esencia: %d · Fragmentos: %d" % [
-		w.gold, w.dust, stock.metal, stock.essence, stock.shards]
+	wallet.text = "Materiales del taller"
+	var currency_names:Dictionary={"gold":"Oro","dust":"Polvo","metal":"Metal","essence":"Esencia","shards":"Fragmentos"}
+	for key in _wallet_values:
+		var value:int=w[key] if key in ["gold","dust"] else stock[key]
+		_wallet_values[key].text=str(value)
+		_wallet_values[key].tooltip_text="%s: %d"%[currency_names[key],value]
+		_wallet_values[key].mouse_filter=Control.MOUSE_FILTER_PASS
+		_wallet_icons[key].tooltip_text=currency_names[key]
+	var catalyst_names:Dictionary={"weapon":"Catalizador de arma","armor":"Catalizador de armadura","jewelry":"Catalizador de joyería","universal":"Catalizador universal"}
+	for key in _catalyst_values:
+		var value:int=w.get(key,0)
+		_catalyst_values[key].text=str(value)
+		_catalyst_values[key].tooltip_text="%s: %d"%[catalyst_names[key],value]
+		_catalyst_values[key].mouse_filter=Control.MOUSE_FILTER_PASS
+		_catalyst_icons[key].tooltip_text=catalyst_names[key]
 	pieces.clear()
 	for item in state.shop.items:
 		var original: Dictionary = item.original
-		var caption: String = inventory.label_for(original)
+		var identity:Dictionary=authority.identity(original)
+		var caption: String = _symbols.item_title(original,identity,inventory.label_for(original))
+		if identity.get("unique") is Dictionary: caption+=" · "+inventory.label_for(original)
 		var parts := caption.split(" · ")
 		var short := parts[0] + (" · " + parts[1] if parts.size() > 1 else "")
-		var i := pieces.add_item(("✓ " if original.id in equipped else "") + short,_symbols.icon(original.slot,original.get("baseId","")))
-		pieces.fixed_icon_size=Vector2i(30,30)
+		var i := pieces.add_item(("✓ " if original.id in equipped else "") + short,_symbols.item_icon(original,identity))
+		pieces.fixed_icon_size=Vector2i(34,34)
 		Style.decorate(pieces, i, caption + (" · equipado" if original.id in equipped else ""))
 		pieces.set_item_metadata(i, original.id)
 		if original.id == selected: pieces.select(i)
 	gems.clear()
 	for gem in state.shop.loose:
-		var i := gems.add_item("%s · R%d" % [gem.type,gem.rank])
+		gems.fixed_icon_size=Vector2i(30,30)
+		var i := gems.add_item("%s · R%d" % [gem.type.capitalize(),gem.rank],_symbols.gem_icon(gem))
 		Style.decorate(gems, i, "%s · rango %d · %s" % [gem.type,gem.rank,gem.id])
 		gems.set_item_metadata(i, gem.id)
 		if gem.id in selected_gems: gems.select(i, false)
@@ -170,6 +223,7 @@ func _inspect() -> void:
 		for i in item.sockets.size():
 			var g:Variant=item.sockets[i]
 			socket_index.add_item("%d · %s"%[i+1,"Vacío" if g==null else "%s R%d"%[g.type.capitalize(),g.rank]],i)
+			if g!=null: socket_index.set_item_icon(i,_symbols.gem_icon(g))
 		socket_index.disabled=item.sockets.is_empty()
 		if not socket_index.disabled: socket_index.select(0)
 		for i in current.piece.affixes.size():
