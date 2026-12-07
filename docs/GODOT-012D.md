@@ -1,0 +1,14 @@
+# GODOT-012D · Forja visual original
+Base #127 077a1b29c5ce43ff2f1960711b81232b9192c2bb, #123 referencia de arte, 040A 118acc7e3297dbc3b3445912e39a725c868490f5 referencia de Loot ensamblado. 11 bases reales: mandoble, martillo, hacha, maza, daga, garras, nudillos, arco, baculo, guadana, varita. Catálogo JS del padre y loot/catalog.gd real de 040A coinciden; sin offhand. Modelos de fantasía originales, no funcionales fuera del juego, geometría facetada con relieves, empuñaduras, siluetas y materiales diferenciados, cristal/metal/bronce/cuero/madera; paleta y ornamentos coherentes con cada SVG 039A (14 SVG pertinentes verificados por manifest, usados sólo como referencia de lectura). 11 GLB + 11 PNG de la geometría real, manifest, generador Python stdlib sin dependencias y galería Godot.
+## Auditoría de rig
+Todos los siete GLTF de colección #127: skin=0, jerarquía rig-<clase>, unidad fuente 1/16, +X forward, handR/L y weapon-* rígidos: Guerrero mandoble R, Cazador arco L, Arcanista baculo R, Paladín maza R, Asesino garras R/L, Nigromante guadana R, Monje nudillos R/L. Los pivotes de arma incorporada son animados por ancestros; no son sockets de interoperabilidad. Original no editado. Guerrero v3 web meta declara socket_hand_L/R, head/chest/back/waist/shoulders, 37 deform bones, no se importó GLB v3 en QA D; no confirmar fit. 013D puede usar los pivotes exactos en copia visual, fallback si no compatible, no montar en player ni añadir huesos falsos.
+## Evidencia
+Godot 4.7.2 Linux headless, copia aislada con recursos #127 y loot/catalog.gd 040A exacto (blob 7f15a29715a6653158b2226aad18892f1d943f48), project.godot mínimo local.
+```sh
+python tools/equipment_presentation/generate_models.py --group weapons
+python tools/equipment_presentation/verify_models.py weapons
+godot --headless --editor --import --quit
+godot --headless -s tests/equipment_presentation/test_weapons.gd
+godot --headless --resolution 960x540 --quit-after 20 res://scenes/qa/equipment_presentation_weapons.tscn
+```
+331/331 Godot (incluye 12 comprobaciones del Loot real, si ausente el test indica nota), 121/121 Python reproducibilidad GLB/PNG, 14,382 triángulos total, 280–1738 por modelo, hasta 7 materiales/mesh; bounds/pivot exactos, todas clases, cap 6, galería tres tamaños y teardown. Fallback 7/7 en copia descartable sin arco.glb ni imports viejos, reimport + test_missing_weapon.gd. Tres demos headless exit 0. CPU puntual importado instantiate + inspección 0.427–2.640 ms, ~26.66 MB memoria estática de proceso al finalizar; no FPS ni VRAM, no audio. Láminas PNG 240x240 de triángulos (software z-buffer/ortográfica), revisadas offline. No display/GPU compatible, no screenshot Godot ni aceptación Windows/visual física. A conserva autoridad y conexión; 013D armaduras, vista con clase. No merge/play.
