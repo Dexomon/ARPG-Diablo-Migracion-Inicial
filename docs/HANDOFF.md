@@ -1,3 +1,6 @@
+## GODOT-040A — portada y salón 3D jugables
+Entrega A desde #123 + 112 blobs exactos de C (#119/#120, #124/#125) y D (#121/#122, #126/#127); portada, creación real con nombre/dificultad, guardado v4 sin sobrescritura, audio UI y opciones activos. 4505/4505 headless, 27 suites. Un perfil por clase, múltiples pendientes; módulos de organización disponibles, no conectados, mapas B v2 pendientes. [Alcance](../godot-prototype/docs/GODOT-040A.md). Tareas activas B 043B–045B, C 042C/043C, D 012D/013D; A 041A–044A.
+
 ## GODOT-039A — ilustraciones de inventario
 160 imágenes SVG originales, 17 bases, 40 variantes únicas, 60 piezas set, 12 gemas, 10 recursos, 21 poderes. UI I/T/C, HUD y botín 3D billboard conectados sin cambiar autoridad; 2524/2524 QA, 22 suites. [Galería e informe](../godot-prototype/docs/GODOT-039A.md). C usa `item_symbols.gd` y `WorkshopAuthority.identity` en alijo futuro. Mapas y tareas B/C/D sin cambios.
 

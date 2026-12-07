@@ -1,0 +1,231 @@
+extends Control
+## Owns actual navigation, settings and creation. Views never write files.
+const Cover=preload("res://scenes/front_menu/cover.tscn")
+const Options=preload("res://scenes/front_menu/options.tscn")
+const Lobby=preload("res://scenes/character_lobby/character_lobby.tscn")
+const Classes=preload("res://scripts/character/class_catalog.gd")
+const Presentation=preload("res://scripts/class_presentation/catalog.gd")
+const Summary=preload("res://scripts/ui/profile_summary.gd")
+const Settings=preload("res://scripts/ui/menu_settings.gd")
+const Profile=preload("res://scripts/character/character_profile.gd")
+const Factory=preload("res://scripts/character/profile_factory.gd")
+const Feedback=preload("res://scripts/ui_feedback_view/ui_feedback.gd")
+const DIFFICULTIES=["Normal","Difícil","Experto","Maestro"]
+const CLASS_SETTING="edran/session_class"
+const PLAY_SCENE="res://scenes/refuge_start.tscn"
+const ADMIN_SCENE="res://scenes/admin_training.tscn"
+var profile_root:String
+var settings_path:String=Settings.PATH
+var revision:int=0
+var page:String="cover"
+var selected:String=""
+var settings:Dictionary={}
+var summaries:Dictionary={}
+var view:Control
+var feedback
+var _music:AudioStreamPlayer
+var _sequence:int=0
+var _busy:bool=false
+var _launching:bool=false
+var _saving:bool=false
+var _core:bool=false
+
+func _ready()->void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var args=OS.get_cmdline_user_args()
+	_saving="--no-save" not in args
+	_core=ProjectSettings.get_setting("edran/calibrated_combat",false) or "--calibrated" in args
+	settings=Settings.read(settings_path)
+	Settings.apply(settings)
+	feedback=Feedback.new()
+	feedback.simulate_playback=DisplayServer.get_name()=="headless"
+	add_child(feedback)
+	_music=AudioStreamPlayer.new()
+	var stream=load("res://assets/edran_audio/music/exploration.ogg")
+	if stream is AudioStreamOggVorbis:
+		_music.stream=stream.duplicate()
+		_music.stream.loop=true
+		_music.volume_db=-19.0
+	add_child(_music)
+	if _music.stream!=null and DisplayServer.get_name()!="headless": _music.play()
+	_scan()
+	_show("cover")
+
+func _process(_delta:float)->void:
+	if is_instance_valid(feedback): feedback.advance(Time.get_ticks_msec())
+
+func _sound(kind:String)->void:
+	_sequence+=1
+	feedback.consume({"id":"title:%d:%d"%[get_instance_id(),_sequence],"kind":kind,"nowMs":Time.get_ticks_msec()})
+
+func _scan()->void:
+	summaries=Summary.inspect(profile_root,_saving,_core)
+	if selected.is_empty() or summaries.get(selected,{}).get("status")!="saved":
+		selected=""
+		var remembered:Variant=ProjectSettings.get_setting(CLASS_SETTING,"")
+		if Classes.valid(remembered) and summaries[remembered].status=="saved" and ProjectSettings.get_setting("edran/last_title_session",false):
+			selected=remembered
+		else:
+			var newest:int=-1
+			for cls in Classes.IDS:
+				var row:Dictionary=summaries[cls]
+				if row.status=="saved" and int(row.get("modified",0))>newest:
+					selected=cls
+					newest=int(row.get("modified",0))
+
+func _rows()->Array:
+	var rows:Array=[]
+	for cls in Classes.IDS:
+		var row:Dictionary=summaries[cls]
+		if row.status not in ["saved","blocked"]: continue
+		rows.append({"id":cls,"classId":cls,"name":row.get("name",Classes.definition(cls).name),"level":int(row.level) if row.status=="saved" else 0,"paragon":int(row.paragon) if row.status=="saved" else 0,"difficultyLabel":DIFFICULTIES[row.difficulty] if row.status=="saved" else "Guardado bloqueado","status":row.status,"appearance":{}})
+	return rows
+
+func _creatable()->Array:
+	var result:Array=[]
+	for cls in Classes.IDS:
+		if summaries[cls].status in ["new","disposable"]: result.append(cls)
+	return result
+
+func _classes()->Array:
+	var rows:Array=[]
+	for cls in Classes.IDS:
+		var p=Presentation.describe(cls)
+		p.description=Classes.definition(cls).description
+		rows.append(p)
+	return rows
+
+func _model(message:String="")->Dictionary:
+	if page in ["select","create"]:
+		if message.is_empty() and not _saving: message="Modo temporal: no se guardará el personaje."
+		var rows:=_rows()
+		var creatable:=_creatable()
+		return {"revision":revision,"mode":page,"characters":rows,"selectedId":selected if rows.any(func(r):return r.id==selected) else "","classes":_classes(),"status":"ready" if not rows.is_empty() else "empty","message":message,"capabilities":{"canCreate":not creatable.is_empty(),"creatableClassIds":creatable,"canEnter":rows.any(func(r):return r.status=="saved"),"multiplePerClass":false,"difficultyIndices":[0,1,2,3],"preview3d":DisplayServer.get_name()!="headless","reducedMotion":false}}
+	var last:Dictionary={}
+	for row in _rows():
+		if row.id==selected and row.status=="saved":
+			last={"id":row.id,"name":row.name,"classId":row.classId,"level":row.level,"difficultyLabel":row.difficultyLabel}
+	var status:String="ready" if not last.is_empty() else ("blocked" if _rows().any(func(r):return r.status=="blocked") else "empty")
+	var m={"revision":revision,"canContinue":not last.is_empty(),"lastCharacter":last,"options":{"master":settings.volume,"fullscreen":settings.fullscreen},"capabilities":{"master":true,"fullscreen":true,"admin":true},"status":status}
+	if page!="cover":
+		m.page=page
+		m.status="error" if not message.is_empty() else "ready"
+		m.errorMessage=message
+	return m
+
+func _show(next:String,message:String="")->void:
+	revision+=1
+	var same:bool=is_instance_valid(view) and ((page in ["select","create"] and next in ["select","create"]) or (page in ["options","help","credits"] and next in ["options","help","credits"]) or page==next)
+	page=next
+	if same:
+		view.refresh(_model(message))
+		return
+	if is_instance_valid(view):
+		view.hide()
+		remove_child(view)
+		view.queue_free()
+	var scene:PackedScene=Cover if page=="cover" else (Lobby if page in ["select","create"] else Options)
+	view=scene.instantiate()
+	view.action_requested.connect(_request)
+	if page in ["select","create"]: view.bind_feedback(feedback)
+	if not view.configure(_model(message)):
+		push_error("Title view refused authority model")
+	add_child(view)
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if page=="cover": view.restore_focus()
+
+func _launch(cls:String,admin:bool=false)->bool:
+	if _launching or not Classes.valid(cls): return false
+	_launching=true
+	ProjectSettings.set_setting(CLASS_SETTING,cls)
+	if not admin: ProjectSettings.set_setting("edran/last_title_session",true)
+	if get_tree().change_scene_to_file(ADMIN_SCENE if admin else PLAY_SCENE)!=OK:
+		_launching=false
+		ProjectSettings.set_setting("edran/temporary_character",{})
+		_show(page,"No se pudo iniciar la escena.")
+		_sound("deny")
+		return false
+	return true
+
+func _request(req:Dictionary)->void:
+	if _busy or _launching or not req.get("revision") is int or req.revision!=revision or not req.get("kind") is String: return
+	_busy=true
+	_handle(req)
+	_busy=false
+
+func _handle(req:Dictionary)->void:
+	var kind:String=req.kind
+	if page=="cover":
+		match kind:
+			"continue":
+				var target:=selected
+				_scan()
+				if target==selected and summaries.get(target,{}).get("status")=="saved": _launch(target)
+				else: _show("cover")
+			"characters": _scan(); _sound("open"); _show("select")
+			"options","help","credits": _sound("open"); _show(kind)
+			"quit": get_tree().quit()
+		return
+	if page in ["options","help","credits"]:
+		if kind=="back": _sound("close"); _show("cover")
+		elif page=="options" and kind=="admin": _launch(selected if Classes.valid(selected) else Classes.DEFAULT,true)
+		elif page=="options" and kind=="apply_options":
+			var v:Variant=req.get("values")
+			if v is Dictionary and v.size()==2 and v.get("master") is int and v.master>=0 and v.master<=100 and v.get("fullscreen") is bool:
+				var next={"volume":v.master,"fullscreen":v.fullscreen}
+				if Settings.write(next,settings_path):
+					settings=next
+					Settings.apply(settings)
+					_sound("confirm")
+					_show(page)
+					return
+			_sound("deny")
+			_show(page,"No se pudieron guardar las opciones.")
+		return
+	if page=="select":
+		match kind:
+			"back": _sound("close"); _scan(); _show("cover")
+			"select_character":
+				var id:Variant=req.get("characterId")
+				if Classes.valid(id) and summaries[id].status in ["saved","blocked"]:
+					selected=id
+					_show(page)
+				else: _show(page,"El personaje ya no está disponible.")
+			"enter_character":
+				var id:Variant=req.get("characterId")
+				_scan()
+				if Classes.valid(id) and id==selected and summaries[id].status=="saved": _launch(id)
+				else: _sound("deny"); _show(page,"No se pudo validar el personaje.")
+			"open_create":
+				_scan()
+				if not _creatable().is_empty(): _sound("open"); _show("create")
+				else: _show(page,"No hay clases disponibles para crear.")
+		return
+	if page=="create":
+		if kind=="back": _sound("close"); _scan(); _show("select"); return
+		if kind!="create_character": return
+		_scan()
+		var cls:Variant=req.get("classId")
+		var character_name:Variant=req.get("name")
+		var difficulty:Variant=req.get("difficultyIndex")
+		if not Classes.valid(cls) or cls not in _creatable() or not Profile.valid_display_name(character_name) or not difficulty is int or difficulty not in [0,1,2,3] or req.get("appearance")!={}:
+			_sound("deny"); _show(page,"Clase, nombre, dificultad o apariencia no válidos."); return
+		if _rows().any(func(r):return r.name.to_lower()==character_name.to_lower()):
+			_sound("deny"); _show(page,"Ya existe un personaje con ese nombre."); return
+		if not _saving:
+			ProjectSettings.set_setting("edran/temporary_character",{"classId":cls,"name":character_name,"difficulty":difficulty})
+			_launch(cls)
+			return
+		if not Factory.create(profile_root,cls,character_name,difficulty):
+			_scan(); _sound("deny"); _show(page,"No se pudo crear el perfil; no se sobrescribió ningún guardado."); return
+		_scan()
+		if summaries[cls].status!="saved":
+			_sound("deny"); _show(page,"No se pudo verificar el nuevo perfil."); return
+		selected=cls
+		_sound("confirm")
+		_show("select")
+
+func _exit_tree()->void:
+	if is_instance_valid(_music):
+		_music.stop()
+		_music.stream=null

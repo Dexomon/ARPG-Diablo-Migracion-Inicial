@@ -1,3 +1,6 @@
+# GODOT-040A — Portada, salón 3D y creación jugables
+Actualizá play/godot: F5 abre la nueva portada, Personajes lleva al salón 3D y Crear permite nombre, clase y dificultad; Continuar carga el perfil real. Música y sonidos UI conectados. Se conservan guardados v1–v4 (un personaje por clase por ahora, no sobrescribe). Favoritos/presets incluidos como módulos aún no conectados. [Alcance y pruebas](docs/GODOT-040A.md).
+
 # GODOT-039A — Ilustraciones originales de objetos
 160 imágenes de equipo, únicos, conjuntos, gemas, materiales y poderes. I: pieza ilustrada y vista ampliada; T/C: imágenes y saldos; Q: poción; botín en el suelo con su ilustración. Perfiles y estadísticas intactos. [Ver galería](docs/images/GODOT-039A-item-art.jpg) · [QA y alcance](docs/GODOT-039A.md). Actualizá `play/godot` y abrí Godot.
 

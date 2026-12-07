@@ -16,7 +16,7 @@ const Skills = preload("res://scripts/integration/skill_authority.gd")
 const CORE_BASE := "loot-2.0-007D.1/gems-2.0-007E.1/economy-2.0-007F.1"
 const CORE := CORE_BASE + "/resonance-2.0-007G3.1"
 
-static func capture(progression, inventory, workshop, difficulty: int, paragon, passive = null, skills = null, campaign = null) -> Dictionary:
+static func capture(progression, inventory, workshop, difficulty: int, paragon, passive = null, skills = null, campaign = null, display_name: String = "") -> Dictionary:
 	if not workshop.ready() or inventory.mode() != "loot2" or difficulty not in [0,1,2,3] or not Classes.valid(inventory.character_class): return {}
 	var authority = passive
 	if authority == null:
@@ -34,14 +34,25 @@ static func capture(progression, inventory, workshop, difficulty: int, paragon, 
 		if not campaign_state.configure(campaign_id(inventory.character_class)): return {}
 	var checkpoint: Dictionary = campaign_state.export_checkpoint()
 	if checkpoint.is_empty() or checkpoint.state.characterId != campaign_id(inventory.character_class): return {}
-	return {"schema":SCHEMA,"campaign":checkpoint,"core":CORE if workshop.cube_ready() else CORE_BASE,"cls":inventory.character_class,"difficulty":difficulty,
+	if not display_name.is_empty() and not valid_display_name(display_name): return {}
+	var result := {"schema":SCHEMA,"campaign":checkpoint,"core":CORE if workshop.cube_ready() else CORE_BASE,"cls":inventory.character_class,"difficulty":difficulty,
 		"passiveAtlas":raw,"skillLoadout":skill_state.snapshot(),"paragon":paragon.snapshot(),"progression":progression.export_state(),"inventory":inventory.export_state(),"workshop":workshop.snapshot()}
+	if not display_name.is_empty(): result.displayName = display_name
+	return result
+
+static func valid_display_name(value: Variant) -> bool:
+	if not value is String or value.length() < 1 or value.length() > 32 or value != value.strip_edges(): return false
+	for i in value.length():
+		var code: int = value.unicode_at(i)
+		if code < 32 or code == 127 or code in [0x2028,0x2029,0x202e,0x202d,0x2066,0x2067,0x2068,0x2069]: return false
+	return true
 
 static func campaign_id(cls: String) -> String:
 	return "class-%d" % Classes.IDS.find(cls)
 
 static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expected_cls: String = "") -> Dictionary:
 	if input.get("schema") not in [LEGACY_SCHEMA,ATLAS_SCHEMA,SKILLS_SCHEMA,SCHEMA] or input.get("core") not in [CORE_BASE,CORE] or not Classes.valid(input.get("cls")) or (not expected_cls.is_empty() and input.cls != expected_cls): return {}
+	if input.has("displayName") and (input.schema != SCHEMA or not valid_display_name(input.displayName)): return {}
 	for key in ["progression","inventory","workshop","paragon"]:
 		if not input.get(key) is Dictionary: return {}
 	if (input.core == CORE) != input.workshop.has("cube"): return {}
@@ -72,4 +83,4 @@ static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expe
 	if not passive.configure(input.cls,progress,input.get("passiveAtlas","")): return {}
 	var skills=Skills.new()
 	if not skills.configure(input.cls,progress,input.get("skillLoadout")): return {}
-	return {"campaign":campaign,"skills":skills,"passive":passive,"progression":progress,"paragon":paragon,"inventory":inv,"workshop":workshop,"difficulty":int(difficulty)}
+	return {"displayName":input.get("displayName",""),"campaign":campaign,"skills":skills,"passive":passive,"progression":progress,"paragon":paragon,"inventory":inv,"workshop":workshop,"difficulty":int(difficulty)}
