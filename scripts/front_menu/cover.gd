@@ -127,6 +127,8 @@ func _confirm_quit()->void:
 
 func _unhandled_input(event:InputEvent)->void:
 	if event.is_action_pressed("ui_cancel") and is_visible_in_tree() and not model.is_empty():
+		var viewport := get_viewport()
+		if viewport == null: return
+		viewport.set_input_as_handled()
 		if decision.visible:_cancel()
 		elif not buttons.quit.disabled:_request("quit")
-		get_viewport().set_input_as_handled()

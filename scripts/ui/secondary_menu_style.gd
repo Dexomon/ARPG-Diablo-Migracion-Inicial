@@ -88,6 +88,7 @@ static func stack(p: PanelContainer, heading: String, shortcut: String, subtitle
 	if not subtitle.is_empty(): label(frame, subtitle, MUTED, 14)
 	frame.add_child(HSeparator.new())
 	var scroll := ScrollContainer.new()
+	scroll.clip_contents = true
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(scroll)
 	var content := VBoxContainer.new()

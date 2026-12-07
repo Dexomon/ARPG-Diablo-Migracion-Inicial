@@ -1,0 +1,182 @@
+{
+  "schema": "edran-equipment-3d-1",
+  "provenance": "Original fantasy game geometry by D; Edran 039A art palette and base identities; no external geometry or art.",
+  "lootVersion": "2.0-007D.1",
+  "artRef": "57cd9accd9d088b21766d6256cc950b6870b4cd6",
+  "runtimeCatalogRef": "118acc7e3297dbc3b3445912e39a725c868490f5",
+  "axes": "Y up, Z face, display origin; no fitted rig",
+  "models": {
+    "casco": {
+      "baseId": "casco",
+      "slot": "casco",
+      "name": "Casco",
+      "classes": [
+        "guerrero",
+        "cazador",
+        "arcanista",
+        "paladín",
+        "asesino",
+        "nigromante",
+        "monje"
+      ],
+      "path": "armor/casco.glb",
+      "preview": "armor/previews/casco.png",
+      "sha256": "6b50073534fda5b2e4e27f91e8458b021662d872cd4343b5f99d3ca62fa8e3b8",
+      "previewSha256": "c76dc92af7d0aa5045c25e4e442510edb13688602c4820a7c905f7b8fd566213",
+      "triangles": 660,
+      "materialCount": 6,
+      "bounds": [
+        [
+          -0.175,
+          -0.17,
+          -0.169
+        ],
+        [
+          0.175,
+          0.302979,
+          0.202961
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "crest_and_rivets",
+        "faceted_dome",
+        "visor_and_cheekplates"
+      ],
+      "artSha256": "3059e7ee7c9750bfc75f87f1795cf4eeee2e43a308cca1ebc528c0f8a42f6c15"
+    },
+    "pecho": {
+      "baseId": "pecho",
+      "slot": "pecho",
+      "name": "Coraza",
+      "classes": [
+        "guerrero",
+        "cazador",
+        "arcanista",
+        "paladín",
+        "asesino",
+        "nigromante",
+        "monje"
+      ],
+      "path": "armor/pecho.glb",
+      "preview": "armor/previews/pecho.png",
+      "sha256": "af0cf6b71c94dad1f9d24525dfd2937a793f84e940f16a89e5e220fa3eb7223d",
+      "previewSha256": "d06c2dc20b32bd834e79e000372705387fa2945d7dc78652f519cdfe2035c644",
+      "triangles": 944,
+      "materialCount": 5,
+      "bounds": [
+        [
+          -0.56,
+          0,
+          -0.21
+        ],
+        [
+          0.56,
+          0.65,
+          0.313
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "central_inlay",
+        "layered_breastplate",
+        "sculpted_pauldron_pair"
+      ],
+      "artSha256": "84b59df9862ebec6eff275d974e46ae0d12ffed90188756a28239f8f02579769"
+    },
+    "guantes": {
+      "baseId": "guantes",
+      "slot": "guantes",
+      "name": "Guantes",
+      "classes": [
+        "guerrero",
+        "cazador",
+        "arcanista",
+        "paladín",
+        "asesino",
+        "nigromante",
+        "monje"
+      ],
+      "path": "armor/guantes.glb",
+      "preview": "armor/previews/guantes.png",
+      "sha256": "efc71a8ee5c409f081aa9370ce084c2d79478935abd0d06457928d7c4e731168",
+      "previewSha256": "9757dc9f291ea730ac2ebc5a1c7d5896bd475ba860c99e0166bb5302bbc5d690",
+      "triangles": 1248,
+      "materialCount": 6,
+      "bounds": [
+        [
+          -0.239,
+          0,
+          -0.078
+        ],
+        [
+          0.239,
+          0.376,
+          0.112
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "paired_gauntlets",
+        "separate_finger_shells",
+        "wrist_plates"
+      ],
+      "artSha256": "bf5cf554658035ab404ac0ed9f7827feb74346c2a8d4b14855d7bbb8f0f6ad20"
+    },
+    "botas": {
+      "baseId": "botas",
+      "slot": "botas",
+      "name": "Botas",
+      "classes": [
+        "guerrero",
+        "cazador",
+        "arcanista",
+        "paladín",
+        "asesino",
+        "nigromante",
+        "monje"
+      ],
+      "path": "armor/botas.glb",
+      "preview": "armor/previews/botas.png",
+      "sha256": "e8c757fa78d8170601014ff3ce65bfd555dafd2942e0e6173b3c247be7166bf1",
+      "previewSha256": "5ea21d68f79f2ebd9eb0572c39f0a9727d410db7c4f296967e20f63bed1200a1",
+      "triangles": 1472,
+      "materialCount": 6,
+      "bounds": [
+        [
+          -0.274,
+          0,
+          -0.126
+        ],
+        [
+          0.274,
+          0.49,
+          0.264986
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        "contrasting_soles",
+        "layered_shin_and_toe_plates",
+        "paired_greaves"
+      ],
+      "artSha256": "dbc6446b0c10b6c21503f9f131eadf543f0e619374bbd202a402b8dd74b748ef"
+    }
+  }
+}

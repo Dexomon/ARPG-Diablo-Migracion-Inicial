@@ -8,6 +8,7 @@ const Presentation=preload("res://scripts/class_presentation/catalog.gd")
 const Summary=preload("res://scripts/ui/profile_summary.gd")
 const Settings=preload("res://scripts/ui/menu_settings.gd")
 const Profile=preload("res://scripts/character/character_profile.gd")
+const Roster=preload("res://scripts/character/character_roster.gd")
 const Factory=preload("res://scripts/character/profile_factory.gd")
 const Feedback=preload("res://scripts/ui_feedback_view/ui_feedback.gd")
 const DIFFICULTIES=["Normal","Difícil","Experto","Maestro"]
@@ -59,33 +60,29 @@ func _sound(kind:String)->void:
 	feedback.consume({"id":"title:%d:%d"%[get_instance_id(),_sequence],"kind":kind,"nowMs":Time.get_ticks_msec()})
 
 func _scan()->void:
-	summaries=Summary.inspect(profile_root,_saving,_core)
+	summaries=Roster.inspect(profile_root,_saving,_core)
 	if selected.is_empty() or summaries.get(selected,{}).get("status")!="saved":
 		selected=""
-		var remembered:Variant=ProjectSettings.get_setting(CLASS_SETTING,"")
-		if Classes.valid(remembered) and summaries[remembered].status=="saved" and ProjectSettings.get_setting("edran/last_title_session",false):
+		var remembered:Variant=ProjectSettings.get_setting("edran/session_character_id","")
+		if summaries.get(remembered,{}).get("status")=="saved" and ProjectSettings.get_setting("edran/last_title_session",false):
 			selected=remembered
 		else:
 			var newest:int=-1
-			for cls in Classes.IDS:
-				var row:Dictionary=summaries[cls]
+			for id in summaries:
+				var row:Dictionary=summaries[id]
 				if row.status=="saved" and int(row.get("modified",0))>newest:
-					selected=cls
-					newest=int(row.get("modified",0))
+					selected=id
+					newest=int(row.modified)
 
 func _rows()->Array:
 	var rows:Array=[]
-	for cls in Classes.IDS:
-		var row:Dictionary=summaries[cls]
-		if row.status not in ["saved","blocked"]: continue
-		rows.append({"id":cls,"classId":cls,"name":row.get("name",Classes.definition(cls).name),"level":int(row.level) if row.status=="saved" else 0,"paragon":int(row.paragon) if row.status=="saved" else 0,"difficultyLabel":DIFFICULTIES[row.difficulty] if row.status=="saved" else "Guardado bloqueado","status":row.status,"appearance":{}})
+	for id in summaries:
+		var row:Dictionary=summaries[id]
+		rows.append({"id":id,"classId":row.classId,"name":row.name,"level":row.level,"paragon":row.paragon,"difficultyLabel":DIFFICULTIES[row.difficulty] if row.status=="saved" else "Guardado bloqueado","status":row.status,"appearance":{}})
 	return rows
 
 func _creatable()->Array:
-	var result:Array=[]
-	for cls in Classes.IDS:
-		if summaries[cls].status in ["new","disposable"]: result.append(cls)
-	return result
+	return Classes.IDS.duplicate() if _core and summaries.size()<Roster.MAX_CHARACTERS else []
 
 func _classes()->Array:
 	var rows:Array=[]
@@ -100,7 +97,7 @@ func _model(message:String="")->Dictionary:
 		if message.is_empty() and not _saving: message="Modo temporal: no se guardará el personaje."
 		var rows:=_rows()
 		var creatable:=_creatable()
-		return {"revision":revision,"mode":page,"characters":rows,"selectedId":selected if rows.any(func(r):return r.id==selected) else "","classes":_classes(),"status":"ready" if not rows.is_empty() else "empty","message":message,"capabilities":{"canCreate":not creatable.is_empty(),"creatableClassIds":creatable,"canEnter":rows.any(func(r):return r.status=="saved"),"multiplePerClass":false,"difficultyIndices":[0,1,2,3],"preview3d":DisplayServer.get_name()!="headless","reducedMotion":false}}
+		return {"revision":revision,"mode":page,"characters":rows,"selectedId":selected if rows.any(func(r):return r.id==selected) else "","classes":_classes(),"status":"ready" if not rows.is_empty() else "empty","message":message,"capabilities":{"canCreate":not creatable.is_empty(),"creatableClassIds":creatable,"canEnter":rows.any(func(r):return r.status=="saved"),"multiplePerClass":true,"maxCharacters":Roster.MAX_CHARACTERS,"canDelete":_saving,"difficultyIndices":[0,1,2,3],"preview3d":DisplayServer.get_name()!="headless","reducedMotion":false}}
 	var last:Dictionary={}
 	for row in _rows():
 		if row.id==selected and row.status=="saved":
@@ -134,10 +131,12 @@ func _show(next:String,message:String="")->void:
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if page=="cover": view.restore_focus()
 
-func _launch(cls:String,admin:bool=false)->bool:
+func _launch(id:String,admin:bool=false)->bool:
+	var cls:String=id if Classes.valid(id) else str(summaries.get(id,{}).get("classId",""))
 	if _launching or not Classes.valid(cls): return false
 	_launching=true
 	ProjectSettings.set_setting(CLASS_SETTING,cls)
+	ProjectSettings.set_setting("edran/session_character_id",id if not admin and _saving else "")
 	if not admin: ProjectSettings.set_setting("edran/last_title_session",true)
 	if get_tree().change_scene_to_file(ADMIN_SCENE if admin else PLAY_SCENE)!=OK:
 		_launching=false
@@ -168,7 +167,7 @@ func _handle(req:Dictionary)->void:
 		return
 	if page in ["options","help","credits"]:
 		if kind=="back": _sound("close"); _show("cover")
-		elif page=="options" and kind=="admin": _launch(selected if Classes.valid(selected) else Classes.DEFAULT,true)
+		elif page=="options" and kind=="admin": _launch(selected if summaries.has(selected) else Classes.DEFAULT,true)
 		elif page=="options" and kind=="apply_options":
 			var v:Variant=req.get("values")
 			if v is Dictionary and v.size()==2 and v.get("master") is int and v.master>=0 and v.master<=100 and v.get("fullscreen") is bool:
@@ -187,15 +186,21 @@ func _handle(req:Dictionary)->void:
 			"back": _sound("close"); _scan(); _show("cover")
 			"select_character":
 				var id:Variant=req.get("characterId")
-				if Classes.valid(id) and summaries[id].status in ["saved","blocked"]:
+				if id is String and summaries.has(id) and summaries[id].status in ["saved","blocked"]:
 					selected=id
 					_show(page)
 				else: _show(page,"El personaje ya no está disponible.")
 			"enter_character":
 				var id:Variant=req.get("characterId")
 				_scan()
-				if Classes.valid(id) and id==selected and summaries[id].status=="saved": _launch(id)
+				if id is String and id==selected and summaries.get(id,{}).get("status")=="saved": _launch(id)
 				else: _sound("deny"); _show(page,"No se pudo validar el personaje.")
+			"delete_character":
+				var id:Variant=req.get("characterId")
+				var name:Variant=req.get("name")
+				if _saving and id is String and name is String and id==selected and Roster.archive(profile_root,id,name):
+					selected=""; _scan(); _sound("confirm"); _show(page,"Personaje archivado.")
+				else: _scan(); _sound("deny"); _show(page,"No se pudo archivar el personaje.")
 			"open_create":
 				_scan()
 				if not _creatable().is_empty(): _sound("open"); _show("create")
@@ -216,12 +221,13 @@ func _handle(req:Dictionary)->void:
 			ProjectSettings.set_setting("edran/temporary_character",{"classId":cls,"name":character_name,"difficulty":difficulty})
 			_launch(cls)
 			return
-		if not Factory.create(profile_root,cls,character_name,difficulty):
+		var created_id:=Roster.create(profile_root,cls,character_name,difficulty)
+		if created_id.is_empty():
 			_scan(); _sound("deny"); _show(page,"No se pudo crear el perfil; no se sobrescribió ningún guardado."); return
 		_scan()
-		if summaries[cls].status!="saved":
+		if summaries.get(created_id,{}).get("status")!="saved":
 			_sound("deny"); _show(page,"No se pudo verificar el nuevo perfil."); return
-		selected=cls
+		selected=created_id
 		_sound("confirm")
 		_show("select")
 

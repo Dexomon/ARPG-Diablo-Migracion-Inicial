@@ -4,6 +4,7 @@ const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 signal selected(id: String)
 const CELL := Vector2(310,286)
 const KINDS := {"raíz":"R","menor":"•","notable":"N","especialización":"E","engarce":"J","maestría":"M","clave":"K"}
+var details_provider
 var _graph: Dictionary = {}
 var _nodes: Dictionary = {}
 var _positions: Dictionary = {}
@@ -64,6 +65,9 @@ func update_state(state: Dictionary, target: String, route: Array) -> void:
 		var glyph:String=KINDS.get(node.kind,"?")
 		button.text=("✓ " if id==root or id in state.allocated else ("★ " if id in state.plan else ""))+glyph
 		button.tooltip_text="%s · %s · %d puntos\n%s"%[node.label,node.kind,node.cost,"Asignado" if id==root or id in state.allocated else ("Objetivo" if id in state.plan else "No asignado")]
+		if details_provider!=null:
+			var info:Dictionary=details_provider.describe(id)
+			if not info.is_empty():button.tooltip_text+="\n"+info.effects+"\n"+info.requirement
 		button.add_theme_stylebox_override("normal",Style.box(tint,Style.ACCENT if id == target else Style.BORDER,2,2 if id == target else 1))
 		button.add_theme_stylebox_override("pressed",Style.box(tint,Style.ACCENT,2,2))
 	queue_redraw()

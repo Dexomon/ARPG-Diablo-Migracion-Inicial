@@ -1,6 +1,8 @@
 extends Node3D
 ## Original technical hub. No enemies, rewards or travel authority.
 const Catalog = preload("res://scripts/dungeons/dungeon_catalog.gd")
+const Textures=preload("res://scripts/world_texture_presentation/world_materials.gd")
+var surfaces=Textures.new()
 const Detail = preload("res://scripts/world_detail/detail.gd")
 const SPAWN := Vector3(0,0.1,9)
 const EXTENT := 25.0
@@ -106,6 +108,9 @@ func _box(pos: Vector3, size: Vector3, color: Color, solid: bool = false) -> voi
 	var instance := MeshInstance3D.new()
 	instance.mesh = mesh
 	instance.material_override = _material(color)
+	if size.x>=50 or size.z>=50 or size.y<.1:
+		var row:=surfaces.material_for_span("ground" if size.y==.5 else "stone","forest",Vector2(maxf(size.x,size.y),maxf(size.z,size.y)))
+		if row.get("textured",false):instance.material_override=row.material
 	if solid:
 		var body := StaticBody3D.new()
 		body.collision_layer = 1
@@ -190,6 +195,7 @@ func _use_detailed(id: String,pos: Vector3,scale_: float) -> bool:
 	if old_mesh != null: old_mesh.hide()
 	var visual := MeshInstance3D.new()
 	visual.mesh = mesh
+	visual.material_override=Detail.prop_material(id,"forest")
 	visual.position = pos
 	visual.scale = Vector3.ONE*scale_
 	add_child(visual)

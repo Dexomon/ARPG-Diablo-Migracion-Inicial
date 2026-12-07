@@ -118,7 +118,7 @@ func difficulty_indices() -> Array:
 func _class_available(id:String) -> bool:
 	if not id in _model.get("classes",[]).map(func(row): return row.id): return false
 	var caps:Dictionary=_model.get("capabilities",{})
-	if not caps.get("canCreate",true): return false
+	if not Model.creation_allowed(_model): return false
 	if caps.has("creatableClassIds") and not id in caps.creatableClassIds: return false
 	# Until A opts in with both explicit checked classes and multi support, a
 	# class with ANY existing row (including blocked) cannot be overwritten.
@@ -239,6 +239,8 @@ func _render() -> void:
 	for skill in _skills: samples.append("%s · Nv. %d"%[skill.name,skill.unlockLevel])
 	_skill_lines.text="Primeras habilidades: "+ "  /  ".join(samples) if not samples.is_empty() else "Habilidades: no disponibles"
 	_availability.text="Disponible para creación." if _class_available(_class_id) else "Sólo vista previa · creación no disponible para esta clase."
+	if _model.get("characters",[]).size()>=Model.max_characters(_model):
+		_availability.text="Cupo completo · volvé al salón para gestionar tus personajes."
 	_name_edit.text=_draft_name
 	_name_edit.editable=not _pending
 	_name_edit.tooltip_text="Nombre local; no se guarda hasta validar la solicitud."

@@ -1,0 +1,5 @@
+# Inventario visual · 044C
+
+Instanciar scenes/inventory_redesign/inventory_view.tscn. Tras ready, llamar configure(model) o refresh(model). Ambas devuelven bool. La revisión entera del proveedor debe aumentar incluso tras un rechazo de una intención. capture(inventory, workshop, compare, revision) lee copias desde bag(), equipment(), snapshot().shop.loose/items y usa la comparación calibrada de arena por ID. Puede omitirse taller o comparación. Actualizar al cambiar equipo, estadísticas o inventario.
+
+El DTO contiene revision, items y gems. Cada fila contiene item original, location (equipment/bag), label, description, identity, sockets y comparison (available y metrics con name, old, new, o reason). gems contiene las gemas sueltas con id, type y rank. Selección inspecciona. Activar con teclado/doble clic o botón secundario emite action_requested({action,instanceId,revision}) una vez por instancia y revisión. Acciones equip, unequip e inspect_gem. A debe resolver el ID sobre el inventario actual y verificar revisión, nivel y compatibilidad antes de ejecutar. El control no conserva referencias al inventario.

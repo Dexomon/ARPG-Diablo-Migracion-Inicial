@@ -1,0 +1,263 @@
+{
+	"authority": {
+		"blockedSiteIds": [],
+		"capabilities": [
+			"event/roaming",
+			"event/clear",
+			"event/defend",
+			"event/relic"
+		],
+		"characterLevel": 1,
+		"excludedCandidateIds": [],
+		"recentTemplateIds": [],
+		"revision": 7,
+		"siteAvailability": {
+			"site/f0/altar": [
+				"spawn/f0/18",
+				"spawn/f0/20",
+				"spawn/f0/21",
+				"spawn/f0/29",
+				"spawn/f0/30",
+				"spawn/f0/31"
+			],
+			"site/f0/camp": [
+				"spawn/f0/25",
+				"spawn/f0/26",
+				"spawn/f0/27",
+				"spawn/f0/28"
+			],
+			"site/f0/enclave": [
+				"spawn/f0/02",
+				"spawn/f0/06",
+				"spawn/f0/07",
+				"spawn/f0/08",
+				"spawn/f0/32",
+				"spawn/f0/33"
+			],
+			"site/f0/outpost": [
+				"spawn/f0/18",
+				"spawn/f0/19",
+				"spawn/f0/20",
+				"spawn/f0/21",
+				"spawn/f0/25",
+				"spawn/f0/28"
+			],
+			"site/f0/relic": [
+				"spawn/f0/14",
+				"spawn/f0/15",
+				"spawn/f0/16",
+				"spawn/f0/17",
+				"spawn/f0/25",
+				"spawn/f0/26",
+				"spawn/f0/27",
+				"spawn/f0/28"
+			],
+			"site/f0/rest": [
+				"spawn/f0/22",
+				"spawn/f0/23",
+				"spawn/f0/24"
+			],
+			"site/f0/ruin": [],
+			"site/f0/secret": [
+				"spawn/f0/03",
+				"spawn/f0/04",
+				"spawn/f0/05",
+				"spawn/f0/22",
+				"spawn/f0/23"
+			],
+			"site/f0/shelter": [
+				"spawn/f0/00",
+				"spawn/f0/01",
+				"spawn/f0/02",
+				"spawn/f0/06",
+				"spawn/f0/07",
+				"spawn/f0/08",
+				"spawn/f0/09"
+			],
+			"site/f0/threshold": [
+				"spawn/f0/03",
+				"spawn/f0/05",
+				"spawn/f0/22",
+				"spawn/f0/23",
+				"spawn/f0/24",
+				"spawn/f0/35"
+			],
+			"site/f0/tower": [],
+			"site/f0/trail": [
+				"spawn/f0/10",
+				"spawn/f0/11",
+				"spawn/f0/12",
+				"spawn/f0/13"
+			]
+		},
+		"visitId": "qa/f0"
+	},
+	"inputs": {
+		"difficultyIndex": 3,
+		"level": 1,
+		"seed": 42,
+		"zoneId": "f0"
+	},
+	"selection": {
+		"offers": [
+			{
+				"candidate": {
+					"capability": "event/roaming",
+					"difficultyIndex": 3,
+					"eventId": "event/forest/roaming",
+					"family": "hunt",
+					"id": "regional/trail-hunt/site/f0/trail",
+					"level": 1,
+					"minDifficultyIndex": 0,
+					"minLevel": 1,
+					"primaryObjectiveId": "trail",
+					"seed": 42,
+					"siteId": "site/f0/trail",
+					"siteName": "Puesto de ruta de Raíz de Niebla",
+					"source": "existing-event",
+					"steps": [
+						{
+							"archetype": "",
+							"count": 2,
+							"id": "trail",
+							"kind": "inspect",
+							"targetId": "site/f0/trail",
+							"text": "Inspeccioná las señales indicadas.",
+							"timeoutSeconds": 45
+						},
+						{
+							"archetype": "",
+							"count": 4,
+							"id": "meet",
+							"kind": "defeat",
+							"targetId": "site/f0/trail",
+							"text": "Derrotá las amenazas regionales asignadas (sin jefes).",
+							"timeoutSeconds": 65
+						},
+						{
+							"archetype": "",
+							"count": 1,
+							"id": "signal",
+							"kind": "interact",
+							"targetId": "site/f0/trail",
+							"text": "Interactuá con el punto señalado.",
+							"timeoutSeconds": 30
+						}
+					],
+					"templateId": "trail-hunt",
+					"title": "Rastro de patrulla",
+					"version": "edran-regional-activity-content-1",
+					"zoneId": "f0"
+				},
+				"offerId": "regional-offer/85b7a4e26f48201e40268c4e5550717beeaa1a721bbc6e734769ab953208dc6d"
+			},
+			{
+				"candidate": {
+					"capability": "event/relic",
+					"difficultyIndex": 3,
+					"eventId": "event/forest/relic",
+					"family": "research",
+					"id": "regional/relic-research/site/f0/altar",
+					"level": 1,
+					"minDifficultyIndex": 0,
+					"minLevel": 1,
+					"primaryObjectiveId": "read",
+					"seed": 42,
+					"siteId": "site/f0/altar",
+					"siteName": "Santuario de Raíz de Niebla",
+					"source": "existing-event",
+					"steps": [
+						{
+							"archetype": "",
+							"count": 2,
+							"id": "read",
+							"kind": "inspect",
+							"targetId": "site/f0/altar",
+							"text": "Inspeccioná las señales indicadas.",
+							"timeoutSeconds": 50
+						},
+						{
+							"archetype": "",
+							"count": 3,
+							"id": "study",
+							"kind": "inspect",
+							"targetId": "site/f0/altar",
+							"text": "Inspeccioná las señales indicadas.",
+							"timeoutSeconds": 60
+						},
+						{
+							"archetype": "",
+							"count": 1,
+							"id": "seal",
+							"kind": "interact",
+							"targetId": "site/f0/altar",
+							"text": "Interactuá con el punto señalado.",
+							"timeoutSeconds": 30
+						}
+					],
+					"templateId": "relic-research",
+					"title": "Lectura del relicario",
+					"version": "edran-regional-activity-content-1",
+					"zoneId": "f0"
+				},
+				"offerId": "regional-offer/a65ae000714ed3e4bcd710b6636c53dfc74a7b3713ddfab7b0468398da4946b4"
+			},
+			{
+				"candidate": {
+					"capability": "event/defend",
+					"difficultyIndex": 3,
+					"eventId": "event/forest/defend",
+					"family": "defense",
+					"id": "regional/enclave-defense/site/f0/enclave",
+					"level": 1,
+					"minDifficultyIndex": 0,
+					"minLevel": 1,
+					"primaryObjectiveId": "signal",
+					"seed": 42,
+					"siteId": "site/f0/enclave",
+					"siteName": "Enclave de Raíz de Niebla",
+					"source": "existing-event",
+					"steps": [
+						{
+							"archetype": "",
+							"count": 1,
+							"id": "signal",
+							"kind": "interact",
+							"targetId": "site/f0/enclave",
+							"text": "Interactuá con el punto señalado.",
+							"timeoutSeconds": 25
+						},
+						{
+							"archetype": "",
+							"count": 5,
+							"id": "guard",
+							"kind": "defeat",
+							"targetId": "site/f0/enclave",
+							"text": "Derrotá las amenazas regionales asignadas (sin jefes).",
+							"timeoutSeconds": 75
+						},
+						{
+							"archetype": "",
+							"count": 1,
+							"id": "report",
+							"kind": "interact",
+							"targetId": "site/f0/enclave",
+							"text": "Interactuá con el punto señalado.",
+							"timeoutSeconds": 25
+						}
+					],
+					"templateId": "enclave-defense",
+					"title": "Sostener el enclave",
+					"version": "edran-regional-activity-content-1",
+					"zoneId": "f0"
+				},
+				"offerId": "regional-offer/44fe73ff83db3c60759b2987cbe57ccab018c063f30756d7ec46322fde4de15d"
+			}
+		],
+		"revision": 7,
+		"seed": 42,
+		"version": "edran-regional-offers-1",
+		"visitId": "qa/f0",
+		"zoneId": "f0"
+	}
+}

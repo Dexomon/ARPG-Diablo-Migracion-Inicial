@@ -37,6 +37,8 @@ func _process(_delta:float) -> void:
 
 func _load_fixture(n:int) -> void:
 	snapshot=Fixtures.model(n,0,snapshot.get("revision",0)+1,true)
+	snapshot.capabilities.canDelete=true
+	snapshot.capabilities.maxCharacters=12
 	lobby.refresh(snapshot)
 	response.text="Fixture renovado · sin guardados"
 
@@ -50,6 +52,9 @@ func _intent(req:Dictionary) -> void:
 	if req.kind=="select_character":
 		snapshot.selectedId=req.characterId
 		snapshot.message="Fixture: selección reflejada."
+	elif req.kind=="delete_character":
+		snapshot.status="error"
+		snapshot.message="Fixture: solicitud registrada; ningún guardado fue eliminado."
 	else: snapshot.message="Fixture: intención %s; no se ejecuta una partida."%req.kind
 	response.text="Recibida: "+req.kind
 	lobby.refresh(snapshot)

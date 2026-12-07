@@ -130,9 +130,12 @@ func _ready() -> void:
 
 
 func _index(parent: Control, caption: String) -> OptionButton:
-	Style.label(parent,caption,Style.MUTED)
+	var label:=Style.label(parent,caption,Style.MUTED)
+	label.autowrap_mode=TextServer.AUTOWRAP_OFF
+	label.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	var option:=OptionButton.new()
 	option.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	option.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	option.custom_minimum_size.y=44
 	option.clip_text=true
 	option.add_theme_constant_override("icon_max_width",26)

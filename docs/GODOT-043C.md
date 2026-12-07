@@ -1,0 +1,5 @@
+# GODOT-043C · Progreso y resultado de expedición
+
+Pantalla separada del tablero para una actividad seleccionada. Muestra objetivo, progreso y cuenta restante desde el reloj simulado de A. Distingue cierre por tiempo, derrota, abandono, victoria pendiente y entrega registrada. Los textos de pago dependen del proveedor y su recibo. Consultar/confirmar no altera el modelo ni dispara un reloj propio. Texto grande y alto contraste opcionales, etiquetas textuales y barra desplazable por foco.
+
+Desde godot-prototype: godot --headless -s tests/activity_board_view/result_test.gd y godot --headless scenes/qa/activity_board_results.tscn --quit-after 3. En Godot 4.7.2 se aprobaron 15/15 comprobaciones de resultado y 11/11 de tablero, incluyendo tres resoluciones lógicas, pausa, caducidad, fallo, abandono, estado ganado sin pago, falta de recibo, solicitud duplicada y retorno. Ambas demos son fixtures de presentación. Estos resultados no prueban un pago real, el rendimiento de GPU ni la lectura en Windows. A debe integrar la pantalla y revalidar el ledger antes de cualquier liquidación.

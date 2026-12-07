@@ -7,6 +7,9 @@ uniform sampler2D road_mask : filter_nearest, repeat_disable;
 uniform vec2 grid_size = vec2(1.);
 uniform float tile_size = 9.;
 uniform bool wall_surface = false;
+uniform sampler2D surface_tex : source_color, repeat_enable, filter_linear_mipmap;
+uniform float texture_span=3.;
+uniform bool detail_texture_available=false;
 varying vec3 world_pos;
 varying vec3 world_normal;
 
@@ -45,6 +48,7 @@ void fragment() {
 		float strata=sin(p.y*10.+noise2(p*1.8)*4.);
 		col*=.85+.15*smoothstep(-.7,.4,strata);
 	}
+	if(detail_texture_available){col *= mix(vec3(1.), texture(surface_tex,p/texture_span).rgb*1.7,.42);}
 	ALBEDO=col;
 	ROUGHNESS=.92;
 }

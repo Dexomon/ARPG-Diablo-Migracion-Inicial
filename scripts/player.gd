@@ -69,9 +69,19 @@ var skill_timer: float = 0.0
 var health = Health.new()
 var visual = Visual.new()
 var heading := Vector3(0, 0, 1)
-var stamina: float = 100.0
-var potions: int = 3
+const STAMINA_MAX := 100.0
+const SPRINT_DRAIN := 14.0
+const STAMINA_REGEN := 18.0
+const SPRINT_RECOVERY_THRESHOLD := 35.0
+const SPRINT_RECOVERY_SECONDS := 1.0
+const POTION_RECHARGE_SECONDS := 30.0
+var stamina: float = STAMINA_MAX
+var sprint_exhausted := false
+var sprint_recovery_left := 0.0
+var potion_cooldown := 0.0
 var attack_timer: float = 0.0
+# 0: clásico (quieto); 1: manual móvil; 2: automático móvil.
+var attack_mode: int = 1
 var cooldown: float = 0.0
 var dodge_timer: float = 0.0
 var did_hit: bool = false
@@ -155,9 +165,9 @@ func _defeat() -> void:
 	visual.play("defeat", true)
 
 func try_heal() -> bool:
-	if not active or potions <= 0 or not health.heal(maxi(1,roundi(health.maximum * .35)) if calibrated else 35):
+	if not active or inventory_open or potion_cooldown > 0 or not health.heal(maxi(1,roundi(health.maximum * .35))):
 		return false
-	potions -= 1
+	potion_cooldown = POTION_RECHARGE_SECONDS
 	presentation_event.emit("heal", global_position, heading)
 	changed.emit()
 	return true
@@ -192,6 +202,43 @@ func try_skill(id: String) -> bool:
 		return false
 	return abilities.cast(id, _execute_skill)
 
+## Exhaustion is latched; one tick of regeneration cannot restart sprint.
+func _tick_sprint(held: bool, moving: bool, delta: float) -> bool:
+	sprint_recovery_left = maxf(0.0,sprint_recovery_left-delta)
+	if stamina <= 0.0 and not sprint_exhausted:
+		sprint_exhausted = true
+		sprint_recovery_left = SPRINT_RECOVERY_SECONDS
+	if sprint_exhausted and sprint_recovery_left <= 0.0 and stamina > SPRINT_RECOVERY_THRESHOLD:
+		sprint_exhausted = false
+	var running := held and moving and not sprint_exhausted and stamina > 0.0
+	if running:
+		stamina = maxf(0.0,stamina-SPRINT_DRAIN*delta)
+		if stamina <= 0.0:
+			sprint_exhausted = true
+			sprint_recovery_left = SPRINT_RECOVERY_SECONDS
+			return false
+	else:
+		stamina = minf(STAMINA_MAX,stamina+STAMINA_REGEN*delta)
+	return running
+
+func _wants_basic_attack() -> bool:
+	if Input.is_action_just_pressed("attack") or (not block_menu_click and Input.is_action_just_pressed("attack_mouse")):
+		return true
+	if attack_mode != 2: return false
+	var closest: Node3D = null
+	var best := float(_class_spec.reach) * .9
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(enemy) or not enemy.health.alive(): continue
+		var distance := global_position.distance_to(enemy.global_position)
+		if distance < best and Combat.clear_path(self,enemy):
+			best=distance
+			closest=enemy
+	if closest == null: return false
+	var offset := closest.global_position-global_position
+	offset.y=0
+	if offset.length_squared()>.001: heading=offset.normalized()
+	return true
+
 func _physics_process(delta: float) -> void:
 	if not active:
 		return
@@ -206,6 +253,7 @@ func _physics_process(delta: float) -> void:
 	if was_guarded and effects.remaining("guard") <= 0: resonance_context_changed.emit()
 	skill_timer = maxf(0, skill_timer - delta)
 	cooldown = maxf(0, cooldown - delta)
+	potion_cooldown = maxf(0.0,potion_cooldown-delta)
 	if not Input.is_action_pressed("attack_mouse"): block_menu_click = false
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := Vector3.ZERO if inventory_open else Vector3(input.x, 0, input.y)
@@ -231,7 +279,7 @@ func _physics_process(delta: float) -> void:
 			dodge_timer = 0.28
 			presentation_event.emit("dash", global_position, heading)
 			health.invulnerable = true
-		elif not inventory_open and (Input.is_action_just_pressed("attack") or (not block_menu_click and Input.is_action_just_pressed("attack_mouse"))) and cooldown <= 0:
+		elif not inventory_open and cooldown <= 0 and _wants_basic_attack():
 			attack_timer = _attack_duration()
 			cooldown = attack_timer
 			_attack_hit_at = attack_timer * (0.65/1.2)
@@ -251,6 +299,8 @@ func _physics_process(delta: float) -> void:
 		if dodge_timer == 0:
 			health.invulnerable = false
 	elif attack_timer > 0:
+		if attack_mode != 0 and not inventory_open:
+			desired = direction * 3.5
 		attack_timer = maxf(0, attack_timer - delta)
 		if not did_hit and attack_timer <= _attack_hit_at:
 			did_hit = true
@@ -260,9 +310,8 @@ func _physics_process(delta: float) -> void:
 			else:
 				_report_strike(Combat.hit_targets(self, heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
 	elif skill_timer <= 0:
-		var running := Input.is_action_pressed("run") and stamina > 0 and direction.length_squared() > 0.001
+		var running := _tick_sprint(Input.is_action_pressed("run"),direction.length_squared()>0.001,delta)
 		desired = direction * (7.0 if running else 4.0)*(skill_runtime.movement_multiplier() if skill_runtime!=null else 1.0)
-		stamina = maxf(0, stamina - 14 * delta) if running else minf(100, stamina + 18 * delta)
 		visual.play("idle" if desired.length_squared() < 0.001 else ("run" if running else "walk"))
 	velocity.x = move_toward(velocity.x, desired.x, 35 * delta)
 	velocity.z = move_toward(velocity.z, desired.z, 35 * delta)
@@ -280,8 +329,10 @@ func reset_expedition(destination: Vector3) -> void:
 	velocity = Vector3.ZERO
 	active = true
 	heading = Vector3(0,0,1)
-	stamina = 100.0
-	potions = 3
+	stamina = STAMINA_MAX
+	sprint_exhausted = false
+	sprint_recovery_left = 0.0
+	# Keep reusable potion cooldown across expedition/zone changes.
 	attack_timer = 0
 	cooldown = 0
 	dodge_timer = 0

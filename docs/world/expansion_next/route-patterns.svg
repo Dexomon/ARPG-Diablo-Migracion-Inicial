@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 775" width="1000" height="775">
+<rect x="0" y="0" width="1000" height="775" rx="0" fill="#18232a" stroke="#18232a"/>
+<text x="30" y="36" font-family="sans-serif" font-size="24" fill="#e1c490" text-anchor="start" font-weight="bold">EDRAN · Siete patrones de exploración</text>
+<text x="30" y="60" font-family="sans-serif" font-size="13" fill="#a9bcb9" text-anchor="start" font-weight="normal">Esquemas de diseño: dos itinerarios distintos entre bifurcación y reunión. No son tiles ni nuevas puertas.</text>
+<rect x="20" y="80" width="480" height="158" rx="9" fill="#24343b" stroke="#24343b"/>
+<text x="34" y="102" font-family="sans-serif" font-size="17" fill="#e1c490" text-anchor="start" font-weight="bold">Campos</text>
+<text x="34" y="123" font-family="sans-serif" font-size="12" fill="#a9bcb9" text-anchor="start" font-weight="normal">Posta / borde de claros</text>
+<path d="M 40 180 L 110 180" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<path d="M 110 180 L 165 148 L 320 148 L 398 180" stroke="#e1c490" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 110 180 L 180 212 L 335 212 L 398 180" stroke="#95c7c3" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 398 180 L 478 180" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<text x="38" y="172" font-family="sans-serif" font-size="10" fill="#a9bcb9" text-anchor="start" font-weight="normal">Ida/retorno</text>
+<text x="250" y="137" font-family="sans-serif" font-size="12" fill="#e1c490" text-anchor="middle" font-weight="normal">Mirador</text>
+<text x="250" y="230" font-family="sans-serif" font-size="12" fill="#95c7c3" text-anchor="middle" font-weight="normal">Patios de oficio</text>
+<text x="405" y="132" font-family="sans-serif" font-size="11" fill="#e6e8db" text-anchor="middle" font-weight="normal">Cruce hacia puertas</text>
+<circle cx="110" cy="180" r="5" fill="#e6e8db"/>
+<circle cx="398" cy="180" r="5" fill="#e6e8db"/>
+<rect x="226" y="170" width="48" height="21" rx="3" fill="#34454a" stroke="#a9bcb9"/>
+<rect x="510" y="80" width="480" height="158" rx="9" fill="#24343b" stroke="#24343b"/>
+<text x="524" y="102" font-family="sans-serif" font-size="17" fill="#e1c490" text-anchor="start" font-weight="bold">Cueva</text>
+<text x="524" y="123" font-family="sans-serif" font-size="12" fill="#a9bcb9" text-anchor="start" font-weight="normal">Galería / estratos</text>
+<path d="M 530 180 L 600 180" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<path d="M 600 180 L 655 158 L 706 171 L 755 143 L 830 159 L 888 180" stroke="#e1c490" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 600 180 L 653 207 L 730 195 L 796 215 L 888 180" stroke="#95c7c3" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 888 180 L 968 180" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<text x="528" y="172" font-family="sans-serif" font-size="10" fill="#a9bcb9" text-anchor="start" font-weight="normal">Ida/retorno</text>
+<text x="740" y="137" font-family="sans-serif" font-size="12" fill="#e1c490" text-anchor="middle" font-weight="normal">Bóveda</text>
+<text x="740" y="230" font-family="sans-serif" font-size="12" fill="#95c7c3" text-anchor="middle" font-weight="normal">Nicho</text>
+<text x="895" y="132" font-family="sans-serif" font-size="11" fill="#e6e8db" text-anchor="middle" font-weight="normal">Cámara de reunión</text>
+<circle cx="600" cy="180" r="5" fill="#e6e8db"/>
+<circle cx="888" cy="180" r="5" fill="#e6e8db"/>
+<rect x="684" y="176" width="50" height="10" rx="3" fill="#34454a" stroke="#a9bcb9"/>
+<rect x="20" y="250" width="480" height="158" rx="9" fill="#24343b" stroke="#24343b"/>
+<text x="34" y="272" font-family="sans-serif" font-size="17" fill="#e1c490" text-anchor="start" font-weight="bold">Casa</text>
+<text x="34" y="293" font-family="sans-serif" font-size="12" fill="#a9bcb9" text-anchor="start" font-weight="normal">Vestíbulo / servicio</text>
+<path d="M 40 350 L 110 350" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<path d="M 110 350 L 110 320 L 398 320 L 398 350" stroke="#e1c490" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 110 350 L 110 380 L 235 380 L 235 363 L 398 363 L 398 350" stroke="#95c7c3" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 398 350 L 478 350" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<text x="38" y="342" font-family="sans-serif" font-size="10" fill="#a9bcb9" text-anchor="start" font-weight="normal">Ida/retorno</text>
+<text x="250" y="307" font-family="sans-serif" font-size="12" fill="#e1c490" text-anchor="middle" font-weight="normal">Patio</text>
+<text x="250" y="400" font-family="sans-serif" font-size="12" fill="#95c7c3" text-anchor="middle" font-weight="normal">Ala lateral</text>
+<text x="405" y="302" font-family="sans-serif" font-size="11" fill="#e6e8db" text-anchor="middle" font-weight="normal">Zaguán</text>
+<circle cx="110" cy="350" r="5" fill="#e6e8db"/>
+<circle cx="398" cy="350" r="5" fill="#e6e8db"/>
+<rect x="226" y="340" width="48" height="21" rx="3" fill="#34454a" stroke="#a9bcb9"/>
+<rect x="510" y="250" width="480" height="158" rx="9" fill="#24343b" stroke="#24343b"/>
+<text x="524" y="272" font-family="sans-serif" font-size="17" fill="#e1c490" text-anchor="start" font-weight="bold">Ruinas</text>
+<text x="524" y="293" font-family="sans-serif" font-size="12" fill="#a9bcb9" text-anchor="start" font-weight="normal">Pilares / claustro</text>
+<path d="M 530 350 L 600 350" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<path d="M 600 350 L 640 317 L 848 317 L 888 350" stroke="#e1c490" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 600 350 L 638 382 L 848 382 L 888 350" stroke="#95c7c3" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 888 350 L 968 350" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<text x="528" y="342" font-family="sans-serif" font-size="10" fill="#a9bcb9" text-anchor="start" font-weight="normal">Ida/retorno</text>
+<text x="740" y="307" font-family="sans-serif" font-size="12" fill="#e1c490" text-anchor="middle" font-weight="normal">Arcadas</text>
+<text x="740" y="400" font-family="sans-serif" font-size="12" fill="#95c7c3" text-anchor="middle" font-weight="normal">Atrio</text>
+<text x="895" y="302" font-family="sans-serif" font-size="11" fill="#e6e8db" text-anchor="middle" font-weight="normal">Plaza común</text>
+<circle cx="600" cy="350" r="5" fill="#e6e8db"/>
+<circle cx="888" cy="350" r="5" fill="#e6e8db"/>
+<rect x="716" y="340" width="48" height="21" rx="3" fill="#34454a" stroke="#a9bcb9"/>
+<rect x="20" y="420" width="480" height="158" rx="9" fill="#24343b" stroke="#24343b"/>
+<text x="34" y="442" font-family="sans-serif" font-size="17" fill="#e1c490" text-anchor="start" font-weight="bold">Mina</text>
+<text x="34" y="463" font-family="sans-serif" font-size="12" fill="#a9bcb9" text-anchor="start" font-weight="normal">Extracción / inspección</text>
+<path d="M 40 520 L 110 520" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<path d="M 110 520 L 167 490 L 255 490 L 281 510 L 344 510 L 398 520" stroke="#e1c490" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 110 520 L 165 548 L 310 548 L 360 535 L 398 520" stroke="#95c7c3" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 398 520 L 478 520" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<text x="38" y="512" font-family="sans-serif" font-size="10" fill="#a9bcb9" text-anchor="start" font-weight="normal">Ida/retorno</text>
+<text x="250" y="477" font-family="sans-serif" font-size="12" fill="#e1c490" text-anchor="middle" font-weight="normal">Terrazas</text>
+<text x="250" y="570" font-family="sans-serif" font-size="12" fill="#95c7c3" text-anchor="middle" font-weight="normal">Veta</text>
+<text x="405" y="472" font-family="sans-serif" font-size="11" fill="#e6e8db" text-anchor="middle" font-weight="normal">Cruce de ramales</text>
+<circle cx="110" cy="520" r="5" fill="#e6e8db"/>
+<circle cx="398" cy="520" r="5" fill="#e6e8db"/>
+<rect x="194" y="516" width="50" height="10" rx="3" fill="#34454a" stroke="#a9bcb9"/>
+<rect x="510" y="420" width="480" height="158" rx="9" fill="#24343b" stroke="#24343b"/>
+<text x="524" y="442" font-family="sans-serif" font-size="17" fill="#e1c490" text-anchor="start" font-weight="bold">Sótano</text>
+<text x="524" y="463" font-family="sans-serif" font-size="12" fill="#a9bcb9" text-anchor="start" font-weight="normal">Inventario / servicio</text>
+<path d="M 530 520 L 600 520" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<path d="M 600 520 L 636 500 L 698 500 L 698 485 L 830 485 L 888 520" stroke="#e1c490" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 600 520 L 636 545 L 826 545 L 888 520" stroke="#95c7c3" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 888 520 L 968 520" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<text x="528" y="512" font-family="sans-serif" font-size="10" fill="#a9bcb9" text-anchor="start" font-weight="normal">Ida/retorno</text>
+<text x="740" y="477" font-family="sans-serif" font-size="12" fill="#e1c490" text-anchor="middle" font-weight="normal">Almacén</text>
+<text x="740" y="570" font-family="sans-serif" font-size="12" fill="#95c7c3" text-anchor="middle" font-weight="normal">Nave</text>
+<text x="895" y="472" font-family="sans-serif" font-size="11" fill="#e6e8db" text-anchor="middle" font-weight="normal">Corredor de retorno</text>
+<circle cx="600" cy="520" r="5" fill="#e6e8db"/>
+<circle cx="888" cy="520" r="5" fill="#e6e8db"/>
+<rect x="684" y="516" width="50" height="10" rx="3" fill="#34454a" stroke="#a9bcb9"/>
+<rect x="20" y="590" width="480" height="158" rx="9" fill="#24343b" stroke="#24343b"/>
+<text x="34" y="612" font-family="sans-serif" font-size="17" fill="#e1c490" text-anchor="start" font-weight="bold">Guarida</text>
+<text x="34" y="633" font-family="sans-serif" font-size="12" fill="#a9bcb9" text-anchor="start" font-weight="normal">Atrio / reconocimiento</text>
+<path d="M 40 690 L 110 690" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<path d="M 110 690 L 159 656 L 267 656 L 342 690" stroke="#e1c490" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 110 690 L 159 722 L 267 722 L 342 690" stroke="#95c7c3" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M 342 690 L 478 690" stroke="#a9bcb9" stroke-width="3" fill="none"/>
+<text x="38" y="682" font-family="sans-serif" font-size="10" fill="#a9bcb9" text-anchor="start" font-weight="normal">Ida/retorno</text>
+<text x="250" y="647" font-family="sans-serif" font-size="12" fill="#e1c490" text-anchor="middle" font-weight="normal">Estela</text>
+<text x="250" y="740" font-family="sans-serif" font-size="12" fill="#95c7c3" text-anchor="middle" font-weight="normal">Espolones</text>
+<text x="405" y="642" font-family="sans-serif" font-size="11" fill="#e6e8db" text-anchor="middle" font-weight="normal">Acceso al único jefe</text>
+<circle cx="110" cy="690" r="5" fill="#e6e8db"/>
+<circle cx="342" cy="690" r="5" fill="#e6e8db"/>
+<rect x="449" y="677" width="24" height="26" rx="4" fill="#24343b" stroke="#e1c490"/>
+<text x="512" y="630" font-family="sans-serif" font-size="14" fill="#e1c490" text-anchor="start" font-weight="normal">Guarida: ambos caminos se reúnen ANTES del jefe.</text>
+<text x="512" y="653" font-family="sans-serif" font-size="13" fill="#a9bcb9" text-anchor="start" font-weight="normal">No habilitar atajo, premio ni salida adicional.</text>
+<text x="512" y="682" font-family="sans-serif" font-size="13" fill="#a9bcb9" text-anchor="start" font-weight="normal">Criterio futuro: BFS total, rutas cardinales disjuntas,</text>
+<text x="512" y="702" font-family="sans-serif" font-size="13" fill="#a9bcb9" text-anchor="start" font-weight="normal">puertas y registros originales, no obstáculos en ejes.</text>
+</svg>
