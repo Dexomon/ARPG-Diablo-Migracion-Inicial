@@ -1,3 +1,6 @@
+## GODOT-041A — hotfix de playtest
+Base #130. Escape corregido, portada F5 y guarda de escena antigua escritorio, sprint agotamiento >35% + 1s, poción reutilizable 30s/35% y HUD, 269/269 headless. [Informe](../godot-prototype/docs/GODOT-041A.md). Plan de 14 puntos en coordination/edran; 042A roster 12/archivo, 043A C interfaces, 044A B viaje, 045A combate/pasivas/texturas con D. B 046B/047B, C 044C–046C, D 014D/015D. #128–135 entregados, conservar; QA física y 58 warnings exactos pendientes. Sin merge main ni cambios de perfil.
+
 ## GODOT-040A — portada y salón 3D jugables
 Entrega A desde #123 + 112 blobs exactos de C (#119/#120, #124/#125) y D (#121/#122, #126/#127); portada, creación real con nombre/dificultad, guardado v4 sin sobrescritura, audio UI y opciones activos. 4505/4505 headless, 27 suites. Un perfil por clase, múltiples pendientes; módulos de organización disponibles, no conectados, mapas B v2 pendientes. [Alcance](../godot-prototype/docs/GODOT-040A.md). Tareas activas B 043B–045B, C 042C/043C, D 012D/013D; A 041A–044A.
 

@@ -157,6 +157,13 @@ const TRAINING_XP_NORMAL := 600
 const TRAINING_XP_BOSS := 1200
 
 func _ready() -> void:
+	# If F6 opens the old raw arena in the desktop editor, route back to title.
+	# Explicit CLI diagnostic runs and headless test fixtures retain their entry.
+	if DisplayServer.get_name()!="headless" and scene_file_path=="res://scenes/arena.tscn" and not Array(OS.get_cmdline_user_args()).any(func(arg): return arg in ["--demo","--training","--direct"]):
+		set_process(false)
+		set_physics_process(false)
+		get_tree().call_deferred("change_scene_to_file","res://scenes/start_menu.tscn")
+		return
 	# Only orchestration and UI may process while menus pause the world.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Inputs.configure()
@@ -786,7 +793,7 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 	var arrival: Vector3 = view.position_for(preparation.arrival)
 	if first: player.reset_expedition(arrival)
 	else:
-		# In a continuous expedition, no free heal, potion refill or cooldown reset.
+		# In a continuous expedition, no free heal or cooldown reset.
 		player.global_position = arrival
 		player.velocity = Vector3.ZERO
 	for spawn in preparation.members:

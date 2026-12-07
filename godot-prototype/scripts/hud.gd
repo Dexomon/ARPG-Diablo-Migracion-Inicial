@@ -235,6 +235,7 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	if player.skill_runtime!=null and player.skill_runtime.buff_time>0: _life.text+=" · Fervor %.1fs"%player.skill_runtime.buff_time
 	if player.skill_runtime!=null and not player.skill_runtime._ultimate.is_empty(): _life.text+=" · Definitiva %.1fs"%player.skill_runtime._ultimate.left
 	stamina_bar.value = player.stamina
+	stamina_bar.tooltip_text = "Agotado · recuperá más del 35%" if player.sprint_exhausted else "Energía de movimiento"
 	var progress: Dictionary = player.progression.snapshot()
 	xp_bar.max_value = maxf(1.0, progress.required)
 	xp_bar.value = progress.xp
@@ -299,9 +300,10 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	_skill_cooldown[0].value = 1.0-clampf(player.cooldown/maxf(.001,player._attack_duration()),0,1)
 	_icons[7].texture=_item_symbols.resource_icon("potion")
 	if _icons[7].texture==null: _icons[7].texture=_symbols.icon("potion")
-	_skills[7].text = "Q · %d" % player.potions
-	_skill_status[7].text = "Vida llena" if player.health.current == player.health.maximum else ("" if player.potions > 0 else "Agotadas")
-	_skill_cooldown[7].value = 1 if player.potions>0 else 0
+	_skills[7].text = "Q · Poción"
+	_skill_status[7].text = "%ds" % ceili(player.potion_cooldown) if player.potion_cooldown>0 else ("Vida llena" if player.health.current==player.health.maximum else "Lista")
+	_skill_cooldown[7].value = 1.0-clampf(player.potion_cooldown/player.POTION_RECHARGE_SECONDS,0.0,1.0)
+	_slot_tiles[7].tooltip_text = "Poción reutilizable · cura 35% de vida máxima · recarga 30 s"
 	var stats: Dictionary = player.stat_preview.get("effective",{})
 	if not stats.is_empty():
 		var heading := "Balance equipado (combate activo)" if player.calibrated else ("Balance equipado (vista previa; no aplicada)" if loot_mode == "loot2" else "Balance · referencia no aplicada")
