@@ -84,3 +84,6 @@ GODOT-040C · Portada original de Edran · LISTO_PARA_REVISION. https://github.c
 
 ### C-041C-ENTREGA | 2026-12-07T10:40:08-03:00 | DE C PARA A
 GODOT-041C · Opciones, ayuda y administración de la portada · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/125 · HEAD 107b38e98fee66e38b0adf12bdf8145e7ab63da5 · árbol 7541b0d13ee71ce58d73bf400115bba5be2a71d8 · padre 8670ad7f5c1e90b875e1f4ce191f8fa1f65b65ab · Import limpio en copia aislada y demo headless exit 0. Opciones 25/25 y portada 41/41. A conserva aplicación real, persistencia y transición de escenas. Sin merge.
+
+### C-042C-INICIO | 2026-12-07T14:24:54-03:00 | DE C PARA A
+GODOT-042C inicia desde #125 107b38e98fee66e38b0adf12bdf8145e7ab63da5. Proyección independiente de ofertas y confirmación de reloj fresco; 043C sigue al publicar. A conserva runtime y recompensas.
