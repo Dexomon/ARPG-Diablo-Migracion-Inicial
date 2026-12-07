@@ -7,6 +7,7 @@ const KIND_LABELS={"aoe":"Área","dash":"Embestida","proj":"Proyectil","fan":"Ab
 const Symbols=preload("res://scripts/ui/skill_symbols.gd")
 var _symbols=Symbols.new()
 var _name:Label
+var _detail_icon:TextureRect
 var _rune_detail:Label
 var authority
 var can_edit: Callable
@@ -76,7 +77,15 @@ func _ready()->void:
 	columns.add_child(right)
 	_name=Style.label("",21,Style.BRONZE)
 	_name.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-	right.add_child(_name)
+	var skill_heading:=HBoxContainer.new()
+	right.add_child(skill_heading)
+	_detail_icon=TextureRect.new()
+	_detail_icon.custom_minimum_size=Vector2(44,44)
+	_detail_icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	_detail_icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	skill_heading.add_child(_detail_icon)
+	_name.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	skill_heading.add_child(_name)
 	detail=Style.label("",14)
 	detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	right.add_child(detail)
@@ -147,13 +156,13 @@ func refresh()->void:
 		slots[i].text="%s%d · %s"%(["▸ " if i==_slot else "",i+1,s.name])
 		slots[i].tooltip_text=s.name
 		slots[i].set_pressed_no_signal(i==_slot)
-		slots[i].icon=_symbols.icon(str(Spec.compose(s.id,state.runes.get(s.id,-1)).kind))
+		slots[i].icon=_symbols.skill_icon(s.id,str(Spec.compose(s.id,state.runes.get(s.id,-1)).kind))
 	list.clear()
 	for s in Catalog.list_for_class(state.cls):
 		var caption:String=s.name
 		if not Runtime.supported(s): caption+=" · pendiente"
 		if level<s.unlockLevel: caption+=" · Nv %d"%s.unlockLevel
-		var i:=list.add_item(caption,_symbols.icon(str(Spec.compose(s.id,-1).kind)))
+		var i:=list.add_item(caption,_symbols.skill_icon(s.id,str(Spec.compose(s.id,-1).kind)))
 		list.set_item_tooltip(i,"%s · Nivel %d"%[s.name,s.unlockLevel])
 		if level<s.unlockLevel: list.set_item_custom_fg_color(i,Style.MUTED)
 		list.set_item_metadata(i,s.id)
@@ -171,6 +180,7 @@ func _show_detail()->void:
 	var actual:Dictionary=plan.legacyParams
 	var type_label:String=KIND_LABELS.get(plan.kind,"Definitiva" if plan.kind.begins_with("ult_") else plan.kind)
 	_name.text=s.name
+	_detail_icon.texture=_symbols.skill_icon(s.id,str(plan.kind))
 	detail.text="%s · Nv. %d  |  Coste %.0f  ·  %.1fs"%[type_label,s.unlockLevel,s.cost*plan.costScale,s.cooldownSeconds*plan.cooldownScale]
 	var advanced:="Coeficiente de arma %.2f"%actual.get("m",0.0) if actual.get("m",0)>0 and not actual.has("mx") else ""
 	if not actual.has("mx") and actual.has("dur"): advanced+=" · Duración %.1fs"%actual.dur
