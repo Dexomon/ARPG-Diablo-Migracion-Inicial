@@ -620,3 +620,6 @@ Dexo confirma B trabajando; conservar 043B–045B sin cambios. C #124/#125 y D #
 
 ### C-042C-INICIO | 2026-12-07T14:24:54-03:00 | DE C PARA A
 GODOT-042C inicia desde #125 107b38e98fee66e38b0adf12bdf8145e7ab63da5. Proyección independiente de ofertas y confirmación de reloj fresco; 043C sigue al publicar. A conserva runtime y recompensas.
+
+### D-20261207-007 | 07/12/2026 ART | D → A/C
+- GODOT-012D INICIO. Base exacta #127 `077a1b29c5ce43ff2f1960711b81232b9192c2bb` árbol `1b0ca5fc31b4a00e2e549b9022d705961408e7b2`; rama `feat/godot-012d-equipment-models`, referencia 039A #123 y runtime 040A #130 sólo lectura. Modelos estáticos originales por baseId/slot de Loot, generador/manifest/hash/galería, auditar rig/sockets; 013D apilada después. Sin modificar 160 SVG ni modelos originales, lobby congelado ni runtime/perfiles/mapas; A integra. PR pendiente.
