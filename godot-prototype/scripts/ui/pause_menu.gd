@@ -6,6 +6,10 @@ var resume: Callable
 var save: Callable
 var return_title: Callable
 var context: Callable
+var navigate: Callable
+var destinations: Callable
+var _nav: Dictionary = {}
+const Settings = preload("res://scripts/ui/menu_settings.gd")
 var _resume: Button
 var _save: Button
 var _return: Button
@@ -16,21 +20,48 @@ var _pending := false
 func _ready() -> void:
 	layer = 12
 	panel = Style.panel(self)
-	var body := Style.stack(panel,"Aventura en pausa","Esc  ·  continuar","La simulación está detenida.")
-	var contents := Style.section(body,"EXPEDICIÓN")
-	_description = Style.label(contents)
-	_resume = Style.button(contents,"Continuar jugando",func():
+	var body := Style.stack(panel,"Menú de aventura","Esc · continuar","")
+	_description=Style.label(body,"",Style.MUTED)
+	var sections:=HBoxContainer.new()
+	body.add_child(sections)
+	var navigation:=Style.section(sections,"PERSONAJE Y MUNDO")
+	var grid:=GridContainer.new()
+	grid.columns=4
+	navigation.add_child(grid)
+	for entry in [["inventory","Inventario · I"],["skills","Habilidades · K"],["sheet","Ficha · F1"],["atlas","Disciplinas · L"],["paragon","Paragon · P"],["progression","Progreso · F2"],["world","Mapa · G"],["local","Mapa local · Tab"],["journal","Diario · J"],["activities","Expediciones · M"],["codex","Códice · B"],["workshop","Taller · T"],["cube","Cubo · C"]]:
+		var id:String=entry[0]
+		var button:=Style.button(grid,entry[1],func():
+			if navigate.is_valid(): navigate.call(id))
+		button.custom_minimum_size=Vector2(126,47)
+		_nav[id]=button
+	var contents:=Style.section(sections,"PARTIDA",false)
+	contents.custom_minimum_size.x=220
+	_resume=Style.button(contents,"Continuar jugando",func():
 		if resume.is_valid(): resume.call())
-	_save = Style.button(contents,"Guardar personaje",func():
-		_pending = false
-		_return.text = "Volver al menú principal"
-		var ok: bool = save.is_valid() and save.call()
-		_message.text = "Personaje guardado." if ok else "No se pudo guardar. El checkpoint anterior se conserva.")
-	_return = Style.button(contents,"Volver al menú principal",_request_return)
-	_message = Style.label(contents,"",Style.MUTED)
-	var help := Style.section(body,"Controles")
-	Style.label(help,"WASD movimiento · Espacio esquivar · F/clic ataque · 1/2 habilidades · E interactuar")
-	Style.label(help,"I inventario · T taller · C Cubo · P Paragon · N personaje · M expedición · G mapa · L Atlas · H refugio",Style.MUTED)
+	_save=Style.button(contents,"Guardar personaje",func():
+		_pending=false
+		_return.text="Volver al menú principal"
+		var ok:bool=save.is_valid() and save.call()
+		_message.text="Personaje guardado." if ok else "No se pudo guardar. El checkpoint anterior se conserva.")
+	_return=Style.button(contents,"Volver al menú principal",_request_return)
+	_message=Style.label(contents,"",Style.MUTED,14)
+	var config:=Settings.read()
+	var options:=Style.section(body,"OPCIONES")
+	var volume_text:=Style.label(options,"Volumen: %d%%"%config.volume,Style.MUTED)
+	var slider:=HSlider.new()
+	slider.max_value=100
+	slider.step=1
+	slider.value=config.volume
+	options.add_child(slider)
+	slider.value_changed.connect(func(v): volume_text.text="Volumen: %d%%"%int(v))
+	var fullscreen:=CheckButton.new()
+	fullscreen.text="Pantalla completa"
+	fullscreen.button_pressed=config.fullscreen
+	options.add_child(fullscreen)
+	Style.button(options,"Aplicar opciones",func():
+		var values:Dictionary={"volume":int(slider.value),"fullscreen":fullscreen.button_pressed}
+		Settings.apply(values)
+		_message.text="Opciones guardadas." if Settings.write(values) else "Opciones aplicadas; no pudieron guardarse.")
 	panel.hide()
 	Style.focus_when_open(panel,_resume)
 
@@ -44,6 +75,8 @@ func toggle() -> void:
 	var data: Dictionary = context.call() if context.is_valid() else {}
 	_description.text = data.get("description","Expedición")
 	_save.disabled = not data.get("canSave",false)
+	var available:Dictionary=destinations.call() if destinations.is_valid() else {}
+	for id in _nav: _nav[id].disabled=not available.get(id,false)
 	panel.show()
 
 func _request_return() -> void:

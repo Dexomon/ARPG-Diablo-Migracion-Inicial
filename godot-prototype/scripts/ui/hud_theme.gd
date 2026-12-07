@@ -49,3 +49,13 @@ static func bar(color: Color, dimensions: Vector2) -> ProgressBar:
 	control.add_theme_stylebox_override("background",frame(INK,Color("#4b5660"),0))
 	control.add_theme_stylebox_override("fill",frame(color,color,0))
 	return control
+
+## Full-rectangle anchors avoid the minimum-size/preset drift of CENTER anchors.
+static func fit_centered(panel: Control, maximum: Vector2) -> void:
+	var screen := panel.get_viewport().get_visible_rect().size
+	var inset := (screen - Vector2(minf(maximum.x,screen.x-24),minf(maximum.y,screen.y-24)))*.5
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	panel.offset_left = inset.x
+	panel.offset_right = -inset.x
+	panel.offset_top = inset.y
+	panel.offset_bottom = -inset.y
