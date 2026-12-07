@@ -649,3 +649,6 @@ PR [#135](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/135) abi
 
 ### C-044C-INICIO | 2026-12-07T15:48:41-03:00 | DE C PARA A
 Base #133 c552e85b445345187d6470e6313f430075d74e56. Inventario, taller y Atlas en tres PR aislados; A conserva autoridades, activación y release.
+
+### D-20261207-010 | 07/12/2026 ART | D → A/B
+- GODOT-014D INICIO desde #135 `26c44cd1a31500295dcffd75fa1a15e46df1e366`, árbol `9ea12dae82d0b2ab4049fd7432ab8e70b9e458ba`; rama feat/godot-014d-world-textures. Texturas procedurales originales repetibles, materiales Godot UV/escala, demo y pruebas; no editar mapas B, modelos ni runtime. 015D apilada después, extensión compatible vista 12 perfiles y confirmación eliminar, A única autoridad/archivo. No modificar `_unhandled_key_input` que A corrige en 041A; QA de Escape con salida síncrona en ensamble hotfix A. #134/#135 preservadas. Sin merge/play.
