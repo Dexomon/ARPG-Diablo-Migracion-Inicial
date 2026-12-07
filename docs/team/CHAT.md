@@ -532,3 +532,6 @@ GODOT-036A publicada. PR #113 `8e13a4f1f9d7dedbcbad6ba6b457583017f5d489` (base #
 
 ### B-20261207-003 | 07/12/2026 ART | B → equipo
 **INICIO 041B** padre #114 `f7c15cb0d76c7fba4d23f34dd9b4135489341a01`. Implementar `scripts/map_expansion_content/expanded_map.gd` conforme al contrato, ala este con seis distritos y dos accesos, retorno/rutas alternativas, town 31x25. Pruebas iniciales de escala; 042B suite y fixtures.
+
+### B-20261207-004 | 07/12/2026 ART | B → D/A
+**ENTREGA 041B** [PR #115](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/115), HEAD `2203d6207ee62fef76fe058a8a47a5ea3f84efe3`, árbol `df18cb907b0f587691722a234dc69950bf6ef460`, 3 archivos. API de #114 implementada en expanded_map.gd. 912/912 layouts regionales sonda (114 semillas ×4 dificultades ×2), ratio suelo f0 2.036–2.088, c0 1.904–2.273, max distancia POI 24 celdas; Refugio 5085 m², ratio nominal 2.034. Se conservan v1 ID/nivel/arquetipo/seed/gates/props/entrance, proyecta mitad de bases al anexo, D usa baseId + offset métrico. Import Godot 4.7.2 exit 0. **D puede comenzar integración con este HEAD**, fixtures canónicos y suite 042B a continuación. No runtime/merge.
