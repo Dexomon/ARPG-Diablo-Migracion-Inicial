@@ -7,6 +7,19 @@ var _symbols = Symbols.new()
 const SLOTS := ["arma","casco","pecho","guantes","botas","anillo","amuleto"]
 const SLOT_NAMES := ["Arma","Casco","Coraza","Guantes","Botas","Anillo","Amuleto"]
 var inventory
+var workshop
+var open_gem:Callable
+var open_alternate:Callable
+var _gem_grid: HBoxContainer
+var _gem_count: Label
+var _socket_rows:Dictionary={}
+var _comparison_cache:Dictionary={}
+var _loose_gems:Dictionary={}
+var _socket_detail:HBoxContainer
+var _stats_summary:Label
+var _alternate_button:Button
+var _gear_scroll:ScrollContainer
+var _bag_scroll:ScrollContainer
 var compare_provider: Callable
 var identity_provider: Callable
 var _item_art:TextureRect
@@ -79,18 +92,32 @@ func _ready() -> void:
 	var close := Button.new()
 	close.text = "Cerrar · Esc"
 	close.pressed.connect(func(): panel.hide())
+	if open_alternate.is_valid():
+		_alternate_button=Button.new()
+		_alternate_button.text="Vista compacta"
+		_alternate_button.pressed.connect(func():open_alternate.call())
+		header.add_child(_alternate_button)
 	header.add_child(close)
 	var columns := HBoxContainer.new()
 	columns.add_theme_constant_override("separation",12)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	stack.add_child(columns)
-	var gear := _stack(columns,"EQUIPADO",174)
+	var gear := _stack(columns,"EQUIPADO",194)
 	_gear_grid = GridContainer.new()
 	_gear_grid.columns = 2
 	_gear_grid.add_theme_constant_override("h_separation",5)
 	_gear_grid.add_theme_constant_override("v_separation",5)
-	gear.add_child(_gear_grid)
-	var bag := _stack(columns,"MOCHILA",335)
+	_gear_scroll=ScrollContainer.new()
+	_gear_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	_gear_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	_gear_scroll.custom_minimum_size.y=90
+	gear.add_child(_gear_scroll)
+	_gear_scroll.add_child(_gear_grid)
+	_gear_grid.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_stats_summary=Style.label("",13,Style.MUTED)
+	_stats_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	gear.add_child(_stats_summary)
+	var bag := _stack(columns,"MOCHILA",355)
 	_capacity=Style.label("",13,Style.MUTED)
 	bag.add_child(_capacity)
 	var tools_row:=HBoxContainer.new()
@@ -109,7 +136,24 @@ func _ready() -> void:
 	_bag_grid.columns = 6
 	_bag_grid.add_theme_constant_override("h_separation",5)
 	_bag_grid.add_theme_constant_override("v_separation",5)
-	bag.add_child(_bag_grid)
+	_bag_scroll=ScrollContainer.new()
+	_bag_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	_bag_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	_bag_scroll.custom_minimum_size.y=115
+	bag.add_child(_bag_scroll)
+	_bag_scroll.add_child(_bag_grid)
+	if workshop!=null and open_gem.is_valid():
+		var gem_header:=HBoxContainer.new()
+		bag.add_child(gem_header)
+		_gem_count=Style.label("GEMAS",14,Style.BRONZE)
+		_gem_count.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		gem_header.add_child(_gem_count)
+		var gem_scroll:=ScrollContainer.new()
+		gem_scroll.custom_minimum_size.y=62
+		gem_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+		bag.add_child(gem_scroll)
+		_gem_grid=HBoxContainer.new()
+		gem_scroll.add_child(_gem_grid)
 	var detail := _stack(columns,"PIEZA SELECCIONADA",250)
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var scroll := ScrollContainer.new()
@@ -129,6 +173,8 @@ func _ready() -> void:
 	_item_name.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	_item_name.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	preview_row.add_child(_item_name)
+	_socket_detail=HBoxContainer.new()
+	detail.add_child(_socket_detail)
 	detail.add_child(scroll)
 	_detail = Style.label("Seleccioná una pieza para ver sus atributos.",15)
 	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -161,7 +207,7 @@ func _ready() -> void:
 	_remove_button.custom_minimum_size.y = 40
 	_remove_button.pressed.connect(_unequip)
 	detail.add_child(_remove_button)
-	message = Style.label("Clic: inspeccionar · clic derecho: equipar / desequipar",13,Style.MUTED)
+	message = Style.label("Clic: inspeccionar · derecho: equipar / desequipar · gema: engarzar",13,Style.MUTED)
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	stack.add_child(message)
 	bag_list = ItemList.new()
@@ -173,11 +219,52 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit)
 	_fit()
 	panel.hide()
-	inventory.changed.connect(refresh)
+	if workshop!=null and workshop.ready():workshop.changed.connect(_refresh_if_open)
+	else:inventory.changed.connect(_refresh_if_open)
 	refresh()
 
 func _fit() -> void:
-	Style.fit_centered(panel,Vector2(1070,570))
+	Style.fit_centered(panel,Vector2(1120,650))
+	if _bag_grid!=null:
+		_bag_grid.columns=6
+
+func _refresh_if_open()->void:
+	if panel.visible:refresh()
+
+func _socket_text(item:Dictionary)->String:
+	var sockets:Array=_socket_rows.get(item.get("id",""),[])
+	if sockets.is_empty():return ""
+	var lines:=PackedStringArray()
+	for gem in sockets:
+		lines.append("◇ Libre" if gem==null else "◆ %s · R%d"%[str(gem.type).capitalize(),int(gem.rank)])
+	return "\n".join(lines)
+
+func _gem_selected(id:String)->void:
+	if panel.visible and _loose_gems.has(id) and open_gem.is_valid():open_gem.call(id)
+
+func _refresh_gems()->void:
+	_socket_rows.clear()
+	_loose_gems.clear()
+	if workshop==null or not workshop.ready():return
+	var shop:Dictionary=workshop.snapshot().get("shop",{})
+	for wrapper in shop.get("items",[]):_socket_rows[wrapper.original.id]=wrapper.sockets
+	if _gem_grid==null:return
+	for child in _gem_grid.get_children():
+		_gem_grid.remove_child(child)
+		child.queue_free()
+	for gem in shop.get("loose",[]):
+		_loose_gems[gem.id]=gem
+		var tile:=Button.new()
+		tile.custom_minimum_size=Vector2(46,42)
+		tile.icon=_symbols.gem_icon(gem)
+		tile.expand_icon=true
+		tile.add_theme_constant_override("icon_max_width",28)
+		tile.text="R%d"%int(gem.rank)
+		tile.tooltip_text="%s · rango %d\nClic para elegir dónde engarzar"%[str(gem.type).capitalize(),int(gem.rank)]
+		tile.pressed.connect(_gem_selected.bind(gem.id))
+		_gem_grid.add_child(tile)
+	_gem_count.text="GEMAS · %d"%_loose_gems.size()
+	if _loose_gems.is_empty():_gem_grid.add_child(Style.label("No hay gemas sueltas",13,Style.MUTED))
 
 func _identity(item: Dictionary) -> Dictionary:
 	return identity_provider.call(item) if not item.is_empty() and identity_provider.is_valid() and item.has("baseId") else {}
@@ -220,7 +307,23 @@ func _tile(text: String, item: Dictionary, kind: String, key: String, dimensions
 		var rarity := _rarity(item,identity)
 		tile.add_theme_color_override("font_color",rarity)
 		tile.add_theme_stylebox_override("normal",Style.frame(Style.INK,rarity.darkened(.1),3))
-		tile.tooltip_text = _symbols.item_title(item,identity,inventory.label_for(item))+"\nClic derecho: "+("equipar" if kind=="bag" else "desequipar")
+		tile.tooltip_text = _symbols.item_title(item,identity,inventory.label_for(item))+"\n"+inventory.details_for(item)
+		var sockets:=_socket_text(item)
+		if not sockets.is_empty():
+			tile.tooltip_text+="\n"+sockets
+			var dots:=Style.label("".join(_socket_rows[item.id].map(func(g):return "◇" if g==null else "◆")),12,Color("#8ed9ed"))
+			tile.add_child(dots)
+			dots.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+			dots.offset_left=-40
+			dots.offset_top=-18
+			dots.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+			dots.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		tile.tooltip_text+="\nClic derecho: "+("equipar" if kind=="bag" else "desequipar")
+		if kind=="bag" and compare_provider.is_valid():
+			var base_tooltip:=tile.tooltip_text
+			tile.mouse_entered.connect(func():
+				if is_instance_valid(tile) and panel.visible:
+					tile.tooltip_text=base_tooltip+_hover_comparison(str(item.id)))
 		tile.pressed.connect(_select.bind(kind,key))
 		tile.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_RIGHT and panel.visible:
@@ -232,6 +335,8 @@ func _tile(text: String, item: Dictionary, kind: String, key: String, dimensions
 
 func refresh() -> void:
 	if bag_list == null: return
+	_comparison_cache.clear()
+	_refresh_gems()
 	bag_list.clear()
 	gear_list.clear()
 	for container in [_bag_grid,_gear_grid]:
@@ -240,6 +345,7 @@ func refresh() -> void:
 			child.queue_free()
 	var bag: Array = inventory.bag()
 	var equipment: Dictionary = inventory.equipment()
+	_stats_summary.text="%d / %d ranuras usadas"%[equipment.size(),SLOTS.size()]
 	var total:int=bag.size()
 	if inventory.mode()=="loot2": bag=bag.filter(func(item): return Filters.matches(item,_filter))
 	var query:=_search.text.strip_edges().to_lower()
@@ -322,9 +428,40 @@ func _show_detail() -> void:
 	_item_art.visible=_item_art.texture!=null
 	_item_name.add_theme_color_override("font_color",Style.BRONZE if item.is_empty() else _rarity(item,identity))
 	_detail.text = "Seleccioná un objeto de la mochila o del equipo." if item.is_empty() else inventory.details_for(item).trim_prefix(_name(item)+"\n")
+	for child in _socket_detail.get_children():
+		_socket_detail.remove_child(child)
+		child.queue_free()
+	if not item.is_empty():
+		for gem in _socket_rows.get(item.id,[]):
+			if gem==null:
+				var slot:=Style.label("◇ Libre",13,Style.MUTED)
+				_socket_detail.add_child(slot)
+			else:
+				var icon:=TextureRect.new()
+				icon.texture=_symbols.gem_icon(gem)
+				icon.custom_minimum_size=Vector2(30,30)
+				icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+				icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				icon.tooltip_text="%s · R%d"%[str(gem.type).capitalize(),int(gem.rank)]
+				_socket_detail.add_child(icon)
 	if item.is_empty():
 		_selected_kind = ""
 		_selected_key = ""
+
+func _comparison_for(id:String)->Dictionary:
+	if not compare_provider.is_valid():return {}
+	if not _comparison_cache.has(id):_comparison_cache[id]=compare_provider.call(id)
+	return _comparison_cache[id]
+
+func _hover_comparison(id:String)->String:
+	var result:=_comparison_for(id)
+	if not result.get("available",false):return "\n"+str(result.get("reason","No equipable"))
+	var lines:=PackedStringArray(["","AL EQUIPAR"])
+	for metric in result.metrics:
+		var delta:float=metric.new-metric.old
+		var formatted:="%+.1f%%"%(delta/metric.old*100.0) if absf(metric.old)>.00001 else "%+.2f"%delta
+		lines.append("%s %s %s"%[metric.name,"↑" if delta>.00001 else ("↓" if delta<-.00001 else "="),formatted])
+	return "\n".join(lines)
 
 func _show_comparison(item: Dictionary) -> void:
 	for node in _comparison.get_children():
@@ -332,7 +469,7 @@ func _show_comparison(item: Dictionary) -> void:
 		node.queue_free()
 	_compare_hint.text = ""
 	if item.is_empty() or _selected_kind != "bag" or not compare_provider.is_valid(): return
-	var result: Dictionary = compare_provider.call(str(item.id))
+	var result: Dictionary = _comparison_for(str(item.id))
 	_comparison.add_child(Style.label("CAMBIO AL EQUIPAR",14,Style.BRONZE))
 	if not result.get("available",false):
 		_compare_hint.text = result.get("reason","Comparación no disponible")

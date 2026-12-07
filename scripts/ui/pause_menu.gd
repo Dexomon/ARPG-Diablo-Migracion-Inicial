@@ -8,6 +8,9 @@ var return_title: Callable
 var context: Callable
 var navigate: Callable
 var destinations: Callable
+var combat_mode: Callable
+var set_combat_mode:Callable
+var _combat_option:OptionButton
 var _nav: Dictionary = {}
 const Settings = preload("res://scripts/ui/menu_settings.gd")
 var _resume: Button
@@ -57,7 +60,18 @@ func _ready() -> void:
 	var fullscreen:=CheckButton.new()
 	fullscreen.text="Pantalla completa"
 	fullscreen.button_pressed=config.fullscreen
-	options.add_child(fullscreen)
+	var control_row:=HBoxContainer.new()
+	options.add_child(control_row)
+	control_row.add_child(fullscreen)
+	if combat_mode.is_valid():
+		_combat_option=OptionButton.new()
+		_combat_option.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		for mode in ["Combate clásico","Combate manual móvil","Combate automático móvil"]:_combat_option.add_item(mode)
+		_combat_option.tooltip_text="F3 alterna estos modos. Manual: mantené F o clic izquierdo para atacar."
+		_combat_option.select(int(combat_mode.call()))
+		_combat_option.item_selected.connect(func(i:int):
+			if set_combat_mode.is_valid():set_combat_mode.call(i))
+		control_row.add_child(_combat_option)
 	Style.button(options,"Aplicar opciones",func():
 		var values:Dictionary={"volume":int(slider.value),"fullscreen":fullscreen.button_pressed}
 		Settings.apply(values)
@@ -72,6 +86,7 @@ func toggle() -> void:
 	_pending = false
 	_return.text = "Volver al menú principal"
 	_message.text = ""
+	if _combat_option!=null:_combat_option.select(int(combat_mode.call()))
 	var data: Dictionary = context.call() if context.is_valid() else {}
 	_description.text = data.get("description","Expedición")
 	_save.disabled = not data.get("canSave",false)

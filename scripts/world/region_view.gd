@@ -23,6 +23,8 @@ const SiteView = preload("res://scripts/discovery_view/view.gd")
 const EntranceCatalog = preload("res://scripts/interior_entrance_view/catalog.gd")
 const SliceLandmarks = preload("res://scripts/slice_landmark_view/view.gd")
 const EntranceView = preload("res://scripts/interior_entrance_view/view.gd")
+const WaypointPlacement=preload("res://scripts/waypoint_core/projection.gd")
+var waypoint_placement:Dictionary={}
 var site_placements: Array = []
 var site_view: Node3D
 var entrance_views: Dictionary = {}
@@ -52,7 +54,12 @@ func _ready() -> void:
 	add_child(site_view)
 	if not site_view.build(site_placements,tile_size,Vector3(-_layout.width*tile_size/2,0,-_layout.height*tile_size/2)):
 		site_placements.clear()
-	road_plan = Detail.road_plan(_layout,site_placements)
+	# Reserve the real stone before landmarks/decorations are placed.
+	var road_targets:Array=site_placements.duplicate(true)
+	if _layout.zoneId in ["f0","f1","f2","f3","f4"]:
+		waypoint_placement=WaypointPlacement.project_region(_layout,site_placements)
+		if not waypoint_placement.is_empty():road_targets.append(waypoint_placement.cell)
+	road_plan = Detail.road_plan(_layout,road_targets)
 	var accent := Color(Detail.KIT[_layout.paletteId][2])
 	_ground_material = Detail.material(_layout,tile_size,Color(palette[0]),accent,road_plan,false)
 	_wall_material = Detail.material(_layout,tile_size,Color(palette[1]).darkened(.3),accent,{},true)
@@ -76,10 +83,15 @@ func _ready() -> void:
 	art.name = "DetailedBiome"
 	add_child(art)
 	var preserved := site_placements.duplicate(true)
+	if not waypoint_placement.is_empty():
+		# Also reserve adjacent tiles so no small scenery obscures the stone.
+		var p:=Vector2i(waypoint_placement.cell.x,waypoint_placement.cell.y)
+		for d in [Vector2i.ZERO,Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+			preserved.append({"x":p.x+d.x,"y":p.y+d.y})
 	var planned := SliceLandmarks.plan(_layout)
 	if not planned.is_empty():
 		var blocked: Array[Vector2i] = []
-		for cell in _layout.gates+_layout.spawns+_layout.props+[_layout.entrance]+site_placements:
+		for cell in _layout.gates+_layout.spawns+_layout.props+[_layout.entrance]+preserved:
 			var point:=Vector2i(cell.x,cell.y)
 			if point not in blocked: blocked.append(point)
 		for cell in road_plan:
@@ -201,6 +213,9 @@ func _add_scenery(accent: Color, ground: Color) -> void:
 	var reserved := {}
 	for p in _layout.spawns+_layout.gates+_layout.props+[_layout.entrance]+site_placements:
 		reserved[Vector2i(p.x,p.y)] = true
+	if not waypoint_placement.is_empty():
+		var cell:=Vector2i(waypoint_placement.cell.x,waypoint_placement.cell.y)
+		for d in [Vector2i.ZERO,Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:reserved[cell+d]=true
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _layout.seed ^ 0xFEDCA
 	var transforms: Array[Transform3D] = []

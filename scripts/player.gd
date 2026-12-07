@@ -222,7 +222,7 @@ func _tick_sprint(held: bool, moving: bool, delta: float) -> bool:
 	return running
 
 func _wants_basic_attack() -> bool:
-	if Input.is_action_just_pressed("attack") or (not block_menu_click and Input.is_action_just_pressed("attack_mouse")):
+	if Input.is_action_pressed("attack") or (not block_menu_click and Input.is_action_pressed("attack_mouse")):
 		return true
 	if attack_mode != 2: return false
 	var closest: Node3D = null

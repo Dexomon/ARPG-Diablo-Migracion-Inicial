@@ -101,9 +101,12 @@ const RegionBridge = preload("res://scripts/integration/region_scene_bridge.gd")
 const RegionView = preload("res://scripts/world/region_view.gd")
 const RegionMap = preload("res://scripts/world/region_minimap.gd")
 const WaypointPanel=preload("res://scripts/ui/transit_panel.gd")
-const WaypointProjection=preload("res://scripts/waypoint_core/projection.gd")
 var waypoint_panel
 var waypoint_node:Node3D
+var waypoint_cell:=Vector2i(-1,-1)
+var waypoint_guide:=false
+var _waypoint_material:StandardMaterial3D
+var _waypoint_sign:Label3D
 var waypoint_zones:Array=[]
 var waypoint_revision:=0
 
@@ -148,6 +151,7 @@ var dungeon_panel
 var dungeon_minimap
 var dungeon_layout: Dictionary = {}
 var _transitioning := false
+const MenuSettings=preload("res://scripts/ui/menu_settings.gd")
 const PauseMenu = preload("res://scripts/ui/pause_menu.gd")
 var pause_menu
 const CharacterSheet = preload("res://scripts/ui/character_sheet.gd")
@@ -242,7 +246,7 @@ func _ready() -> void:
 	_base_environment = env
 	add_child(world)
 	player = Player.new()
-	player.attack_mode = clampi(int(ProjectSettings.get_setting("edran/attack_mode",1)),0,2)
+	player.attack_mode = MenuSettings.read_combat_mode() if _save_allowed else clampi(int(ProjectSettings.get_setting("edran/attack_mode",1)),0,2)
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	player.character_class = selected_class
 	if inventory.mode() == "loot2":
@@ -304,22 +308,28 @@ func _ready() -> void:
 	camera.current = true
 	_update_camera(1.0)
 	add_child(hud)
+	hud.return_requested.connect(func():
+		if not player.inventory_open and region_journey!=null:
+			player.block_menu_click=true
+			_begin_field_return())
 	hud.menu_requested.connect(func():
 		if not player.inventory_open and not _transitioning: _toggle_menu(pause_menu))
 	if calibrated and "--legacy-ui" not in args:
-		legacy_inventory_panel=inventory_panel
+		# Restore the fixed equipment slots and bag as the primary panel.
+		legacy_inventory_panel=ArsenalPanel.new()
 		legacy_inventory_panel.inventory=inventory
+		legacy_inventory_panel.workshop=workshop
 		legacy_inventory_panel.compare_provider=_compare_item
-		legacy_inventory_panel.identity_provider=workshop.identity
-		legacy_inventory_panel.inspect_selected=_open_build_inspector
+		legacy_inventory_panel.open_legacy=func():_toggle_menu(inventory_panel)
 		add_child(legacy_inventory_panel)
-		inventory_panel=ArsenalPanel.new()
 		inventory_panel.workshop=workshop
-		inventory_panel.open_legacy=func():_toggle_menu(legacy_inventory_panel)
-		inventory_panel.open_gem=func(id):
+		inventory_panel.open_alternate=func():_toggle_menu(legacy_inventory_panel)
+		var gem_action:=func(id):
 			if workshop_panel is SocketPanel:
 				_toggle_menu(workshop_panel)
 				workshop_panel.focus_gem(id)
+		inventory_panel.open_gem=gem_action
+		legacy_inventory_panel.open_gem=gem_action
 	inventory_panel.inventory = inventory
 	inventory_panel.compare_provider = _compare_item
 	if workshop.cube_ready(): inventory_panel.identity_provider = workshop.identity
@@ -333,6 +343,7 @@ func _ready() -> void:
 			add_child(legacy_workshop_panel)
 			workshop_panel=SocketPanel.new()
 			workshop_panel.open_legacy=func():_toggle_menu(legacy_workshop_panel)
+			workshop_panel.open_inventory=func():_toggle_menu(inventory_panel)
 		else:workshop_panel=WorkshopPanel.new()
 		workshop_panel.authority = workshop
 		workshop_panel.inventory = inventory
@@ -398,6 +409,13 @@ func _ready() -> void:
 		waypoint_panel.request=_waypoint_intent
 		add_child(waypoint_panel)
 		local_region_panel = LocalRegionPanel.new()
+		local_region_panel.toggle_route=func(value:bool):
+			waypoint_guide=value
+			_update_waypoint_maps()
+		local_region_panel.request_return=func():
+			if _return_safe():
+				_close_panels()
+				_begin_field_return()
 		add_child(local_region_panel)
 		region_map = RegionMap.new()
 		region_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -419,9 +437,12 @@ func _ready() -> void:
 	pause_menu.context = _pause_context
 	pause_menu.navigate = _navigate_pause
 	pause_menu.destinations = _pause_destinations
+	if calibrated:
+		pause_menu.combat_mode=func():return player.attack_mode
+		pause_menu.set_combat_mode=_set_combat_mode
 	add_child(pause_menu)
 	character_sheet = CharacterSheet.new()
-	character_sheet.configure(player,inventory,func(): return "Dificultad: %s · próxima: %s\nF6 guardar · F9 cargar · F7/F8 dificultad\n%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],["Clásico","Manual móvil","Automático móvil"][player.attack_mode],checkpoint_status])
+	character_sheet.configure(player,inventory,func(): return "Dificultad: %s · próxima: %s\nF6 guardar · F9 cargar · F7/F8 dificultad\nCombate: %s\n%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],["Clásico","Manual móvil","Automático móvil"][player.attack_mode],checkpoint_status])
 	add_child(character_sheet)
 	if player.skill_authority!=null:
 		skill_panel=SkillPanel.new()
@@ -500,22 +521,62 @@ func _build_waypoint(pos:Vector3)->void:
 	waypoint_node.position=pos
 	var stone:=MeshInstance3D.new()
 	var cylinder:=CylinderMesh.new()
-	cylinder.top_radius=1.1;cylinder.bottom_radius=1.3;cylinder.height=.25
+	cylinder.top_radius=1.5;cylinder.bottom_radius=1.8;cylinder.height=.45
+	cylinder.radial_segments=12
 	stone.mesh=cylinder
-	stone.position.y=.13
-	var mat:=StandardMaterial3D.new()
-	mat.albedo_color=Color("#396b7a")
-	mat.emission_enabled=true
-	mat.emission=Color("#73c9df")
-	mat.emission_energy_multiplier=.65
-	stone.material_override=mat
+	stone.position.y=.23
+	var base:=StandardMaterial3D.new()
+	base.albedo_color=Color("#303e48")
+	base.roughness=.85
+	stone.material_override=base
 	waypoint_node.add_child(stone)
-	var sign:=Label3D.new()
-	sign.text="Piedra de tránsito · E"
-	sign.position.y=1.4
-	sign.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-	sign.font_size=42
-	waypoint_node.add_child(sign)
+	_waypoint_material=StandardMaterial3D.new()
+	_waypoint_material.emission_enabled=true
+	_waypoint_material.emission_energy_multiplier=1.8
+	var ring:=MeshInstance3D.new()
+	var torus:=TorusMesh.new()
+	torus.inner_radius=1.03
+	torus.outer_radius=1.34
+	ring.mesh=torus
+	ring.position.y=.49
+	ring.material_override=_waypoint_material
+	waypoint_node.add_child(ring)
+	var crystal:=MeshInstance3D.new()
+	var prism:=CylinderMesh.new()
+	prism.top_radius=0.;prism.bottom_radius=.55;prism.height=2.6;prism.radial_segments=4
+	crystal.mesh=prism
+	crystal.position.y=1.75
+	crystal.material_override=_waypoint_material
+	waypoint_node.add_child(crystal)
+	var beam:=MeshInstance3D.new()
+	var column:=CylinderMesh.new()
+	column.top_radius=.08;column.bottom_radius=.08;column.height=7.;column.radial_segments=8
+	beam.mesh=column
+	beam.position.y=4.8
+	beam.material_override=_waypoint_material
+	waypoint_node.add_child(beam)
+	_waypoint_sign=Label3D.new()
+	_waypoint_sign.position.y=3.7
+	_waypoint_sign.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	_waypoint_sign.font_size=44
+	_waypoint_sign.outline_size=10
+	_waypoint_sign.no_depth_test=true
+	_waypoint_sign.visibility_range_end=32.
+	waypoint_node.add_child(_waypoint_sign)
+	_update_waypoint_appearance()
+
+func _update_waypoint_appearance()->void:
+	if not is_instance_valid(waypoint_node):return
+	var activated:bool=in_refuge or (region_journey!=null and region_journey.zone() in waypoint_zones)
+	var color:=Color("#61daef") if activated else Color("#efb74d")
+	_waypoint_material.albedo_color=color.darkened(.3)
+	_waypoint_material.emission=color
+	_waypoint_sign.modulate=color
+	_waypoint_sign.text="TRÁNSITO ACTIVO · E" if activated else "PIEDRA SIN ACTIVAR · E"
+
+func _update_waypoint_maps()->void:
+	if region_journey==null or not is_instance_valid(region_map):return
+	region_map.set_waypoint(waypoint_cell,region_journey.zone() in waypoint_zones,region_view.tile_size,waypoint_guide)
 
 func _near_waypoint()->bool:
 	return is_instance_valid(waypoint_node) and (in_refuge or region_journey!=null) and interior_view==null and player.global_position.distance_to(waypoint_node.global_position)<2.4
@@ -559,6 +620,9 @@ func _return_safe() -> bool:
 	return true
 
 func _begin_field_return() -> bool:
+	if region_journey!=null and region_journey.zone() not in ["f0","f1","f2","f3","f4"]:
+		hud.notice.text="El regreso rápido está habilitado desde los campos principales."
+		return false
 	if not _return_safe() or player.inventory_open:
 		hud.notice.text="Alejate de los enemigos para regresar al Refugio."
 		return false
@@ -641,6 +705,8 @@ func _build_arena_world() -> void:
 
 func _dispose_world() -> void:
 	waypoint_node=null
+	waypoint_cell=Vector2i(-1,-1)
+	waypoint_guide=false
 	_return_time=0
 	if is_instance_valid(audiovisual): audiovisual.clear_world()
 	_clear_campaign_context()
@@ -711,7 +777,7 @@ func _toggle_menu(window) -> void:
 		if window == dungeon_panel: window.configure(inventory.level,next_difficulty,dungeon_layout.get("activityId",""))
 		if window == local_region_panel:
 			if region_journey == null: return
-			window.configure(region_layout,region_journey.exploration(),region_view.cell_at(player.global_position),inventory.level,region_view.dimensions_m(),region_view.site_placements,region_journey.discovered_sites())
+			window.configure(region_layout,region_journey.exploration(),region_view.cell_at(player.global_position),inventory.level,region_view.dimensions_m(),region_view.site_placements,region_journey.discovered_sites(),waypoint_cell,region_journey.zone() in waypoint_zones,region_view.tile_size,waypoint_guide,_return_safe())
 		if window == region_panel:
 			var current: String = region_journey.zone() if region_journey != null else "town"
 			var discovered: Array = region_journey.travel.snapshot().discovered if region_journey != null else ["town"]
@@ -953,8 +1019,11 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 	remaining = 0
 	boss_spawned = true
 	add_child(_zone)
-	var stone:=WaypointProjection.project_region(region_layout,view.site_placements)
-	if not stone.is_empty():_build_waypoint(view.position_for(stone.cell))
+	var stone:Dictionary=view.waypoint_placement
+	if not stone.is_empty():
+		waypoint_cell=Vector2i(stone.cell.x,stone.cell.y)
+		waypoint_guide=region_layout.zoneId not in waypoint_zones
+		_build_waypoint(view.position_for(stone.cell))
 	var arrival: Vector3 = view.position_for(preparation.arrival)
 	if first: player.reset_expedition(arrival)
 	else:
@@ -976,9 +1045,10 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 	region_map.show()
 	region_map.set_sites(view.site_placements,region_journey.discovered_sites())
 	region_map.update_marker(view.cell_at(player.global_position),inventory.level)
+	_update_waypoint_maps()
 	_campaign_visit(region_layout.zoneId)
 	_snap_camera()
-	hud.notice.text = "Explorá la región · Tab mapa local · G mapa de actos."
+	hud.notice.text = "Seguí la ruta celeste del minimapa hasta la piedra · Tab." if waypoint_guide else "Tab mapa local · G tránsito · H regreso."
 
 func _travel_region(destination: String) -> bool:
 	if region_journey == null or _transitioning or player.inventory_open or not player.health.alive(): return false
@@ -1297,7 +1367,9 @@ func _prompt(text: String, enabled: bool = true) -> Dictionary:
 
 func _interaction_prompt() -> Dictionary:
 	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning: return {}
-	if _near_waypoint():return _prompt("Piedra de tránsito · activar / viajar")
+	if _near_waypoint():
+		if region_journey!=null and not _return_safe():return _prompt("Despejá la zona para usar la piedra",false)
+		return _prompt("Piedra de tránsito · viajar" if in_refuge or region_journey.zone() in waypoint_zones else "Activar piedra de tránsito")
 	if interior_view != null:
 		var npc: String = interior_view.nearby(player)
 		if npc == "town": return _prompt("Regresar al Refugio")
@@ -1354,6 +1426,10 @@ func _interact() -> bool:
 		if region_journey!=null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and region_journey.zone() not in waypoint_zones:
 			waypoint_zones.append(region_journey.zone())
 			if _save_allowed and not save_character():waypoint_zones.pop_back();return false
+			waypoint_guide=false
+			_update_waypoint_appearance()
+			_update_waypoint_maps()
+			hud.notice.text="Piedra activada. Ya podés viajar desde el Refugio."
 		_toggle_menu(waypoint_panel)
 		return true
 	if interior_view != null:
@@ -1431,6 +1507,13 @@ func switch_character(cls: String) -> bool:
 	get_tree().call_deferred("reload_current_scene")
 	return true
 
+func _set_combat_mode(mode:int)->void:
+	if mode<0 or mode>2:return
+	player.attack_mode=mode
+	ProjectSettings.set_setting("edran/attack_mode",mode)
+	if _save_allowed:MenuSettings.write_combat_mode(mode)
+	hud.notice.text="Combate: "+["Clásico","Manual móvil","Automático móvil"][mode]
+
 func _process(delta: float) -> void:
 	var menu_open := _handle_menus()
 	_tick_field_return(delta)
@@ -1443,9 +1526,7 @@ func _process(delta: float) -> void:
 		return
 	if calibrated:
 		if Input.is_action_just_pressed("combat_mode"):
-			player.attack_mode=(player.attack_mode+1)%3
-			ProjectSettings.set_setting("edran/attack_mode",player.attack_mode)
-			hud.notice.text="Combate: "+["Clásico","Manual móvil","Automático móvil"][player.attack_mode]
+			_set_combat_mode((player.attack_mode+1)%3)
 		if Input.is_action_just_pressed("difficulty_down"): next_difficulty = maxi(0,next_difficulty-1)
 		if Input.is_action_just_pressed("difficulty_up"): next_difficulty = mini(3,next_difficulty+1)
 		if Input.is_action_just_pressed("save_character"): save_character()
@@ -1530,6 +1611,7 @@ func _refresh_hud() -> void:
 	if calibrated and workshop.ready():
 		wallet = workshop.wallet_gold()
 	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge or region_journey != null or interior_view != null)
+	hud.set_return_available(region_journey!=null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and interior_view==null, _return_time)
 	if admin_training: hud.status.text="Laboratorio · sin guardado"
 	var focus = null
 	var best := 9.0
@@ -1541,8 +1623,8 @@ func _refresh_hud() -> void:
 				best = distance
 				focus = enemy
 	hud.show_target(focus.inspection() if focus != null else {})
-	if region_journey != null and remaining == 0 and player.health.alive() and _return_time<=0:
-		hud.notice.text = "Zona despejada · explorá las puertas (E)." if _pending_region_gate.is_empty() else "E otra vez para viajar; botín no recogido."
+	if region_journey != null and remaining == 0 and player.health.alive() and _return_time<=0 and not _pending_region_gate.is_empty():
+		hud.notice.text = "E otra vez para viajar; botín no recogido."
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
 N personajes · M expediciones · P Paragon
