@@ -1,3 +1,6 @@
+# GODOT-037A — UX contextual e interacción directa
+Actualizá `play/godot` y abrí el mismo proyecto. I: búsqueda, orden, clic derecho para equipar/desequipar; F1: resumen y pestañas; L: búsqueda y mi raíz; T/C: selección contextual y confirmación fija; J: misiones activas e historial. [Detalle y QA](docs/GODOT-037A.md) · [Auditoría comparativa de ARPG](docs/design/UX_REFERENTES_ARPG_2026-12-07.md). Perfiles compatibles.
+
 # GODOT-036A — Inventario, habilidades y navegación UX
 Actualizá `play/godot` y abrí el mismo proyecto. Esc o botón Menú para acceder a sistemas, I inventario visual, K habilidades y runas compactas. El campo de entrenamiento pasa a Menú principal → Opciones → Administración → Abrir laboratorio de combate (personaje temporal, sin guardado). Los perfiles anteriores se conservan. [Detalle y QA](docs/GODOT-036A.md).
 

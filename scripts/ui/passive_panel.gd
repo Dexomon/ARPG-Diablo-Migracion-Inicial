@@ -6,6 +6,11 @@ var panel: PanelContainer
 var _graph_view
 var _nodes: Dictionary = {}
 var _region_selector: OptionButton
+var _search:LineEdit
+var _matches:OptionButton
+var _home:Button
+var _legend:Label
+var _close:Button
 var _scroll: ScrollContainer
 var _balance: Label
 var _detail: Label
@@ -29,9 +34,10 @@ func _ready() -> void:
 	frame.add_child(header)
 	var heading := Style.label(header,"Atlas de Disciplinas",Style.ACCENT,24)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	Style.label(header,"L / Esc · cerrar",Style.MUTED)
+	_close=Style.button(header,"Cerrar · Esc",panel.hide)
+	_close.size_flags_horizontal=Control.SIZE_SHRINK_END
 	_balance = Style.label(frame,"",Style.GOOD,18)
-	Style.label(frame,"Piloto: 120 nodos · 7 raíces · 9 disciplinas. Los efectos de combate todavía no están activos.",Style.MUTED,14)
+	Style.label(frame,"Planificá tu ruta · efectos de combate aún no activos",Style.MUTED,14)
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(columns)
@@ -40,7 +46,28 @@ func _ready() -> void:
 	columns.add_child(left)
 	_region_selector = OptionButton.new()
 	_region_selector.custom_minimum_size.y = 44
-	left.add_child(_region_selector)
+	var nav:=HBoxContainer.new()
+	left.add_child(nav)
+	_region_selector.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	nav.add_child(_region_selector)
+	_home=Style.button(nav,"Mi raíz",_own_root)
+	_home.size_flags_horizontal=Control.SIZE_SHRINK_END
+	var search_row:=HBoxContainer.new()
+	left.add_child(search_row)
+	_search=LineEdit.new()
+	_search.placeholder_text="Buscar nodo"
+	_search.max_length=60
+	_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	search_row.add_child(_search)
+	_matches=OptionButton.new()
+	_matches.custom_minimum_size.x=160
+	_matches.clip_text=true
+	_matches.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	search_row.add_child(_matches)
+	_search.text_changed.connect(_search_nodes)
+	_matches.item_selected.connect(_focus_match)
+	_search.text_submitted.connect(func(_value): 
+		if _matches.item_count>0 and not _matches.disabled: _focus_match(0))
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.follow_focus = true
@@ -71,7 +98,8 @@ func _ready() -> void:
 	right.add_child(_masteries)
 	_reset = Style.button(right,"Reiniciar asignaciones",_request_reset)
 	_message = Style.label(right,"",Style.ACCENT,14)
-	Style.label(frame,"Verde: asignado · oro: ruta sugerida · violeta: objetivo · N notable / E especialización / J engarce / M maestría / K clave",Style.MUTED,13)
+	_legend=Style.label(frame,"◆ Asignado (verde)  ·  Ruta (oro)  ·  Objetivo (violeta)  ·  Gris: libre",Style.MUTED,13)
+	_search_nodes("")
 	authority.changed.connect(_refresh_if_visible)
 	panel.hide()
 	Style.focus_when_open(panel,_region_selector)
@@ -91,6 +119,34 @@ func toggle() -> void:
 	var region: int = _nodes[_target].region
 	_region_selector.select(region-1)
 	_jump.call_deferred(region)
+
+func _search_nodes(value:String)->void:
+	_matches.clear()
+	var query:=value.strip_edges().to_lower()
+	if not query.is_empty():
+		for id in _nodes:
+			var node:Dictionary=_nodes[id]
+			if (str(node.label)+" "+str(node.discipline)+" "+id).to_lower().contains(query):
+				_matches.add_item("%s · %s"%[node.label,node.discipline])
+				_matches.set_item_metadata(_matches.item_count-1,id)
+	_matches.disabled=_matches.item_count==0
+	if _matches.disabled: _matches.add_item("Sin coincidencias" if not query.is_empty() else "Resultados")
+	else: _matches.select(0)
+
+func _focus_match(index:int)->void:
+	if _matches.disabled or index<0 or index>=_matches.item_count: return
+	_focus_node(str(_matches.get_item_metadata(index)))
+
+func _own_root()->void:
+	_focus_node(authority.graph().roots[authority.snapshot().cls])
+
+func _focus_node(id:String)->void:
+	if not _nodes.has(id): return
+	_select(id)
+	var region:int=_nodes[id].region
+	_region_selector.select(region-1)
+	var button:Control=_graph_view._buttons[id]
+	_scroll.ensure_control_visible.call_deferred(button)
 
 func _jump(region: int) -> void:
 	var pos: Vector2 = _graph_view._regions.get(region,Vector2.ZERO)
@@ -112,7 +168,7 @@ func _refresh() -> void:
 	var state: Dictionary = authority.snapshot()
 	_revision = state.revision
 	var funds: Dictionary = authority.balance()
-	_balance.text = "%d disponibles  ·  %d usados  ·  %d por nivel | Paragon independiente" % [funds.remaining,funds.spent,state.earned.size()]
+	_balance.text = "%d puntos disponibles  ·  %d usados  ·  %d obtenidos" % [funds.remaining,funds.spent,state.earned.size()]
 	var node: Dictionary = _nodes[_target]
 	var owned: bool = _target in state.allocated
 	var root: bool = node.has("root")
@@ -120,12 +176,15 @@ func _refresh() -> void:
 	var path: Array = quote.get("path",[])
 	_graph_view.update_state(state,_target,path)
 	_detail.text = "%s\n%s · %s\nCoste: %d" % [node.label,node.discipline,node.kind,node.cost]
+	_route.tooltip_text=""
 	if root: _route.text = "Tu raíz gratuita." if node.root == state.cls else "Raíz de otra clase. No se compra."
 	elif owned: _route.text = "Asignado. Se puede reembolsar si no desconecta otras compras."
 	elif quote.is_empty(): _route.text = "Sin ruta válida."
 	else:
 		var names: Array = path.map(func(id):return _nodes[id].label)
-		_route.text = "Ruta · %d puntos%s\n%s" % [quote.cost," (saldo insuficiente)" if not quote.affordable else ""," → ".join(names)]
+		_route.text = "Ruta · %d puntos%s"%[quote.cost," (faltan puntos)" if not quote.affordable else ""]
+		_route.tooltip_text=" → ".join(names)
+		_route.mouse_filter=Control.MOUSE_FILTER_PASS
 	_allocate.disabled = root or owned or path.is_empty() or not quote.get("affordable",false)
 	_allocate.text = "Asignar ruta (%d)" % quote.cost if not quote.is_empty() else "Asignar ruta"
 	_refund.disabled = not owned

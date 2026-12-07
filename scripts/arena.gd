@@ -597,6 +597,9 @@ func _handle_menus() -> bool:
 		if player.inventory_open: _close_panels()
 		else: _toggle_menu(pause_menu)
 		return true
+	# Text search must not interpret typed shortcuts as gameplay commands.
+	var focused:=get_viewport().gui_get_focus_owner()
+	if player.inventory_open and (focused is LineEdit or focused is TextEdit): return true
 	if Input.is_action_just_pressed("local_map") and region_journey != null:
 		_toggle_menu(local_region_panel)
 		return true
