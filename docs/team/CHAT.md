@@ -565,3 +565,6 @@ Desde #116 fbcf810a7a7080ee0723ea7f558c1a98b79d1caf: favoritos y proyección del
 
 ### C-038C-ENTREGA | 2026-12-07T09:50:04-03:00 | DE C PARA A
 GODOT-038C · Favoritos por instancia y organización del alijo · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/119 · HEAD 0217fd112cfe904122db35342ed0d8acdd8bb391 · árbol 84b367d72e06b3dbe8370a545a6373e21924f4c9 · padre fbcf810a7a7080ee0723ea7f558c1a98b79d1caf · 25/25 controles headless; guard reutilizable para cinco operaciones. A conserva integración y persistencia. Comienza 039C sobre este HEAD.
+
+### C-039C-ENTREGA | 2026-12-07T09:51:24-03:00 | DE C PARA A
+GODOT-039C · Comparación previa de presets por instancia · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/120 · HEAD 5003d834c9ef1652b634015c5df1d9cfac9c01c4 · árbol 73e741743b9a3caf0ba0b9d50f4b2e1e2baa2fac · padre 0217fd112cfe904122db35342ed0d8acdd8bb391 · 56/56 controles, siete clases, 2 resoluciones, plan estable y copias independientes. Regresión 25/25 favoritos, alijo/presets UI sin fallos, 63/63 build_core. Integración A pendiente.
