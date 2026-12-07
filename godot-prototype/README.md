@@ -1,3 +1,6 @@
+# GODOT-038A — Identidad visual e interacción contextual
+Actualizá `play/godot` y abrí Godot. 140 glifos originales para el grimorio y la barra, selector compacto de siete clases, vista previa por nivel, guía agrupada e indicador E según el contacto. Los mapas actuales y perfiles se conservan. [Detalle y QA](docs/GODOT-038A.md).
+
 # GODOT-037A — UX contextual e interacción directa
 Actualizá `play/godot` y abrí el mismo proyecto. I: búsqueda, orden, clic derecho para equipar/desequipar; F1: resumen y pestañas; L: búsqueda y mi raíz; T/C: selección contextual y confirmación fija; J: misiones activas e historial. [Detalle y QA](docs/GODOT-037A.md) · [Auditoría comparativa de ARPG](docs/design/UX_REFERENTES_ARPG_2026-12-07.md). Perfiles compatibles.
 

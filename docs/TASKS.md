@@ -1,3 +1,10 @@
+## Prioridad actual — UX Edran (07/12/2026)
+- A: GODOT-038A listo (glifos, selector y E contextual); [informe y QA](../godot-prototype/docs/GODOT-038A.md). Siguiente opciones de accesibilidad/control, mando y onboarding.
+- B: 043B/044B variantes de actividad regional y objetivos; 040B–042B aprobados como contenido aislado, integración v2 diferida.
+- C: 038C/039C favoritos, alijo, presets y protección transaccional.
+- D: detener mapas 005D–007D, conservar trabajo; 008D/009D retratos originales y feedback UI audiovisual.
+- Instrucciones y sincronización: rama coordination/edran docs/team/CHAT.md. No merge main ni publicar módulos aislados, no alterar perfiles antiguos.
+
 ## GODOT-035A — consolidación jugable
 Integra D audio y B élites de campaña, Códice de sesión y decoración compatible. [Alcance/QA](../godot-prototype/docs/GODOT-035A.md). No fusionar en main web; distribución play/godot separada. Pendiente: narrativa/decisiones, actividades y transacciones, QA Windows.
 

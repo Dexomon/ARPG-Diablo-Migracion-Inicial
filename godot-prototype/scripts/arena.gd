@@ -1091,6 +1091,72 @@ func _update_camera(delta: float) -> void:
 	var desired: Vector3 = player.global_position + Vector3(0, 10, 8.39)
 	camera.global_position = camera.global_position.lerp(desired, minf(delta * 7, 1))
 
+# Read-only targeting shared by the prompt and the actual E action, so a
+# label cannot choose a different chest or pickup than the interaction.
+func _nearest_interactable() -> Node3D:
+	var nearest: Node3D = null
+	var distance := 2.0
+	for target in get_tree().get_nodes_in_group("interactables"):
+		if not is_instance_valid(target) or target.is_queued_for_deletion() or not target.available():
+			continue
+		var d: float = target.global_position.distance_to(player.global_position)
+		if d <= distance and ((dungeon_run == null and region_journey == null) or CombatPath.clear_path(player,target)):
+			distance = d
+			nearest = target
+	return nearest
+
+func _prompt(text: String, enabled: bool = true) -> Dictionary:
+	return {"text":text,"available":enabled}
+
+func _interaction_prompt() -> Dictionary:
+	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning: return {}
+	if interior_view != null:
+		var npc: String = interior_view.nearby(player)
+		if npc == "town": return _prompt("Regresar al Refugio")
+		if interior_view.markers.has(npc):
+			return _prompt(("Consultar · " if npc == "tablon" else "Hablar · ")+str(Interior.Campaign.npc(npc).name))
+		return {}
+	if in_refuge:
+		var id: String = refuge_view.nearby(player)
+		if id in ["i0","i1","i2","i3"]: return _prompt("Entrar · "+RefugeView.NAMES[id])
+		if id == "world": return _prompt("Elegir destino")
+		if id == "smith" and workshop_panel != null: return _prompt("Abrir taller")
+		if id == "cube" and cube_panel != null: return _prompt("Abrir Cubo")
+		if id in ["crypt","ruins","caverns"]:
+			var activity := DungeonBridge.Catalog.get_activity(id)
+			if inventory.level < activity.minLevel: return _prompt("%s · requiere Nv. %d"%[RefugeView.NAMES[id],activity.minLevel],false)
+			return _prompt("Entrar · "+RefugeView.NAMES[id])
+		return {}
+	var nearest := _nearest_interactable()
+	if nearest is Pickup:
+		if inventory.bag().size() >= inventory.capacity: return _prompt("Inventario lleno",false)
+		var item_name: String = nearest.display_name if not nearest.display_name.is_empty() else inventory.label_for(nearest.payload)
+		return _prompt("Recoger · "+item_name)
+	if nearest is Chest:
+		if inventory.bag().size() >= inventory.capacity: return _prompt("Inventario lleno · Cofre",false)
+		return _prompt("Abrir cofre")
+	if nearest is TrainingNPC: return _prompt("Hablar · Instructor")
+	if region_journey != null:
+		var destination: String = region_view.nearby(player)
+		if not destination.is_empty():
+			var zone := RegionBridge.World.get_zone(destination)
+			var name_text: String = zone.get("name",destination)
+			if not RegionBridge.eligible(destination,inventory.level):
+				return _prompt("%s · requiere Nv. %d"%[name_text,RegionBridge.Catalog.get_region(destination).get("minLevel",1)],false)
+			if player.attack_timer > 0 or player.skill_timer > 0 or player.dodge_timer > 0:
+				return _prompt("Esperá a terminar la acción",false)
+			var has_loot := get_tree().get_nodes_in_group("interactables").any(func(n): return n is Pickup and n.available())
+			if has_loot:
+				return _prompt("Confirmar viaje · perder botín sin recoger" if _pending_region_gate == destination else "Viajar · queda botín sin recoger")
+			return _prompt("Viajar · "+name_text)
+		if is_instance_valid(discovery):
+			var hint: String = discovery.nearby_hint()
+			if not hint.is_empty(): return _prompt("Examinar · "+hint.trim_prefix("E · "))
+		return {}
+	if dungeon_run != null and is_instance_valid(dungeon_portal) and dungeon_portal.in_reach(player) and CombatPath.clear_path(player,dungeon_portal):
+		return _prompt("Salir de la mazmorra" if dungeon_run.can_exit() else "Salida sellada · derrotá a las amenazas",dungeon_run.can_exit())
+	return {}
+
 func _interact() -> bool:
 	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning:
 		return false
@@ -1117,15 +1183,7 @@ func _interact() -> bool:
 				return false
 			return true
 		return false
-	var nearest: Node3D = null
-	var distance := 2.0
-	for target in get_tree().get_nodes_in_group("interactables"):
-		if not target.available():
-			continue
-		var d: float = target.global_position.distance_to(player.global_position)
-		if d <= distance and ((dungeon_run == null and region_journey == null) or CombatPath.clear_path(player,target)):
-			distance = d
-			nearest = target
+	var nearest := _nearest_interactable()
 	if nearest != null and nearest.interact(inventory,player.global_position):
 		if nearest is Pickup: audiovisual.collected_item(nearest.payload)
 		return true
@@ -1234,12 +1292,10 @@ func _process(delta: float) -> void:
 			_last_region_cell = cell
 			if region_journey.reveal(cell): region_map.update_exploration(region_journey.exploration())
 		region_map.update_marker(cell,inventory.level)
-		var hint := ""
 		if is_instance_valid(discovery):
 			discovery.advance(delta)
 			hud.quest_label.get_parent().get_parent().visible = not discovery.hud_visible()
-			hint = discovery.nearby_hint()
-		hud.set_quest("%s · %s" % [RegionBridge.World.get_zone(region_layout.zoneId).name,hint if not hint.is_empty() else campaign.hint()])
+		hud.set_quest("%s · %s" % [RegionBridge.World.get_zone(region_layout.zoneId).name,campaign.hint()])
 		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
 		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
 	elif interior_view != null:
@@ -1290,6 +1346,7 @@ F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
 %s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
 	elif not checkpoint_status.is_empty():
 		hud.set_expedition(checkpoint_status)
+	hud.set_interaction(_interaction_prompt())
 
 
 # Campaign pilot: physical contacts and committed transitions are the sole sources.

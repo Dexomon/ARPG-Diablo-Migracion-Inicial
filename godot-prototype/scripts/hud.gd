@@ -13,6 +13,9 @@ var quest_label: Label
 var skill_bar: Label
 var status: Label
 var notice: Label
+var _interaction_panel:PanelContainer
+var _interaction_key:Label
+var _interaction_text:Label
 var label: Label
 var expedition_label: Label
 var _life: Label
@@ -139,7 +142,7 @@ func _ready() -> void:
 		group.add_theme_constant_override("separation",2)
 		tile.add_child(group)
 		var glyph:=TextureRect.new()
-		glyph.custom_minimum_size=Vector2(27,27)
+		glyph.custom_minimum_size=Vector2(32,32)
 		glyph.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		glyph.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		glyph.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -169,6 +172,27 @@ func _ready() -> void:
 	notice.offset_right = 300
 	notice.offset_top = -247
 	notice.offset_bottom = -196
+	var prompt_row := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-290,-236,290,-196))
+	_interaction_panel=prompt_row.get_parent()
+	_interaction_panel.add_theme_stylebox_override("panel",Style.frame(Style.INK,Style.BRONZE,5))
+	var prompt_line:=HBoxContainer.new()
+	prompt_line.alignment=BoxContainer.ALIGNMENT_CENTER
+	prompt_line.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	prompt_row.add_child(prompt_line)
+	var key_box:=PanelContainer.new()
+	key_box.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	key_box.add_theme_stylebox_override("panel",Style.frame(Style.PANEL,Style.BRONZE,6))
+	prompt_line.add_child(key_box)
+	_interaction_key=Style.label("E",17,Style.BRONZE)
+	_interaction_key.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	_interaction_key.custom_minimum_size.x=42
+	key_box.add_child(_interaction_key)
+	_interaction_text=Style.label("",16)
+	_interaction_text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_interaction_text.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	prompt_line.add_child(_interaction_text)
+	_interaction_panel.hide()
+
 	_pause = Style.label("PAUSA · Escape para cerrar",20,Style.BRONZE)
 	_pause.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_root.add_child(_pause)
@@ -197,7 +221,9 @@ func toggle_details() -> void:
 func set_paused(value: bool) -> void:
 	_root.visible = not value
 	_pause.hide()
-	if value: _details.hide()
+	if value:
+		_details.hide()
+		set_interaction({})
 
 func refresh(player, session, remaining: int, loot_mode: String = "demo", workshop_gold: int = -1, safe_zone: bool = false) -> void:
 	label.text = Classes.definition(player.character_class).name if player.calibrated else "EDRAN · Entrenamiento"
@@ -228,8 +254,8 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 		for i in 6:
 			var q:Dictionary=player.skill_runtime.inspection(i)
 			var skill:Dictionary=q.effectSpec.get("skill",{})
-			_skills[i+1].text="%d · %s"%[i+1,str(skill.get("name","—")).split(" ")[0]]
-			_icons[i+1].texture=_symbols.icon(str(skill.get("legacyParams",{}).get("mx",skill.get("type",""))))
+			_skills[i+1].text=str(i+1)
+			_icons[i+1].texture=_symbols.skill_icon(str(skill.get("id","")),str(skill.get("legacyParams",{}).get("mx",skill.get("type",""))))
 			_slot_tiles[i+1].tooltip_text="%s\nCoste %d · Recarga %.1fs"%[skill.get("name","—"),q.cost,q.cooldownSeconds]
 			_slot_tiles[i+1].mouse_filter=Control.MOUSE_FILTER_PASS
 			var reason:String=q.reason
@@ -290,6 +316,24 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 		notice.text = "Derrotado · R para volver a intentar"
 	elif remaining == 0 and not safe_zone:
 		notice.text = "Zona superada · R para repetir"
+
+# A prompt describes a current contact, never grants interaction permission.
+func set_interaction(info: Dictionary) -> void:
+	var has_prompt := not info.is_empty()
+	_interaction_panel.visible=has_prompt
+	notice.visible=not has_prompt
+	if not has_prompt: return
+	var enabled: bool=info.get("available",false)
+	var key_name:="E"
+	if InputMap.has_action("interact"):
+		for event in InputMap.action_get_events("interact"):
+			if event is InputEventKey:
+				key_name=OS.get_keycode_string(event.physical_keycode if event.physical_keycode!=0 else event.keycode)
+				break
+	_interaction_key.text=key_name if enabled else "—"
+	_interaction_text.text=str(info.get("text",""))
+	_interaction_text.tooltip_text=_interaction_text.text
+	_interaction_text.add_theme_color_override("font_color",Style.TEXT if enabled else Color("#e39a90"))
 
 func set_quest(value: String) -> void:
 	quest_label.text = value

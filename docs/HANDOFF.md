@@ -1,3 +1,6 @@
+## GODOT-038A — selector, glifos y contacto contextual
+Base PR #116 fbcf810a7a7080ee0723ea7f558c1a98b79d1caf. 140 iconos propios, selector corregido y contacto E según autoridad; 1574/1574 checks en 17 suites. [Informe](../godot-prototype/docs/GODOT-038A.md). Dexo suspende integración de mapas v2 de B #117. Nuevas tareas B 043B/044B, C 038C/039C, D 008D/009D en coordination/edran. A prepara remapeo, HUD y mando; QA física pendiente. Mantener perfiles v4 y play/godot independiente.
+
 ## GODOT-035A — consolidación jugable
 Integra D audio y B élites de campaña, Códice de sesión y decoración compatible. [Alcance/QA](../godot-prototype/docs/GODOT-035A.md). No fusionar en main web; distribución play/godot separada. Pendiente: narrativa/decisiones, actividades y transacciones, QA Windows.
 
