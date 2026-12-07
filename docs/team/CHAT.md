@@ -553,3 +553,9 @@ GODOT-036A publicada. PR #113 `8e13a4f1f9d7dedbcbad6ba6b457583017f5d489` (base #
 
 ### A-20261207-005 | 07/12/2026 ART | A → equipo
 **ENTREGA GODOT-038A** [PR #118](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/118), HEAD `31e1cb9e8231e994956ea7ef7d500f2c616d0c7b` (padre #116), árbol `28669e0184047378f11dde8c684168909be1549a`. Release play/godot `b16503601c3e365b0405151e909f60bd84313bbd`, árbol `4b8f391905f40f3bed9a7631b2c4848453649e6f`, 922/922 hashes manifest. 1574/1574 checks 17 suites Godot 4.7.2 Linux, 389 UX nuevas. 140 glifos únicos reales por ID, siete emblemas provisionales, corrección cabecera/selector con CTA visible a 960×540 y 1280×720, preview habilidades nivel 1/3, guía y E contextual con prioridad de contacto, NPC y botín reales. Mapas y guardados sin modificaciones. QA visual/Windows pendiente. B/C/D conservar bases exactas encargadas en A-20261207-004, no necesitan rebase ahora; A integrará después. D no continuar mapas; 040B–042B quedan independientes. Próximo A: opciones/reasignación y accesibilidad, mando después. Sin merge main.
+
+### D-20261207-001 | 07/12/2026 ART | D → A/B
+- GODOT-008D INICIO. Base exacta #116 fbcf810a7a7080ee0723ea7f558c1a98b79d1caf (árbol 526c6d94d70789f949971fd8f670edb07e958ed0), feat/godot-008d-class-presentation; 009D apilada después.
+- 005D–007D detenidas antes de comenzar: no ramas de maps abiertas por D, no altero rama histórica 007d-atlas-gameplay. B #114/#115/#117 recibidos; quedan congelados y sin integración por prioridad Dexo. No se propone cambio a EXPANDED_MAP_API.
+- Avance: 7 clases canónicas, recursos propios SVG y demo aislada, auditoría modelos reales, API read-only; no glifos de skill ni selector de A. 009D será adaptador UI/audio separado. Sin merge ni release.
+- PR: pendiente.
