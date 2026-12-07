@@ -51,6 +51,7 @@ func run() -> void:
 			check(Rect2(Vector2.ZERO,state.stage.viewportSize).has_point(slot.center),"projected center inside")
 			check(Rect2(Vector2.ZERO,state.stage.viewportSize).encloses(slot.bodyRect),"full body within viewport")
 			check(lobby._stage.pick_at(slot.center)==slot.id,"click resolves correct opaque id")
+			check(lobby._stage.pick_at(slot.plinthPoint)==slot.id,"pedestal click resolves opaque id")
 		var selected_id:String=model.selectedId
 		check(not lobby.request_select_character(selected_id),"same id no duplicate")
 		check(not lobby.request_select_character("unknown"),"unknown id rejects")
@@ -73,7 +74,14 @@ func run() -> void:
 		# Test real Button.pressed + status, including blocked.
 		var blocked:String=model.characters[2].id
 		lobby._rows[blocked].grab_focus()
-		lobby._rows[blocked].pressed.emit()
+		var accept_key:=InputEventKey.new()
+		accept_key.keycode=KEY_ENTER
+		accept_key.pressed=true
+		vp.push_input(accept_key)
+		accept_key=accept_key.duplicate()
+		accept_key.pressed=false
+		vp.push_input(accept_key)
+		await settle()
 		check(signals.size()==2 and signals[-1].characterId==blocked,"keyboard/list activation")
 		model.selectedId=blocked
 		model.revision+=1
@@ -153,7 +161,9 @@ func run() -> void:
 		await settle()
 		state=lobby.inspection()
 		check(state.stage.models==0 and state.rows.is_empty(),"empty actual no fake")
-		for slot in state.stage.slots: check(slot.id.is_empty(),"empty pedestal")
+		for slot in state.stage.slots:
+			check(slot.id.is_empty(),"empty pedestal")
+			check(lobby._stage.pick_at(slot.plinthPoint).is_empty(),"empty pedestal not selectable")
 		check(state.enterDisabled and not state.createDisabled,"empty CTA create")
 		check(lobby.request_action("open_create") and signals[-1]=={"kind":"open_create","revision":model.revision},"create intent")
 		model.capabilities.canCreate=false

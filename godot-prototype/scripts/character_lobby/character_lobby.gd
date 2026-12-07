@@ -5,6 +5,7 @@ const Model = preload("res://scripts/character_lobby/lobby_model.gd")
 const Catalog = preload("res://scripts/class_presentation/catalog.gd")
 const Stage = preload("res://scripts/character_lobby/lobby_stage.gd")
 const Style = preload("res://scripts/character_lobby/lobby_theme.gd")
+const Creation = preload("res://scripts/character_lobby/creation_panel.gd")
 const Feedback = preload("res://scripts/ui_feedback_view/ui_feedback.gd")
 const PAGE_SIZE:=7
 var _model:Dictionary={}
@@ -40,6 +41,12 @@ var _subtitle:Label
 var _select_left:VBoxContainer
 var _select_right:VBoxContainer
 var _footer:HBoxContainer
+var _creation:VBoxContainer
+var _rotate_bar:HBoxContainer
+var _rotate_left:Button
+var _rotate_right:Button
+var _class_previous:Button
+var _class_next:Button
 
 func _ready() -> void:
 	theme=Style.theme()
@@ -90,6 +97,13 @@ func _ready() -> void:
 	_fallback_text=Style.label(_fallback,"No hay aventureros.",16,Style.MUTED,true)
 	_fallback_text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	_stage_help=Style.label(_select_left,"Clic en un personaje • Tab / flechas, Enter para seleccionar",13,Style.MUTED)
+	_rotate_bar=HBoxContainer.new()
+	_select_left.add_child(_rotate_bar)
+	_class_previous=Style.button(_rotate_bar,"‹ Clase",func(): _creation.change_class(-1))
+	_rotate_left=Style.button(_rotate_bar,"↶ 45°",func(): rotate_preview(-45.0))
+	_rotate_right=Style.button(_rotate_bar,"↷ 45°",func(): rotate_preview(45.0))
+	_class_next=Style.button(_rotate_bar,"Clase ›",func(): _creation.change_class(1))
+	_rotate_bar.hide()
 	_select_right=VBoxContainer.new()
 	_select_right.custom_minimum_size.x=288
 	_select_right.add_theme_constant_override("separation",6)
@@ -127,6 +141,11 @@ func _ready() -> void:
 	_next=Style.button(pages,"›",func(): change_page(1))
 	_next.tooltip_text="Página siguiente"
 	_next.custom_minimum_size.x=44
+	_creation=Creation.new()
+	_body.add_child(_creation)
+	_creation.class_changed.connect(_on_creation_class)
+	_creation.state_changed.connect(_update_buttons)
+	_creation.hide()
 	_status=Style.label(frame,"Esperando datos del proveedor…",14,Style.MUTED)
 	_status.custom_minimum_size.y=20
 	_footer=HBoxContainer.new()
@@ -137,12 +156,13 @@ func _ready() -> void:
 	var spacer:=Control.new()
 	spacer.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	_footer.add_child(spacer)
-	_open_create=Style.button(_footer,"Crear personaje",func(): request_action("open_create"))
+	_open_create=Style.button(_footer,"Crear personaje",_secondary_pressed)
 	_open_create.custom_minimum_size.x=170
-	_enter=Style.button(_footer,"Entrar al Refugio",func(): request_action("enter_character"))
+	_enter=Style.button(_footer,"Entrar al Refugio",_primary_pressed)
 	_enter.custom_minimum_size.x=180
 	_enter.add_theme_stylebox_override("normal",Style.box(Color("#594832"),Style.GOLD,2,8))
 	visibility_changed.connect(_on_visibility)
+	if _model.get("mode")=="create": _creation.configure(_model,true)
 	_render()
 	_focus_initial()
 
@@ -155,16 +175,22 @@ func configure(model:Dictionary) -> bool:
 	return refresh(model)
 
 func refresh(model:Dictionary) -> bool:
-	if not Model.validate(model) or model.mode!="select": return false
+	if not Model.validate(model): return false
 	if not _model.is_empty() and model.revision<_model.revision: return false
+	# Repeated delivery of an identical provider snapshot is a no-op, not a receipt.
+	if model==_model: return true
 	var old_selected:String=_model.get("selectedId","")
+	var old_mode:String=_model.get("mode","")
 	_model=model.duplicate(true)
 	_pending.clear()
 	if old_selected!=_model.selectedId:
 		for i in _model.characters.size():
 			if _model.characters[i].id==_model.selectedId: _page=i/PAGE_SIZE
 	_page=clampi(_page,0,_page_count()-1)
-	if is_node_ready(): _render()
+	if is_node_ready():
+		if _model.mode=="create": _creation.configure(_model,old_mode!="create")
+		_render()
+		if old_mode!=_model.mode: _focus_initial()
 	return true
 
 func bind_feedback(manager:Node) -> bool:
@@ -200,6 +226,18 @@ func _preview_available() -> bool:
 	return _model.get("capabilities",{}).get("preview3d",DisplayServer.get_name()!="headless")
 
 func _render() -> void:
+	if _model.get("mode")=="create":
+		_render_creation()
+		return
+	_title.text="EDRAN  /  EL SALÓN DEL JURAMENTO"
+	_subtitle.text="Tus aventureros · Cada pedestal ocupado pertenece a una partida del proveedor."
+	_select_right.show()
+	_creation.hide()
+	_rotate_bar.hide()
+	_back.text="Volver"
+	_open_create.show()
+	_open_create.text="Crear personaje"
+	_enter.text="Entrar al Refugio"
 	var selected:=_selected_row()
 	var roster:=_current_rows()
 	var caps:Dictionary=_model.get("capabilities",{})
@@ -279,6 +317,17 @@ func _refresh_rows(roster:Array) -> void:
 		b.set_pressed_no_signal(row.id==_model.get("selectedId",""))
 
 func _update_buttons() -> void:
+	if _model.get("mode")=="create":
+		var review:bool=_creation.is_reviewing()
+		_enter.text="Confirmar creación" if review else "Revisar creación"
+		_enter.disabled=not _pending.is_empty() or (not _creation.can_review() if not review else _creation.review_request().is_empty())
+		_open_create.visible=review
+		_open_create.text="Editar"
+		_open_create.disabled=not _pending.is_empty()
+		_class_previous.disabled=review or not _pending.is_empty() or _model.classes.size()<2
+		_class_next.disabled=_class_previous.disabled
+		_back.disabled=_pending.get("kind")=="back"
+		return
 	var active:=_active()
 	var row:=_selected_row()
 	_enter.disabled=not active or row.is_empty() or row.get("status")!="saved" or not _model.get("capabilities",{}).get("canEnter",true)
@@ -288,6 +337,9 @@ func _update_buttons() -> void:
 	_open_create.add_theme_stylebox_override("normal",Style.box(Color("#594832"),Style.GOLD,2,8) if row.is_empty() else Style.box(Style.PANEL,Style.LINE,1,6))
 
 func _focus_initial() -> void:
+	if _model.get("mode")=="create":
+		_creation.focus_initial()
+		return
 	if not _rows.is_empty():
 		var selected:String=_model.get("selectedId","")
 		var b:Button=_rows.get(selected,_rows.values()[0])
@@ -296,6 +348,7 @@ func _focus_initial() -> void:
 	elif not _back.disabled: _back.grab_focus()
 
 func change_page(delta:int) -> bool:
+	if _model.get("mode")=="create": return false
 	var target:=clampi(_page+delta,0,_page_count()-1)
 	if target==_page: return false
 	_page=target
@@ -337,6 +390,10 @@ func _resize_stage() -> void:
 
 func _stage_input(event:InputEvent) -> void:
 	if not is_instance_valid(_stage): return
+	if _model.get("mode")=="create":
+		if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			if rotate_preview(clampf(event.relative.x*0.6,-45.0,45.0)): accept_event()
+		return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed and not event.is_echo():
 		var result:String=_stage.pick_at(event.position)
 		if not result.is_empty():
@@ -349,7 +406,7 @@ func _click_row(character_id:String) -> void:
 	request_select_character(character_id)
 
 func request_select_character(character_id:String) -> bool:
-	if not _active() or character_id==_model.selectedId: return false
+	if _model.get("mode")!="select" or not _active() or character_id==_model.selectedId: return false
 	for row in _model.characters:
 		if row.id==character_id:
 			_sound("Seleccionar personaje")
@@ -361,6 +418,8 @@ func request_action(kind:String) -> bool:
 	if kind=="back":
 		if _pending.get("kind")=="back": return false
 		return _emit_request(kind,{})
+	if _model.mode=="create":
+		return confirm_creation() if kind=="create_character" else false
 	if not _active(): return false
 	if kind=="open_create" and not _open_create.disabled: return _emit_request(kind,{})
 	if kind=="enter_character" and not _enter.disabled: return _emit_request(kind,{"characterId":_model.selectedId})
@@ -370,18 +429,95 @@ func _emit_request(kind:String,fields:Dictionary) -> bool:
 	var payload:=fields.duplicate(true)
 	payload.merge({"kind":kind,"revision":_model.revision})
 	_pending=payload.duplicate(true)
+	if _model.mode=="create" and kind in ["create_character","back"]: _creation.mark_pending()
 	_update_buttons()
 	action_requested.emit(payload)
 	return true
 
 func _unhandled_key_input(event:InputEvent) -> void:
 	if is_visible_in_tree() and event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
-		if request_action("back"): get_viewport().set_input_as_handled()
+		if _model.get("mode")=="create" and _creation.edit_review():
+			get_viewport().set_input_as_handled()
+		elif request_action("back"): get_viewport().set_input_as_handled()
 
 func inspection() -> Dictionary:
 	var rects:Dictionary={}
 	for id in _rows: rects[id]=_rows[id].get_global_rect()
-	return {"model":_model.duplicate(true),"page":_page,"pageCount":_page_count(),"pending":_pending.duplicate(true),"rows":rects,"stage":_stage.inspection() if is_instance_valid(_stage) else {},"listOnly":_fallback.visible,"status":_status.text,"name":_name_label.text,"enterDisabled":_enter.disabled,"createDisabled":_open_create.disabled,"backRect":_back.get_global_rect(),"enterRect":_enter.get_global_rect(),"createRect":_open_create.get_global_rect(),"viewportRect":_stage_host.get_global_rect(),"focus":get_viewport().gui_get_focus_owner()!=null}
+	return {"creation":_creation.inspection() if _model.get("mode")=="create" else {},"model":_model.duplicate(true),"page":_page,"pageCount":_page_count(),"pending":_pending.duplicate(true),"rows":rects,"stage":_stage.inspection() if is_instance_valid(_stage) else {},"listOnly":_fallback.visible,"status":_status.text,"name":_name_label.text,"enterDisabled":_enter.disabled,"createDisabled":_open_create.disabled,"backRect":_back.get_global_rect(),"enterRect":_enter.get_global_rect(),"createRect":_open_create.get_global_rect(),"viewportRect":_stage_host.get_global_rect(),"focus":get_viewport().gui_get_focus_owner()!=null}
+
+func _primary_pressed() -> void:
+	if _model.get("mode")=="create":
+		if _creation.is_reviewing(): confirm_creation()
+		else: review_creation()
+	else: request_action("enter_character")
+
+func _secondary_pressed() -> void:
+	if _model.get("mode")=="create": _creation.edit_review()
+	else: request_action("open_create")
+
+func _render_creation() -> void:
+	_title.text="EDRAN  /  TALLER DEL JURAMENTO"
+	_subtitle.text="Elegí una clase y prepará tu aventurero. La autoridad valida la creación."
+	_select_right.hide()
+	_creation.show()
+	_rotate_bar.show()
+	_back.text="Cancelar"
+	var cls:String=_creation.selected_class()
+	var hero:=Catalog.describe(cls)
+	_stage_title.text=hero.get("name","Sin clase")+" · Vista previa"
+	_preview_toggle.disabled=not _preview_available()
+	_preview_toggle.text="Mostrar modelo 3D" if _list_only or not _preview_available() else "Vista de retrato"
+	_preview_toggle.tooltip_text="Alternar modelo/retrato sin cambiar el borrador."
+	_fallback_portrait.texture=Catalog.visual(cls,"portrait").texture
+	_fallback_portrait.visible=not cls.is_empty()
+	_fallback_text.text=hero.get("name","Sin clase")+" · Apariencia base"
+	if _preview_available() and not _list_only and is_visible_in_tree():
+		_ensure_stage()
+		var entries:Array=[] if cls.is_empty() else [{"id":cls,"classId":cls,"status":"preview"}]
+		_stage.set_roster(entries,cls,_model.capabilities.get("reducedMotion",false),true)
+		_stage_host.show()
+		_fallback.hide()
+		var has_model:bool=_stage.inspection().models==1
+		_rotate_left.disabled=not has_model
+		_rotate_right.disabled=not has_model
+		_stage_help.text="Arrastrá el modelo o usá los botones de giro." if has_model else "Modelo no disponible · retrato alternativo"
+	else:
+		_release_stage()
+		_stage_host.hide()
+		_fallback.show()
+		_stage_help.text="Vista de retrato · clase y habilidades se conservan."
+		_rotate_left.disabled=true
+		_rotate_right.disabled=true
+	var status:String=_model.status
+	_status.text=_model.get("message","")
+	if _status.text.is_empty():
+		if status=="error": _status.text="Creación rechazada por el proveedor."
+		elif status=="loading": _status.text="Cargando disponibilidad…"
+		elif not Model.ready_status(status): _status.text=status
+		else: _status.text="Borrador local · sin guardados ni cambios de personaje."
+	_status.tooltip_text=_status.text
+	_update_buttons()
+
+func _on_creation_class(_class_id:String) -> void:
+	_render_creation()
+	_sound("Clase previsualizada")
+
+func rotate_preview(degrees:float) -> bool:
+	if _model.get("mode")!="create" or not is_finite(degrees) or not is_instance_valid(_stage): return false
+	return _stage.rotate_preview(clampf(degrees,-180.0,180.0))
+
+func review_creation() -> bool:
+	if _model.get("mode")!="create" or not _pending.is_empty(): return false
+	if not _creation.start_review(): return false
+	_enter.grab_focus()
+	return true
+
+func confirm_creation() -> bool:
+	if _model.get("mode")!="create" or not _pending.is_empty(): return false
+	var fields:Dictionary=_creation.review_request()
+	if fields.is_empty(): return false
+	fields.erase("revision")
+	return _emit_request("create_character",fields)
 
 func _exit_tree() -> void:
 	_feedback=null

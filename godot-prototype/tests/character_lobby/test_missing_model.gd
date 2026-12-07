@@ -20,6 +20,17 @@ func run() -> void:
 	await process_frame
 	checks.append(view.inspection().listOnly and view.inspection().stage.is_empty())
 	checks.append(view._fallback_portrait.texture is Texture2D)
+	var create:=F.creation(2,0,-1)
+	checks.append(view.refresh(create))
+	view.set_list_only(false)
+	checks.append(view._creation.choose_class("monje"))
+	await process_frame
+	await process_frame
+	var created:Dictionary=view.inspection()
+	checks.append(created.stage.slots.size()==1 and created.stage.slots[0].fallback and created.stage.models==0)
+	checks.append(not view.rotate_preview(45))
+	checks.append(view._creation.set_draft_name("Fixture") and view.review_creation())
+	checks.append(created.creation.classId=="monje")
 	view.queue_free()
 	await process_frame
 	var passed:=checks.count(true)
