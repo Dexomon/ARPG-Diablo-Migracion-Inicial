@@ -190,6 +190,68 @@ def weapon(key):
         m.features += ["articulated_cuff_reference","three_raised_ornaments"]
     return m
 
+ARMOR = {"casco":"Casco", "pecho":"Coraza", "guantes":"Guantes", "botas":"Botas"}
+ALL_CLASSES=["guerrero","cazador","arcanista","paladín","asesino","nigromante","monje"]
+
+def armor(key):
+    # Static display references, not rigged skins. +Z is front; pivot is local
+    # center/bottom for display, not an attachment transform.
+    m=Mesh()
+    if key=="casco":
+        # Dome ring and split cheek plates create recognizable helmet silhouette.
+        m.loft([(0,-.11,0,.14,.146),(0,-.03,0,.168,.166),(0,.12,0,.17,.169),(0,.20,0,.145,.145),(0,.265,0,.083,.085),(0,.29,0,0,0)],["shadow","steel","steel","edge","steel"],20,False)
+        # Separate visor bands, closed back and visible recessed eye band.
+        m.loft([(0,-.006,.019,.168,.165),(0,.008,.019,.175,.17),(0,.075,.019,.175,.17),(0,.088,.019,.166,.16)],["bronze","shadow","edge"],16,False)
+        for x in [-.103,.103]:
+            m.loft([(x,-.17,.025,.035,.078),(x,-.105,.03,.052,.112),(x,-.03,.04,.057,.112),(x,.02,.034,.046,.095)],["edge","steel","shadow"],8)
+            for i in range(3): m.bead(x,-.038-i*.036,.144,.012,"bronze")
+        m.pipe([(0,-.13,.14),(0,.062,.185),(0,.16,.159),(0,.26,.079),(0,.29,0),(0,.25,-.095)],[.016,.018,.016,.014,.013,.014],"bronze",8)
+        m.bead(0,.14,.16,.031,"crystal",1.15)
+        for x in [-.086,.086]:
+            m.pipe([(x-.047,.051,.171),(x+.047,.051,.171)],[.014,.014],"leather",6)
+        m.features += ["faceted_dome","visor_and_cheekplates","crest_and_rivets"]
+    elif key=="pecho":
+        m.loft([(0,0,0,.22,.15),(0,.06,0,.26,.17),(0,.19,0,.29,.18),(0,.37,0,.36,.21),(0,.52,0,.36,.20),(0,.59,0,.23,.14)],["bronze","shadow","steel","steel","bronze"],16,False)
+        for y,rx in [(.10,.247),(.17,.273),(.25,.30),(.34,.325)]:
+            m.pipe([(-rx,y,.07),(-rx*.66,y+.015,.165),(0,y-.035,.218),(rx*.66,y+.015,.165),(rx,y,.07)],[.012,.016,.016,.016,.012],"edge",8)
+        for sign in [-1,1]:
+            x=sign*.37
+            m.loft([(x,.32,0,.12,.16),(x,.41,0,.18,.195),(x,.54,0,.19,.18),(x,.62,0,.12,.11),(x,.65,0,.055,.06)],["shadow","steel","edge","bronze"],12)
+            for i in range(3):
+                m.bead(x+sign*.03,.40+i*.067,.17,.018,"bronze")
+            m.pipe([(sign*.16,.5,.17),(sign*.23,.37,.20),(sign*.19,.23,.204)],[.021,.018,.015],"bronze",8)
+        m.bead(0,.43,.218,.071,"bronze",1.25)
+        m.bead(0,.43,.275,.038,"crystal",1.1)
+        m.features += ["layered_breastplate","sculpted_pauldron_pair","central_inlay"]
+    elif key=="guantes":
+        for sign in [-1,1]:
+            x=sign*.145
+            m.loft([(x,0,0,.089,.077),(x,.025,0,.094,.078),(x,.15,0,.078,.066),(x,.22,0,.093,.061),(x,.26,0,.085,.056)],["bronze","leather","shadow","steel"],12)
+            for j in range(4):
+                fx=x+(j-1.5)*.043
+                length=.125-abs(j-1.5)*.018
+                m.loft([(fx,.22,0,.022,.035),(fx,.258,0,.025,.034),(fx,.30,0,.023,.032),(fx,.26+length,0,.017,.027)],["shadow","steel","leather"],8)
+                m.bead(fx,.275,.034,.017,"bronze")
+            m.pipe([(x-sign*.06,.15,0),(x-sign*.103,.186,0),(x-sign*.116,.24,0)],[.035,.032,.026],"leather",10)
+            m.loft([(x,.065,.054,.077,.030),(x,.12,.058,.083,.035),(x,.19,.054,.073,.028)],["edge","steel"],10)
+            m.bead(x,.134,.088,.024,"crystal")
+            for i in range(3): m.bead(x+(i-1)*.044,.025,.074,.012,"bronze")
+        m.features += ["paired_gauntlets","separate_finger_shells","wrist_plates"]
+    elif key=="botas":
+        for sign in [-1,1]:
+            x=sign*.15
+            m.loft([(x,.04,0,.092,.103),(x,.18,0,.096,.102),(x,.34,-.012,.099,.098),(x,.47,-.018,.116,.108),(x,.49,-.018,.106,.1)],["leather","shadow","leather","bronze"],12)
+            m.loft([(x,0,.07,.115,.19),(x,.022,.07,.124,.20),(x,.045,.069,.122,.195),(x,.092,.07,.112,.187),(x,.15,.035,.10,.14)],["shadow","bronze","steel","edge"],14)
+            for y in [.18,.25,.33,.405]:
+                m.pipe([(x-.084,y,.044),(x-.045,y-.015,.095),(x,y-.025,.108),(x+.045,y-.015,.095),(x+.084,y,.044)],[.012,.015,.018,.015,.012],"steel",8)
+            m.bead(x,.31,.104,.025,"crystal",1.25)
+            for sx in [-1,1]:
+                m.bead(x+sx*.08,.47,.066,.015,"bronze")
+            for y,z in [(.08,.22),(.10,.175),(.12,.13)]:
+                m.pipe([(x-.075,y,z),(x,y+.013,z+.022),(x+.075,y,z)],[.009,.012,.009],"shadow",6)
+        m.features += ["paired_greaves","layered_shin_and_toe_plates","contrasting_soles"]
+    return m
+
 def glb(mesh,key):
     binbuf=bytearray(); views=[]; access=[]; primitives=[]; mats=[]
     def accessor(data,values,kind,component,target):
@@ -260,12 +322,13 @@ def generate(group):
     root=OUT/group; root.mkdir(parents=True,exist_ok=True)
     previews=root/"previews"; previews.mkdir(exist_ok=True)
     record={}
-    for key,(name,classes) in WEAPONS.items():
-        model=weapon(key); payload=glb(model,key); path=root/(key+".glb"); path.write_bytes(payload)
+    items=WEAPONS if group=="weapons" else {k:(v,ALL_CLASSES) for k,v in ARMOR.items()}
+    for key,(name,classes) in items.items():
+        model=weapon(key) if group=="weapons" else armor(key); payload=glb(model,key); path=root/(key+".glb"); path.write_bytes(payload)
         img=previews/(key+".png"); preview(model,img)
-        record[key]={"baseId":key,"slot":"arma","name":name,"classes":classes,"path":f"{group}/{key}.glb","preview":f"{group}/previews/{key}.png","sha256":hashlib.sha256(payload).hexdigest(),"previewSha256":hashlib.sha256(img.read_bytes()).hexdigest(),"triangles":len(model.faces),"materialCount":len(set(f[0] for f in model.faces)),"bounds":model.bounds(),"pivot":[0,0,0],"features":sorted(set(model.features)),"artSha256":ART_HASHES["base_"+key]}
-    manifest={"schema":"edran-equipment-3d-1","provenance":"Original fantasy game geometry by D; Edran 039A art palette and base identities; no external geometry or art.","lootVersion":"2.0-007D.1","artRef":"57cd9accd9d088b21766d6256cc950b6870b4cd6","runtimeCatalogRef":"118acc7e3297dbc3b3445912e39a725c868490f5","axes":"Y up, Z face, pivot at grip; game presentation units only","models":record}
+        record[key]={"baseId":key,"slot":"arma" if group=="weapons" else key,"name":name,"classes":classes,"path":f"{group}/{key}.glb","preview":f"{group}/previews/{key}.png","sha256":hashlib.sha256(payload).hexdigest(),"previewSha256":hashlib.sha256(img.read_bytes()).hexdigest(),"triangles":len(model.faces),"materialCount":len(set(f[0] for f in model.faces)),"bounds":model.bounds(),"pivot":[0,0,0],"features":sorted(set(model.features)),"artSha256":ART_HASHES["base_"+key]}
+    manifest={"schema":"edran-equipment-3d-1","provenance":"Original fantasy game geometry by D; Edran 039A art palette and base identities; no external geometry or art.","lootVersion":"2.0-007D.1","artRef":"57cd9accd9d088b21766d6256cc950b6870b4cd6","runtimeCatalogRef":"118acc7e3297dbc3b3445912e39a725c868490f5","axes":"Y up, Z face, pivot at grip; game presentation units only" if group=="weapons" else "Y up, Z face, display origin; no fitted rig","models":record}
     (root/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(group,len(record),sum(v["triangles"] for v in record.values()),"triangles")
 if __name__=="__main__":
-    p=argparse.ArgumentParser(); p.add_argument("--group",choices=["weapons"],default="weapons"); generate(p.parse_args().group)
+    p=argparse.ArgumentParser(); p.add_argument("--group",choices=["weapons","armor"],default="weapons"); generate(p.parse_args().group)
