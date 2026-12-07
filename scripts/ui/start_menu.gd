@@ -1,4 +1,5 @@
 extends Control
+const Router = preload("res://scripts/ui/title_router.gd")
 const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const Summary = preload("res://scripts/ui/profile_summary.gd")
@@ -42,6 +43,13 @@ func _ready() -> void:
 	ProjectSettings.set_setting("edran/title_from_game",false)
 	if not from_game and ("--demo" in args or "--training" in args or "--direct" in args):
 		get_tree().call_deferred("change_scene_to_file",ADMIN_SCENE if "--training" in args else PLAY_SCENE)
+		return
+	if "--legacy-title" not in args:
+		var router = Router.new()
+		router.profile_root=profile_root
+		router.settings_path=settings_path
+		router.name="TitleRouter"
+		add_child(router)
 		return
 	theme = Style.theme()
 	settings = Settings.read(settings_path)

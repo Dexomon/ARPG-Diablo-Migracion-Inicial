@@ -1,0 +1,175 @@
+{
+  "schema": "edran-class-presentation-1",
+  "origin": "Original Edran D vector artwork; no third-party artwork, fonts, portraits or copied UI. Intended for Edran; same repository terms, no new external license dependencies.",
+  "generator": "tools/class_presentation/generate.py",
+  "classes": {
+    "guerrero": {
+      "id": "guerrero",
+      "name": "Guerrero",
+      "slug": "guerrero",
+      "accent": "#C29961",
+      "roleLabel": "Vanguardia",
+      "assets": {
+        "portrait": {
+          "file": "guerrero_portrait.svg",
+          "sha256": "92287ffdd35d1c2178411ff47c8b9fbe6be6978f32a2c85a75994f4db1c0bf8e",
+          "width": 256,
+          "height": 256
+        },
+        "emblem": {
+          "file": "guerrero_emblem.svg",
+          "sha256": "257ff69af95baf07c8279de0ee9652b4f80f8e94fef1be6c2f23fa7bf7eb5841",
+          "width": 256,
+          "height": 256
+        }
+      }
+    },
+    "cazador": {
+      "id": "cazador",
+      "name": "Cazador",
+      "slug": "cazador",
+      "accent": "#81B586",
+      "roleLabel": "Rastreador",
+      "assets": {
+        "portrait": {
+          "file": "cazador_portrait.svg",
+          "sha256": "e5fb3f6c3619bbf093f26c3870b1563d7085bfed5e4287ffb96b8870942b94a0",
+          "width": 256,
+          "height": 256
+        },
+        "emblem": {
+          "file": "cazador_emblem.svg",
+          "sha256": "9ecd46c43133a0b33fc178c7ce1dde9f5bf36c4ce78aaedf368000c1ee1ea2aa",
+          "width": 256,
+          "height": 256
+        }
+      }
+    },
+    "arcanista": {
+      "id": "arcanista",
+      "name": "Arcanista",
+      "slug": "arcanista",
+      "accent": "#A39BE1",
+      "roleLabel": "Artes arcanas",
+      "assets": {
+        "portrait": {
+          "file": "arcanista_portrait.svg",
+          "sha256": "8bfa6dfe9e4e797d4bc52cb5c33e9a6016103241cd066b2b03505ce51f5032d7",
+          "width": 256,
+          "height": 256
+        },
+        "emblem": {
+          "file": "arcanista_emblem.svg",
+          "sha256": "3d7b71f8254c99e8484b401ce02fca12c0470c9c1e97afac583345556c8e002f",
+          "width": 256,
+          "height": 256
+        }
+      }
+    },
+    "paladín": {
+      "id": "paladín",
+      "name": "Paladín",
+      "slug": "paladin",
+      "accent": "#DFCD9D",
+      "roleLabel": "Custodia",
+      "assets": {
+        "portrait": {
+          "file": "paladin_portrait.svg",
+          "sha256": "08725e31ffe7e8bd9c9a2b4eceb069540cd0477763b955c10f21f10bc4b0ab64",
+          "width": 256,
+          "height": 256
+        },
+        "emblem": {
+          "file": "paladin_emblem.svg",
+          "sha256": "6ba953f8d04afeb71f568f3acb166ac8ed97fdf76fcff3201db7fb762d4d1349",
+          "width": 256,
+          "height": 256
+        }
+      }
+    },
+    "asesino": {
+      "id": "asesino",
+      "name": "Asesino",
+      "slug": "asesino",
+      "accent": "#A7A2B4",
+      "roleLabel": "Sigilo",
+      "assets": {
+        "portrait": {
+          "file": "asesino_portrait.svg",
+          "sha256": "c5922903c60720d9da6dafb620da8a607ff1a0973142e76da4a63fd91ce9b4ce",
+          "width": 256,
+          "height": 256
+        },
+        "emblem": {
+          "file": "asesino_emblem.svg",
+          "sha256": "afb23fced80519c9b963076bf9ae7a8926e1e2c1415604a42368a1d160dafaba",
+          "width": 256,
+          "height": 256
+        }
+      }
+    },
+    "nigromante": {
+      "id": "nigromante",
+      "name": "Nigromante",
+      "slug": "nigromante",
+      "accent": "#8599B9",
+      "roleLabel": "Artes umbrías",
+      "assets": {
+        "portrait": {
+          "file": "nigromante_portrait.svg",
+          "sha256": "39ed03c6463a704bc8770074b03a1a1cc686e5228f331a622539336bbf8d58a6",
+          "width": 256,
+          "height": 256
+        },
+        "emblem": {
+          "file": "nigromante_emblem.svg",
+          "sha256": "6bba6798a192939f57c5c12a43d266d4c2796861a35cc0645b5dcae18b8b4e9e",
+          "width": 256,
+          "height": 256
+        }
+      }
+    },
+    "monje": {
+      "id": "monje",
+      "name": "Monje",
+      "slug": "monje",
+      "accent": "#CB9578",
+      "roleLabel": "Disciplina",
+      "assets": {
+        "portrait": {
+          "file": "monje_portrait.svg",
+          "sha256": "396fa574d0f1bfd92db6547fb0938a36c0325b76362706490ba676c07fad64bb",
+          "width": 256,
+          "height": 256
+        },
+        "emblem": {
+          "file": "monje_emblem.svg",
+          "sha256": "daff5d77658e29784b2f559383539eecd2d9908c464a8e7c779b4a4045bfc39f",
+          "width": 256,
+          "height": 256
+        }
+      }
+    },
+    "fallback": {
+      "id": "fallback",
+      "name": "Clase desconocida",
+      "slug": "fallback",
+      "accent": "#b4b3ad",
+      "roleLabel": "",
+      "assets": {
+        "portrait": {
+          "file": "fallback_portrait.svg",
+          "sha256": "c4dc8e4b2c2c84650b34b98a1fe796c7f5e36a8f5ee8637fb0412d9b745e7d4d",
+          "width": 256,
+          "height": 256
+        },
+        "emblem": {
+          "file": "fallback_emblem.svg",
+          "sha256": "8361f23ce094320fa82cab24ea37848852decb0309400bf02feb7c7ac84653cd",
+          "width": 256,
+          "height": 256
+        }
+      }
+    }
+  }
+}

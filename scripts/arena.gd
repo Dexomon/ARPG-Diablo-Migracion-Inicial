@@ -51,6 +51,8 @@ const CombatBridge = preload("res://scripts/integration/combat_bridge.gd")
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const ClassPanel = preload("res://scripts/character/class_panel.gd")
 const CLASS_SETTING := "edran/session_class"
+var display_name := ""
+var _presented_menu_id:int=0
 var class_panel
 var selected_class := Classes.DEFAULT
 var _profile_root: String
@@ -174,6 +176,11 @@ func _ready() -> void:
 	if calibrated and Classes.valid(candidate): selected_class = candidate
 	profile_store.directory = Classes.profile_directory(_profile_root,selected_class)
 	var restored := {}
+	var temporary: Variant = ProjectSettings.get_setting("edran/temporary_character",{})
+	ProjectSettings.set_setting("edran/temporary_character",{})
+	if calibrated and not admin_training and not _save_allowed and temporary is Dictionary and temporary.get("classId")==selected_class and Profile.valid_display_name(temporary.get("name")) and temporary.get("difficulty") in [0,1,2,3]:
+		display_name=temporary.name
+		difficulty=temporary.difficulty
 	if _save_allowed:
 		for entry in profile_store.candidates():
 			restored = Profile.reconstruct(entry.profile,loot_bridge,equipment_stats,_run_id,selected_class)
@@ -185,6 +192,7 @@ func _ready() -> void:
 			_save_blocked = true
 			checkpoint_status = "Guardado incompatible/dañado; no se sobrescribirá."
 	if not restored.is_empty():
+		display_name = restored.displayName
 		inventory = restored.inventory
 		workshop = restored.workshop
 		difficulty = restored.difficulty
@@ -501,7 +509,12 @@ func _menu_windows() -> Array:
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
-	var open := _menu_windows().any(func(w): return w.panel.visible)
+	var opened := _menu_windows().filter(func(w): return w.panel.visible)
+	var open := not opened.is_empty()
+	var menu_id:int=opened[0].get_instance_id() if open else 0
+	if menu_id!=_presented_menu_id and is_instance_valid(audiovisual):
+		audiovisual.menu_event("close" if menu_id==0 else ("open" if _presented_menu_id==0 else "section"))
+	_presented_menu_id=menu_id
 	if open and not _owns_menu_pause:
 		# Only release a pause owned by this arena.
 		_owns_menu_pause = not get_tree().paused
@@ -1205,7 +1218,7 @@ func save_character() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
-	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign)
+	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name)
 	# Revalidate before writing, including all generated originals and histories.
 	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class).is_empty():
 		checkpoint_status = "Estado inválido: no se guardó."
