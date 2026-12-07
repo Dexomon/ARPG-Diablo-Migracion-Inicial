@@ -5,6 +5,7 @@ const Preview=preload("res://scripts/workshop_redesign/insert_preview.gd")
 var inventory
 var authority
 var open_legacy:Callable
+var open_inventory:Callable
 var panel:PanelContainer
 var view
 var revision:=0
@@ -17,6 +18,7 @@ func _ready()->void:
 	var header=HBoxContainer.new()
 	frame.add_child(header)
 	Style.button(header,"Cerrar · Esc",panel.hide)
+	if open_inventory.is_valid():Style.button(header,"Volver al inventario",func():open_inventory.call())
 	Style.button(header,"Fabricación y otras mejoras",func():if open_legacy.is_valid():open_legacy.call())
 	view=View.instantiate()
 	frame.add_child(view)

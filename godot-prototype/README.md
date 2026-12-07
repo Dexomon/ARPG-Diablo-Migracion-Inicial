@@ -1,3 +1,6 @@
+# GODOT-043A — Inventario híbrido y navegación de tránsito
+I vuelve a las ranuras de equipo y mochila, con gemas/engarces y comparación al hover; vista compacta opcional. Tab muestra ruta celeste y rombo ámbar/celeste de la piedra; E activa, H o botón regresa al Refugio. Esc permite seleccionar y guardar modo de combate; F/clic sostenido repite básicos. [Entrega y QA](docs/GODOT-043A.md) · [Auditoría de integración](docs/design/EDRAN_AUDITORIA_PLAYTEST_2026-12-07.md).
+
 # GODOT-042A — segunda ronda de playtest
 F5 portada · 12 personajes de cualquier clase y eliminación recuperable · I arsenal nuevo (botón para anterior) · T engarces por gema · G mapa de tránsito / E activar piedra · H regreso canalizado · F3 alterna tres modos de combate · texturas en Refugio y regiones · L detalles de nodos (se distinguen propuestas no activas). Los guardados anteriores se conservan. [Alcance, QA y límites](docs/GODOT-042A.md).
 

@@ -1,3 +1,6 @@
+## GODOT-043A — segunda iteración UX
+Inventario híbrido, navegación visible de piedras, regreso con botón, configuración de combate y repetición básica, corrección ficha. [Entrega](../godot-prototype/docs/GODOT-043A.md) · [Auditoría](../godot-prototype/docs/design/EDRAN_AUDITORIA_PLAYTEST_2026-12-07.md). Próximos: Atlas efectivo, onboarding y ciclo de actividad; no ampliar sistemas aislados sin integración.
+
 ## GODOT-042A — integrado para playtest
 B #128/129/131/141/142 · C #132/133/137/138/139 · D #134/135/140/143. A conectó 12 perfiles, inventario/engarces, regreso/piedras, texturas, modos de ataque básico y tooltips. [Alcance y QA](../godot-prototype/docs/GODOT-042A.md). Módulos de actividades y aspecto completo de equipo aún por conectar; no merge main.
 

@@ -21,5 +21,8 @@ func _draw() -> void:
 		draw_circle(_point(View.LOCATIONS[id]),5,Color("#9b676b") if locked else Color("#83c4b0"))
 		var names := {"crypt":"C","ruins":"R","caverns":"V","world":"W","training":"E","smith":"T","cube":"U","i0":"1","i1":"2","i2":"3","i3":"4"}
 		draw_string(ThemeDB.fallback_font,_point(View.LOCATIONS[id])+Vector2(-3,-8),names[id],HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#e4e4df"))
+	var transit:=_point(Vector3.ZERO)
+	draw_polyline(PackedVector2Array([transit+Vector2(0,-7),transit+Vector2(7,0),transit+Vector2(0,7),transit+Vector2(-7,0),transit+Vector2(0,-7)]),Color("#60d7e9"),2.,true)
+	draw_circle(transit,2,Color("#60d7e9"))
 	draw_circle(_point(_position),4,Color("#f0cf80"))
 	draw_string(ThemeDB.fallback_font,Vector2(7,15),"REFUGIO",HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("#e4e4df"))
