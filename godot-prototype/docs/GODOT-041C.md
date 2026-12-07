@@ -1,0 +1,5 @@
+# Opciones y ayuda de la portada
+
+Panel secundario con Sonido, Pantalla e interfaz, Controles y Accesibilidad. La administración aparece sólo dentro de Opciones cuando la autoridad la habilita. El volumen maestro y la pantalla completa se presentan desde los valores y capacidades inyectados. Restaurar y aplicar requieren confirmación cuando hay un cambio. Ayuda agrupa teclas de input_actions.gd; créditos identifican los recursos propios. El router QA de front_menu_demo.tscn usa datos en memoria.
+
+Desde godot-prototype ejecutar godot --headless --import y luego godot --headless -s tests/front_menu/options_test.gd y godot --headless -s tests/front_menu/cover_test.gd. Godot 4.7.2: 25/25 controles de opciones y 41/41 de portada. Resoluciones lógicas de 960×540, 1280×720 y 1920×1080. Se ejercitaron cambios pendientes, defaults, confirmación, rechazo del proveedor, caducidad, aislamiento de administración, retorno y claves no habilitadas. La UI no escribe ajustes. A conserva la integración con MenuSettings y el router. Windows/GPU, reproducción de audio y aceptación física pendientes.
