@@ -20,6 +20,8 @@ var message: Label
 var _bag_grid: GridContainer
 var _gear_grid: GridContainer
 var _capacity: Label
+var _search:LineEdit
+var _sort:OptionButton
 var _item_name: Label
 var _detail: Label
 var _title: Label
@@ -89,6 +91,18 @@ func _ready() -> void:
 	var bag := _stack(columns,"MOCHILA",335)
 	_capacity=Style.label("",13,Style.MUTED)
 	bag.add_child(_capacity)
+	var tools_row:=HBoxContainer.new()
+	bag.add_child(tools_row)
+	_search=LineEdit.new()
+	_search.placeholder_text="Buscar objeto"
+	_search.max_length=80
+	_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_search.text_changed.connect(func(_value): refresh())
+	tools_row.add_child(_search)
+	_sort=OptionButton.new()
+	for name_ in ["Orden original","Rareza","Nombre","Tipo"]: _sort.add_item(name_)
+	_sort.item_selected.connect(func(_index): refresh())
+	tools_row.add_child(_sort)
 	_bag_grid = GridContainer.new()
 	_bag_grid.columns = 6
 	_bag_grid.add_theme_constant_override("h_separation",5)
@@ -135,7 +149,7 @@ func _ready() -> void:
 	_remove_button.custom_minimum_size.y = 40
 	_remove_button.pressed.connect(_unequip)
 	detail.add_child(_remove_button)
-	message = Style.label("Elegí una pieza · pasá el cursor para ver su nombre.",13,Style.MUTED)
+	message = Style.label("Clic: inspeccionar · clic derecho: equipar / desequipar",13,Style.MUTED)
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	stack.add_child(message)
 	bag_list = ItemList.new()
@@ -187,8 +201,12 @@ func _tile(text: String, item: Dictionary, kind: String, key: String, dimensions
 		var rarity := _rarity(item)
 		tile.add_theme_color_override("font_color",rarity)
 		tile.add_theme_stylebox_override("normal",Style.frame(Style.INK,rarity.darkened(.1),3))
-		tile.tooltip_text = inventory.label_for(item)
+		tile.tooltip_text = inventory.label_for(item)+"\nClic derecho: "+("equipar" if kind=="bag" else "desequipar")
 		tile.pressed.connect(_select.bind(kind,key))
+		tile.gui_input.connect(func(event):
+			if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_RIGHT and panel.visible:
+				tile.accept_event()
+				_quick_action.call_deferred(kind,key,str(item.id)))
 		if _selected_kind == kind and _selected_key == key:
 			tile.add_theme_stylebox_override("normal",Style.frame(Style.PANEL,Style.BRONZE,3))
 	return tile
@@ -205,6 +223,13 @@ func refresh() -> void:
 	var equipment: Dictionary = inventory.equipment()
 	var total:int=bag.size()
 	if inventory.mode()=="loot2": bag=bag.filter(func(item): return Filters.matches(item,_filter))
+	var query:=_search.text.strip_edges().to_lower()
+	if not query.is_empty(): bag=bag.filter(func(item): return inventory.label_for(item).to_lower().contains(query))
+	if _sort.selected>0:
+		bag.sort_custom(func(a,b):
+			var ak:=_sort_key(a)
+			var bk:=_sort_key(b)
+			return ak<bk if ak!=bk else str(a.id)<str(b.id))
 	_capacity.text = "%d / %d espacios" % [total,inventory.capacity]
 	if bag.size()!=total: _capacity.text+=" · %d visibles"%bag.size()
 	if _selected_kind=="bag" and not bag.any(func(item):return item.id==_selected_key):
@@ -231,6 +256,24 @@ func refresh() -> void:
 			bag_list.set_item_tooltip(index,inventory.details_for(item))
 			if _selected_kind == "bag" and _selected_key == id: bag_list.select(index)
 	_show_detail()
+
+func _sort_key(item:Dictionary)->String:
+	match _sort.selected:
+		1:
+			var rarity:=str(item.get("rarity",""))
+			var idx:=Filters.RARITIES.find(rarity)
+			return "%02d:%s"%[99-idx,_name(item).to_lower()]
+		2: return _name(item).to_lower()
+		3: return str(item.get("slot",Catalog.base(str(item.get("base_id",""))).get("slot","")))+":"+_name(item).to_lower()
+	return ""
+
+func _quick_action(kind:String,key:String,expected_id:String)->void:
+	if not panel.visible: return
+	if kind=="gear" and str(inventory.equipment().get(key,{}).get("id",""))!=expected_id: return
+	if kind=="bag" and not inventory.bag().any(func(item): return item.id==expected_id): return
+	_select(kind,key)
+	if kind=="bag": _equip()
+	elif kind=="gear": _unequip()
 
 func _select(kind: String, key: String) -> void:
 	_selected_kind = kind

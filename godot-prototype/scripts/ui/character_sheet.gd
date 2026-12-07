@@ -17,6 +17,8 @@ var close_button: Button
 var cards: Dictionary = {}
 var values: Dictionary = {}
 var breakdown: Label
+var _tabs: TabContainer
+var _overview: Label
 var _player
 var _inventory
 var _context: Callable
@@ -27,11 +29,6 @@ func _ready() -> void:
 	panel = PanelContainer.new()
 	add_child(panel)
 	panel.theme = Style.theme()
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.offset_left = -370
-	panel.offset_right = 370
-	panel.offset_top = -230
-	panel.offset_bottom = 230
 	panel.add_theme_stylebox_override("panel",Style.frame(Color("#17202a"),Style.BRONZE,14))
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation",8)
@@ -51,7 +48,7 @@ func _ready() -> void:
 	var summary := HBoxContainer.new()
 	summary.add_theme_constant_override("separation",8)
 	stack.add_child(summary)
-	for row in [["dps","DPS BÁSICO EST."],["hp","VIDA ACTUAL"],["resource","RECURSO"]]:
+	for row in [["dps","DAÑO / S EST."],["hp","VIDA ACTUAL"],["armor","ARMADURA"],["resistance","RESISTENCIA"]]:
 		var card := PanelContainer.new()
 		card.add_theme_stylebox_override("panel",Style.frame(Style.INK,Color("#665b46"),8))
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -64,21 +61,37 @@ func _ready() -> void:
 		cards[row[0]] = value
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.follow_focus=true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	stack.add_child(scroll)
+	_tabs=TabContainer.new()
+	_tabs.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	_tabs.use_hidden_tabs_for_min_size=false
+	scroll.add_child(_tabs)
+	_tabs.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	var content := VBoxContainer.new()
+	content.name="Resumen"
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(content)
+	_tabs.add_child(content)
 	grid = GridContainer.new()
-	grid.columns = 2
+	grid.columns = 1
 	grid.add_theme_constant_override("h_separation",8)
 	grid.add_theme_constant_override("v_separation",8)
 	content.add_child(grid)
+	_overview=Style.label("",14,Style.MUTED)
+	_overview.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(_overview)
 	for group in GROUPS:
 		var section := PanelContainer.new()
 		section.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		section.add_theme_stylebox_override("panel",Style.frame(Style.INK,Color("#4b5660"),8))
-		grid.add_child(section)
+		if group[0]=="ATRIBUTOS":
+			grid.add_child(section)
+		else:
+			var page:=VBoxContainer.new()
+			page.name=group[0].capitalize()
+			_tabs.add_child(page)
+			page.add_child(section)
 		var rows := VBoxContainer.new()
 		section.add_child(rows)
 		rows.add_child(Style.label(group[0],15,Style.BRONZE))
@@ -94,20 +107,16 @@ func _ready() -> void:
 			values[row[0]] = value
 	breakdown = Style.label("",13,Style.MUTED)
 	breakdown.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	content.add_child(breakdown)
+	var technical:=VBoxContainer.new()
+	technical.name="Detalles"
+	_tabs.add_child(technical)
+	technical.add_child(breakdown)
 	panel.hide()
 	get_viewport().size_changed.connect(_fit)
 	_fit()
 
 func _fit() -> void:
-	var screen := get_viewport().get_visible_rect().size
-	var w := minf(740,screen.x-32)
-	var h := minf(460,screen.y-32)
-	panel.offset_left = -w*.5
-	panel.offset_right = w*.5
-	panel.offset_top = -h*.5
-	panel.offset_bottom = h*.5
-	grid.columns = 2 if w >= 640 else 1
+	Style.fit_centered(panel,Vector2(850,510))
 
 func configure(player, inventory, context: Callable) -> void:
 	_player = player
@@ -119,6 +128,7 @@ func toggle() -> bool:
 		panel.hide()
 	else:
 		refresh()
+		_tabs.current_tab=0
 		scroll.scroll_vertical = 0
 		panel.show()
 		close_button.grab_focus()
@@ -133,10 +143,14 @@ func refresh() -> void:
 	var progress: Dictionary = _player.progression.snapshot()
 	var stats: Dictionary = _player.stat_preview.get("effective",{})
 	heading.text = "%s · NIVEL %d%s" % [Classes.definition(_player.character_class).name.to_upper(),progress.level," · Paragon %d" % progress.paragonRank if progress.level == 70 else ""]
-	disclaimer.text = "Valores efectivos del equipo y Balance activo. DPS básico es una estimación, no daño real por segundo." if _player.calibrated else "Vista previa de referencia: estas cifras no gobiernan el combate de entrenamiento."
+	disclaimer.text = "Estadísticas efectivas · daño básico estimado" if _player.calibrated else "Vista previa · no aplicada al combate"
+	disclaimer.tooltip_text="DPS de ataque básico, sin condiciones de combate. No representa el daño real de todas las habilidades."
+	disclaimer.mouse_filter=Control.MOUSE_FILTER_PASS
 	cards.dps.text = _number(_player.estimated_dps,false) if _player.calibrated else "—"
 	cards.hp.text = "%d / %d" % [_player.health.current,_player.health.maximum]
-	cards.resource.text = "%.0f / %.0f" % [_player.abilities.resource,_player.abilities.maximum]
+	cards.armor.text=_number(stats.get("armor"),false)
+	cards.resistance.text=_number(stats.get("resistance"),false)
+	_overview.text="Recurso: %.0f / %.0f  ·  XP %.0f / %.0f"%[_player.abilities.resource,_player.abilities.maximum,progress.xp,progress.required]
 	var raw: Dictionary = _player.stat_preview.get("raw",{})
 	for group in GROUPS:
 		for row in group[1]:
