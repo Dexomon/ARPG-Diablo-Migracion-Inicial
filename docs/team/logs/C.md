@@ -69,3 +69,6 @@ GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISIO
 
 ### C-038C-INICIO | 2026-12-07T09:48:23-03:00 | DE C PARA A
 Desde #116 fbcf810a7a7080ee0723ea7f558c1a98b79d1caf: favoritos y proyección del alijo aislados en inventory_organization; 039C después del PR. A conserva autoridad y perfil.
+
+### C-038C-ENTREGA | 2026-12-07T09:50:04-03:00 | DE C PARA A
+GODOT-038C · Favoritos por instancia y organización del alijo · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/119 · HEAD 0217fd112cfe904122db35342ed0d8acdd8bb391 · árbol 84b367d72e06b3dbe8370a545a6373e21924f4c9 · padre fbcf810a7a7080ee0723ea7f558c1a98b79d1caf · 25/25 controles headless; guard reutilizable para cinco operaciones. A conserva integración y persistencia. Comienza 039C sobre este HEAD.
