@@ -102,3 +102,59 @@ Proposed return flow for A: 3s game-time channel (pause-aware), cancel on damage
 combat, context/character change or lock; on completion revalidate all authority
 and actual hub arrival; never silently teleport on UI interaction. No editing
 of frozen WorldTravel, save, loot/rewards, arena, player or other contracts.
+
+## Transporter UI — 047B (read-only)
+
+Instantiate `res://scenes/waypoint_view/waypoint_view.tscn` (Control),
+standalone or inside A's modal. It does not open itself or handle global
+shortcuts; A owns input suppression, pause behavior and scene lifecycle.
+Supported tested sizes: 960x540, 1280x720, 1920x1080. Original schematic
+of catalog gates, grouped by act; not a minimap, physical distance map,
+or indicator that travel along a line is authorized. Directory includes
+all 36 stones, shows unlocked/discovered/available state and reason
+(tooltip and selected detail); selecting locked entries never grants access.
+
+- `configure(authority:Dictionary)->bool`: once per instance, before or
+  after ready; validates using destinations.project. Invalid first
+  configuration does not bind. A creates a new view per character.
+- `refresh(authority:Dictionary)->bool`: same bound character; validated
+  newer revision clears pending confirmation, updates model and resolves
+  the "waiting" state. Identical replay is idempotent (not acknowledgement);
+  same-revision countdown may decrease while channeling, but no other
+  presentation field may change. Invalid, older, cross-character, or
+  contradictory same-revision snapshot fails closed and removes actionable
+  state; only a valid strictly newer revision of the bound character recovers.
+- `select_waypoint(id:String)->void`: choose known displayed destination,
+  including locked; changes act/list focus context; no effect if no model or
+  unknown ID. No unlock, receipt, or travel. Selection/act change cancels
+  pending confirmation.
+- `action_requested(intent:Dictionary)` signal: two explicit activations
+  of the same enabled action under the same revision; exactly one emission
+  per revision, state disabled until newer revision. Cancel clears pending,
+  not the provider channel. Emit fresh dictionary; no access to view after
+  signal (A may remove immediately). Exact payload (no extra keys):
+  `{kind:String ("travel"|"return"),characterId:String,revision:int,
+  waypointId:String,zoneId:String}`. Travel uses selected waypoint;
+  return always waypoint/town and town.
+- `close_requested` signal: no travel state or argument; A decides how to
+  close/restore input. No global Escape handler, no save, no unlock,
+  no XP, no receipts, no local countdown or mock success.
+
+A's integration: expose authoritative snapshot from current profile and
+contact/damage/campaign state; configure view and bind signals. On intent
+validate exact type/keys, identity/revision, current origin/contact, unlocked
+and available target, campaign and combat/death/lock; reject replay. For
+return start a provider-owned, pause-aware channel (not instantaneous).
+Refresh authoritative revision on every action result/cancel/status change;
+optional same-revision monotonic countdown. On channel completion revalidate
+and use existing travel quote/commit and destination scene preparation;
+never trust intent alone or treat emission as a travel receipt. Damage
+cancellation is a provider event with reason, not a UI timer. Do not expose
+this QA fixture as provider. `scenes/qa/waypoint_demo.tscn` is expressly
+synthetic, isolated, and never performs travel.
+
+The view needs a host area at least 960x540 to preserve layout as tested;
+report actual modal viewport to A (smaller/mobile layouts not claimed).
+Keyboard focus, mouse selection/wheel, visible controls, confirmation,
+invalid/replayed authority and synchronous removal tested headless.
+Physical GPU/Windows visual QA and real input/scene integration are pending.
