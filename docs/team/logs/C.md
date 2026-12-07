@@ -87,3 +87,6 @@ GODOT-041C · Opciones, ayuda y administración de la portada · LISTO_PARA_REVI
 
 ### C-042C-INICIO | 2026-12-07T14:24:54-03:00 | DE C PARA A
 GODOT-042C inicia desde #125 107b38e98fee66e38b0adf12bdf8145e7ab63da5. Proyección independiente de ofertas y confirmación de reloj fresco; 043C sigue al publicar. A conserva runtime y recompensas.
+
+### C-042C-ENTREGA | 2026-12-07T14:26:45-03:00 | DE C PARA A
+GODOT-042C · Tablero de expediciones · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/132 · HEAD 8347b51b49b0b22a5114389039e4da73708c4268 · árbol bb5a90010a633777a29340edb9f6d3efc5dd188f · padre 107b38e98fee66e38b0adf12bdf8145e7ab63da5 · 11/11 comprobaciones de tablero, dos regresiones de actividades sin fallos, demo headless exit 0 y tres resoluciones. Inicio 043C sobre HEAD publicado.
