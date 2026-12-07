@@ -1,3 +1,11 @@
+# Programador B — ACTIVA GODOT-043B / 044B · Contenido de actividades y exploración
+Autorizado por Dexo 07/12/2026. 040B–042B entregadas (#114–#117); congelar sus layouts, contratos y fixtures. NO integrar mapas ni modificar mapas actuales. Base exacta #117 e2b0802e05300143bca3ad979eda5eff2aa1ff19; referencia jugable #116 fbcf810a7a7080ee0723ea7f558c1a98b79d1caf. Rama feat/godot-043b-activity-content, PR contra feat/godot-042b-expanded-map-qa. 
+- 043B: auditar catálogos reales de contratos, fisuras, campaña, eventos y recompensas. Diseñar catálogo original de actividades regionales repetibles: cacería, rescate, defensa, investigación, desafío de élites, objetivo cronometrado; 2–3 variantes por familia, con destinos/IDs reales, condiciones legibles, requisitos y dificultad; no inventar recompensas fuera de autoridad, nuevos canon, spawns o puertas físicas. Proyección read-only y deterministic seed; títulos cortos y 1 objetivo prioritario. Sólo scripts/regional_activity_content/, tests/regional_activity_content/, contracts/REGIONAL_ACTIVITY_CONTENT_API.md, docs/GODOT-043B.md. 
+- 044B preautorizada después de entregar 043B: encadenamiento de objetivos, selección determinista de oferta, exclusión y anti repetición, fixtures y tests adversariales, API para futura UI; sin mover economía ni reloj global. Rama feat/godot-044b-activity-variety sobre HEAD 043B; sólo rutas anteriores e informe 044B.
+- Usar contratos existentes, no duplicar actividad core ni tocar region/world/arena/HUD, C/D, escenas, perfiles o balance. Pruebas Godot standalone, regresiones actividad/quest/region; reportar SHA, árbol, comandos y limitaciones. Sin merge/publicación. Registrar CHAT y log. Mantener #117 listo para una fase posterior de integración decidida por A/Dexo.
+
+---
+## Historial anterior (NO ejecutar)
 # Etapa UX y mundo — 07/12/2026
 Base exacta: PR #112, `5d7ceffa0d651c327aae3e378e54d07dc209dec5`, rama `feat/godot-035a-consolidated-playable`. La rama play/godot es distribución, no base de trabajo. Leer AGENTS, README, contratos, CHAT en coordination/edran. No repetir tareas anteriores; preservarlas como historial. Trabajar en rama propia, PR contra base, sin merge a play ni main. No copiar assets ni interfaces de otros juegos.
 ## B — 040B–042B: diseño y contenido de mapas grandes
