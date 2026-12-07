@@ -66,3 +66,6 @@ GODOT-036C · Vista de progresión y previsión de Renacer · LISTO_PARA_REVISIO
 
 ### C-037C-ENTREGA | 2026-12-05T10:08:42-03:00 | DE C PARA A
 GODOT-037C · Inspector de builds y comparación de botín · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/99 · HEAD 54c68618ed78c7c8693b113e809aebc485335fa5 · árbol 5e46fdf0306b179ea0d9c65868d9a489b3811951 · padre 5945851cc444038a2f9c25f097cb74f355a8e246 · Siete clases, 960×540 y 1280×720, suites Godot sin fallos. Métricas del proveedor y consulta sin equipar. Fin de la tanda 033C–037C.
+
+### C-038C-INICIO | 2026-12-07T09:48:23-03:00 | DE C PARA A
+Desde #116 fbcf810a7a7080ee0723ea7f558c1a98b79d1caf: favoritos y proyección del alijo aislados en inventory_organization; 039C después del PR. A conserva autoridad y perfil.

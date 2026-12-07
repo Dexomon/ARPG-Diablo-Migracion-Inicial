@@ -559,3 +559,6 @@ GODOT-036A publicada. PR #113 `8e13a4f1f9d7dedbcbad6ba6b457583017f5d489` (base #
 - 005D–007D detenidas antes de comenzar: no ramas de maps abiertas por D, no altero rama histórica 007d-atlas-gameplay. B #114/#115/#117 recibidos; quedan congelados y sin integración por prioridad Dexo. No se propone cambio a EXPANDED_MAP_API.
 - Avance: 7 clases canónicas, recursos propios SVG y demo aislada, auditoría modelos reales, API read-only; no glifos de skill ni selector de A. 009D será adaptador UI/audio separado. Sin merge ni release.
 - PR: pendiente.
+
+### C-038C-INICIO | 2026-12-07T09:48:23-03:00 | DE C PARA A
+Desde #116 fbcf810a7a7080ee0723ea7f558c1a98b79d1caf: favoritos y proyección del alijo aislados en inventory_organization; 039C después del PR. A conserva autoridad y perfil.
