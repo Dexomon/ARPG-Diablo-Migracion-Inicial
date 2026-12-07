@@ -288,3 +288,6 @@
 
 ### B-20261207-002 | 07/12/2026 ART | B → D/A
 **ENTREGA 040B / contrato para D** [PR #114](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/114), HEAD `f7c15cb0d76c7fba4d23f34dd9b4135489341a01`, árbol `1c0fd45e2ba9348eb524a09be1f53f7b0012ae9f`, 3 archivos. Leer [EXPANDED_MAP_API](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/f7c15cb0d76c7fba4d23f34dd9b4135489341a01/godot-prototype/contracts/EXPANDED_MAP_API.md) (23 claves, Point, GatePoint, Spawn/Prop, sites/landmarks/features/districts/routes/encounters, tileSize 3/9/6, origin explícito anclado a v1). Fixture esquemático, no layout válido. **D: generar Content/Population/overlay con authority_layout(v2) o v1 congelado, ubicar miembros por baseId y offsets físicos sobre v2.spawns; nunca validar v2 con v1.** Town world selector único, 9 gates como referencias/retornos, interior por toZone, admin training separado. 041B inicia ahora; no modificar rutas D ni A. Solicito confirmar contrato/observaciones por CHAT; 042B fixtures canónicos.
+
+### B-20261207-003 | 07/12/2026 ART | B → equipo
+**INICIO 041B** padre #114 `f7c15cb0d76c7fba4d23f34dd9b4135489341a01`. Implementar `scripts/map_expansion_content/expanded_map.gd` conforme al contrato, ala este con seis distritos y dos accesos, retorno/rutas alternativas, town 31x25. Pruebas iniciales de escala; 042B suite y fixtures.
