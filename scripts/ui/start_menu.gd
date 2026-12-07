@@ -4,6 +4,7 @@ const Classes = preload("res://scripts/character/class_catalog.gd")
 const Summary = preload("res://scripts/ui/profile_summary.gd")
 const Settings = preload("res://scripts/ui/menu_settings.gd")
 const STORE = preload("res://scripts/character/profile_store.gd")
+const ADMIN_SCENE := "res://scenes/admin_training.tscn"
 const PLAY_SCENE := "res://scenes/refuge_start.tscn"
 const CLASS_SETTING := "edran/session_class"
 const DIFFICULTIES := ["Normal","Difícil","Experto","Maestro"]
@@ -30,7 +31,7 @@ func _ready() -> void:
 	var from_game: bool = ProjectSettings.get_setting("edran/title_from_game",false)
 	ProjectSettings.set_setting("edran/title_from_game",false)
 	if not from_game and ("--demo" in args or "--training" in args or "--direct" in args):
-		get_tree().call_deferred("change_scene_to_file",PLAY_SCENE)
+		get_tree().call_deferred("change_scene_to_file",ADMIN_SCENE if "--training" in args else PLAY_SCENE)
 		return
 	theme = Style.theme()
 	settings = Settings.read(settings_path)
@@ -131,8 +132,11 @@ func _ready() -> void:
 		_volume.value = Settings.DEFAULTS.volume
 		_fullscreen.button_pressed = Settings.DEFAULTS.fullscreen
 		feedback.text = "Valores iniciales; presioná Aplicar para confirmar.")
+	var admin := Style.section(setup,"Administración · desarrollo")
+	Style.label(admin,"Laboratorio de combate. Usa un personaje temporal; no lee ni guarda perfiles.",Style.MUTED,14)
+	Style.button(admin,"Abrir laboratorio de combate",func(): launch_training())
 	var help := _page("Cómo jugar")
-	for line in ["WASD · desplazamiento | Shift · correr | Espacio · esquivar","F o clic izquierdo · ataque básico | 1–6 · habilidades · K grimorio | Q · poción","E · interacción, loot y puertas | H · regresar al refugio desde entrenamiento","I · inventario | T · taller | C · Cubo | P · Paragon","N · personaje | M · expediciones | G · mapa | L · disciplinas | F1 · ficha de personaje | Esc · menú/pausa","J · diario piloto (progreso de sesión) | Tab · mapa local","F6 · guardar | F9 · cargar | F7/F8 · dificultad próxima | R · reiniciar expedición"]:
+	for line in ["WASD · desplazamiento | Shift · correr | Espacio · esquivar","F o clic izquierdo · ataque básico | 1–6 · habilidades · K grimorio | Q · poción","E · interacción, botín y puertas","I · inventario | T · taller | C · Cubo | P · Paragon","N · personaje | M · expediciones | G · mapa | L · disciplinas | F1 · ficha de personaje | Esc · menú/pausa","J · diario piloto (progreso de sesión) | Tab · mapa local","F6 · guardar | F9 · cargar | F7/F8 · dificultad próxima | R · reiniciar expedición"]:
 		Style.label(help,line)
 	Style.label(frame,"Versión de desarrollo • 7 clases / 3 mazmorras • 35 zonas procedurales · Atlas piloto",Style.MUTED,14)
 	_select(selected)
@@ -173,9 +177,19 @@ func launch() -> bool:
 	if _launching or not Classes.valid(selected) or _launch.disabled: return false
 	_launching = true
 	ProjectSettings.set_setting(CLASS_SETTING,selected)
-	if get_tree().change_scene_to_file(PLAY_SCENE) != OK:
+	if get_tree().change_scene_to_file(ADMIN_SCENE if _legacy_mode else PLAY_SCENE) != OK:
 		_status.text = "No se pudo abrir el Refugio."
 		_launching = false
+		return false
+	return true
+
+func launch_training() -> bool:
+	if _launching or not Classes.valid(selected): return false
+	_launching=true
+	ProjectSettings.set_setting(CLASS_SETTING,selected)
+	if get_tree().change_scene_to_file(ADMIN_SCENE)!=OK:
+		_launching=false
+		_status.text="No se pudo abrir el laboratorio."
 		return false
 	return true
 

@@ -62,6 +62,7 @@ var battle = CombatBridge.new()
 var profile_store = Store.new()
 @export var calibrated_requested: bool = false
 @export var checkpoints_enabled: bool = true
+@export var admin_training := false
 var calibrated: bool = false
 var difficulty: int = 0
 var next_difficulty: int = 0
@@ -167,7 +168,7 @@ func _ready() -> void:
 		else:
 			inventory.configure_loot2(null)
 	calibrated = requested and inventory.mode() == "loot2" and battle.enable()
-	_save_allowed = calibrated and checkpoints_enabled and "--no-save" not in args
+	_save_allowed = calibrated and checkpoints_enabled and not admin_training and "--no-save" not in args
 	_profile_root = profile_store.directory
 	var candidate: Variant = requested_class if not requested_class.is_empty() else ProjectSettings.get_setting(CLASS_SETTING,Classes.DEFAULT)
 	if calibrated and Classes.valid(candidate): selected_class = candidate
@@ -267,6 +268,8 @@ func _ready() -> void:
 	camera.current = true
 	_update_camera(1.0)
 	add_child(hud)
+	hud.menu_requested.connect(func():
+		if not player.inventory_open and not _transitioning: _toggle_menu(pause_menu))
 	inventory_panel.inventory = inventory
 	inventory_panel.compare_provider = _compare_item
 	if calibrated: inventory_panel.inspect_selected = _open_build_inspector
@@ -352,6 +355,8 @@ func _ready() -> void:
 	pause_menu.save = save_character
 	pause_menu.return_title = _return_title
 	pause_menu.context = _pause_context
+	pause_menu.navigate = _navigate_pause
+	pause_menu.destinations = _pause_destinations
 	add_child(pause_menu)
 	character_sheet = CharacterSheet.new()
 	character_sheet.configure(player,inventory,func(): return "Dificultad: %s · próxima: %s\nF6 guardar · F9 cargar · F7/F8 dificultad\n%s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],checkpoint_status])
@@ -359,7 +364,7 @@ func _ready() -> void:
 	if player.skill_authority!=null:
 		skill_panel=SkillPanel.new()
 		skill_panel.authority=player.skill_authority
-		skill_panel.can_edit=func(): return in_refuge and player.health.alive() and not _transitioning
+		skill_panel.can_edit=func(): return (in_refuge or admin_training) and player.health.alive() and not _transitioning
 		add_child(skill_panel)
 	if campaign != null:
 		codex = CodexView.new()
@@ -378,6 +383,8 @@ func _ready() -> void:
 		refuge_map.offset_right = -8
 		refuge_map.offset_bottom = -8
 		refuge_map.hide()
+	get_viewport().size_changed.connect(_fit_minimaps)
+	_fit_minimaps()
 	if calibrated and start_in_refuge:
 		_build_refuge()
 		_snap_camera()
@@ -385,6 +392,16 @@ func _ready() -> void:
 		_build_arena_world()
 	_refresh_hud()
 	hud.set_quest("Refugio · explorá y acercate a una entrada." if in_refuge else journal.description("arena_training"))
+	if admin_training: hud.notice.text="Laboratorio · sin guardado · Esc para salir"
+
+func _fit_minimaps() -> void:
+	var width:=get_viewport().get_visible_rect().size.x
+	var side:=clampf((width-650.0)*.5-20.0,80.0,200.0)
+	for map in [refuge_map,region_map,dungeon_minimap]:
+		if not is_instance_valid(map): continue
+		map.offset_left=-side-8
+		map.offset_top=-side-8
+		map.queue_redraw()
 
 func _build_refuge() -> void:
 	interior_view = null
@@ -405,27 +422,11 @@ func _build_refuge() -> void:
 	player.reset_expedition(RefugeView.SPAWN)
 	refuge_map.show()
 	refuge_map.update_marker(player.global_position,inventory.level)
-	hud.notice.text = "Refugio · acercate a una entrada y presioná E. J: diario (sesión)."
+	hud.notice.text = "Acercate a una puerta · E"
 	_campaign_visit("town")
 
-func _open_training() -> bool:
-	if not in_refuge or _transitioning or player.inventory_open: return false
-	if _save_allowed and not save_character(): return false
-	_transitioning = true
-	_dispose_world()
-	_fresh_run("arena")
-	difficulty = next_difficulty
-	workshop.difficulty = difficulty
-	journal = Journal.new()
-	journal.start("arena_training")
-	player.reset_expedition(Vector3(0,.1,4))
-	_build_arena_world()
-	hud.notice.text = "Campo de entrenamiento · H para volver al Refugio."
-	_snap_camera()
-	_transitioning = false
-	return true
-
 func _go_refuge() -> bool:
+	if admin_training: return false
 	if interior_view != null: return false
 	if not calibrated or dungeon_run != null or region_journey != null or in_refuge or _transitioning or player.inventory_open: return false
 	# Explicit two-step exit if leaving an active training field.
@@ -511,6 +512,8 @@ func _sync_menu_pause() -> void:
 	player.inventory_open = open
 	if campaign_panel != null and not campaign_panel.panel.visible and not _campaign_npc.is_empty(): _clear_campaign_context()
 	hud.set_paused(open)
+	for map in [refuge_map,region_map,dungeon_minimap]:
+		if is_instance_valid(map): map.modulate.a=0.0 if open else 1.0
 
 func _close_panels() -> void:
 	for window in _menu_windows():
@@ -540,6 +543,26 @@ func _toggle_menu(window) -> void:
 			window.configure(inventory.level,current,discovered,in_refuge and refuge_view.nearby(player) == "world","" if in_refuge or region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento"))
 		window.toggle()
 	_sync_menu_pause()
+
+func _pause_targets() -> Dictionary:
+	return {"inventory":inventory_panel,"skills":skill_panel,"sheet":character_sheet,"atlas":passive_panel,
+		"paragon":paragon_panel,"progression":progression_view,"world":region_panel,"journal":campaign_panel,
+		"activities":dungeon_panel,"codex":codex,"workshop":workshop_panel,"cube":cube_panel,
+		"local":local_region_panel}
+
+func _pause_destinations() -> Dictionary:
+	var targets := _pause_targets()
+	var result := {}
+	for id in targets:
+		result[id]=is_instance_valid(targets[id])
+	result.activities=result.activities and region_journey==null and interior_view==null and not admin_training
+	result.world=result.world and not admin_training
+	result.local=result.local and region_journey!=null
+	return result
+
+func _navigate_pause(id: String) -> void:
+	if not _pause_destinations().get(id,false): return
+	_toggle_menu(_pause_targets()[id])
 
 func _pause_context() -> Dictionary:
 	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else ("Refugio" if in_refuge else (RegionBridge.World.get_zone(region_layout.zoneId).name if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
@@ -597,6 +620,7 @@ func _handle_menus() -> bool:
 		return true
 	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel],["world_map",region_panel],["passive_atlas",passive_panel]]:
 		if entry[1] == null or not Input.is_action_just_pressed(entry[0]): continue
+		if admin_training and entry[1] in [class_panel,dungeon_panel,region_panel]: return true
 		if (region_journey != null or interior_view != null) and entry[1] in [class_panel,dungeon_panel]:
 			hud.notice.text = "Regresá al Refugio para cambiar de personaje o abrir expedición."
 		elif entry[1] == class_panel and dungeon_run != null:
@@ -608,6 +632,7 @@ func _handle_menus() -> bool:
 	return player.inventory_open or get_tree().paused
 
 func start_dungeon(activity_id: String, seed: int = -1) -> bool:
+	if admin_training: return false
 	if interior_view != null: return false
 	if not calibrated or _transitioning or dungeon_run != null or region_journey != null or _changing_class or not player.health.alive(): return false
 	var chosen_seed: int = randi() if seed == -1 else seed
@@ -1077,7 +1102,6 @@ func _interact() -> bool:
 		if id == "world":
 			_toggle_menu(region_panel)
 			return true
-		if id == "training": return _open_training()
 		if id == "smith" and workshop_panel != null:
 			_toggle_menu(workshop_panel)
 			return true
@@ -1178,7 +1202,7 @@ func _process(delta: float) -> void:
 			else: hud.notice.text = "Usá la puerta de regreso. Esc permite guardar y volver al menú."
 			return
 		if in_refuge:
-			hud.notice.text = "Entrá al campo de entrenamiento o a una mazmorra."
+			hud.notice.text = "Elegí una puerta del Refugio para comenzar una expedición."
 			return
 		if dungeon_run != null:
 			if not player.health.alive():
@@ -1212,7 +1236,7 @@ func _process(delta: float) -> void:
 			discovery.advance(delta)
 			hud.quest_label.get_parent().get_parent().visible = not discovery.hud_visible()
 			hint = discovery.nearby_hint()
-		hud.set_quest("%s · Enemigos: %d · %s" % [RegionBridge.World.get_zone(region_layout.zoneId).name,remaining,hint if not hint.is_empty() else campaign.hint()])
+		hud.set_quest("%s · %s" % [RegionBridge.World.get_zone(region_layout.zoneId).name,hint if not hint.is_empty() else campaign.hint()])
 		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
 		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
 	elif interior_view != null:
@@ -1243,6 +1267,7 @@ func _refresh_hud() -> void:
 	if calibrated and workshop.ready():
 		wallet = workshop.wallet_gold()
 	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge or region_journey != null or interior_view != null)
+	if admin_training: hud.status.text="Laboratorio · sin guardado"
 	var focus = null
 	var best := 9.0
 	if not in_refuge and not player.inventory_open and player.health.alive():
