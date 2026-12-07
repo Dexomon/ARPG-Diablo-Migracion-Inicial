@@ -99,3 +99,6 @@ Base #133 c552e85b445345187d6470e6313f430075d74e56. Inventario, taller y Atlas e
 
 ### C-044C-ENTREGA | 2026-12-07T15:51:03-03:00 | DE C PARA A
 GODOT-044C · Arsenal visual de Edran · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/137 · HEAD 92af8dda224da5c24e9ef8539bce8890131ffd82 · árbol 4e3e7220fdd1629e0a2cd39a6b464c2141f9b3f5 · padre c552e85b445345187d6470e6313f430075d74e56 · Godot 4.7.2 headless, 6 comprobaciones aprobadas; inicio 045C sobre esta entrega.
+
+### C-045C-ENTREGA | 2026-12-07T15:52:56-03:00 | DE C PARA A
+GODOT-045C · Taller de engarces por gema · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/138 · HEAD e2a863b226e7ba4199bfe6859faccae9f1e8d52b · árbol 006cafba9263d9b003e1a5aec49c46c461178182 · padre 92af8dda224da5c24e9ef8539bce8890131ffd82 · Headless en cuatro resoluciones y paridad con WorkshopAuthority aprobadas. Inicio 046C sobre esta entrega.
