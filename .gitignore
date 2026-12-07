@@ -10,3 +10,7 @@ assets/models/warrior_reference_tex_*.png
 
 # Godot cache metadata for original creature exports
 assets/edran_creatures/*.gltf.import
+
+# Original inventory SVG source is tracked; imported textures are regenerated.
+assets/edran_items/*.svg.import
+docs/images/GODOT-039A-item-art.jpg.import

@@ -1,3 +1,6 @@
+# GODOT-039A — Ilustraciones originales de objetos
+160 imágenes de equipo, únicos, conjuntos, gemas, materiales y poderes. I: pieza ilustrada y vista ampliada; T/C: imágenes y saldos; Q: poción; botín en el suelo con su ilustración. Perfiles y estadísticas intactos. [Ver galería](docs/images/GODOT-039A-item-art.jpg) · [QA y alcance](docs/GODOT-039A.md). Actualizá `play/godot` y abrí Godot.
+
 # GODOT-038A — Identidad visual e interacción contextual
 Actualizá `play/godot` y abrí Godot. 140 glifos originales para el grimorio y la barra, selector compacto de siete clases, vista previa por nivel, guía agrupada e indicador E según el contacto. Los mapas actuales y perfiles se conservan. [Detalle y QA](docs/GODOT-038A.md).
 

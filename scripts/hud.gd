@@ -24,6 +24,7 @@ var _resource: Label
 var _skills: Array[Label] = []
 const Symbols=preload("res://scripts/ui/skill_symbols.gd")
 var _symbols=Symbols.new()
+var _item_symbols=preload("res://scripts/ui/item_symbols.gd").new()
 var _icons:Array[TextureRect]=[]
 var _skill_status: Array[Label] = []
 var _skill_cooldown: Array[ProgressBar] = []
@@ -296,7 +297,8 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	_skills[0].text="F"
 	_skill_status[0].text = "%.1fs" % player.cooldown if player.cooldown > 0 else ""
 	_skill_cooldown[0].value = 1.0-clampf(player.cooldown/maxf(.001,player._attack_duration()),0,1)
-	_icons[7].texture=_symbols.icon("potion")
+	_icons[7].texture=_item_symbols.resource_icon("potion")
+	if _icons[7].texture==null: _icons[7].texture=_symbols.icon("potion")
 	_skills[7].text = "Q · %d" % player.potions
 	_skill_status[7].text = "Vida llena" if player.health.current == player.health.maximum else ("" if player.potions > 0 else "Agotadas")
 	_skill_cooldown[7].value = 1 if player.potions>0 else 0

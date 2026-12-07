@@ -23,6 +23,10 @@ const WEAPON_SHAPES := {
 }
 var _cache := {}
 func icon(slot: String, base_id: String = "") -> Texture2D:
+	# Empty equipment slots retain the original outline; actual base IDs use art.
+	if not base_id.is_empty():
+		var art:=_art("base_"+base_id)
+		if art!=null: return art
 	var key := base_id if WEAPON_SHAPES.has(base_id) else slot
 	if _cache.has(key): return _cache[key]
 	var shape: String = WEAPON_SHAPES.get(key,SHAPES.get(slot,""))
@@ -33,3 +37,56 @@ func icon(slot: String, base_id: String = "") -> Texture2D:
 	var texture := ImageTexture.create_from_image(img)
 	_cache[key] = texture
 	return texture
+
+# All images are original imported SVG assets. Finite keys avoid one texture per
+# procedurally generated item, and shared resource cache survives panel refreshes.
+const ART_ROOT := "res://assets/edran_items/"
+static var _art_cache: Dictionary = {}
+
+static func _art(key: String) -> Texture2D:
+	if key.is_empty() or key.length()>90: return null
+	for c in key:
+		if c not in "abcdefghijklmnopqrstuvwxyz0123456789_-": return null
+	if _art_cache.has(key): return _art_cache[key]
+	var path := ART_ROOT+key+".svg"
+	if not ResourceLoader.exists(path,"Texture2D"): return null
+	var texture := load(path) as Texture2D
+	if texture!=null: _art_cache[key]=texture
+	return texture
+
+# Identity is supplied by the existing verified workshop authority, not inferred
+# from a rarity string. An incompatible or unknown ID falls back to base art.
+func item_icon(item: Dictionary, identity: Dictionary = {}) -> Texture2D:
+	if item.is_empty(): return null
+	var base_id := str(item.get("baseId",item.get("base_id","")))
+	var slot := str(item.get("slot",""))
+	var unique: Variant = identity.get("unique")
+	var set_info: Variant = identity.get("set")
+	var image: Texture2D
+	if unique is Dictionary and unique.get("slot")==slot:
+		image=_art("unique_"+str(unique.get("id",""))+"_"+base_id)
+	elif set_info is Dictionary and set_info.get("slot")==slot and base_id==slot:
+		image=_art("set_"+str(set_info.get("setId",""))+"_"+slot)
+	if image!=null: return image
+	image=_art("base_"+base_id)
+	if image!=null: return image
+	return icon(slot,base_id)
+
+func gem_icon(gem: Dictionary) -> Texture2D:
+	return _art("gem_"+str(gem.get("type","")))
+
+func resource_icon(key: String) -> Texture2D:
+	return _art("resource_"+key)
+
+func power_icon(key: String) -> Texture2D:
+	return _art("power_"+key)
+
+# Display the same verified identity in every panel; never replace the base ID.
+func item_title(item: Dictionary, identity: Dictionary, base_name: String) -> String:
+	var unique: Variant=identity.get("unique")
+	var set_info: Variant=identity.get("set")
+	if unique is Dictionary and unique.get("slot")==item.get("slot") and unique.get("name") is String:
+		return unique.name
+	if set_info is Dictionary and set_info.get("slot")==item.get("slot") and set_info.get("name") is String:
+		return base_name+" · "+set_info.name
+	return base_name
