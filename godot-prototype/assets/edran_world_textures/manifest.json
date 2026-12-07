@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "provenance": "D / Edran original procedural tile art; Python stdlib, no external resources",
+  "textures": {
+    "bark": {
+      "file": "bark.png",
+      "motif": "bark",
+      "seedHex": "c3eb156526f44a99",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.95,
+      "tileMeters": 1.2,
+      "fallback": "#64513b",
+      "palette": [
+        "#24201b",
+        "#64513b",
+        "#978164"
+      ],
+      "sha256": "ef4150392bcaa4581160db54ee5a9b8886af4f8ed664e5294edc3ae9e5bf0248",
+      "bytes": 33188
+    },
+    "leaves": {
+      "file": "leaves.png",
+      "motif": "leaf",
+      "seedHex": "958464deeb29bbc9",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.88,
+      "tileMeters": 0.9,
+      "fallback": "#496b36",
+      "palette": [
+        "#192c21",
+        "#496b36",
+        "#8ca85a"
+      ],
+      "sha256": "ebe2f7855363b0016fb48e9419046b63c0c4c5d18f731bcf028874ef3035c6f9",
+      "bytes": 29069
+    },
+    "stone": {
+      "file": "stone.png",
+      "motif": "ashlar",
+      "seedHex": "5cbea598e6185229",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.92,
+      "tileMeters": 2.4,
+      "fallback": "#77766d",
+      "palette": [
+        "#343432",
+        "#77766d",
+        "#a8a28f"
+      ],
+      "sha256": "17e287f05c73089f6330177ae7e2fc03714657e8412f5116bf81dcd22dea9563",
+      "bytes": 19739
+    },
+    "wood": {
+      "file": "wood.png",
+      "motif": "plank",
+      "seedHex": "f1ad47978337e7b6",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.86,
+      "tileMeters": 2.0,
+      "fallback": "#785338",
+      "palette": [
+        "#302019",
+        "#785338",
+        "#b38556"
+      ],
+      "sha256": "c30f2cc5ed8c668f9a7d5ec21cf35dd66a43e768dc5405e9e7c7b4673cbda761",
+      "bytes": 31953
+    },
+    "roof": {
+      "file": "roof.png",
+      "motif": "shingle",
+      "seedHex": "28b9c6005dd453dc",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.92,
+      "tileMeters": 1.6,
+      "fallback": "#5b6066",
+      "palette": [
+        "#272a31",
+        "#5b6066",
+        "#838b8a"
+      ],
+      "sha256": "f9569cc8665d047af05decb082b6180bf4a138b694987c210c2b31046bfe691e",
+      "bytes": 22737
+    },
+    "plaster": {
+      "file": "plaster.png",
+      "motif": "plaster",
+      "seedHex": "5a5ca0bb0a6e7882",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.96,
+      "tileMeters": 2.4,
+      "fallback": "#a09377",
+      "palette": [
+        "#534436",
+        "#a09377",
+        "#d1c1a0"
+      ],
+      "sha256": "27cf77c42385b512b4b5caf297d5f49179441be954021c5ca1e3b6218ac791b6",
+      "bytes": 18995
+    },
+    "forest_ground": {
+      "file": "forest_ground.png",
+      "motif": "forest",
+      "seedHex": "832368d76aa948a7",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.98,
+      "tileMeters": 3.0,
+      "fallback": "#566142",
+      "palette": [
+        "#252b20",
+        "#566142",
+        "#8d8665"
+      ],
+      "sha256": "85790fdfb019555b6c18acdf3425dac9e12f9dd223f6b9046d70d20f1bf6f81b",
+      "bytes": 23387
+    },
+    "ash_ground": {
+      "file": "ash_ground.png",
+      "motif": "sand",
+      "seedHex": "2d93419d01454bbd",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.98,
+      "tileMeters": 3.0,
+      "fallback": "#947445",
+      "palette": [
+        "#49372c",
+        "#947445",
+        "#cfaa74"
+      ],
+      "sha256": "38dca19ea3e1b565c9eb75905a6a85afbe739f8f748a21fe537d45b22a1d352a",
+      "bytes": 23450
+    },
+    "frost_ground": {
+      "file": "frost_ground.png",
+      "motif": "snow",
+      "seedHex": "777887afea620e3e",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.9,
+      "tileMeters": 3.0,
+      "fallback": "#92a9b5",
+      "palette": [
+        "#485662",
+        "#92a9b5",
+        "#d7e1df"
+      ],
+      "sha256": "c5929f6c918559832b2fbdfa3f2020ce705fbe76454177f95e91706f99db7160",
+      "bytes": 20913
+    },
+    "citadel_ground": {
+      "file": "citadel_ground.png",
+      "motif": "paving",
+      "seedHex": "24f61398974f5fcc",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.94,
+      "tileMeters": 3.0,
+      "fallback": "#595765",
+      "palette": [
+        "#2b2930",
+        "#595765",
+        "#97909d"
+      ],
+      "sha256": "2f8d18553c0ac4995716590ac29ea6d41c23836c776e9677b399b66f5e103e4e",
+      "bytes": 19837
+    },
+    "abyss_ground": {
+      "file": "abyss_ground.png",
+      "motif": "basalt",
+      "seedHex": "17ebf0d0c71dfd8a",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.94,
+      "tileMeters": 3.0,
+      "fallback": "#49363a",
+      "palette": [
+        "#291f21",
+        "#49363a",
+        "#91604b"
+      ],
+      "sha256": "ad6cbc7d40bf28ba592888016341b6649aa3dd71a4a8d6d85982dbabac89f918",
+      "bytes": 24342
+    },
+    "ash_stone": {
+      "file": "ash_stone.png",
+      "motif": "ashlar",
+      "seedHex": "06dbf3c8111344c5",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.92,
+      "tileMeters": 2.4,
+      "fallback": "#876b4c",
+      "palette": [
+        "#49352a",
+        "#876b4c",
+        "#c29a65"
+      ],
+      "sha256": "85ea048634fd5a99947f5a76d1340c43a35ec29d62ab560dfab432bb59cfbd55",
+      "bytes": 19787
+    },
+    "frost_stone": {
+      "file": "frost_stone.png",
+      "motif": "ashlar",
+      "seedHex": "15c44926b5cc38ee",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.85,
+      "tileMeters": 2.4,
+      "fallback": "#728b91",
+      "palette": [
+        "#34464f",
+        "#728b91",
+        "#c0d2d1"
+      ],
+      "sha256": "27169db68cc8d7fcbd0f886807211ce5850120825d4a7276ce6dea5cd1a9d695",
+      "bytes": 19561
+    },
+    "citadel_stone": {
+      "file": "citadel_stone.png",
+      "motif": "ashlar",
+      "seedHex": "177c1f7ec48f7f28",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.9,
+      "tileMeters": 2.4,
+      "fallback": "#656274",
+      "palette": [
+        "#292832",
+        "#656274",
+        "#948ba4"
+      ],
+      "sha256": "3c38a780d60665a0f6b7d7cff0d129fc9b9fe44c28de05bfd50e7cd2a3661973",
+      "bytes": 19566
+    },
+    "abyss_stone": {
+      "file": "abyss_stone.png",
+      "motif": "basalt",
+      "seedHex": "dd1878f474d9dca1",
+      "size": [
+        256,
+        256
+      ],
+      "roughness": 0.9,
+      "tileMeters": 2.4,
+      "fallback": "#4b4048",
+      "palette": [
+        "#211e25",
+        "#4b4048",
+        "#806052"
+      ],
+      "sha256": "47a34f294faf228c8d56cce1d28d56a418e845fab4aafa5191ceb3e3fcddbb0c",
+      "bytes": 24651
+    }
+  }
+}
