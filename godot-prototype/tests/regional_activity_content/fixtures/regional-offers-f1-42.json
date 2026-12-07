@@ -1,0 +1,299 @@
+{
+	"authority": {
+		"blockedSiteIds": [],
+		"capabilities": [
+			"event/roaming",
+			"event/clear",
+			"event/defend",
+			"event/relic",
+			"event/rescue",
+			"proposal/search-rescue",
+			"proposal/watch-defense",
+			"proposal/ruin-research",
+			"proposal/elite-watch",
+			"proposal/elite-camp",
+			"proposal/timed-signals",
+			"proposal/timed-patrol"
+		],
+		"characterLevel": 15,
+		"excludedCandidateIds": [],
+		"recentTemplateIds": [],
+		"revision": 7,
+		"siteAvailability": {
+			"site/f1/altar": [
+				"spawn/f1/00",
+				"spawn/f1/16",
+				"spawn/f1/17",
+				"spawn/f1/18",
+				"spawn/f1/19",
+				"spawn/f1/25"
+			],
+			"site/f1/camp": [
+				"spawn/f1/00",
+				"spawn/f1/01",
+				"spawn/f1/02",
+				"spawn/f1/31",
+				"spawn/f1/32",
+				"spawn/f1/33"
+			],
+			"site/f1/enclave": [
+				"spawn/f1/35"
+			],
+			"site/f1/outpost": [
+				"spawn/f1/16",
+				"spawn/f1/17",
+				"spawn/f1/18",
+				"spawn/f1/19"
+			],
+			"site/f1/relic": [
+				"spawn/f1/00",
+				"spawn/f1/01",
+				"spawn/f1/02",
+				"spawn/f1/12",
+				"spawn/f1/31",
+				"spawn/f1/32",
+				"spawn/f1/33"
+			],
+			"site/f1/rest": [
+				"spawn/f1/20",
+				"spawn/f1/27",
+				"spawn/f1/28",
+				"spawn/f1/29"
+			],
+			"site/f1/ruin": [
+				"spawn/f1/03",
+				"spawn/f1/04",
+				"spawn/f1/05",
+				"spawn/f1/06",
+				"spawn/f1/34",
+				"spawn/f1/35",
+				"spawn/f1/36",
+				"spawn/f1/37"
+			],
+			"site/f1/secret": [],
+			"site/f1/shelter": [
+				"spawn/f1/23",
+				"spawn/f1/24",
+				"spawn/f1/25",
+				"spawn/f1/26"
+			],
+			"site/f1/threshold": [
+				"spawn/f1/21"
+			],
+			"site/f1/tower": [
+				"spawn/f1/07",
+				"spawn/f1/09",
+				"spawn/f1/20",
+				"spawn/f1/29"
+			],
+			"site/f1/trail": [
+				"spawn/f1/27",
+				"spawn/f1/28",
+				"spawn/f1/29",
+				"spawn/f1/30"
+			]
+		},
+		"visitId": "qa/f1"
+	},
+	"inputs": {
+		"difficultyIndex": 3,
+		"level": 15,
+		"seed": 42,
+		"zoneId": "f1"
+	},
+	"selection": {
+		"offers": [
+			{
+				"candidate": {
+					"capability": "event/roaming",
+					"difficultyIndex": 3,
+					"eventId": "event/ash/roaming",
+					"family": "hunt",
+					"id": "regional/trail-hunt/site/f1/tower",
+					"level": 15,
+					"minDifficultyIndex": 0,
+					"minLevel": 15,
+					"primaryObjectiveId": "trail",
+					"seed": 42,
+					"siteId": "site/f1/tower",
+					"siteName": "Atalaya de Brasa Dormida",
+					"source": "existing-event",
+					"steps": [
+						{
+							"archetype": "",
+							"count": 2,
+							"id": "trail",
+							"kind": "inspect",
+							"targetId": "site/f1/tower",
+							"text": "Inspeccioná las señales indicadas.",
+							"timeoutSeconds": 45
+						},
+						{
+							"archetype": "",
+							"count": 4,
+							"id": "meet",
+							"kind": "defeat",
+							"targetId": "site/f1/tower",
+							"text": "Derrotá las amenazas regionales asignadas (sin jefes).",
+							"timeoutSeconds": 65
+						},
+						{
+							"archetype": "",
+							"count": 1,
+							"id": "signal",
+							"kind": "interact",
+							"targetId": "site/f1/tower",
+							"text": "Interactuá con el punto señalado.",
+							"timeoutSeconds": 30
+						}
+					],
+					"templateId": "trail-hunt",
+					"title": "Rastro de patrulla",
+					"version": "edran-regional-activity-content-1",
+					"zoneId": "f1"
+				},
+				"offerId": "regional-offer/70d25231461250251ab68bde0638d152038f3cb21e5325d51874b35a24ccafed"
+			},
+			{
+				"candidate": {
+					"capability": "proposal/timed-signals",
+					"difficultyIndex": 3,
+					"eventId": "",
+					"family": "timed",
+					"id": "regional/timed-signals/site/f1/trail",
+					"level": 15,
+					"minDifficultyIndex": 1,
+					"minLevel": 15,
+					"primaryObjectiveId": "signal",
+					"seed": 42,
+					"siteId": "site/f1/trail",
+					"siteName": "Puesto de ruta de Brasa Dormida",
+					"source": "proposal",
+					"steps": [
+						{
+							"archetype": "",
+							"count": 3,
+							"id": "signal",
+							"kind": "inspect",
+							"targetId": "site/f1/trail",
+							"text": "Inspeccioná tres señales antes del límite.",
+							"timeoutSeconds": 45
+						}
+					],
+					"templateId": "timed-signals",
+					"title": "Señales a contrarreloj",
+					"version": "edran-regional-activity-content-1",
+					"zoneId": "f1"
+				},
+				"offerId": "regional-offer/7c47a67c3982ab6202c5e134560095cffc31515c51ecc643e6edbcf31b2261eb"
+			},
+			{
+				"candidate": {
+					"capability": "event/relic",
+					"difficultyIndex": 3,
+					"eventId": "event/ash/relic",
+					"family": "research",
+					"id": "regional/relic-research/site/f1/relic",
+					"level": 15,
+					"minDifficultyIndex": 0,
+					"minLevel": 15,
+					"primaryObjectiveId": "read",
+					"seed": 42,
+					"siteId": "site/f1/relic",
+					"siteName": "Relicario de Brasa Dormida",
+					"source": "existing-event",
+					"steps": [
+						{
+							"archetype": "",
+							"count": 2,
+							"id": "read",
+							"kind": "inspect",
+							"targetId": "site/f1/relic",
+							"text": "Inspeccioná las señales indicadas.",
+							"timeoutSeconds": 50
+						},
+						{
+							"archetype": "",
+							"count": 3,
+							"id": "study",
+							"kind": "inspect",
+							"targetId": "site/f1/relic",
+							"text": "Inspeccioná las señales indicadas.",
+							"timeoutSeconds": 60
+						},
+						{
+							"archetype": "",
+							"count": 1,
+							"id": "seal",
+							"kind": "interact",
+							"targetId": "site/f1/relic",
+							"text": "Interactuá con el punto señalado.",
+							"timeoutSeconds": 30
+						}
+					],
+					"templateId": "relic-research",
+					"title": "Lectura del relicario",
+					"version": "edran-regional-activity-content-1",
+					"zoneId": "f1"
+				},
+				"offerId": "regional-offer/b716e4fdfd839d276f97fd026f815a862f8e5299df6f86b57f4e2d2a3e153e67"
+			},
+			{
+				"candidate": {
+					"capability": "event/rescue",
+					"difficultyIndex": 3,
+					"eventId": "event/ash/rescue",
+					"family": "rescue",
+					"id": "regional/shelter-rescue/site/f1/rest",
+					"level": 15,
+					"minDifficultyIndex": 0,
+					"minLevel": 15,
+					"primaryObjectiveId": "locate",
+					"seed": 42,
+					"siteId": "site/f1/rest",
+					"siteName": "Descanso de Brasa Dormida",
+					"source": "existing-event",
+					"steps": [
+						{
+							"archetype": "",
+							"count": 1,
+							"id": "locate",
+							"kind": "inspect",
+							"targetId": "site/f1/rest",
+							"text": "Inspeccioná las señales indicadas.",
+							"timeoutSeconds": 40
+						},
+						{
+							"archetype": "",
+							"count": 3,
+							"id": "escort",
+							"kind": "rescue",
+							"targetId": "site/f1/rest",
+							"text": "Completá los rescates verificados.",
+							"timeoutSeconds": 80
+						},
+						{
+							"archetype": "",
+							"count": 1,
+							"id": "return",
+							"kind": "interact",
+							"targetId": "site/f1/rest",
+							"text": "Interactuá con el punto señalado.",
+							"timeoutSeconds": 35
+						}
+					],
+					"templateId": "shelter-rescue",
+					"title": "Auxilio en el refugio",
+					"version": "edran-regional-activity-content-1",
+					"zoneId": "f1"
+				},
+				"offerId": "regional-offer/2693ba187d0bfc3a6c0e03847615f06adb7296aaa0be743b09a1b26cbc4e1631"
+			}
+		],
+		"revision": 7,
+		"seed": 42,
+		"version": "edran-regional-offers-1",
+		"visitId": "qa/f1",
+		"zoneId": "f1"
+	}
+}
