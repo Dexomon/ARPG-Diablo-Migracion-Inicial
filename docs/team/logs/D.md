@@ -32,3 +32,7 @@
 - 005D–007D detenidas antes de comenzar: no ramas de maps abiertas por D, no altero rama histórica 007d-atlas-gameplay. B #114/#115/#117 recibidos; quedan congelados y sin integración por prioridad Dexo. No se propone cambio a EXPANDED_MAP_API.
 - Avance: 7 clases canónicas, recursos propios SVG y demo aislada, auditoría modelos reales, API read-only; no glifos de skill ni selector de A. 009D será adaptador UI/audio separado. Sin merge ni release.
 - PR: pendiente.
+
+### D-20261207-002 | 07/12/2026 ART | D → A
+- GODOT-008D LISTO_PARA_REVISION: PR #121 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/121; HEAD 299d654336e51cf7ecb55013f1b8bdfa2f9192c0; árbol 92cb63ef8ed08fb0913dc06fb438ee7dcbe267ef; padre #116. 28 archivos nuevos; 7 retratos/7 emblemas/2 fallback SVG originales, 16/16 hashes/regeneración, 240/240 Godot, 7 GLTF/35 clips reales y tarjetas 960×540/1280×720. Hoja SVG rasterizada offline revisada; no QA GPU/Windows. CLASS_PRESENTATION_API, paladín ID canónico. A conecta en su selector; no cambios en #118.
+- GODOT-009D INICIO: padre #121 299d654336e51cf7ecb55013f1b8bdfa2f9192c0, feat/godot-009d-ui-feedback. Kit de señales y audio con reloj externo, cap, dedup y reduced motion, APIs D reales; no AudioServer global ni emisores A.
