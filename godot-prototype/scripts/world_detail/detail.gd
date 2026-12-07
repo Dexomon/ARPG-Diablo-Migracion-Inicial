@@ -1,5 +1,9 @@
 extends RefCounted
 ## Runtime projection only; no collider, travel, spawn or reward changes.
+const Textures=preload("res://scripts/world_texture_presentation/world_materials.gd")
+const PropSurface=preload("res://scripts/world_detail/prop_surface.gdshader")
+static var _surfaces=Textures.new()
+static var _prop_materials:Dictionary={}
 const Terrain = preload("res://scripts/world_detail/terrain.gdshader")
 const Validator = preload("res://scripts/region_core/region_validator.gd")
 const STEPS := [Vector2i(0,-1),Vector2i(1,0),Vector2i(0,1),Vector2i(-1,0)]
@@ -58,6 +62,11 @@ static func material(layout: Dictionary, size: float, ground: Color, accent: Col
 	mat.set_shader_parameter("road_color",Color(KIT[layout.paletteId][3]))
 	mat.set_shader_parameter("road_mask",ImageTexture.create_from_image(img))
 	mat.set_shader_parameter("wall_surface",wall)
+	var surface:=_surfaces.resolve("stone" if wall else "ground",layout.paletteId)
+	if surface.get("textured",false):
+		mat.set_shader_parameter("detail_texture_available",true)
+		mat.set_shader_parameter("surface_tex",surface.material.albedo_texture)
+		mat.set_shader_parameter("texture_span",surface.tileMeters)
 	return mat
 
 static func _find_mesh(node: Node) -> Mesh:
@@ -82,7 +91,22 @@ static func model_mesh(id: String) -> Mesh:
 static func center(layout: Dictionary,cell: Vector2i,tile_size: float) -> Vector3:
 	return Vector3((cell.x+.5-layout.width*.5)*tile_size,0,(cell.y+.5-layout.height*.5)*tile_size)
 
-static func _batch(owner: Node3D, mesh: Mesh, transforms: Array[Transform3D], name_text: String) -> void:
+static func prop_material(id:String,biome:String)->ShaderMaterial:
+	var key:=id+"/"+biome
+	if _prop_materials.has(key):return _prop_materials[key]
+	var style:=1 if id in ["forest_oak","ash_deadwood","frost_pine"] else (2 if id=="refuge_house" else 0)
+	var surfaces:Array=["bark","leaves","wood"] if style==1 else (["plaster","roof","wood"] if style==2 else ["stone","stone","stone"])
+	var mat:=ShaderMaterial.new()
+	mat.shader=PropSurface
+	mat.set_shader_parameter("style",style)
+	for i in 3:
+		var row:=_surfaces.resolve(surfaces[i],biome)
+		if not row.get("textured",false):return null
+		mat.set_shader_parameter(["surface_a","surface_b","surface_c"][i],row.material.albedo_texture)
+	_prop_materials[key]=mat
+	return mat
+
+static func _batch(owner: Node3D, mesh: Mesh, transforms: Array[Transform3D], name_text: String, model_id:String, biome:String) -> void:
 	if mesh == null or transforms.is_empty(): return
 	var batch := MultiMesh.new()
 	batch.transform_format = MultiMesh.TRANSFORM_3D
@@ -92,6 +116,7 @@ static func _batch(owner: Node3D, mesh: Mesh, transforms: Array[Transform3D], na
 	var node := MultiMeshInstance3D.new()
 	node.name = name_text
 	node.multimesh = batch
+	node.material_override=prop_material(model_id,biome)
 	# Geometry is instanced by sector. Cast real shadows only on the border
 	# silhouettes; low ground decorations remain inexpensive.
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if name_text.begins_with("Border") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -136,6 +161,6 @@ static func build(owner: Node3D,layout: Dictionary,tile_size: float,roads: Dicti
 				small[sector].append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled_local(Vector3(scale_,scale_*.55,scale_)),pos))
 				small_count += 1
 				positions.append({"cell":c,"kind":"ground"})
-	for sector in border: _batch(owner,main,border[sector],"Border_%d_%d"%[sector.x,sector.y])
-	for sector in small: _batch(owner,secondary,small[sector],"Ground_%d_%d"%[sector.x,sector.y])
+	for sector in border: _batch(owner,main,border[sector],"Border_%d_%d"%[sector.x,sector.y],model_ids[0],layout.paletteId)
+	for sector in small: _batch(owner,secondary,small[sector],"Ground_%d_%d"%[sector.x,sector.y],model_ids[1],layout.paletteId)
 	return {"models":model_ids.slice(0,2),"borderCount":edge_count,"groundCount":small_count,"batches":border.size()+small.size(),"positions":positions}

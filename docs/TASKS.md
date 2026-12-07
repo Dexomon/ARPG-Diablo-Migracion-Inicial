@@ -1,3 +1,6 @@
+## GODOT-042A — integrado para playtest
+B #128/129/131/141/142 · C #132/133/137/138/139 · D #134/135/140/143. A conectó 12 perfiles, inventario/engarces, regreso/piedras, texturas, modos de ataque básico y tooltips. [Alcance y QA](../godot-prototype/docs/GODOT-042A.md). Módulos de actividades y aspecto completo de equipo aún por conectar; no merge main.
+
 ## GODOT-041A — hotfix de playtest
 Base #130. Escape corregido, portada F5 y guarda de escena antigua escritorio, sprint agotamiento >35% + 1s, poción reutilizable 30s/35% y HUD, 269/269 headless. [Informe](../godot-prototype/docs/GODOT-041A.md). Plan de 14 puntos en coordination/edran; 042A roster 12/archivo, 043A C interfaces, 044A B viaje, 045A combate/pasivas/texturas con D. B 046B/047B, C 044C–046C, D 014D/015D. #128–135 entregados, conservar; QA física y 58 warnings exactos pendientes. Sin merge main ni cambios de perfil.
 

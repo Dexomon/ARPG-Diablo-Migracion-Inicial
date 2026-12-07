@@ -3,11 +3,13 @@ const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const Loadout = preload("res://scripts/skill_core/skill_loadout.gd")
 const Rules = preload("res://scripts/skill_core/skill_rules.gd")
 var _state: Dictionary = {}
+var _character_id := ""
 var _progression
 var _cls: String
-func configure(cls: String, progression, saved: Variant = null) -> bool:
+func configure(cls: String, progression, saved: Variant = null, character_id: String = "") -> bool:
 	if not _state.is_empty(): return false
 	_cls = cls
+	_character_id = character_id
 	_progression = progression
 	var a := authority()
 	var candidate := Loadout.empty(a.characterId,cls)
@@ -25,7 +27,7 @@ func configure(cls: String, progression, saved: Variant = null) -> bool:
 	_state=candidate
 	return true
 func authority() -> Dictionary:
-	return {"characterId":"edran:class:"+Catalog.canonical(_cls),"cls":_cls,"level":_progression.snapshot().level}
+	return {"characterId":_character_id if not _character_id.is_empty() else "edran:class:"+Catalog.canonical(_cls),"cls":_cls,"level":_progression.snapshot().level}
 func snapshot() -> Dictionary: return _state.duplicate(true)
 func assign(slot: int,id: String,revision: int) -> bool:
 	if _state.revision!=revision: return false
