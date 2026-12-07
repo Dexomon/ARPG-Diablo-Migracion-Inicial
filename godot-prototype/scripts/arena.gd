@@ -272,6 +272,7 @@ func _ready() -> void:
 		if not player.inventory_open and not _transitioning: _toggle_menu(pause_menu))
 	inventory_panel.inventory = inventory
 	inventory_panel.compare_provider = _compare_item
+	if workshop.cube_ready(): inventory_panel.identity_provider = workshop.identity
 	if calibrated: inventory_panel.inspect_selected = _open_build_inspector
 	add_child(inventory_panel)
 	if workshop.ready():
@@ -953,6 +954,7 @@ func _on_enemy_defeated(enemy) -> void:
 		var pickup = Pickup.new()
 		pickup.payload = payload
 		pickup.display_name = inventory.label_for(payload)
+		if workshop.cube_ready(): pickup.art_identity=workshop.identity(payload)
 		pickup.position = enemy.global_position
 		_zone.add_child(pickup)
 	if dungeon_run != null:

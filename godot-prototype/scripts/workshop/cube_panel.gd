@@ -1,4 +1,6 @@
 extends CanvasLayer
+const Symbols=preload("res://scripts/ui/item_symbols.gd")
+var _symbols=Symbols.new()
 const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 ## Presentation only: all six operations use WorkshopAuthority.execute.
 var authority
@@ -109,8 +111,9 @@ func _selected(list: ItemList) -> String:
 	var chosen := list.get_selected_items()
 	return str(list.get_item_metadata(chosen[0])) if chosen.size() == 1 else ""
 
-func _append(list: ItemList, text: String, id: String, selected: String) -> void:
-	var i := list.add_item(text)
+func _append(list: ItemList, text: String, id: String, selected: String, icon:Texture2D=null) -> void:
+	var i := list.add_item(text,icon)
+	list.fixed_icon_size=Vector2i(30,30)
 	list.set_item_metadata(i,id)
 	Style.decorate(list, i, text)
 	if id == selected: list.select(i)
@@ -132,13 +135,15 @@ func refresh() -> void:
 		elif identity.set != null: suffix = " · " + identity.set.name
 		var prefix := "EQUIPADO · " if equipped.has(item.slot) and equipped[item.slot].id == item.id else ""
 		var caption: String = inventory.label_for(item)
-		var parts := caption.split(" · ")
-		_append(pieces,("Eq. · " if not prefix.is_empty() else "") + parts[0] + (" · " + parts[1] if parts.size() > 1 else ""),item.id,item_id)
+		var shown:String=_symbols.item_title(item,identity,caption)
+		if identity.get("unique") is Dictionary: shown+=" · "+caption
+		var parts := shown.split(" · ")
+		_append(pieces,("Eq. · " if not prefix.is_empty() else "") + parts[0] + (" · " + parts[1] if parts.size() > 1 else ""),item.id,item_id,_symbols.item_icon(item,identity))
 		pieces.set_item_tooltip(pieces.item_count-1, prefix+caption+suffix)
 	powers.clear()
 	for power in authority.cube_catalog():
 		var label := "%s · %s" % [power.name,"Disponible" if power.unlocked else "Bloqueado"]
-		_append(powers,label,power.id,power_id)
+		_append(powers,label,power.id,power_id,_symbols.power_icon(power.id))
 		powers.set_item_tooltip(powers.item_count-1, "%s · %s · %d pts · %s" % [label,power.family,power.cost,power.stat])
 	var stock: Dictionary = state.economy.stock
 	funds.text = "Oro %d · Metal %d · Esencia %d · Fragmentos %d" % [state.shop.wallet.gold,stock.metal,stock.essence,stock.shards]

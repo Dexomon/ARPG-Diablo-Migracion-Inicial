@@ -1,3 +1,6 @@
+## GODOT-039A — ilustraciones de inventario
+160 imágenes SVG originales, 17 bases, 40 variantes únicas, 60 piezas set, 12 gemas, 10 recursos, 21 poderes. UI I/T/C, HUD y botín 3D billboard conectados sin cambiar autoridad; 2524/2524 QA, 22 suites. [Galería e informe](../godot-prototype/docs/GODOT-039A.md). C usa `item_symbols.gd` y `WorkshopAuthority.identity` en alijo futuro. Mapas y tareas B/C/D sin cambios.
+
 ## GODOT-038A — selector, glifos y contacto contextual
 Base PR #116 fbcf810a7a7080ee0723ea7f558c1a98b79d1caf. 140 iconos propios, selector corregido y contacto E según autoridad; 1574/1574 checks en 17 suites. [Informe](../godot-prototype/docs/GODOT-038A.md). Dexo suspende integración de mapas v2 de B #117. Nuevas tareas B 043B/044B, C 038C/039C, D 008D/009D en coordination/edran. A prepara remapeo, HUD y mando; QA física pendiente. Mantener perfiles v4 y play/godot independiente.
 

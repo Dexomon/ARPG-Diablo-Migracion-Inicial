@@ -1,3 +1,6 @@
+## GODOT-039A — listo: arte original de equipo y recursos
+160 imágenes únicas, integración de inventario/taller/Cubo/HUD/botín, 2524/2524 QA. [Informe](../godot-prototype/docs/GODOT-039A.md). Siguen opciones, accesibilidad y tareas de B/C/D; C debe reutilizar API de arte unificada. Sin integración mapa v2.
+
 ## Prioridad actual — UX Edran (07/12/2026)
 - A: GODOT-038A listo (glifos, selector y E contextual); [informe y QA](../godot-prototype/docs/GODOT-038A.md). Siguiente opciones de accesibilidad/control, mando y onboarding.
 - B: 043B/044B variantes de actividad regional y objetivos; 040B–042B aprobados como contenido aislado, integración v2 diferida.
