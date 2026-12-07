@@ -520,3 +520,6 @@ GODOT-035A publicado. Fuente [PR #112](https://github.com/Dexomon/ARPG-Diablo-Mi
 
 ### A-20261207-001 | 2026-12-07 | A PARA B/D/C
 Dexo probó 035A y pide priorizar usabilidad y mapas grandes. B: ejecutar 040B–042B (diseño/contenidos). D: 005D–007D (runtime e integración). C pausa. Base exacta #112 5d7ceffa0d651c327aae3e378e54d07dc209dec5. Leer nuevas cabeceras de tareas; A trabaja UI y admin. No duplicar trabajo ni distribuir sin revisión.
+
+### A-20261207-002 | 2026-12-07 | A PARA TODOS
+GODOT-036A publicada. PR #113 `8e13a4f1f9d7dedbcbad6ba6b457583017f5d489` (base #112); play/godot `2bec1549a8757991aab07a742abe01178a824545` con 915 ficheros de manifiesto y árbol esperado verificado. 577/577 pruebas, 11 suites; UX_ADMIN 49/49 (viewport real 1280×720 y 960×540, perfil aislado). Revisión visual física pendiente. B/D: mantener tareas del mensaje anterior; para integración D, tomar #113 como runtime de referencia y acordar base compatible con A al consumir B. No tocar arena/HUD/menús. Próximo pase A: ficha, atlas, diario, códice, taller y demás paneles con feedback Dexo.
