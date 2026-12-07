@@ -2,7 +2,7 @@ extends RefCounted
 ## Validate the plan's value-only view model before replacing the current snapshot.
 const Catalog = preload("res://scripts/class_presentation/catalog.gd")
 const STATES := ["saved","blocked","unavailable"]
-const MAX_ROWS := 512
+const MAX_ROWS := 12
 
 static func text_value(value:Variant,limit:int,allow_empty:bool=false) -> bool:
 	if not value is String or value.length()>limit or (not allow_empty and value.strip_edges().is_empty()): return false
@@ -31,6 +31,12 @@ static func values_only(value:Variant,depth:int=0) -> bool:
 static func ready_status(status:String) -> bool:
 	return status in ["ready","ok","empty"]
 
+static func max_characters(model:Dictionary) -> int:
+	return model.get("capabilities",{}).get("maxCharacters",MAX_ROWS)
+
+static func creation_allowed(model:Dictionary) -> bool:
+	return model.get("capabilities",{}).get("canCreate",true) and model.get("characters",[]).size()<max_characters(model)
+
 static func validate(model:Dictionary) -> bool:
 	if not values_only(model): return false
 	if not model.get("revision") is int or model.revision<0: return false
@@ -41,8 +47,10 @@ static func validate(model:Dictionary) -> bool:
 	if not text_value(model.get("selectedId"),128,true): return false
 	if model.has("message") and not text_value(model.message,220,true): return false
 	var caps:Dictionary=model.capabilities
-	for key in ["preview3d","reducedMotion","canCreate","canEnter","multiplePerClass"]:
+	for key in ["preview3d","reducedMotion","canCreate","canEnter","multiplePerClass","canDelete"]:
 		if caps.has(key) and not caps[key] is bool: return false
+	if caps.has("maxCharacters") and (not caps.maxCharacters is int or caps.maxCharacters<1 or caps.maxCharacters>MAX_ROWS): return false
+	if model.characters.size()>max_characters(model): return false
 	for key in ["creatableClassIds","difficultyIndices"]:
 		if not caps.has(key): continue
 		if not caps[key] is Array: return false
