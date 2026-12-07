@@ -12,6 +12,14 @@ var _model:Dictionary={}
 var _page:=0
 var _list_only:=false
 var _pending:Dictionary={}
+var _delete_review:Dictionary={}
+var _delete:Button
+var _delete_overlay:Control
+var _delete_name:Label
+var _delete_id:Label
+var _delete_cancel:Button
+var _delete_confirm:Button
+var _roster_count:Label
 var _feedback:WeakRef
 var _sound_sequence:=0
 var _rows:Dictionary={}
@@ -120,7 +128,7 @@ func _ready() -> void:
 	_details=Style.label(details_stack,"Creá un personaje para empezar.",14,Style.MUTED,true)
 	_details.max_lines_visible=3
 	_details.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-	Style.label(_select_right,"AVENTUREROS GUARDADOS",13,Style.GOLD)
+	_roster_count=Style.label(_select_right,"AVENTUREROS GUARDADOS · 0/12",13,Style.GOLD)
 	var scroll:=ScrollContainer.new()
 	scroll.follow_focus=true
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
@@ -153,6 +161,10 @@ func _ready() -> void:
 	frame.add_child(_footer)
 	_back=Style.button(_footer,"Volver",func(): request_action("back"))
 	_back.custom_minimum_size.x=110
+	_delete=Style.button(_footer,"Eliminar",review_deletion)
+	_delete.custom_minimum_size.x=112
+	_delete.add_theme_stylebox_override("normal",Style.box(Color("#482e30"),Color("#946565"),1,6))
+	_delete.tooltip_text="Solicitar archivo seguro del personaje seleccionado."
 	var spacer:=Control.new()
 	spacer.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	_footer.add_child(spacer)
@@ -161,6 +173,7 @@ func _ready() -> void:
 	_enter=Style.button(_footer,"Entrar al Refugio",_primary_pressed)
 	_enter.custom_minimum_size.x=180
 	_enter.add_theme_stylebox_override("normal",Style.box(Color("#594832"),Style.GOLD,2,8))
+	_build_delete_overlay()
 	visibility_changed.connect(_on_visibility)
 	if _model.get("mode")=="create": _creation.configure(_model,true)
 	_render()
@@ -169,7 +182,9 @@ func _ready() -> void:
 func _on_visibility() -> void:
 	if not is_node_ready(): return
 	if is_visible_in_tree(): _render()
-	else: _release_stage()
+	else:
+		_close_deletion(false)
+		_release_stage()
 
 func configure(model:Dictionary) -> bool:
 	return refresh(model)
@@ -183,6 +198,7 @@ func refresh(model:Dictionary) -> bool:
 	var old_mode:String=_model.get("mode","")
 	_model=model.duplicate(true)
 	_pending.clear()
+	_close_deletion(false)
 	if old_selected!=_model.selectedId:
 		for i in _model.characters.size():
 			if _model.characters[i].id==_model.selectedId: _page=i/PAGE_SIZE
@@ -220,7 +236,7 @@ func _selected_row() -> Dictionary:
 	return {}
 
 func _active() -> bool:
-	return not _model.is_empty() and Model.ready_status(_model.status) and _pending.is_empty()
+	return not _model.is_empty() and Model.ready_status(_model.status) and _pending.is_empty() and _delete_review.is_empty()
 
 func _preview_available() -> bool:
 	return _model.get("capabilities",{}).get("preview3d",DisplayServer.get_name()!="headless")
@@ -236,6 +252,7 @@ func _render() -> void:
 	_rotate_bar.hide()
 	_back.text="Volver"
 	_open_create.show()
+	_delete.show()
 	_open_create.text="Crear personaje"
 	_enter.text="Entrar al Refugio"
 	var selected:=_selected_row()
@@ -243,6 +260,7 @@ func _render() -> void:
 	var caps:Dictionary=_model.get("capabilities",{})
 	var status:String=_model.get("status","loading")
 	_stage_title.text="Siete pedestales · %d ocupados"%roster.size()
+	_roster_count.text="AVENTUREROS GUARDADOS · %d/%d"%[_model.get("characters",[]).size(),Model.max_characters(_model)]
 	_preview_toggle.disabled=not _preview_available()
 	_preview_toggle.tooltip_text="3D no disponible; usá los retratos y la lista." if not _preview_available() else "Alternar presentación sin cambiar selección."
 	_preview_toggle.text="Mostrar salón 3D" if _list_only or not _preview_available() else "Vista de lista"
@@ -268,6 +286,7 @@ func _render() -> void:
 		elif status=="error": _status.text="No se pudieron cargar los personajes."
 		elif not Model.ready_status(status): _status.text=status
 		elif roster.is_empty(): _status.text="No hay partidas guardadas." if caps.get("canCreate",true) else "No hay partidas; creación no disponible según el proveedor."
+		elif _model.get("characters",[]).size()>=Model.max_characters(_model): _status.text="Cupo completo. Seleccioná una partida guardada."
 		elif not caps.get("canCreate",true): _status.text="Crear no disponible para este perfil."
 		else: _status.text="Seleccioná una partida guardada o creá un aventurero."
 	_status.tooltip_text=_status.text
@@ -286,6 +305,7 @@ func _render() -> void:
 	_previous.disabled=_page<=0
 	_next.disabled=_page>=_page_count()-1
 	_update_buttons()
+	if _pending.get("kind")=="delete_character": _show_delete_pending()
 
 func _refresh_rows(roster:Array) -> void:
 	var ids:Array=roster.map(func(row):return row.id)
@@ -318,6 +338,7 @@ func _refresh_rows(roster:Array) -> void:
 
 func _update_buttons() -> void:
 	if _model.get("mode")=="create":
+		_delete.hide()
 		var review:bool=_creation.is_reviewing()
 		_enter.text="Confirmar creación" if review else "Revisar creación"
 		_enter.disabled=not _pending.is_empty() or (not _creation.can_review() if not review else _creation.review_request().is_empty())
@@ -331,9 +352,13 @@ func _update_buttons() -> void:
 	var active:=_active()
 	var row:=_selected_row()
 	_enter.disabled=not active or row.is_empty() or row.get("status")!="saved" or not _model.get("capabilities",{}).get("canEnter",true)
-	_open_create.disabled=not active or not _model.get("capabilities",{}).get("canCreate",true)
-	_back.disabled=_model.is_empty() or _pending.get("kind")=="back"
-	for id in _rows: _rows[id].disabled=_model.is_empty() or not Model.ready_status(_model.status)
+	_open_create.disabled=not active or not Model.creation_allowed(_model)
+	_delete.disabled=not _can_review_deletion()
+	_delete.tooltip_text="Confirmar archivo del personaje seleccionado." if not _delete.disabled else "Eliminar no disponible para este personaje o proveedor."
+	_back.disabled=_model.is_empty() or _pending.get("kind")=="back" or not _delete_review.is_empty()
+	_previous.disabled=_page<=0 or not _delete_review.is_empty()
+	_next.disabled=_page>=_page_count()-1 or not _delete_review.is_empty()
+	for id in _rows: _rows[id].disabled=_model.is_empty() or not Model.ready_status(_model.status) or not _delete_review.is_empty() or not _pending.is_empty()
 	_open_create.add_theme_stylebox_override("normal",Style.box(Color("#594832"),Style.GOLD,2,8) if row.is_empty() else Style.box(Style.PANEL,Style.LINE,1,6))
 
 func _focus_initial() -> void:
@@ -348,7 +373,7 @@ func _focus_initial() -> void:
 	elif not _back.disabled: _back.grab_focus()
 
 func change_page(delta:int) -> bool:
-	if _model.get("mode")=="create": return false
+	if _model.get("mode")=="create" or not _delete_review.is_empty() or not _pending.is_empty(): return false
 	var target:=clampi(_page+delta,0,_page_count()-1)
 	if target==_page: return false
 	_page=target
@@ -363,6 +388,7 @@ func set_list_only(value:bool) -> void:
 	if is_node_ready(): _render()
 
 func _toggle_preview() -> void:
+	if not _delete_review.is_empty(): return
 	set_list_only(not _list_only)
 	_sound("Vista de personajes")
 
@@ -416,12 +442,14 @@ func request_select_character(character_id:String) -> bool:
 func request_action(kind:String) -> bool:
 	if _model.is_empty(): return false
 	if kind=="back":
+		if not _delete_review.is_empty(): return cancel_deletion()
 		if _pending.get("kind")=="back": return false
 		return _emit_request(kind,{})
 	if _model.mode=="create":
 		return confirm_creation() if kind=="create_character" else false
 	if not _active(): return false
-	if kind=="open_create" and not _open_create.disabled: return _emit_request(kind,{})
+	if kind=="delete_character": return review_deletion()
+	if kind=="open_create" and Model.creation_allowed(_model) and not _open_create.disabled: return _emit_request(kind,{})
 	if kind=="enter_character" and not _enter.disabled: return _emit_request(kind,{"characterId":_model.selectedId})
 	return false
 
@@ -431,6 +459,7 @@ func _emit_request(kind:String,fields:Dictionary) -> bool:
 	_pending=payload.duplicate(true)
 	if _model.mode=="create" and kind in ["create_character","back"]: _creation.mark_pending()
 	_update_buttons()
+	if kind=="delete_character": _show_delete_pending()
 	action_requested.emit(payload)
 	return true
 
@@ -443,7 +472,7 @@ func _unhandled_key_input(event:InputEvent) -> void:
 func inspection() -> Dictionary:
 	var rects:Dictionary={}
 	for id in _rows: rects[id]=_rows[id].get_global_rect()
-	return {"creation":_creation.inspection() if _model.get("mode")=="create" else {},"model":_model.duplicate(true),"page":_page,"pageCount":_page_count(),"pending":_pending.duplicate(true),"rows":rects,"stage":_stage.inspection() if is_instance_valid(_stage) else {},"listOnly":_fallback.visible,"status":_status.text,"name":_name_label.text,"enterDisabled":_enter.disabled,"createDisabled":_open_create.disabled,"backRect":_back.get_global_rect(),"enterRect":_enter.get_global_rect(),"createRect":_open_create.get_global_rect(),"viewportRect":_stage_host.get_global_rect(),"focus":get_viewport().gui_get_focus_owner()!=null}
+	return {"creation":_creation.inspection() if _model.get("mode")=="create" else {},"model":_model.duplicate(true),"page":_page,"pageCount":_page_count(),"pending":_pending.duplicate(true),"rows":rects,"stage":_stage.inspection() if is_instance_valid(_stage) else {},"listOnly":_fallback.visible,"status":_status.text,"name":_name_label.text,"enterDisabled":_enter.disabled,"createDisabled":_open_create.disabled,"deleteDisabled":_delete.disabled,"deleteReview":_delete_review.duplicate(true),"deleteVisible":_delete_overlay.visible,"deleteRect":_delete.get_global_rect(),"deleteCancelRect":_delete_cancel.get_global_rect(),"deleteConfirmRect":_delete_confirm.get_global_rect(),"rosterCount":_model.get("characters",[]).size(),"maxCharacters":Model.max_characters(_model),"rosterLabel":_roster_count.text,"backRect":_back.get_global_rect(),"enterRect":_enter.get_global_rect(),"createRect":_open_create.get_global_rect(),"viewportRect":_stage_host.get_global_rect(),"focus":get_viewport().gui_get_focus_owner()!=null}
 
 func _primary_pressed() -> void:
 	if _model.get("mode")=="create":
@@ -518,6 +547,105 @@ func confirm_creation() -> bool:
 	if fields.is_empty(): return false
 	fields.erase("revision")
 	return _emit_request("create_character",fields)
+
+func _build_delete_overlay() -> void:
+	_delete_overlay=Control.new()
+	add_child(_delete_overlay)
+	_delete_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_delete_overlay.mouse_filter=Control.MOUSE_FILTER_STOP
+	var shade:=ColorRect.new()
+	shade.color=Color(0.02,0.03,0.05,.87)
+	_delete_overlay.add_child(shade)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter=Control.MOUSE_FILTER_STOP
+	var center:=CenterContainer.new()
+	_delete_overlay.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter=Control.MOUSE_FILTER_STOP
+	var panel:=PanelContainer.new()
+	center.add_child(panel)
+	panel.custom_minimum_size.x=454
+	panel.add_theme_stylebox_override("panel",Style.box(Style.PANEL,Color("#cc9887"),2,16))
+	var body:=VBoxContainer.new()
+	panel.add_child(body)
+	body.add_theme_constant_override("separation",9)
+	Style.label(body,"¿Eliminar este personaje?",21,Style.GOLD)
+	_delete_name=Style.label(body,"",17,Style.INK,true)
+	_delete_id=Style.label(body,"",13,Style.MUTED,true)
+	Style.label(body,"Se solicitará retirar este personaje del salón y archivarlo de forma recuperable. El proveedor debe validar y confirmar la operación.",15,Style.MUTED,true)
+	var buttons:=HBoxContainer.new()
+	body.add_child(buttons)
+	_delete_cancel=Style.button(buttons,"Cancelar",cancel_deletion)
+	_delete_cancel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_delete_confirm=Style.button(buttons,"Confirmar eliminación",confirm_deletion)
+	_delete_confirm.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_delete_confirm.add_theme_stylebox_override("normal",Style.box(Color("#603a3c"),Color("#b67768"),2,6))
+	for button in [_delete_cancel,_delete_confirm]:
+		var other:Button=_delete_confirm if button==_delete_cancel else _delete_cancel
+		for field in ["focus_neighbor_left","focus_neighbor_right","focus_neighbor_top","focus_neighbor_bottom","focus_next","focus_previous"]:
+			button.set(field,button.get_path_to(other))
+	_delete_overlay.hide()
+
+func _can_review_deletion() -> bool:
+	var row:=_selected_row()
+	return _model.get("mode")=="select" and _active() and _model.get("capabilities",{}).get("canDelete",false) and row.get("status")=="saved"
+
+func review_deletion() -> bool:
+	if not is_node_ready() or not _can_review_deletion(): return false
+	var row:=_selected_row()
+	_delete_review={"characterId":row.id,"name":row.name,"revision":_model.revision}
+	_delete_name.text="Personaje: "+row.name
+	_delete_name.tooltip_text=row.name
+	_delete_id.text="ID: "+row.id
+	_delete_id.tooltip_text=row.id
+	_delete_overlay.show()
+	_update_buttons()
+	_delete_cancel.grab_focus()
+	return true
+
+func _close_deletion(restore_focus:bool) -> void:
+	var was_open:=not _delete_review.is_empty()
+	_delete_review.clear()
+	if is_instance_valid(_delete_overlay): _delete_overlay.hide()
+	if restore_focus and was_open and is_node_ready():
+		_update_buttons()
+		if not _delete.disabled: _delete.grab_focus()
+		else: _focus_initial()
+
+func cancel_deletion() -> bool:
+	if _delete_review.is_empty(): return false
+	_close_deletion(true)
+	return true
+
+func confirm_deletion() -> bool:
+	if _delete_review.is_empty() or not _pending.is_empty(): return false
+	var row:=_selected_row()
+	var valid:bool=_model.get("mode")=="select" and Model.ready_status(_model.status) and _model.capabilities.get("canDelete",false) and row.get("status")=="saved" and row.id==_delete_review.characterId and row.name==_delete_review.name and _model.revision==_delete_review.revision
+	if not valid:
+		_close_deletion(true)
+		return false
+	var fields:Dictionary={"characterId":_delete_review.characterId,"name":_delete_review.name}
+	_close_deletion(false)
+	return _emit_request("delete_character",fields)
+
+func _show_delete_pending() -> void:
+	_status.text="Solicitud de eliminación enviada; esperando respuesta del proveedor…"
+	_status.tooltip_text=_status.text
+
+func _input(event:InputEvent) -> void:
+	# Modal Escape cancels locally before GUI/navigation. Normal Escape stays
+	# in A's _unhandled_key_input hotfix, not modified by 015D.
+	if not (is_visible_in_tree() and event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE): return
+	var viewport:=get_viewport()
+	if viewport==null: return
+	if not _delete_review.is_empty():
+		viewport.set_input_as_handled()
+		cancel_deletion()
+	elif _model.get("mode")=="create" and viewport.gui_get_focus_owner() is LineEdit:
+		# Godot LineEdit consumes Escape before _unhandled_key_input. Preserve
+		# the lobby's back intent even when the creation name field has focus.
+		viewport.set_input_as_handled()
+		if not _creation.edit_review(): request_action("back")
 
 func _exit_tree() -> void:
 	_feedback=null
