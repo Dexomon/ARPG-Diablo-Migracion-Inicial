@@ -1,4 +1,6 @@
 extends CanvasLayer
+const Symbols=preload("res://scripts/ui/item_symbols.gd")
+var _symbols=Symbols.new()
 const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 ## Presentation only: all six operations use WorkshopAuthority.execute.
 var authority
@@ -21,6 +23,7 @@ var _sets: Label
 var _assignments: Label
 var _tabs: TabContainer
 var _power_detail: Label
+var _confirm:Button
 const ACTION_NAMES := {"extract":"Extraer","ascend":"Ascender","transmute":"Transmutar","distill":"Destilar","assign":"Asignar poder","clear":"Liberar familia"}
 const FAMILIES := ["weapon","armor","jewelry"]
 const STATUS := {"active":"activo","condition":"condición inactiva","budget":"sin presupuesto","class":"otra clase",
@@ -29,7 +32,7 @@ const STATUS := {"active":"activo","condition":"condición inactiva","budget":"s
 func _ready() -> void:
 	layer = 8
 	panel = Style.panel(self)
-	var stack := Style.stack(panel, "Cubo de resonancias", "C · cerrar", "Consultá poderes y conjuntos o prepará una receta. Confirmá la operación dos veces.")
+	var stack := Style.stack(panel, "Cubo de resonancias", "C · cerrar", "Elegí un poder o una receta; revisá el coste antes de confirmar.")
 	funds = Style.pin(stack, "", Style.ACCENT, 17)
 	budget_label = Style.pin(stack, "", Style.INK)
 	_tabs = TabContainer.new()
@@ -73,7 +76,13 @@ func _ready() -> void:
 	_sets = Style.label(sets, "", Style.MUTED)
 	var state := Style.tab(_tabs, "Estado")
 	_effects = Style.label(state, "", Style.MUTED)
-	status = Style.label(stack, "Elegí una acción para cotizar; repetila para confirmar.")
+	var footer:=HBoxContainer.new()
+	stack.get_parent().get_parent().add_child(footer)
+	status=Style.label(footer,"Elegí una acción para consultar el coste.",Style.MUTED,14)
+	status.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_confirm=Style.button(footer,"Confirmar operación",_confirm_pending)
+	_confirm.size_flags_horizontal=Control.SIZE_SHRINK_END
+	_confirm.disabled=true
 	_tabs.tab_changed.connect(func(_i): _clear_pending())
 	panel.visibility_changed.connect(_clear_pending)
 	Style.focus_when_open(panel, _tabs.get_tab_bar())
@@ -89,7 +98,8 @@ func _button(parent: Control, label: String, type: String) -> void:
 func _clear_pending() -> void:
 	_pending = {}
 	for type in _buttons: _buttons[type].text = ACTION_NAMES[type]
-	if status != null: Style.set_feedback(status, "Elegí una acción para cotizar; repetila para confirmar.")
+	if status != null: Style.set_feedback(status,"Elegí una acción para consultar el coste.")
+	if _confirm!=null: _confirm.disabled=true; _confirm.text="Confirmar operación"
 
 func toggle() -> bool:
 	panel.visible = not panel.visible
@@ -101,8 +111,9 @@ func _selected(list: ItemList) -> String:
 	var chosen := list.get_selected_items()
 	return str(list.get_item_metadata(chosen[0])) if chosen.size() == 1 else ""
 
-func _append(list: ItemList, text: String, id: String, selected: String) -> void:
-	var i := list.add_item(text)
+func _append(list: ItemList, text: String, id: String, selected: String, icon:Texture2D=null) -> void:
+	var i := list.add_item(text,icon)
+	list.fixed_icon_size=Vector2i(30,30)
 	list.set_item_metadata(i,id)
 	Style.decorate(list, i, text)
 	if id == selected: list.select(i)
@@ -124,13 +135,15 @@ func refresh() -> void:
 		elif identity.set != null: suffix = " · " + identity.set.name
 		var prefix := "EQUIPADO · " if equipped.has(item.slot) and equipped[item.slot].id == item.id else ""
 		var caption: String = inventory.label_for(item)
-		var parts := caption.split(" · ")
-		_append(pieces,("Eq. · " if not prefix.is_empty() else "") + parts[0] + (" · " + parts[1] if parts.size() > 1 else ""),item.id,item_id)
+		var shown:String=_symbols.item_title(item,identity,caption)
+		if identity.get("unique") is Dictionary: shown+=" · "+caption
+		var parts := shown.split(" · ")
+		_append(pieces,("Eq. · " if not prefix.is_empty() else "") + parts[0] + (" · " + parts[1] if parts.size() > 1 else ""),item.id,item_id,_symbols.item_icon(item,identity))
 		pieces.set_item_tooltip(pieces.item_count-1, prefix+caption+suffix)
 	powers.clear()
 	for power in authority.cube_catalog():
 		var label := "%s · %s" % [power.name,"Disponible" if power.unlocked else "Bloqueado"]
-		_append(powers,label,power.id,power_id)
+		_append(powers,label,power.id,power_id,_symbols.power_icon(power.id))
 		powers.set_item_tooltip(powers.item_count-1, "%s · %s · %d pts · %s" % [label,power.family,power.cost,power.stat])
 	var stock: Dictionary = state.economy.stock
 	funds.text = "Oro %d · Metal %d · Esencia %d · Fragmentos %d" % [state.shop.wallet.gold,stock.metal,stock.essence,stock.shards]
@@ -207,6 +220,10 @@ func _amounts(amounts: Dictionary) -> String:
 	for key in amounts: parts.append("%s %d" % [key,amounts[key]])
 	return ", ".join(parts) if not parts.is_empty() else "sin cargo"
 
+func _confirm_pending()->void:
+	if _pending.is_empty() or not panel.visible: return
+	_action(str(_pending.type))
+
 func _action(type: String) -> void:
 	if not _buttons.has(type): return
 	var fields := {"itemId":_selected(pieces),"powerId":_selected(powers),
@@ -221,7 +238,9 @@ func _action(type: String) -> void:
 		_clear_pending()
 		_pending = request
 		_buttons[type].text = "Confirmar " + ACTION_NAMES[type]
-		Style.set_feedback(status, "%s: %s · Ganancia: %s. Repetí el botón para confirmar." % [ACTION_NAMES[type],_amounts(quote.cost),_amounts(quote.gain)])
+		Style.set_feedback(status,"%s · Coste: %s · Ganancia: %s. Revisá antes de confirmar."%[ACTION_NAMES[type],_amounts(quote.cost),_amounts(quote.gain)])
+		_confirm.disabled=false
+		_confirm.text="Confirmar "+ACTION_NAMES[type]
 		return
 	_clear_pending()
 	var result: Dictionary = authority.execute(type,fields)

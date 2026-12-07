@@ -1,4 +1,6 @@
 extends CanvasLayer
+signal menu_requested
+var menu_button:Button
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const Skills = preload("res://scripts/abilities/catalog.gd")
 const Style = preload("res://scripts/ui/hud_theme.gd")
@@ -11,12 +13,19 @@ var quest_label: Label
 var skill_bar: Label
 var status: Label
 var notice: Label
+var _interaction_panel:PanelContainer
+var _interaction_key:Label
+var _interaction_text:Label
 var label: Label
 var expedition_label: Label
 var _life: Label
 var _resource_bar: ProgressBar
 var _resource: Label
 var _skills: Array[Label] = []
+const Symbols=preload("res://scripts/ui/skill_symbols.gd")
+var _symbols=Symbols.new()
+var _item_symbols=preload("res://scripts/ui/item_symbols.gd").new()
+var _icons:Array[TextureRect]=[]
 var _skill_status: Array[Label] = []
 var _skill_cooldown: Array[ProgressBar] = []
 var _slot_tiles:Array[PanelContainer]=[]
@@ -54,17 +63,25 @@ func _ready() -> void:
 	add_child(_root)
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.theme = Style.theme()
-	var identity := _frame(_root,Control.PRESET_TOP_LEFT,Vector4(16,16,258,96))
+	var identity := _frame(_root,Control.PRESET_TOP_LEFT,Vector4(16,16,226,96))
 	label = Style.label("EDRAN",20,Style.BRONZE)
 	identity.add_child(label)
 	progression_label = Style.label("",14)
 	identity.add_child(progression_label)
 	status = Style.label("",14,Style.MUTED)
 	identity.add_child(status)
-	var objective := _frame(_root,Control.PRESET_TOP_RIGHT,Vector4(-350,16,-16,110))
+	menu_button=Button.new()
+	menu_button.text="Menú · Esc"
+	menu_button.custom_minimum_size.y=28
+	menu_button.pressed.connect(func(): menu_requested.emit())
+	identity.add_child(menu_button)
+	var objective := _frame(_root,Control.PRESET_TOP_RIGHT,Vector4(-310,16,-16,98))
 	objective.add_child(Style.label("OBJETIVO",14,Style.BRONZE))
 	quest_label = Style.label("",15)
 	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	quest_label.max_lines_visible=3
+	quest_label.mouse_filter=Control.MOUSE_FILTER_PASS
+	quest_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	objective.add_child(quest_label)
 	var target_stack := _frame(_root,Control.PRESET_CENTER_TOP,Vector4(-165,14,165,99))
 	_target_panel = target_stack.get_parent()
@@ -81,7 +98,7 @@ func _ready() -> void:
 	_target_panel.hide()
 	get_viewport().size_changed.connect(_fit_target)
 	_fit_target()
-	var action := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-325,-175,325,-12))
+	var action := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-325,-190,325,-12))
 	var bars := HBoxContainer.new()
 	bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bars.add_theme_constant_override("separation",18)
@@ -125,6 +142,13 @@ func _ready() -> void:
 		group.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		group.add_theme_constant_override("separation",2)
 		tile.add_child(group)
+		var glyph:=TextureRect.new()
+		glyph.custom_minimum_size=Vector2(32,32)
+		glyph.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		glyph.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		glyph.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		group.add_child(glyph)
+		_icons.append(glyph)
 		group.add_child(chip)
 		_skills.append(chip)
 		var caption := Style.label("",11,Style.MUTED)
@@ -140,9 +164,6 @@ func _ready() -> void:
 	xp_bar = Style.bar(Color("#7fbc92"),Vector2(580,5))
 	xp_bar.step = 0.01
 	action.add_child(xp_bar)
-	var shortcuts := Style.label("I Equipo · K Habilidades · L Atlas · G Mapa · M Exped. · Esc · F1 Ficha",12,Style.MUTED)
-	shortcuts.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	action.add_child(shortcuts)
 	notice = Style.label("",15,Style.BRONZE)
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -150,8 +171,29 @@ func _ready() -> void:
 	notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	notice.offset_left = -300
 	notice.offset_right = 300
-	notice.offset_top = -232
-	notice.offset_bottom = -182
+	notice.offset_top = -247
+	notice.offset_bottom = -196
+	var prompt_row := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-290,-236,290,-196))
+	_interaction_panel=prompt_row.get_parent()
+	_interaction_panel.add_theme_stylebox_override("panel",Style.frame(Style.INK,Style.BRONZE,5))
+	var prompt_line:=HBoxContainer.new()
+	prompt_line.alignment=BoxContainer.ALIGNMENT_CENTER
+	prompt_line.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	prompt_row.add_child(prompt_line)
+	var key_box:=PanelContainer.new()
+	key_box.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	key_box.add_theme_stylebox_override("panel",Style.frame(Style.PANEL,Style.BRONZE,6))
+	prompt_line.add_child(key_box)
+	_interaction_key=Style.label("E",17,Style.BRONZE)
+	_interaction_key.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	_interaction_key.custom_minimum_size.x=42
+	key_box.add_child(_interaction_key)
+	_interaction_text=Style.label("",16)
+	_interaction_text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_interaction_text.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	prompt_line.add_child(_interaction_text)
+	_interaction_panel.hide()
+
 	_pause = Style.label("PAUSA · Escape para cerrar",20,Style.BRONZE)
 	_pause.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_root.add_child(_pause)
@@ -178,8 +220,11 @@ func toggle_details() -> void:
 	_details.visible = not _details.visible
 
 func set_paused(value: bool) -> void:
-	_pause.visible = value
-	if value: _details.hide()
+	_root.visible = not value
+	_pause.hide()
+	if value:
+		_details.hide()
+		set_interaction({})
 
 func refresh(player, session, remaining: int, loot_mode: String = "demo", workshop_gold: int = -1, safe_zone: bool = false) -> void:
 	label.text = Classes.definition(player.character_class).name if player.calibrated else "EDRAN · Entrenamiento"
@@ -194,8 +239,8 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	xp_bar.max_value = maxf(1.0, progress.required)
 	xp_bar.value = progress.xp
 	var rank_text := "Nv. %d" % progress.level if progress.phase == "level" else "Nv. 70 · Paragon %d" % progress.paragonRank
-	progression_label.text = "%s · %s" % [rank_text,"Balance" if player.calibrated else "entrenamiento"]
-	status.text = "Oro %d · Enemigos %d" % [workshop_gold if workshop_gold >= 0 else session.gold,remaining]
+	progression_label.text = rank_text
+	status.text = "Oro %d" % (workshop_gold if workshop_gold >= 0 else session.gold)
 	_resource.text = "%s %.0f / %.0f" % [RESOURCE_NAMES.get(player.character_class,"Recurso"),player.abilities.resource,player.abilities.maximum]
 	if _resource_cls != player.character_class:
 		_resource_cls = player.character_class
@@ -210,7 +255,10 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 		for i in 6:
 			var q:Dictionary=player.skill_runtime.inspection(i)
 			var skill:Dictionary=q.effectSpec.get("skill",{})
-			_skills[i+1].text="%d · %s"%[i+1,skill.get("name","—")]
+			_skills[i+1].text=str(i+1)
+			_icons[i+1].texture=_symbols.skill_icon(str(skill.get("id","")),str(skill.get("legacyParams",{}).get("mx",skill.get("type",""))))
+			_slot_tiles[i+1].tooltip_text="%s\nCoste %d · Recarga %.1fs"%[skill.get("name","—"),q.cost,q.cooldownSeconds]
+			_slot_tiles[i+1].mouse_filter=Control.MOUSE_FILTER_PASS
 			var reason:String=q.reason
 			var busy: bool=player.attack_timer>0 or player.dodge_timer>0 or player.skill_timer>0 or not player.active
 			var ready: bool=q.allowed and not busy
@@ -218,14 +266,15 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 			match reason:
 				"locked": caption="Nv %d"%skill.get("unlockLevel",1)
 				"pending": caption="Pendiente"
-				"resource": caption="Falta recurso"
+				"resource": caption="Sin recurso"
 				"cooldown": caption="%.1fs"%q.remaining
 				"return": caption="Volver %.1fs"%q.beaconRemaining
-				"channel": caption="Canalizando"
-				_: caption="Coste %d"%q.cost if ready else "En espera"
-			if q.get("charges",-1)>=0 and reason not in ["locked","pending","return","channel"]: caption="%d/2 · "%q.charges+caption
+				"channel": caption="Canal"
+				_: caption="" if ready else "Espera"
+			if q.get("charges",-1)>=0 and reason not in ["locked","pending","return","channel"]: caption=("%d/2"%q.charges)+( " · "+caption if not caption.is_empty() else "")
 			_skill_status[i+1].text=caption
 			_skills[i+1].modulate=Style.TEXT if ready else Style.MUTED
+			_icons[i+1].modulate=Style.TEXT if ready else Style.MUTED
 			_skill_status[i+1].add_theme_color_override("font_color",Color("#91c89c") if ready else Style.MUTED)
 			_skill_cooldown[i+1].value=1.0-clampf(q.remaining/maxf(.001,q.cooldownSeconds),0,1) if reason not in ["locked","pending"] else 0
 	else:
@@ -237,15 +286,21 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 		var cost: float = quote.get("cost",skill.cost)
 		var busy: bool = player.attack_timer > 0 or player.dodge_timer > 0 or player.skill_timer > 0
 		var available: bool = quote.get("ready",false) and not busy and player.active and not player.inventory_open
-		_skills[i+1].text = "%d  %s" % [i+1,skill.name]
+		_skills[i+1].text = str(i+1)
+		_icons[i+1].texture=_symbols.icon(str(skill.get("kind","")))
+		_slot_tiles[i+1].tooltip_text=skill.name
 		_skills[i+1].modulate = Style.TEXT if available else Style.MUTED
 		_skill_status[i+1].text = "Recarga %.1fs" % left if left > 0 else ("Falta recurso · %.0f" % cost if player.abilities.resource < cost else ("Listo · %.0f" % cost if available else "En espera"))
 		_skill_status[i+1].add_theme_color_override("font_color",Color("#91c89c") if available else Style.MUTED)
 		_skill_cooldown[i+1].value = 1.0-clampf(left/maxf(.001,quote.get("cooldown",skill.cooldown)),0,1)
-	_skill_status[0].text = "%.1fs" % player.cooldown if player.cooldown > 0 else "Ataque básico"
+	_icons[0].texture=_symbols.icon("attack")
+	_skills[0].text="F"
+	_skill_status[0].text = "%.1fs" % player.cooldown if player.cooldown > 0 else ""
 	_skill_cooldown[0].value = 1.0-clampf(player.cooldown/maxf(.001,player._attack_duration()),0,1)
-	_skills[7].text = "Q  Poción · %d" % player.potions
-	_skill_status[7].text = "Vida llena" if player.health.current == player.health.maximum else ("Disponible" if player.potions > 0 else "Agotadas")
+	_icons[7].texture=_item_symbols.resource_icon("potion")
+	if _icons[7].texture==null: _icons[7].texture=_symbols.icon("potion")
+	_skills[7].text = "Q · %d" % player.potions
+	_skill_status[7].text = "Vida llena" if player.health.current == player.health.maximum else ("" if player.potions > 0 else "Agotadas")
 	_skill_cooldown[7].value = 1 if player.potions>0 else 0
 	var stats: Dictionary = player.stat_preview.get("effective",{})
 	if not stats.is_empty():
@@ -264,8 +319,27 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	elif remaining == 0 and not safe_zone:
 		notice.text = "Zona superada · R para repetir"
 
+# A prompt describes a current contact, never grants interaction permission.
+func set_interaction(info: Dictionary) -> void:
+	var has_prompt := not info.is_empty()
+	_interaction_panel.visible=has_prompt
+	notice.visible=not has_prompt
+	if not has_prompt: return
+	var enabled: bool=info.get("available",false)
+	var key_name:="E"
+	if InputMap.has_action("interact"):
+		for event in InputMap.action_get_events("interact"):
+			if event is InputEventKey:
+				key_name=OS.get_keycode_string(event.physical_keycode if event.physical_keycode!=0 else event.keycode)
+				break
+	_interaction_key.text=key_name if enabled else "—"
+	_interaction_text.text=str(info.get("text",""))
+	_interaction_text.tooltip_text=_interaction_text.text
+	_interaction_text.add_theme_color_override("font_color",Style.TEXT if enabled else Color("#e39a90"))
+
 func set_quest(value: String) -> void:
 	quest_label.text = value
+	quest_label.tooltip_text=value
 
 func set_expedition(value: String) -> void:
 	expedition_label.text = value
@@ -276,7 +350,7 @@ func show_target(info: Dictionary) -> void:
 	_target_name.text = "%s%s · %s" % [info.name," · Nv %d" % info.level if info.level > 0 else "",info.archetype.capitalize()]
 	_target_health.max_value = info.maxHp
 	_target_health.value = info.hp
-	_target_detail.text = "%d / %d · %s%s" % [info.hp,info.maxHp,info.attack," · ¡Aviso!" if info.windup else ""]
+	_target_detail.text = "%d / %d%s" % [info.hp,info.maxHp," · ¡Aviso!" if info.windup else ""]
 	_target_detail.add_theme_color_override("font_color",Color("#efae79") if info.windup else Style.MUTED)
 
 func _fit_target() -> void:

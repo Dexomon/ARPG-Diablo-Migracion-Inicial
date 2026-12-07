@@ -1,3 +1,15 @@
+# GODOT-039A — Ilustraciones originales de objetos
+160 imágenes de equipo, únicos, conjuntos, gemas, materiales y poderes. I: pieza ilustrada y vista ampliada; T/C: imágenes y saldos; Q: poción; botín en el suelo con su ilustración. Perfiles y estadísticas intactos. [Ver galería](docs/images/GODOT-039A-item-art.jpg) · [QA y alcance](docs/GODOT-039A.md). Actualizá `play/godot` y abrí Godot.
+
+# GODOT-038A — Identidad visual e interacción contextual
+Actualizá `play/godot` y abrí Godot. 140 glifos originales para el grimorio y la barra, selector compacto de siete clases, vista previa por nivel, guía agrupada e indicador E según el contacto. Los mapas actuales y perfiles se conservan. [Detalle y QA](docs/GODOT-038A.md).
+
+# GODOT-037A — UX contextual e interacción directa
+Actualizá `play/godot` y abrí el mismo proyecto. I: búsqueda, orden, clic derecho para equipar/desequipar; F1: resumen y pestañas; L: búsqueda y mi raíz; T/C: selección contextual y confirmación fija; J: misiones activas e historial. [Detalle y QA](docs/GODOT-037A.md) · [Auditoría comparativa de ARPG](docs/design/UX_REFERENTES_ARPG_2026-12-07.md). Perfiles compatibles.
+
+# GODOT-036A — Inventario, habilidades y navegación UX
+Actualizá `play/godot` y abrí el mismo proyecto. Esc o botón Menú para acceder a sistemas, I inventario visual, K habilidades y runas compactas. El campo de entrenamiento pasa a Menú principal → Opciones → Administración → Abrir laboratorio de combate (personaje temporal, sin guardado). Los perfiles anteriores se conservan. [Detalle y QA](docs/GODOT-036A.md).
+
 # GODOT-035A — Edran prealfa consolidada
 Fetch/Pull en `play/godot`, abrir `project.godot` y F5. Incluye música contextual, siete ambientes y efectos de combate/botín, Códice B de sesión, 3 élites de campaña con reservas durables, cierre técnico del Acto I y hitos compatibles en el Bosque. Guardados anteriores v4 compatibles; no retroceder a 032A luego de guardar las reservas nuevas. Si el objetivo de élites aparece durante una expedición, explorá una región nueva; si agotaste los candidatos regresá al Refugio y comenzá otra. No se necesita Blender, Node.js ni copiar archivos. [Alcance, pruebas y límites](docs/GODOT-035A.md).
 

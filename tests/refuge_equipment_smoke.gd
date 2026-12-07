@@ -52,7 +52,7 @@ func _run() -> void:
 	verify(scene.inventory_panel._comparison.get_child(1).text.contains("DPS básico"),"DPS row visible")
 	verify(scene.inventory_panel._bag_grid.get_child(0).icon != null,"weapon symbol rendered")
 	if planned.get("available",false):
-		var expected_sign := "+++" if planned.metrics[0].new-planned.metrics[0].old > .00001 else ("---" if planned.metrics[0].new-planned.metrics[0].old < -.00001 else "=")
+		var expected_sign := "↑" if planned.metrics[0].new-planned.metrics[0].old > .00001 else ("↓" if planned.metrics[0].new-planned.metrics[0].old < -.00001 else "=")
 		verify(scene.inventory_panel._comparison.get_child(1).text.contains(expected_sign),"signed visual DPS indicator")
 	var actual: Dictionary = {}
 	if planned.get("available",false):
@@ -99,7 +99,6 @@ func _run() -> void:
 	verify(scene.inventory == inventory and scene.player == player and scene.player.progression.snapshot().totalXp >= old_progress.totalXp,"return preserves authorities and XP")
 	player.global_position = scene.RefugeView.LOCATIONS.training+Vector3(0,.1,0)
 	await physics_frame
-	verify(scene._interact() and not scene.in_refuge and scene.remaining == 3,"physical training gate creates normal combat")
-	verify(not scene._go_refuge() and scene.remaining == 3,"active training return requests explicit confirmation")
-	verify(scene._go_refuge() and scene.in_refuge and get_nodes_in_group("enemies").is_empty(),"confirmed H returns to refuge")
+	verify(not scene._interact() and scene.in_refuge,"training gate no longer accessible from normal adventure")
+	verify(scene.refuge_view.nearby(player).is_empty() and not scene.refuge_view._rings.has("training"),"training entrance no longer shown or interactive")
 	finish()

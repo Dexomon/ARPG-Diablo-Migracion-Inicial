@@ -8,6 +8,8 @@ const SLOTS := ["arma","casco","pecho","guantes","botas","anillo","amuleto"]
 const SLOT_NAMES := ["Arma","Casco","Coraza","Guantes","Botas","Anillo","Amuleto"]
 var inventory
 var compare_provider: Callable
+var identity_provider: Callable
+var _item_art:TextureRect
 var inspect_selected: Callable
 var _inspect_button: Button
 var _comparison: VBoxContainer
@@ -18,7 +20,11 @@ var bag_list: ItemList
 var gear_list: ItemList
 var message: Label
 var _bag_grid: GridContainer
-var _gear_grid: VBoxContainer
+var _gear_grid: GridContainer
+var _capacity: Label
+var _search:LineEdit
+var _sort:OptionButton
+var _item_name: Label
 var _detail: Label
 var _title: Label
 var _equip_button: Button
@@ -42,13 +48,8 @@ func _ready() -> void:
 	panel = PanelContainer.new()
 	panel.theme = Style.theme()
 	add_child(panel)
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.offset_left = -505
-	panel.offset_right = 505
-	panel.offset_top = -286
-	panel.offset_bottom = 286
 	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation",12)
+	stack.add_theme_constant_override("separation",8)
 	panel.add_child(stack)
 	var header := HBoxContainer.new()
 	stack.add_child(header)
@@ -56,7 +57,7 @@ func _ready() -> void:
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(_title)
 	_filter_rarity=OptionButton.new()
-	_filter_rarity.add_item("Todas las rarezas")
+	_filter_rarity.add_item("Rareza: todas")
 	for rarity in Filters.RARITIES.slice(1): _filter_rarity.add_item(rarity.capitalize()+" o superior")
 	_filter_rarity.item_selected.connect(func(index):
 		_filter.minRarity=Filters.RARITIES[index]
@@ -65,7 +66,7 @@ func _ready() -> void:
 		refresh())
 	header.add_child(_filter_rarity)
 	_filter_slot=OptionButton.new()
-	_filter_slot.add_item("Todas las ranuras")
+	_filter_slot.add_item("Tipo: todos")
 	for slot in SLOT_NAMES: _filter_slot.add_item(slot)
 	_filter_slot.item_selected.connect(func(index):
 		_filter.slots=SLOTS.duplicate() if index==0 else [SLOTS[index-1]]
@@ -76,29 +77,58 @@ func _ready() -> void:
 	_filter_rarity.visible=inventory.mode()=="loot2"
 	_filter_slot.visible=inventory.mode()=="loot2"
 	var close := Button.new()
-	close.text = "Cerrar  [I / Esc]"
+	close.text = "Cerrar · Esc"
 	close.pressed.connect(func(): panel.hide())
 	header.add_child(close)
 	var columns := HBoxContainer.new()
-	columns.add_theme_constant_override("separation",14)
+	columns.add_theme_constant_override("separation",12)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	stack.add_child(columns)
-	var gear := _stack(columns,"EQUIPADO",208)
-	_gear_grid = VBoxContainer.new()
-	_gear_grid.add_theme_constant_override("separation",5)
+	var gear := _stack(columns,"EQUIPADO",174)
+	_gear_grid = GridContainer.new()
+	_gear_grid.columns = 2
+	_gear_grid.add_theme_constant_override("h_separation",5)
+	_gear_grid.add_theme_constant_override("v_separation",5)
 	gear.add_child(_gear_grid)
-	var bag := _stack(columns,"MOCHILA",416)
+	var bag := _stack(columns,"MOCHILA",335)
+	_capacity=Style.label("",13,Style.MUTED)
+	bag.add_child(_capacity)
+	var tools_row:=HBoxContainer.new()
+	bag.add_child(tools_row)
+	_search=LineEdit.new()
+	_search.placeholder_text="Buscar objeto"
+	_search.max_length=80
+	_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_search.text_changed.connect(func(_value): refresh())
+	tools_row.add_child(_search)
+	_sort=OptionButton.new()
+	for name_ in ["Orden original","Rareza","Nombre","Tipo"]: _sort.add_item(name_)
+	_sort.item_selected.connect(func(_index): refresh())
+	tools_row.add_child(_sort)
 	_bag_grid = GridContainer.new()
-	_bag_grid.columns = 4
+	_bag_grid.columns = 6
 	_bag_grid.add_theme_constant_override("h_separation",5)
 	_bag_grid.add_theme_constant_override("v_separation",5)
 	bag.add_child(_bag_grid)
-	var detail := _stack(columns,"INSPECCIÓN",300)
+	var detail := _stack(columns,"PIEZA SELECCIONADA",250)
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(285,215)
+	scroll.custom_minimum_size = Vector2(0,80)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var preview_row:=HBoxContainer.new()
+	detail.add_child(preview_row)
+	_item_art=TextureRect.new()
+	_item_art.custom_minimum_size=Vector2(64,64)
+	_item_art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	_item_art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_item_art.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	preview_row.add_child(_item_art)
+	_item_art.hide()
+	_item_name=Style.label("Elegí una pieza",19,Style.BRONZE)
+	_item_name.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_item_name.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	preview_row.add_child(_item_name)
 	detail.add_child(scroll)
 	_detail = Style.label("Seleccioná una pieza para ver sus atributos.",15)
 	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -131,7 +161,7 @@ func _ready() -> void:
 	_remove_button.custom_minimum_size.y = 40
 	_remove_button.pressed.connect(_unequip)
 	detail.add_child(_remove_button)
-	message = Style.label("Juego pausado mientras el menú está abierto.",14,Style.MUTED)
+	message = Style.label("Clic: inspeccionar · clic derecho: equipar / desequipar",13,Style.MUTED)
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	stack.add_child(message)
 	bag_list = ItemList.new()
@@ -140,13 +170,23 @@ func _ready() -> void:
 	panel.add_child(gear_list)
 	bag_list.hide()
 	gear_list.hide()
+	get_viewport().size_changed.connect(_fit)
+	_fit()
 	panel.hide()
 	inventory.changed.connect(refresh)
 	refresh()
 
-func _rarity(item: Dictionary) -> Color:
+func _fit() -> void:
+	Style.fit_centered(panel,Vector2(1070,570))
+
+func _identity(item: Dictionary) -> Dictionary:
+	return identity_provider.call(item) if not item.is_empty() and identity_provider.is_valid() and item.has("baseId") else {}
+
+func _rarity(item: Dictionary, identity: Dictionary = {}) -> Color:
 	var rarity := str(item.get("displayRarity","")).to_lower()
 	if "primordial" in rarity: return Color("#efaaa5")
+	if identity.get("set") is Dictionary: return Color("#83cca2")
+	if item.get("quality")=="ancestral": return Color("#ffe3ad")
 	if "mítico" in rarity: return Color("#eea6cf")
 	if "legend" in rarity: return Color("#e5b677")
 	if "épico" in rarity: return Color("#bfa4ec")
@@ -168,17 +208,26 @@ func _tile(text: String, item: Dictionary, kind: String, key: String, dimensions
 	tile.disabled = item.is_empty()
 	var base_id := str(item.get("baseId",item.get("base_id","")))
 	var slot := str(item.get("slot",Catalog.base(base_id).get("slot",key if kind=="gear" else "")))
-	tile.icon = _symbols.icon(slot,base_id)
-	tile.add_theme_constant_override("icon_max_width",25)
-	if kind == "bag": tile.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var identity:=_identity(item)
+	tile.icon = _symbols.icon(slot) if item.is_empty() else _symbols.item_icon(item,identity)
+	tile.add_theme_constant_override("icon_max_width",40 if kind=="bag" else 36)
+	tile.expand_icon=true
+	tile.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if kind=="gear": tile.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
+	elif item.is_empty(): tile.icon=null
+	if item.is_empty(): tile.tooltip_text="Ranura vacía"
 	if not item.is_empty():
-		var rarity := _rarity(item)
+		var rarity := _rarity(item,identity)
 		tile.add_theme_color_override("font_color",rarity)
-		tile.add_theme_stylebox_override("normal",Style.frame(Style.INK,rarity.darkened(.35),4))
-		tile.tooltip_text = inventory.label_for(item)
+		tile.add_theme_stylebox_override("normal",Style.frame(Style.INK,rarity.darkened(.1),3))
+		tile.tooltip_text = _symbols.item_title(item,identity,inventory.label_for(item))+"\nClic derecho: "+("equipar" if kind=="bag" else "desequipar")
 		tile.pressed.connect(_select.bind(kind,key))
+		tile.gui_input.connect(func(event):
+			if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_RIGHT and panel.visible:
+				tile.accept_event()
+				_quick_action.call_deferred(kind,key,str(item.id)))
 		if _selected_kind == kind and _selected_key == key:
-			tile.add_theme_stylebox_override("normal",Style.frame(Style.PANEL,Style.BRONZE,6))
+			tile.add_theme_stylebox_override("normal",Style.frame(Style.PANEL,Style.BRONZE,3))
 	return tile
 
 func refresh() -> void:
@@ -193,15 +242,22 @@ func refresh() -> void:
 	var equipment: Dictionary = inventory.equipment()
 	var total:int=bag.size()
 	if inventory.mode()=="loot2": bag=bag.filter(func(item): return Filters.matches(item,_filter))
-	_title.text = "INVENTARIO · %d/%d" % [total,inventory.capacity]
-	if bag.size()!=total: _title.text+=" · %d visibles"%bag.size()
+	var query:=_search.text.strip_edges().to_lower()
+	if not query.is_empty(): bag=bag.filter(func(item): return inventory.label_for(item).to_lower().contains(query) or _symbols.item_title(item,_identity(item),_name(item)).to_lower().contains(query))
+	if _sort.selected>0:
+		bag.sort_custom(func(a,b):
+			var ak:=_sort_key(a)
+			var bk:=_sort_key(b)
+			return ak<bk if ak!=bk else str(a.id)<str(b.id))
+	_capacity.text = "%d / %d espacios" % [total,inventory.capacity]
+	if bag.size()!=total: _capacity.text+=" · %d visibles"%bag.size()
 	if _selected_kind=="bag" and not bag.any(func(item):return item.id==_selected_key):
 		_selected_kind=""
 		_selected_key=""
 	for i in range(SLOTS.size()):
 		var slot: String = SLOTS[i]
 		var item: Dictionary = equipment.get(slot,{})
-		var tile := _tile(SLOT_NAMES[i] + "\n" + (_name(item) if not item.is_empty() else "Vacío"),item,"gear",slot,Vector2(208,48))
+		var tile := _tile(SLOT_NAMES[i],item,"gear",slot,Vector2(83,67))
 		_gear_grid.add_child(tile)
 		if not item.is_empty():
 			var index := gear_list.add_item(slot+": "+inventory.label_for(item))
@@ -211,7 +267,7 @@ func refresh() -> void:
 	for i in range(inventory.capacity):
 		var item: Dictionary = bag[i] if i < bag.size() else {}
 		var id := str(item.get("id",""))
-		var tile := _tile(_name(item) if not item.is_empty() else "—",item,"bag",id,Vector2(101,58))
+		var tile := _tile("",item,"bag",id,Vector2(52,57))
 		_bag_grid.add_child(tile)
 		if not item.is_empty():
 			var index := bag_list.add_item(inventory.label_for(item))
@@ -219,6 +275,24 @@ func refresh() -> void:
 			bag_list.set_item_tooltip(index,inventory.details_for(item))
 			if _selected_kind == "bag" and _selected_key == id: bag_list.select(index)
 	_show_detail()
+
+func _sort_key(item:Dictionary)->String:
+	match _sort.selected:
+		1:
+			var rarity:=str(item.get("rarity",""))
+			var idx:=Filters.RARITIES.find(rarity)
+			return "%02d:%s"%[99-idx,_name(item).to_lower()]
+		2: return _name(item).to_lower()
+		3: return str(item.get("slot",Catalog.base(str(item.get("base_id",""))).get("slot","")))+":"+_name(item).to_lower()
+	return ""
+
+func _quick_action(kind:String,key:String,expected_id:String)->void:
+	if not panel.visible: return
+	if kind=="gear" and str(inventory.equipment().get(key,{}).get("id",""))!=expected_id: return
+	if kind=="bag" and not inventory.bag().any(func(item): return item.id==expected_id): return
+	_select(kind,key)
+	if kind=="bag": _equip()
+	elif kind=="gear": _unequip()
 
 func _select(kind: String, key: String) -> void:
 	_selected_kind = kind
@@ -235,10 +309,19 @@ func _show_detail() -> void:
 				item = candidate
 				break
 	_equip_button.disabled = item.is_empty() or _selected_kind != "bag"
+	_equip_button.visible = _selected_kind != "gear"
 	_remove_button.disabled = item.is_empty() or _selected_kind != "gear"
+	_remove_button.visible = _selected_kind == "gear"
 	_inspect_button.disabled = item.is_empty() or _selected_kind != "bag"
+	_inspect_button.visible = inspect_selected.is_valid() and _selected_kind == "bag"
 	_show_comparison(item)
-	_detail.text = "Seleccioná una pieza para ver nivel, rareza y atributos." if item.is_empty() else inventory.details_for(item)
+	var identity:=_identity(item)
+	_item_name.text = "Elegí una pieza" if item.is_empty() else _symbols.item_title(item,identity,_name(item))
+	_item_name.tooltip_text=_item_name.text
+	_item_art.texture=_symbols.item_icon(item,identity)
+	_item_art.visible=_item_art.texture!=null
+	_item_name.add_theme_color_override("font_color",Style.BRONZE if item.is_empty() else _rarity(item,identity))
+	_detail.text = "Seleccioná un objeto de la mochila o del equipo." if item.is_empty() else inventory.details_for(item).trim_prefix(_name(item)+"\n")
 	if item.is_empty():
 		_selected_kind = ""
 		_selected_key = ""
@@ -257,13 +340,13 @@ func _show_comparison(item: Dictionary) -> void:
 	var equipment: Dictionary = inventory.equipment()
 	var previous: Dictionary = equipment.get(item.get("slot",""),{})
 	_compare_hint.text = "Reemplaza: "+_name(previous) if not previous.is_empty() else "Ranura vacía"
-	_compare_hint.text += " · sin efectos temporales"
+	_compare_hint.tooltip_text = "Comparación sin efectos temporales"
 	for metric in result.metrics:
 		var delta: float = metric.new-metric.old
 		var color := Color("#77c9a0") if delta > 0.00001 else (Color("#e39a90") if delta < -0.00001 else Style.MUTED)
-		var change := "+++ " if delta > 0.00001 else ("--- " if delta < -0.00001 else "= ")
+		var change := "↑ " if delta > 0.00001 else ("↓ " if delta < -0.00001 else "= ")
 		var formatted := "%+.1f%%" % (delta/metric.old*100.0) if absf(metric.old) > 0.00001 else "%+.2f" % delta
-		var row := Style.label("%s  %s%s\n%.1f → %.1f" % [metric.name,change,formatted,metric.old,metric.new],14,color)
+		var row := Style.label("%s   %s%s" % [metric.name,change,formatted],14,color)
 		row.tooltip_text = "%.2f → %.2f" % [metric.old,metric.new]
 		_comparison.add_child(row)
 

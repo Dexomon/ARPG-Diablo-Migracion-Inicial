@@ -43,6 +43,7 @@ func _ready() -> void:
 	_cylinder(well+Vector3(0,.4,0),1.0,.8,Color("#585c60"),true)
 	_cylinder(well+Vector3(0,.82,0),.77,.05,Color("#4d8190"))
 	for id in LOCATIONS:
+		if id == "training": continue
 		_gate(id,LOCATIONS[id])
 	update_level(_level)
 
@@ -86,6 +87,7 @@ func nearby(actor: Node3D) -> String:
 	var closest := ""
 	var radius := 1.7
 	for id in LOCATIONS:
+		if id == "training": continue
 		var distance: float = actor.global_position.distance_to(to_global(LOCATIONS[id]))
 		if distance <= radius:
 			radius = distance

@@ -103,10 +103,10 @@ func _run() -> void:
 	await process_frame
 	verify(not paused and not scene.player.inventory_open,"close button resumes")
 	var quote: Dictionary=scene.player.skill_runtime.inspection(0)
-	verify(quote.allowed and quote.cost>0 and scene.hud._skill_status[1].text.contains("Coste"),"HUD quotes actual legacy skill")
+	verify(quote.allowed and quote.cost>0 and scene.hud._slot_tiles[1].tooltip_text.contains("Coste %d"%quote.cost),"HUD quotes actual legacy skill")
 	scene.player.abilities.resource=0
 	scene._refresh_hud()
-	verify(not scene.player.skill_runtime.inspection(0).allowed and scene.hud._skill_status[1].text.contains("Falta recurso"),"HUD signals insufficient resource")
+	verify(not scene.player.skill_runtime.inspection(0).allowed and scene.hud._skill_status[1].text.contains("Sin recurso"),"HUD signals insufficient resource")
 	scene.player.abilities.resource=100
 	verify(scene.player.skill_runtime.cast(0),"real legacy controller commits cost and recarga")
 	scene._refresh_hud()

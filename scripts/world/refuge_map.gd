@@ -15,6 +15,7 @@ func _draw() -> void:
 	draw_line(_point(Vector3(-18,0,-15)),_point(Vector3(18,0,-15)),Color("#756b53"),5)
 	draw_line(_point(Vector3(-18,0,4)),_point(Vector3(18,0,4)),Color("#756b53"),5)
 	for id in View.LOCATIONS:
+		if id == "training": continue
 		var entry := View.Catalog.get_activity(id)
 		var locked: bool = not entry.is_empty() and _level < entry.minLevel
 		draw_circle(_point(View.LOCATIONS[id]),5,Color("#9b676b") if locked else Color("#83c4b0"))

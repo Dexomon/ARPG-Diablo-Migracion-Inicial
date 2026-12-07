@@ -33,7 +33,7 @@ func configure(graph: Dictionary) -> void:
 			_positions[id] = pos
 			var n: Dictionary = _nodes[id]
 			var b := Button.new()
-			b.text = KINDS.get(n.kind,"?") if n.has("root") else "%s%d" % [KINDS.get(n.kind,"?"),_order(id)]
+			b.text = KINDS.get(n.kind,"?") if n.has("root") else KINDS.get(n.kind,"?")
 			b.tooltip_text = n.label+" · "+n.kind+" · "+str(n.cost)+" punto(s)"
 			b.position = pos-Vector2(24,24)
 			b.size = Vector2(48,48)
@@ -61,6 +61,9 @@ func update_state(state: Dictionary, target: String, route: Array) -> void:
 		elif id in state.plan: tint = Color("#433961")
 		elif node.has("root"): tint = Color("#252929")
 		button.set_pressed_no_signal(id == target)
+		var glyph:String=KINDS.get(node.kind,"?")
+		button.text=("✓ " if id==root or id in state.allocated else ("★ " if id in state.plan else ""))+glyph
+		button.tooltip_text="%s · %s · %d puntos\n%s"%[node.label,node.kind,node.cost,"Asignado" if id==root or id in state.allocated else ("Objetivo" if id in state.plan else "No asignado")]
 		button.add_theme_stylebox_override("normal",Style.box(tint,Style.ACCENT if id == target else Style.BORDER,2,2 if id == target else 1))
 		button.add_theme_stylebox_override("pressed",Style.box(tint,Style.ACCENT,2,2))
 	queue_redraw()

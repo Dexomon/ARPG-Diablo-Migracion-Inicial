@@ -14,6 +14,8 @@ var _scroll: ScrollContainer
 var _close: Button
 var _jump_dialogue: Button
 var _jump_services: Button
+var _history: CheckButton
+var _progress_summary: ProgressBar
 var _generation := 0
 var _busy := false
 var _sent := {}
@@ -82,7 +84,16 @@ func _ensure() -> void:
 	_act.name="Acts"
 	for act in Campaign.list_acts():
 		_act.add_item("Acto %d  ·  %s"%[act.id+1,act.name],act.id)
-	body.add_child(_act)
+	var tabs:=HBoxContainer.new()
+	body.add_child(tabs)
+	_act.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	tabs.add_child(_act)
+	_history=CheckButton.new()
+	_history.text="Ver todos los objetivos"
+	_history.toggled.connect(func(_value):
+		_generation+=1
+		_render())
+	tabs.add_child(_history)
 	_act.item_selected.connect(_select_act)
 	var shortcuts := HBoxContainer.new()
 	body.add_child(shortcuts)
@@ -97,6 +108,10 @@ func _ensure() -> void:
 	_notice=_label("Sin datos de campaña",14)
 	_notice.name="Notice"
 	body.add_child(_notice)
+	_progress_summary=ProgressBar.new()
+	_progress_summary.show_percentage=false
+	_progress_summary.custom_minimum_size.y=7
+	body.add_child(_progress_summary)
 	_scroll=ScrollContainer.new()
 	_scroll.name="Scroll"
 	_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
@@ -142,9 +157,12 @@ func _render() -> void:
 		_sheet.remove_child(child)
 		child.queue_free()
 	_jump_dialogue.disabled=_snapshot.is_empty() or _snapshot.get("dialogue",{}).is_empty()
+	_jump_dialogue.visible=not _jump_dialogue.disabled
 	_jump_services.disabled=_snapshot.is_empty() or _snapshot.get("services",[]).is_empty()
+	_jump_services.visible=not _jump_services.disabled
 	if _snapshot.is_empty():
 		_notice.text="Datos no disponibles o inválidos"
+		_progress_summary.value=0
 		_act.disabled=true
 		_sheet.add_child(_label("No hay un diario confiable para mostrar.",18))
 		return
@@ -156,11 +174,14 @@ func _render() -> void:
 	for q in _snapshot.quests:
 		by_id[q.id]=q
 	var done := 0
+	var active:=0
 	for obj in Campaign.objectives(_selected):
 		var q: Dictionary=by_id.get(obj.id,{"id":obj.id,"progress":0,"status":"locked","revision":0})
 		if q.status=="completed":
 			done+=1
-		var box := _section(obj.title+"   ·   "+STATUS[q.status])
+		var box := _section(("✓ " if q.status=="completed" else ("▶ " if q.status=="active" else "· "))+obj.title+"   ·   "+STATUS[q.status])
+		if q.status=="active": active+=1
+		box.get_parent().visible=q.status=="active" or _history.button_pressed
 		box.name="Quest_"+obj.id
 		box.add_child(_label(obj.description,15))
 		var progress := ProgressBar.new()
@@ -172,12 +193,18 @@ func _render() -> void:
 		box.add_child(_label("%d / %d"%[q.progress,obj.count],14))
 		if q.status=="active":
 			_add_action(box,"Seguir objetivo",{"kind":"track","id":q.id,"revision":q.revision})
-	_notice.text+="   |   Acto visible: %d/%d objetivos"%[done,Campaign.objectives(_selected).size()]
+	var total:=Campaign.objectives(_selected).size()
+	_notice.text+="   |   %d/%d completados · %d activos"%[done,total,active]
+	_progress_summary.max_value=maxi(1,total)
+	_progress_summary.value=done
+	if active==0 and not _history.button_pressed:
+		_sheet.add_child(_label("No hay objetivos activos en este acto. Marcá «Ver todos los objetivos» para consultar el resto.",16))
 	if not _snapshot.dialogue.is_empty():
 		var d: Dictionary=_snapshot.dialogue
 		var record := Campaign.dialogue(d.id)
 		var box := _section("Conversación · "+Campaign.npc(record.npcId).name)
 		box.name="Dialogue"
+		_sheet.move_child(box.get_parent(),0)
 		for line in record.lines:
 			box.add_child(_label(line.speaker+": "+line.text,16))
 		var choice := "close" if record.nextId.is_empty() else "next"
@@ -185,6 +212,7 @@ func _render() -> void:
 	if not _snapshot.services.is_empty():
 		var box := _section("Servicios disponibles")
 		box.name="Services"
+		_sheet.move_child(box.get_parent(),1 if not _snapshot.dialogue.is_empty() else 0)
 		for s in _snapshot.services:
 			var record := Services.get_service(s.id)
 			box.add_child(_label(record.name+" · "+record.description,16))

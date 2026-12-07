@@ -63,7 +63,7 @@ func _run() -> void:
 	verify(player.global_position == old_pos and player.health.current == old_hp and enemy.health.current == old_enemy_hp and player.cooldown == old_cooldown and player.abilities.resource == old_resource and player.attack_timer == committed,"movement, health, cooldown and pending strike frozen")
 	verify(enemy.timer == 0.4,"enemy windup timer frozen")
 	enemy.set_physics_process(false)
-	verify(arena.inventory_panel.can_process() and arena.hud._pause.visible,"UI remains live during pause")
+	verify(arena.inventory_panel.can_process() and not arena.hud._root.visible,"UI remains live during pause")
 	verify(arena.inventory_panel._bag_grid.get_child_count() == arena.inventory.capacity,"all inventory slots visible")
 	verify(arena.inventory_panel._gear_grid.get_child_count() == 7,"all equipment slots visible including empty")
 	if arena.calibrated:
@@ -81,7 +81,7 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	Input.action_release("close_menu")
-	verify(not paused and not player.inventory_open and not arena.hud._pause.visible,"Escape closes and resumes")
+	verify(not paused and not player.inventory_open and arena.hud._root.visible,"Escape closes and resumes")
 	for i in range(ceili(player._attack_duration()*60)+4):
 		if not impacts.is_empty(): break
 		await physics_frame

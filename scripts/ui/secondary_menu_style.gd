@@ -79,9 +79,13 @@ static func stack(p: PanelContainer, heading: String, shortcut: String, subtitle
 	var title := label(header, heading, ACCENT, 24)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.autowrap_mode = TextServer.AUTOWRAP_OFF
-	var hint := label(header, shortcut, MUTED, 16)
-	hint.autowrap_mode = TextServer.AUTOWRAP_OFF
-	label(frame, subtitle, MUTED, 16)
+	var close:=Button.new()
+	close.text="Cerrar · Esc"
+	close.custom_minimum_size.y=44
+	close.tooltip_text=shortcut
+	close.pressed.connect(p.hide)
+	header.add_child(close)
+	if not subtitle.is_empty(): label(frame, subtitle, MUTED, 14)
 	frame.add_child(HSeparator.new())
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL

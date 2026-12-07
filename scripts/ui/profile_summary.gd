@@ -24,7 +24,7 @@ static func inspect(root_path: String, saving: bool, core_enabled: bool) -> Dict
 					var restored := Profile.reconstruct(entry.profile,loot,stats,"menu-inspection",cls)
 					if restored.is_empty(): continue
 					var state: Dictionary = restored.progression.snapshot()
-					summary = {"status":"saved","level":state.level,"paragon":state.get("paragon",0),"difficulty":restored.difficulty}
+					summary = {"status":"saved","level":state.level,"paragon":state.get("paragonRank",0),"difficulty":restored.difficulty}
 					break
 		result[cls] = summary
 	return result
