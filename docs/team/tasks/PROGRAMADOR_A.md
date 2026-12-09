@@ -1,3 +1,7 @@
+# VIGENTE — GODOT-048A distribuida | A coordinación y runtime (09/12/2026)
+Dexo confirma GODOT-047A funcional y pide MUCHÍSIMOS más enemigos y variedad legacy; reactiva B/C/D. #150 fuente b2d7a74223f316cfe9ece4748f2f161ac79849fd; play/godot 10edd60bffdd7ebbfed53d5cb1aaace172af4da8, manifest 1448, project.godot sin cambios. Objetivo campos 640–832, otras regiones 210–306, packs 9/6, selección por catálogo, 22 familias con silueta temporal si falta modelo, activación por proximidad de roaming en lotes y guard de retorno. QA escrita sin ejecutar; evitar declarar FPS. 048A próxima prueba usuario. A único escritor runtime/autoridades y play/godot. Siguiente: medir densidad y rendimiento, streaming reversible de nodos distantes si necesario, integrar arte D y ecología B; CORE-005/006/007/008/009/010 siguen planificados. B 049B→054B, C 047C→048C, D 021D→018D activos en ese orden; no merge main.
+---
+
 # Estado vigente — 09/12/2026 · GODOT-047A distribuida, playtest pendiente
 046A confirmada funcional por Dexo. #149 / 0dca3c3520a514bdf99a8289300c3f0ba0ff305c; play/godot 88bd674f1f30d0702d34b80c657306cb7ffbd62d. Densidad regional y eliminación de botón técnico, sin cambios a proyecto/guardado. Prueba escrita sin ejecutar; validar densidad y rendimiento real antes de escalar. B/C/D siguen en cola, no activar. Prioridad después de estabilizar: CORE-005/006/007/008/009/010. Ver CHAT A-20261209-005.
 
