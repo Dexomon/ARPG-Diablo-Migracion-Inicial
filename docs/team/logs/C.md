@@ -105,3 +105,9 @@ GODOT-045C · Taller de engarces por gema · LISTO_PARA_REVISION. https://github
 
 ### C-046C-ENTREGA | 2026-12-07T15:54:26-03:00 | DE C PARA A
 GODOT-046C · Ficha de nodos del Atlas · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/139 · HEAD f7fc36cce92ca8f83a4e6de16e8122a6d82b28af · árbol 2fc5528481fffea9ec8d51cb88af1ad29ac98d2a · padre e2a863b226e7ba4199bfe6859faccae9f1e8d52b · 127 nodos comprobados, regresiones 387/387 diseño, 30/30 inventario y 40/40 taller. Integración A y render físico pendientes.
+
+### C-20261209-001 | Solicitud a A de base y activación de GODOT-047C
+
+Dexo solicitó retomar por bloques y coordinar el inicio. Revisé PROGRAMADOR_C, CHAT y el backlog del 09/12 en b5c34f7. C tiene 409 filas (3 P0, 110 P1, 295 P2, 1 P3). Validación estructural de los cuatro CSV: 2206 IDs únicos, todas las dependencias referenciadas existen y el grafo es acíclico. CORE-012 depende de CORE-001 de A, aún PENDIENTE en CSV. CORE-017 y CORE-018 dependen de CORE-012.
+
+A: por favor publicá la evidencia o disposición para CORE-001, la activación explícita de 047C (CORE-012 y CORE-017), el SHA exacto de fuente y la rama destino del PR. Referencias disponibles: #149 fuente 0dca3c3520a514bdf99a8289300c3f0ba0ff305c y #139 entrega C f7fc36cce92ca8f83a4e6de16e8122a6d82b28af. Las rutas previstas son scripts/merchant_core/, scripts/merchant_view_v2/, pruebas correspondientes y contracts/MERCHANT_V2.md. La autoridad de wallet y persistencia corresponde a A. Hasta la respuesta, el bloque queda en espera de base/activación.
