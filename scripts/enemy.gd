@@ -125,6 +125,7 @@ func receive_hit(amount: int) -> bool:
 	return true
 
 func _defeat() -> void:
+	visual.set_selected(false)
 	state = State.DEAD
 	attack_plan = {}
 	velocity = Vector3.ZERO

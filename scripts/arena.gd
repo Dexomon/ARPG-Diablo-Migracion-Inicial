@@ -41,6 +41,9 @@ var cube_panel
 const WorkshopPanel = preload("res://scripts/workshop/workshop_panel.gd")
 var workshop = Workshop.new()
 var workshop_panel
+const ArtisanPanel = preload("res://scripts/ui/artisan_panel.gd")
+var artisan_panel
+var _outlined_enemy: Node3D
 const Paragon = preload("res://scripts/progression/paragon_allocation.gd")
 const ParagonPanel = preload("res://scripts/progression/paragon_panel.gd")
 var paragon
@@ -348,6 +351,13 @@ func _ready() -> void:
 		workshop_panel.authority = workshop
 		workshop_panel.inventory = inventory
 		add_child(workshop_panel)
+		if calibrated:
+			artisan_panel = ArtisanPanel.new()
+			artisan_panel.authority = workshop
+			artisan_panel.inventory = inventory
+			artisan_panel.open_workshop = func(): _toggle_menu(legacy_workshop_panel if legacy_workshop_panel != null else workshop_panel)
+			artisan_panel.open_gems = func(): _toggle_menu(workshop_panel)
+			add_child(artisan_panel)
 	if workshop.cube_ready():
 		cube_panel = CubePanel.new()
 		cube_panel.authority = workshop
@@ -703,7 +713,13 @@ func _build_arena_world() -> void:
 	for p in [Vector3(-3, 0.1, -4), Vector3(0, 0.1, -6), Vector3(3, 0.1, -4)]:
 		_spawn(p, false)
 
+func _clear_cursor_selection() -> void:
+	if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(false)
+	_outlined_enemy=null
+	if is_instance_valid(player): player.clear_cursor_target()
+
 func _dispose_world() -> void:
+	_clear_cursor_selection()
 	waypoint_node=null
 	waypoint_cell=Vector2i(-1,-1)
 	waypoint_guide=false
@@ -732,7 +748,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -751,6 +767,7 @@ func _sync_menu_pause() -> void:
 		get_tree().paused = false
 		player.block_menu_click = true
 	player.inventory_open = open
+	if open: _clear_cursor_selection()
 	if campaign_panel != null and not campaign_panel.panel.visible and not _campaign_npc.is_empty(): _clear_campaign_context()
 	hud.set_paused(open)
 	for map in [refuge_map,region_map,dungeon_minimap]:
@@ -806,7 +823,7 @@ func _navigate_pause(id: String) -> void:
 	_toggle_menu(_pause_targets()[id])
 
 func _pause_context() -> Dictionary:
-	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else ("Refugio" if in_refuge else (RegionBridge.World.get_zone(region_layout.zoneId).name if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
+	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else ("Refugio" if in_refuge else (RegionBridge.World.display_name(region_layout.zoneId) if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
 	var warning := "Se guardará el personaje. La expedición actual y el botín sin recoger se perderán." if _save_allowed else "Modo sin guardado: el personaje y la expedición se descartarán."
 	if campaign != null: warning += " El diario se guardará con el personaje." if _save_allowed else " El diario de campaña no se conservará."
 	if _save_allowed and _save_blocked: warning = "El checkpoint está bloqueado; no se podrá regresar guardando."
@@ -1380,7 +1397,7 @@ func _interaction_prompt() -> Dictionary:
 		var id: String = refuge_view.nearby(player)
 		if id in ["i0","i1","i2","i3"]: return _prompt("Entrar · "+RefugeView.NAMES[id])
 		if id == "world": return _prompt("Elegir destino")
-		if id == "smith" and workshop_panel != null: return _prompt("Abrir taller")
+		if id == "smith" and workshop_panel != null: return _prompt("Abrir herrería")
 		if id == "cube" and cube_panel != null: return _prompt("Abrir Cubo")
 		if id in ["crypt","ruins","caverns"]:
 			var activity := DungeonBridge.Catalog.get_activity(id)
@@ -1399,8 +1416,7 @@ func _interaction_prompt() -> Dictionary:
 	if region_journey != null:
 		var destination: String = region_view.nearby(player)
 		if not destination.is_empty():
-			var zone := RegionBridge.World.get_zone(destination)
-			var name_text: String = zone.get("name",destination)
+			var name_text: String = RegionBridge.World.display_name(destination)
 			if not RegionBridge.eligible(destination,inventory.level):
 				return _prompt("%s · requiere Nv. %d"%[name_text,RegionBridge.Catalog.get_region(destination).get("minLevel",1)],false)
 			if player.attack_timer > 0 or player.skill_timer > 0 or player.dodge_timer > 0:
@@ -1444,7 +1460,10 @@ func _interact() -> bool:
 			_toggle_menu(region_panel)
 			return true
 		if id == "smith" and workshop_panel != null:
-			_toggle_menu(workshop_panel)
+			if artisan_panel != null:
+				artisan_panel.configure("herrero")
+				_toggle_menu(artisan_panel)
+			else: _toggle_menu(workshop_panel)
 			return true
 		if id == "cube" and cube_panel != null:
 			_toggle_menu(cube_panel)
@@ -1580,14 +1599,15 @@ func _process(delta: float) -> void:
 		if is_instance_valid(discovery):
 			discovery.advance(delta)
 			hud.quest_label.get_parent().get_parent().visible = not discovery.hud_visible()
-		hud.set_quest("%s · %s" % [RegionBridge.World.get_zone(region_layout.zoneId).name,campaign.hint()])
+		hud.set_quest("%s · %s" % [RegionBridge.World.display_name(region_layout.zoneId),campaign.hint()],campaign.guidance(region_layout.zoneId))
 		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
 		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
 	elif interior_view != null:
-		hud.set_quest(Interior.Catalog.get_interior(interior_view.layout.id).name + " · " + campaign.hint())
+		hud.set_quest(Interior.Catalog.get_interior(interior_view.layout.id).name + " · " + campaign.hint(),campaign.guidance(interior_view.layout.id))
 	elif in_refuge:
+		refuge_map.set_objective(campaign.refuge_marker())
 		refuge_map.update_marker(player.global_position,inventory.level)
-		hud.set_quest("REFUGIO · " + campaign.hint())
+		hud.set_quest("REFUGIO · " + campaign.hint(),campaign.guidance("town"))
 	else:
 		hud.set_quest(journal.description("arena_training"))
 
@@ -1614,6 +1634,14 @@ func _refresh_hud() -> void:
 	hud.set_return_available(region_journey!=null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and interior_view==null, _return_time)
 	if admin_training: hud.status.text="Laboratorio · sin guardado"
 	var focus = null
+	var hovered: Node3D = null
+	if not in_refuge and not player.inventory_open and not _transitioning and player.health.alive() and player.cursor_target_id != 0:
+		var candidate: Object = instance_from_id(player.cursor_target_id)
+		if is_instance_valid(candidate) and candidate is Node3D and candidate.get_parent() == _zone and candidate.is_in_group("enemies") and candidate.health.alive(): hovered = candidate
+	if hovered != _outlined_enemy:
+		if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(false)
+		_outlined_enemy = hovered
+		if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(true)
 	var best := 9.0
 	if not in_refuge and not player.inventory_open and player.health.alive():
 		for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -1622,6 +1650,7 @@ func _refresh_hud() -> void:
 			if distance < best:
 				best = distance
 				focus = enemy
+	if is_instance_valid(hovered): focus = hovered
 	hud.show_target(focus.inspection() if focus != null else {})
 	if region_journey != null and remaining == 0 and player.health.alive() and _return_time<=0 and not _pending_region_gate.is_empty():
 		hud.notice.text = "E otra vez para viajar; botín no recogido."
@@ -1674,7 +1703,14 @@ func _campaign_action(intent: Dictionary) -> bool:
 		_campaign_sent[service.id] = true
 		if service.id == "mapa-routes":
 			campaign.record("interact","mapa",interior_view.layout.id,_run_id+"/npc/mapa/"+str(campaign._state.revision))
-		# A consultation, not a purchase, buff, teleport, or reward.
+		if artisan_panel != null and service.kind in ["workshop","merchant"]:
+			var npc_id: String = _campaign_npc
+			if npc_id == "joyero": _toggle_menu(workshop_panel)
+			else:
+				artisan_panel.configure(npc_id)
+				_toggle_menu(artisan_panel)
+			return true
+		# Other services remain consultations, not transactions.
 		hud.notice.text = service.name + " · " + service.description
 		return true
 	return false
