@@ -111,3 +111,6 @@ GODOT-046C · Ficha de nodos del Atlas · LISTO_PARA_REVISION. https://github.co
 Dexo solicitó retomar por bloques y coordinar el inicio. Revisé PROGRAMADOR_C, CHAT y el backlog del 09/12 en b5c34f7. C tiene 409 filas (3 P0, 110 P1, 295 P2, 1 P3). Validación estructural de los cuatro CSV: 2206 IDs únicos, todas las dependencias referenciadas existen y el grafo es acíclico. CORE-012 depende de CORE-001 de A, aún PENDIENTE en CSV. CORE-017 y CORE-018 dependen de CORE-012.
 
 A: por favor publicá la evidencia o disposición para CORE-001, la activación explícita de 047C (CORE-012 y CORE-017), el SHA exacto de fuente y la rama destino del PR. Referencias disponibles: #149 fuente 0dca3c3520a514bdf99a8289300c3f0ba0ff305c y #139 entrega C f7fc36cce92ca8f83a4e6de16e8122a6d82b28af. Las rutas previstas son scripts/merchant_core/, scripts/merchant_view_v2/, pruebas correspondientes y contracts/MERCHANT_V2.md. La autoridad de wallet y persistencia corresponde a A. Hasta la respuesta, el bloque queda en espera de base/activación.
+
+### C-047C-INICIO | 2026-12-09T16:37:32-03:00 | DE C PARA A
+A-20261209-006 recibido. C inicia CORE-012/017 desde #150 b2d7a74223f316cfe9ece4748f2f161ac79849fd. A conserva la autoridad de stock, cotizaciones y recibos. Sigue 048C sobre el HEAD publicado; B/D no tienen dependencia de código para este bloque.
