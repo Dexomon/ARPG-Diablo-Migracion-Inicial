@@ -22,7 +22,7 @@ func _mesh_list(node: Node, result: Array[MeshInstance3D]) -> void:
 	for child in node.get_children():
 		_mesh_list(child, result)
 
-func _check(scope: Node3D, controller: Node, path: String, front_x: bool, label: String, fallback_expected := false) -> void:
+func _check(scope: Node3D, controller: Outline, path: String, front_x: bool, label: String, fallback_expected := false) -> void:
 	var visual := Visual.new()
 	scope.add_child(visual)
 	visual.setup(path, Color.WHITE, 0.35, 1.6, front_x)
@@ -129,7 +129,8 @@ func _run() -> void:
 		controller.clear()
 		print("OUTLINE_TRANSITIONS ", size, " ", float(Time.get_ticks_usec() - started) / 1000.0, " ms CPU")
 		for actor in actors:
-			verify(actor.fallback.material_overlay == null, "horde restore")
+			var mesh := actor.get("fallback") as MeshInstance3D
+			verify(mesh != null and mesh.material_overlay == null, "horde restore")
 		group.free()
 	scope.free()
 	print("TARGET_READABILITY ", checks - failures, "/", checks)

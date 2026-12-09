@@ -116,11 +116,11 @@ func _tick() -> void:
 func _apply() -> void:
 	controller.clear()
 	for actor in actors:
-		actor.set_selected(false)
+		actor.call("set_selected", false)
 	var name: String = ["amber", "cyan", "dark"][palette]
 	controller.set_style(name, 0.055)
 	if candidate:
 		controller.set_target(actors[selected])
 	else:
-		actors[selected].set_selected(true)
+		actors[selected].call("set_selected", true)
 	label.text = "Flechas: objetivo · 1: original/candidato · 2: contraste · 3: cámara 13/18 · 4: muro · Esc: salir\n%s | %s | cámara %.0f | %s" % [actors[selected].get_meta("qa_label"), "candidato " + name if candidate else "original", camera.size, "muro visible" if wall.visible else "muro oculto"]
