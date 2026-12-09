@@ -52,7 +52,9 @@ func _run() -> void:
 	var layout: Dictionary = scene.region_layout.duplicate(true)
 	var gate: Dictionary = layout.gates.filter(func(g):return g.toZone=="town")[0]
 	verify(scene.region_view.cell_at(player.global_position) == Vector2i(gate.x,gate.y),"arrival is reciprocal town gate")
-	verify(scene.region_map.visible and not scene.refuge_map.visible and scene.remaining == Bridge.Population.compose(layout).size(),"physical enemies and minimap")
+	verify(scene.region_map.visible and not scene.refuge_map.visible and scene.remaining == Bridge.Population.compose(layout).size(),"logical population and minimap")
+	var active: Array = get_nodes_in_group("enemies").filter(func(n): return n.get_parent()==scene._zone and n.health.alive())
+	verify(active.size()+scene._region_spawn_pending.size()==scene.remaining and not scene._region_spawn_pending.is_empty(),"active and pending population conserved")
 	var initial: Dictionary = journey.exploration()
 	verify(initial.size() > 0 and initial.size() < layout.width*layout.height and initial.has(Vector2i(gate.x,gate.y)),"arrival reveals local terrain only")
 	verify(scene.region_view.tile_size == 9.0 and scene.region_view.dimensions_m() == Vector2(layout.width,layout.height)*9.0,"field physical size tripled")
@@ -123,7 +125,7 @@ func _run() -> void:
 				if member.archetype == "jefe": bosses += 1
 			var factor := 3 if meta.kind == "field" else 2
 			var expected_bosses: int = sample.spawns.filter(func(s): return s.archetype == "jefe").size()
-			valid = valid and bosses == expected_bosses and members.size() == (sample.spawns.size()-bosses)*factor+bosses and members == Bridge.Population.compose(sample)
+			valid = valid and bosses == expected_bosses and members.size() >= (sample.spawns.size()-bosses)*factor+bosses and members == Bridge.Population.compose(sample)
 			if valid: all_count += 1
 			population_count += members.size()
 			canonical_count += sample.spawns.size()

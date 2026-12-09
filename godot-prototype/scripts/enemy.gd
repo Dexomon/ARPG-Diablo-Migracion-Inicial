@@ -8,6 +8,7 @@ const Visual = preload("res://scripts/visual.gd")
 const Attacks = preload("res://scripts/integration/encounter_attack.gd")
 const Assets=preload("res://scripts/asset_core/asset_catalog.gd")
 const Creatures = preload("res://scripts/encounter_core/creature_catalog.gd")
+const Silhouette = preload("res://scripts/integration/creature_silhouette.gd")
 const Feedback = preload("res://scripts/abilities/feedback.gd")
 var feedback = Feedback.new()
 
@@ -87,6 +88,10 @@ func _ready() -> void:
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	reach = attack_spec.range
 	visual.setup(asset,tint,r,h,true)
+	# Preserve imported models; an original lightweight silhouette replaces
+	# the generic capsule only for missing regular-creature art.
+	if not boss and not creature_content.is_empty() and visual.model==null:
+		if Silhouette.build(visual,str(creature_content.creatureId),tint): visual.fallback.hide()
 	telegraph = MeshInstance3D.new()
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.92, 0.25, 0.10, 0.42)
@@ -162,7 +167,7 @@ func _physics_process(delta: float) -> void:
 	var desired := Vector3.ZERO
 	match state:
 		State.IDLE, State.CHASE:
-			if distance > 13:
+			if distance > (18.0 if has_meta("region_spawn_id") else 13.0):
 				state = State.IDLE
 				visual.play("idle")
 			elif distance <= reach and Combat.clear_path(self, target):
