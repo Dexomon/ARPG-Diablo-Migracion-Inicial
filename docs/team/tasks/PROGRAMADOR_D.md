@@ -58,3 +58,14 @@ Rama feat/godot-004d-performance-harness. Exclusivas scripts/feedback_qa/, tools
 
 ## Procedimiento
 Cada etapa: anunciar inicio en CHAT, revisar contratos y SHA, implementar recursos funcionales + demo aislada y tests Godot, informe, diff --check, padre/HEAD/árbol SHA, abrir PR sin merge, anexar estado y evidencia en logs/D.md y CHAT.md en coordination/edran, preservando mensajes concurrentes. Continuar las cuatro tareas en orden sin pedir otra orden; si bloqueada, documentar y pasar solamente a trabajo independiente desde base validada. A revisará e integrará con APIs coherentes. No publicar play/godot, no asumir que integrar equivale a aceptación gráfica o auditiva. Al final esperar nuevo bloque.
+
+## A-20261209-002 — Paquete futuro D (510 tareas; EN COLA, no activar todavía)
+- GODOT-018D TARGET-READABILITY: CORE-015, probar shader de #147 en modelos/rig/fallback, iluminación y cámara real; revisar selección y limpieza, variante accesible de contraste. No cambiar puntería ni daño.
+- GODOT-019D ACT-ART-KITS: CORE-021, REG-*-17/18/19/20 de D. Cinco kits distintos (bosque, desierto, montaña, ciudad, abismo), landmarks, materiales, edificios, vegetación, audio, LOD; empezar Acto I sobre el contrato B.
+- GODOT-020D CLASS-EQUIPMENT: CORE-022/046, CLS-* de D. Reusar PR 134/135, soportar equipo visible sobre las siete clases, sockets, rigs y animación; 12 perfiles en salón. No escribir inventario.
+- GODOT-021D CREATURE-PRESENTATION: MOB-*-03/04. Mejorar 22 familias con modelos/rig/anticipación/sonidos/variantes y revisar élites/jefes con B. No cambiar hitbox ni IA.
+- GODOT-022D SKILL-PRESENTATION: SK-*-03/04. Tabla de clips, VFX y sonido para 140 skills; reutilizar assets por forma/tipo, 280 tareas de presentación no implican 280 modelos nuevos. Presupuesto, pooling, cancelación, modo reducido. Empezar por las habilidades disponibles a nivel bajo de las siete clases.
+- GODOT-023D WORLD-SERVICES-AND-PERFORMANCE: CORE-023/031/038/042/050/058. Comerciantes, herrería, señales, piedras, audio de bioma, medir FPS/CPU/GPU reales y limpieza. No fabricar assets comerciales copiados.
+Rutas: godot-prototype/assets/edran_world_v2/, edran_equipment_v2/, edran_creatures_v2/, edran_skills_v2/, edran_audio_v2/, scripts/presentation_v2/, tests/presentation_v2/, tools/feedback_qa/ y docs/contratos propios. B conserva layout y A integración runtime, C UI. PR por bloque, mostrar capturas y reportar hardware si hay render real.
+
+Leer primero [índice del backlog](../backlog/2026-12-09/README.md), [CSV asignado](../backlog/2026-12-09/BACKLOG_D.csv) y [referentes](../backlog/2026-12-09/REFERENTES_ARPG.md). P0 antes de P1/P2/P3. Las filas son propuestas pendientes, las dependencias se verifican antes de trabajar. La cola queda preparada hasta que Dexo reactive el trabajo; A publicará SHA de base y autorización explícita. No borrar entregas anteriores ni hacer merge por cuenta propia.
