@@ -2,7 +2,15 @@ extends Control
 const View = preload("res://scripts/world/refuge_view.gd")
 var _position := Vector3.ZERO
 var _level := 1
+var _objective := ""
+
+func set_objective(id: String) -> void:
+	var next := id if View.LOCATIONS.has(id) and id != "training" else ""
+	if next == _objective: return
+	_objective = next
+	queue_redraw()
 func update_marker(position: Vector3, level: int) -> void:
+	if _position == position and _level == level: return
 	_position = position
 	_level = level
 	queue_redraw()
@@ -21,6 +29,10 @@ func _draw() -> void:
 		draw_circle(_point(View.LOCATIONS[id]),5,Color("#9b676b") if locked else Color("#83c4b0"))
 		var names := {"crypt":"C","ruins":"R","caverns":"V","world":"W","training":"E","smith":"T","cube":"U","i0":"1","i1":"2","i2":"3","i3":"4"}
 		draw_string(ThemeDB.fallback_font,_point(View.LOCATIONS[id])+Vector2(-3,-8),names[id],HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#e4e4df"))
+	if not _objective.is_empty():
+		var objective_point := _point(View.LOCATIONS[_objective])
+		draw_arc(objective_point,10.0,0.0,TAU,32,Color("#f5cf75"),2.0,true)
+		draw_string(ThemeDB.fallback_font,Vector2(7,size.y-5),"Objetivo: "+View.NAMES[_objective],HORIZONTAL_ALIGNMENT_LEFT,size.x-14,11,Color("#f5cf75"))
 	var transit:=_point(Vector3.ZERO)
 	draw_polyline(PackedVector2Array([transit+Vector2(0,-7),transit+Vector2(7,0),transit+Vector2(0,7),transit+Vector2(-7,0),transit+Vector2(0,-7)]),Color("#60d7e9"),2.,true)
 	draw_circle(transit,2,Color("#60d7e9"))
