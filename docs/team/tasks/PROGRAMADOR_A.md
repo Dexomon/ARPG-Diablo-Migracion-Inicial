@@ -1,3 +1,7 @@
+# Estado vigente — 09/12/2026 · GODOT-047A distribuida, playtest pendiente
+046A confirmada funcional por Dexo. #149 / 0dca3c3520a514bdf99a8289300c3f0ba0ff305c; play/godot 88bd674f1f30d0702d34b80c657306cb7ffbd62d. Densidad regional y eliminación de botón técnico, sin cambios a proyecto/guardado. Prueba escrita sin ejecutar; validar densidad y rendimiento real antes de escalar. B/C/D siguen en cola, no activar. Prioridad después de estabilizar: CORE-005/006/007/008/009/010. Ver CHAT A-20261209-005.
+
+---
 # Programador A — GODOT-041A PUBLICADA, 042A ACTIVA
 PR #136 1293fbe86212b1d67649c38e9ee2a3fab46fc574, árbol 19c127b648c34aafbee6ac1c7d3b302d681a3944; play/godot 85f7a2f2ec1122f6fd48e1ae167817611943d70d, árbol 0b8ac08b0bee06fe80c4233bf3d8a82646d0f026, manifest 1214/1214; 269/269 en 7 suites. Escape, sprint, poción y guarda de escena cruda. No cambios de perfiles; QA Windows y 58 advertencias exactas pendientes. 042A roster 12/ID independiente/archivo recuperable base exacta #136, feat/godot-042a-character-roster; coordinar D 015D, no activar eliminación hasta QA. Después 043A–045A del nuevo plan. B 046B/047B, C 044C–046C, D 014D/015D activas. #128–135 pendientes de integración.
 
