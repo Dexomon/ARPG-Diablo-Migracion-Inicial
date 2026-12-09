@@ -1580,14 +1580,15 @@ func _process(delta: float) -> void:
 		if is_instance_valid(discovery):
 			discovery.advance(delta)
 			hud.quest_label.get_parent().get_parent().visible = not discovery.hud_visible()
-		hud.set_quest("%s · %s" % [RegionBridge.World.get_zone(region_layout.zoneId).name,campaign.hint()])
+		hud.set_quest("%s · %s" % [RegionBridge.World.get_zone(region_layout.zoneId).name,campaign.hint()],campaign.guidance(region_layout.zoneId))
 		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
 		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
 	elif interior_view != null:
-		hud.set_quest(Interior.Catalog.get_interior(interior_view.layout.id).name + " · " + campaign.hint())
+		hud.set_quest(Interior.Catalog.get_interior(interior_view.layout.id).name + " · " + campaign.hint(),campaign.guidance(interior_view.layout.id))
 	elif in_refuge:
+		refuge_map.set_objective(campaign.refuge_marker())
 		refuge_map.update_marker(player.global_position,inventory.level)
-		hud.set_quest("REFUGIO · " + campaign.hint())
+		hud.set_quest("REFUGIO · " + campaign.hint(),campaign.guidance("town"))
 	else:
 		hud.set_quest(journal.description("arena_training"))
 
