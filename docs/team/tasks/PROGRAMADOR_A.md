@@ -189,3 +189,8 @@ scripts/character/, scripts/player.gd, scripts/arena.gd, scripts/hud.gd, scripts
 - Menú y controles deben funcionar en modo calibrado, --demo/--training mantienen Guerrero y pruebas anteriores. Pruebas de siete clases, asignación de habilidades, rechazo de habilidad ajena, pieza inicial compatible, guardado/carga de clase, estados de UI y regresión. Reportar limitaciones de animaciones, kit, habilidades y aceptación física.
 ## En cola A
 006B integración de mazmorra tras PR B. 005C habilidades canónicas y eventos de condiciones. 007B integración pasivas tras C. A no ocupa rutas B o C ni cambia contratos sin aviso. Cada trabajo se activa por edición de este archivo y mensaje con SHA.
+
+## A-20261209-002 — Cola extensa de integración (NO ACTIVA)
+Backlog: 869 tareas. PR #146 (044A) y #147 (045A) son candidatos no validados; primero CORE-001,003,004,002 y 026. Después CORE-005 (Atlas efectivo), CORE-006 (comercio transaccional), CORE-007 (alijo/favoritos), CORE-008 (contrato piloto), CORE-009/010 (mundo y retorno). No integrar otros PR ni modificar play/godot hasta tener prueba real. A mantiene arena/player/enemy, guardado, loot/economía y ensamblado; no delegar escrituras de runtime a B/C/D. Coordinar 044A/045A como base antes de activar.
+
+Leer primero [índice del backlog](../backlog/2026-12-09/README.md), [CSV asignado](../backlog/2026-12-09/BACKLOG_A.csv) y [referentes](../backlog/2026-12-09/REFERENTES_ARPG.md). P0 antes de P1/P2/P3. Las filas son propuestas pendientes, las dependencias se verifican antes de trabajar. La cola queda preparada hasta que Dexo reactive el trabajo; A publicará SHA de base y autorización explícita. No borrar entregas anteriores ni hacer merge por cuenta propia.
