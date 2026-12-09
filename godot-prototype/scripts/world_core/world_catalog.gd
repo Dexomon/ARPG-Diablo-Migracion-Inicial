@@ -12,6 +12,49 @@ const INTERIOR_NAMES := ["Herrería", "Tienda del Mercader", "Gremio de Aventure
 const INTERIOR_SERVICES := ["blacksmith", "merchant", "guild", "temple"]
 
 
+# Presentation names; stable IDs, kinds, graph and generation remain v1.
+const DISPLAY_NAMES := {
+	"f0": ["Sendero de las Raíces", "Raíces"],
+	"c0": ["Catacumbas de la Hiedra", "Catacumbas"],
+	"h0": ["Aldea de los Sauces", "Sauces"],
+	"l0": ["Santuario del Rey Sepulto", "Santuario"],
+	"r0": ["Pantano de los Faroles", "Pantano"],
+	"m0": ["Cantera de Niebla", "Cantera"],
+	"s0": ["Cripta de los Juramentos", "Juramentos"],
+	"f1": ["Mar de Cenizas", "Cenizas"],
+	"c1": ["Cañón de los Ecos", "Cañón"],
+	"h1": ["Caravasar de las Tres Lunas", "Caravasar"],
+	"l1": ["Necrópolis del Sol Partido", "Necrópolis"],
+	"r1": ["Acueducto Sepultado", "Acueducto"],
+	"m1": ["Galerías de Sal Roja", "Sal Roja"],
+	"s1": ["Biblioteca de Vidrio", "Biblioteca"],
+	"f2": ["Paso de los Vientos", "Paso"],
+	"c2": ["Glaciar de los Susurros", "Glaciar"],
+	"h2": ["Fortaleza del Viento Norte", "Fortaleza"],
+	"l2": ["Corona de Cristal", "Corona"],
+	"r2": ["Viaducto de Escarcha", "Viaducto"],
+	"m2": ["Forja de la Montaña Hueca", "Forja"],
+	"s2": ["Observatorio del Invierno", "Observatorio"],
+	"f3": ["Distrito de las Cenizas", "Distrito"],
+	"c3": ["Cisternas de los Exiliados", "Cisternas"],
+	"h3": ["Mercado de las Máscaras", "Mercado"],
+	"l3": ["Palacio del Trono Vacío", "Palacio"],
+	"r3": ["Archivo de los Sellos", "Archivo"],
+	"m3": ["Fundición del Bastión", "Fundición"],
+	"s3": ["Cripta de la Catedral", "Catedral"],
+	"f4": ["Umbral de los Fragmentos", "Umbral"],
+	"c4": ["Laberinto de la Penumbra", "Laberinto"],
+	"h4": ["Santuario del Pacto Roto", "Pacto Roto"],
+	"l4": ["Trono de la Ruptura", "Trono"],
+	"r4": ["Archipiélago de Obsidiana", "Obsidiana"],
+	"m4": ["Venas del Vacío", "Venas"],
+	"s4": ["Memoria de los Titanes", "Titanes"]
+}
+
+static func display_name(id: String, abbreviated: bool = false) -> String:
+	if DISPLAY_NAMES.has(id): return DISPLAY_NAMES[id][1 if abbreviated else 0]
+	return str(get_zone(id).get("name",id))
+
 static func get_zone(id: String) -> Dictionary:
 	if not _valid_id(id):
 		return {}

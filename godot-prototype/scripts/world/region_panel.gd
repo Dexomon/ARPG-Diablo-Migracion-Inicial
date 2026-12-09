@@ -47,7 +47,7 @@ func toggle() -> void:
 		panel.hide()
 		return
 	_selected = -1
-	_heading.text = "Ubicación: "+(World.get_zone(_zone).name if _location_override.is_empty() else _location_override)
+	_heading.text = "Ubicación: "+(World.display_name(_zone) if _location_override.is_empty() else _location_override)
 	_atlas.configure(maxi(0,World.get_zone(_zone).actIndex),_zone,_discovered)
 	_nodes.text = "Puertas verdes disponibles; rojas por nivel. Descubrimientos de esta expedición: %d." % _discovered.size()
 	_message.text = "Elegí un acto junto a la puerta del Refugio para entrar." if _can_enter else "Acercate a las puertas físicas para viajar. Este mapa no teletransporta."
@@ -64,7 +64,7 @@ func _choose(act: int) -> void:
 	var lines: Array[String] = []
 	for zone in World.list_zones():
 		if zone.actIndex == act:
-			lines.append(("● " if zone.id in _discovered else "○ ")+zone.name)
+			lines.append(("● " if zone.id in _discovered else "○ ")+World.display_name(zone.id))
 	_nodes.text = "Oro: ubicación · verde: descubierto · gris: sin descubrir.\n"+"  •  ".join(lines)
 	if not Bridge.eligible(id,_level):
 		_selected = -1

@@ -172,7 +172,7 @@ func _build_guidance(zone: String, obj: Dictionary) -> String:
 		if destination == "town": return "Explorá el Refugio."
 		if destination.begins_with("i"):
 			return "E en %s." % Catalog.World.get_zone(destination).name
-		return "E en Camino al mundo → %s." % Catalog.World.ACTS[obj.act]
+		return "E en Camino al mundo → %s." % Catalog.World.display_name("f"+str(obj.act))
 	if zone == destination:
 		match obj.kind:
 			"interact", "talk":
@@ -188,5 +188,5 @@ func _build_guidance(zone: String, obj: Dictionary) -> String:
 	# Route through the actual graph. This is a suggestion, not a travel permit.
 	var next := _next_gate(zone,destination)
 	if not next.is_empty():
-		return "Tab: buscá la puerta a %s." % Catalog.World.get_zone(next).name
+		return "Tab: buscá la puerta a %s." % Catalog.World.display_name(next)
 	return "J: consultá el objetivo actual."
