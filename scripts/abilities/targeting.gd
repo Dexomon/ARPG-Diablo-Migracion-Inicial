@@ -1,7 +1,7 @@
 extends RefCounted
 const Combat = preload("res://scripts/combat.gd")
 
-static func resolve(actor: Node3D, forward: Vector3, candidates: Array, skill: Dictionary, resolver: Callable = Callable()) -> int:
+static func resolve(actor: Node3D, forward: Vector3, candidates: Array, skill: Dictionary, resolver: Callable = Callable(), preferred_id: int = 0) -> int:
 	var count := 0
 	var closest: Node3D = null
 	var closest_distance := INF
@@ -20,7 +20,7 @@ static func resolve(actor: Node3D, forward: Vector3, candidates: Array, skill: D
 		if inside and Combat.clear_path(actor, target):
 			if skill.shape == "single":
 				var distance := offset.length_squared()
-				if closest == null or distance < closest_distance or (distance == closest_distance and id < closest_id):
+				if closest == null or (id == preferred_id and closest_id != preferred_id) or (closest_id != preferred_id and (distance < closest_distance or (distance == closest_distance and id < closest_id))):
 					closest = target
 					closest_distance = distance
 					closest_id = id

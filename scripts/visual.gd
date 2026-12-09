@@ -5,6 +5,35 @@ var model: Node3D
 var fallback: MeshInstance3D
 var current_clip: String = ""
 var visual_forward_offset: float = 0.0
+var _selected := false
+var _original_overlays: Dictionary = {}
+static var _selection_material: ShaderMaterial
+
+static func _outline_material() -> ShaderMaterial:
+	if _selection_material == null:
+		var shader := Shader.new()
+		shader.code = "shader_type spatial; render_mode unshaded, cull_front, depth_draw_never; void vertex() { VERTEX += NORMAL * 0.035; } void fragment() { ALBEDO = vec3(1.0, 0.19, 0.12); EMISSION = vec3(0.8, 0.07, 0.025); }"
+		_selection_material = ShaderMaterial.new()
+		_selection_material.shader = shader
+	return _selection_material
+
+func _collect_outline(node: Node) -> void:
+	if node is MeshInstance3D and node.visible:
+		_original_overlays[node] = node.material_overlay
+		node.material_overlay = _outline_material()
+	for child in node.get_children():
+		_collect_outline(child)
+
+# Presentation only; never affects collisions, health, combat or loot.
+func set_selected(value: bool) -> void:
+	if _selected == value: return
+	_selected = value
+	if value:
+		_collect_outline(self)
+	else:
+		for mesh in _original_overlays:
+			if is_instance_valid(mesh): mesh.material_overlay = _original_overlays[mesh]
+		_original_overlays.clear()
 
 func setup(asset: String, color: Color, radius: float, height: float, source_front_x: bool = false) -> void:
 	# This node's origin is the feet; gameplay body uses the same origin.

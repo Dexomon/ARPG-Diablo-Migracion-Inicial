@@ -4,7 +4,7 @@ signal waypoint_selected(id: String)
 const POINTS := {"town":Vector2(.5,.13),"f":Vector2(.5,.41),"c":Vector2(.15,.41),
 	"h":Vector2(.85,.41),"m":Vector2(.13,.80),"r":Vector2(.38,.80),
 	"l":Vector2(.62,.80),"s":Vector2(.87,.80)}
-const LABELS := {"town":"Refugio","f":"Campos","c":"Cueva","h":"Casa","m":"Mina","r":"Ruinas","l":"Guarida","s":"Sótano"}
+const World := preload("res://scripts/world_core/world_catalog.gd")
 const EDGES := [["town","f"],["f","c"],["f","h"],["f","r"],["f","l"],["c","m"],["h","s"]]
 var _buttons:Dictionary={}
 var _act:=0
@@ -43,16 +43,17 @@ func render(act:int, rows:Dictionary, selection:String)->void:
 	for k in _buttons:
 		var b:Button=_buttons[k];var id:=_id(k)
 		var r:Dictionary=rows.get(id,{})
-		var label:String=LABELS[k]
+		var label:String=World.display_name(id.trim_prefix("waypoint/"),true)
 		var state:="Sin datos"
 		if not r.is_empty():
-			if r.allowed: state="Disponible"
+			if not r.waypoint.destinationSupported: state="Sin tránsito"
+			elif r.allowed: state="Disponible"
 			elif r.unlocked: state="Activado"
 			elif r.discovered: state="Inactivo"
 			else: state="Sin descubrir"
 		b.text=label+"\n"+state
 		b.disabled=r.is_empty()
-		b.tooltip_text=("%s — %s"%[r.waypoint.zoneName,r.reason if not r.allowed else "Disponible"]) if not r.is_empty() else state
+		b.tooltip_text=("%s — %s"%[World.display_name(r.waypoint.zoneId),r.reason if not r.allowed else "Disponible"]) if not r.is_empty() else state
 		b.set_pressed_no_signal(id==selection)
 		b.modulate=Color("#a9e3d8") if r.get("allowed",false) else Color("#b1b9c5")
 		if id==selection: b.modulate=Color("#f3d59c")

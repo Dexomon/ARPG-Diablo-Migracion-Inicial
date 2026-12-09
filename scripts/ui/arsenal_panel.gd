@@ -21,7 +21,7 @@ func _ready()->void:
 	var header=HBoxContainer.new()
 	frame.add_child(header)
 	Style.button(header,"Cerrar · Esc",panel.hide)
-	Style.button(header,"Inventario anterior",func():if open_legacy.is_valid():open_legacy.call())
+	Style.button(header,"Volver al inventario",func():if open_legacy.is_valid():open_legacy.call())
 	view=View.instantiate()
 	frame.add_child(view)
 	view.size_flags_vertical=Control.SIZE_EXPAND_FILL

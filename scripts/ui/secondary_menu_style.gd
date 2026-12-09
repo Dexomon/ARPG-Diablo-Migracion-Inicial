@@ -149,12 +149,15 @@ static func focus_when_open(p: PanelContainer, target: Control) -> void:
 	p.visibility_changed.connect(func():
 		if p.visible:
 			(func():
-				if not p.is_visible_in_tree(): return
-				if target.is_visible_in_tree() and not (target is BaseButton and target.disabled): target.grab_focus()
+				if not is_instance_valid(p) or not p.is_inside_tree() or not p.is_visible_in_tree(): return
+				if is_instance_valid(target) and target.is_visible_in_tree() and not (target is BaseButton and target.disabled): target.grab_focus()
 				else: p.grab_focus()).call_deferred()
 		else:
-			var focus := p.get_viewport().gui_get_focus_owner()
-			if focus != null and p.is_ancestor_of(focus): focus.release_focus())
+			if not is_instance_valid(p) or not p.is_inside_tree(): return
+			var viewport := p.get_viewport()
+			if viewport == null: return
+			var focus := viewport.gui_get_focus_owner()
+			if is_instance_valid(focus) and p.is_ancestor_of(focus): focus.release_focus())
 
 static func tab(tabs: TabContainer, caption: String) -> VBoxContainer:
 	tabs.use_hidden_tabs_for_min_size = false

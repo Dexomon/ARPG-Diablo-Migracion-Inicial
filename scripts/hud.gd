@@ -1,5 +1,7 @@
 extends CanvasLayer
 signal menu_requested
+signal return_requested
+var return_button:Button
 var menu_button:Button
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const Skills = preload("res://scripts/abilities/catalog.gd")
@@ -75,6 +77,13 @@ func _ready() -> void:
 	menu_button.custom_minimum_size.y=28
 	menu_button.pressed.connect(func(): menu_requested.emit())
 	identity.add_child(menu_button)
+	return_button=Button.new()
+	return_button.text="Refugio · H"
+	return_button.custom_minimum_size.y=28
+	return_button.tooltip_text="Regreso seguro: tres segundos sin moverte ni combatir"
+	return_button.pressed.connect(func():return_requested.emit())
+	identity.add_child(return_button)
+	return_button.hide()
 	var objective := _frame(_root,Control.PRESET_TOP_RIGHT,Vector4(-310,16,-16,98))
 	objective.add_child(Style.label("OBJETIVO",14,Style.BRONZE))
 	quest_label = Style.label("",15)
@@ -216,6 +225,10 @@ func _ready() -> void:
 	detail_stack.add_child(expedition_label)
 	_details.hide()
 
+func set_return_available(available:bool,time:float)->void:
+	return_button.visible=available
+	if available:return_button.text="Cancelar regreso · %.1fs"%time if time>0 else "Refugio · H"
+
 func toggle_details() -> void:
 	_details.visible = not _details.visible
 
@@ -339,9 +352,10 @@ func set_interaction(info: Dictionary) -> void:
 	_interaction_text.tooltip_text=_interaction_text.text
 	_interaction_text.add_theme_color_override("font_color",Style.TEXT if enabled else Color("#e39a90"))
 
-func set_quest(value: String) -> void:
-	quest_label.text = value
-	quest_label.tooltip_text=value
+func set_quest(value: String, guidance: String = "") -> void:
+	var caption := value if guidance.is_empty() else value + "\n" + guidance
+	if quest_label.text != caption: quest_label.text = caption
+	if quest_label.tooltip_text != caption: quest_label.tooltip_text = caption
 
 func set_expedition(value: String) -> void:
 	expedition_label.text = value

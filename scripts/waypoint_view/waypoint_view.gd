@@ -180,24 +180,28 @@ func select_waypoint(id:String)->void:
 func _render()->void:
 	var valid:=not _model.is_empty()
 	var waiting:bool=valid and _sent_revision==_model.revision
-	var current:Dictionary=World.get_zone(_model.get("currentZone",""))
-	_context.text=("Ubicación: "+str(current.get("name",_model.currentZone))+"   •   "+("Transportador en contacto" if _model.atWaypointId!="" else "Sin contacto")) if valid else "Sin datos de autoridad válidos."
+	var current_name:String=World.display_name(_model.get("currentZone",""))
+	_context.text=("Ubicación: "+current_name+"   •   "+("Transportador en contacto" if _model.atWaypointId!="" else "Sin contacto")) if valid else "Sin datos de autoridad válidos."
 	_act_choice.select(_act)
 	var unlocked:=0
+	var supported:=0
+	for meta in Catalog.list_waypoints():
+		if not meta.destinationSupported: continue
+		supported+=1
+		if _rows.get(meta.id,{}).get("unlocked",false): unlocked+=1
 	for id in _buttons:
 		var b:Button=_buttons[id];var r:Dictionary=_rows.get(id,{})
 		b.disabled=r.is_empty()
-		if r.is_empty():b.text=Catalog.get_waypoint(id).zoneName+"  |  Sin datos"
+		if r.is_empty():b.text=World.display_name(Catalog.get_waypoint(id).zoneId)+"  |  Sin datos"
 		else:
-			if r.unlocked:unlocked+=1
-			var state:="Disponible" if r.allowed else ("Activado" if r.unlocked else ("Inactivo" if r.discovered else "Bloqueado"))
-			b.text=r.waypoint.zoneName+"  |  "+state
+			var state:="Sin tránsito" if not r.waypoint.destinationSupported else ("Disponible" if r.allowed else ("Activado" if r.unlocked else ("Inactivo" if r.discovered else "Bloqueado")))
+			b.text=World.display_name(r.waypoint.zoneId)+"  |  "+state
 			b.tooltip_text=r.reason if not r.allowed else "Disponible para confirmar viaje"
 		b.set_pressed_no_signal(id==_selected)
-	_count.text="Transportadores   %d / 36 activados"%unlocked
+	_count.text="Piedras habilitadas: %d / %d activadas"%[unlocked,supported]
 	_graph.render(_act,_rows,_selected)
 	var row:Dictionary=_rows.get(_selected,{})
-	_detail.text="Elegí un destino." if row.is_empty() else row.waypoint.zoneName+" — "+("Disponible para viajar." if row.allowed else row.reason)
+	_detail.text="Elegí un destino." if row.is_empty() else World.display_name(row.waypoint.zoneId)+" — "+("Disponible para viajar." if row.allowed else row.reason)
 	_travel.disabled=not valid or waiting or not row.get("allowed",false) or _pending=="return"
 	_return.disabled=not valid or waiting or not _model.get("returnAllowed",false) or _pending=="travel"
 	_cancel.disabled=_pending==""
