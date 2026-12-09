@@ -352,9 +352,10 @@ func set_interaction(info: Dictionary) -> void:
 	_interaction_text.tooltip_text=_interaction_text.text
 	_interaction_text.add_theme_color_override("font_color",Style.TEXT if enabled else Color("#e39a90"))
 
-func set_quest(value: String) -> void:
-	quest_label.text = value
-	quest_label.tooltip_text=value
+func set_quest(value: String, guidance: String = "") -> void:
+	var caption := value if guidance.is_empty() else value + "\n" + guidance
+	if quest_label.text != caption: quest_label.text = caption
+	if quest_label.tooltip_text != caption: quest_label.tooltip_text = caption
 
 func set_expedition(value: String) -> void:
 	expedition_label.text = value

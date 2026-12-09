@@ -76,6 +76,10 @@ func _ready() -> void:
 		var values:Dictionary={"volume":int(slider.value),"fullscreen":fullscreen.button_pressed}
 		Settings.apply(values)
 		_message.text="Opciones guardadas." if Settings.write(values) else "Opciones aplicadas; no pudieron guardarse.")
+	var help := Style.section(body,"GUÍA RÁPIDA")
+	Style.label(help,"WASD · mover | Shift · correr | Espacio · esquivar | F/clic · atacar | 1–6 · habilidades | Q · poción",Style.MUTED,14)
+	Style.label(help,"E · hablar, recoger y entrar | I · equipo y gemas | K · cambiar habilidades en el Refugio | J · objetivo actual | Tab · mapa local | G · tránsito | H · regreso desde campos",Style.MUTED,14)
+	Style.label(help,"En el Refugio, el círculo dorado del minimapa indica el siguiente edificio de campaña. Las piedras se activan acercándote y pulsando E; consultá Tab para seguir su ruta.",Style.MUTED,14)
 	panel.hide()
 	Style.focus_when_open(panel,_resume)
 

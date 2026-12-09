@@ -8,6 +8,12 @@ const Progress = preload("res://scripts/campaign_core/campaign_progress.gd")
 var _state: Dictionary = {}
 var _ledger: Dictionary = {}
 var tracked := ""
+# Immutable catalog per session; public current() returns a defensive copy.
+var _objectives: Array[Dictionary] = Catalog.all_objectives()
+var _hint_key := ""
+var _hint_text := ""
+var _guidance_key := ""
+var _guidance_text := ""
 const Elite = preload("res://scripts/integration/campaign/elite_session.gd")
 var elites = Elite.new()
 
@@ -67,16 +73,15 @@ func export_checkpoint() -> Dictionary:
 
 func current() -> Dictionary:
 	if _state.is_empty(): return {}
-	var rows := Catalog.all_objectives()
-	if _state.completed.size() >= rows.size(): return {}
-	return rows[_state.completed.size()]
+	if _state.completed.size() >= _objectives.size(): return {}
+	return _objectives[_state.completed.size()].duplicate(true)
 
 func snapshot(dialogue: Dictionary = {}, services: Array = []) -> Dictionary:
 	if _state.is_empty(): return {}
 	var obj := current()
 	var active: String = obj.get("id","")
 	var rows: Array = []
-	for row in Catalog.all_objectives():
+	for row in _objectives:
 		var status := "completed" if _state.completed.has(row.id) else ("active" if row.id == active else "locked")
 		rows.append({"id":row.id,"status":status,"progress":_state.progress.get(row.id,0),"revision":_state.revision})
 	return {"chapterId":obj.get("act",4),"quests":rows,"dialogue":dialogue.duplicate(true),"services":services.duplicate(true)}
@@ -103,6 +108,85 @@ func track(id: String, revision: int) -> bool:
 func hint() -> String:
 	var obj := current()
 	if obj.is_empty(): return "Campaña técnica completada"
+	var key := "%s/%s/%d" % [obj.id,tracked,_state.revision]
+	if key == _hint_key: return _hint_text
+	_hint_key = key
 	if obj.id == "camp-0-elites" and not Regions.list_regions().any(func(r): return r.actIndex == 0 and r.enemyArchetypes.has("élite")):
-		return "Élites del Acto I: explorá otra región del bosque; buscá los vigías de campaña · J diario"
-	return "%s%s (%d/%d) · J diario" % ["Siguiendo: " if tracked == obj.id else "",obj.title,_state.progress.get(obj.id,0),obj.count]
+		_hint_text = "Buscá los vigías de campaña (%d/%d) · J diario" % [_state.progress.get(obj.id,0),obj.count]
+	else:
+		_hint_text = "%s%s (%d/%d) · J diario" % ["Siguiendo: " if tracked == obj.id else "",obj.title,_state.progress.get(obj.id,0),obj.count]
+	return _hint_text
+
+# Read-only guidance: no visits, rewards, unlocks or travel actions.
+# The pilot catalog is the source of truth, including NPC locations.
+func destination_zone() -> String:
+	var obj := current()
+	if obj.is_empty(): return ""
+	var target: String = obj.targetId
+	match obj.kind:
+		"discover":
+			return target
+		"interact", "talk":
+			return str(Catalog.npc(target).get("zoneId",""))
+		"defeat":
+			if target == "élite": return "f" + str(obj.act)
+			if target in Catalog.BOSSES: return "l" + str(obj.act)
+			if not Catalog.World.get_zone(target).is_empty(): return target
+	return ""
+
+func refuge_marker() -> String:
+	var destination := destination_zone()
+	if destination.begins_with("i"): return destination
+	if destination.is_empty() or destination == "town": return ""
+	return "world"
+
+func guidance(zone: String) -> String:
+	var obj := current()
+	if obj.is_empty(): return ""
+	var key := "%s/%s" % [obj.id,zone]
+	if key != _guidance_key:
+		_guidance_key = key
+		_guidance_text = _build_guidance(zone,obj)
+	return _guidance_text
+
+func _next_gate(origin: String, destination: String) -> String:
+	if origin == destination or Catalog.World.get_zone(origin).is_empty() or Catalog.World.get_zone(destination).is_empty(): return ""
+	var queue: Array[String] = [origin]
+	var first := {}
+	first[origin] = ""
+	var head := 0
+	while head < queue.size():
+		var at := queue[head]
+		head += 1
+		for neighbor in Catalog.World.list_neighbors(at):
+			if first.has(neighbor): continue
+			first[neighbor] = neighbor if at == origin else first[at]
+			if neighbor == destination: return first[neighbor]
+			queue.append(neighbor)
+	return ""
+
+func _build_guidance(zone: String, obj: Dictionary) -> String:
+	var destination := destination_zone()
+	if destination.is_empty(): return ""
+	if zone == "town":
+		if destination == "town": return "Explorá el Refugio."
+		if destination.begins_with("i"):
+			return "E en %s." % Catalog.World.get_zone(destination).name
+		return "E en Camino al mundo → %s." % Catalog.World.ACTS[obj.act]
+	if zone == destination:
+		match obj.kind:
+			"interact", "talk":
+				return "E junto a %s." % Catalog.npc(obj.targetId).name
+			"defeat":
+				return ("Buscá vigías de campaña; si faltan, explorá otra región." if obj.act == 0 else "Buscá enemigos de élite en este acto.") if obj.targetId == "élite" else "Seguí el objetivo; E recoge el botín."
+		return "J abre el diario."
+	# Act I elites can be present in other regions of the same act.
+	if obj.targetId == "élite" and Catalog.World.get_zone(zone).get("actIndex",-1) == obj.act:
+		return "Buscá vigías de campaña; si faltan, explorá otra región." if obj.act == 0 else "Buscá enemigos de élite en este acto."
+	if zone.begins_with("i"):
+		return "E en la salida hacia el Refugio."
+	# Route through the actual graph. This is a suggestion, not a travel permit.
+	var next := _next_gate(zone,destination)
+	if not next.is_empty():
+		return "Tab: buscá la puerta a %s." % Catalog.World.get_zone(next).name
+	return "J: consultá el objetivo actual."
