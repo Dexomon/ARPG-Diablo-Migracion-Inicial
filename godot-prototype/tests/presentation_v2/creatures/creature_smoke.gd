@@ -20,7 +20,7 @@ func _count(node: Node) -> int:
 	return total
 
 func _run() -> void:
-	var api = Presentation.new()
+	var api := Presentation.new()
 	var rows := Catalog.list_creatures()
 	verify(rows.size() == 79, "catalog")
 	var families := {}
@@ -64,7 +64,8 @@ func _run() -> void:
 	if fallback != null:
 		fallback.free()
 	var high_only := func(path: String) -> bool: return not path.ends_with("-lod1.gltf")
-	verify(api.resolve("forest-wolf", 1, high_only).get("actualLod", -1) == 0, "LOD alternate")
+	var alternate := api.resolve("forest-wolf", 1, high_only)
+	verify(alternate.get("actualLod", -1) == 0 and alternate.get("requestedLod", -1) == 1, "LOD alternate")
 	var roster: Array[String] = ["forest-wolf", "forest-wolfdark", "forest-archer", "forest-treant",
 		"forest-cultist", "ash-scorp", "ash-bat", "ash-ogre", "frost-frostwolf", "frost-wraith",
 		"citadel-knight", "abyss-lavaImp", "forest-slime", "ash-archerS", "ash-mage"]
@@ -79,7 +80,7 @@ func _run() -> void:
 			verify(visual != null and not visual.get_meta("fallback", true), "horde import")
 			if visual != null:
 				group.add_child(visual)
-				visual.position = Vector3(float(i % 16) * 3.0, 0.0, float(i / 16) * 3.0)
+				visual.position = Vector3(float(i % 16) * 3.0, 0.0, floorf(float(i) / 16.0) * 3.0)
 				verify(Presentation.play_preview(visual, "walk"), "horde clip")
 		await process_frame
 		var elapsed := float(Time.get_ticks_usec() - start) / 1000.0

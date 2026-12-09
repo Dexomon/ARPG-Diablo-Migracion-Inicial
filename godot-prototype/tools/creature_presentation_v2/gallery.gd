@@ -3,7 +3,7 @@ extends SceneTree
 const Presentation = preload("res://scripts/presentation_v2/creatures/creature_presentation.gd")
 var gallery := Node3D.new()
 var actors: Array[Node3D] = []
-var elapsed := 0.0
+var start_ms := 0
 var phase := -1
 
 func _initialize() -> void:
@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func _build() -> void:
 	root.add_child(gallery)
-	var api = Presentation.new()
+	var api := Presentation.new()
 	var ids := ["forest-wolf", "forest-wolfdark", "forest-archer", "forest-treant",
 		"forest-cultist", "ash-scorp", "ash-bat", "ash-ogre", "frost-frostwolf",
 		"frost-wraith", "citadel-knight", "abyss-lavaImp", "forest-slime", "ash-archerS", "ash-mage"]
@@ -52,16 +52,17 @@ func _build() -> void:
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.position = Vector3(0, 0.04, 1.6)
 		actor.add_child(label)
+	start_ms = Time.get_ticks_msec()
+	process_frame.connect(_tick)
 	if DisplayServer.get_name() == "headless":
 		await process_frame
-		print("CREATURE_GALLERY ", actors.size(), " previews")
-		quit(0 if actors.size() == ids.size() else 1)
+		var missing := actors.filter(func(actor: Node3D) -> bool: return actor.get_meta("fallback", true)).size()
+		print("CREATURE_GALLERY ", actors.size(), " previews; fallback=", missing)
+		quit(0 if actors.size() == ids.size() and missing == 0 else 1)
 
-func _process(delta: float) -> bool:
-	elapsed += delta
-	var next := int(elapsed / 2.4) % 3
+func _tick() -> void:
+	var next := int(float(Time.get_ticks_msec() - start_ms) / 2400.0) % 3
 	if next != phase:
 		phase = next
 		for actor in actors:
 			Presentation.play_preview(actor, ["idle", "walk", "attack"][phase])
-	return false

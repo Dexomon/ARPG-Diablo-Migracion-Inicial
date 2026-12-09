@@ -43,6 +43,7 @@ func resolve(creature_id: String, lod: int = 0, available: Callable = Callable()
 		return requested
 	var full := lookup(creature_id, 0)
 	if full.resourcePath != requested.resourcePath and bool(probe.call(full.resourcePath)):
+		full.requestedLod = lod
 		return full
 	# Preserve the original alternate imported frost model when the special guardian is unavailable.
 	if requested.modelKey == "frost_guardian":
