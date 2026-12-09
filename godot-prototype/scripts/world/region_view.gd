@@ -83,6 +83,11 @@ func _ready() -> void:
 	art.name = "DetailedBiome"
 	add_child(art)
 	var preserved := site_placements.duplicate(true)
+	# Reserve projected roaming pack cells before scenery/landmarks.
+	for member in Population.compose(_layout):
+		if member.id != member.baseId:
+			var cell := {"x":member.x,"y":member.y}
+			if cell not in preserved: preserved.append(cell)
 	if not waypoint_placement.is_empty():
 		# Also reserve adjacent tiles so no small scenery obscures the stone.
 		var p:=Vector2i(waypoint_placement.cell.x,waypoint_placement.cell.y)

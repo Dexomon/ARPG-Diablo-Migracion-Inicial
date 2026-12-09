@@ -24,7 +24,6 @@ var compare_provider: Callable
 var identity_provider: Callable
 var _item_art:TextureRect
 var inspect_selected: Callable
-var _inspect_button: Button
 var _comparison: VBoxContainer
 var _compare_hint: Label
 var panel: PanelContainer
@@ -195,13 +194,6 @@ func _ready() -> void:
 	_equip_button.custom_minimum_size.y = 40
 	_equip_button.pressed.connect(_equip)
 	detail.add_child(_equip_button)
-	_inspect_button = Button.new()
-	_inspect_button.text = "Comparación detallada"
-	_inspect_button.custom_minimum_size.y = 36
-	_inspect_button.visible = inspect_selected.is_valid()
-	_inspect_button.pressed.connect(func():
-		if _selected_kind == "bag" and inspect_selected.is_valid(): inspect_selected.call(_selected_key))
-	detail.add_child(_inspect_button)
 	_remove_button = Button.new()
 	_remove_button.text = "Desequipar"
 	_remove_button.custom_minimum_size.y = 40
@@ -418,8 +410,6 @@ func _show_detail() -> void:
 	_equip_button.visible = _selected_kind != "gear"
 	_remove_button.disabled = item.is_empty() or _selected_kind != "gear"
 	_remove_button.visible = _selected_kind == "gear"
-	_inspect_button.disabled = item.is_empty() or _selected_kind != "bag"
-	_inspect_button.visible = inspect_selected.is_valid() and _selected_kind == "bag"
 	_show_comparison(item)
 	var identity:=_identity(item)
 	_item_name.text = "Elegí una pieza" if item.is_empty() else _symbols.item_title(item,identity,_name(item))
