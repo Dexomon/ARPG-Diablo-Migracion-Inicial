@@ -1,6 +1,6 @@
 {
   "schema": "edran-assembly-1",
-  "gameplayCommit": "44ecce8f14548e041a719c382c7416c6fc0ddcf9",
+  "gameplayCommit": "0dca3c3520a514bdf99a8289300c3f0ba0ff305c",
   "coreCommit": "fe413008f29d69f64fd4de74dca5d09ed27146ec",
   "lootCoreCommit": "cd0330d55d4757230e53c990bb5510072c55538e",
   "dungeonCoreCommit": "fea99bdcb1dbdbfa32238c4bd0fdd3d7d01f231a",
@@ -537,6 +537,7 @@
     "docs/GODOT-046A.md": "c6f407308bd4ad5eec344514f9e2aab7da2a591091632654865d39465c185101",
     "docs/GODOT-046B.md": "27624d0c76b4d99d59490e7c34411993b1293a90711aa30d4c495d484607b4f8",
     "docs/GODOT-046C.md": "894377af64f25eef4178f08fddab9c61a613c594f9f3a4eb322db33caa204d98",
+    "docs/GODOT-047A.md": "9e835e8c51ea424608ddf57703c508a82e60c479fa1a64b03fd63c69a0b7c4b8",
     "docs/GODOT-047B.md": "bf538c6c5db1c3674b03d4e8adb4bca79ab504e0934b9fc085b2bf481daa0bb4",
     "docs/LEGACY_MIGRATION_MATRIX.md": "b1400075cbe1a77b98f808509ac5124ee9f24734fc4af9989eea38fd15cafced",
     "docs/codex/GODOT-002B-CORE.md": "12ebdfc364df6e5c6b9dc63587ca05ddb3cf1456061fff1216656a4403b8fb4e",
@@ -815,7 +816,7 @@
     "scripts/integration/loot_bridge.gd.uid": "b072b11860f01f48e9fef1017847fb7eadfe74d9c94dcd343867027048a3e7a8",
     "scripts/integration/passive_authority.gd": "216be3a7afbd115ec9b198dcc5218e226d1c3e15f74ae69e8ea52786bb16ca6e",
     "scripts/integration/passive_authority.gd.uid": "c10cd1457ad7fd095e68eb9d5ad5515ae260851209c7fd023fe74e6254d8c977",
-    "scripts/integration/region_population.gd": "5127a0f136185b336f763bddf3e2551dec8058b9bd8e58798fee692d87260daa",
+    "scripts/integration/region_population.gd": "db796e1ff1440a7182666dea65a97ed2dc6ce6c01513fceea0ec37d75acf1578",
     "scripts/integration/region_population.gd.uid": "a44894813c6c58d9ead13a6a94d17b8e780449dbd2fc64b9a643f7120ad4d8bf",
     "scripts/integration/region_scene_bridge.gd": "0a26912f96e7e2d9a9eea124f4a3676f2a14b1987c669e812787d19203c44d4b",
     "scripts/integration/region_scene_bridge.gd.uid": "44ed273d8c4a6fe5411617333223b1590222abf76660e6b6af14613ffd2412c3",
@@ -859,7 +860,7 @@
     "scripts/items/chest.gd.uid": "2fd43e0ef0d40608615c9377bdf79b5589e03c553f0892ff9e170a2f51318c75",
     "scripts/items/inventory.gd": "925e2c57f7290df6123c751758fbaf467a6a611ede9beb68d43a59765920452d",
     "scripts/items/inventory.gd.uid": "3c98b37672b89e15912bb45c6506a9b8f250e268895b0fc089c92a7695f56e5f",
-    "scripts/items/inventory_panel.gd": "8244a097f73459510854d3db5da6433a1a244e1aa621b520a627001c9f0c7057",
+    "scripts/items/inventory_panel.gd": "6dc65f38f2e6286b2bd53ae473cc5f6d035d6681a3b0db7e54c6969755150562",
     "scripts/items/inventory_panel.gd.uid": "b8c8488df3b3abe82ffa10f8263ab74b99cdee73c1186b83d590728b594e3881",
     "scripts/items/item.gd": "f47cb4e4cbd2a6fff460b7e85536d8cac1f9ce0dea8269860b6b90992d2868c5",
     "scripts/items/item.gd.uid": "542aa7e6b80664c182d5dfef474745cd56f302b16cf365cfe9a1e0c7f564f9d4",
@@ -1053,7 +1054,7 @@
     "scripts/world/region_minimap.gd.uid": "7e87532136c8dba0e5eff7083624f6743caae73153207bb5b4ff788d0e55e0bf",
     "scripts/world/region_panel.gd": "e3c21313732b32499306fb45ab191cc7196889b76e93ae0edc17a1dca92add94",
     "scripts/world/region_panel.gd.uid": "229eaf8f1d64d28a428be12b523fffe66c2ef4b6f8b885cadba842be2c89a3de",
-    "scripts/world/region_view.gd": "cdf09046aaaa06fbd38b4db0f79a7df34fccda598971b74904b7c8712179294b",
+    "scripts/world/region_view.gd": "d6690261b42d7ee0dd87f36d7f5dae6534771c791c7e5d388aa6a2df7be3d37d",
     "scripts/world/region_view.gd.uid": "2d8368a34f7d516caf81d6636efe4af15bad6641a411d05a90162d36348d95da",
     "scripts/world_core/world_catalog.gd": "6488eb1e1486cee8d0152daaa6825a30ae405e2d23b5bde147d3c07d7ccbc1f2",
     "scripts/world_core/world_catalog.gd.uid": "e8437778ad43718ac4ae32cb61295bd475389c13291209751f4bf1ccc37cd49e",
@@ -1293,6 +1294,7 @@
     "tests/region_core/region_smoke.gd.uid": "af11dee9e1b31e7baa44576898b24f28e6dcff4d72a0a049fc2f8f42f42b3bae",
     "tests/region_gameplay_smoke.gd": "9b21d38ac433df7f9b373434d969e6a3153793a5139da1c0c77b2e27208e8b36",
     "tests/region_gameplay_smoke.gd.uid": "582769b7698edec0ac3bd9257bb12c680ed3808c24244ae1318a211e1eb5e39e",
+    "tests/region_population_density_smoke.gd": "1188ed9c7711fa7ee7ff33414438880caa09bfa084fa1a573406383316b653c4",
     "tests/region_trace_core/smoke.gd": "e064839521b8e21229e225a55b743ab7bf053e66854e73cf547a5ee6f0806823",
     "tests/region_trace_core/smoke.gd.uid": "d6b32177b060ae08d3c3cafd384968cd11eeafe14a9df5a9802cf8de9faed9d2",
     "tests/region_world_tour_smoke.gd": "f00549ecd3e4d43dafca8c1d8dad93fe45260913d2eafaf067e219db07e45028",
@@ -1460,7 +1462,7 @@
     "tools/world_texture_presentation/verify_textures.py": "2a7c9bbdb890c0cf2c9f82bbd8b2c33d607d08b6eb8898b47072a2eb31441dbc"
   },
   "distribution": "play/godot",
-  "gameplayRelease": "GODOT-046A",
+  "gameplayRelease": "GODOT-047A",
   "skillBaseSupported": 140,
   "skillRuneSupported": 700,
   "skillCorePlayable": "all_catalog_pilot",
@@ -1538,5 +1540,7 @@
   "waypointNavigation": "visible_marker_bfs_route_and_distance",
   "combatPreferencesPersistent": true,
   "releaseValidation": "playtest_pending_engine_qa_user_authorized",
-  "lastEngineValidatedDistribution": "2e27bad0219051418bc28de2d9007d2e371d87dc"
+  "lastEngineValidatedDistribution": "2e27bad0219051418bc28de2d9007d2e371d87dc",
+  "lastUserPlaytestedDistribution": "53f01984ef089d1bdf7e5ab6407dd221ab1abb14",
+  "regionPopulation": "distributed_roaming_packs_target_156_to_180_fields"
 }
