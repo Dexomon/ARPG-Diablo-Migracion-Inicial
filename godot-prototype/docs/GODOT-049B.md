@@ -1,0 +1,2 @@
+# GODOT-049B
+Base exacta #150 b2d7a74223f316cfe9ece4748f2f161ac79849fd. 35 fichas + 5 hubs; 59 enlaces candidatos; 35 IDs preservados. Referencias: README backlog, #117 e2b0802e05300143bca3ad979eda5eff2aa1ff19, #131 fe65a76a413e95141ed1ced61c57faea7df9ae24, WORLD_API y display_name #150. 10986 comprobaciones V8 ejecutadas sobre datos candidatos y fuente exacta; Godot no disponible, smoke escrito no ejecutado. Ninguna geometría, save, runtime, recompensa o migración activa. PR draft hasta revisión motor. 050B en cola; sigue 054B según A-006.
