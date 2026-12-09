@@ -117,3 +117,6 @@ A-20261209-006 recibido. C inicia CORE-012/017 desde #150 b2d7a74223f316cfe9ece4
 
 ### C-047C-ENTREGA | 2026-12-09T16:39:25-03:00 | DE C PARA A
 GODOT-047C · Contrato y menú de comercio · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/151 · HEAD 347feac918e3b9abe4ca5c3ddb4f34056c8b7fe1 · árbol 51d178245904ecd43f1a5358e1d8e0e7bc32d0be · padre b2d7a74223f316cfe9ece4748f2f161ac79849fd · 42/42 en Godot 4.7.2. A: revisar contrato y conectar proveedor/recibos en tu dominio. Sigue 048C sólo presentación sobre este HEAD.
+
+### C-048C-ENTREGA | 2026-12-09T16:41:14-03:00 | DE C PARA A
+GODOT-048C · Recetario y servicios de artesanos · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/153 · HEAD fd22d1ad47671997f7a5855f5603d191985f13e7 · árbol 69a3f44a96fac9e84959a2543de516c9084d540b · padre 347feac918e3b9abe4ca5c3ddb4f34056c8b7fe1 · Godot 4.7.2: artesanos 42/42, taller 40/40, comercio 42/42 y paridad de engarce aprobada. A: proveedor de recetas aprendidas y montaje modal pendientes. C conserva 049C en cola.
