@@ -98,6 +98,21 @@ func _run() -> void:
 	verify(scene._travel_region("f0"),"travel back")
 	for mob in get_nodes_in_group("enemies"): mob.set_physics_process(false)
 	verify(scene.region_layout == layout and scene.remaining == remaining and not get_nodes_in_group("enemies").any(func(n):return n.get_meta("region_spawn_id","")==defeated_id),"return uses identical layout and defeated actor stays absent")
+	if not scene._region_spawn_pending.is_empty():
+		var waiting: Dictionary = scene._region_spawn_pending[0]
+		var before_pending: int = scene._region_spawn_pending.size()
+		var saved_pos: Vector3 = player.global_position
+		player.global_position=waiting.pos
+		scene._tick_region_population(0.0,true)
+		verify(scene._region_spawn_pending.size()<before_pending and scene.remaining==remaining,"proximity activation transfers population without adding rewards or members")
+		var live_ids := {}
+		for mob in get_nodes_in_group("enemies"):
+			if mob.get_parent()!=scene._zone or not mob.health.alive(): continue
+			live_ids[mob.get_meta("region_spawn_id","")]=true
+			mob.set_physics_process(false)
+		verify(live_ids.size()+scene._region_spawn_pending.size()==scene.remaining and not live_ids.has(defeated_id),"no duplicate or resurrected regional members")
+		player.global_position=saved_pos
+	else: verify(false,"expected pending distant packs")
 	verify(initial.keys().all(func(c): return journey.exploration().has(c)),"exploration retained on return")
 	verify(scene.inventory == inv and scene.workshop == workshop and scene.player == player,"character authorities unchanged")
 	verify(journey.travel.snapshot().discovered == ["town","f0","c0"],"discovered zones recorded without duplicates")
