@@ -1,3 +1,6 @@
+# PREVIEW GODOT-045A — NO VALIDADA EN GODOT
+Esta rama experimental conserva 044A y añade contorno al enemigo señalado, HUD de objetivo y catálogo de herrería con cotización y confirmación. El mercader sólo permite consulta de mochila y saldo; compra/venta/recompra todavía no disponibles. No reemplaza play/godot. Probar sólo en copia separada con respaldo de user:// y personaje descartable. Ver docs/GODOT-045A.md y PR #147.
+
 # PREVIEW GODOT-044A — NO VALIDADA EN GODOT
 Esta rama experimental se basa en la distribución 043A. Guía de objetivos, marcador del Refugio, cache de campaña y puntería manual hacia el cursor (F/clic y habilidades 1–6). No reemplaza play/godot. No se ejecutaron pruebas Godot en esta sesión. Preferir copia separada, respaldo de user:// y pruebas con personaje descartable; no abrir partidas importantes hasta validar. Ver docs/GODOT-044A.md y PR #146.
 
