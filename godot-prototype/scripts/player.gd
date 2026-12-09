@@ -26,6 +26,8 @@ var _attack_hit_at: float = 0.65
 var last_combat_event := ""
 var estimated_dps := 0.0
 var _attack_snapshot: Dictionary = {}
+var _attack_heading := Vector3.FORWARD
+var _attack_target_id := 0
 
 func apply_calibrated_stats(refill: bool = false) -> bool:
 	if not calibrated or not stat_preview.get("effective") is Dictionary: return false
@@ -221,8 +223,70 @@ func _tick_sprint(held: bool, moving: bool, delta: float) -> bool:
 		stamina = minf(STAMINA_MAX,stamina+STAMINA_REGEN*delta)
 	return running
 
+# Screen ray projected to the combat plane; movement remains independent.
+static func aim_plane(ray_origin: Vector3, ray_direction: Vector3, height: float) -> Variant:
+	if not ray_origin.is_finite() or not ray_direction.is_finite() or not is_finite(height) or absf(ray_direction.y)<.00001:return null
+	var distance:float=(height-ray_origin.y)/ray_direction.y
+	if distance<0:return null
+	return ray_origin+ray_direction*distance
+
+static func aim_geometry(origin:Vector3,point:Vector3,fallback:Vector3,max_range:float)->Dictionary:
+	var offset:=point-origin
+	offset.y=0
+	var forward:=Vector3(fallback.x,0,fallback.z).normalized()
+	if forward.length_squared()<.00001:forward=Vector3.FORWARD
+	var distance:=offset.length()
+	if distance>.001:forward=offset/distance
+	return {"aim":forward,"target":origin+forward*minf(distance,maxf(0.0,max_range)),"targetId":0}
+
+func aim_at_screen(camera:Camera3D,screen:Vector2,max_range:float=10.0)->Dictionary:
+	if not is_instance_valid(camera) or not is_inside_tree() or not screen.is_finite():return {}
+	var ray_origin:=camera.project_ray_origin(screen)
+	var ray_direction:=camera.project_ray_normal(screen)
+	var point:Variant=aim_plane(ray_origin,ray_direction,global_position.y)
+	if point==null:return {}
+	var target_id:=0
+	var hit:=get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(ray_origin,ray_origin+ray_direction*2000.0,1|4))
+	if not hit.is_empty():
+		var actor:Variant=hit.get("collider")
+		if is_instance_valid(actor) and actor is Node3D and actor.is_in_group("enemies") and actor.health.alive():
+			point=actor.global_position
+			target_id=actor.get_instance_id()
+	var result:=aim_geometry(global_position,point,heading,max_range)
+	var start:=global_position
+	var finish:Vector3=result.target
+	start.y=.5
+	finish.y=.5
+	if start.distance_squared_to(finish)>.00001:
+		var obstruction:=get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start,finish,1))
+		if not obstruction.is_empty():
+			var distance:=maxf(0.0,start.distance_to(obstruction.position)-.15)
+			result.target=global_position+result.aim*distance
+			target_id=0
+	result.targetId=target_id
+	return result
+
+func cursor_aim(max_range:float=10.0)->Dictionary:
+	if DisplayServer.get_name()=="headless" or not is_inside_tree() or inventory_open:return {}
+	var viewport:=get_viewport()
+	if viewport==null:return {}
+	var mouse:=viewport.get_mouse_position()
+	if not viewport.get_visible_rect().has_point(mouse):return {}
+	return aim_at_screen(viewport.get_camera_3d(),mouse,max_range)
+
+func _try_manual_legacy(id:String)->bool:
+	if inventory_open:return false
+	var aimed:=cursor_aim()
+	if not aimed.is_empty():heading=aimed.aim
+	return try_skill(id)
+
 func _wants_basic_attack() -> bool:
+	_attack_target_id=0
 	if Input.is_action_pressed("attack") or (not block_menu_click and Input.is_action_pressed("attack_mouse")):
+		var aimed:=cursor_aim()
+		if not aimed.is_empty():
+			heading=aimed.aim
+			_attack_target_id=aimed.targetId
 		return true
 	if attack_mode != 2: return false
 	var closest: Node3D = null
@@ -237,6 +301,7 @@ func _wants_basic_attack() -> bool:
 	var offset := closest.global_position-global_position
 	offset.y=0
 	if offset.length_squared()>.001: heading=offset.normalized()
+	_attack_target_id=closest.get_instance_id()
 	return true
 
 func _physics_process(delta: float) -> void:
@@ -270,9 +335,9 @@ func _physics_process(delta: float) -> void:
 					break
 		if casted:
 			pass
-		elif skill_runtime == null and Input.is_action_just_pressed("skill_1") and try_skill(skill_ids[0]):
+		elif skill_runtime == null and Input.is_action_just_pressed("skill_1") and _try_manual_legacy(skill_ids[0]):
 			pass
-		elif skill_runtime == null and Input.is_action_just_pressed("skill_2") and try_skill(skill_ids[1]):
+		elif skill_runtime == null and Input.is_action_just_pressed("skill_2") and _try_manual_legacy(skill_ids[1]):
 			pass
 		elif not inventory_open and Input.is_action_just_pressed("dodge") and stamina >= 25:
 			stamina -= 25
@@ -280,6 +345,7 @@ func _physics_process(delta: float) -> void:
 			presentation_event.emit("dash", global_position, heading)
 			health.invulnerable = true
 		elif not inventory_open and cooldown <= 0 and _wants_basic_attack():
+			_attack_heading=heading
 			attack_timer = _attack_duration()
 			cooldown = attack_timer
 			_attack_hit_at = attack_timer * (0.65/1.2)
@@ -306,9 +372,9 @@ func _physics_process(delta: float) -> void:
 			did_hit = true
 			var resolver := _hit_calibrated.bind("",_attack_snapshot) if calibrated else Callable()
 			if _class_spec.shape == "single":
-				_report_strike(Targeting.resolve(self,heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":_class_spec.reach,"damage":28},resolver))
+				_report_strike(Targeting.resolve(self,_attack_heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":_class_spec.reach,"damage":28},resolver,_attack_target_id))
 			else:
-				_report_strike(Combat.hit_targets(self, heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
+				_report_strike(Combat.hit_targets(self, _attack_heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
 	elif skill_timer <= 0:
 		var running := _tick_sprint(Input.is_action_pressed("run"),direction.length_squared()>0.001,delta)
 		desired = direction * (7.0 if running else 4.0)*(skill_runtime.movement_multiplier() if skill_runtime!=null else 1.0)
@@ -339,6 +405,8 @@ func reset_expedition(destination: Vector3) -> void:
 	skill_timer = 0
 	did_hit = true
 	_attack_snapshot.clear()
+	_attack_target_id=0
+	_attack_heading=heading
 	last_combat_event = ""
 	effects.clear()
 	abilities = Abilities.new()
