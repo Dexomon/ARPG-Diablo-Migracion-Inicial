@@ -153,7 +153,7 @@ Antes de implementar, publicar en chat inventario de firmas reales y schema con 
 
 ## A-20261209-002 — Paquete futuro C (409 tareas; EN COLA, no activar todavía)
 - GODOT-047C MERCHANT-V2: CORE-012 y 017. Diseñar contrato aislado stock/quote/revisión/compra/venta/recompra/protección/receipts. Menú con iconos, saldo, precios, dos paneles, detalles y confirmación. No escribir wallet ni inventar ofertas como reales. A integra autoridad real.
-- GODOT-048C ARTISANS-V2: CORE-018/036/057. Herrero con categorías, recetas, materiales, aprendidas/no aprendidas, disponibilidad, requisitos, resultado fijo vs aleatorio y búsqueda; joyero con engarces y combinación, cocina sólo con efectos aprobados. Reutilizar 045A y 042A, no reemplazar runtime.
+- GODOT-048C ARTISANS-V2: CORE-018/036/058. Herrero con categorías, recetas, materiales, aprendidas/no aprendidas, disponibilidad, requisitos, resultado fijo vs aleatorio y búsqueda; joyero con engarces y combinación, cocina sólo con efectos aprobados. Reutilizar 045A y 042A, no reemplazar runtime.
 - GODOT-049C INVENTORY-AND-ATLAS: CORE-019/020/033/054. Alijo y favoritos, presets, filtros y comparación; Atlas con valores efectivos proporcionados por A. No redefinir fórmulas.
 - GODOT-050C WORLD-ACTIVITY-UX: CORE-030/041/049; REG-*-15/16 según CSV (propiedad C), mapa, leyendas, tablero y resultados; datos confirmados por autoridad.
 - GODOT-051C SKILL-UX-AND-RUNES: SK-*-02, RU-* de propiedad C, CLS-* de C; tooltips y pruebas de especificaciones por clase y habilidad con nivel/coste/recarga y comparación de runas. Agrupar 8–30 filas por PR, priorizar habilidades iniciales.
