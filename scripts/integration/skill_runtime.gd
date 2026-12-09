@@ -90,7 +90,9 @@ func cast(slot: int) -> bool:
 		if not _charge_recharge.has(q.skillId): _charge_recharge[q.skillId]={"left":q.cooldownSeconds,"duration":q.cooldownSeconds}
 		_cooldowns[q.skillId]=minf(.35,q.cooldownSeconds) if available>1 else _charge_recharge[q.skillId].left
 	player.skill_timer=.35
-	_execute(plan)
+	var aimed:Dictionary=player.cursor_aim() if player.has_method("cursor_aim") else {}
+	if not aimed.is_empty():player.heading=aimed.aim
+	_execute(plan,false,aimed)
 	if plan.legacyParams.get("ch",0) and Input.is_action_pressed("skill_%d"%(slot+1)):
 		_channel={"slot":slot,"id":q.skillId,"rune":q.runeIndex,"plan":plan,"cost":q.cost/3.0,"cooldown":q.cooldownSeconds,"next":_clock+.3}
 	player.visual.play("attack",true,.35)
@@ -120,7 +122,9 @@ func _tick_channel()->void:
 		player.abilities.resource-=_channel.cost
 		var plan:Dictionary=_channel.plan
 		var p:Dictionary=plan.legacyParams
-		var c:=_context(plan.kind)
+		var aimed:Dictionary=player.cursor_aim() if player.has_method("cursor_aim") else {}
+		if not aimed.is_empty():player.heading=aimed.aim
+		var c:=_context(plan.kind,aimed)
 		# A continuing whirlwind is one pulse; no stacked full-duration zones.
 		if plan.kind=="zone": _burst(player.global_position,p.r/PIXELS_PER_METER,p.m,c.stats,str(plan.element),bool(p.get("slow",0)))
 		else: _fan(c.origin,c.aim,int(p.get("k",1)),.18,p.m,plan.operations[0].params.legacyDistance/PIXELS_PER_METER,bool(p.get("pierce",0)),c.stats)
@@ -131,23 +135,29 @@ func _tick_channel()->void:
 		player.visual.play("attack",true,.31)
 
 
-func _context(kind:String)->Dictionary:
+func _context(kind:String,aimed:Dictionary={})->Dictionary:
 	var origin:Vector3=player.global_position
-	var nearest=_nearest(origin,10.0)
 	var aim:Vector3=player.heading
-	if is_instance_valid(nearest):
-		aim=nearest.global_position-origin
-		aim.y=0
-		aim=aim.normalized() if aim.length_squared()>.00001 else player.heading
+	var target:Vector3=origin
+	if not aimed.is_empty():
+		aim=aimed.aim
+		target=aimed.target
+	else:
+		var nearest=_nearest(origin,10.0)
+		if is_instance_valid(nearest):
+			target=nearest.global_position
+			aim=target-origin
+			aim.y=0
+			aim=aim.normalized() if aim.length_squared()>.00001 else player.heading
 	var stats:Dictionary=player.stat_preview.effective.duplicate(true)
 	var contextual:Dictionary=player.combat_stats_provider.call({"area":true} if kind not in ["proj","beam"] else {"singleTarget":true}) if player.combat_stats_provider.is_valid() else {}
 	if not contextual.is_empty(): stats=contextual.effective.duplicate(true)
 	var level:int=player.progression.snapshot().level
-	return {"origin":origin,"target":nearest.global_position if is_instance_valid(nearest) else origin,"aim":aim,"stats":stats,"power":1.0+.6*log(1.0+level/30.0)/log(2.0)}
+	return {"origin":origin,"target":target,"aim":aim,"stats":stats,"power":1.0+.6*log(1.0+level/30.0)/log(2.0)}
 
-func _execute(plan:Dictionary,echo:bool=false)->void:
+func _execute(plan:Dictionary,echo:bool=false,aimed:Dictionary={})->void:
 	var p:Dictionary=plan.legacyParams
-	var c:=_context(plan.kind)
+	var c:=_context(plan.kind,aimed)
 	var coeff:float=p.get("m",0.0)
 	var radius:float=plan.operations[0].params.get("legacyDistance",p.get("r",0.0))/PIXELS_PER_METER
 	var origin:Vector3=c.origin
@@ -181,7 +191,7 @@ func _execute(plan:Dictionary,echo:bool=false)->void:
 			"zone": _zone(c.target if p.get("at",0) else origin,radius,coeff,p.dur,.4,bool(p.get("follow",0)),c.stats,"",bool(p.get("slow",0)))
 	for f in plan.fx: _effect(f,c,c.power)
 	if not echo:
-		if plan.behavior=="echo": _schedule(.7,"echo",{"plan":plan})
+		if plan.behavior=="echo": _schedule(.7,"echo",{"plan":plan,"aimed":aimed.duplicate(true)})
 		elif not plan.behavior.is_empty(): _effect(plan.behavior,c,c.power)
 		if not plan.element.is_empty():
 			for mob in _targets(c.target,110.0/PIXELS_PER_METER): _element(mob,plan.element,c.stats)
@@ -395,7 +405,15 @@ func _job(job:Dictionary)->void:
 			else:
 				_flash(center,70.0/PIXELS_PER_METER)
 				_schedule(1,"burst",{"center":center,"radius":70.0/PIXELS_PER_METER,"coeff":3.6*d.power,"stats":d.stats,"element":"fire"})
-		"echo": _execute(d.plan,true)
+		"echo":
+			var aimed:Dictionary=d.get("aimed",{})
+			if not aimed.is_empty():
+				var delta:Vector3=aimed.target-player.global_position
+				delta.y=0
+				var center:Vector3=player.global_position+delta.limit_length(10.0)
+				if not _clear_area_path(player.global_position,center):center=player.global_position
+				aimed={"aim":aimed.aim,"target":center}
+			_execute(d.plan,true,aimed)
 		"burst": _burst(d.get("center",player.global_position),d.radius,d.coeff,d.stats,d.element,false,false)
 		"projectile":
 			if _flights.size()<MAX_FLIGHTS: _launch(player.global_position,d.aim,d.coeff,0,false,d.stats)

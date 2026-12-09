@@ -1,5 +1,5 @@
 # PREVIEW GODOT-044A — NO VALIDADA EN GODOT
-Esta rama experimental se basa en la distribución 043A. Guía de objetivos, marcador del Refugio y cache de campaña. No reemplaza play/godot. No se ejecutaron pruebas Godot en esta sesión. Preferir copia separada, respaldo de user:// y pruebas con personaje descartable; no abrir partidas importantes hasta validar. Ver docs/GODOT-044A.md y PR #146.
+Esta rama experimental se basa en la distribución 043A. Guía de objetivos, marcador del Refugio, cache de campaña y puntería manual hacia el cursor (F/clic y habilidades 1–6). No reemplaza play/godot. No se ejecutaron pruebas Godot en esta sesión. Preferir copia separada, respaldo de user:// y pruebas con personaje descartable; no abrir partidas importantes hasta validar. Ver docs/GODOT-044A.md y PR #146.
 
 # GODOT-043A — Inventario híbrido y navegación de tránsito
 I vuelve a las ranuras de equipo y mochila, con gemas/engarces y comparación al hover; vista compacta opcional. Tab muestra ruta celeste y rombo ámbar/celeste de la piedra; E activa, H o botón regresa al Refugio. Esc permite seleccionar y guardar modo de combate; F/clic sostenido repite básicos. [Entrega y QA](docs/GODOT-043A.md) · [Auditoría de integración](docs/design/EDRAN_AUDITORIA_PLAYTEST_2026-12-07.md).
