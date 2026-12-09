@@ -1,0 +1,6 @@
+# GODOT-047A — Densidad regional y limpieza de inventario
+Playtest del usuario: 046A funcional; pocos enemigos al recorrer campos; quitar explicación técnica de comparación.
+- Mantener inventario híbrido, equipar/desequipar, tooltip y comparación normal. Retirar el botón Comparación detallada; conservar el callback/inspector interno para compatibilidad.
+- Proyección de población: conserva los miembros canónicos, jefes, IDs y acompañantes existentes; agrega packs de cuatro (campos) o tres (otras regiones) en celdas libres, repartidos por máxima distancia Manhattan a centros existentes. Objetivo 156–180 en campo y 64–82 en otras regiones, no garantía si no hay espacio. Evita puertas, entrada, props, sitios y piedra; reserva celdas de packs en landmarks y detalle. Sin cambios al generador B, atributos, fórmulas, campaña, schema o project.godot.
+- La autoridad de preparación y derrota ya registra todos los miembros por ID único; los nuevos usan especies normales/frágiles/resistentes existentes. Se incrementa XP/botín total potencial por mapa como consecuencia de más enemigos; no se modifica recompensa individual. Ajustar tras playtest.
+- Todos los actores aún se instancian al entrar. No afirmar FPS ni densidad observada. Falta QA Godot, colisión real y rendimiento Windows. No publicar como validado.
