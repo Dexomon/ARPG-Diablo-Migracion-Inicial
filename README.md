@@ -1,3 +1,6 @@
+# PREVIEW GODOT-046A — NO VALIDADA EN GODOT
+Rama experimental sobre 045A con 35 nombres regionales, claridad del mapa de tránsito, mejoras de herrería y limpieza de selección/foco. El proyecto usa `user://` separado (`Edran-preview-046A`); las partidas de 043A no aparecen aquí por diseño. No copiar perfiles reales. Crear un personaje de prueba. El grafo y geometría v1 permanecen. El mercader sólo permite consulta. Ver docs/GODOT-046A.md y PR #148. No sustituye `play/godot`.
+
 # PREVIEW GODOT-045A — NO VALIDADA EN GODOT
 Esta rama experimental conserva 044A y añade contorno al enemigo señalado, HUD de objetivo y catálogo de herrería con cotización y confirmación. El mercader sólo permite consulta de mochila y saldo; compra/venta/recompra todavía no disponibles. No reemplaza play/godot. Probar sólo en copia separada con respaldo de user:// y personaje descartable. Ver docs/GODOT-045A.md y PR #147.
 

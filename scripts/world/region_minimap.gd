@@ -131,7 +131,7 @@ func _draw() -> void:
 				edge=c
 			_diamond(_map_point(edge,source_origin,origin,scale).clamp(origin+Vector2(7,7),origin+source_size*scale-Vector2(7,7)),waypoint_color,6.)
 	if _player.x >= 0: draw_circle(origin+(Vector2(_player)-source_origin+Vector2(.5,.5))*scale,4.5,Color("#f4d07d"))
-	var name_text: String = Bridge.World.get_zone(_layout.zoneId).name if overview else "TAB · Mapa local"
+	var name_text: String = Bridge.World.display_name(_layout.zoneId) if overview else "TAB · Mapa local"
 	draw_string(ThemeDB.fallback_font,Vector2(8,16),name_text,HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("#e4e4df"))
 	draw_string(ThemeDB.fallback_font,Vector2(8,size.y-18),"%d%% explorado" % percent(),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#c9aa75"))
 	if _waypoint.x>=0:

@@ -157,6 +157,7 @@ func receive_hit(amount: int) -> bool:
 	return true
 
 func _defeat() -> void:
+	clear_cursor_target()
 	if skill_runtime != null: skill_runtime.reset()
 	active = false
 	attack_timer = 0.0
@@ -267,6 +268,10 @@ func aim_at_screen(camera:Camera3D,screen:Vector2,max_range:float=10.0)->Diction
 			target_id=0
 	result.targetId=target_id
 	return result
+
+func clear_cursor_target() -> void:
+	cursor_target_id=0
+	_cursor_refresh_left=0.0
 
 func cursor_aim(max_range:float=10.0)->Dictionary:
 	if DisplayServer.get_name()=="headless" or not is_inside_tree() or inventory_open:return {}

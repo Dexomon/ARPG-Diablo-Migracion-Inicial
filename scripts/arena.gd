@@ -713,7 +713,13 @@ func _build_arena_world() -> void:
 	for p in [Vector3(-3, 0.1, -4), Vector3(0, 0.1, -6), Vector3(3, 0.1, -4)]:
 		_spawn(p, false)
 
+func _clear_cursor_selection() -> void:
+	if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(false)
+	_outlined_enemy=null
+	if is_instance_valid(player): player.clear_cursor_target()
+
 func _dispose_world() -> void:
+	_clear_cursor_selection()
 	waypoint_node=null
 	waypoint_cell=Vector2i(-1,-1)
 	waypoint_guide=false
@@ -761,6 +767,7 @@ func _sync_menu_pause() -> void:
 		get_tree().paused = false
 		player.block_menu_click = true
 	player.inventory_open = open
+	if open: _clear_cursor_selection()
 	if campaign_panel != null and not campaign_panel.panel.visible and not _campaign_npc.is_empty(): _clear_campaign_context()
 	hud.set_paused(open)
 	for map in [refuge_map,region_map,dungeon_minimap]:
@@ -816,7 +823,7 @@ func _navigate_pause(id: String) -> void:
 	_toggle_menu(_pause_targets()[id])
 
 func _pause_context() -> Dictionary:
-	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else ("Refugio" if in_refuge else (RegionBridge.World.get_zone(region_layout.zoneId).name if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
+	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else ("Refugio" if in_refuge else (RegionBridge.World.display_name(region_layout.zoneId) if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
 	var warning := "Se guardará el personaje. La expedición actual y el botín sin recoger se perderán." if _save_allowed else "Modo sin guardado: el personaje y la expedición se descartarán."
 	if campaign != null: warning += " El diario se guardará con el personaje." if _save_allowed else " El diario de campaña no se conservará."
 	if _save_allowed and _save_blocked: warning = "El checkpoint está bloqueado; no se podrá regresar guardando."
@@ -1409,8 +1416,7 @@ func _interaction_prompt() -> Dictionary:
 	if region_journey != null:
 		var destination: String = region_view.nearby(player)
 		if not destination.is_empty():
-			var zone := RegionBridge.World.get_zone(destination)
-			var name_text: String = zone.get("name",destination)
+			var name_text: String = RegionBridge.World.display_name(destination)
 			if not RegionBridge.eligible(destination,inventory.level):
 				return _prompt("%s · requiere Nv. %d"%[name_text,RegionBridge.Catalog.get_region(destination).get("minLevel",1)],false)
 			if player.attack_timer > 0 or player.skill_timer > 0 or player.dodge_timer > 0:
@@ -1593,7 +1599,7 @@ func _process(delta: float) -> void:
 		if is_instance_valid(discovery):
 			discovery.advance(delta)
 			hud.quest_label.get_parent().get_parent().visible = not discovery.hud_visible()
-		hud.set_quest("%s · %s" % [RegionBridge.World.get_zone(region_layout.zoneId).name,campaign.hint()],campaign.guidance(region_layout.zoneId))
+		hud.set_quest("%s · %s" % [RegionBridge.World.display_name(region_layout.zoneId),campaign.hint()],campaign.guidance(region_layout.zoneId))
 		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
 		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
 	elif interior_view != null:

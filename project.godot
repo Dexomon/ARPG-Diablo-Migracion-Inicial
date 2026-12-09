@@ -2,7 +2,9 @@
 config_version=5
 
 [application]
-config/name="Edran - Godot Prototype"
+config/name="Edran - Preview 046A"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Edran-preview-046A"
 run/main_scene="res://scenes/start_menu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
