@@ -5,11 +5,11 @@ const Validator = preload("res://scripts/region_core/region_validator.gd")
 const Sites = preload("res://scripts/open_world_content/catalog.gd")
 const SitePlanner = preload("res://scripts/open_world_content/planner.gd")
 const Waypoints = preload("res://scripts/waypoint_core/projection.gd")
-const FIELD_TARGET := 156
-const FIELD_CAP := 180
-const OTHER_TARGET := 64
-const OTHER_CAP := 96
-const PACK_SPACING := 3
+const FIELD_TARGET := 640
+const FIELD_CAP := 832
+const OTHER_TARGET := 210
+const OTHER_CAP := 306
+const PACK_SPACING := 2
 
 static func tile_size(zone_id: String) -> float:
 	return 9.0 if Catalog.get_region(zone_id).get("kind","") == "field" else 6.0
@@ -48,7 +48,7 @@ static func _reserve(blocked: Dictionary,point: Vector2i,radius: int) -> void:
 
 static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> void:
 	var field := tile_size(layout.zoneId)==9.0
-	var target := mini(FIELD_CAP,FIELD_TARGET+8*int(layout.difficultyIndex)) if field else mini(OTHER_CAP,OTHER_TARGET+6*int(layout.difficultyIndex))
+	var target := mini(FIELD_CAP,FIELD_TARGET+64*int(layout.difficultyIndex)) if field else mini(OTHER_CAP,OTHER_TARGET+32*int(layout.difficultyIndex))
 	var bases: Array[Dictionary] = []
 	var centers: Array[Vector2i] = []
 	var blocked := {}
@@ -57,7 +57,7 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 		if spawn.archetype not in ["jefe","élite"]: bases.append(spawn)
 	if bases.is_empty(): return
 	for row in layout.gates+[layout.entrance]:
-		_reserve(blocked,_cell(row),2)
+		_reserve(blocked,_cell(row),1)
 	for row in layout.props:
 		_reserve(blocked,_cell(row),0)
 	var sites := SitePlanner.plan(layout,Sites.list_for_zone(layout.zoneId))
@@ -75,35 +75,44 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 			var nearest := 128
 			for center in centers:
 				nearest = mini(nearest,_distance(center,p))
-			if nearest>=PACK_SPACING:
+			if nearest>=1:
 				candidates.append(p)
 				distances.append(nearest)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = layout.seed ^ 0x4ED0A
 	var pack_index := 0
+	var minimum_spacing := PACK_SPACING
 	# Greedy farthest-first placement fills empty sectors instead of stacking
 	# more actors at the original encounter clusters. Bounded by target.
 	while result.size()<target and not candidates.is_empty():
 		var best := -1
-		var best_distance := PACK_SPACING-1
+		var best_distance := minimum_spacing-1
 		for i in range(candidates.size()):
 			if distances[i]>best_distance:
 				best=i
 				best_distance=distances[i]
-		if best<0: break
+		if best<0:
+			if minimum_spacing>1:
+				minimum_spacing=1
+				continue
+			break
 		var point := candidates[best]
 		candidates.remove_at(best)
 		distances.remove_at(best)
 		for i in range(candidates.size()):
 			distances[i]=mini(distances[i],_distance(point,candidates[i]))
 		var base: Dictionary = bases[rng.randi_range(0,bases.size()-1)]
-		var count := mini(4 if field else 3,target-result.size())
-		var spread := tile_size(layout.zoneId)*.24
-		var offsets := [Vector2(-spread,-spread),Vector2(spread,-spread),Vector2(-spread,spread),Vector2(spread,spread)]
+		var count := mini(9 if field else 6,target-result.size())
+		var spread := tile_size(layout.zoneId)*.28
+		# Nine independent slots; even in a 6 m tile the centers are separated.
+		var offsets := [Vector2(-spread,-spread),Vector2(spread,-spread),Vector2(-spread,spread),Vector2(spread,spread),Vector2(0,-spread),Vector2(0,spread),Vector2(-spread,0),Vector2(spread,0),Vector2.ZERO]
 		for i in range(count):
 			var member: Dictionary = base.duplicate(true)
 			member["id"] = "%s/roam/%03d/%d" % [base.id,pack_index,i]
 			member["baseId"] = base.id
+			# Most roaming actors are regular enemies, not wall-to-wall elites.
+			# Other allowed regular archetypes retain their canonical profiles.
+			if i % 3 != 0: member["archetype"] = "normal"
 			member["x"] = point.x
 			member["y"] = point.y
 			member["offsetX"] = offsets[i].x
