@@ -10,7 +10,7 @@ const Assets=preload("res://scripts/asset_core/asset_catalog.gd")
 const Creatures = preload("res://scripts/encounter_core/creature_catalog.gd")
 const Silhouette = preload("res://scripts/integration/creature_silhouette.gd")
 const CreaturePresentation = preload("res://scripts/presentation_v2/creatures/creature_presentation.gd")
-static var _presentation_registry: RefCounted
+static var _presentation_registry: CreaturePresentation
 const Feedback = preload("res://scripts/abilities/feedback.gd")
 var feedback = Feedback.new()
 
