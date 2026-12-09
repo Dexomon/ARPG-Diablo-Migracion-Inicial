@@ -28,6 +28,8 @@ var estimated_dps := 0.0
 var _attack_snapshot: Dictionary = {}
 var _attack_heading := Vector3.FORWARD
 var _attack_target_id := 0
+var cursor_target_id := 0
+var _cursor_refresh_left := 0.0
 
 func apply_calibrated_stats(refill: bool = false) -> bool:
 	if not calibrated or not stat_preview.get("effective") is Dictionary: return false
@@ -306,7 +308,13 @@ func _wants_basic_attack() -> bool:
 
 func _physics_process(delta: float) -> void:
 	if not active:
+		cursor_target_id = 0
 		return
+	_cursor_refresh_left -= delta
+	if _cursor_refresh_left <= 0.0:
+		_cursor_refresh_left = .06
+		var aimed := cursor_aim()
+		cursor_target_id = int(aimed.get("targetId",0))
 	abilities.tick(delta)
 	if skill_runtime != null:
 		if skill_runtime.channeling() and Input.is_action_just_pressed("dodge") and stamina>=25 and not inventory_open:
@@ -406,6 +414,8 @@ func reset_expedition(destination: Vector3) -> void:
 	did_hit = true
 	_attack_snapshot.clear()
 	_attack_target_id=0
+	cursor_target_id=0
+	_cursor_refresh_left=0.0
 	_attack_heading=heading
 	last_combat_event = ""
 	effects.clear()
