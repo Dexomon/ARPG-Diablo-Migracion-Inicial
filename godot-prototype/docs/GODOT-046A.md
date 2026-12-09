@@ -1,0 +1,7 @@
+# GODOT-046A — Preparación de playtest (candidato)
+Sobre GODOT-045A. Los 35 nombres aprobados se presentan en HUD, entradas, mapa local, panel de regiones, atlas de tránsito y guía de campaña, con abreviaturas en los nodos del mapa. La autoridad World conserva nombres técnicos en get_zone(), IDs, niveles, tipos y conexiones v1. Los layouts, hubs y topologías diferenciados de WORLD-V2 siguen pendientes de B/A.
+El contador de piedras indica sólo seis destinos soportados (Refugio y cinco campos); regiones sin viaje se identifican explícitamente. No se agregan permisos nuevos. Limpieza de contorno/puntería al cerrar región, morir o abrir menú. Protección del foco al destruir controles. Herrero: mantener categoría seleccionada tras fabricación, mostrar materiales disponibles/requeridos y cancelar confirmación sin gasto.
+## Prueba local
+La distribución preview usa un directorio user:// distinto del estable. Es normal no ver partidas antiguas; crear un personaje descartable. No migrar datos reales. Ejecutar F5 (portada), crear personaje, E en taller, fabricar/cancelar, verificar saldo, entrar al primer campo, buscar piedra mediante Tab, activar E, G, H, probar cursor/contorno/movimiento y habilidades, abrir/cerrar menús, guardar/cargar.
+## Estado
+No hay ejecutable Godot ni acceso de descarga desde el entorno de trabajo; revisión estática y pruebas escritas, no ejecutadas. Mantener play/godot en 043A. Mercader sigue de consulta. No declarar aceptación de rendimiento, GPU, errores de editor ni regresiones sin logs.

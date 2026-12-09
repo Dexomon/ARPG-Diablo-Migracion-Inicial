@@ -17,6 +17,7 @@ var _list: ItemList
 var _details: Label
 var _message: Label
 var _confirm: Button
+var _cancel_button: Button
 var _workshop: Button
 var _gems: Button
 var _pending: Dictionary = {}
@@ -44,11 +45,16 @@ func _ready() -> void:
 	frame.add_child(footer)
 	_message = Style.label(footer,"",Style.MUTED,14)
 	_message.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_cancel_button=Style.button(footer,"Cancelar",_cancel_confirmation)
+	_cancel_button.size_flags_horizontal=Control.SIZE_SHRINK_END
+	_cancel_button.disabled=true
 	_confirm = Style.button(footer,"Fabricar pieza",_fabricate)
 	_confirm.size_flags_horizontal=Control.SIZE_SHRINK_END
 	_confirm.disabled=true
 	panel.visibility_changed.connect(func():
-		if not panel.visible: _pending.clear())
+		if not panel.visible:
+			_pending.clear()
+			_cancel_button.disabled=true)
 	Style.focus_when_open(panel,_list)
 	authority.changed.connect(_on_authority_changed)
 	panel.hide()
@@ -77,8 +83,20 @@ func _affordable(cost: Dictionary,state: Dictionary) -> bool:
 		if available < int(cost[key]):return false
 	return true
 
+func _selected_key() -> String:
+	var indices := _list.get_selected_items()
+	if indices.size()!=1: return ""
+	var value:Variant=_list.get_item_metadata(indices[0])
+	if value is Dictionary:return str(value.get("id",""))
+	return str(value)
+
+func _cancel_confirmation() -> void:
+	_inspect()
+
 func refresh() -> void:
+	var previous_key:=_selected_key()
 	_pending.clear()
+	_cancel_button.disabled=true
 	_last_quote.clear()
 	_list.clear()
 	_confirm.disabled=true
@@ -92,6 +110,7 @@ func refresh() -> void:
 	_workshop.visible=not merchant
 	_gems.visible=not merchant
 	_confirm.visible=not merchant
+	_cancel_button.visible=not merchant
 	if merchant:
 		for item in inventory.bag():
 			var identity: Dictionary = authority.identity(item)
@@ -105,11 +124,19 @@ func refresh() -> void:
 			_list.set_item_metadata(index,recipe[0])
 		_details.text="Elegí una categoría. La pieza resultante se genera según el nivel y las reglas de botín; no se garantiza un afijo ni una rareza concreta."
 	if _list.item_count>0:
-		_list.select(0)
+		var next_index:=0
+		for i in _list.item_count:
+			var value:Variant=_list.get_item_metadata(i)
+			var key:String=str(value.get("id","")) if value is Dictionary else str(value)
+			if key==previous_key:
+				next_index=i
+				break
+		_list.select(next_index)
 		_inspect()
 
 func _inspect() -> void:
 	_pending.clear()
+	_cancel_button.disabled=true
 	_last_quote.clear()
 	_confirm.disabled=true
 	_confirm.text="Fabricar pieza"
@@ -126,7 +153,12 @@ func _inspect() -> void:
 	var state:Dictionary=authority.snapshot()
 	var full:bool=inventory.bag().size()>=inventory.capacity
 	var available:=_affordable(quote.get("cost",{}),state)
-	_details.text="%s · Nv. %d\nResultado aleatorio compatible con la clase.\nCoste: %s" % [_list.get_item_text(selected[0]),inventory.level,_amounts(quote.get("cost",{}))]
+	var materials:PackedStringArray=[]
+	for key in quote.get("cost",{}):
+		var owned:int=int(state.economy.stock.get(key,state.shop.wallet.get(key,0)))
+		var required:int=int(quote.cost[key])
+		materials.append("%s: %d / %d%s" % [CURRENCIES.get(key,key),owned,required," · Falta" if owned<required else ""])
+	_details.text="%s · Nv. %d\nResultado aleatorio compatible con la clase.\nDisponible / necesario:\n%s" % [_list.get_item_text(selected[0]),inventory.level,"\n".join(materials) if not materials.is_empty() else "Receta no disponible"]
 	_message.text="Mochila llena." if full else ("Materiales suficientes." if available else "Materiales insuficientes o receta no disponible.")
 	_confirm.disabled=full or not available
 
@@ -143,6 +175,7 @@ func _fabricate() -> void:
 	if _pending.is_empty():
 		_pending={"fields":fields,"quote":quote}
 		_confirm.text="Confirmar fabricación"
+		_cancel_button.disabled=false
 		_message.text="Confirmá: "+_amounts(quote.cost)
 		return
 	if _pending.fields!=fields or _pending.quote!=quote:

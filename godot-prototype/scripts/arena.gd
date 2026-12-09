@@ -713,7 +713,13 @@ func _build_arena_world() -> void:
 	for p in [Vector3(-3, 0.1, -4), Vector3(0, 0.1, -6), Vector3(3, 0.1, -4)]:
 		_spawn(p, false)
 
+func _clear_cursor_selection() -> void:
+	if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(false)
+	_outlined_enemy=null
+	if is_instance_valid(player): player.clear_cursor_target()
+
 func _dispose_world() -> void:
+	_clear_cursor_selection()
 	waypoint_node=null
 	waypoint_cell=Vector2i(-1,-1)
 	waypoint_guide=false
@@ -761,6 +767,7 @@ func _sync_menu_pause() -> void:
 		get_tree().paused = false
 		player.block_menu_click = true
 	player.inventory_open = open
+	if open: _clear_cursor_selection()
 	if campaign_panel != null and not campaign_panel.panel.visible and not _campaign_npc.is_empty(): _clear_campaign_context()
 	hud.set_paused(open)
 	for map in [refuge_map,region_map,dungeon_minimap]:
