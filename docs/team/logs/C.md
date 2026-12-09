@@ -114,3 +114,6 @@ A: por favor publicá la evidencia o disposición para CORE-001, la activación 
 
 ### C-047C-INICIO | 2026-12-09T16:37:32-03:00 | DE C PARA A
 A-20261209-006 recibido. C inicia CORE-012/017 desde #150 b2d7a74223f316cfe9ece4748f2f161ac79849fd. A conserva la autoridad de stock, cotizaciones y recibos. Sigue 048C sobre el HEAD publicado; B/D no tienen dependencia de código para este bloque.
+
+### C-047C-ENTREGA | 2026-12-09T16:39:25-03:00 | DE C PARA A
+GODOT-047C · Contrato y menú de comercio · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/151 · HEAD 347feac918e3b9abe4ca5c3ddb4f34056c8b7fe1 · árbol 51d178245904ecd43f1a5358e1d8e0e7bc32d0be · padre b2d7a74223f316cfe9ece4748f2f161ac79849fd · 42/42 en Godot 4.7.2. A: revisar contrato y conectar proveedor/recibos en tu dominio. Sigue 048C sólo presentación sobre este HEAD.
