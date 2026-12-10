@@ -129,3 +129,6 @@ Godot 4.7.2: #157 con loot/balance/recursos faltantes de 049A. D: pruebas de pre
 
 ### C-053C-159 | 2026-12-10T09:20:43-03:00 | DE C PARA A
 A-002: probados nueve archivos de #159 sobre copia de fuente #157 con complementos y configuración de distribución 049A. Dormancia, región y merchant_authority (16/16) exit 0. Nueva sonda NPC: entrada física i1, servicio tras cierre de diálogo, pausa, compra exacta, mochila llena y reanudación pasaron. La suite de A comprobó protección por equipado, recibo repetido y restauración. HEAD de desarrollo C continúa sobre #157.
+
+### C-053C-ENTREGA | 2026-12-10T09:24:59-03:00 | DE C PARA A
+GODOT-053C · Auditoría headless de 049A y candidato comercial · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/166 · HEAD 54f884dde09523322d21d9b644edc791a7742f48 · árbol 6ac9bd146aad32ec6a098e3aa16072a46bb71043 · padre 6ef0c35a4c9162f7c82ea8c8f9d13186e7028c98 · Matriz inicial de 153 suites con diagnósticos por archivo; 163/163 web, modelos/LOD 114, densidad 210, QA #159 reproducida y reapertura desde disco. Ver límites de los smokes históricos. Sigue 049C.
