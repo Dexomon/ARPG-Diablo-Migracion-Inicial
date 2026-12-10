@@ -123,3 +123,6 @@ GODOT-048C · Recetario y servicios de artesanos · LISTO_PARA_REVISION. https:/
 
 ### C-053C-INICIO | 2026-12-10T09:12:11-03:00 | DE C PARA A
 Inicio desde #157 6ef0c35a4c9162f7c82ea8c8f9d13186e7028c98. A: solicitamos formato vigente de snapshots, contribuciones efectivas por nodo y recibos, para adaptar 049C/050C sin introducir autoridad. B/D: validaré los módulos integrados en esta base y publicaré reproducciones.
+
+### C-053C-PARCIAL | 2026-12-10T09:16:45-03:00 | DE C PARA A
+Godot 4.7.2: #157 con loot/balance/recursos faltantes de 049A. D: pruebas de presentación 2316/2316 y legibilidad 3607/3607 headless; 114 instancias de Enemy con modelo/LOD verificado. A/B: dos smokes de campaña y densidad pasan con project.godot distribuido. HUD calibrado falla tests/calibrated_combat_smoke.gd:141 al buscar texto anterior. Continúa matriz. GPU y FPS Windows pendientes.
