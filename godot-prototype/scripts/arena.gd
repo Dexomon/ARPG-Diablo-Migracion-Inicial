@@ -46,6 +46,10 @@ var artisan_panel
 const MerchantPanel = preload("res://scripts/ui/merchant_panel.gd")
 var merchant_panel
 var _outlined_enemy: Node3D
+# Fallback HUD focus is advisory only; cursor targeting remains immediate.
+const HUD_FOCUS_INTERVAL := 0.10
+var _hud_focus: Node3D
+var _hud_focus_left := 0.0
 const Paragon = preload("res://scripts/progression/paragon_allocation.gd")
 const ParagonPanel = preload("res://scripts/progression/paragon_panel.gd")
 var paragon
@@ -738,6 +742,8 @@ func _build_arena_world() -> void:
 func _clear_cursor_selection() -> void:
 	if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(false)
 	_outlined_enemy=null
+	_hud_focus=null
+	_hud_focus_left=0.0
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
@@ -1694,7 +1700,7 @@ func _process(delta: float) -> void:
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)
-	_refresh_hud()
+	_refresh_hud(delta)
 	if dungeon_run != null:
 		_expedition_report.advance(delta)
 		dungeon_minimap.update_marker(dungeon_view.cell_at(player.global_position),dungeon_run.can_exit())
@@ -1739,7 +1745,28 @@ func _update_audiovisual(delta: float) -> void:
 		biome = "interior"
 	audiovisual.tick(delta,get_tree().paused,zone,biome,player,_zone)
 
-func _refresh_hud() -> void:
+func _valid_hud_focus(enemy: Node3D) -> bool:
+	return is_instance_valid(enemy) and enemy.get_parent()==_zone and enemy.health.alive() and player.global_position.distance_squared_to(enemy.global_position)<81.0 and camera.is_position_in_frustum(enemy.global_position+Vector3.UP)
+
+func _nearby_hud_focus(delta: float) -> Node3D:
+	# Bounded scans even when nothing is close. Validate cached target every
+	# frame (death, zone, range, camera); cursor and combat are independent.
+	if not _valid_hud_focus(_hud_focus):
+		_hud_focus=null
+	_hud_focus_left-=maxf(delta,0.0)
+	if delta>=0.0 and _hud_focus_left>0.0: return _hud_focus
+	_hud_focus_left=HUD_FOCUS_INTERVAL
+	var best:=81.0
+	_hud_focus=null
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or not enemy.health.alive(): continue
+		var distance: float=player.global_position.distance_squared_to(enemy.global_position)
+		if distance>=best or not camera.is_position_in_frustum(enemy.global_position+Vector3.UP): continue
+		best=distance
+		_hud_focus=enemy
+	return _hud_focus
+
+func _refresh_hud(delta: float = -1.0) -> void:
 	var wallet: int = -1
 	if calibrated and workshop.ready():
 		wallet = workshop.wallet_gold()
@@ -1755,15 +1782,16 @@ func _refresh_hud() -> void:
 		if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(false)
 		_outlined_enemy = hovered
 		if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(true)
-	var best := 9.0
-	if not in_refuge and not player.inventory_open and player.health.alive():
-		for enemy in get_tree().get_nodes_in_group("enemies"):
-			if not is_instance_valid(enemy) or enemy.get_parent() != _zone or not enemy.health.alive() or not camera.is_position_in_frustum(enemy.global_position+Vector3.UP): continue
-			var distance: float = player.global_position.distance_to(enemy.global_position)
-			if distance < best:
-				best = distance
-				focus = enemy
-	if is_instance_valid(hovered): focus = hovered
+	if is_instance_valid(hovered):
+		focus=hovered
+		# When the cursor leaves, choose a fresh fallback on the next frame.
+		_hud_focus=null
+		_hud_focus_left=0.0
+	elif not in_refuge and not player.inventory_open and not _transitioning and player.health.alive():
+		focus=_nearby_hud_focus(delta)
+	else:
+		_hud_focus=null
+		_hud_focus_left=0.0
 	hud.show_target(focus.inspection() if focus != null else {})
 	if region_journey != null and remaining == 0 and player.health.alive() and _return_time<=0 and not _pending_region_gate.is_empty():
 		hud.notice.text = "E otra vez para viajar; botín no recogido."

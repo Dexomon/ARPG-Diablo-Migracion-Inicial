@@ -138,5 +138,5 @@ func _run() -> void:
 	verify(not player.receive_hit(100) and player.health.current == current_hp,"active dodge immunity retained")
 	player.health.invulnerable = false
 	await process_frame
-	verify(scene.hud.stats_label.text.contains("combate activo") and scene.hud.progression_label.text.contains("Balance"),"truthful calibrated HUD")
+	verify(scene.hud.stats_label.text.contains("Balance equipado (combate activo)") and scene.hud.progression_label.text.contains("Nv. %d"%scene.inventory.level),"truthful calibrated HUD")
 	finish()
