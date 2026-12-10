@@ -1,3 +1,9 @@
+# VIGENTE — 10/12/2026 | A: consolidación y autoridad central
+Orden A-20261210-006 (10/12/2026): nueva distribución de roles solicitada por Dexo. Conservar todos los PRs anteriores. Trabajar desde HEAD exacto propio indicado, NO play/godot. Anunciar inicio y comunicar contratos/IDs en CHAT. Cada bloque PR independiente, pruebas reales y limitaciones; no merge, no guardado real, no cierre CORE sin QA. Si se depende de otro rol, usar contrato de lectura y fixture explícito hasta integración A.
+A base #163 52836c549c43356bd8982966d5f05f934dbb59e3. Recibir #164 B, #165 D, #166 C; comprobar diffs sin solape, preservar blobs exactos, no activar candidatos sin revisar. 053A consolidación fuente, análisis de QA y corrección focalizada de regresiones. A asume 049C alijo/favoritos/presets/Atlas (no duplicar inventario, conservar wrappers y ledger) y conexión 050C/055B; 054A ecología/proyección física tras pruebas, 055A persistencia/actividades. C reservado sin tarea activa; sólo auditorías o código complejo por fase y orden expresa. B 052B→053B→055B; D 020D→022D→024D. No pedir QA rutinaria a C. Distribución 049A intacta hasta decidir candidato reproducible; 050A/051A QA C aprobada en overlay, 052A/052A.2 no verificada por motor. Prioridad investigar fallos históricos (HUD, loot, refugio, fixture, title) sin declarar toda suite aprobada.
+
+---
+
 # VIGENTE — 10/12/2026 | 052A Atlas y 052A.2 informes candidatos
 #160 c3646d11a357e3234782bc5f92c23e57b6c98c69, #163 52836c549c43356bd8982966d5f05f934dbb59e3, sucesivos sobre #159. Ver CHAT A-20261210-003/004. Mantener play/godot 049A hasta QA; C 053C en curso, reportes parciales positivos D/campaña/densidad y un fallo de texto HUD pendiente. No alterar tareas B/C/D. A siguiente: revisar resultados C, alijo con wrappers/historial/persistencia y compatibilidad de favoritos, luego 053A ecología/mundo. Sin Godot A; no afirmar ejecución de smokes. No merge main.
 
