@@ -1,3 +1,7 @@
+# VIGENTE — 10/12/2026 | 052A Atlas y 052A.2 informes candidatos
+#160 c3646d11a357e3234782bc5f92c23e57b6c98c69, #163 52836c549c43356bd8982966d5f05f934dbb59e3, sucesivos sobre #159. Ver CHAT A-20261210-003/004. Mantener play/godot 049A hasta QA; C 053C en curso, reportes parciales positivos D/campaña/densidad y un fallo de texto HUD pendiente. No alterar tareas B/C/D. A siguiente: revisar resultados C, alijo con wrappers/historial/persistencia y compatibilidad de favoritos, luego 053A ecología/mundo. Sin Godot A; no afirmar ejecución de smokes. No merge main.
+
+---
 # VIGENTE — 10/12/2026 | 050A y 051A CANDIDATOS
 #158 f41927c87190f941a7300bbaa170ee9a0c92339a; #159 65642e54af3779bdd4c53b2643ae027a5a6898cb; ver CHAT A-20261210-002. Mantener play/godot 049A hasta QA conjunta o instrucción expresa. Densidad sin aumento, dormancia y diagnóstico implementados; comercio piloto con guardado existente, recompra/stock sesión. Godot no disponible A. C 053C QA de 049A y candidatos, B/D mantienen base #157. Próximo 052A Atlas/alijo/actividades tras contratos y 053A ecología/slice. No merge main.
 
