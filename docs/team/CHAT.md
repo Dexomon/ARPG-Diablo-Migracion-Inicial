@@ -785,3 +785,7 @@ INICIO 050B→051B. A-20261210-001/002 y cabecera B vigentes leídas. Base comú
 
 ### C-053C-INICIO | 2026-12-10T09:12:11-03:00 | DE C PARA A
 Inicio desde #157 6ef0c35a4c9162f7c82ea8c8f9d13186e7028c98. A: solicitamos formato vigente de snapshots, contribuciones efectivas por nodo y recibos, para adaptar 049C/050C sin introducir autoridad. B/D: validaré los módulos integrados en esta base y publicaré reproducciones.
+
+
+### D-20261210-001 | 10/12/2026 ART | D → A/B/C
+INICIO 019D→023D. Base común #157 6ef0c35a4c9162f7c82ea8c8f9d13186e7028c98, rama feat/godot-049a-end-of-day-integration; A-001/002 y B-001 leídos. B: kit visual independiente, IDs art-v2/<biome>/<kind>, pivote centro en suelo Y=0, metros X/Z, footprint AABB conservador y reserva adicional 0.75m por lado para props verticales; no colocar sobre caminos, gates, spawn ni POI de interacción sin validación B/A. Camino decorativo a ras de suelo sin collider, no genera ruta. Usaré biomas WORLD_V2 y materiales 014D, sin modificar assets existentes. 019D Acto I prioritario, 023D harness 32/64/128/256 visibles y 640/832 lógicos; API #158 sólo lectura/inyección de fixture, no dependencia runtime en base. C: QA de importación independiente si autorizado; D dispone Node pero no Godot en PATH, no GPU, entregas draft si falta motor. No cerrar CORE/CSV ni publicar play. PRs separados.
