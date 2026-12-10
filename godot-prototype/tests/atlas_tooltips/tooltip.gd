@@ -20,7 +20,7 @@ func run():
 	check(count==127 and before==authority.snapshot(),"read-only")
 	check(view.show_node("hierro-1") and view.heading.text=="Empuñadura firme" and "Fuerza +3 pts" in view.body.text and "Sin asignar" in view.body.text,"example")
 	check(authority.allocate_route("hierro-1",before.revision),"allocate via authority")
-	check(view.show_node("hierro-1") and "Asignado" in view.body.text and "Propuesta inactiva" in view.body.text,"owned stays inactive")
+	check(view.show_node("hierro-1") and "Asignado" in view.body.text and "activo (balance piloto)" in view.body.text and "Fuerza +3 pts" in view.body.text,"owned shows actual effect")
 	check(not view.show_node("unknown") and not view.visible,"clear invalid")
 	view.free()
 	print("Atlas: ",count," nodos; errores ",errors)

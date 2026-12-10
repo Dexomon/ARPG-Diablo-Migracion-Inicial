@@ -243,12 +243,12 @@ func inspect(item_id: String) -> Dictionary:
 			return result
 	return {}
 
-func preview(cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}) -> Dictionary:
-	return _preview_loadout(cls,state,_inventory.equipment(),conditions,paragon) if ready() else {}
+func preview(cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}, atlas_sources: Array = []) -> Dictionary:
+	return _preview_loadout(cls,state,_inventory.equipment(),conditions,paragon,atlas_sources) if ready() else {}
 
 # Read-only equipment comparison. Resolve the same verified wrappers, stars, gems,
 # sets and cube as the live calculation. Never equip or transact for a preview.
-func preview_replacement(item_id: String, cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}) -> Dictionary:
+func preview_replacement(item_id: String, cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}, atlas_sources: Array = []) -> Dictionary:
 	if not ready() or cls != _inventory.character_class or state.get("level") != _inventory.level: return {}
 	var chosen := {}
 	for item in _inventory.bag():
@@ -259,9 +259,9 @@ func preview_replacement(item_id: String, cls: String, state: Dictionary, condit
 	var equipment: Dictionary = _inventory.equipment()
 	equipment[chosen.slot] = chosen
 	if not _validate_equipment(equipment,_shop): return {}
-	return _preview_loadout(cls,state,equipment,conditions,paragon)
+	return _preview_loadout(cls,state,equipment,conditions,paragon,atlas_sources)
 
-func _preview_loadout(cls: String, state: Dictionary, equipment: Dictionary, conditions: Dictionary, paragon: Dictionary) -> Dictionary:
+func _preview_loadout(cls: String, state: Dictionary, equipment: Dictionary, conditions: Dictionary, paragon: Dictionary, atlas_sources: Array = []) -> Dictionary:
 	if not ready(): return {}
 	var wanted := {}
 	for original in equipment.values(): wanted[original.id] = original
@@ -283,7 +283,7 @@ func _preview_loadout(cls: String, state: Dictionary, equipment: Dictionary, con
 		if resonance.is_empty(): return {}
 		resonance_sources = resonance.modifiers
 		gem_conditions = Resonance.gem_flags(conditions)
-	var result: Dictionary = _preview.evaluate(cls, state, wrapped, gem_conditions, patches, paragon,resonance_sources)
+	var result: Dictionary = _preview.evaluate(cls, state, wrapped, gem_conditions, patches, paragon,resonance_sources,atlas_sources)
 	if not result.is_empty() and cube_ready(): result.resonance = resonance
 	if not result.is_empty():
 		result.mode = "balance_workshop_preview"

@@ -292,6 +292,7 @@ func _ready() -> void:
 	if requested and not calibrated:
 		checkpoint_status = "Combate calibrado no disponible; entrenamiento."
 	player.calibrated = calibrated
+	if calibrated and passive_authority!=null: passive_authority.changed.connect(_refresh_equipped_stats)
 	player.combat_bridge = battle
 	player.combat_stats_provider = _combat_snapshot
 	player.resonance_context_changed.connect(_refresh_equipped_stats)
@@ -1349,8 +1350,8 @@ func _compare_item(id: String) -> Dictionary:
 		return {"available":false,"reason":"Comparación real disponible en combate calibrado."}
 	var state: Dictionary = player.progression.snapshot()
 	var allocation: Dictionary = paragon.snapshot()
-	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation)
-	var next: Dictionary = workshop.preview_replacement(id,inventory.character_class,state,{},allocation)
+	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation,_atlas_sources())
+	var next: Dictionary = workshop.preview_replacement(id,inventory.character_class,state,{},allocation,_atlas_sources())
 	if old.is_empty() or next.is_empty():
 		return {"available":false,"reason":"No equipable: clase, nivel o combinación de gemas/equipo."}
 	var old_attack: Dictionary = battle.attack_profile(old.effective)
@@ -1381,8 +1382,8 @@ func _inspection_snapshot() -> Dictionary:
 	if item.is_empty(): return {}
 	var state: Dictionary = player.progression.snapshot()
 	var allocation: Dictionary = paragon.snapshot()
-	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation)
-	var next: Dictionary = workshop.preview_replacement(item.id,inventory.character_class,state,{},allocation)
+	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation,_atlas_sources())
+	var next: Dictionary = workshop.preview_replacement(item.id,inventory.character_class,state,{},allocation,_atlas_sources())
 	var model := {"characterId":Profile.campaign_id(selected_class,character_id),"cls":selected_class,"candidateId":item.id,"slot":item.slot,"targetSlot":item.slot,"twoHand":item.get("twoHand",false),"twoHandVerified":false,
 		"comparison":_compare_item(item.id),"before":old.get("contributions",[]),"after":next.get("contributions",[])}
 	if model != _inspect_last:
@@ -1413,11 +1414,14 @@ func _progression_snapshot() -> Dictionary:
 	model.snapshot = model.authority.duplicate(true)
 	return model
 
+func _atlas_sources() -> Array:
+	return passive_authority.contributions() if calibrated and passive_authority!=null and passive_authority.ready() else []
+
 func _combat_snapshot(extra: Dictionary = {}) -> Dictionary:
 	if not workshop.ready(): return {}
 	var flags := extra.duplicate()
 	if workshop.cube_ready(): flags.guard = player.effects.remaining("guard") > 0
-	return workshop.preview(inventory.character_class,player.progression.snapshot(),flags,paragon.snapshot() if calibrated else {})
+	return workshop.preview(inventory.character_class,player.progression.snapshot(),flags,paragon.snapshot() if calibrated else {},_atlas_sources())
 
 func _refresh_equipped_stats() -> void:
 	var next: Dictionary = {}

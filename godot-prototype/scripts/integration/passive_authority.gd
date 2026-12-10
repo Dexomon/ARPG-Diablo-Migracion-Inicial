@@ -2,6 +2,8 @@ extends RefCounted
 ## A's only bridge to C's immutable PAS-01 API.
 signal changed
 const Atlas = preload("res://scripts/passives/passive_atlas.gd")
+const Effects=preload("res://scripts/integration/atlas_effects.gd")
+var _effect_sources: Array[Dictionary]=[]
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const MAX_RAW := 65536
 var _atlas
@@ -31,6 +33,7 @@ func configure(cls: String, progression, raw: String = "", character_id: String 
 			return false
 	_atlas = atlas
 	_profile = state
+	_effect_sources=Effects.contributions(_profile)
 	return true
 
 # Technical pilot only: one point per validated level attained, including 1.
@@ -69,6 +72,7 @@ func encode() -> String:
 func _accept(next: Dictionary) -> bool:
 	if next.is_empty(): return false
 	_profile = next
+	_effect_sources=Effects.contributions(_profile)
 	changed.emit()
 	return true
 
@@ -99,3 +103,13 @@ func toggle_plan(id: String, revision: int) -> bool:
 
 func choose_mastery(id: String, choice: Variant, revision: int) -> bool:
 	return ready() and revision == _profile.revision and _accept(_atlas.mastery(_profile,id,choice,_authority()))
+
+func contributions() -> Array[Dictionary]:
+	return _effect_sources.duplicate(true)
+func effect_for_node(id: String) -> Dictionary:
+	return Effects.describe(id,_profile) if ready() else {}
+func effect_snapshot() -> Dictionary:
+	if not ready(): return {}
+	var nodes: Array[Dictionary]=[]
+	for node in graph().nodes: nodes.append(effect_for_node(node.id))
+	return {"characterId":_profile.characterId,"cls":_profile.cls,"revision":_profile.revision,"ruleset":"atlas-live-pilot-1","contributions":contributions(),"nodes":nodes}
