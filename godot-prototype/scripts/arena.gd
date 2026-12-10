@@ -1751,7 +1751,7 @@ func _valid_hud_focus(enemy: Node3D) -> bool:
 func _nearby_hud_focus(delta: float) -> Node3D:
 	# Bounded scans even when nothing is close. Validate cached target every
 	# frame (death, zone, range, camera); cursor and combat are independent.
-	if not _valid_hud_focus(_hud_focus):
+	if not is_instance_valid(_hud_focus) or not _valid_hud_focus(_hud_focus):
 		_hud_focus=null
 	_hud_focus_left-=maxf(delta,0.0)
 	if delta>=0.0 and _hud_focus_left>0.0: return _hud_focus
