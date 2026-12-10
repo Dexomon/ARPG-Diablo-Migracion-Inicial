@@ -1,0 +1,2115 @@
+{
+  "version": "edran-act-art-kits-1",
+  "provenance": "Edran original procedural geometry; existing GODOT-014D textures; no external assets",
+  "acts": [
+    {
+      "actIndex": 0,
+      "biome": "forest",
+      "sky": "#b7ca96",
+      "ambient": "#7d9e91",
+      "sunEnergy": 0.65,
+      "fogDensity": 0.018,
+      "ambientReference": "forest",
+      "kitIds": [
+        "art-v2/forest/vegetation",
+        "art-v2/forest/rock",
+        "art-v2/forest/building",
+        "art-v2/forest/ruin",
+        "art-v2/forest/path",
+        "art-v2/forest/landmark",
+        "art-v2/forest/fence",
+        "art-v2/forest/root_arch",
+        "art-v2/forest/willow",
+        "art-v2/forest/mine_beam",
+        "art-v2/forest/swamp_walkway"
+      ]
+    },
+    {
+      "actIndex": 1,
+      "biome": "ash",
+      "sky": "#ffd3a0",
+      "ambient": "#dba875",
+      "sunEnergy": 1.05,
+      "fogDensity": 0.012,
+      "ambientReference": "ash",
+      "kitIds": [
+        "art-v2/ash/vegetation",
+        "art-v2/ash/rock",
+        "art-v2/ash/building",
+        "art-v2/ash/ruin",
+        "art-v2/ash/path",
+        "art-v2/ash/landmark",
+        "art-v2/ash/fence"
+      ]
+    },
+    {
+      "actIndex": 2,
+      "biome": "frost",
+      "sky": "#c2e4ff",
+      "ambient": "#8da9cc",
+      "sunEnergy": 0.8,
+      "fogDensity": 0.025,
+      "ambientReference": "frost",
+      "kitIds": [
+        "art-v2/frost/vegetation",
+        "art-v2/frost/rock",
+        "art-v2/frost/building",
+        "art-v2/frost/ruin",
+        "art-v2/frost/path",
+        "art-v2/frost/landmark",
+        "art-v2/frost/fence"
+      ]
+    },
+    {
+      "actIndex": 3,
+      "biome": "citadel",
+      "sky": "#e8b7a6",
+      "ambient": "#77718a",
+      "sunEnergy": 0.62,
+      "fogDensity": 0.022,
+      "ambientReference": "citadel",
+      "kitIds": [
+        "art-v2/citadel/vegetation",
+        "art-v2/citadel/rock",
+        "art-v2/citadel/building",
+        "art-v2/citadel/ruin",
+        "art-v2/citadel/path",
+        "art-v2/citadel/landmark",
+        "art-v2/citadel/fence"
+      ]
+    },
+    {
+      "actIndex": 4,
+      "biome": "abyss",
+      "sky": "#e99978",
+      "ambient": "#754b78",
+      "sunEnergy": 0.52,
+      "fogDensity": 0.026,
+      "ambientReference": "abyss",
+      "kitIds": [
+        "art-v2/abyss/vegetation",
+        "art-v2/abyss/rock",
+        "art-v2/abyss/building",
+        "art-v2/abyss/ruin",
+        "art-v2/abyss/path",
+        "art-v2/abyss/landmark",
+        "art-v2/abyss/fence"
+      ]
+    }
+  ],
+  "entries": {
+    "art-v2/forest/vegetation": {
+      "biome": "forest",
+      "kind": "vegetation",
+      "pivot": "ground_center",
+      "footprint": [
+        3.3658,
+        2.3636
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "forest_vegetation_lod0.obj",
+          "triangles": 112,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.6829,
+              0,
+              -1.1818
+            ],
+            "max": [
+              1.6829,
+              4.2,
+              1.1818
+            ]
+          },
+          "fnv1a": "9fa1e640",
+          "bytes": 22399
+        },
+        {
+          "file": "forest_vegetation_lod1.obj",
+          "triangles": 32,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.3115,
+              0,
+              -1.1413
+            ],
+            "max": [
+              1.3115,
+              4.2,
+              1.1413
+            ]
+          },
+          "fnv1a": "46b65fed",
+          "bytes": 6311
+        }
+      ]
+    },
+    "art-v2/forest/rock": {
+      "biome": "forest",
+      "kind": "rock",
+      "pivot": "ground_center",
+      "footprint": [
+        2.4688,
+        1.9188
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "forest_rock_lod0.obj",
+          "triangles": 96,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.2344,
+              0,
+              -0.9594
+            ],
+            "max": [
+              1.2344,
+              1.15,
+              0.9594
+            ]
+          },
+          "fnv1a": "19d93672",
+          "bytes": 19466
+        },
+        {
+          "file": "forest_rock_lod1.obj",
+          "triangles": 16,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -0.7688,
+              0,
+              -0.6943
+            ],
+            "max": [
+              0.7688,
+              1.15,
+              0.6943
+            ]
+          },
+          "fnv1a": "9b1da370",
+          "bytes": 3190
+        }
+      ]
+    },
+    "art-v2/forest/building": {
+      "biome": "forest",
+      "kind": "building",
+      "pivot": "ground_center",
+      "footprint": [
+        4.75,
+        3.95
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "forest_building_lod0.obj",
+          "triangles": 84,
+          "surfaces": 5,
+          "bounds": {
+            "min": [
+              -2.375,
+              0,
+              -1.975
+            ],
+            "max": [
+              2.375,
+              3.65,
+              1.975
+            ]
+          },
+          "fnv1a": "e4e912a1",
+          "bytes": 14169
+        },
+        {
+          "file": "forest_building_lod1.obj",
+          "triangles": 60,
+          "surfaces": 4,
+          "bounds": {
+            "min": [
+              -2.375,
+              0,
+              -1.975
+            ],
+            "max": [
+              2.375,
+              3.65,
+              1.975
+            ]
+          },
+          "fnv1a": "07459716",
+          "bytes": 10188
+        }
+      ]
+    },
+    "art-v2/forest/ruin": {
+      "biome": "forest",
+      "kind": "ruin",
+      "pivot": "ground_center",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "forest_ruin_lod0.obj",
+          "triangles": 96,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "b9d55741",
+          "bytes": 16928
+        },
+        {
+          "file": "forest_ruin_lod1.obj",
+          "triangles": 60,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "0c4e1106",
+          "bytes": 10647
+        }
+      ]
+    },
+    "art-v2/forest/path": {
+      "biome": "forest",
+      "kind": "path",
+      "pivot": "ground_center",
+      "footprint": [
+        3.1,
+        4.2
+      ],
+      "clearance": 0,
+      "walkableDecoration": true,
+      "lods": [
+        {
+          "file": "forest_path_lod0.obj",
+          "triangles": 120,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.07,
+              2.1
+            ]
+          },
+          "fnv1a": "b5f5e15e",
+          "bytes": 21395
+        },
+        {
+          "file": "forest_path_lod1.obj",
+          "triangles": 12,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.035,
+              2.1
+            ]
+          },
+          "fnv1a": "aa5cd725",
+          "bytes": 1872
+        }
+      ]
+    },
+    "art-v2/forest/landmark": {
+      "biome": "forest",
+      "kind": "landmark",
+      "pivot": "ground_center",
+      "footprint": [
+        2.9,
+        2.5
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "forest_landmark_lod0.obj",
+          "triangles": 140,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.45,
+              0,
+              -1.25
+            ],
+            "max": [
+              1.45,
+              3.28,
+              1.25
+            ]
+          },
+          "fnv1a": "ae213cb6",
+          "bytes": 27870
+        },
+        {
+          "file": "forest_landmark_lod1.obj",
+          "triangles": 76,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.45,
+              0,
+              -1.25
+            ],
+            "max": [
+              1.45,
+              3.28,
+              1.25
+            ]
+          },
+          "fnv1a": "89070b2e",
+          "bytes": 14952
+        }
+      ]
+    },
+    "art-v2/forest/fence": {
+      "biome": "forest",
+      "kind": "fence",
+      "pivot": "ground_center",
+      "footprint": [
+        3.27,
+        0.3
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "forest_fence_lod0.obj",
+          "triangles": 48,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.635,
+              0,
+              -0.15
+            ],
+            "max": [
+              1.635,
+              1.15,
+              0.15
+            ]
+          },
+          "fnv1a": "4fff16a0",
+          "bytes": 8484
+        },
+        {
+          "file": "forest_fence_lod1.obj",
+          "triangles": 36,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.635,
+              0,
+              -0.15
+            ],
+            "max": [
+              1.635,
+              1.15,
+              0.15
+            ]
+          },
+          "fnv1a": "6ef2487b",
+          "bytes": 6369
+        }
+      ]
+    },
+    "art-v2/forest/root_arch": {
+      "biome": "forest",
+      "kind": "root_arch",
+      "pivot": "ground_center",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "forest_root_arch_lod0.obj",
+          "triangles": 96,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "a64d0817",
+          "bytes": 16945
+        },
+        {
+          "file": "forest_root_arch_lod1.obj",
+          "triangles": 60,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "651894da",
+          "bytes": 10664
+        }
+      ]
+    },
+    "art-v2/forest/willow": {
+      "biome": "forest",
+      "kind": "willow",
+      "pivot": "ground_center",
+      "footprint": [
+        3.3658,
+        2.3636
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "forest_willow_lod0.obj",
+          "triangles": 176,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.6829,
+              0,
+              -1.1818
+            ],
+            "max": [
+              1.6829,
+              4.2,
+              1.1818
+            ]
+          },
+          "fnv1a": "ca3211f9",
+          "bytes": 35672
+        },
+        {
+          "file": "forest_willow_lod1.obj",
+          "triangles": 64,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.489,
+              0,
+              -1.1413
+            ],
+            "max": [
+              1.489,
+              4.2,
+              1.1413
+            ]
+          },
+          "fnv1a": "2fdad20a",
+          "bytes": 12862
+        }
+      ]
+    },
+    "art-v2/forest/mine_beam": {
+      "biome": "forest",
+      "kind": "mine_beam",
+      "pivot": "ground_center",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "forest_mine_beam_lod0.obj",
+          "triangles": 96,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "5a75d656",
+          "bytes": 16938
+        },
+        {
+          "file": "forest_mine_beam_lod1.obj",
+          "triangles": 60,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "64690ad3",
+          "bytes": 10657
+        }
+      ]
+    },
+    "art-v2/forest/swamp_walkway": {
+      "biome": "forest",
+      "kind": "swamp_walkway",
+      "pivot": "ground_center",
+      "footprint": [
+        3.1,
+        4.2
+      ],
+      "clearance": 0,
+      "walkableDecoration": true,
+      "lods": [
+        {
+          "file": "forest_swamp_walkway_lod0.obj",
+          "triangles": 120,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.07,
+              2.1
+            ]
+          },
+          "fnv1a": "a3d5bda4",
+          "bytes": 21358
+        },
+        {
+          "file": "forest_swamp_walkway_lod1.obj",
+          "triangles": 12,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.035,
+              2.1
+            ]
+          },
+          "fnv1a": "60679acb",
+          "bytes": 1892
+        }
+      ]
+    },
+    "art-v2/ash/vegetation": {
+      "biome": "ash",
+      "kind": "vegetation",
+      "pivot": "ground_center",
+      "footprint": [
+        2.0492,
+        0.5318
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "ash_vegetation_lod0.obj",
+          "triangles": 120,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.0246,
+              0,
+              -0.2659
+            ],
+            "max": [
+              1.0246,
+              2.75,
+              0.2659
+            ]
+          },
+          "fnv1a": "8116fdb0",
+          "bytes": 23330
+        },
+        {
+          "file": "ash_vegetation_lod1.obj",
+          "triangles": 72,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.0128,
+              0,
+              -0.2568
+            ],
+            "max": [
+              1.0128,
+              2.75,
+              0.2568
+            ]
+          },
+          "fnv1a": "db0c1b5d",
+          "bytes": 13674
+        }
+      ]
+    },
+    "art-v2/ash/rock": {
+      "biome": "ash",
+      "kind": "rock",
+      "pivot": "ground_center",
+      "footprint": [
+        2.4688,
+        1.9188
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "ash_rock_lod0.obj",
+          "triangles": 96,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.2344,
+              0,
+              -0.9594
+            ],
+            "max": [
+              1.2344,
+              1.15,
+              0.9594
+            ]
+          },
+          "fnv1a": "c9be75c1",
+          "bytes": 19457
+        },
+        {
+          "file": "ash_rock_lod1.obj",
+          "triangles": 16,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -0.7688,
+              0,
+              -0.6943
+            ],
+            "max": [
+              0.7688,
+              1.15,
+              0.6943
+            ]
+          },
+          "fnv1a": "8dc4e0ab",
+          "bytes": 3181
+        }
+      ]
+    },
+    "art-v2/ash/building": {
+      "biome": "ash",
+      "kind": "building",
+      "pivot": "ground_center",
+      "footprint": [
+        4.5,
+        3.7
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "ash_building_lod0.obj",
+          "triangles": 92,
+          "surfaces": 4,
+          "bounds": {
+            "min": [
+              -2.25,
+              0,
+              -1.85
+            ],
+            "max": [
+              2.25,
+              3.57,
+              1.85
+            ]
+          },
+          "fnv1a": "430bbceb",
+          "bytes": 16298
+        },
+        {
+          "file": "ash_building_lod1.obj",
+          "triangles": 52,
+          "surfaces": 4,
+          "bounds": {
+            "min": [
+              -2.25,
+              0,
+              -1.85
+            ],
+            "max": [
+              2.25,
+              3.57,
+              1.85
+            ]
+          },
+          "fnv1a": "388bc90e",
+          "bytes": 9123
+        }
+      ]
+    },
+    "art-v2/ash/ruin": {
+      "biome": "ash",
+      "kind": "ruin",
+      "pivot": "ground_center",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "ash_ruin_lod0.obj",
+          "triangles": 96,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "9a7ed78e",
+          "bytes": 16919
+        },
+        {
+          "file": "ash_ruin_lod1.obj",
+          "triangles": 60,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "abce759b",
+          "bytes": 10638
+        }
+      ]
+    },
+    "art-v2/ash/path": {
+      "biome": "ash",
+      "kind": "path",
+      "pivot": "ground_center",
+      "footprint": [
+        3.1,
+        4.2
+      ],
+      "clearance": 0,
+      "walkableDecoration": true,
+      "lods": [
+        {
+          "file": "ash_path_lod0.obj",
+          "triangles": 120,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.07,
+              2.1
+            ]
+          },
+          "fnv1a": "e09b06fb",
+          "bytes": 21386
+        },
+        {
+          "file": "ash_path_lod1.obj",
+          "triangles": 12,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.035,
+              2.1
+            ]
+          },
+          "fnv1a": "e40bdf8a",
+          "bytes": 1863
+        }
+      ]
+    },
+    "art-v2/ash/landmark": {
+      "biome": "ash",
+      "kind": "landmark",
+      "pivot": "ground_center",
+      "footprint": [
+        2.9,
+        2.5
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "ash_landmark_lod0.obj",
+          "triangles": 48,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.45,
+              0,
+              -1.25
+            ],
+            "max": [
+              1.45,
+              3.98,
+              1.25
+            ]
+          },
+          "fnv1a": "b474b263",
+          "bytes": 8576
+        },
+        {
+          "file": "ash_landmark_lod1.obj",
+          "triangles": 48,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.45,
+              0,
+              -1.25
+            ],
+            "max": [
+              1.45,
+              3.98,
+              1.25
+            ]
+          },
+          "fnv1a": "c275e95b",
+          "bytes": 8576
+        }
+      ]
+    },
+    "art-v2/ash/fence": {
+      "biome": "ash",
+      "kind": "fence",
+      "pivot": "ground_center",
+      "footprint": [
+        3.27,
+        0.3
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "ash_fence_lod0.obj",
+          "triangles": 48,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.635,
+              0,
+              -0.15
+            ],
+            "max": [
+              1.635,
+              1.15,
+              0.15
+            ]
+          },
+          "fnv1a": "402c0f8d",
+          "bytes": 8535
+        },
+        {
+          "file": "ash_fence_lod1.obj",
+          "triangles": 36,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.635,
+              0,
+              -0.15
+            ],
+            "max": [
+              1.635,
+              1.15,
+              0.15
+            ]
+          },
+          "fnv1a": "d907ffae",
+          "bytes": 6420
+        }
+      ]
+    },
+    "art-v2/frost/vegetation": {
+      "biome": "frost",
+      "kind": "vegetation",
+      "pivot": "ground_center",
+      "footprint": [
+        2.6186,
+        2.659
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "frost_vegetation_lod0.obj",
+          "triangles": 160,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.3093,
+              0,
+              -1.3295
+            ],
+            "max": [
+              1.3093,
+              4.39,
+              1.3295
+            ]
+          },
+          "fnv1a": "c66dd58a",
+          "bytes": 32390
+        },
+        {
+          "file": "frost_vegetation_lod1.obj",
+          "triangles": 64,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.2211,
+              0,
+              -1.2839
+            ],
+            "max": [
+              1.2211,
+              4,
+              1.2839
+            ]
+          },
+          "fnv1a": "e9da821c",
+          "bytes": 12775
+        }
+      ]
+    },
+    "art-v2/frost/rock": {
+      "biome": "frost",
+      "kind": "rock",
+      "pivot": "ground_center",
+      "footprint": [
+        2.4688,
+        1.9188
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "frost_rock_lod0.obj",
+          "triangles": 96,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.2344,
+              0,
+              -0.9594
+            ],
+            "max": [
+              1.2344,
+              1.15,
+              0.9594
+            ]
+          },
+          "fnv1a": "cbca44df",
+          "bytes": 19463
+        },
+        {
+          "file": "frost_rock_lod1.obj",
+          "triangles": 16,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -0.7688,
+              0,
+              -0.6943
+            ],
+            "max": [
+              0.7688,
+              1.15,
+              0.6943
+            ]
+          },
+          "fnv1a": "7ac9d14d",
+          "bytes": 3187
+        }
+      ]
+    },
+    "art-v2/frost/building": {
+      "biome": "frost",
+      "kind": "building",
+      "pivot": "ground_center",
+      "footprint": [
+        4.75,
+        3.95
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "frost_building_lod0.obj",
+          "triangles": 84,
+          "surfaces": 5,
+          "bounds": {
+            "min": [
+              -2.375,
+              0,
+              -1.975
+            ],
+            "max": [
+              2.375,
+              3.65,
+              1.975
+            ]
+          },
+          "fnv1a": "21ec6d98",
+          "bytes": 14164
+        },
+        {
+          "file": "frost_building_lod1.obj",
+          "triangles": 60,
+          "surfaces": 4,
+          "bounds": {
+            "min": [
+              -2.375,
+              0,
+              -1.975
+            ],
+            "max": [
+              2.375,
+              3.65,
+              1.975
+            ]
+          },
+          "fnv1a": "f3bfed51",
+          "bytes": 10183
+        }
+      ]
+    },
+    "art-v2/frost/ruin": {
+      "biome": "frost",
+      "kind": "ruin",
+      "pivot": "ground_center",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "frost_ruin_lod0.obj",
+          "triangles": 96,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "6654aca4",
+          "bytes": 16925
+        },
+        {
+          "file": "frost_ruin_lod1.obj",
+          "triangles": 60,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "cd309629",
+          "bytes": 10644
+        }
+      ]
+    },
+    "art-v2/frost/path": {
+      "biome": "frost",
+      "kind": "path",
+      "pivot": "ground_center",
+      "footprint": [
+        3.1,
+        4.2
+      ],
+      "clearance": 0,
+      "walkableDecoration": true,
+      "lods": [
+        {
+          "file": "frost_path_lod0.obj",
+          "triangles": 120,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.07,
+              2.1
+            ]
+          },
+          "fnv1a": "59ece9cd",
+          "bytes": 21392
+        },
+        {
+          "file": "frost_path_lod1.obj",
+          "triangles": 12,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.035,
+              2.1
+            ]
+          },
+          "fnv1a": "46583cec",
+          "bytes": 1869
+        }
+      ]
+    },
+    "art-v2/frost/landmark": {
+      "biome": "frost",
+      "kind": "landmark",
+      "pivot": "ground_center",
+      "footprint": [
+        2.9,
+        2.5
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "frost_landmark_lod0.obj",
+          "triangles": 172,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.45,
+              0,
+              -1.25
+            ],
+            "max": [
+              1.45,
+              3.66,
+              1.25
+            ]
+          },
+          "fnv1a": "94827979",
+          "bytes": 34518
+        },
+        {
+          "file": "frost_landmark_lod1.obj",
+          "triangles": 60,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.45,
+              0,
+              -1.25
+            ],
+            "max": [
+              1.45,
+              3.66,
+              1.25
+            ]
+          },
+          "fnv1a": "06e21633",
+          "bytes": 11726
+        }
+      ]
+    },
+    "art-v2/frost/fence": {
+      "biome": "frost",
+      "kind": "fence",
+      "pivot": "ground_center",
+      "footprint": [
+        3.27,
+        0.3
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "frost_fence_lod0.obj",
+          "triangles": 48,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.635,
+              0,
+              -0.15
+            ],
+            "max": [
+              1.635,
+              1.15,
+              0.15
+            ]
+          },
+          "fnv1a": "d2e51585",
+          "bytes": 8539
+        },
+        {
+          "file": "frost_fence_lod1.obj",
+          "triangles": 36,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.635,
+              0,
+              -0.15
+            ],
+            "max": [
+              1.635,
+              1.15,
+              0.15
+            ]
+          },
+          "fnv1a": "c4a67436",
+          "bytes": 6424
+        }
+      ]
+    },
+    "art-v2/citadel/vegetation": {
+      "biome": "citadel",
+      "kind": "vegetation",
+      "pivot": "ground_center",
+      "footprint": [
+        2.4,
+        0.4924
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "citadel_vegetation_lod0.obj",
+          "triangles": 56,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.2,
+              0,
+              -0.2462
+            ],
+            "max": [
+              1.2,
+              3.15,
+              0.2462
+            ]
+          },
+          "fnv1a": "119bce10",
+          "bytes": 10753
+        },
+        {
+          "file": "citadel_vegetation_lod1.obj",
+          "triangles": 40,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.2,
+              0,
+              -0.2378
+            ],
+            "max": [
+              1.2,
+              3.15,
+              0.2378
+            ]
+          },
+          "fnv1a": "1a18a35e",
+          "bytes": 7558
+        }
+      ]
+    },
+    "art-v2/citadel/rock": {
+      "biome": "citadel",
+      "kind": "rock",
+      "pivot": "ground_center",
+      "footprint": [
+        2.4688,
+        1.9188
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "citadel_rock_lod0.obj",
+          "triangles": 96,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.2344,
+              0,
+              -0.9594
+            ],
+            "max": [
+              1.2344,
+              1.15,
+              0.9594
+            ]
+          },
+          "fnv1a": "7db7abe5",
+          "bytes": 19469
+        },
+        {
+          "file": "citadel_rock_lod1.obj",
+          "triangles": 16,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -0.7688,
+              0,
+              -0.6943
+            ],
+            "max": [
+              0.7688,
+              1.15,
+              0.6943
+            ]
+          },
+          "fnv1a": "008ef847",
+          "bytes": 3193
+        }
+      ]
+    },
+    "art-v2/citadel/building": {
+      "biome": "citadel",
+      "kind": "building",
+      "pivot": "ground_center",
+      "footprint": [
+        4.55,
+        3.75
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "citadel_building_lod0.obj",
+          "triangles": 96,
+          "surfaces": 4,
+          "bounds": {
+            "min": [
+              -2.275,
+              0,
+              -1.875
+            ],
+            "max": [
+              2.275,
+              3.38,
+              1.875
+            ]
+          },
+          "fnv1a": "f87638f0",
+          "bytes": 16106
+        },
+        {
+          "file": "citadel_building_lod1.obj",
+          "triangles": 72,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -2.275,
+              0,
+              -1.875
+            ],
+            "max": [
+              2.275,
+              3.38,
+              1.875
+            ]
+          },
+          "fnv1a": "a25c63c2",
+          "bytes": 12125
+        }
+      ]
+    },
+    "art-v2/citadel/ruin": {
+      "biome": "citadel",
+      "kind": "ruin",
+      "pivot": "ground_center",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "citadel_ruin_lod0.obj",
+          "triangles": 96,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.25,
+              0.515
+            ]
+          },
+          "fnv1a": "14464eda",
+          "bytes": 16983
+        },
+        {
+          "file": "citadel_ruin_lod1.obj",
+          "triangles": 60,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.25,
+              0.515
+            ]
+          },
+          "fnv1a": "64804c47",
+          "bytes": 10702
+        }
+      ]
+    },
+    "art-v2/citadel/path": {
+      "biome": "citadel",
+      "kind": "path",
+      "pivot": "ground_center",
+      "footprint": [
+        3.1,
+        4.2
+      ],
+      "clearance": 0,
+      "walkableDecoration": true,
+      "lods": [
+        {
+          "file": "citadel_path_lod0.obj",
+          "triangles": 120,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.07,
+              2.1
+            ]
+          },
+          "fnv1a": "90f4549f",
+          "bytes": 21398
+        },
+        {
+          "file": "citadel_path_lod1.obj",
+          "triangles": 12,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.035,
+              2.1
+            ]
+          },
+          "fnv1a": "c3a9a336",
+          "bytes": 1875
+        }
+      ]
+    },
+    "art-v2/citadel/landmark": {
+      "biome": "citadel",
+      "kind": "landmark",
+      "pivot": "ground_center",
+      "footprint": [
+        2.9,
+        2.5
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "citadel_landmark_lod0.obj",
+          "triangles": 48,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.45,
+              0,
+              -1.25
+            ],
+            "max": [
+              1.45,
+              4.1,
+              1.25
+            ]
+          },
+          "fnv1a": "ac388e59",
+          "bytes": 7921
+        },
+        {
+          "file": "citadel_landmark_lod1.obj",
+          "triangles": 48,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.45,
+              0,
+              -1.25
+            ],
+            "max": [
+              1.45,
+              4.1,
+              1.25
+            ]
+          },
+          "fnv1a": "aefc9741",
+          "bytes": 7921
+        }
+      ]
+    },
+    "art-v2/citadel/fence": {
+      "biome": "citadel",
+      "kind": "fence",
+      "pivot": "ground_center",
+      "footprint": [
+        3.27,
+        0.3
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "citadel_fence_lod0.obj",
+          "triangles": 48,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.635,
+              0,
+              -0.15
+            ],
+            "max": [
+              1.635,
+              1.15,
+              0.15
+            ]
+          },
+          "fnv1a": "de16ea5b",
+          "bytes": 8410
+        },
+        {
+          "file": "citadel_fence_lod1.obj",
+          "triangles": 36,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.635,
+              0,
+              -0.15
+            ],
+            "max": [
+              1.635,
+              1.15,
+              0.15
+            ]
+          },
+          "fnv1a": "71f2e2b0",
+          "bytes": 6317
+        }
+      ]
+    },
+    "art-v2/abyss/vegetation": {
+      "biome": "abyss",
+      "kind": "vegetation",
+      "pivot": "ground_center",
+      "footprint": [
+        1.6646,
+        1.4272
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "abyss_vegetation_lod0.obj",
+          "triangles": 128,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -0.8323,
+              0,
+              -0.7136
+            ],
+            "max": [
+              0.8323,
+              3.54,
+              0.7136
+            ]
+          },
+          "fnv1a": "f5ce13f4",
+          "bytes": 25785
+        },
+        {
+          "file": "abyss_vegetation_lod1.obj",
+          "triangles": 32,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -0.8049,
+              0,
+              -0.3994
+            ],
+            "max": [
+              0.8049,
+              2.58,
+              0.3994
+            ]
+          },
+          "fnv1a": "0850114a",
+          "bytes": 6270
+        }
+      ]
+    },
+    "art-v2/abyss/rock": {
+      "biome": "abyss",
+      "kind": "rock",
+      "pivot": "ground_center",
+      "footprint": [
+        2.4688,
+        1.9188
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "abyss_rock_lod0.obj",
+          "triangles": 96,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.2344,
+              0,
+              -0.9594
+            ],
+            "max": [
+              1.2344,
+              1.15,
+              0.9594
+            ]
+          },
+          "fnv1a": "34a641b9",
+          "bytes": 19463
+        },
+        {
+          "file": "abyss_rock_lod1.obj",
+          "triangles": 16,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -0.7688,
+              0,
+              -0.6943
+            ],
+            "max": [
+              0.7688,
+              1.15,
+              0.6943
+            ]
+          },
+          "fnv1a": "c99b519b",
+          "bytes": 3187
+        }
+      ]
+    },
+    "art-v2/abyss/building": {
+      "biome": "abyss",
+      "kind": "building",
+      "pivot": "ground_center",
+      "footprint": [
+        4.6,
+        3.75
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "abyss_building_lod0.obj",
+          "triangles": 124,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -2.3,
+              0,
+              -1.875
+            ],
+            "max": [
+              2.3,
+              3.95,
+              1.875
+            ]
+          },
+          "fnv1a": "63f63f5b",
+          "bytes": 23056
+        },
+        {
+          "file": "abyss_building_lod1.obj",
+          "triangles": 68,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -2.3,
+              0,
+              -1.875
+            ],
+            "max": [
+              2.3,
+              3.95,
+              1.875
+            ]
+          },
+          "fnv1a": "a1b68eea",
+          "bytes": 12714
+        }
+      ]
+    },
+    "art-v2/abyss/ruin": {
+      "biome": "abyss",
+      "kind": "ruin",
+      "pivot": "ground_center",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "abyss_ruin_lod0.obj",
+          "triangles": 96,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "cdc8f0ae",
+          "bytes": 16925
+        },
+        {
+          "file": "abyss_ruin_lod1.obj",
+          "triangles": 60,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.92,
+              0,
+              -0.515
+            ],
+            "max": [
+              1.92,
+              3.12,
+              0.515
+            ]
+          },
+          "fnv1a": "e7892483",
+          "bytes": 10644
+        }
+      ]
+    },
+    "art-v2/abyss/path": {
+      "biome": "abyss",
+      "kind": "path",
+      "pivot": "ground_center",
+      "footprint": [
+        3.1,
+        4.2
+      ],
+      "clearance": 0,
+      "walkableDecoration": true,
+      "lods": [
+        {
+          "file": "abyss_path_lod0.obj",
+          "triangles": 120,
+          "surfaces": 2,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.07,
+              2.1
+            ]
+          },
+          "fnv1a": "10ab19a3",
+          "bytes": 21392
+        },
+        {
+          "file": "abyss_path_lod1.obj",
+          "triangles": 12,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.55,
+              0,
+              -2.1
+            ],
+            "max": [
+              1.55,
+              0.035,
+              2.1
+            ]
+          },
+          "fnv1a": "51509cea",
+          "bytes": 1869
+        }
+      ]
+    },
+    "art-v2/abyss/landmark": {
+      "biome": "abyss",
+      "kind": "landmark",
+      "pivot": "ground_center",
+      "footprint": [
+        2.9,
+        2.5
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "abyss_landmark_lod0.obj",
+          "triangles": 68,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.45,
+              0,
+              -1.25
+            ],
+            "max": [
+              1.45,
+              3.58,
+              1.25
+            ]
+          },
+          "fnv1a": "c1b91e94",
+          "bytes": 12793
+        },
+        {
+          "file": "abyss_landmark_lod1.obj",
+          "triangles": 52,
+          "surfaces": 3,
+          "bounds": {
+            "min": [
+              -1.45,
+              0,
+              -1.25
+            ],
+            "max": [
+              1.45,
+              3.58,
+              1.25
+            ]
+          },
+          "fnv1a": "d7d62511",
+          "bytes": 9680
+        }
+      ]
+    },
+    "art-v2/abyss/fence": {
+      "biome": "abyss",
+      "kind": "fence",
+      "pivot": "ground_center",
+      "footprint": [
+        3.27,
+        0.3
+      ],
+      "clearance": 0.75,
+      "walkableDecoration": false,
+      "lods": [
+        {
+          "file": "abyss_fence_lod0.obj",
+          "triangles": 48,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.635,
+              0,
+              -0.15
+            ],
+            "max": [
+              1.635,
+              1.15,
+              0.15
+            ]
+          },
+          "fnv1a": "ac0d0420",
+          "bytes": 8403
+        },
+        {
+          "file": "abyss_fence_lod1.obj",
+          "triangles": 36,
+          "surfaces": 1,
+          "bounds": {
+            "min": [
+              -1.635,
+              0,
+              -0.15
+            ],
+            "max": [
+              1.635,
+              1.15,
+              0.15
+            ]
+          },
+          "fnv1a": "174ba1a1",
+          "bytes": 6310
+        }
+      ]
+    }
+  },
+  "sourceTextures": {
+    "bark": "ef4150392bcaa4581160db54ee5a9b8886af4f8ed664e5294edc3ae9e5bf0248",
+    "leaves": "ebe2f7855363b0016fb48e9419046b63c0c4c5d18f731bcf028874ef3035c6f9",
+    "stone": "17e287f05c73089f6330177ae7e2fc03714657e8412f5116bf81dcd22dea9563",
+    "wood": "c30f2cc5ed8c668f9a7d5ec21cf35dd66a43e768dc5405e9e7c7b4673cbda761",
+    "roof": "f9569cc8665d047af05decb082b6180bf4a138b694987c210c2b31046bfe691e",
+    "plaster": "27cf77c42385b512b4b5caf297d5f49179441be954021c5ca1e3b6218ac791b6",
+    "forest_ground": "85790fdfb019555b6c18acdf3425dac9e12f9dd223f6b9046d70d20f1bf6f81b",
+    "ash_ground": "38dca19ea3e1b565c9eb75905a6a85afbe739f8f748a21fe537d45b22a1d352a",
+    "frost_ground": "c5929f6c918559832b2fbdfa3f2020ce705fbe76454177f95e91706f99db7160",
+    "citadel_ground": "2f8d18553c0ac4995716590ac29ea6d41c23836c776e9677b399b66f5e103e4e",
+    "abyss_ground": "ad6cbc7d40bf28ba592888016341b6649aa3dd71a4a8d6d85982dbabac89f918",
+    "ash_stone": "85ea048634fd5a99947f5a76d1340c43a35ec29d62ab560dfab432bb59cfbd55",
+    "frost_stone": "27169db68cc8d7fcbd0f886807211ce5850120825d4a7276ce6dea5cd1a9d695",
+    "citadel_stone": "3c38a780d60665a0f6b7d7cff0d129fc9b9fe44c28de05bfd50e7cd2a3661973",
+    "abyss_stone": "47a34f294faf228c8d56cce1d28d56a418e845fab4aafa5191ceb3e3fcddbb0c"
+  },
+  "materials": {
+    "forest.mtl": "420dfdde",
+    "ash.mtl": "7f33426c",
+    "frost.mtl": "af7da987",
+    "citadel.mtl": "a8a38fa1",
+    "abyss.mtl": "440c7bf8"
+  }
+}
