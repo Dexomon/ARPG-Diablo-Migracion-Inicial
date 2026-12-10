@@ -39,7 +39,7 @@ func _ready() -> void:
 	_close=Style.button(header,"Cerrar · Esc",panel.hide)
 	_close.size_flags_horizontal=Control.SIZE_SHRINK_END
 	_balance = Style.label(frame,"",Style.GOOD,18)
-	Style.label(frame,"Planificá tu ruta · efectos de combate aún no activos",Style.MUTED,14)
+	Style.label(frame,"Planificá tu ruta · bonificaciones piloto activas al asignar",Style.MUTED,14)
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(columns)
