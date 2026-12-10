@@ -36,6 +36,10 @@ var creature_content: Dictionary = {}
 var display_name := ""
 var attack_spec: Dictionary = {}
 var attack_plan: Dictionary = {}
+# Dormancy is runtime-only. The original node, HP, ID and transform stay live.
+const REGION_SLEEP_DISTANCE := 48.0
+const REGION_WAKE_DISTANCE := 36.0
+var _region_dormant := false
 
 func attack_label() -> String:
 	match attack_spec.get("shape","disk"):
@@ -137,13 +141,50 @@ func _resolve_attack() -> bool:
 	timer = attack_spec.recovery
 	return hit
 
+## Only Arena calls this at the regional population tick. Hysteresis keeps
+## distant idle bodies from scheduling physics every frame. Keep collision,
+## group membership and node identity so targeting, site events and receipts
+## still refer to exactly the same actor. Never sleep a pending attack/status.
+func update_region_dormancy(observer: Vector3) -> bool:
+	if not has_meta("region_spawn_id") or not health.alive(): return false
+	var delta := observer-global_position
+	delta.y=0.0
+	var distance_squared := delta.length_squared()
+	var busy := state not in [State.IDLE,State.CHASE] or not attack_plan.is_empty() or skill_slow>0.0 or skill_stun>0.0 or skill_mark>0.0
+	if _region_dormant:
+		if busy or distance_squared<=REGION_WAKE_DISTANCE*REGION_WAKE_DISTANCE:
+			_wake_region_actor()
+		return _region_dormant
+	# Do not take ownership of a physics callback disabled by another system.
+	if boss or busy or not is_physics_processing() or distance_squared<=REGION_SLEEP_DISTANCE*REGION_SLEEP_DISTANCE:
+		return false
+	_region_dormant=true
+	state=State.IDLE
+	velocity=Vector3.ZERO
+	visual.play("idle")
+	if visual.animation_player!=null: visual.animation_player.active=false
+	set_physics_process(false)
+	return true
+
+func region_dormant() -> bool:
+	return _region_dormant
+
+func _wake_region_actor() -> void:
+	if not _region_dormant: return
+	_region_dormant=false
+	if not health.alive(): return
+	set_physics_process(true)
+	if visual.animation_player!=null: visual.animation_player.active=true
+
 func receive_hit(amount: int) -> bool:
+	_wake_region_actor()
 	var before: int = health.current
 	if not health.damage(roundi(amount*1.3) if skill_mark>0 else amount): return false
 	feedback.damage_number(before - health.current, Color("#f0cd8a"), 3.0 if boss else 2.0)
 	return true
 
 func _defeat() -> void:
+	_region_dormant=false
 	visual.set_selected(false)
 	state = State.DEAD
 	attack_plan = {}

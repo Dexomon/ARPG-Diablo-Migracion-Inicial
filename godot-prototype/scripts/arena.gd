@@ -99,6 +99,9 @@ const REGION_SPAWN_RADIUS := 42.0
 const REGION_SPAWN_BATCH := 32
 var _region_spawn_pending: Array[Dictionary] = []
 var _region_spawn_timer := 0.0
+var _region_population_last_usec := 0
+var _region_population_last_batch := 0
+var _region_population_peak_nodes := 0
 var boss_spawned: bool = false
 const DungeonBridge = preload("res://scripts/integration/dungeon_scene_bridge.gd")
 const DungeonView = preload("res://scripts/world/dungeon_view.gd")
@@ -728,6 +731,9 @@ func _clear_cursor_selection() -> void:
 func _dispose_world() -> void:
 	_region_spawn_pending.clear()
 	_region_spawn_timer=0.0
+	_region_population_last_usec=0
+	_region_population_last_batch=0
+	_region_population_peak_nodes=0
 	_clear_cursor_selection()
 	waypoint_node=null
 	waypoint_cell=Vector2i(-1,-1)
@@ -1155,13 +1161,24 @@ func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 ## Materialize nearby packs in small batches, nearest first. Pending members
 ## count toward remaining before they get a node. No respawn or reward on load.
 func _tick_region_population(delta: float, immediate: bool = false) -> void:
-	if region_journey==null or not is_instance_valid(_zone) or not player.health.alive() or _region_spawn_pending.is_empty(): return
+	if region_journey==null or not is_instance_valid(_zone) or not player.health.alive(): return
 	if not immediate:
 		if get_tree().paused or _transitioning: return
 		_region_spawn_timer-=delta
 		if _region_spawn_timer>0: return
 	_region_spawn_timer=.20
+	var started_usec := Time.get_ticks_usec()
 	var origin: Vector3 = player.global_position
+	var alive_nodes := 0
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or not enemy.health.alive(): continue
+		alive_nodes+=1
+		enemy.update_region_dormancy(origin)
+	_region_population_last_batch=0
+	_region_population_peak_nodes=maxi(_region_population_peak_nodes,alive_nodes)
+	if _region_spawn_pending.is_empty():
+		_region_population_last_usec=Time.get_ticks_usec()-started_usec
+		return
 	var nearby: Array[Dictionary] = []
 	for row in _region_spawn_pending:
 		var distance: float = origin.distance_squared_to(row.pos)
@@ -1176,10 +1193,28 @@ func _tick_region_population(delta: float, immediate: bool = false) -> void:
 		remaining-=1
 		if not region_journey.defeated(member.id):
 			_spawn(row.pos,false,row.profile,member.id,row.creature)
+			_region_population_last_batch+=1
 	var waiting: Array[Dictionary] = []
 	for row in _region_spawn_pending:
 		if not consumed.has(row.spawn.id): waiting.append(row)
 	_region_spawn_pending=waiting
+	_region_population_peak_nodes=maxi(_region_population_peak_nodes,alive_nodes+_region_population_last_batch)
+	_region_population_last_usec=Time.get_ticks_usec()-started_usec
+
+## Read-only instrumentation for the D/C harness. No save, rewards, FPS
+## prediction or sampling while paused. Logical population includes dormant.
+func region_population_snapshot() -> Dictionary:
+	if region_journey==null or not is_instance_valid(_zone): return {}
+	var active := 0
+	var dormant := 0
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or not enemy.health.alive(): continue
+		if enemy.region_dormant(): dormant+=1
+		else: active+=1
+	return {"zoneId":region_journey.zone(),"remaining":remaining,"pending":_region_spawn_pending.size(),
+		"active":active,"dormant":dormant,"liveNodes":active+dormant,
+		"peakLiveNodes":_region_population_peak_nodes,"lastBatch":_region_population_last_batch,
+		"lastTickUsec":_region_population_last_usec,"balanced":remaining==active+dormant+_region_spawn_pending.size()}
 
 func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "", creature: Dictionary = {}, campaign_elite_id: String = "") -> void:
 	var enemy := Enemy.new()
