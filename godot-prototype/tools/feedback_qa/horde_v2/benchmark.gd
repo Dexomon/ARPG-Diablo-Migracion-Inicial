@@ -5,7 +5,7 @@ const Metrics = preload("res://scripts/feedback_qa/metrics.gd")
 const Report = preload("res://scripts/feedback_qa/report.gd")
 const Probe = preload("res://scripts/presentation_v2/services/population_probe.gd")
 const Kit = preload("res://scripts/presentation_v2/world/act_art_kit.gd")
-const Signs = preload("res://scripts/presentation_v2/services/service_sign.gd")
+const Stations = preload("res://scripts/presentation_v2/services/service_station.gd")
 const FIXTURE := "res://tests/presentation_v2/services/horde_fixture.json"
 func _initialize()->void:
 	call_deferred("_run")
@@ -39,7 +39,7 @@ func _run()->void:
 		for lod in [0,1]:
 			var registry := Creatures.new()
 			var kit := Kit.new()
-			var signs := Signs.new()
+			var stations := Stations.new()
 			var before := Metrics.capture(0,0,{}, {},headless)
 			var stage := Node3D.new()
 			root.add_child(stage)
@@ -61,10 +61,19 @@ func _run()->void:
 			plane.size=Vector2(48,48)
 			ground.mesh=plane
 			stage.add_child(ground)
-			var sign := signs.build("mercader-shop","forest",lod==1)
-			if sign!=null:
-				sign.position=Vector3(-20,0,-20)
-				stage.add_child(sign)
+			for j in range(2):
+				var id := "mercader-shop" if j==0 else "herrero-equipment"
+				var station := stations.build(id,"forest",lod==1)
+				if station!=null:
+					station.position=Vector3(-20+j*7,0,-20)
+					stage.add_child(station)
+			var placements: Array = []
+			for j in range(8):
+				placements.append({"id":"qa/art/%d"%j,"kitId":"art-v2/forest/vegetation" if j%2==0 else "art-v2/forest/rock",
+					"position":Vector3(20,0,-19+j*5)})
+			var decor := kit.build_sector(placements,[],lod)
+			if decor!=null: stage.add_child(decor)
+			else: valid=false
 			var actors: Array[Node3D] = []
 			var spawn_ms: Array = []
 			var fallback := 0
@@ -86,6 +95,7 @@ func _run()->void:
 			await process_frame
 			var appearance_ms := float(Time.get_ticks_usec()-start)/1000.0
 			var counts := _counts(stage)
+			var actual_preview_count := actors.size()
 			var collect := Metrics.new()
 			var previous := Time.get_ticks_usec()
 			for frame in range(int(data.warmup)+int(data.samples)):
@@ -105,20 +115,20 @@ func _run()->void:
 			await process_frame
 			await process_frame
 			kit.clear()
-			signs.clear()
+			stations.clear()
 			var cleared := not is_instance_valid(stage)
 			var after := Metrics.capture(0,0,{}, {},headless)
 			var pop := []
 			for logical in data.logicalCounts:
 				pop.append({"synthetic":true,"snapshot":Probe.fixture(int(logical),count,0)})
-			var result := {"actorCount":count,"synthetic":true,"lod":lod,"logicalFixtures":pop,"previewCount":count,
+			var result := {"actorCount":count,"synthetic":true,"lod":lod,"logicalFixtures":pop,"previewCount":actual_preview_count,
 				"fallbacks":fallback,"animated":animated,"sceneCounts":counts,"appearanceMs":appearance_ms,
 				"spawnMs":{"median":Metrics.percentile(spawn_ms,0.5),"p95":Metrics.percentile(spawn_ms,0.95),"p99":Metrics.percentile(spawn_ms,0.99)},
 				"cleanupMs":float(Time.get_ticks_usec()-cleanup)/1000.0,"cleared":cleared,"before":before,"after":after,
 				"structuralEstimate":row.lod0 if lod==0 else row.lod1,"summary":collect.summary(),"samples":collect.rows()}
 			results.append(result)
 			print("HORDE ",count," LOD ",lod," frame ms ",result.summary.frameMs," spawn ",result.spawnMs," counts ",counts)
-			valid=valid and cleared and fallback==0 and animated==count and spawn_ms.size()==count and collect.rows().size()==int(data.samples)
+			valid=valid and cleared and actual_preview_count==count and fallback==0 and animated==count and spawn_ms.size()==count and collect.rows().size()==int(data.samples)
 			for i in range(result.samples.size()):
 				var sample: Dictionary=result.samples[i]
 				detail_rows.append([str(count),str(lod),str(i),str(sample.frameMs),str(sample.workMs),str(sample.memoryBytes),"" if sample.drawCalls==null else str(sample.drawCalls)])

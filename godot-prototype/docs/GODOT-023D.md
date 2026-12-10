@@ -7,3 +7,5 @@ Base #162 8ce69ead0c1462ba5e7641c181d4de8a7cd6008c. Cinco señales SVG originale
 | 128 | 157736 | 72760 | 1945 | 1896 |
 | 256 | 314668 | 145162 | 3890 | 3788 |
 No hay Godot ni GPU en el entorno D, por tanto smoke, importación, latencia, memoria, FPS, medición real de drawcalls y limpieza runtime pendientes; no afirmar benchmark ejecutado. Harness usa previews, no combate; 640/832 lógicos son fixtures. CORE-023/038 y backlog permanecen pendientes. C/A ejecutar en copia aislada, verificar 049A y #158 separadamente. 
+
+Revisión adicional: 80 comprobaciones independientes del fixture remoto, sumas LOD, IDs ServiceCatalog y SVG; dos estaciones decorativas originales, smoke ampliado y harness usa ambas más sector 019D. No pruebas de Godot ejecutadas. Se corrigió previewCount para reportar instancias efectivas aunque falle el spawn de prueba.
