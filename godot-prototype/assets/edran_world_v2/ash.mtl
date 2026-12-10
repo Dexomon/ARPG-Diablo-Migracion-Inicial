@@ -1,0 +1,68 @@
+# Edran original; texture links to GODOT-014D
+newmtl bark
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+map_Kd ../edran_world_textures/bark.png
+
+newmtl leaves
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+map_Kd ../edran_world_textures/leaves.png
+
+newmtl stone
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+map_Kd ../edran_world_textures/ash_stone.png
+
+newmtl wood
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+map_Kd ../edran_world_textures/wood.png
+
+newmtl roof
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+map_Kd ../edran_world_textures/roof.png
+
+newmtl plaster
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+map_Kd ../edran_world_textures/plaster.png
+
+newmtl ground
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+map_Kd ../edran_world_textures/ash_ground.png
+
+newmtl accent
+Kd 0.8314 0.6392 0.3961
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+
+newmtl metal
+Kd 0.7804 0.6706 0.5098
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+
+newmtl dark
+Kd 0.3843 0.2745 0.1843
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+
