@@ -43,6 +43,8 @@ var workshop = Workshop.new()
 var workshop_panel
 const ArtisanPanel = preload("res://scripts/ui/artisan_panel.gd")
 var artisan_panel
+const MerchantPanel = preload("res://scripts/ui/merchant_panel.gd")
+var merchant_panel
 var _outlined_enemy: Node3D
 const Paragon = preload("res://scripts/progression/paragon_allocation.gd")
 const ParagonPanel = preload("res://scripts/progression/paragon_panel.gd")
@@ -366,6 +368,11 @@ func _ready() -> void:
 			artisan_panel.open_workshop = func(): _toggle_menu(legacy_workshop_panel if legacy_workshop_panel != null else workshop_panel)
 			artisan_panel.open_gems = func(): _toggle_menu(workshop_panel)
 			add_child(artisan_panel)
+			merchant_panel=MerchantPanel.new()
+			merchant_panel.authority=workshop
+			merchant_panel.character_id=Profile.campaign_id(selected_class,character_id)
+			merchant_panel.allowed=func(): return _merchant_contact()
+			add_child(merchant_panel)
 	if workshop.cube_ready():
 		cube_panel = CubePanel.new()
 		cube_panel.authority = workshop
@@ -763,7 +770,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -1768,6 +1775,9 @@ func _campaign_snapshot() -> Dictionary:
 		return campaign.snapshot(_campaign_dialogue,services)
 	return campaign.snapshot()
 
+func _merchant_contact() -> bool:
+	return calibrated and not _transitioning and not _changing_class and is_instance_valid(player) and player.health.alive() and interior_view!=null and _campaign_npc=="mercader" and interior_view.nearby(player)=="mercader"
+
 func _campaign_action(intent: Dictionary) -> bool:
 	if campaign == null or campaign_panel == null or not campaign_panel.panel.visible or _transitioning or not player.health.alive(): return false
 	if intent.get("kind") == "track" and intent.size() == 3:
@@ -1786,7 +1796,9 @@ func _campaign_action(intent: Dictionary) -> bool:
 			campaign.record("interact","mapa",interior_view.layout.id,_run_id+"/npc/mapa/"+str(campaign._state.revision))
 		if artisan_panel != null and service.kind in ["workshop","merchant"]:
 			var npc_id: String = _campaign_npc
-			if npc_id == "joyero": _toggle_menu(workshop_panel)
+			if service.kind=="merchant" and npc_id=="mercader" and merchant_panel!=null:
+				_toggle_menu(merchant_panel)
+			elif npc_id == "joyero": _toggle_menu(workshop_panel)
 			else:
 				artisan_panel.configure(npc_id)
 				_toggle_menu(artisan_panel)

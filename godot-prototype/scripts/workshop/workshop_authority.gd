@@ -4,6 +4,17 @@ signal changed
 const Resonance = preload("res://scripts/integration/resonance_bridge.gd")
 const CUBE_COMMANDS := ["extract","ascend","transmute","distill","assign","clear"]
 const GemBridge = preload("res://scripts/integration/gem_bridge.gd")
+const Trade = preload("res://scripts/merchant_core/trade.gd")
+const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
+const MERCHANT_STOCK_LIMIT := 8
+const MERCHANT_BUYBACK_LIMIT := 24
+const MERCHANT_QUOTE_MS := 600000
+var _merchant_character := ""
+var _merchant_revision := 0
+var _merchant_expiry := 0
+var _merchant_stock := {}
+var _merchant_buyback := {}
+var _merchant_pending_receipt := ""
 const ECON := "res://loot/economy_api.gd"
 const GEMS := "res://loot/gems_api.gd"
 const GEM_COMMANDS := ["add", "insert", "remove", "combine"]
@@ -330,3 +341,139 @@ func restore_state(input: Dictionary) -> bool:
 	_economy = next_economy
 	_cube = next_cube
 	return true
+
+## Merchant pilot — authority is this workshop, not the panel. Stock and
+## buyback are session-only; wallet, canonical ownership and receipt ledgers
+## use the existing profile format. No selling modified/rare/identity gear.
+func _merchant_pristine(wrapper: Dictionary) -> bool:
+	if wrapper.is_empty() or int(wrapper.get("added",0))!=0 or wrapper.sockets.any(func(g): return g!=null): return false
+	var item: Dictionary=wrapper.original
+	if item.rarity not in ["común","poco común"] or not _econ.history_for(_economy,item.id).is_empty(): return false
+	var meta:=identity(item)
+	return meta.get("unique")==null and meta.get("set")==null
+
+func _merchant_price(wrapper: Dictionary, action: String) -> int:
+	var quote: Dictionary=_econ.salvage_quote(wrapper)
+	if quote.is_empty(): return 0
+	var sell_price:=maxi(1,int(quote.gold))
+	return 150+6*sell_price if action=="buy" else sell_price
+
+func _merchant_start(character: String) -> bool:
+	if not ready() or _busy or character.strip_edges().is_empty(): return false
+	if not _merchant_character.is_empty(): return _merchant_character==character
+	var loot:=LootBridge.new()
+	if not loot.enable(): return false
+	var token:=Crypto.new().generate_random_bytes(16).hex_encode()
+	var seed:=randi()
+	var stock: Dictionary={}
+	for i in range(96):
+		var ctx:=_context().merged({"rewardId":"merchant-stock/"+token+"/"+str(i),"source":"normal"},true)
+		var piece:=loot.generate(ctx,seed,i)
+		if piece.is_empty() or not loot.can_equip(piece,_inventory.character_class,_inventory.level) or _inventory.owns(piece.id) or stock.has(piece.id): continue
+		var wrapper: Dictionary=_gems.socketed_item(piece)
+		if not _merchant_pristine(wrapper): continue
+		stock[piece.id]=wrapper
+		if stock.size()>=MERCHANT_STOCK_LIMIT: break
+	_merchant_stock=stock
+	_merchant_character=character
+	return true
+
+func _merchant_offer(wrapper: Dictionary, action: String, protected: bool) -> Dictionary:
+	var item: Dictionary=wrapper.original
+	var label: String=_inventory.label_for(item)
+	return {"id":action+":"+item.id,"itemId":item.id,"action":action,"name":label,"slot":item.slot,
+		"description":_inventory.details_for(item)+("\nPieza protegida: no se puede vender en este piloto." if protected else ""),
+		"price":_merchant_price(wrapper,action),"stock":1,"expiresAt":_merchant_expiry,"protected":protected}
+
+func _merchant_model() -> Dictionary:
+	if not ready() or _merchant_character.is_empty(): return {}
+	var offers: Array=[]
+	for wrapper in _merchant_stock.values():
+		if not _inventory.owns(wrapper.original.id): offers.append(_merchant_offer(wrapper,"buy",false))
+	for wrapper in _merchant_buyback.values():
+		if not _inventory.owns(wrapper.original.id): offers.append(_merchant_offer(wrapper,"buyback",false))
+	var equipped:=_equipped_ids()
+	for wrapper in _shop.items:
+		if wrapper.original.id in equipped: continue
+		offers.append(_merchant_offer(wrapper,"sell",not _merchant_pristine(wrapper) or _merchant_buyback.size()>=MERCHANT_BUYBACK_LIMIT))
+	var receipts: Array=[]
+	for receipt in _economy.receipts:
+		if str(receipt).begins_with("merchant/"): receipts.append(receipt)
+	return {"characterId":_merchant_character,"merchantId":"mercader","currency":"Oro","revision":_merchant_revision,
+		"balance":wallet_gold(),"freeSlots":maxi(0,_inventory.capacity-_inventory.bag().size()),
+		"fixture":false,"receipts":receipts,"offers":offers}
+
+func merchant_snapshot(character: String, now: int) -> Dictionary:
+	if now<0 or not _merchant_start(character): return {}
+	_merchant_revision+=1
+	_merchant_expiry=now+MERCHANT_QUOTE_MS
+	_merchant_pending_receipt=""
+	return _merchant_model()
+
+func merchant_receipt() -> String:
+	if not ready() or _busy or _merchant_character.is_empty(): return ""
+	_merchant_pending_receipt="merchant/"+Crypto.new().generate_random_bytes(16).hex_encode()
+	return _merchant_pending_receipt
+
+func merchant_execute(character: String, request: Dictionary, now: int) -> Dictionary:
+	if not ready() or _busy or character!=_merchant_character or character.is_empty() or now<0: return {}
+	if request.size()!=2 or not request.get("receipt") is String or not request.get("quote") is Dictionary: return {}
+	var receipt: String=request.receipt
+	if receipt.is_empty() or receipt!=_merchant_pending_receipt: return {}
+	# One-use server-side intent, including on rejection. No receipt replay.
+	_merchant_pending_receipt=""
+	if receipt in _shop.receipts or receipt in _economy.receipts: return {}
+	var model:=_merchant_model()
+	var validated:=Trade.intent(model,request.quote,now,receipt)
+	if validated.is_empty() or validated!=request or validated.quote.fixture: return {}
+	var quote: Dictionary=validated.quote
+	var id: String=quote.itemId
+	var action: String=quote.action
+	var next_shop:=_shop.duplicate(true)
+	var next_economy:=_economy.duplicate(true)
+	var next_stock:=_merchant_stock.duplicate(true)
+	var next_buyback:=_merchant_buyback.duplicate(true)
+	var wrapper: Dictionary={}
+	if action=="sell":
+		if id in _equipped_ids() or next_buyback.size()>=MERCHANT_BUYBACK_LIMIT: return {}
+		for entry in next_shop.items:
+			if entry.original.id==id:
+				wrapper=entry
+				break
+		if not _merchant_pristine(wrapper) or quote.price!=_merchant_price(wrapper,"sell") or next_buyback.has(id): return {}
+		next_shop.items.erase(wrapper)
+		next_shop.wallet.gold+=quote.price
+		next_buyback[id]=wrapper
+	elif action in ["buy","buyback"]:
+		var source: Dictionary=next_stock if action=="buy" else next_buyback
+		wrapper=source.get(id,{})
+		if not _merchant_pristine(wrapper) or _inventory.owns(id) or not _validate_pickup(wrapper.original): return {}
+		if _inventory.bag().size()>=_inventory.capacity or quote.price!=_merchant_price(wrapper,action) or next_shop.wallet.gold<quote.price: return {}
+		next_shop.wallet.gold-=quote.price
+		next_shop.items.append(wrapper)
+		source.erase(id)
+	else: return {}
+	next_economy.receipts.append(receipt)
+	next_shop=_gems.workshop(next_shop)
+	if next_shop.is_empty(): return {}
+	next_economy=_econ.verify_economy(next_economy,next_shop)
+	if next_economy.is_empty() or not _validate_equipment(_inventory.equipment(),next_shop): return {}
+	var next_cube:=_cube
+	if cube_ready():
+		next_cube=_resonance.verify(_cube,next_shop,next_economy)
+		if next_cube.is_empty(): return {}
+	var originals: Array=next_shop.items.map(func(item): return item.original)
+	_busy=true
+	if not _inventory.apply_workshop_owned(originals,false):
+		_busy=false
+		return {}
+	_shop=next_shop
+	_economy=next_economy
+	_cube=next_cube
+	_merchant_stock=next_stock
+	_merchant_buyback=next_buyback
+	_merchant_revision+=1
+	_inventory.changed.emit()
+	changed.emit()
+	_busy=false
+	return {"receipt":receipt,"action":action,"itemId":id,"gold":quote.price}
