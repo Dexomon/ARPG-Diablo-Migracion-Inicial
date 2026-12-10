@@ -81,19 +81,19 @@ const DATA := {
       "secretSite": "",
       "steps": [
         {
-          "id": "shelter",
+          "id": "outpost",
           "kind": "inspect",
           "zoneId": "f0",
-          "targetId": "site/f0/shelter",
-          "text": "Registrá el estado del techo de camino.",
+          "targetId": "site/f0/outpost",
+          "text": "Registrá las señales de tránsito del puesto de vigía.",
           "count": 1
         },
         {
-          "id": "signal",
+          "id": "camp",
           "kind": "inspect",
           "zoneId": "f0",
-          "targetId": "site/f0/trail",
-          "text": "Compará la señal alta con el refugio.",
+          "targetId": "site/f0/camp",
+          "text": "Contrastá el registro con el campamento sin alterar sus objetos.",
           "count": 1
         },
         {
