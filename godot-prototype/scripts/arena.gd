@@ -1776,7 +1776,7 @@ func _campaign_snapshot() -> Dictionary:
 	return campaign.snapshot()
 
 func _merchant_contact() -> bool:
-	return calibrated and not _transitioning and not _changing_class and is_instance_valid(player) and player.health.alive() and interior_view!=null and _campaign_npc=="mercader" and interior_view.nearby(player)=="mercader"
+	return calibrated and not _transitioning and not _changing_class and is_instance_valid(player) and player.health.alive() and interior_view!=null and interior_view.nearby(player)=="mercader"
 
 func _campaign_action(intent: Dictionary) -> bool:
 	if campaign == null or campaign_panel == null or not campaign_panel.panel.visible or _transitioning or not player.health.alive(): return false
