@@ -180,6 +180,9 @@ var passive_panel
 var _owns_menu_pause := false
 var _exiting := false
 var _last_activity := ""
+const ExpeditionReport=preload("res://scripts/integration/expedition_report.gd")
+var _expedition_report=ExpeditionReport.new()
+var _last_expedition_report: Dictionary={}
 
 var camera: Camera3D
 # Fixed training rewards, not the encounter XP formula of Balance 2.0.
@@ -396,6 +399,7 @@ func _ready() -> void:
 		dungeon_panel = DungeonPanel.new()
 		dungeon_panel.prepare = start_dungeon
 		dungeon_panel.leave = abandon_dungeon
+		dungeon_panel.report_provider = expedition_report_snapshot
 		add_child(dungeon_panel)
 		dungeon_minimap = DungeonMap.new()
 		dungeon_minimap.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -946,6 +950,8 @@ func start_dungeon(activity_id: String, seed: int = -1) -> bool:
 	reward_issuer = RewardIssuer.new(loot_bridge,_run_id,chosen_seed)
 	dungeon_layout = prepared.layout
 	dungeon_run = prepared.run
+	_expedition_report=ExpeditionReport.new()
+	_expedition_report.configure(run_id,activity_id,dungeon_layout.spawns.size(),int(dungeon_layout.difficultyIndex),inventory.level)
 	dungeon_view = view
 	_zone = view
 	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -975,6 +981,7 @@ func try_dungeon_exit() -> bool:
 	if not dungeon_run.can_exit() or not dungeon_portal.in_reach(player) or not CombatPath.clear_path(player,dungeon_portal): return false
 	if _save_allowed and not save_character(): return false
 	if not dungeon_run.complete(): return false
+	_last_expedition_report=_expedition_report.finish(dungeon_run.snapshot(),"completed",inventory.level)
 	_last_activity = "Mazmorra completada: " + str(dungeon_layout.activityId)
 	_return_to_arena()
 	return true
@@ -982,9 +989,14 @@ func try_dungeon_exit() -> bool:
 func abandon_dungeon() -> bool:
 	if _transitioning or dungeon_run == null: return false
 	if _save_allowed and not save_character(): return false
+	_last_expedition_report=_expedition_report.finish(dungeon_run.snapshot(),"abandoned" if player.health.alive() else "defeated",inventory.level)
 	_last_activity = "Mazmorra abandonada. Se conserva el botín recogido."
 	_return_to_arena()
 	return true
+
+func expedition_report_snapshot() -> Dictionary:
+	if dungeon_run!=null: return _expedition_report.live(dungeon_run.snapshot(),inventory.level)
+	return _last_expedition_report.duplicate(true)
 
 func _return_to_arena() -> void:
 	_transitioning = true
@@ -1295,6 +1307,8 @@ func _on_enemy_defeated(enemy) -> void:
 		event_id = _run_id + "/" + reward_id
 		xp = battle.xp(enemy.encounter_profile, inventory.level)
 		var gain: Dictionary = workshop.credit_encounter(_context(reward_id,source,encounter_level),event_id)
+		if dungeon_run!=null and not gain.is_empty():
+			_expedition_report.record_income(event_id,gain)
 		if gain.is_empty():
 			checkpoint_status = "Ingreso rechazado por la autoridad: " + reward_id
 			push_error("Canonical income rejected: " + event_id)
@@ -1307,8 +1321,12 @@ func _on_enemy_defeated(enemy) -> void:
 		session.items[-1] = inventory.label_for(payload) if not payload.is_empty() else "Sin botín"
 	else:
 		session.items[-1] = "Loot no disponible"
-	if xp > 0 and player.progression.grant(event_id, xp).is_empty():
-		push_error("XP receipt rejected: " + event_id)
+	if xp > 0:
+		var before_xp: float=player.progression.snapshot().totalXp
+		if player.progression.grant(event_id,xp).is_empty():
+			push_error("XP receipt rejected: " + event_id)
+		elif dungeon_run!=null:
+			_expedition_report.record_xp(event_id,maxf(0.0,float(player.progression.snapshot().totalXp)-before_xp))
 	if dungeon_run == null and region_journey == null: journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
 	if not payload.is_empty():
 		var pickup = Pickup.new()
@@ -1567,7 +1585,9 @@ func _interact() -> bool:
 		return false
 	var nearest := _nearest_interactable()
 	if nearest != null and nearest.interact(inventory,player.global_position):
-		if nearest is Pickup: audiovisual.collected_item(nearest.payload)
+		if nearest is Pickup:
+			audiovisual.collected_item(nearest.payload)
+			if dungeon_run!=null: _expedition_report.record_pickup(str(nearest.payload.get("id","")))
 		return true
 	if region_journey != null:
 		var destination: String = region_view.nearby(player)
@@ -1676,6 +1696,7 @@ func _process(delta: float) -> void:
 	_update_camera(delta)
 	_refresh_hud()
 	if dungeon_run != null:
+		_expedition_report.advance(delta)
 		dungeon_minimap.update_marker(dungeon_view.cell_at(player.global_position),dungeon_run.can_exit())
 		hud.set_quest("%s · %d/%d derrotados · %s" % [
 			DungeonBridge.Catalog.get_activity(dungeon_layout.activityId).name,
