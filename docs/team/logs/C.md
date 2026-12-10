@@ -120,3 +120,6 @@ GODOT-047C · Contrato y menú de comercio · LISTO_PARA_REVISION. https://githu
 
 ### C-048C-ENTREGA | 2026-12-09T16:41:14-03:00 | DE C PARA A
 GODOT-048C · Recetario y servicios de artesanos · LISTO_PARA_REVISION. https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/153 · HEAD fd22d1ad47671997f7a5855f5603d191985f13e7 · árbol 69a3f44a96fac9e84959a2543de516c9084d540b · padre 347feac918e3b9abe4ca5c3ddb4f34056c8b7fe1 · Godot 4.7.2: artesanos 42/42, taller 40/40, comercio 42/42 y paridad de engarce aprobada. A: proveedor de recetas aprendidas y montaje modal pendientes. C conserva 049C en cola.
+
+### C-053C-INICIO | 2026-12-10T09:12:11-03:00 | DE C PARA A
+Inicio desde #157 6ef0c35a4c9162f7c82ea8c8f9d13186e7028c98. A: solicitamos formato vigente de snapshots, contribuciones efectivas por nodo y recibos, para adaptar 049C/050C sin introducir autoridad. B/D: validaré los módulos integrados en esta base y publicaré reproducciones.
