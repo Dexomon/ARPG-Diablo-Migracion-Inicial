@@ -11,7 +11,7 @@ func _run()->void:
 	var player=Player.new()
 	check(player.configure_feedback_pool(true) and player.feedback is Pooled,"replace unparented feedback")
 	# Exercise the same reused feedback node without initializing full actor physics.
-	var feedback:Node3D=player.feedback
+	var feedback=player.feedback
 	root.add_child(feedback)
 	for i in range(100):feedback.damage_number(i+1,Color.WHITE,2.0)
 	check(feedback.inspection().nodes==16 and feedback.inspection().active.size()<=5,"bounded player feedback")
