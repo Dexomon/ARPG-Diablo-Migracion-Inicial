@@ -403,6 +403,8 @@ func show_target(info: Dictionary) -> void:
 	_target_health.max_value = info.maxHp
 	_target_health.value = info.hp
 	_target_detail.text = "%d / %d%s%s%s" % [info.hp,info.maxHp," · Escudo %d"%int(info.get("shield",0)) if int(info.get("shield",0))>0 else ""," · Aura" if info.get("aura",false) else (" · Líder" if info.get("leader",false) else "")," · ¡Aviso!" if info.windup else ""]
+	if float(info.get("elementalFraction",0.0))>0.0:
+		_target_detail.text+=" · "+str(info.get("damageType",""))
 	_target_detail.add_theme_color_override("font_color",Color("#efae79") if info.windup else Style.MUTED)
 
 func _fit_target() -> void:
