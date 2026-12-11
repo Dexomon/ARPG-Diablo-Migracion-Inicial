@@ -112,6 +112,7 @@ var blessings:Blessings
 const RegionalTreasure=preload("res://scripts/integration/regional/treasure_chest.gd")
 var regional_treasures:Dictionary={}
 var _alerted_region_packs:Dictionary={}
+var _regional_shields:Dictionary={}
 const REGION_SPAWN_RADIUS := 68.0
 const REGION_SPAWN_BATCH := 32
 var _region_spawn_pending: Array[Dictionary] = []
@@ -813,6 +814,7 @@ func _dispose_world() -> void:
 	_zone = null
 
 func _fresh_run(prefix: String) -> void:
+	_regional_shields.clear()
 	kill_streak.reset()
 	_run_id = prefix + ":" + Crypto.new().generate_random_bytes(16).hex_encode()
 	_spawn_sequence = 0
@@ -1331,6 +1333,10 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 		enemy.set_meta("region_run_id",_run_id)
 		enemy.path_provider = region_view.next_waypoint
 		enemy.regional_hit.connect(_alert_region_pack)
+		if not boss and campaign_elite_id.is_empty() and Enemy.regional_shield_eligible(spawn_id) and not creature.get("wanderingBoss",false):
+			enemy.shield_enabled=true
+			enemy.initial_shield=int(_regional_shields.get(spawn_id,-1))
+			enemy.shield_changed.connect(_remember_regional_shield.bind(spawn_id,_run_id))
 	elif not spawn_id.is_empty():
 		enemy.set_meta("dungeon_spawn_id",spawn_id)
 		enemy.set_meta("dungeon_run_id",_run_id)
@@ -1345,6 +1351,9 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 
 # At most one group scan per roaming pack per zone visit. No cross-pack
 # alerts, no newly spawned actors, and no change to encounter receipts.
+func _remember_regional_shield(value:int,id:String,run:String)->void:
+	if region_journey!=null and run==_run_id:_regional_shields[id]=value
+
 func _alert_region_pack(enemy)->void:
 	if region_journey==null or _transitioning or get_tree().paused or not is_instance_valid(player) or not player.health.alive():return
 	if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or enemy.get_meta("region_run_id","")!=_run_id:return

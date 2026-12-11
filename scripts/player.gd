@@ -61,7 +61,7 @@ func _hit_calibrated_impl(target, skill: String = "", committed_stats: Dictionar
 	var before:int=target.health.current
 	var amount:int=roundi(outcome.damage*skill_runtime.damage_multiplier()) if skill_runtime!=null else outcome.damage
 	if not target.receive_hit(amount): return false
-	last_combat_event = ("Crítico" if outcome.critical else "Golpe") + " · %d" % (before-target.health.current)
+	last_combat_event = "Escudo absorbió el impacto" if before==target.health.current else (("Crítico" if outcome.critical else "Golpe") + " · %d" % (before-target.health.current))
 	presentation_event.emit("critical" if outcome.critical else "impact", target.global_position, heading)
 	return true
 
