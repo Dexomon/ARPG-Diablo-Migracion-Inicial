@@ -1,0 +1,1 @@
+Candidate-only kit.build(hub_id, placement). Requires decorativeApproved=true, finite Vector3 and footprint Vector2 at least 3.6 by 3.6. No collision, travel, service activation or automatic placement. Unknown input returns null.
