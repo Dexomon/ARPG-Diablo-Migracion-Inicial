@@ -1,0 +1,2 @@
+# GODOT-074B
+Snapshot of ten exact published PRs 063–073 except conditional 065; C #220 is historical read-only evidence, HTML exact reference and A #275 reference. review() orders ten gaps by P0/P1 and embeds 073B checklist. No automatic import, closure, merge or runtime authority. A status descriptions are scoped to inspected sources, not all gameplay. validate_manifest checks embedded metadata, not live remote state; refresh with GitHub before import.
