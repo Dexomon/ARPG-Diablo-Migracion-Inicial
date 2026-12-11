@@ -1,0 +1,449 @@
+{
+  "source": "165a8d11dfcceabb6b53b7453da657a33d735242",
+  "reference": "24396014a8aea0ecc51e8ed81e579e1255e5e1c2",
+  "nodes": [
+    {
+      "id": "f0",
+      "name": "Sendero de las Raíces",
+      "act": 0,
+      "kind": "region"
+    },
+    {
+      "id": "c0",
+      "name": "Catacumbas de la Hiedra",
+      "act": 0,
+      "kind": "region"
+    },
+    {
+      "id": "h0",
+      "name": "Aldea de los Sauces",
+      "act": 0,
+      "kind": "region"
+    },
+    {
+      "id": "l0",
+      "name": "Santuario del Rey Sepulto",
+      "act": 0,
+      "kind": "region"
+    },
+    {
+      "id": "r0",
+      "name": "Pantano de los Faroles",
+      "act": 0,
+      "kind": "region"
+    },
+    {
+      "id": "m0",
+      "name": "Cantera de Niebla",
+      "act": 0,
+      "kind": "region"
+    },
+    {
+      "id": "s0",
+      "name": "Cripta de los Juramentos",
+      "act": 0,
+      "kind": "region"
+    },
+    {
+      "id": "f1",
+      "name": "Mar de Cenizas",
+      "act": 1,
+      "kind": "region"
+    },
+    {
+      "id": "c1",
+      "name": "Cañón de los Ecos",
+      "act": 1,
+      "kind": "region"
+    },
+    {
+      "id": "h1",
+      "name": "Caravasar de las Tres Lunas",
+      "act": 1,
+      "kind": "region"
+    },
+    {
+      "id": "l1",
+      "name": "Necrópolis del Sol Partido",
+      "act": 1,
+      "kind": "region"
+    },
+    {
+      "id": "r1",
+      "name": "Acueducto Sepultado",
+      "act": 1,
+      "kind": "region"
+    },
+    {
+      "id": "m1",
+      "name": "Galerías de Sal Roja",
+      "act": 1,
+      "kind": "region"
+    },
+    {
+      "id": "s1",
+      "name": "Biblioteca de Vidrio",
+      "act": 1,
+      "kind": "region"
+    },
+    {
+      "id": "f2",
+      "name": "Paso de los Vientos",
+      "act": 2,
+      "kind": "region"
+    },
+    {
+      "id": "c2",
+      "name": "Glaciar de los Susurros",
+      "act": 2,
+      "kind": "region"
+    },
+    {
+      "id": "h2",
+      "name": "Fortaleza del Viento Norte",
+      "act": 2,
+      "kind": "region"
+    },
+    {
+      "id": "l2",
+      "name": "Corona de Cristal",
+      "act": 2,
+      "kind": "region"
+    },
+    {
+      "id": "r2",
+      "name": "Viaducto de Escarcha",
+      "act": 2,
+      "kind": "region"
+    },
+    {
+      "id": "m2",
+      "name": "Forja de la Montaña Hueca",
+      "act": 2,
+      "kind": "region"
+    },
+    {
+      "id": "s2",
+      "name": "Observatorio del Invierno",
+      "act": 2,
+      "kind": "region"
+    },
+    {
+      "id": "f3",
+      "name": "Distrito de las Cenizas",
+      "act": 3,
+      "kind": "region"
+    },
+    {
+      "id": "c3",
+      "name": "Cisternas de los Exiliados",
+      "act": 3,
+      "kind": "region"
+    },
+    {
+      "id": "h3",
+      "name": "Mercado de las Máscaras",
+      "act": 3,
+      "kind": "region"
+    },
+    {
+      "id": "l3",
+      "name": "Palacio del Trono Vacío",
+      "act": 3,
+      "kind": "region"
+    },
+    {
+      "id": "r3",
+      "name": "Archivo de los Sellos",
+      "act": 3,
+      "kind": "region"
+    },
+    {
+      "id": "m3",
+      "name": "Fundición del Bastión",
+      "act": 3,
+      "kind": "region"
+    },
+    {
+      "id": "s3",
+      "name": "Cripta de la Catedral",
+      "act": 3,
+      "kind": "region"
+    },
+    {
+      "id": "f4",
+      "name": "Umbral de los Fragmentos",
+      "act": 4,
+      "kind": "region"
+    },
+    {
+      "id": "c4",
+      "name": "Laberinto de la Penumbra",
+      "act": 4,
+      "kind": "region"
+    },
+    {
+      "id": "h4",
+      "name": "Santuario del Pacto Roto",
+      "act": 4,
+      "kind": "region"
+    },
+    {
+      "id": "l4",
+      "name": "Trono de la Ruptura",
+      "act": 4,
+      "kind": "region"
+    },
+    {
+      "id": "r4",
+      "name": "Archipiélago de Obsidiana",
+      "act": 4,
+      "kind": "region"
+    },
+    {
+      "id": "m4",
+      "name": "Venas del Vacío",
+      "act": 4,
+      "kind": "region"
+    },
+    {
+      "id": "s4",
+      "name": "Memoria de los Titanes",
+      "act": 4,
+      "kind": "region"
+    },
+    {
+      "id": "hub/act-0",
+      "name": "Refugio del Alba",
+      "act": 0,
+      "kind": "hub"
+    },
+    {
+      "id": "hub/act-1",
+      "name": "Oasis de Sahran",
+      "act": 1,
+      "kind": "hub"
+    },
+    {
+      "id": "hub/act-2",
+      "name": "Bastión del Paso Blanco",
+      "act": 2,
+      "kind": "hub"
+    },
+    {
+      "id": "hub/act-3",
+      "name": "Barrio de la Última Guardia",
+      "act": 3,
+      "kind": "hub"
+    },
+    {
+      "id": "hub/act-4",
+      "name": "Umbral de los Cuatro",
+      "act": 4,
+      "kind": "hub"
+    }
+  ],
+  "edges": [
+    [
+      "f0",
+      "h0"
+    ],
+    [
+      "f0",
+      "r0"
+    ],
+    [
+      "h0",
+      "c0"
+    ],
+    [
+      "c0",
+      "m0"
+    ],
+    [
+      "r0",
+      "m0"
+    ],
+    [
+      "h0",
+      "s0"
+    ],
+    [
+      "s0",
+      "l0"
+    ],
+    [
+      "m0",
+      "l0"
+    ],
+    [
+      "f1",
+      "h1"
+    ],
+    [
+      "f1",
+      "c1"
+    ],
+    [
+      "f1",
+      "r1"
+    ],
+    [
+      "c1",
+      "m1"
+    ],
+    [
+      "m1",
+      "l1"
+    ],
+    [
+      "h1",
+      "r1"
+    ],
+    [
+      "r1",
+      "s1"
+    ],
+    [
+      "s1",
+      "l1"
+    ],
+    [
+      "f2",
+      "r2"
+    ],
+    [
+      "r2",
+      "h2"
+    ],
+    [
+      "h2",
+      "c2"
+    ],
+    [
+      "c2",
+      "m2"
+    ],
+    [
+      "h2",
+      "s2"
+    ],
+    [
+      "s2",
+      "l2"
+    ],
+    [
+      "m2",
+      "l2"
+    ],
+    [
+      "f3",
+      "h3"
+    ],
+    [
+      "f3",
+      "c3"
+    ],
+    [
+      "h3",
+      "r3"
+    ],
+    [
+      "h3",
+      "m3"
+    ],
+    [
+      "c3",
+      "m3"
+    ],
+    [
+      "c3",
+      "s3"
+    ],
+    [
+      "r3",
+      "s3"
+    ],
+    [
+      "r3",
+      "l3"
+    ],
+    [
+      "s3",
+      "l3"
+    ],
+    [
+      "m3",
+      "l3"
+    ],
+    [
+      "f4",
+      "r4"
+    ],
+    [
+      "r4",
+      "c4"
+    ],
+    [
+      "r4",
+      "h4"
+    ],
+    [
+      "c4",
+      "m4"
+    ],
+    [
+      "m4",
+      "s4"
+    ],
+    [
+      "h4",
+      "s4"
+    ],
+    [
+      "h4",
+      "l4"
+    ],
+    [
+      "s4",
+      "l4"
+    ],
+    [
+      "hub/act-0",
+      "f0"
+    ],
+    [
+      "f0",
+      "f1"
+    ],
+    [
+      "hub/act-1",
+      "f1"
+    ],
+    [
+      "f1",
+      "f2"
+    ],
+    [
+      "hub/act-2",
+      "f2"
+    ],
+    [
+      "f2",
+      "f3"
+    ],
+    [
+      "hub/act-3",
+      "f3"
+    ],
+    [
+      "f3",
+      "f4"
+    ],
+    [
+      "hub/act-4",
+      "f4"
+    ]
+  ],
+  "legend": "Catalog proposals only. Actual route and accessibility from confirmed DTO."
+}

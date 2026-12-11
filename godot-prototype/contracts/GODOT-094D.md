@@ -1,0 +1,1 @@
+Catalog proposals are reference only. Caller supplies discovered, allowed, confirmed_edges, route. The output is schematic and passive. Invalid/unknown routes are suppressed. No unlock, teleport, travel, save or gameplay state changes.
