@@ -1,0 +1,562 @@
+{
+  "schema": "edran-creature-motion-quality-1",
+  "rows": [
+    {
+      "family": "archer",
+      "style": "archer",
+      "representative": "forest-archer",
+      "models": [
+        "edran-v2-archer"
+      ],
+      "anatomicalModels": [
+        "edran-v2-archer"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "archerS",
+      "style": "archer",
+      "representative": "ash-archerS",
+      "models": [
+        "edran-v2-archerS"
+      ],
+      "anatomicalModels": [
+        "edran-v2-archerS"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "bat",
+      "style": "winged",
+      "representative": "forest-bat",
+      "models": [
+        "edran-v2-bat"
+      ],
+      "anatomicalModels": [
+        "edran-v2-bat"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "cultist",
+      "style": "ritual",
+      "representative": "forest-cultist",
+      "models": [
+        "edran-v2-cultist"
+      ],
+      "anatomicalModels": [
+        "edran-v2-cultist"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "frostwolf",
+      "style": "quadruped",
+      "representative": "frost-frostwolf",
+      "models": [
+        "edran-v2-frostwolf"
+      ],
+      "anatomicalModels": [
+        "edran-v2-frostwolf"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "ghost",
+      "style": "float",
+      "representative": "forest-ghost",
+      "models": [
+        "edran-v2-ghost"
+      ],
+      "anatomicalModels": [
+        "edran-v2-ghost"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "ghoul",
+      "style": "lurch",
+      "representative": "forest-ghoul",
+      "models": [
+        "edran-v2-ghoul"
+      ],
+      "anatomicalModels": [
+        "edran-v2-ghoul"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "goblin",
+      "style": "lurch",
+      "representative": "forest-goblin",
+      "models": [
+        "goblin-forest",
+        "goblin-ash"
+      ],
+      "anatomicalModels": [
+        "goblin-forest",
+        "goblin-ash"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "golem",
+      "style": "heavy",
+      "representative": "frost-golem",
+      "models": [
+        "frost_guardian",
+        "golem-abyss"
+      ],
+      "anatomicalModels": [
+        "golem-abyss"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "imp",
+      "style": "imp",
+      "representative": "forest-imp",
+      "models": [
+        "edran-v2-imp"
+      ],
+      "anatomicalModels": [
+        "edran-v2-imp"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "knight",
+      "style": "guarded",
+      "representative": "citadel-knight",
+      "models": [
+        "edran-v2-knight"
+      ],
+      "anatomicalModels": [
+        "edran-v2-knight"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "lavaImp",
+      "style": "imp",
+      "representative": "abyss-lavaImp",
+      "models": [
+        "edran-v2-lavaImp"
+      ],
+      "anatomicalModels": [
+        "edran-v2-lavaImp"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "mage",
+      "style": "ritual",
+      "representative": "ash-mage",
+      "models": [
+        "edran-v2-mage"
+      ],
+      "anatomicalModels": [
+        "edran-v2-mage"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "ogre",
+      "style": "heavy",
+      "representative": "ash-ogre",
+      "models": [
+        "edran-v2-ogre"
+      ],
+      "anatomicalModels": [
+        "edran-v2-ogre"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "scorp",
+      "style": "scorpion",
+      "representative": "forest-scorp",
+      "models": [
+        "edran-v2-scorp"
+      ],
+      "anatomicalModels": [
+        "edran-v2-scorp"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "skeleton",
+      "style": "guarded",
+      "representative": "forest-skeleton",
+      "models": [
+        "skeleton-crypt",
+        "skeleton-citadel"
+      ],
+      "anatomicalModels": [
+        "skeleton-crypt",
+        "skeleton-citadel"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "slime",
+      "style": "slime",
+      "representative": "forest-slime",
+      "models": [
+        "edran-v2-slime"
+      ],
+      "anatomicalModels": [
+        "edran-v2-slime"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "spider",
+      "style": "spider",
+      "representative": "forest-spider",
+      "models": [
+        "spider-cave",
+        "spider-ash"
+      ],
+      "anatomicalModels": [
+        "spider-cave",
+        "spider-ash"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "treant",
+      "style": "heavy",
+      "representative": "forest-treant",
+      "models": [
+        "edran-v2-treant"
+      ],
+      "anatomicalModels": [
+        "edran-v2-treant"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "wolf",
+      "style": "quadruped",
+      "representative": "forest-wolf",
+      "models": [
+        "edran-v2-wolf"
+      ],
+      "anatomicalModels": [
+        "edran-v2-wolf"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "wolfdark",
+      "style": "quadruped",
+      "representative": "forest-wolfdark",
+      "models": [
+        "edran-v2-wolfdark"
+      ],
+      "anatomicalModels": [
+        "edran-v2-wolfdark"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    },
+    {
+      "family": "wraith",
+      "style": "float",
+      "representative": "forest-wraith",
+      "models": [
+        "edran-v2-wraith"
+      ],
+      "anatomicalModels": [
+        "edran-v2-wraith"
+      ],
+      "variants": [
+        {
+          "id": "restrained",
+          "idleGain": 0.8,
+          "walkGain": 0.88,
+          "recoveryGain": 0.16
+        },
+        {
+          "id": "expressive",
+          "idleGain": 1.12,
+          "walkGain": 1.08,
+          "recoveryGain": 0.24
+        }
+      ]
+    }
+  ]
+}
