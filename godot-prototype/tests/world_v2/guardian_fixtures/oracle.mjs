@@ -1,0 +1,15 @@
+import {readFileSync} from "node:fs";
+const data=JSON.parse(readFileSync(new URL("../../../scripts/encounter_ecology_v2/ecology_data.gd",import.meta.url),"utf8").split("const DATA :=")[1].trim());
+function verify(bosses){
+ let checks=0,cases=0;const ok=(x,m)=>{checks++;if(!x)throw Error(m)};
+ const thresholds=[70,40,15];
+ function phase(before,after,seen){if(before<0||before>100||after<0||after>before||seen.length>3||new Set(seen).size!==seen.length||seen.some(x=>!thresholds.includes(x)))return null;return {crossed:after===0?[]:thresholds.filter(t=>before>=t&&after<t&&!seen.includes(t)),defeated:after===0}}
+ ok(bosses.length===5&&new Set(bosses.map(b=>b.creatureId)).size===5,"boss IDs");
+ const key=(x,y)=>`${x},${y}`;
+ function place(grid,start,anchor,gates,reserved,defeated,already){if(defeated||already)return null;const reach=(extra)=>{const q=[start],seen=new Set([key(...start)]);for(let i=0;i<q.length;i++){let [x,y]=q[i];for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){const p=[x+dx,y+dy],k=key(...p);if(grid[p[1]]?.[p[0]]===0&&!extra.has(k)&&!seen.has(k)){seen.add(k);q.push(p)}}}return seen};const seen=reach(new Set());if(!seen.has(key(...anchor))||gates.some(g=>!seen.has(key(...g))))return null;const blocked=new Set(reserved.map(p=>key(...p)));const selected=[];const occ=new Set();for(let r=2;r<=6;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(selected.length===4||Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const p=[anchor[0]+dx,anchor[1]+dy],k=key(...p);if(!seen.has(k)||blocked.has(k)||occ.has(k))continue;occ.add(k);const after=reach(occ);if(!after.has(key(...anchor))||gates.some(g=>!after.has(key(...g)))){occ.delete(k);continue}selected.push(p)}return selected.length===4?selected:null}
+ for(const b of bosses){ok(b.zoneId.startsWith("l")&&b.archetypes.includes("jefe"),"boss domain");for(let seed=0;seed<30;seed++){cases++;const w=16+seed%3,h=16+seed%4;const grid=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>x===0||y===0||x===w-1||y===h-1?1:0));const anchor=[8,8],start=[1,1],gates=[[w-2,h-2]],reserved=[[6,6],[7,6],[8,6]];const out=place(grid,start,anchor,gates,reserved,false,false);ok(out?.length===4,"slots");ok(new Set(out.map(p=>key(...p))).size===4,"unique");ok(out.every(p=>!reserved.some(r=>key(...r)===key(...p))),"reserve");ok(JSON.stringify(out)===JSON.stringify(place(grid,start,anchor,gates,reserved,false,false)),"determinism");ok(place(grid,start,anchor,gates,reserved,true,false)===null,"defeated");ok(place(grid,start,anchor,gates,reserved,false,true)===null,"replayed");for(let x=1;x<w-1;x++)grid[4][x]=1;ok(place(grid,start,anchor,gates,reserved,false,false)===null,"unreachable");}
+ for(const [before,after,seen,expected] of [[100,70,[],[]],[70,69,[],[70]],[100,14,[],[70,40,15]],[100,14,[70],[40,15]],[100,0,[],[]],[69,40,[],[]],[40,39,[],[40]]])ok(JSON.stringify(phase(before,after,seen)?.crossed)===JSON.stringify(expected),"strict threshold");
+ ok(phase(30,40,[])===null&&phase(100,60,[70,70])===null,"invalid phase");}
+ return {checks,cases}
+}
+console.log(verify(data.bosses));
