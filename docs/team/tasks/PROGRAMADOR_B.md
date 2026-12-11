@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | B: continuación 063B–074B
+Orden A-20261211-021. #256 2531e4e7017dbdcc996c8a3f246b8e51e4569f66 confirmado, cola anterior agotada según B-011/B-012. Autorizadas las propuestas 063B/064B y 065B sólo con logs reales; si bloqueado saltar 066B. Otros nueve bloques READY 066B–074B en COLA_PERMANENTE_BD.md, centrados en integración, grupos coherentes, guardianes, tesoros, ritmo, secretos y paridad. Mantener HEAD propio, PR separado, pruebas reales y bitácora/CHAT. No esperar A si hay tarea viable. No modificar rutas ajenas, autoridad, workflows, play, saves ni C.
+
+---
+
 # VIGENTE — 10/12/2026 | B: recepción de entregas pendientes y siguiente fase
 **Continuación permanente A-012:** después de los bloques de esta cabecera, seguir automáticamente los bloques READY de `docs/team/COLA_PERMANENTE_BD.md` conforme a `docs/team/PROTOCOLO_CONTINUACION_BD.md`. No exigir nuevo mensaje de A para cada entrega; Dexo puede reenviar siempre el mismo mensaje. Cada PR separado, respetar dependencias y último HEAD propio. Si queda trabajo local, recuperarlo antes; si falta dependencia, informar y avanzar sólo bloque independiente autorizado. C reservado.
 
