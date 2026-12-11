@@ -1,6 +1,7 @@
 extends "res://scripts/world/dungeon_view.gd"
 ## Canonical World V2 physical projection. Never passes V2 through the V1 validator.
 const Adapter=preload("res://scripts/world_v2/runtime_adapter/runtime_adapter.gd")
+const HubProjection=preload("res://scripts/integration/world_v2_hub_projection.gd")
 const Styles=preload("res://scripts/world_presentation_core/biome_style.gd")
 const World=preload("res://scripts/world_v2/world_catalog.gd")
 var tile_size:=6.0
@@ -17,7 +18,7 @@ func configure(_old:Dictionary)->bool:
 
 func configure_v2(raw:Dictionary,from_zone:String="")->bool:
 	if is_inside_tree() or not _layout.is_empty():return false
-	var p:=Adapter.project(raw,from_zone)
+	var p:=HubProjection.project(raw,from_zone) if not World.get_hub(str(raw.get("zoneId",""))).is_empty() else Adapter.project(raw,from_zone)
 	if not p.get("ok",false) or p.get("runtimeEnabled",true):return false
 	if Styles.get_style(p.layout.paletteId).is_empty():return false
 	_projection=p
@@ -95,10 +96,14 @@ func _ready()->void:
 		var region:=World.get_region(gate.toZone)
 		var hub:=World.get_hub(gate.toZone)
 		var name_text:=str(region.get("name",hub.get("name",gate.toZone)))
-		_marker(gate,Color("#83c4b0"),"Puerta · "+name_text)
+		var external:=region.is_empty() and hub.is_empty()
+		_marker(gate,Color("#777b85") if external else Color("#83c4b0"),"Frontera no disponible · "+name_text if external else "Puerta · "+name_text)
 	_marker(_projection.waypoint,Color("#77b9ec"),"Piedra de tránsito")
 	for site in _projection.sitePlacements:
 		_marker(site,Color("#d5b07a"),str(site.kind))
+	if _projection.get("safeHub",false):
+		for sector in _projection.sectors:
+			_marker(sector,Color("#c9c4a1"),str(sector.name))
 	_build_pack_preview()
 	_built=true
 
@@ -126,6 +131,7 @@ func _marker(point:Dictionary,color:Color,caption:String)->void:
 
 # Diagnostics only. One batched mesh with candidate positions, not live enemies.
 func _build_pack_preview()->void:
+	if _projection.members.is_empty():return
 	var dot:=CylinderMesh.new()
 	dot.top_radius=.38
 	dot.bottom_radius=.38

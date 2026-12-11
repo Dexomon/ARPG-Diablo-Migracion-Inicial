@@ -1,0 +1,2 @@
+# GODOT-093A — physical safe hubs
+Base #310 09a6ec6f9b755464ba14a3e9149f19b6b78e37ee. Canonical B hub geometry regenerated and audited with independent hub projection. Five hubs appended to the existing region picker; exact reciprocal entry from a regional neighbor; legacy town/interior edges blocked. Same physical wall batching, BFS, waypoint, sector labels; no live service, economy or enemies. Hub combat pilot uses empty canonical population. Smoke 15 hub cases (five hubs x three seeds); authored, engine verification pending. Not campaign migration.
