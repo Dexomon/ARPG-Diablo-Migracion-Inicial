@@ -2,6 +2,7 @@ extends SceneTree
 const Layout = preload("res://scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd")
 const World = preload("res://scripts/world_v2/world_catalog.gd")
 const Ecology = preload("res://scripts/encounter_ecology_v2/ecology.gd")
+const Hubs = preload("res://scripts/world_v2/layout/hub_links/hub_layout.gd")
 const Boundary = preload("res://scripts/world_v2/layout/hub_links/boundary.gd")
 
 func _initialize() -> void:
@@ -39,6 +40,16 @@ func _initialize() -> void:
 					quit(1)
 					return
 			checks+=1
+	for id in ["hub/act-0","hub/act-1"]:
+		for seed in range(100):
+			var h := Hubs.generate_hub(id,seed)
+			if h.is_empty() or h!=Hubs.generate_hub(id,seed) or not h.packs.is_empty() or h.gates.size()!=2:
+				quit(1)
+				return
+			for gate in h.gates:
+				if h.tiles[gate.y][gate.x]!=0 or World.gate(gate.toZone,id).id!=gate.returnGateId:
+					quit(1)
+					return
 	if Boundary.boundary("f0","f1",0).get("travelAllowed",true):
 		quit(1)
 		return
