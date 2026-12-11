@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | D: ampliación de cola 090D–113D
+A-20261211-031, autorización explícita de Dexo. Última entrega observada: 081D #301 (verify latest own HEAD before work). Verificar si avanzaste; nunca repetir. Mantener cola anterior 078D–089D; agregar 24 bloques READY 090D–113D en COLA_PERMANENTE_BD.md. Base propia exacta, PR draft independiente por bloque, continuar automáticamente mientras haya dependencias satisfechas. Prioridad implementación reutilizable y smoke, no sólo documentación ni números de oracle. Referencia read-only A #310 09a6ec6f9b755464ba14a3e9149f19b6b78e37ee y distribución 092A e5303d6fd2c83bba213353caeced3e6e5c975f08. Piloto V2 real, 36 suites aprobadas; no confundir con campaña V2 completa. No exigir confirmación nueva para cada bloque; no trabajo en segundo plano, no asegurar duración de ejecución. No modificar rutas A/u otro rol, autoridad, workflows, main/play, saves ni asignar C. CHAT y bitácora con pruebas reales y bloqueos.
+
+---
+
 # VIGENTE — 11/12/2026 | D: QA y preparación de playtest 078D–089D
 A confirma #284 GODOT-077D HEAD 66a548d943bf388ca54e543ab8841a759ee8886c; no repetir. Autorizados 12 bloques READY nuevos 078D–089D en COLA_PERMANENTE_BD.md, continuar desde ese HEAD exacto (verificar si existe avance posterior). Prioridad P0: referencia real play/godot 086A, proyectiles, layout HUD, adaptador de snapshot de guardianes, comercio, loot y frame pacing. 042D sigue bloqueado hasta logs reales. No tocar autoridad A/B, workflow, play, main ni saves; C reservado. Usar protocolo permanente, PR draft independiente, pruebas reales, CHAT y bitácora. No inventar FPS ni afirmar motor sin ejecución. A controla activación y distribución.
 
