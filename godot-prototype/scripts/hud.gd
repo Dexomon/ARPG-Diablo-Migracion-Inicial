@@ -50,9 +50,12 @@ var _skill_hud_updates:=0
 var _last_prompt:Dictionary={}
 var _last_prompt_valid:=false
 var _last_prompt_key:=""
-var _streak_panel:PanelContainer
-var _streak_label:Label
-var _streak_bar:ProgressBar
+const StreakView=preload("res://scripts/presentation_v2/kill_streak_view/streak_view.gd")
+var _streak_panel:StreakView
+var _streak_sequence:=0
+var _streak_visit:=0
+var _last_streak:Dictionary={}
+var _last_streak_paused:=false
 
 func _frame(parent: Control, preset: int, offsets: Vector4) -> VBoxContainer:
 	var panel := PanelContainer.new()
@@ -115,15 +118,15 @@ func _ready() -> void:
 	_target_detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	target_stack.add_child(_target_detail)
 	_target_panel.hide()
-	var streak_stack:=_frame(_root,Control.PRESET_CENTER_TOP,Vector4(-145,108,145,158))
-	_streak_panel=streak_stack.get_parent()
-	_streak_label=Style.label("",20,Color("#fbbf24"))
-	_streak_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	streak_stack.add_child(_streak_label)
-	_streak_bar=Style.bar(Color("#cf9a45"),Vector2(180,7))
-	_streak_bar.max_value=5.0
-	streak_stack.add_child(_streak_bar)
-	_streak_panel.hide()
+	_streak_panel=StreakView.new()
+	_root.add_child(_streak_panel)
+	_streak_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_streak_panel.offset_left=-160
+	_streak_panel.offset_right=160
+	_streak_panel.offset_top=108
+	_streak_panel.offset_bottom=190
+	_streak_panel.set_sound_opt_in(false)
+	_ignore_streak_mouse(_streak_panel)
 	get_viewport().size_changed.connect(_fit_target)
 	_fit_target()
 	var action := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-325,-190,325,-12))
@@ -414,11 +417,27 @@ func _fit_target() -> void:
 	_target_panel.offset_left = -half
 	_target_panel.offset_right = half
 
+func _ignore_streak_mouse(node:Node)->void:
+	if node is Control:node.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	for child in node.get_children():_ignore_streak_mouse(child)
+
+func clear_streak()->void:
+	_streak_visit+=1
+	_streak_sequence=0
+	_last_streak.clear()
+	if is_instance_valid(_streak_panel):_streak_panel.clear()
+
 func set_streak(state:Dictionary)->void:
 	if not is_instance_valid(_streak_panel):return
-	var count:int=int(state.get("count",0))
-	_streak_panel.visible=count>0
-	if count<=0:return
-	var title:="Racha %d · EXP ×%.2f"%[count,float(state.get("multiplier",1.0))]
-	if _streak_label.text!=title:_streak_label.text=title
-	_streak_bar.value=float(state.get("remaining",0.0))
+	var is_paused:=get_tree().paused
+	if is_paused!=_last_streak_paused:
+		_streak_panel.set_paused(is_paused)
+		_last_streak_paused=is_paused
+	if state==_last_streak:return
+	var dto:=state.duplicate()
+	dto["confirmed"]=true
+	dto["visitId"]="hud/%d"%_streak_visit
+	dto["sequence"]=_streak_sequence
+	if _streak_panel.consume(dto):
+		_last_streak=state.duplicate()
+		_streak_sequence+=1

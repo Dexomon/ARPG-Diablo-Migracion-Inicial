@@ -1,0 +1,36 @@
+{
+  "schema": "edran-streak-view-1",
+  "milestones": [
+    {
+      "count": 10,
+      "label": "Racha iniciada",
+      "color": "#c3ad83",
+      "icon": "tier_10.svg"
+    },
+    {
+      "count": 25,
+      "label": "Racha creciente",
+      "color": "#c4a466",
+      "icon": "tier_25.svg"
+    },
+    {
+      "count": 50,
+      "label": "Racha intensa",
+      "color": "#d5b36b",
+      "icon": "tier_50.svg"
+    },
+    {
+      "count": 100,
+      "label": "Gran racha",
+      "color": "#e2c58a",
+      "icon": "tier_100.svg"
+    },
+    {
+      "count": 150,
+      "label": "Racha maestra",
+      "color": "#f4db9c",
+      "icon": "tier_150.svg"
+    }
+  ],
+  "window": 5
+}
