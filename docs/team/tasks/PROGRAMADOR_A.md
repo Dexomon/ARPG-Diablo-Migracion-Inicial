@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 081A candidato
+079A gate 48771579675 SUCCESS y play 816aad268b3917575ab452e0981af891f9768c3b; 080A gate 48775742323 SUCCESS y play 5c4ac629b3dcafd4645a39cdc94d6b1e1213589f. #265 GODOT-081A HEAD be68fd5a67c4bcbfdcf5afbc8645ed2bf2a28f2a, base #253 68902c8020db64847368f4f0b13a1bfc71b4c5c7. Escudo regional de 50% HP, selección determinista ~7% roaming, absorción previa a vida, HUD y estado por expedición. Gate 23 suites incl. enemy_shields_smoke. Próximo A líderes con aura y fases; B/D colas vigentes, C reservado. Ver A-20261211-019. No afirmar FPS ni aprobación visual.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 079A retry de infraestructura, 080A candidato
 078A publicada ada18076097527a0c478799a7828b25892ace2ff. #248 079A b56cf4639d315b370f21228261d43da27223984b: run 48717089880 y reintento fallaron HTTP403 durante descarga Godot, antes de tests; no error GDScript comprobado. Workflow coordinación 2e5fa58d4ea0be501bb0b4b93279780cd20fbe2a autentica sólo metadata oficial con token runner read-only, mantiene digest SHA256, 22 suites, gate 48771579675. Plan intacto. #253 080A HEAD 68902c8020db64847368f4f0b13a1bfc71b4c5c7 base #248 exacta: mercader regalo y campeón vida x3, fuente minijefe, sin jefe campaña. Gate después de 079A confirmada; no publicar candidatos sin gate. Próximo A escudos y líderes. B/D continúan colas, C reservado. Ver A-20261211-018.
 
