@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-070A",
-  "distributionBase": "176bc0584af6bf85b1b0b06f1050d0402d05fa54",
-  "sourceBase": "d37dd71fc833f805e9dfa06947096b3e9f8ed875",
-  "sourceCommit": "ee1fd836947a36d1b49b3dd1fa1264108e313dd1",
+  "release": "GODOT-071A",
+  "distributionBase": "794b4b1793c17e5a5ada8eba347d353bd2d214c9",
+  "sourceBase": "ee1fd836947a36d1b49b3dd1fa1264108e313dd1",
+  "sourceCommit": "fa1d93bd67a0bef7857a9c7cd145e77cf48284cf",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -22,6 +22,7 @@
     "tests/ui/roster_runtime_smoke.gd",
     "tests/pickup_presentation_smoke.gd",
     "tests/lazy_combat_feedback_smoke.gd",
-    "tests/kill_streak_smoke.gd"
+    "tests/kill_streak_smoke.gd",
+    "tests/region_pack_activation_smoke.gd"
   ]
 }
