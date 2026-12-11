@@ -1,0 +1,2 @@
+# GODOT-098B
+Base #327 faebd4f4a10e3192242ae4bdff3d23e8bf3ef3df. A #310 09a6ec6f9b755464ba14a3e9149f19b6b78e37ee, four source blobs pinned in tests. 5765 V8 checks/1440 structural combinations (193 reference-compatible), using actual source markers and synthetic flags, no hash-selection or motor execution. Repro node godot-prototype/tests/world_v2/elite_affix_compatibility/oracle.mjs /exact/A/godot-prototype. Smoke written not executed. No combat or activation.
