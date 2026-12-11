@@ -3,6 +3,7 @@ extends CharacterBody3D
 signal defeated(enemy)
 signal regional_hit(enemy)
 signal shield_changed(remaining:int)
+signal boss_phase_changed(stage:int)
 signal presentation_event(kind: String, position: Vector3, direction: Vector3)
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
@@ -55,10 +56,10 @@ func aura_active()->bool:
 	return is_instance_valid(source) and source!=self and source.regional_leader and source.health.alive() and source.get_parent()==get_parent() and source.global_position.distance_squared_to(global_position)<=AURA_RADIUS*AURA_RADIUS
 
 func effective_damage()->int:
-	return roundi(damage_amount*AURA_DAMAGE) if aura_active() else damage_amount
+	return roundi(damage_amount*1.25) if phases_enabled and phase_stage>=2 else (roundi(damage_amount*AURA_DAMAGE) if aura_active() else damage_amount)
 
 func effective_move_speed()->float:
-	return move_speed*AURA_SPEED if aura_active() else move_speed
+	return move_speed*1.4 if phases_enabled and phase_stage>=2 else (move_speed*AURA_SPEED if aura_active() else move_speed)
 
 func _setup_leader()->void:
 	if not regional_leader:return
@@ -77,6 +78,42 @@ func _setup_leader()->void:
 	add_child(_leader_ring)
 	display_name+=" · Líder"
 
+# Regional guardian phases; training and dungeon enemies stay unchanged.
+var phases_enabled:=false
+var phase_stage:=0
+var _phase_pulse_pending:=false
+var _phase_pulse_attack:=false
+
+static func phase_for_health(hp:int,maximum:int)->int:
+	if hp<=0 or maximum<=0:return 0
+	var ratio:=float(hp)/float(maximum)
+	return 3 if ratio<.15 else (2 if ratio<.40 else (1 if ratio<.70 else 0))
+
+func _advance_boss_phase()->void:
+	if not phases_enabled or not boss or not health.alive():return
+	var next:=phase_for_health(health.current,health.maximum)
+	while phase_stage<next:
+		phase_stage+=1
+		if phase_stage==3:
+			shield_capacity=maxi(1,roundi(float(health.maximum)*.1))
+			shield_remaining=shield_capacity
+			_show_shield()
+			_phase_pulse_pending=true
+		feedback.flash(Color("#c084fc"),2.1)
+		feedback.combat_text("Fase %d"%(phase_stage+1),Color("#dfb6ff"),3.2)
+		boss_phase_changed.emit(phase_stage)
+
+func _begin_phase_pulse()->void:
+	_phase_pulse_pending=false
+	_phase_pulse_attack=true
+	state=State.WINDUP
+	timer=1.2
+	attack_plan=Attacks.plan({"shape":"disk","range":6.0,"radius":0.0},global_position,target.global_position)
+	heading=attack_plan.forward
+	Attacks.visualize(telegraph,attack_plan)
+	presentation_event.emit("boss_warning",global_position,heading)
+	visual.play("attack",true,timer)
+
 var shield_enabled:=false
 var initial_shield:=-1
 var shield_remaining:=0
@@ -93,6 +130,12 @@ func _setup_shield()->void:
 	shield_capacity=maxi(1,roundi(float(health.maximum)*.5))
 	shield_remaining=shield_capacity if initial_shield<0 else clampi(initial_shield,0,shield_capacity)
 	if shield_remaining==0:return
+	_show_shield()
+
+func _show_shield()->void:
+	if is_instance_valid(_shield_ring):
+		_shield_ring.show()
+		return
 	if _shield_mesh==null:
 		_shield_mesh=TorusMesh.new()
 		_shield_mesh.inner_radius=.62
@@ -104,6 +147,7 @@ func _setup_shield()->void:
 	_shield_ring.mesh=_shield_mesh
 	_shield_ring.material_override=_shield_material
 	_shield_ring.position.y=.07
+	if boss:_shield_ring.scale=Vector3(1.7,1.0,1.7)
 	_shield_ring.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_shield_ring)
 
@@ -147,7 +191,7 @@ func attack_label() -> String:
 	return "Golpe cercano"
 
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active()}
+	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0}
 
 
 func _ready() -> void:
@@ -239,7 +283,8 @@ func _resolve_attack() -> bool:
 		hit = target.receive_hit(effective_damage())
 	attack_plan = {}
 	state = State.RECOVERY
-	timer = attack_spec.recovery
+	timer = 1.2 if _phase_pulse_attack else attack_spec.recovery
+	_phase_pulse_attack=false
 	return hit
 
 ## Only Arena calls this at the regional population tick. Hysteresis keeps
@@ -295,12 +340,15 @@ func receive_hit(amount: int) -> bool:
 		var before:int=health.current
 		if not health.damage(applied):return false
 		feedback.damage_number(before-health.current,Color("#f0cd8a"),3.0 if boss else 2.0)
+		_advance_boss_phase()
 	if has_meta("region_spawn_id") and not boss:
 		if is_instance_valid(target):alert_region(target.global_position)
 		regional_hit.emit(self)
 	return true
 
 func _defeat() -> void:
+	_phase_pulse_pending=false
+	_phase_pulse_attack=false
 	if is_instance_valid(_leader_ring):_leader_ring.hide()
 	_aura_source=null
 	if is_instance_valid(_shield_ring):_shield_ring.hide()
@@ -321,6 +369,7 @@ func _defeat() -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD: return
 	if not is_instance_valid(target) or not target.health.alive():
+		_phase_pulse_attack=false
 		telegraph.hide()
 		attack_plan = {}
 		_regional_engaged=false
@@ -345,7 +394,9 @@ func _physics_process(delta: float) -> void:
 	var desired := Vector3.ZERO
 	match state:
 		State.IDLE, State.CHASE:
-			if not regional_pursuit(distance):
+			if _phase_pulse_pending and distance<=6.0 and Combat.clear_path(self,target):
+				_begin_phase_pulse()
+			elif not regional_pursuit(distance):
 				state = State.IDLE
 				visual.play("idle")
 			elif distance <= reach and Combat.clear_path(self, target):
