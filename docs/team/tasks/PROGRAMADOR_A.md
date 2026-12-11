@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: GODOT-069A candidato
+068A validada run 48708808778, play fc4f443dcb5de603bd787210489255acca56917d. #210 HEAD ab63a0a5c1948f57ab1d8fc54c9af1c5a5dbca8a, base 963c48bef129a3a6da5aa88acc7d2775a289a545. Feedback usuario: screenshot mercader 1112x632 roto por mínimos y scroll exterior, grupos fijos 9 y mezclas sin sentido, HTML más divertido. 069A corrige layout, filas con precio, confirmación fija, objetivos 820/260, packs variables y facción coherente, mantiene B/D y autoridad. Gate 17 suites con pruebas ampliadas. Próximo A racha de bajas legacy v19/v20, 5s renovada por golpe, revisar XP. Propuesta C auditoría especializada HTML→Godot, pendiente autorización explícita; no activar C automáticamente. B/D siguen cola. Ver A-20261211-006.
+
+---
+
 # VIGENTE — 11/12/2026 | A: GODOT-068A candidato
 067A corregida gate 48708626756 SUCCESS y play 3cadf7d4c444db82c5cb82afb557143738403bf9. Fuente A #209 963c48bef129a3a6da5aa88acc7d2775a289a545, base #206 corregida 2c8da9e82d684b7590b898ecb9fa0edd3576ed8b. Feedback local perezoso hasta 5 textos y 3 anillos, sin tweens por evento, proceso sólo activo. Gate 17 suites incl. lazy_combat_feedback_smoke. B/D mantienen cola permanente y entregan continuamente; C reservado. Siguiente A revisión dependencias y regiones/arte, sin activar candidatos parciales. Ver A-20261211-005. Mismo proyecto y saves.
 
