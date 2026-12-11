@@ -1,0 +1,62 @@
+[
+  {
+    "biome": "forest",
+    "pathColor": "#7c8461",
+    "propColor": "#394d36",
+    "style": "rooted trail",
+    "assets": [
+      "art-v2/forest/vegetation",
+      "art-v2/forest/ruin",
+      "art-v2/forest/landmark",
+      "art-v2/forest/rock"
+    ]
+  },
+  {
+    "biome": "ash",
+    "pathColor": "#b09368",
+    "propColor": "#78523f",
+    "style": "dust trail",
+    "assets": [
+      "art-v2/ash/vegetation",
+      "art-v2/ash/ruin",
+      "art-v2/ash/landmark",
+      "art-v2/ash/rock"
+    ]
+  },
+  {
+    "biome": "frost",
+    "pathColor": "#a0bec4",
+    "propColor": "#6c8896",
+    "style": "ice path",
+    "assets": [
+      "art-v2/frost/vegetation",
+      "art-v2/frost/ruin",
+      "art-v2/frost/landmark",
+      "art-v2/frost/rock"
+    ]
+  },
+  {
+    "biome": "citadel",
+    "pathColor": "#89868a",
+    "propColor": "#4d5260",
+    "style": "stone paving",
+    "assets": [
+      "art-v2/citadel/vegetation",
+      "art-v2/citadel/ruin",
+      "art-v2/citadel/landmark",
+      "art-v2/citadel/rock"
+    ]
+  },
+  {
+    "biome": "abyss",
+    "pathColor": "#76658f",
+    "propColor": "#3d304e",
+    "style": "obsidian track",
+    "assets": [
+      "art-v2/abyss/vegetation",
+      "art-v2/abyss/ruin",
+      "art-v2/abyss/landmark",
+      "art-v2/abyss/rock"
+    ]
+  }
+]

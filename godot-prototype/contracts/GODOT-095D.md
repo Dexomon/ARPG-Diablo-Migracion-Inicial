@@ -1,0 +1,1 @@
+plan uses 086D, B reservation query, caller confirmed visible surfaces; build batches only planned art, no collision or navigation. No authority, no hidden POI markers. Revalidate when region changes.
