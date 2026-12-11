@@ -3,12 +3,15 @@ extends "res://scripts/world_v2/layout/forest_layout.gd"
 const ActII = preload("act_ii_data.gd")
 
 static func generate_act_ii(zone_id: String,seed: int,level: int,difficulty_index: int) -> Dictionary:
-	if not ActII.DATA.has(zone_id) or seed<0 or seed>4294967295 or level<15 or level>28 or difficulty_index<0 or difficulty_index>3:
+	return generate_plan(ActII.DATA,zone_id,seed,level,difficulty_index,1)
+
+static func generate_plan(plans: Dictionary,zone_id: String,seed: int,level: int,difficulty_index: int,act: int) -> Dictionary:
+	if act<1 or act>4 or not plans.has(zone_id) or int(World.get_region(zone_id).get("actIndex",-1))!=act or seed<0 or seed>4294967295 or level<act*14+1 or level>(act+1)*14 or difficulty_index<0 or difficulty_index>3:
 		return {}
-	var z: Dictionary = ActII.DATA[zone_id]
+	var z: Dictionary = plans[zone_id]
 	var w: int=z.size[0]
 	var h: int=z.size[1]
-	var tile := 9 if zone_id=="f1" else 6
+	var tile := 9 if zone_id=="f"+str(act) else 6
 	var m := {"version":VERSION,"zoneId":zone_id,"seed":seed,"level":level,"difficultyIndex":difficulty_index,
 		"width":w,"height":h,"tileSize":tile,"origin":{"x":-w*tile/2.0,"y":0.0,"z":-h*tile/2.0},"style":z.style,
 		"tiles":[],"entrance":{},"gates":[],"waypoint":{},"sites":[],"sectors":[],"routes":[],"guardian":{},"packs":[],"metrics":{}}
@@ -77,7 +80,7 @@ static func generate_act_ii(zone_id: String,seed: int,level: int,difficulty_inde
 					a.append(p)
 		a.sort_custom(func(p: Vector2i,q: Vector2i)->bool:return _less(m,p,q))
 		candidates.append(a)
-	if zone_id=="l1":
+	if zone_id=="l"+str(act):
 		var p:=_choose(m,candidates,taken,rooms.size()-1,3)
 		if p.x<0:
 			return {}
@@ -115,7 +118,7 @@ static func generate_act_ii(zone_id: String,seed: int,level: int,difficulty_inde
 					centers.append({"x":x,"y":y,"sector":room.id})
 	centers.sort_custom(func(a: Dictionary,b: Dictionary)->bool:return _less(m,_pos(a),_pos(b)))
 	var profile_pools: Dictionary={}
-	for profile in ["normal","frágil","élite"]:
+	for profile in ["normal","frágil","resistente","élite"]:
 		var eligible := Ecology.roster(zone_id,profile)
 		if not eligible.is_empty():
 			profile_pools[profile]=eligible
@@ -124,6 +127,8 @@ static func generate_act_ii(zone_id: String,seed: int,level: int,difficulty_inde
 	var regular_profiles: Array[String]=["normal"]
 	if profile_pools.has("frágil"):
 		regular_profiles.append("frágil")
+	if profile_pools.has("resistente"):
+		regular_profiles.append("resistente")
 	for center in centers:
 		if target-count<6:
 			break
