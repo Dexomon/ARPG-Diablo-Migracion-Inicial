@@ -163,6 +163,8 @@ var _refuge_pending := false
 var refuge_view
 var refuge_map
 var _zone: Node3D
+var _pickup_presentation_elapsed:=0.0
+const PICKUP_PRESENTATION_INTERVAL:=0.20
 var dungeon_run
 var dungeon_view
 var dungeon_portal
@@ -1374,7 +1376,8 @@ func _record_enemy_defeat(enemy) -> void:
 		pickup.payload = payload
 		pickup.display_name = inventory.label_for(payload)
 		if workshop.cube_ready(): pickup.art_identity=workshop.identity(payload)
-		pickup.position = enemy.global_position
+		pickup.position = _zone.to_local(enemy.global_position)
+		pickup.initial_visuals=enemy.global_position.distance_squared_to(player.global_position)<=Pickup.SHOW_RADIUS*Pickup.SHOW_RADIUS
 		_zone.add_child(pickup)
 	if dungeon_run != null:
 		if dungeon_run.can_exit(): dungeon_portal.set_unlocked(true)
@@ -1741,6 +1744,17 @@ func _set_combat_mode(mode:int)->void:
 	if _save_allowed:MenuSettings.write_combat_mode(mode)
 	hud.notice.text="Combate: "+["Clásico","Manual móvil","Automático móvil"][mode]
 
+# One scene-level update rather than one _process callback per pickup.
+func _tick_pickup_presentation(delta:float)->void:
+	if not is_instance_valid(player) or not is_instance_valid(_zone) or _transitioning or get_tree().paused:return
+	_pickup_presentation_elapsed+=delta
+	if _pickup_presentation_elapsed<PICKUP_PRESENTATION_INTERVAL:return
+	_pickup_presentation_elapsed=0.0
+	var origin:Vector3=player.global_position
+	for node in get_tree().get_nodes_in_group("ground_pickups"):
+		if is_instance_valid(node) and node is Pickup and _zone.is_ancestor_of(node):
+			node.update_presentation(origin)
+
 func _process(delta: float) -> void:
 	if action_trace.enabled:action_trace.frame(Time.get_ticks_usec(),not get_tree().paused and not _transitioning and is_instance_valid(player) and player.health.alive())
 	var menu_open := _handle_menus()
@@ -1789,6 +1803,7 @@ func _process(delta: float) -> void:
 			get_tree().reload_current_scene()
 		return
 	_tick_region_population(delta)
+	_tick_pickup_presentation(delta)
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)
