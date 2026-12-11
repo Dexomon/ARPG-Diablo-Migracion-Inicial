@@ -1,9 +1,9 @@
 {
-  "release": "GODOT-088A",
-  "distributionBase": "d204a1d0848d52ea08b05a66562616bf5c7d29c7",
-  "sourceBase": "27c5b727b17015ff076174b28bcbd8c0f6774c4a",
-  "sourceCommit": "7802c85263270b69a50d0e1c2ee6bc36dace37e8",
-  "promote": true,
+  "release": "GODOT-090A",
+  "distributionBase": "3d9b9a5b5f629f1c15dd8e9df6309332c5304ec4",
+  "sourceBase": "7802c85263270b69a50d0e1c2ee6bc36dace37e8",
+  "sourceCommit": "b045fb2f506d6837b4c79ce52757f4270085488a",
+  "promote": false,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
     "tests/region_gameplay_smoke.gd",
@@ -35,6 +35,8 @@
     "tests/presentation_v2/kill_streak_view/smoke.gd",
     "tests/streak_hud_integration_smoke.gd",
     "tests/target_affix_badges_smoke.gd",
-    "tests/guardian_status_smoke.gd"
+    "tests/guardian_status_smoke.gd",
+    "tests/world_v2_import_smoke.gd",
+    "tests/world_v2_physical_smoke.gd"
   ]
 }
