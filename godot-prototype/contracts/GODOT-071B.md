@@ -1,0 +1,2 @@
+# 071B sealed crypt candidate
+Five references to canonical regional guardians and secret sites. project requires A-confirmed identity, defeat and entry eligibility, access to every region of reference route and confirmed discovery. Uses 064B approach/return and 060B dungeon variant unchanged. Empty if no valid approach or dungeon. Guardian is a reference, not a new key bearer. No keys, inventory, receipt, unlock, reward or travel. A authenticates evidence; output is not authorization. runtimeEnabled=false.
