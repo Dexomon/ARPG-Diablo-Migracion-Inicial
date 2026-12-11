@@ -1,0 +1,471 @@
+{
+  "schema": "edran-creature-audio-1",
+  "rate": 11025,
+  "channels": 1,
+  "samples": 232848,
+  "bankSha": "fc21617a87d605eb11b24f4633f4a1b825269cd6",
+  "rows": [
+    {
+      "family": "goblin",
+      "semantic": "presence",
+      "startSample": 0,
+      "samples": 3528,
+      "peak": 6784
+    },
+    {
+      "family": "goblin",
+      "semantic": "attack",
+      "startSample": 3528,
+      "samples": 3528,
+      "peak": 4894
+    },
+    {
+      "family": "goblin",
+      "semantic": "defeat",
+      "startSample": 7056,
+      "samples": 3528,
+      "peak": 3323
+    },
+    {
+      "family": "ogre",
+      "semantic": "presence",
+      "startSample": 10584,
+      "samples": 3528,
+      "peak": 6906
+    },
+    {
+      "family": "ogre",
+      "semantic": "attack",
+      "startSample": 14112,
+      "samples": 3528,
+      "peak": 4856
+    },
+    {
+      "family": "ogre",
+      "semantic": "defeat",
+      "startSample": 17640,
+      "samples": 3528,
+      "peak": 3204
+    },
+    {
+      "family": "archer",
+      "semantic": "presence",
+      "startSample": 21168,
+      "samples": 3528,
+      "peak": 6849
+    },
+    {
+      "family": "archer",
+      "semantic": "attack",
+      "startSample": 24696,
+      "samples": 3528,
+      "peak": 4676
+    },
+    {
+      "family": "archer",
+      "semantic": "defeat",
+      "startSample": 28224,
+      "samples": 3528,
+      "peak": 3117
+    },
+    {
+      "family": "cultist",
+      "semantic": "presence",
+      "startSample": 31752,
+      "samples": 3528,
+      "peak": 6897
+    },
+    {
+      "family": "cultist",
+      "semantic": "attack",
+      "startSample": 35280,
+      "samples": 3528,
+      "peak": 4699
+    },
+    {
+      "family": "cultist",
+      "semantic": "defeat",
+      "startSample": 38808,
+      "samples": 3528,
+      "peak": 3203
+    },
+    {
+      "family": "mage",
+      "semantic": "presence",
+      "startSample": 42336,
+      "samples": 3528,
+      "peak": 6986
+    },
+    {
+      "family": "mage",
+      "semantic": "attack",
+      "startSample": 45864,
+      "samples": 3528,
+      "peak": 4820
+    },
+    {
+      "family": "mage",
+      "semantic": "defeat",
+      "startSample": 49392,
+      "samples": 3528,
+      "peak": 3148
+    },
+    {
+      "family": "wolf",
+      "semantic": "presence",
+      "startSample": 52920,
+      "samples": 3528,
+      "peak": 6880
+    },
+    {
+      "family": "wolf",
+      "semantic": "attack",
+      "startSample": 56448,
+      "samples": 3528,
+      "peak": 4883
+    },
+    {
+      "family": "wolf",
+      "semantic": "defeat",
+      "startSample": 59976,
+      "samples": 3528,
+      "peak": 3001
+    },
+    {
+      "family": "wolfdark",
+      "semantic": "presence",
+      "startSample": 63504,
+      "samples": 3528,
+      "peak": 6714
+    },
+    {
+      "family": "wolfdark",
+      "semantic": "attack",
+      "startSample": 67032,
+      "samples": 3528,
+      "peak": 5033
+    },
+    {
+      "family": "wolfdark",
+      "semantic": "defeat",
+      "startSample": 70560,
+      "samples": 3528,
+      "peak": 2925
+    },
+    {
+      "family": "frostwolf",
+      "semantic": "presence",
+      "startSample": 74088,
+      "samples": 3528,
+      "peak": 6493
+    },
+    {
+      "family": "frostwolf",
+      "semantic": "attack",
+      "startSample": 77616,
+      "samples": 3528,
+      "peak": 5078
+    },
+    {
+      "family": "frostwolf",
+      "semantic": "defeat",
+      "startSample": 81144,
+      "samples": 3528,
+      "peak": 3064
+    },
+    {
+      "family": "spider",
+      "semantic": "presence",
+      "startSample": 84672,
+      "samples": 3528,
+      "peak": 6534
+    },
+    {
+      "family": "spider",
+      "semantic": "attack",
+      "startSample": 88200,
+      "samples": 3528,
+      "peak": 5052
+    },
+    {
+      "family": "spider",
+      "semantic": "defeat",
+      "startSample": 91728,
+      "samples": 3528,
+      "peak": 3060
+    },
+    {
+      "family": "scorp",
+      "semantic": "presence",
+      "startSample": 95256,
+      "samples": 3528,
+      "peak": 6584
+    },
+    {
+      "family": "scorp",
+      "semantic": "attack",
+      "startSample": 98784,
+      "samples": 3528,
+      "peak": 4966
+    },
+    {
+      "family": "scorp",
+      "semantic": "defeat",
+      "startSample": 102312,
+      "samples": 3528,
+      "peak": 3064
+    },
+    {
+      "family": "skeleton",
+      "semantic": "presence",
+      "startSample": 105840,
+      "samples": 3528,
+      "peak": 6639
+    },
+    {
+      "family": "skeleton",
+      "semantic": "attack",
+      "startSample": 109368,
+      "samples": 3528,
+      "peak": 4848
+    },
+    {
+      "family": "skeleton",
+      "semantic": "defeat",
+      "startSample": 112896,
+      "samples": 3528,
+      "peak": 3081
+    },
+    {
+      "family": "archerS",
+      "semantic": "presence",
+      "startSample": 116424,
+      "samples": 3528,
+      "peak": 6761
+    },
+    {
+      "family": "archerS",
+      "semantic": "attack",
+      "startSample": 119952,
+      "samples": 3528,
+      "peak": 4789
+    },
+    {
+      "family": "archerS",
+      "semantic": "defeat",
+      "startSample": 123480,
+      "samples": 3528,
+      "peak": 3201
+    },
+    {
+      "family": "ghoul",
+      "semantic": "presence",
+      "startSample": 127008,
+      "samples": 3528,
+      "peak": 6763
+    },
+    {
+      "family": "ghoul",
+      "semantic": "attack",
+      "startSample": 130536,
+      "samples": 3528,
+      "peak": 4936
+    },
+    {
+      "family": "ghoul",
+      "semantic": "defeat",
+      "startSample": 134064,
+      "samples": 3528,
+      "peak": 3301
+    },
+    {
+      "family": "ghost",
+      "semantic": "presence",
+      "startSample": 137592,
+      "samples": 3528,
+      "peak": 6750
+    },
+    {
+      "family": "ghost",
+      "semantic": "attack",
+      "startSample": 141120,
+      "samples": 3528,
+      "peak": 5015
+    },
+    {
+      "family": "ghost",
+      "semantic": "defeat",
+      "startSample": 144648,
+      "samples": 3528,
+      "peak": 3300
+    },
+    {
+      "family": "wraith",
+      "semantic": "presence",
+      "startSample": 148176,
+      "samples": 3528,
+      "peak": 6677
+    },
+    {
+      "family": "wraith",
+      "semantic": "attack",
+      "startSample": 151704,
+      "samples": 3528,
+      "peak": 5063
+    },
+    {
+      "family": "wraith",
+      "semantic": "defeat",
+      "startSample": 155232,
+      "samples": 3528,
+      "peak": 3256
+    },
+    {
+      "family": "knight",
+      "semantic": "presence",
+      "startSample": 158760,
+      "samples": 3528,
+      "peak": 6731
+    },
+    {
+      "family": "knight",
+      "semantic": "attack",
+      "startSample": 162288,
+      "samples": 3528,
+      "peak": 5053
+    },
+    {
+      "family": "knight",
+      "semantic": "defeat",
+      "startSample": 165816,
+      "samples": 3528,
+      "peak": 3208
+    },
+    {
+      "family": "imp",
+      "semantic": "presence",
+      "startSample": 169344,
+      "samples": 3528,
+      "peak": 6868
+    },
+    {
+      "family": "imp",
+      "semantic": "attack",
+      "startSample": 172872,
+      "samples": 3528,
+      "peak": 5054
+    },
+    {
+      "family": "imp",
+      "semantic": "defeat",
+      "startSample": 176400,
+      "samples": 3528,
+      "peak": 3089
+    },
+    {
+      "family": "lavaImp",
+      "semantic": "presence",
+      "startSample": 179928,
+      "samples": 3528,
+      "peak": 6911
+    },
+    {
+      "family": "lavaImp",
+      "semantic": "attack",
+      "startSample": 183456,
+      "samples": 3528,
+      "peak": 4998
+    },
+    {
+      "family": "lavaImp",
+      "semantic": "defeat",
+      "startSample": 186984,
+      "samples": 3528,
+      "peak": 2934
+    },
+    {
+      "family": "treant",
+      "semantic": "presence",
+      "startSample": 190512,
+      "samples": 3528,
+      "peak": 6839
+    },
+    {
+      "family": "treant",
+      "semantic": "attack",
+      "startSample": 194040,
+      "samples": 3528,
+      "peak": 4938
+    },
+    {
+      "family": "treant",
+      "semantic": "defeat",
+      "startSample": 197568,
+      "samples": 3528,
+      "peak": 3058
+    },
+    {
+      "family": "golem",
+      "semantic": "presence",
+      "startSample": 201096,
+      "samples": 3528,
+      "peak": 6798
+    },
+    {
+      "family": "golem",
+      "semantic": "attack",
+      "startSample": 204624,
+      "samples": 3528,
+      "peak": 4867
+    },
+    {
+      "family": "golem",
+      "semantic": "defeat",
+      "startSample": 208152,
+      "samples": 3528,
+      "peak": 3110
+    },
+    {
+      "family": "bat",
+      "semantic": "presence",
+      "startSample": 211680,
+      "samples": 3528,
+      "peak": 6735
+    },
+    {
+      "family": "bat",
+      "semantic": "attack",
+      "startSample": 215208,
+      "samples": 3528,
+      "peak": 4879
+    },
+    {
+      "family": "bat",
+      "semantic": "defeat",
+      "startSample": 218736,
+      "samples": 3528,
+      "peak": 3128
+    },
+    {
+      "family": "slime",
+      "semantic": "presence",
+      "startSample": 222264,
+      "samples": 3528,
+      "peak": 6709
+    },
+    {
+      "family": "slime",
+      "semantic": "attack",
+      "startSample": 225792,
+      "samples": 3528,
+      "peak": 4960
+    },
+    {
+      "family": "slime",
+      "semantic": "defeat",
+      "startSample": 229320,
+      "samples": 3528,
+      "peak": 3223
+    }
+  ]
+}
