@@ -54,7 +54,7 @@ func _run() -> void:
 	check(w.merchant_execute("character-test",req,now).is_empty() and w.snapshot()==before,"stale sale blocked after marking favorite")
 	check(w.quote("salvage",{"itemId":row.itemId}).is_empty() and w.execute("salvage",{"itemId":row.itemId},"favorite-salvage").is_empty() and w.snapshot()==before,"favorite blocked at quote and commit")
 	model=w.merchant_snapshot("character-test",now)
-	check(Trade.quote(model,sale.id,now).is_empty() or not Trade.quote(model,sale.id,now).get("allowed",false),"favorite cannot be sold")
+	check(Trade.quote(model,sale.id,now)=={"error":"protected"},"favorite cannot be sold")
 	check(w.set_favorite(row.itemId,false) and not w.is_favorite(row.itemId),"explicit unmark")
 	model=w.merchant_snapshot("character-test",now)
 	req=Trade.intent(model,Trade.quote(model,sale.id,now),now,w.merchant_receipt())
