@@ -1,0 +1,2 @@
+# 088D
+Fixture data only; smoke mounts exactly one simulated director and one simulated pool plus skill FX producer, with UI/creature/skill events through that pool. No playback opt-in implied by headless/render test. Never call AudioServer or write settings. Run godot --headless --path godot-prototype --script tests/presentation_v2/audio_mix_regression/smoke.gd in disposable checkout. Failure does not certify audible audio; separate manual review required.

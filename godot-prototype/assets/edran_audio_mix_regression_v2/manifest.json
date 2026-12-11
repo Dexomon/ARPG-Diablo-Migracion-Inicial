@@ -1,0 +1,106 @@
+{
+  "schema": "edran-audio-mix-regression-1",
+  "sourceBlobs": {
+    "scripts/presentation_v2/ambient_sound_expansion/director.gd": "e03330e66c376279cb86ed072a6916c2b5a7760c",
+    "scripts/presentation_v2/creature_audio_identity/identity_audio.gd": "2390b513a40b240a7e117fa0aeb1dae110c797af",
+    "scripts/presentation_v2/action_feedback_pool/pooled_audio.gd": "eef2e5ba14a5e4328a640a93c3ae6d24ec306c67",
+    "scripts/audio_feedback/combat_audio.gd": "bbaa9a27591b4077d3b0d1c45fc8587f2b761b70",
+    "scripts/presentation_v2/skills/skill_fx_view.gd": "9cffc9524597779a0d6a3f5c8549dbbbca91a057",
+    "assets/edran_ambient_sound_expansion_v2/manifest.json": "fc59f7cd52abe73d7fbb98a6fd8d3b7c32989f21",
+    "assets/edran_creature_audio_identity_v2/manifest.json": "26c70b72aca47de914e9240fa1d6d30c9b0ed66d",
+    "assets/edran_skill_fx_v2/table.json": "5fa1a80c2762bb3735aef444ff3c2d83dd6254d9"
+  },
+  "families": [
+    "goblin",
+    "ogre",
+    "archer",
+    "cultist",
+    "mage",
+    "wolf",
+    "wolfdark",
+    "frostwolf",
+    "spider",
+    "scorp",
+    "skeleton",
+    "archerS",
+    "ghoul",
+    "ghost",
+    "wraith",
+    "knight",
+    "imp",
+    "lavaImp",
+    "treant",
+    "golem",
+    "bat",
+    "slime"
+  ],
+  "skills": [
+    {
+      "skillId": "guerrero/0",
+      "runeIndex": -1,
+      "cue": "impact"
+    },
+    {
+      "skillId": "cazador/0",
+      "runeIndex": -1,
+      "cue": "impact"
+    },
+    {
+      "skillId": "arcanista/0",
+      "runeIndex": -1,
+      "cue": "impact"
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": -1,
+      "cue": "projectile"
+    },
+    {
+      "skillId": "asesino/0",
+      "runeIndex": -1,
+      "cue": "dodge"
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": -1,
+      "cue": "projectile"
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": -1,
+      "cue": "projectile"
+    }
+  ],
+  "ambientRows": 20,
+  "cueKinds": [
+    "melee",
+    "projectile",
+    "impact",
+    "block",
+    "critical",
+    "dodge",
+    "fire",
+    "ice",
+    "shock",
+    "poison",
+    "void",
+    "blood",
+    "arcane",
+    "elite_warning",
+    "boss_warning",
+    "death",
+    "heal",
+    "loot_common",
+    "loot_magic",
+    "loot_rare",
+    "loot_legendary",
+    "loot_set",
+    "ui_confirm",
+    "ui_error"
+  ],
+  "operations": 1461,
+  "fixtureMathCases": 128,
+  "checks": 1606,
+  "engineExecuted": false,
+  "audiblePlayback": false
+}
