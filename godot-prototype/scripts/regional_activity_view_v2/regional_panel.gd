@@ -1,7 +1,7 @@
 extends VBoxContainer
 const Model = preload("view_model.gd")
-const BoardPanel = preload("res://scripts/activity_board_view/board_panel.gd")
-const Waymark = preload("res://scripts/activity_board_view/waymark.gd")
+const LegacyBoard = preload("res://scripts/activity_board_view/board.gd")
+const LegacyResults = preload("res://scripts/activity_board_view/results.gd")
 const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 var _last: Dictionary={}
 var _rows: VBoxContainer
@@ -71,3 +71,10 @@ static func read_only_legacy(model: Dictionary)->Dictionary:
 	var copy:=model.duplicate(true)
 	copy["capabilities"]={"start":false,"quote":false,"claim":false,"abandon":false}
 	return copy
+
+## Optional standalone legacy views. Caller must add to tree before refresh.
+## No action_requested signal is connected to gameplay; all economic actions disabled.
+static func make_legacy_view(result: bool=false) -> Control:
+	if result:
+		return LegacyResults.new()
+	return LegacyBoard.new()
