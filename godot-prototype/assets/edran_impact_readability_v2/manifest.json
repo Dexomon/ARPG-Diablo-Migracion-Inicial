@@ -1,0 +1,27 @@
+{
+  "schema": "edran-impact-text-1",
+  "outcomes": {
+    "normal": {
+      "label": "",
+      "priority": 1,
+      "color": "#f3e8d1"
+    },
+    "critical": {
+      "label": "CRÍTICO",
+      "priority": 3,
+      "color": "#ffdf8a"
+    },
+    "blocked": {
+      "label": "BLOQUEO",
+      "priority": 2,
+      "color": "#a7d1e7"
+    },
+    "evaded": {
+      "label": "ESQUIVA",
+      "priority": 2,
+      "color": "#c5d9d0"
+    }
+  },
+  "textCap": 5,
+  "totalCap": 8
+}
