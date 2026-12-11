@@ -1,0 +1,2 @@
+# GODOT-069D
+Base 3824a92610fd70112e1bcd004a26ad4d7076394b. 22 families from 046D, 66 synthesized original cue textures, one WAV bank 465740 bytes, 232848 PCM samples. V8 generated and checked endpoints/peaks (198 checks), blob fc21617a87d605eb11b24f4633f4a1b825269cd6. Node oracle checks actual bank digest and ranges, written not run on checkout; Godot smoke written, not executed. No listening, import or timing/voice performance certification. Different pitch/envelope recipes, not recorded biological voices. One pool only; A maps events.
