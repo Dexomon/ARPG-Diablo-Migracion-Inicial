@@ -221,7 +221,7 @@ func confirmed_affix_ids()->Array[String]:
 	return result
 
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes),"affixIds":confirmed_affix_ids()}
+	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes),"affixIds":confirmed_affix_ids(),"guardianId":str(creature_content.get("creatureId","")) if boss and phases_enabled and health.alive() else "","phasePulse":_phase_pulse_attack and state==State.WINDUP}
 
 
 func _ready() -> void:
