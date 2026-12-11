@@ -1,0 +1,1213 @@
+{
+  "schema": "edran-warmup-plan-1",
+  "source": "ffcb94c6faba02f23e55b2054c1a9cd1248b40e3",
+  "profiles": {
+    "low": {
+      "count": 24,
+      "bytes": 1048576,
+      "step": 1
+    },
+    "standard": {
+      "count": 40,
+      "bytes": 3145728,
+      "step": 2
+    },
+    "high": {
+      "count": 64,
+      "bytes": 6291456,
+      "step": 4
+    }
+  },
+  "actors": {
+    "forest-goblin": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/goblin-forest.gltf",
+        "res://assets/edran_creatures/goblin-forest.gltf"
+      ],
+      "actualLow": 0
+    },
+    "forest-wolf": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/wolf.gltf",
+        "res://assets/edran_creatures_v2/wolf-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-spider": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/spider-cave.gltf",
+        "res://assets/edran_creatures/spider-cave.gltf"
+      ],
+      "actualLow": 0
+    },
+    "forest-archer": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/archer.gltf",
+        "res://assets/edran_creatures_v2/archer-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-treant": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/treant.gltf",
+        "res://assets/edran_creatures_v2/treant-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-wolfdark": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/wolfdark.gltf",
+        "res://assets/edran_creatures_v2/wolfdark-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-cultist": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/cultist.gltf",
+        "res://assets/edran_creatures_v2/cultist-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-bat": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/bat.gltf",
+        "res://assets/edran_creatures_v2/bat-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-slime": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/slime.gltf",
+        "res://assets/edran_creatures_v2/slime-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-skeleton": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/skeleton-crypt.gltf",
+        "res://assets/edran_creatures/skeleton-crypt.gltf"
+      ],
+      "actualLow": 0
+    },
+    "forest-scorp": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/scorp.gltf",
+        "res://assets/edran_creatures_v2/scorp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-ghoul": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ghoul.gltf",
+        "res://assets/edran_creatures_v2/ghoul-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-ghost": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ghost.gltf",
+        "res://assets/edran_creatures_v2/ghost-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-imp": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/imp.gltf",
+        "res://assets/edran_creatures_v2/imp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-wraith": {
+      "biome": "forest",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/wraith.gltf",
+        "res://assets/edran_creatures_v2/wraith-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "forest-rey-esqueleto": {
+      "biome": "forest",
+      "boss": true,
+      "lods": [
+        "res://assets/edran_creatures/rey-esqueleto.gltf",
+        "res://assets/edran_creatures/rey-esqueleto.gltf"
+      ],
+      "actualLow": 0
+    },
+    "ash-skeleton": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/skeleton-crypt.gltf",
+        "res://assets/edran_creatures/skeleton-crypt.gltf"
+      ],
+      "actualLow": 0
+    },
+    "ash-bat": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/bat.gltf",
+        "res://assets/edran_creatures_v2/bat-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-mage": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/mage.gltf",
+        "res://assets/edran_creatures_v2/mage-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-ogre": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ogre.gltf",
+        "res://assets/edran_creatures_v2/ogre-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-scorp": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/scorp.gltf",
+        "res://assets/edran_creatures_v2/scorp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-ghoul": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ghoul.gltf",
+        "res://assets/edran_creatures_v2/ghoul-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-archerS": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/archerS.gltf",
+        "res://assets/edran_creatures_v2/archerS-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-spider": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/spider-ash.gltf",
+        "res://assets/edran_creatures/spider-ash.gltf"
+      ],
+      "actualLow": 0
+    },
+    "ash-slime": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/slime.gltf",
+        "res://assets/edran_creatures_v2/slime-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-ghost": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ghost.gltf",
+        "res://assets/edran_creatures_v2/ghost-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-imp": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/imp.gltf",
+        "res://assets/edran_creatures_v2/imp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-goblin": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/goblin-ash.gltf",
+        "res://assets/edran_creatures/goblin-ash.gltf"
+      ],
+      "actualLow": 0
+    },
+    "ash-wraith": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/wraith.gltf",
+        "res://assets/edran_creatures_v2/wraith-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-cultist": {
+      "biome": "ash",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/cultist.gltf",
+        "res://assets/edran_creatures_v2/cultist-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "ash-matriarca-arana": {
+      "biome": "ash",
+      "boss": true,
+      "lods": [
+        "res://assets/edran_creatures/matriarca-arana.gltf",
+        "res://assets/edran_creatures/matriarca-arana.gltf"
+      ],
+      "actualLow": 0
+    },
+    "frost-ghost": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ghost.gltf",
+        "res://assets/edran_creatures_v2/ghost-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-golem": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_world_detail/frost_guardian.glb",
+        "res://assets/edran_world_detail/frost_guardian.glb"
+      ],
+      "actualLow": 0
+    },
+    "frost-archer": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/archer.gltf",
+        "res://assets/edran_creatures_v2/archer-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-wolf": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/wolf.gltf",
+        "res://assets/edran_creatures_v2/wolf-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-frostwolf": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/frostwolf.gltf",
+        "res://assets/edran_creatures_v2/frostwolf-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-wraith": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/wraith.gltf",
+        "res://assets/edran_creatures_v2/wraith-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-archerS": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/archerS.gltf",
+        "res://assets/edran_creatures_v2/archerS-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-spider": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/spider-cave.gltf",
+        "res://assets/edran_creatures/spider-cave.gltf"
+      ],
+      "actualLow": 0
+    },
+    "frost-bat": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/bat.gltf",
+        "res://assets/edran_creatures_v2/bat-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-slime": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/slime.gltf",
+        "res://assets/edran_creatures_v2/slime-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-skeleton": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/skeleton-crypt.gltf",
+        "res://assets/edran_creatures/skeleton-crypt.gltf"
+      ],
+      "actualLow": 0
+    },
+    "frost-scorp": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/scorp.gltf",
+        "res://assets/edran_creatures_v2/scorp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-ghoul": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ghoul.gltf",
+        "res://assets/edran_creatures_v2/ghoul-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-imp": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/imp.gltf",
+        "res://assets/edran_creatures_v2/imp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-goblin": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/goblin-forest.gltf",
+        "res://assets/edran_creatures/goblin-forest.gltf"
+      ],
+      "actualLow": 0
+    },
+    "frost-cultist": {
+      "biome": "frost",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/cultist.gltf",
+        "res://assets/edran_creatures_v2/cultist-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "frost-coloso-magma": {
+      "biome": "frost",
+      "boss": true,
+      "lods": [
+        "res://assets/edran_creatures/coloso-magma.gltf",
+        "res://assets/edran_creatures/coloso-magma.gltf"
+      ],
+      "actualLow": 0
+    },
+    "citadel-skeleton": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/skeleton-citadel.gltf",
+        "res://assets/edran_creatures/skeleton-citadel.gltf"
+      ],
+      "actualLow": 0
+    },
+    "citadel-golem": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/golem-abyss.gltf",
+        "res://assets/edran_creatures/golem-abyss.gltf"
+      ],
+      "actualLow": 0
+    },
+    "citadel-mage": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/mage.gltf",
+        "res://assets/edran_creatures_v2/mage-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "citadel-ghost": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ghost.gltf",
+        "res://assets/edran_creatures_v2/ghost-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "citadel-knight": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/knight.gltf",
+        "res://assets/edran_creatures_v2/knight-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "citadel-cultist": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/cultist.gltf",
+        "res://assets/edran_creatures_v2/cultist-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "citadel-ghoul": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ghoul.gltf",
+        "res://assets/edran_creatures_v2/ghoul-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "citadel-spider": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/spider-cave.gltf",
+        "res://assets/edran_creatures/spider-cave.gltf"
+      ],
+      "actualLow": 0
+    },
+    "citadel-bat": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/bat.gltf",
+        "res://assets/edran_creatures_v2/bat-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "citadel-slime": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/slime.gltf",
+        "res://assets/edran_creatures_v2/slime-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "citadel-scorp": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/scorp.gltf",
+        "res://assets/edran_creatures_v2/scorp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "citadel-imp": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/imp.gltf",
+        "res://assets/edran_creatures_v2/imp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "citadel-goblin": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/goblin-forest.gltf",
+        "res://assets/edran_creatures/goblin-forest.gltf"
+      ],
+      "actualLow": 0
+    },
+    "citadel-wraith": {
+      "biome": "citadel",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/wraith.gltf",
+        "res://assets/edran_creatures_v2/wraith-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "citadel-senor-vacio": {
+      "biome": "citadel",
+      "boss": true,
+      "lods": [
+        "res://assets/edran_creatures/senor-vacio.gltf",
+        "res://assets/edran_creatures/senor-vacio.gltf"
+      ],
+      "actualLow": 0
+    },
+    "abyss-imp": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/imp.gltf",
+        "res://assets/edran_creatures_v2/imp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-ogre": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ogre.gltf",
+        "res://assets/edran_creatures_v2/ogre-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-bat": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/bat.gltf",
+        "res://assets/edran_creatures_v2/bat-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-mage": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/mage.gltf",
+        "res://assets/edran_creatures_v2/mage-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-lavaImp": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/lavaImp.gltf",
+        "res://assets/edran_creatures_v2/lavaImp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-knight": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/knight.gltf",
+        "res://assets/edran_creatures_v2/knight-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-wraith": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/wraith.gltf",
+        "res://assets/edran_creatures_v2/wraith-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-spider": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/spider-cave.gltf",
+        "res://assets/edran_creatures/spider-cave.gltf"
+      ],
+      "actualLow": 0
+    },
+    "abyss-slime": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/slime.gltf",
+        "res://assets/edran_creatures_v2/slime-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-skeleton": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/skeleton-crypt.gltf",
+        "res://assets/edran_creatures/skeleton-crypt.gltf"
+      ],
+      "actualLow": 0
+    },
+    "abyss-scorp": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/scorp.gltf",
+        "res://assets/edran_creatures_v2/scorp-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-ghoul": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ghoul.gltf",
+        "res://assets/edran_creatures_v2/ghoul-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-ghost": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/ghost.gltf",
+        "res://assets/edran_creatures_v2/ghost-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-goblin": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures/goblin-forest.gltf",
+        "res://assets/edran_creatures/goblin-forest.gltf"
+      ],
+      "actualLow": 0
+    },
+    "abyss-cultist": {
+      "biome": "abyss",
+      "boss": false,
+      "lods": [
+        "res://assets/edran_creatures_v2/cultist.gltf",
+        "res://assets/edran_creatures_v2/cultist-lod1.gltf"
+      ],
+      "actualLow": 1
+    },
+    "abyss-dragon-ancestral": {
+      "biome": "abyss",
+      "boss": true,
+      "lods": [
+        "res://assets/edran_creatures/dragon-ancestral.gltf",
+        "res://assets/edran_creatures/dragon-ancestral.gltf"
+      ],
+      "actualLow": 0
+    }
+  },
+  "terrain": {
+    "forest": [
+      "res://assets/edran_world_textures/forest_ground.png",
+      "res://assets/edran_world_textures/stone.png"
+    ],
+    "ash": [
+      "res://assets/edran_world_textures/ash_ground.png",
+      "res://assets/edran_world_textures/ash_stone.png"
+    ],
+    "frost": [
+      "res://assets/edran_world_textures/frost_ground.png",
+      "res://assets/edran_world_textures/frost_stone.png"
+    ],
+    "citadel": [
+      "res://assets/edran_world_textures/citadel_ground.png",
+      "res://assets/edran_world_textures/citadel_stone.png"
+    ],
+    "abyss": [
+      "res://assets/edran_world_textures/abyss_ground.png",
+      "res://assets/edran_world_textures/abyss_stone.png"
+    ]
+  },
+  "ambience": {
+    "forest_open": "res://assets/edran_ambient_sound_expansion_v2/forest_open.wav",
+    "forest_sheltered": "res://assets/edran_ambient_sound_expansion_v2/forest_sheltered.wav",
+    "forest_settlement": "res://assets/edran_ambient_sound_expansion_v2/forest_settlement.wav",
+    "forest_depths": "res://assets/edran_ambient_sound_expansion_v2/forest_depths.wav",
+    "ash_open": "res://assets/edran_ambient_sound_expansion_v2/ash_open.wav",
+    "ash_sheltered": "res://assets/edran_ambient_sound_expansion_v2/ash_sheltered.wav",
+    "ash_settlement": "res://assets/edran_ambient_sound_expansion_v2/ash_settlement.wav",
+    "ash_depths": "res://assets/edran_ambient_sound_expansion_v2/ash_depths.wav",
+    "frost_open": "res://assets/edran_ambient_sound_expansion_v2/frost_open.wav",
+    "frost_sheltered": "res://assets/edran_ambient_sound_expansion_v2/frost_sheltered.wav",
+    "frost_settlement": "res://assets/edran_ambient_sound_expansion_v2/frost_settlement.wav",
+    "frost_depths": "res://assets/edran_ambient_sound_expansion_v2/frost_depths.wav",
+    "citadel_open": "res://assets/edran_ambient_sound_expansion_v2/citadel_open.wav",
+    "citadel_sheltered": "res://assets/edran_ambient_sound_expansion_v2/citadel_sheltered.wav",
+    "citadel_settlement": "res://assets/edran_ambient_sound_expansion_v2/citadel_settlement.wav",
+    "citadel_depths": "res://assets/edran_ambient_sound_expansion_v2/citadel_depths.wav",
+    "abyss_open": "res://assets/edran_ambient_sound_expansion_v2/abyss_open.wav",
+    "abyss_sheltered": "res://assets/edran_ambient_sound_expansion_v2/abyss_sheltered.wav",
+    "abyss_settlement": "res://assets/edran_ambient_sound_expansion_v2/abyss_settlement.wav",
+    "abyss_depths": "res://assets/edran_ambient_sound_expansion_v2/abyss_depths.wav"
+  },
+  "shared": [
+    "res://assets/edran_item_icon_readability_v2/base_casco_standard.svg",
+    "res://assets/edran_item_icon_readability_v2/base_pecho_standard.svg",
+    "res://assets/edran_item_icon_readability_v2/base_guantes_standard.svg",
+    "res://assets/edran_item_icon_readability_v2/base_botas_standard.svg",
+    "res://assets/edran_item_icon_readability_v2/base_anillo_standard.svg",
+    "res://assets/edran_item_icon_readability_v2/base_amuleto_standard.svg"
+  ],
+  "resources": {
+    "res://assets/edran_creatures/goblin-forest.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 40606,
+      "blobSha": "1af38c97ed951ed01dd734e9e326f51016229a37"
+    },
+    "res://assets/edran_creatures_v2/wolf.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 54239,
+      "blobSha": "9466f09d7025f09314ba86b5f78404d667d23746"
+    },
+    "res://assets/edran_creatures_v2/wolf-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 35189,
+      "blobSha": "f316043d1db320f68599249959493d3346c21cd3"
+    },
+    "res://assets/edran_creatures/spider-cave.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 47455,
+      "blobSha": "5011dd61428d533efc0237dc2803362c15e55f27"
+    },
+    "res://assets/edran_creatures_v2/archer.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 43773,
+      "blobSha": "3a4c8e57bb6d12a390b5d5f01005aea7300b3334"
+    },
+    "res://assets/edran_creatures_v2/archer-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 28087,
+      "blobSha": "ca31ebdefcd3f5fa42bba3a625fd5adf061b39d5"
+    },
+    "res://assets/edran_creatures_v2/treant.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 59362,
+      "blobSha": "886299139d6651d45ca7527f1b8af09000927efb"
+    },
+    "res://assets/edran_creatures_v2/treant-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 31806,
+      "blobSha": "b4fc04d7e2d777379a9054528bd0af8f39fa6d79"
+    },
+    "res://assets/edran_creatures_v2/wolfdark.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 54327,
+      "blobSha": "6c19687a95c9641fb5a74026a3377f2607f3d20d"
+    },
+    "res://assets/edran_creatures_v2/wolfdark-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 35270,
+      "blobSha": "a4885bf1df1ca73a7d78e01e3e7b79f21a8bdad3"
+    },
+    "res://assets/edran_creatures_v2/cultist.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 47166,
+      "blobSha": "a27c94607aefe7854598288cd48d9ed2e60d2034"
+    },
+    "res://assets/edran_creatures_v2/cultist-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 32076,
+      "blobSha": "f8055d75de9c7ea0be34423a2d38f153f8da5600"
+    },
+    "res://assets/edran_creatures_v2/bat.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 31897,
+      "blobSha": "f87d69fd8a885f074afd438912334e0549f4db73"
+    },
+    "res://assets/edran_creatures_v2/bat-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 20677,
+      "blobSha": "ce660422746f05147aff2f903117f7a5afd82050"
+    },
+    "res://assets/edran_creatures_v2/slime.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 22247,
+      "blobSha": "d55c50e2b5a04f93a20f00eb11070ddb71870ea5"
+    },
+    "res://assets/edran_creatures_v2/slime-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 11822,
+      "blobSha": "2690b2f14fc482fdaad9c21a59715e0afc6bef8d"
+    },
+    "res://assets/edran_creatures/skeleton-crypt.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 33147,
+      "blobSha": "7d8349ef0ddba4e76314489c543b89feb259b9b7"
+    },
+    "res://assets/edran_creatures_v2/scorp.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 74545,
+      "blobSha": "742923d80f5635781daf80be344d55ca7f51208e"
+    },
+    "res://assets/edran_creatures_v2/scorp-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 51043,
+      "blobSha": "8e7f9de2e57e03b88cadf6a07a42ecaa1241d0e4"
+    },
+    "res://assets/edran_creatures_v2/ghoul.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 45875,
+      "blobSha": "6a6a7e15684ede75177655fec05c0eceb624661a"
+    },
+    "res://assets/edran_creatures_v2/ghoul-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 30291,
+      "blobSha": "ea40379288e3cfa3a1dd9cef4ae543a312b5f96a"
+    },
+    "res://assets/edran_creatures_v2/ghost.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 29932,
+      "blobSha": "4bfeba0d543027a38075e7a294da954adaa35da5"
+    },
+    "res://assets/edran_creatures_v2/ghost-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 19841,
+      "blobSha": "9d876b02d2e97e5f7a68b73f6d4c95882d4ef44e"
+    },
+    "res://assets/edran_creatures_v2/imp.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 54893,
+      "blobSha": "692ef07e44392caff560bab4c7949b6d79e37e20"
+    },
+    "res://assets/edran_creatures_v2/imp-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 41904,
+      "blobSha": "c4833f92a5df6f3788856b07c40a10524567e972"
+    },
+    "res://assets/edran_creatures_v2/wraith.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 34497,
+      "blobSha": "4cbcec1f36b189e177ea172c80ad325aac72223f"
+    },
+    "res://assets/edran_creatures_v2/wraith-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 23705,
+      "blobSha": "07bc2881eff46a9c3f66718cbb563e543e472182"
+    },
+    "res://assets/edran_creatures/rey-esqueleto.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 47727,
+      "blobSha": "d8c265185087c1fa1f41eebf1426e8cc046de5c1"
+    },
+    "res://assets/edran_creatures_v2/mage.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 47158,
+      "blobSha": "a8e750ec625f0d44bce3cfc600cbf97d5339c81c"
+    },
+    "res://assets/edran_creatures_v2/mage-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 32068,
+      "blobSha": "d0e12afc1be2d1d4c3385a4cf9f0b93327b664e3"
+    },
+    "res://assets/edran_creatures_v2/ogre.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 48780,
+      "blobSha": "17104bdfc1d76f67d21067d7f75e916101529014"
+    },
+    "res://assets/edran_creatures_v2/ogre-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 30172,
+      "blobSha": "53e1a26a3dfbecb3b30d5615eb4f29d8a4bf9c24"
+    },
+    "res://assets/edran_creatures_v2/archerS.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 57490,
+      "blobSha": "57288c5c0b51c3b28f3d2f86e3f7c168936e81da"
+    },
+    "res://assets/edran_creatures_v2/archerS-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 38755,
+      "blobSha": "d2ce9e091f5243352af4317ed174f943cd162dfb"
+    },
+    "res://assets/edran_creatures/spider-ash.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 47715,
+      "blobSha": "f91007b27b0b5fa7f42b1b735cc2344dc0e2c2be"
+    },
+    "res://assets/edran_creatures/goblin-ash.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 35048,
+      "blobSha": "0aac629c245c20a639b4fd83d073feddcec2ecba"
+    },
+    "res://assets/edran_creatures/matriarca-arana.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 47862,
+      "blobSha": "11a465832a65313fe821426cac63f00e14cedab5"
+    },
+    "res://assets/edran_world_detail/frost_guardian.glb": {
+      "type": "PackedScene",
+      "sourceBytes": 367848,
+      "blobSha": "fe56fb3869dcd06343f3d86f1e669710154d7512"
+    },
+    "res://assets/edran_creatures_v2/frostwolf.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 54832,
+      "blobSha": "1fbd60e2386a59a3dad72685f950170d3ae081d0"
+    },
+    "res://assets/edran_creatures_v2/frostwolf-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 35783,
+      "blobSha": "d766868c8b6acc0221030e64644c0c40da65faab"
+    },
+    "res://assets/edran_creatures/coloso-magma.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 32193,
+      "blobSha": "46d40b22c277f609c4509523db07912cb2fd32c4"
+    },
+    "res://assets/edran_creatures/skeleton-citadel.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 38176,
+      "blobSha": "72aab33cd99a8a6e3496308d5b76bf00d3192ee5"
+    },
+    "res://assets/edran_creatures/golem-abyss.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 31161,
+      "blobSha": "be943ef25e05f851bb640b05e0a5ed3ccacd89ca"
+    },
+    "res://assets/edran_creatures_v2/knight.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 55833,
+      "blobSha": "602324c5ec9ee0633a87f1e6af1f12afefa54b73"
+    },
+    "res://assets/edran_creatures_v2/knight-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 35915,
+      "blobSha": "1d59aa7d5409fa51f64952b6d545e4120507d3cf"
+    },
+    "res://assets/edran_creatures/senor-vacio.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 38158,
+      "blobSha": "81ec193adec5b83024783309f2c32fb2191e07e6"
+    },
+    "res://assets/edran_creatures_v2/lavaImp.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 54869,
+      "blobSha": "117624cb82c40b15fd4578e660a9a18e2e22d8ad"
+    },
+    "res://assets/edran_creatures_v2/lavaImp-lod1.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 41880,
+      "blobSha": "c943548b13ffe71203006f66678e54822fbecdca"
+    },
+    "res://assets/edran_creatures/dragon-ancestral.gltf": {
+      "type": "PackedScene",
+      "sourceBytes": 45361,
+      "blobSha": "cdd9ac1bc083ed84361e90e5e21f39d056fe5ec5"
+    },
+    "res://assets/edran_world_textures/forest_ground.png": {
+      "type": "Texture2D",
+      "sourceBytes": 23387,
+      "blobSha": "42c2207c4c7f32675fcb44d71b9945d371559ef0"
+    },
+    "res://assets/edran_world_textures/stone.png": {
+      "type": "Texture2D",
+      "sourceBytes": 19739,
+      "blobSha": "0bb0abe6689f02a7f4ea0bbf9a2ed5652066da7c"
+    },
+    "res://assets/edran_world_textures/ash_ground.png": {
+      "type": "Texture2D",
+      "sourceBytes": 23450,
+      "blobSha": "683003660428ed8dc87ffce1944d11199f931a28"
+    },
+    "res://assets/edran_world_textures/ash_stone.png": {
+      "type": "Texture2D",
+      "sourceBytes": 19787,
+      "blobSha": "b712f54b663c0035ac8c2f2299f6f67366a99904"
+    },
+    "res://assets/edran_world_textures/frost_ground.png": {
+      "type": "Texture2D",
+      "sourceBytes": 20913,
+      "blobSha": "71f9e4ddf56034e6d1089dd156a00c4cce358bf6"
+    },
+    "res://assets/edran_world_textures/frost_stone.png": {
+      "type": "Texture2D",
+      "sourceBytes": 19561,
+      "blobSha": "12638ad23aa38f354f643e7756a612da7af5fe98"
+    },
+    "res://assets/edran_world_textures/citadel_ground.png": {
+      "type": "Texture2D",
+      "sourceBytes": 19837,
+      "blobSha": "063ae75ac75a233557ae38cc08ffbf19ead458fc"
+    },
+    "res://assets/edran_world_textures/citadel_stone.png": {
+      "type": "Texture2D",
+      "sourceBytes": 19566,
+      "blobSha": "1a5b136ec359e0c41b7ca88a68b853fc93a0f29e"
+    },
+    "res://assets/edran_world_textures/abyss_ground.png": {
+      "type": "Texture2D",
+      "sourceBytes": 24342,
+      "blobSha": "43a5c7dfa8f631e116f92373c6148500d223979d"
+    },
+    "res://assets/edran_world_textures/abyss_stone.png": {
+      "type": "Texture2D",
+      "sourceBytes": 24651,
+      "blobSha": "080565b1edf70d4372b52b2dc3a483a2a07aaee6"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/forest_open.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "4a3849baf47a74257919f30cb6370f093af51490"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/forest_sheltered.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "d13ef8035037e9426ae77615222ba5650b535832"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/forest_settlement.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "7add601da97d37f4722f53639905165b536dc73e"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/forest_depths.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "32f29dc4d81cf42f2b278b247ef556b02320079e"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/ash_open.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "2f50c90920129af52c1061601df1f8d622f23eb4"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/ash_sheltered.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "2cd53ac9a9f0c749d0a49972a88d8048ccfa8243"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/ash_settlement.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "ef71f14baabeff7a85bbb79200ec33942b454a25"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/ash_depths.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "4fbf45580de04941743908ff0cec5fca3a672ac5"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/frost_open.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "0ac16d7753eb22b388c84f4ce82e8463613518ed"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/frost_sheltered.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "be1bc08f406299a7f1100e454389de537b55df2c"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/frost_settlement.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "739c8758fce6d2da383f486cedf7925bb1bb4685"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/frost_depths.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "0b8f71e1e193f90b12d5dbfad4492cf9fdf84199"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/citadel_open.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "1618f8d14156e38c0450c34386046c143fb4a753"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/citadel_sheltered.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "455bd5b77fd0a70d317019ee0cd92aac869c264f"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/citadel_settlement.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "7caaeea77e835c9b004aa53a70f3c88714eea447"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/citadel_depths.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "7fd474f0d0b0f8acaf6df6a323a51d76453eb1c9"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/abyss_open.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "8f2dda2f8fd59dea78010c2a37e594963cbbc67a"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/abyss_sheltered.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "7b50f1da4bcff59f2cf392874a21e145346d54c5"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/abyss_settlement.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "c45f86d81550c191e3b63b43705f086fc253ecc8"
+    },
+    "res://assets/edran_ambient_sound_expansion_v2/abyss_depths.wav": {
+      "type": "AudioStreamWAV",
+      "sourceBytes": 88244,
+      "blobSha": "de99cdb35a655b37c3018df01bcd791614b2b5d9"
+    },
+    "res://assets/edran_item_icon_readability_v2/base_casco_standard.svg": {
+      "type": "Texture2D",
+      "sourceBytes": 316,
+      "blobSha": "76a154aa8a9a021a34ea3f4c1d72e5d421b99a49"
+    },
+    "res://assets/edran_item_icon_readability_v2/base_pecho_standard.svg": {
+      "type": "Texture2D",
+      "sourceBytes": 318,
+      "blobSha": "0957d287ce8e2961cc591a06fbcc4706b9995e35"
+    },
+    "res://assets/edran_item_icon_readability_v2/base_guantes_standard.svg": {
+      "type": "Texture2D",
+      "sourceBytes": 321,
+      "blobSha": "99b1b6d7daf25fd966fa78e0b22200bbb515f70b"
+    },
+    "res://assets/edran_item_icon_readability_v2/base_botas_standard.svg": {
+      "type": "Texture2D",
+      "sourceBytes": 306,
+      "blobSha": "2ebc725c16835141dc1434766be4dfc46b1f14a9"
+    },
+    "res://assets/edran_item_icon_readability_v2/base_anillo_standard.svg": {
+      "type": "Texture2D",
+      "sourceBytes": 312,
+      "blobSha": "63ee6f182f4f591327f2e57220e8af712a6ea7c5"
+    },
+    "res://assets/edran_item_icon_readability_v2/base_amuleto_standard.svg": {
+      "type": "Texture2D",
+      "sourceBytes": 294,
+      "blobSha": "9421e6dd358cdaf2a3d96a08d9e616354b7b170d"
+    }
+  }
+}
