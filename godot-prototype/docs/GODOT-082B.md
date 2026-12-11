@@ -1,0 +1,2 @@
+# GODOT-082B
+Base #291 0a4060546f394f65e3fb7ab95d7ff77e4975f100. Shared square occupancy index, layered owners, rectangle bounds/solid checks, protected footprint rejection and atomic local placement. 21000 V8 reference checks, 1050 synthetic grids using real plan dimensions and 12600 independent brute-force rectangle comparisons. No exact GDScript reserve execution or model collision. Repro node godot-prototype/tests/world_v2/reservation_index/oracle.mjs. Smoke for 35 regions written not executed. No activation, saves, merge or C.
