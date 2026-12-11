@@ -1,0 +1,766 @@
+{
+  "schema": "edran-world-v2-import-a-1",
+  "base": "7802c85263270b69a50d0e1c2ee6bc36dace37e8",
+  "source": "0a4060546f394f65e3fb7ab95d7ff77e4975f100",
+  "manifest": "5536b6050fa217738c331a0433d9e8f05faea689",
+  "sourcePRs": [
+    274,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291
+  ],
+  "pinned": [
+    {
+      "path": "godot-prototype/scripts/activities/activity_catalog.gd",
+      "sha": "ae5805c83ea163e8003e57117a46882035da9c85",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/activities/activity_catalog.gd.uid",
+      "sha": "3f018bcf6dd3f293f23b2bb34d2e1dad0d4d572d",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/activities/activity_rules.gd",
+      "sha": "d4f9bef98c4b94330c59e7374b1329f0a52e179c",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/activities/activity_rules.gd.uid",
+      "sha": "cbf1a52a9a52773494f9c3c95852bad255a18db8",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/campaign_core/campaign_catalog.gd",
+      "sha": "1a5a26fdd416db69aed2a9b4f7d1e176772a6eb0",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/campaign_core/campaign_catalog.gd.uid",
+      "sha": "cfff374fc621cc7126a05a1c896c3e811e2307fd",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/dungeons/dungeon_catalog.gd",
+      "sha": "79d2748583ee3b15a4426e91abc4f69eeda18fbb",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/dungeons/dungeon_catalog.gd.uid",
+      "sha": "e1bac7c800e1063dc8a16a044ee2121a816dc9f2",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/dungeons/dungeon_generator.gd",
+      "sha": "4355c817143127c3e651746d72100ecb3c3a560b",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/dungeons/dungeon_generator.gd.uid",
+      "sha": "94138ffc5d8d4fb844aace843beb56cc3b18299a",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/dungeons/dungeon_validator.gd",
+      "sha": "e8d5091878f1b49b162640cbe9b5d9e0ab13aa8d",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/dungeons/dungeon_validator.gd.uid",
+      "sha": "aa4f4cd9c81bf3d5bfffe5150e976425bdfb332e",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/encounter_core/creature_catalog.gd",
+      "sha": "b4ae1b8eb7984d7f4d2fa068b5e6afaf0c2d5091",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/encounter_core/creature_catalog.gd.uid",
+      "sha": "e18404264f784839cf9e561bd326c7b75d767153",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/encounter_ecology_v2/behavior_profiles/behavior_data.gd",
+      "sha": "526c9631c6771244b9693dc9e9c62acecb3691f5",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/encounter_ecology_v2/behavior_profiles/behavior_profiles.gd",
+      "sha": "300ec75e2fdcf62f5f4f76884acf34910bb80996",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/encounter_ecology_v2/ecology_data.gd",
+      "sha": "b74ed701545477c917b4bb1b116a8618733d51ae",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/encounter_ecology_v2/ecology.gd",
+      "sha": "fb47a58df5e6536ca13dfd2f2a6524696f330a87",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/interior_core/service_catalog.gd",
+      "sha": "69806f05215f7694924c02f5a3eacae524e8ce9f",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/interior_core/service_catalog.gd.uid",
+      "sha": "ffd1ca8d12751e4daab70187be9b83954544debc",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/landmark_core/catalog.gd",
+      "sha": "92ffb46e3f63b3b673ec25bfa6a0b63f901810d1",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/landmark_core/catalog.gd.uid",
+      "sha": "d0d7c482a9f8690eff7bc9953e543bc966e36509",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/open_world_content/catalog.gd",
+      "sha": "a18e236b92ace366611ba95db7728f798fa9d596",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/open_world_content/catalog.gd.uid",
+      "sha": "a88c1c176d327809d0a7ee5dfc0fd4b20d6ca779",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/open_world_content/planner.gd",
+      "sha": "4389aac3eda6d978bb8cc409eb143b4c4c0b269b",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/open_world_content/planner.gd.uid",
+      "sha": "88501055d5a2a9b63fbfd7e986d354c5057eb073",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/quest_content_v2/acts_ii_v/act_content_data.gd",
+      "sha": "ca6bfe8fcfd995877bb921e3cd5a626dfa8e183a",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/quest_content_v2/acts_ii_v/act_content.gd",
+      "sha": "767c525478e50450d87b18d1495fea6a116fb3bf",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/quest_content_v2/continuity_checks/continuity.gd",
+      "sha": "0fe42fd150fecfc86dd61ef2262f99e800b5a68d",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/quest_content_v2/forest_content_data.gd",
+      "sha": "6b6fb5d4c66a1c88dfc00929925f61b4698663c9",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/quest_content_v2/forest_content.gd",
+      "sha": "79cd824798172b44df277426290364513ba67de3",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/region_core/encounter_director.gd",
+      "sha": "b5fc21835cbfd520ce2c16700c621d6aa0d1f270",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/region_core/encounter_director.gd.uid",
+      "sha": "50b7db77474eeed337c07177d8f4ca251672d72a",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/region_core/region_catalog.gd",
+      "sha": "e2550aff9c40f39ca1fd9e48fe58a6c16048eae0",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/region_core/region_catalog.gd.uid",
+      "sha": "52063f118f771375e0fa8100827a2e939021f378",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/region_core/region_generator.gd",
+      "sha": "f5cd1db3a2bbd135e06d35148654030c31050b13",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/region_core/region_generator.gd.uid",
+      "sha": "61e99d4d6feb0f30776c295679863fe591facdbb",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/region_core/region_validator.gd",
+      "sha": "014a6d07f65abb9690ee181b4aefabaf35b8741e",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/region_core/region_validator.gd.uid",
+      "sha": "a5c210389a4c5a4cef06615cac5e4903a79ce459",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/regional_activity_content/catalog.gd",
+      "sha": "0af85e568ab0687f5873cc1665b340a19090f318",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/regional_activity_content/catalog.gd.uid",
+      "sha": "464937161ec4290b01d5c925d94a625bc88c1f34",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/regional_event_core/event_catalog.gd",
+      "sha": "76f87c0b87454f3c733bdbc3a82bfeb5ec26d960",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/regional_event_core/event_catalog.gd.uid",
+      "sha": "43614cf66b099d386b8c3d96f8bc44fc07a68072",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/slice_quest_core/catalog.gd",
+      "sha": "7c7a940d5b50ad2bb81af1fc9dfba0a12708c7f0",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/slice_quest_core/catalog.gd.uid",
+      "sha": "4218e4d0c5a31f69d390df2b0d6c2406fcc2bf2d",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/waypoint_core/catalog.gd",
+      "sha": "d47fe22b5d83f881cd1a6921404e96b5ccb9e762",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/waypoint_core/catalog.gd.uid",
+      "sha": "b59329c33ebb1e953273fc05cd16ffcc2a599825",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/waypoint_core/projection.gd",
+      "sha": "4b99f7148f71c0e52c2dfa58e7c43849df5fea2b",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/waypoint_core/projection.gd.uid",
+      "sha": "813689dd5a0f4eddcb834ed018ffc51f04651ff9",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/world_core/world_catalog.gd",
+      "sha": "b29b5e72b7bc909f5d8be0a60e7b48778e618e0b",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/world_core/world_catalog.gd.uid",
+      "sha": "a768c6912943858cbf7500f6d326b4ccb32330ba",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/activity_mutators/mutator_data.gd",
+      "sha": "9ecfa19f366bd2cab2b1e99e2b435b0083d3fb04",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/activity_mutators/mutators.gd",
+      "sha": "0ff67eabada7989fef88ab578fe087d103fbe8e3",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/dungeon_variants/dungeon_variants.gd",
+      "sha": "3524f31ce8508b1bb7585b6079760cd41968634e",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/dungeon_variants/variant_data.gd",
+      "sha": "e3c4f2785144d8f7c049003ecf492dece44e045b",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/expedition_content/expedition_catalog.gd",
+      "sha": "263ad4a66d12f18b1557d249cd1660ce6334cb7f",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/expedition_content/expedition_data.gd",
+      "sha": "d22209dcb80a2b3424356e1f6ff9231099ccfa6f",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/integration_fixtures/world_fixture.gd",
+      "sha": "0c87c2ac756778913bf52bd55eacc963daf54fd0",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_ii_data.gd",
+      "sha": "e1c2b189ced29ac315eb0d895626ad5d38354b30",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+      "sha": "5d3b7e2dcab8ec8c6959d0fd5a5647756d07668f",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_iii_data.gd",
+      "sha": "2b60dc6cfec9448434d2b8a2c01a41ff08d2f6c3",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd",
+      "sha": "937f40db0970cfdcc8b4bb0f22432a54cea5a646",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_iv_data.gd",
+      "sha": "390128773da6aa3ed6dc4bd0bbc4f1c968fc8be3",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd",
+      "sha": "fbbeeb830e78558cd56dd75bde8fd37c49fda0a6",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_v_data.gd",
+      "sha": "47918650adac78a84ba9dd9fcd3dbbf1991f5b8c",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_v_layout.gd",
+      "sha": "8ea4533926b164746b80e8a1cb06e9f4e60a8da8",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/forest_data.gd",
+      "sha": "e2129c859788e8ef78876ee90d076c41a164774c",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/forest_layout.gd",
+      "sha": "35ea92106ad2a11da9caf13e4da64ceb3df71d64",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/hub_links/boundary.gd",
+      "sha": "84578e67fc2f724380feb9340b229659341455a5",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/hub_links/hub_layout.gd",
+      "sha": "c04b29cf3eb5e22cf5b26d70fdcf4b9a89aaa15a",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/regional_event_variants/event_data.gd",
+      "sha": "0f5abc2e1ab2d7f04f458bbf141f3ce68550c13d",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/regional_event_variants/event_variants.gd",
+      "sha": "0de6fe01a0b874879812335005af6219058e739c",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/secret_candidates/secret_data.gd",
+      "sha": "f16d1cd8dde78ccbf0eca306e62d6d0b9746119b",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/secret_candidates/secret_routes.gd",
+      "sha": "fd17e327a2f8e174a440ca03b21d2474304ef0e5",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/terrain_variation/terrain_data.gd",
+      "sha": "93da8bf18a7382af15958b9f21940328e484180b",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/terrain_variation/terrain_variation.gd",
+      "sha": "247a78b54d1d6afacc62e678a29ad7acbc0c7571",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/world_catalog.gd",
+      "sha": "c6e1af967d4ad73575507a7ea55923602e1e2962",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/world_data.gd",
+      "sha": "165a8d11dfcceabb6b53b7453da657a33d735242",
+      "mode": "100644",
+      "status": "identical"
+    },
+    {
+      "path": "godot-prototype/contracts/GODOT-066B.md",
+      "sha": "074d7d759cfea27e70109a2d049cd3131a09a441",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/docs/GODOT-066B.md",
+      "sha": "261fe561240ca401dc7c9b22fe4f3009b047f7b4",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/integration_manifest/manifest.gd",
+      "sha": "22fe718b8d949871cec4955f5b98c5fe69a3fde6",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/integration_manifest/manifest_data.gd",
+      "sha": "cd7f1bf338baf12c037abd8a2ad96699945759f8",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/integration_manifest/oracle.mjs",
+      "sha": "505f0a27676e22c6d695307329d976d3801822b8",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/integration_manifest/smoke.gd",
+      "sha": "59cc9044edc1f7c6c59132ad3e9389262ac07a91",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/contracts/GODOT-075B.md",
+      "sha": "3dac3bb76073b0a7c19aef1b59943012c3d5476b",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/docs/GODOT-075B.md",
+      "sha": "531ccdda6c0a4bc4c3ea12315a55c61aadc4b3bf",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+      "sha": "cccbac72a411a6a707a6e5de502a66de2c6ac8d8",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/runtime_adapter/oracle.mjs",
+      "sha": "fe4eef105faf46c665ac16b72e01536b4ff2ad75",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/runtime_adapter/smoke.gd",
+      "sha": "f05573d4301384ef1fde4575af6235cce849b372",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/contracts/GODOT-076B.md",
+      "sha": "f24b8295ba2e34ceda25b99b905ef68c7513e955",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/docs/GODOT-076B.md",
+      "sha": "6893f5d029fcebb02b7fa7703ced4c66247356d8",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/act1_compatibility/compatibility.gd",
+      "sha": "ef8cff5ba19088e512c58086cc66f7d97184927b",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/act1_compatibility/oracle.mjs",
+      "sha": "18464439ad81c31f79d90efd6968a138c6c1cd50",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/act1_compatibility/smoke.gd",
+      "sha": "5655d6e865e1378d514d98547f742cf0fccc3328",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/contracts/GODOT-077B.md",
+      "sha": "0febfded9a29dc6825d973be6a53d5b4d9097673",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/docs/GODOT-077B.md",
+      "sha": "842a9aaa3a692650bcaf8124767ceb84286eee82",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/act2_adapter/act_adapter.gd",
+      "sha": "5912698a39c5cb00f26104da40668478cb00c2e7",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/act2_adapter/import_manifest.gd",
+      "sha": "8a63ff997548841897f7177acbc50da16604ca80",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/act2_adapter/shared_act_adapter.gd",
+      "sha": "867eb4e4ac905eae47502e47d0422dc1a965f5d2",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/act2_adapter/oracle.mjs",
+      "sha": "a043a9073fdb603290d6b94609010d2cdc3f2413",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/act2_adapter/smoke.gd",
+      "sha": "f97bb7df26b874385a5010b9040dec104bb20eb9",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/contracts/GODOT-078B.md",
+      "sha": "2110474e6acd8cca3e701a2e7b26308d1322a260",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/docs/GODOT-078B.md",
+      "sha": "5dc8e42f682dfcb514c0602a7e81fde0b5073e72",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/act3_adapter/act_adapter.gd",
+      "sha": "2e2e1f035592889dd3ab277d728d0aaa3f1d29cd",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/act3_adapter/import_manifest.gd",
+      "sha": "dfcaf6c8af1ba2c97d31068e4a82e2d74303d3bf",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/act3_adapter/oracle.mjs",
+      "sha": "251dd09a21af78b2dea640a4df40760740a45a32",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/act3_adapter/smoke.gd",
+      "sha": "af7d5f85bd8720321f6e2c8cd1cb5ba42e08c437",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/contracts/GODOT-079B.md",
+      "sha": "ae8f5f51f812946c3e6185bd286a43a73a8cc35d",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/docs/GODOT-079B.md",
+      "sha": "d8f551af35a58dbf8517d61cfc345412adaf3dfc",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/act4_adapter/act_adapter.gd",
+      "sha": "72c86a4b50c75047b346fc0ce478d4f1abb1647c",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/act4_adapter/import_manifest.gd",
+      "sha": "3fd453a28076771e5a6713477ccae0ecdd6bd8c2",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/act4_adapter/oracle.mjs",
+      "sha": "0afdb50a7de56eb33da73c2c9261f55ff608d495",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/act4_adapter/smoke.gd",
+      "sha": "f6d617b8716d9d4ba4497d8bf542e265183ea654",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/contracts/GODOT-080B.md",
+      "sha": "4a3423b0ce3e08806ab0246a59efc2e7cd381f30",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/docs/GODOT-080B.md",
+      "sha": "ffabb38db55408a55cd8102084f8161b85d312cb",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/act5_adapter/act_adapter.gd",
+      "sha": "98a3b043be4a30f56841bd4621c64b0f957a2264",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/act5_adapter/import_manifest.gd",
+      "sha": "1fa954ab04f8d1773bb9bdb76e3ba00923c029db",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/act5_adapter/oracle.mjs",
+      "sha": "e65ed626bb19a1020be72bfea1c3dc19b07cec9a",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/act5_adapter/smoke.gd",
+      "sha": "6caa85e524442e4d50c8b84e7ec45f1dd2bf5038",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/contracts/GODOT-081B.md",
+      "sha": "da5c258bfa06f68dd874e87f4405c50b46a88c14",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/docs/GODOT-081B.md",
+      "sha": "c6b5e3a338611652e752fcb62b9baad1c4dd0249",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/cross_act_travel/cross_act_travel.gd",
+      "sha": "5b949fcf58356568a1a2b2932cc5f2ed95bb0e70",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/cross_act_travel/oracle.mjs",
+      "sha": "443f6bd9136e705a7845b485845730583f8eb891",
+      "mode": "100644",
+      "status": "added"
+    },
+    {
+      "path": "godot-prototype/tests/world_v2/cross_act_travel/smoke.gd",
+      "sha": "288ec85cfffff5ba93ffea3e156a959b7ac30163",
+      "mode": "100644",
+      "status": "added"
+    }
+  ],
+  "existing": 50,
+  "added": 74,
+  "conflicts": 0,
+  "runtimeEnabled": false
+}
