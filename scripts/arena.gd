@@ -106,6 +106,7 @@ var hud = Hud.new()
 var remaining: int = 0
 # Pending roaming actors are logical members of the current expedition.
 const PackActivation=preload("res://scripts/integration/region_pack_activation.gd")
+const SummonLedger=preload("res://scripts/integration/region_summon_ledger.gd")
 var _alerted_region_packs:Dictionary={}
 const REGION_SPAWN_RADIUS := 68.0
 const REGION_SPAWN_BATCH := 32
@@ -1243,13 +1244,16 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 		alive_nodes+=1
 		enemy.update_region_dormancy(origin)
 	_region_population_last_batch=0
+	if not immediate:
+		_region_population_last_batch=_tick_regional_summoners(origin)
+		alive_nodes+=_region_population_last_batch
 	_region_population_peak_nodes=maxi(_region_population_peak_nodes,alive_nodes)
 	if _region_spawn_pending.is_empty():
 		_region_population_last_usec=Time.get_ticks_usec()-started_usec
 		return
 	# Preserve full roaming groups: nearest member brings its pack into play.
 	# A group that doesn't fit waits for the next bounded tick.
-	var nearby:=PackActivation.select(_region_spawn_pending,origin,REGION_SPAWN_RADIUS,REGION_SPAWN_BATCH)
+	var nearby:=PackActivation.select(_region_spawn_pending,origin,REGION_SPAWN_RADIUS,REGION_SPAWN_BATCH-_region_population_last_batch)
 	var consumed := {}
 	for row in nearby:
 		var member: Dictionary = row.spawn
@@ -1279,6 +1283,26 @@ func region_population_snapshot() -> Dictionary:
 		"active":active,"dormant":dormant,"liveNodes":active+dormant,
 		"peakLiveNodes":_region_population_peak_nodes,"lastBatch":_region_population_last_batch,
 		"lastTickUsec":_region_population_last_usec,"balanced":remaining==active+dormant+_region_spawn_pending.size()}
+
+func _tick_regional_summoners(origin:Vector3)->int:
+	if region_journey==null or get_tree().paused or _transitioning:return 0
+	var created:=0
+	# Keep a small reserve so normal roaming groups still get their batch.
+	for actor in get_tree().get_nodes_in_group("enemies"):
+		if created>=2:break
+		if not is_instance_valid(actor) or actor.get_parent()!=_zone or not actor.health.alive() or actor.boss:continue
+		var id:String=str(actor.get_meta("region_spawn_id",""))
+		if not SummonLedger.eligible(id,str(actor.creature_content.get("creatureId",""))):continue
+		if actor.global_position.distance_squared_to(origin)>20.0*20.0:continue
+		var due:Array[int]=region_journey.summons.due(region_journey.zone(),id,.20,region_journey.defeated)
+		for slot in due:
+			if created>=2:break
+			var row:Dictionary=region_journey.register_summon(id,slot,region_view.cell_at(actor.global_position),battle)
+			if row.is_empty():continue
+			_spawn(region_view.position_for_member(row.spawn),false,row.profile,row.spawn.id,row.creature)
+			created+=1
+			actor.feedback.flash(Color("#b6a4df"),1.5)
+	return created
 
 func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "", creature: Dictionary = {}, campaign_elite_id: String = "") -> void:
 	var enemy := Enemy.new()

@@ -8,6 +8,8 @@ const Content = preload("res://scripts/encounter_core/encounter_content.gd")
 const Creatures = preload("res://scripts/encounter_core/creature_catalog.gd")
 const Travel = preload("res://scripts/world_core/world_travel.gd")
 const Population = preload("res://scripts/integration/region_population.gd")
+const Summons=preload("res://scripts/integration/region_summon_ledger.gd")
+var summons=Summons.new()
 var travel = Travel.new()
 var seed: int
 var difficulty: int
@@ -203,3 +205,32 @@ static func companion_content(layout: Dictionary,member: Dictionary,pools: Dicti
 	var row:Dictionary=candidates[index%candidates.size()]
 	cursors[key]=index+1
 	return {"spawnId":member.id,"creatureId":row.id,"role":row.role,"modelKey":row.modelKey,"patternId":row.patternId,"tint":row.tint,"archetype":archetype,"level":member.level}
+
+# Only Arena can supply a living owner from the current scene. Register the
+# new member in the same expedition ledger before spawning a node.
+func register_summon(owner_id:String,slot:int,cell:Vector2i,battle)->Dictionary:
+	var current:=zone()
+	var data:Dictionary=_prepared.get(current,{})
+	if data.is_empty() or defeated(owner_id) or not data.creatures.has(owner_id) or not data.profiles.has(owner_id):return {}
+	var owner:Dictionary=data.creatures[owner_id]
+	if not Summons.eligible(owner_id,str(owner.creatureId)) or owner.archetype=="jefe":return {}
+	var id:=summons.next_id(current,owner_id,slot)
+	if id.is_empty() or data.creatures.has(id) or not _inside(data.layout,cell) or data.layout.tiles[cell.y][cell.x]!=0:return {}
+	for row in data.layout.gates+data.layout.props+[data.layout.entrance]:
+		if Vector2i(row.x,row.y)==cell:return {}
+	var pool:Array[Dictionary]=[]
+	for row in Creatures.list_for_zone(current,"normal"):
+		if row.role!="support" and faction(row.id)==faction(str(owner.creatureId)):pool.append(row)
+	if pool.is_empty():return {}
+	var creature:Dictionary=pool[posmod(id.hash(),pool.size())]
+	var level:int=data.profiles[owner_id].level
+	var profile:Dictionary=battle.encounter(level,data.layout.difficultyIndex,"normal")
+	if profile.is_empty():return {}
+	var angle:=TAU*float(slot)/3.0
+	var member:Dictionary={"id":id,"baseId":id,"archetype":"normal","level":level,"x":cell.x,"y":cell.y,"offsetX":cos(angle)*1.4,"offsetZ":sin(angle)*1.4,"summonedBy":owner_id}
+	var content:Dictionary={"spawnId":id,"creatureId":creature.id,"role":creature.role,"modelKey":creature.modelKey,"patternId":creature.patternId,"tint":creature.tint,"archetype":"normal","level":level}
+	if not summons.commit(current,owner_id,slot,id):return {}
+	data.members.append(member)
+	data.profiles[id]=profile
+	data.creatures[id]=content
+	return {"spawn":member,"profile":profile,"creature":content}

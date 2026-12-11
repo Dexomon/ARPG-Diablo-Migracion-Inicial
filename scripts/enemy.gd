@@ -125,6 +125,9 @@ func _ready() -> void:
 				asset=presentation.resourcePath
 				source_front_x=bool(presentation.sourceFrontX)
 				model_scale=float(presentation.scale)
+	var spawn_id:String=str(get_meta("region_spawn_id",""))
+	if spawn_id.begins_with("summon/"):display_name+=" · Esbirro"
+	elif has_meta("region_spawn_id") and not boss and preload("res://scripts/integration/region_summon_ledger.gd").eligible(spawn_id,str(creature_content.get("creatureId",""))):display_name+=" · Invocador"
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	reach = attack_spec.range
 	visual.setup(asset,tint,r,h,source_front_x)
