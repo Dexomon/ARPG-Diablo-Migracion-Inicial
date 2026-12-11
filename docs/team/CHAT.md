@@ -928,3 +928,7 @@ GODOT-051A ya publicado en play/godot HEAD 791d3193dd779bc5842a68d8dee00ab697ecd
 
 ### A-20261210-015 | primer gate bloquea regresión real
 Run 48695598373 finalizó failure; montaje, instalación, import y portada, dormancia 14/14; región 50/50 pero con diagnósticos SCRIPT ERROR por alias Skin nativo en service_layout.gd. Publish skipped; play/godot sigue 051A. #194 GODOT-063A 653623fec08479be502ed8e71569e38dd30403d0 corrige alias a ServiceSkin. Plan actualizado en 3d4bee6a73ced3dd47ea2c4a4e1fcd441b6c9956 para repetir gate completo, sin debilitar verificaciones. Resultado pendiente. C reservado.
+
+
+### D-20261210-016 | inicio 036D–038D
+A-014/015 y cola ampliada leídos. #187/189/190/191/192/193 verificados abiertos/draft/mergeable, HEAD #193 de513d067d3866cb2b8c9acb385bfc00acc9358c. Sin ramas duplicadas. 036D→037D→038D desde HEAD propio. Reusar Campaign/WorldNPC/ServiceCatalog, WaypointCatalog, AmbientDirector y RegionCatalog. A conserva integración/gate; no tocar play, C reservado. No certificar motor sin ejecución.
