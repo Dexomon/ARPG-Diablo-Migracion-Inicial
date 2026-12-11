@@ -14,6 +14,8 @@ const Abilities = preload("res://scripts/abilities/controller.gd")
 const Status = preload("res://scripts/abilities/status_effects.gd")
 const Targeting = preload("res://scripts/abilities/targeting.gd")
 const Feedback = preload("res://scripts/abilities/feedback.gd")
+const BasicFlights=preload("res://scripts/integration/basic_ranged_flights.gd")
+var basic_flights:BasicFlights
 const PooledFeedback=preload("res://scripts/presentation_v2/action_feedback_pool/local_feedback.gd")
 const Progression = preload("res://scripts/progression/progression.gd")
 const Stats = preload("res://scripts/progression/stats.gd")
@@ -131,6 +133,10 @@ func _ready() -> void:
 	add_child(shape)
 	add_child(visual)
 	add_child(feedback)
+	if _class_spec.shape=="single":
+		basic_flights=BasicFlights.new()
+		add_child(basic_flights)
+		basic_flights.configure(character_class,float(_class_spec.reach))
 	var asset:String=_class_spec.asset
 	var source_x:=false
 	if asset.is_empty():
@@ -178,6 +184,7 @@ func _receive_hit_impl(amount: int) -> bool:
 	return true
 
 func _defeat() -> void:
+	clear_basic_flights()
 	clear_cursor_target()
 	if skill_runtime != null: skill_runtime.reset()
 	active = false
@@ -339,6 +346,9 @@ func _wants_basic_attack() -> bool:
 	return true
 
 func _physics_process(delta: float) -> void:
+	if is_instance_valid(basic_flights):
+		if active and not inventory_open and not get_tree().paused:basic_flights.tick(delta)
+		basic_flights.show_range(active and not inventory_open and attack_timer>0 and not get_tree().paused)
 	if not active:
 		cursor_target_id = 0
 		return
@@ -412,7 +422,7 @@ func _physics_process(delta: float) -> void:
 			did_hit = true
 			var resolver := _hit_calibrated.bind("",_attack_snapshot) if calibrated else Callable()
 			if _class_spec.shape == "single":
-				_report_strike(Targeting.resolve(self,_attack_heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":_class_spec.reach,"damage":28},resolver,_attack_target_id))
+				_release_basic_ranged(resolver)
 			else:
 				_report_strike(Combat.hit_targets(self, _attack_heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
 	elif skill_timer <= 0:
@@ -430,6 +440,7 @@ func _physics_process(delta: float) -> void:
 
 # New local expedition; preserve the character/progression authority.
 func reset_expedition(destination: Vector3) -> void:
+	clear_basic_flights()
 	if feedback is PooledFeedback:feedback.clear()
 	if skill_runtime != null: skill_runtime.reset()
 	global_position = destination
@@ -459,3 +470,25 @@ func reset_expedition(destination: Vector3) -> void:
 	if calibrated: apply_calibrated_stats(true)
 	visual.play("idle",true)
 	changed.emit()
+
+# The targeting helper is used only to choose the existing assisted target.
+# Damage is applied exclusively when the visible flight contacts an enemy.
+func _release_basic_ranged(resolver:Callable=Callable())->bool:
+	if not is_instance_valid(basic_flights) or not active or inventory_open:return false
+	var chosen:Array[Node3D]=[]
+	var capture:=func(actor:Node3D)->bool:
+		chosen.append(actor)
+		return true
+	Targeting.resolve(self,_attack_heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":_class_spec.reach,"damage":28},capture,_attack_target_id)
+	var forward:=_attack_heading
+	if not chosen.is_empty():
+		forward=chosen[0].global_position-global_position
+		forward.y=0.0
+		if forward.length_squared()<.00001:forward=_attack_heading
+	var hit_resolver:Callable=resolver if resolver.is_valid() else func(mob):return mob.receive_hit(28)
+	var launched:=basic_flights.launch(global_position,forward,hit_resolver,_report_strike)
+	if not launched:_report_strike(0)
+	return launched
+
+func clear_basic_flights()->void:
+	if is_instance_valid(basic_flights):basic_flights.clear()
