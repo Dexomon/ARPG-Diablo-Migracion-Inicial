@@ -1,0 +1,54 @@
+extends CanvasLayer
+## Mount C's existing view on A's modal router and validated workshop authority.
+const Style=preload("res://scripts/ui/secondary_menu_style.gd")
+const MerchantView=preload("res://scripts/merchant_view_v2/merchant_view.gd")
+var authority
+var character_id: String
+var allowed: Callable
+var panel: PanelContainer
+var _view: MerchantView
+var _status: Label
+
+func _ready() -> void:
+	layer=6
+	panel=Style.panel(self)
+	var body:=Style.stack(panel,"Mercader del Refugio","Esc · cerrar","Compra, venta y recompra · Oro")
+	Style.label(body,"Sólo se venden piezas comunes o poco comunes sin mejoras ni gemas. La recompra y las existencias duran esta sesión; al cerrar el juego se pierden las ofertas, no el oro ni el inventario guardados.",Style.MUTED,14)
+	_view=MerchantView.new()
+	_view.custom_minimum_size=Vector2(620,350)
+	body.add_child(_view)
+	_view.action_requested.connect(_trade)
+	_status=Style.label(body,"",Style.MUTED,14)
+	Style.button(body,"Actualizar cotización",func(): _refresh())
+	Style.focus_when_open(panel,_view.offers)
+	panel.hide()
+
+func _contact() -> bool:
+	return allowed.is_valid() and bool(allowed.call())
+
+func toggle() -> void:
+	if panel.visible:
+		panel.hide()
+		return
+	if not _contact() or not _refresh(): return
+	_status.text=""
+	panel.show()
+
+func _refresh() -> bool:
+	if not _contact(): return false
+	var model: Dictionary=authority.merchant_snapshot(character_id,Time.get_ticks_msec())
+	if model.is_empty(): return false
+	if _view.data.is_empty():
+		return _view.configure(model,func(): return Time.get_ticks_msec(),func(): return authority.merchant_receipt())
+	return _view.refresh(model)
+
+func _trade(request: Dictionary) -> void:
+	if not panel.visible or not _contact():
+		panel.hide()
+		return
+	var result: Dictionary=authority.merchant_execute(character_id,request,Time.get_ticks_msec())
+	_refresh()
+	if result.is_empty():
+		Style.set_feedback(_status,"Operación rechazada. Revisá la cotización actual.",false,true)
+	else:
+		Style.set_feedback(_status,"Operación confirmada · %d oro."%result.gold,true)
