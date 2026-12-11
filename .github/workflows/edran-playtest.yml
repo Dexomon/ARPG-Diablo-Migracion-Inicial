@@ -31,14 +31,17 @@ jobs:
           python3 docs/team/releases/prepare_playtest.py docs/team/releases/NEXT_PLAYTEST.json --output "$RUNNER_TEMP/edran-candidate" | tee "$RUNNER_TEMP/edran-assembly.json"
           python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("tree="+d["tree"]); print("commit="+d["commit"])' "$RUNNER_TEMP/edran-assembly.json" >> "$GITHUB_OUTPUT"
       - name: Install verified Godot 4.7.2
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
           name=Godot_v4.7.2-stable_linux.x86_64.zip
-          curl -fsSL https://api.github.com/repos/godotengine/godot-builds/releases/tags/4.7.2-stable -o godot-release.json
+          # Use the runner's read-only token for the official release metadata API; no token in the binary download.
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/godotengine/godot-builds/releases/tags/4.7.2-stable -o godot-release.json
           python3 -c 'import json,sys,re; a=next(x for x in json.load(open("godot-release.json"))["assets"] if x["name"]==sys.argv[1]); d=a.get("digest",""); assert re.fullmatch("sha256:[0-9a-f]{64}",d); print(d[7:]+"  "+sys.argv[1])' "$name" > godot.sha256
-          curl -fsSL "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/$name" -o "$name"
+          curl -fsSL --retry 3 "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/$name" -o "$name"
           sha256sum -c godot.sha256
           unzip -q "$name" -d godot-bin
           chmod +x godot-bin/Godot_v4.7.2-stable_linux.x86_64
