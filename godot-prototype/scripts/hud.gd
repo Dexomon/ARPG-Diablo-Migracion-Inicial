@@ -45,6 +45,8 @@ var _target_health: ProgressBar
 var _target_detail: Label
 const AffixBadges=preload("res://scripts/ui/target_affix_badges.gd")
 var _target_affixes:AffixBadges
+const GuardianStatus=preload("res://scripts/ui/guardian_status.gd")
+var _guardian_status:GuardianStatus
 const SKILL_HUD_INTERVAL:=0.10
 var _skill_hud_left:=0.0
 var _skill_hud_key:Array=[]
@@ -121,6 +123,8 @@ func _ready() -> void:
 	target_stack.add_child(_target_detail)
 	_target_affixes=AffixBadges.new()
 	target_stack.add_child(_target_affixes)
+	_guardian_status=GuardianStatus.new()
+	target_stack.add_child(_guardian_status)
 	_target_panel.hide()
 	_streak_panel=StreakView.new()
 	_root.add_child(_streak_panel)
@@ -408,9 +412,11 @@ func show_target(info: Dictionary) -> void:
 	_target_panel.visible = not info.is_empty()
 	if info.is_empty():
 		_target_affixes.set_ids([])
+		_guardian_status.set_snapshot({})
 		_fit_streak_below_target()
 		return
 	_target_affixes.set_ids(info.get("affixIds",[]))
+	_guardian_status.set_snapshot(info)
 	_fit_streak_below_target()
 	_target_name.text = "%s%s · %s%s" % [info.name," · Nv %d" % info.level if info.level > 0 else "",info.archetype.capitalize()," · Fase %d"%int(info.phase) if int(info.get("phase",0))>0 else ""]
 	_target_name.tooltip_text=_target_name.text+(" · "+str(info.affixes) if not str(info.get("affixes","")).is_empty() else "")
