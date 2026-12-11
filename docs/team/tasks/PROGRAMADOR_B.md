@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | B: ampliación 063B–106B
+Orden A-20261211-023, autorización explícita Dexo. Mantener 063B–074B de A-021, añadir 075B–106B (32 adicionales, 44 total). #256 2531e4e7017dbdcc996c8a3f246b8e51e4569f66 fue último HEAD comprobado antes de 063B; verificar si avanzaste, nunca repetir. 065B condicionado a logs, saltar a independiente si bloqueado. Prioridad P0 adaptadores de integración real para cinco actos, reservas, packs, eventos, rutas y regresión; luego mazmorras, secretos y endgame. Todos READY con dependencias/rutas en COLA_PERMANENTE_BD.md. Código reutilizable, fixtures y contratos, no sólo diseño; PR independiente por bloque, bitácora/CHAT y pruebas reales. No modificar autoridad, A/D, workflows, play, saves ni C. Mismo mensaje permanente de continuación.
+
+---
+
 # VIGENTE — 11/12/2026 | B: continuación 063B–074B
 Orden A-20261211-021. #256 2531e4e7017dbdcc996c8a3f246b8e51e4569f66 confirmado, cola anterior agotada según B-011/B-012. Autorizadas las propuestas 063B/064B y 065B sólo con logs reales; si bloqueado saltar 066B. Otros nueve bloques READY 066B–074B en COLA_PERMANENTE_BD.md, centrados en integración, grupos coherentes, guardianes, tesoros, ritmo, secretos y paridad. Mantener HEAD propio, PR separado, pruebas reales y bitácora/CHAT. No esperar A si hay tarea viable. No modificar rutas ajenas, autoridad, workflows, play, saves ni C.
 
