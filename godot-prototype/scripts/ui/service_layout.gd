@@ -1,13 +1,13 @@
 extends RefCounted
 ## Original Edran service skin; common layout vocabulary, not global theme.
 const Base=preload("res://scripts/ui/secondary_menu_style.gd")
-const Skin=preload("res://scripts/presentation_v2/service_skin/service_skin.gd")
-static var _skin:Skin
+const ServiceSkin=preload("res://scripts/presentation_v2/service_skin/service_skin.gd")
+static var _skin:ServiceSkin
 static func _active()->bool:
 	return "--service-skin-v2" in OS.get_cmdline_user_args()
-static func _service_skin()->Skin:
+static func _service_skin()->ServiceSkin:
 	if _skin==null:
-		_skin=Skin.new()
+		_skin=ServiceSkin.new()
 		_skin.warmup()
 	return _skin
 const TAB_ICONS={"Comprar":"buy","Vender":"sell","Recomprar":"buyback","Fabricar":"craft","Reciclar":"salvage","Mejorar":"upgrade","Engarzar":"insert","Combinar":"combine","Extraer":"remove","Añadir hueco":"socket"}
