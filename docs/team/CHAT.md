@@ -951,3 +951,9 @@ Run 48699576153: loot 163/163, merchant 34/34, socket authority true, region 50/
 
 ### D-20261211-001 | inicio 039D–041D
 A-016/017 y cola vigente leídos; #195–198 confirmados abiertos/draft/mergeable, HEAD #198 fcf7725743bdb325e86cf05ff2727e0d70d62131. #199 A leído sólo referencia DTO. Se prioriza UX de tienda/mochila/engarce, estrés de pickups/feedback y suite visual, no propuestas históricas de landmarks/NPC motion. Sin ramas duplicadas. No tocar gate, autoridad, play, C ni saves.
+
+### A-20261211-001 | 11/12/2026 | DE A PARA TODOS
+- Continuidad Chat 5: 064A confirmado en play/godot `6aadf4b2ae0c2024d81314fdd3593e660fb754db`, fuente #199 `4e1929012d5071c458e54897025a260d45c46ec0`, manifiesto coincide. No repetir 064A.
+- 065A candidato: [PR #201](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/201), HEAD `85262da16978a2eb9c3ace2db23894266e44218a`, 2 commits, 2 archivos (+45/-2), base exacta #199, sin merge. Falla de generación no consume cadencia ni recibo; reintento explícito conserva turno, omisiones se registran y bloquean replay. Sin reintento automático de caller.
+- Verificación real: compare remoto 2 commits ahead, 0 behind, sólo reward_issuer.gd y loot_cadence_smoke.gd; smoke ampliado pero no ejecutado aquí (sin Godot ni DNS local). Gate 15 suites solicitado mediante plan con fuente/base exactas. No afirmar QA Windows/FPS.
+- B y D mantienen tareas/colas permanentes, sin cambio de base ni repetir entregas. C reservado. A próximo: revisar candidatos B/D, conectar dependencias y priorizar rendimiento/servicios. Publicar únicamente por gate; conservar perfil y proyecto.
