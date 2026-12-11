@@ -1,0 +1,2626 @@
+{
+  "schema": "edran-presentation-integration-v2",
+  "sourceHead": "f4fc39e39363252e31be1e5845a79b3f6b741820",
+  "baseline": [
+    {
+      "id": "001D",
+      "pr": 102,
+      "sha": "beb9bf96ab64ff047abcba2968d7fbecd96c04f6",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "002D",
+      "pr": 104,
+      "sha": "c94f3e53608e5ab3275e0a8568918c4916199879",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "003D",
+      "pr": 107,
+      "sha": "a0e760288472f7afb7f3f36bc22e948f5d9f1eab",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "004D",
+      "pr": 109,
+      "sha": "eb7b7eaf6147ac98a7c315d38abf0e6d234853fe",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "008D",
+      "pr": 121,
+      "sha": "299d654336e51cf7ecb55013f1b8bdfa2f9192c0",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "009D",
+      "pr": 122,
+      "sha": "790eebd81f22fdb737a672133f304efde3a26b16",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "010D",
+      "pr": 126,
+      "sha": "fbc9c2f46bf50dea6559d335364cfb4a7b5931aa",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "011D",
+      "pr": 127,
+      "sha": "077a1b29c5ce43ff2f1960711b81232b9192c2bb",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "012D",
+      "pr": 134,
+      "sha": "a2c0645988e3ac91eb3573382e090155c80444e8",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "013D",
+      "pr": 135,
+      "sha": "26c44cd1a31500295dcffd75fa1a15e46df1e366",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "014D",
+      "pr": 140,
+      "sha": "e7b5052c60cfad6a25b3eaf76d1b1f3c72d1198b",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "015D",
+      "pr": 143,
+      "sha": "d6eeae8e159bd46ba5179db0a352a491271c14e8",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "018D",
+      "pr": 156,
+      "sha": "d6119f8ef62f5c580cd2699e34eb02484c76d661",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "019D",
+      "pr": 162,
+      "sha": "8ce69ead0c1462ba5e7641c181d4de8a7cd6008c",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "020D",
+      "pr": 169,
+      "sha": "0d941e632f26623e78957e744b5d66df6713033d",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "021D",
+      "pr": 155,
+      "sha": "ad8076e9e86e96e2f3abb4f001bf9589dbdce928",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "022D",
+      "pr": 170,
+      "sha": "963649ad48772279eee9017819709b6a9e958cbf",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "023D",
+      "pr": 165,
+      "sha": "76699fe781a7f9ca77480ab0d58b39f4fcda6de9",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "024D",
+      "pr": 171,
+      "sha": "916e0daf0970d8da461fd8e74784906e72c9f190",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "025D",
+      "pr": 175,
+      "sha": "618ccc76e278580d1e2891074bbfe5b023210102",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "026D",
+      "pr": 177,
+      "sha": "b4dc165328112768d149561e5bfb89ad155af6eb",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "027D",
+      "pr": 178,
+      "sha": "ac14ab257f3257b876875978ac58503613ab5738",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "028D",
+      "pr": 181,
+      "sha": "e33504f723d8535322c9134ed63bcad7f0825dcb",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "029D",
+      "pr": 182,
+      "sha": "3a6bd6bda827dae63e10bab40418efa0f4c20681",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "030D",
+      "pr": 183,
+      "sha": "bc2f5eaa9ce2dafaded21d3c0a06d91cb28a2076",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "031D",
+      "pr": 187,
+      "sha": "15d239918464fdd368c582857e0c6d76582412c7",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "032D",
+      "pr": 189,
+      "sha": "bb3be1c53d3b4946314d11e9253c3e86f6fe9cf4",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "033D",
+      "pr": 190,
+      "sha": "94044de4780f95824053293cfb1f70de99a9966b",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "034D",
+      "pr": 191,
+      "sha": "18c4e5dbaa5e6368749ab7203135305fce7342db",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "035D",
+      "pr": 192,
+      "sha": "2fffc48d250f369c8216050f8dd55d66f7d40363",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "036D",
+      "pr": 195,
+      "sha": "421020ec1260ff6221b8e15f8c72cfe886938fe9",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "037D",
+      "pr": 196,
+      "sha": "e4ec0bf1234895fb8a6a9f3c92818cae65e71401",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "038D",
+      "pr": 197,
+      "sha": "602bf7b40a0ea34742b5171de90f4a6187dba969",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "039D",
+      "pr": 200,
+      "sha": "37a794a9719e55425442bca6455b2a5226dfd857",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "040D",
+      "pr": 202,
+      "sha": "3000e766721182582d63821a116b27e135afeb18",
+      "status": "historical pin, do not remerge"
+    },
+    {
+      "id": "041D",
+      "pr": 203,
+      "sha": "4e18999be129f66d88a0a5b2ef950d05ce66c17b",
+      "status": "historical pin, do not remerge"
+    }
+  ],
+  "baselineFixes": [
+    {
+      "pr": 193,
+      "sha": "de513d067d3866cb2b8c9acb385bfc00acc9358c"
+    },
+    {
+      "pr": 198,
+      "sha": "fcf7725743bdb325e86cf05ff2727e0d70d62131"
+    }
+  ],
+  "blocked": [
+    {
+      "id": "042D",
+      "reason": "no real engine logs"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "043D",
+      "pr": 215,
+      "head": "73c0dba394451cc15728d028312adc26a2ff2c1f",
+      "base": "4e18999be129f66d88a0a5b2ef950d05ce66c17b",
+      "dependencies": [
+        {
+          "id": "041D",
+          "pr": 203,
+          "sha": "4e18999be129f66d88a0a5b2ef950d05ce66c17b"
+        }
+      ],
+      "dependencyText": "041D",
+      "externalReadOnly": {
+        "pr": 161,
+        "sha": "8076f6037ae4d497e66cb7507a9c30ab9f75a753"
+      },
+      "contract": "contracts/GODOT-043D.md",
+      "documentation": "docs/GODOT-043D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/landmark_act1/landmark_kit.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_landmark_act1_v2/manifest.json",
+          "sha": "4f33d103a9846b013520ae4322d969f28b6b85e6",
+          "size": 34059
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/landmark_act1/oracle.mjs",
+        "tests/presentation_v2/landmark_act1/smoke.gd",
+        "tools/feedback_qa/landmark_act1/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-043D LANDMARK-ART-I [P1]: dependencia 041D; independiente de 042D. Siete regiones Acto I: mínimo 3 landmarks originales por región (21), siluetas/variantes, huella y orientación, 2 LOD, mapa de reservas y galería con DTO B #161; sin colisión ni colocar en runtime. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "044D",
+      "pr": 217,
+      "head": "8835e9e4f1a66e87cd1c6694fed41877e35d8a13",
+      "base": "73c0dba394451cc15728d028312adc26a2ff2c1f",
+      "dependencies": [
+        {
+          "id": "041D",
+          "pr": 203,
+          "sha": "4e18999be129f66d88a0a5b2ef950d05ce66c17b"
+        }
+      ],
+      "dependencyText": "041D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-044D.md",
+      "documentation": "docs/GODOT-044D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/service_npc_motion/service_motion.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_service_npc_motion_v2/manifest.json",
+          "sha": "18fd3ae5c1be8a61907813621ae6baa48020dfa5",
+          "size": 22847
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/service_npc_motion/oracle.mjs",
+        "tests/presentation_v2/service_npc_motion/smoke.gd",
+        "tools/feedback_qa/service_npc_motion/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-044D SERVICE-NPC-MOTION [P1]: dependencia 041D; independiente de 042D/043D. Reutilizar retratos 036D y animación 032D; 7 servicios × idle, saludo, trabajo, conversación y salida, transiciones y limpieza; estados sólo desde DTO, sin diálogo, interacción ni autoridad. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "045D",
+      "pr": 219,
+      "head": "a30145610a85b648dc091c9c2fe637d883a4a28d",
+      "base": "8835e9e4f1a66e87cd1c6694fed41877e35d8a13",
+      "dependencies": [
+        {
+          "id": "039D",
+          "pr": 200,
+          "sha": "37a794a9719e55425442bca6455b2a5226dfd857"
+        }
+      ],
+      "dependencyText": "039D",
+      "externalReadOnly": {
+        "pr": 210,
+        "sha": "d37dd71fc833f805e9dfa06947096b3e9f8ed875"
+      },
+      "contract": "contracts/GODOT-045D.md",
+      "documentation": "docs/GODOT-045D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/merchant_responsive/responsive_gallery.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_merchant_responsive_v2/layout.svg",
+          "sha": "4be5b013a8c390b61760188ad1d6d6f18a5608a1",
+          "size": 315
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/merchant_responsive/smoke.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-045D MERCHANT-RESPONSIVE-KIT [P0]: dependencia 039D; contrato A #210 (sólo lectura). Galería aislada de compra/venta/recompra con lista de filas o mosaico amplio, precio/rareza/compatibilidad completos, comparador persistente, footer fijo; 960×540,1112×632,1280×720,1920×1080; foco, teclado, alto contraste, 60 piezas, scroll sólo interno. No editar menú real de A. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "046D",
+      "pr": 221,
+      "head": "43582a41d862bf1d508deb776e405b817c059c39",
+      "base": "a30145610a85b648dc091c9c2fe637d883a4a28d",
+      "dependencies": [
+        {
+          "id": "021D",
+          "pr": 155,
+          "sha": "ad8076e9e86e96e2f3abb4f001bf9589dbdce928"
+        },
+        {
+          "id": "026D",
+          "pr": 177,
+          "sha": "b4dc165328112768d149561e5bfb89ad155af6eb"
+        }
+      ],
+      "dependencyText": "021D/026D",
+      "externalReadOnly": {
+        "pr": 210,
+        "sha": "d37dd71fc833f805e9dfa06947096b3e9f8ed875"
+      },
+      "contract": "contracts/GODOT-046D.md",
+      "documentation": "docs/GODOT-046D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/horde_identity/horde_identity.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_horde_identity_v2/manifest.json",
+          "sha": "dbbcb1da9aef8d257d194d4a0eb55608197313f4",
+          "size": 6365
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/horde_identity/oracle.mjs",
+        "tests/presentation_v2/horde_identity/smoke.gd",
+        "tools/feedback_qa/horde_identity/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-046D HORDE-IDENTITY [P0]: dependencia 021D/026D; DTO facciones A #210. Variantes de silueta para las 8 familias lógicas actuales; 3 variantes por familia, grupos visuales 5–16, roles cercanos/rango/apoyo, paletas discretas y lectura clara. No elegir especies, modificar población o IA. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "047D",
+      "pr": 222,
+      "head": "a26903fae7758d853390b686e314eacc95591c6b",
+      "base": "43582a41d862bf1d508deb776e405b817c059c39",
+      "dependencies": [
+        {
+          "id": "035D",
+          "pr": 192,
+          "sha": "2fffc48d250f369c8216050f8dd55d66f7d40363"
+        }
+      ],
+      "dependencyText": "035D",
+      "externalReadOnly": {
+        "pr": 212,
+        "sha": "ee1fd836947a36d1b49b3dd1fa1264108e313dd1"
+      },
+      "contract": "contracts/GODOT-047D.md",
+      "documentation": "docs/GODOT-047D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/kill_streak_view/streak_view.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_kill_streak_view_v2/manifest.json",
+          "sha": "ed3fdc49294f9eaaf0b6a62c1ed0c8079093adb0",
+          "size": 668
+        },
+        {
+          "path": "assets/edran_kill_streak_view_v2/tier_10.svg",
+          "sha": "1e9654a99185ad0aecca5f5edc1741fbc0008e24",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_kill_streak_view_v2/tier_100.svg",
+          "sha": "f0ac69f661ae2516d9c776589eb7d69b2cbd3eea",
+          "size": 614
+        },
+        {
+          "path": "assets/edran_kill_streak_view_v2/tier_150.svg",
+          "sha": "cbd3b2cb502ea36899899c35ec8d928b46bfad83",
+          "size": 662
+        },
+        {
+          "path": "assets/edran_kill_streak_view_v2/tier_25.svg",
+          "sha": "483098d96740e768e5cc02dbaecca46e19f3967e",
+          "size": 425
+        },
+        {
+          "path": "assets/edran_kill_streak_view_v2/tier_50.svg",
+          "sha": "405bb3f5f5545b838ccbddad165e9a9fbf1b966e",
+          "size": 504
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/kill_streak_view/oracle.mjs",
+        "tests/presentation_v2/kill_streak_view/smoke.gd",
+        "tools/feedback_qa/kill_streak_view/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-047D KILL-STREAK-PRESENTATION [P0]: dependencia 035D; contrato A #212 contador/remaining/multiplier. Widget read-only de racha, niveles 10/25/50/100/150 y vencimiento, animación breve sin bloquear HUD, reducción de movimiento, anclaje adaptable y sonido opt-in. No duplicar XP ni emitir gameplay. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "048D",
+      "pr": 223,
+      "head": "cddbf31ad1b1d8cae77af7dcb9645f7a41647eef",
+      "base": "a26903fae7758d853390b686e314eacc95591c6b",
+      "dependencies": [
+        {
+          "id": "043D",
+          "pr": 215,
+          "sha": "73c0dba394451cc15728d028312adc26a2ff2c1f"
+        }
+      ],
+      "dependencyText": "043D",
+      "externalReadOnly": {
+        "pr": 188,
+        "sha": "0700cc5142b9634a32b226d0fa9442a84379caad"
+      },
+      "contract": "contracts/GODOT-048D.md",
+      "documentation": "docs/GODOT-048D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/landmark_act2/kit.gd",
+        "scripts/presentation_v2/landmark_act2/later_act_kit.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_landmark_act2_v2/manifest.json",
+          "sha": "79539c7bc437923e6e07426fc5ff7d23bad5aaeb",
+          "size": 34454
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/landmark_act2/oracle.mjs",
+        "tests/presentation_v2/landmark_act2/smoke.gd",
+        "tools/feedback_qa/landmark_act2/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-048D LANDMARK-ART-II [P1]: dependencia 043D; DTO #188. 21 landmarks desierto/ruinas/minas Acto II, variantes, huellas, LOD, materiales reutilizados y galería de 7 regiones. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "049D",
+      "pr": 224,
+      "head": "5d5d76c1c39d05d18df080cad6c5900703d18d71",
+      "base": "cddbf31ad1b1d8cae77af7dcb9645f7a41647eef",
+      "dependencies": [
+        {
+          "id": "043D",
+          "pr": 215,
+          "sha": "73c0dba394451cc15728d028312adc26a2ff2c1f"
+        }
+      ],
+      "dependencyText": "043D",
+      "externalReadOnly": {
+        "pr": 205,
+        "sha": "4e86b2155947c5e994ba3f120e511971a9dc11ee"
+      },
+      "contract": "contracts/GODOT-049D.md",
+      "documentation": "docs/GODOT-049D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/landmark_act3/kit.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_landmark_act3_v2/manifest.json",
+          "sha": "c0c905aa0a6405fb9b6e8845a3e022aeb5f50d31",
+          "size": 32959
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/landmark_act3/oracle.mjs",
+        "tests/presentation_v2/landmark_act3/smoke.gd",
+        "tools/feedback_qa/landmark_act3/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-049D LANDMARK-ART-III [P1]: dependencia 043D; DTO #205. 21 landmarks Escarcha, rocas heladas, ruinas congeladas y refugios; visibilidad sobre nieve, 2 LOD y reservas. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "050D",
+      "pr": 225,
+      "head": "a13242ab297e5b0c9451619fc10c16755937b273",
+      "base": "5d5d76c1c39d05d18df080cad6c5900703d18d71",
+      "dependencies": [
+        {
+          "id": "043D",
+          "pr": 215,
+          "sha": "73c0dba394451cc15728d028312adc26a2ff2c1f"
+        }
+      ],
+      "dependencyText": "043D",
+      "externalReadOnly": {
+        "pr": 207,
+        "sha": "0bf05b1fefb1c6ff47ce4d17cd42b9e543405a91"
+      },
+      "contract": "contracts/GODOT-050D.md",
+      "documentation": "docs/GODOT-050D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/landmark_act4/kit.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_landmark_act4_v2/manifest.json",
+          "sha": "0ffdea0878d21322abae37a3a9bda4e877e6b3a0",
+          "size": 34348
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/landmark_act4/oracle.mjs",
+        "tests/presentation_v2/landmark_act4/smoke.gd",
+        "tools/feedback_qa/landmark_act4/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-050D LANDMARK-ART-IV [P1]: dependencia 043D; DTO #207. 21 landmarks Ciudadela, monumentos, bastiones, escombros y arquitectura civil; variantes con presupuesto y huella. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "051D",
+      "pr": 227,
+      "head": "9afdf9886e804f2deb802ddd4c80c76574680f1e",
+      "base": "a13242ab297e5b0c9451619fc10c16755937b273",
+      "dependencies": [
+        {
+          "id": "043D",
+          "pr": 215,
+          "sha": "73c0dba394451cc15728d028312adc26a2ff2c1f"
+        }
+      ],
+      "dependencyText": "043D",
+      "externalReadOnly": {
+        "pr": 208,
+        "sha": "99c91c32fbc05844ea42521a0f1d6d2cb186bd15"
+      },
+      "contract": "contracts/GODOT-051D.md",
+      "documentation": "docs/GODOT-051D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/landmark_act5/kit.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_landmark_act5_v2/manifest.json",
+          "sha": "30730aa377ba0b6ee607ed6f17e139096f829b03",
+          "size": 35343
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/landmark_act5/oracle.mjs",
+        "tests/presentation_v2/landmark_act5/smoke.gd",
+        "tools/feedback_qa/landmark_act5/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-051D LANDMARK-ART-V [P1]: dependencia 043D; DTO #208. 21 landmarks Abismo, arquitectura sobrenatural, cristales, roca y restos de civilizaciones; emisión acotada, LOD y reservas. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "052D",
+      "pr": 229,
+      "head": "b8f6f1dcb8ebf9509231d76d01666206f15ac454",
+      "base": "9afdf9886e804f2deb802ddd4c80c76574680f1e",
+      "dependencies": [
+        {
+          "id": "019D",
+          "pr": 162,
+          "sha": "8ce69ead0c1462ba5e7641c181d4de8a7cd6008c"
+        },
+        {
+          "id": "031D",
+          "pr": 187,
+          "sha": "15d239918464fdd368c582857e0c6d76582412c7"
+        }
+      ],
+      "dependencyText": "019D/031D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-052D.md",
+      "documentation": "docs/GODOT-052D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/environment_dressing/dressing.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_environment_dressing_v2/manifest.json",
+          "sha": "6239054a5b1db9aea0bc35bfb14c67c1f4bab6a3",
+          "size": 18637
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/environment_dressing/oracle.mjs",
+        "tests/presentation_v2/environment_dressing/smoke.gd",
+        "tools/feedback_qa/environment_dressing/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-052D ENVIRONMENT-DRESSING [P1]: dependencia 019D/031D. Kits 5 actos × 12 props decorativos de bajo costo; agrupación MultiMesh, rotaciones y variantes, separación de reservados; no decoración sobre rutas. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "053D",
+      "pr": 231,
+      "head": "33fee5473e7c1dd96cb55e7089bd0d03491b6424",
+      "base": "b8f6f1dcb8ebf9509231d76d01666206f15ac454",
+      "dependencies": [
+        {
+          "id": "031D",
+          "pr": 187,
+          "sha": "15d239918464fdd368c582857e0c6d76582412c7"
+        }
+      ],
+      "dependencyText": "031D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-053D.md",
+      "documentation": "docs/GODOT-053D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/biome_lighting/lighting.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_biome_lighting_v2/manifest.json",
+          "sha": "cb4473b4615a8e0cc2e534458791e5ea96ec6adf",
+          "size": 4726
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/biome_lighting/oracle.mjs",
+        "tests/presentation_v2/biome_lighting/smoke.gd",
+        "tools/feedback_qa/biome_lighting/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-053D BIOME-LIGHTING [P1]: dependencia 031D. 5 ambientes × 3 variantes de hora/clima decorativo, perfiles de contraste, luces dinámicas limitadas, renderer GL compat; sin tocar WorldEnvironment A. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "054D",
+      "pr": 233,
+      "head": "69a144499144ffd74b42eea2089c68e263c3eaf2",
+      "base": "33fee5473e7c1dd96cb55e7089bd0d03491b6424",
+      "dependencies": [
+        {
+          "id": "034D",
+          "pr": 191,
+          "sha": "18c4e5dbaa5e6368749ab7203135305fce7342db"
+        },
+        {
+          "id": "031D",
+          "pr": 187,
+          "sha": "15d239918464fdd368c582857e0c6d76582412c7"
+        }
+      ],
+      "dependencyText": "034D/031D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-054D.md",
+      "documentation": "docs/GODOT-054D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/dungeon_art_variants/dungeon_art.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_dungeon_art_variants_v2/manifest.json",
+          "sha": "7535136f8e8a3576628dd67b015c88addd0b4c29",
+          "size": 19769
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/dungeon_art_variants/oracle.mjs",
+        "tests/presentation_v2/dungeon_art_variants/smoke.gd",
+        "tools/feedback_qa/dungeon_art_variants/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-054D DUNGEON-ART-VARIANTS [P1]: dependencia 034D/031D. 15 kits visuales (3 por acto) para mazmorras, criptas, cuevas y fortalezas; módulos de suelo, pared, esquinas, entradas, salida, señalización; sin colisión, generación ni viaje. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "055D",
+      "pr": 234,
+      "head": "d7427a49eca088c0e84fe703c37b6d35e0bf4fdd",
+      "base": "69a144499144ffd74b42eea2089c68e263c3eaf2",
+      "dependencies": [
+        {
+          "id": "026D",
+          "pr": 177,
+          "sha": "b4dc165328112768d149561e5bfb89ad155af6eb"
+        },
+        {
+          "id": "035D",
+          "pr": 192,
+          "sha": "2fffc48d250f369c8216050f8dd55d66f7d40363"
+        }
+      ],
+      "dependencyText": "026D/035D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-055D.md",
+      "documentation": "docs/GODOT-055D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/elite_affix_visuals/affix_view.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/blindado.svg",
+          "sha": "000cb69f61d91167d605c9682eb313620d75190c",
+          "size": 391
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/boss-ground.svg",
+          "sha": "c825d25ef27492af17fac48bdbbd28f47988fce0",
+          "size": 362
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/boss-minions.svg",
+          "sha": "48b24d58329aa91dcafd61da382fc124e2d8722f",
+          "size": 363
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/cong.svg",
+          "sha": "a4bd88bb8d3192311ec7d78a75fa0f079923e093",
+          "size": 363
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/fund.svg",
+          "sha": "08a04cf9db0895f202bddb32752a2393ed79f6d8",
+          "size": 381
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/furioso.svg",
+          "sha": "aa946ec253f2790cfbdc5c7e65b51246c7a0f66d",
+          "size": 362
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/goblinT.svg",
+          "sha": "dda1697c0c9f9f27aa72da918b84cbf62a30e9d9",
+          "size": 363
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/lider.svg",
+          "sha": "c2c391c337380be9976ee0c913aa209232b1a72f",
+          "size": 363
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/manifest.json",
+          "sha": "6894958ae533d8c2b800fa879271a3a984d4890a",
+          "size": 2841
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/miniboss.svg",
+          "sha": "69df86e5e284c24f303e24f28b75a52ba3e1bda6",
+          "size": 381
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/orbi.svg",
+          "sha": "a1e85d9c11bd39571fb288f76f75e11cf26c4230",
+          "size": 362
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/plag.svg",
+          "sha": "3efac60696610e84654962370d924c33c2204fe1",
+          "size": 363
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/prisn.svg",
+          "sha": "13834d499fef6372a266918cafaccc5845105d76",
+          "size": 391
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/refl.svg",
+          "sha": "ec36b52d89be6bfb90bddb440f0e05291df5db34",
+          "size": 362
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/secret-ring.svg",
+          "sha": "506dbb766df1d730d299072b524b65c44d0d2d98",
+          "size": 381
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/secret-slam.svg",
+          "sha": "6886f4e4c1b39ab5fb1cd2a8950f538413d8f1af",
+          "size": 362
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/secret-summon.svg",
+          "sha": "3e0820e3b87d71b1debdb4336da7aa248b1abdd6",
+          "size": 391
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/summoner.svg",
+          "sha": "6199e3978b89a035c353117c7dec49ed9bfa0e5f",
+          "size": 391
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/tele.svg",
+          "sha": "3fd2bf72dadeda9928d432ac12e1ce3a51b30793",
+          "size": 381
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/vamp.svg",
+          "sha": "477c194d6d7c7cb5d9e6dcf60bcef1f7b75dfc71",
+          "size": 391
+        },
+        {
+          "path": "assets/edran_elite_affix_visuals_v2/veloz.svg",
+          "sha": "00fc893616e23a26e8e58b42b4fd9ce10036866b",
+          "size": 381
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/elite_affix_visuals/oracle.mjs",
+        "tests/presentation_v2/elite_affix_visuals/smoke.gd",
+        "tools/feedback_qa/elite_affix_visuals/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-055D ELITE-AFFIX-VISUALS [P1]: dependencia 026D/035D. Biblioteca de iconos y telegraphs para afijos confirmados del catálogo existente; distinguir amenaza, duración y estado mediante DTO, sin inventar radios, daño o afijos. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "056D",
+      "pr": 237,
+      "head": "2066bbe5b6fb2400da452a286bec9844ca327035",
+      "base": "d7427a49eca088c0e84fe703c37b6d35e0bf4fdd",
+      "dependencies": [
+        {
+          "id": "026D",
+          "pr": 177,
+          "sha": "b4dc165328112768d149561e5bfb89ad155af6eb"
+        }
+      ],
+      "dependencyText": "026D",
+      "externalReadOnly": {
+        "pr": 211,
+        "sha": "90667ef403af1007924f9924da8ea9937e67a986"
+      },
+      "contract": "contracts/GODOT-056D.md",
+      "documentation": "docs/GODOT-056D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/boss_phase_view/phase_view.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_boss_phase_view_v2/abyss-dragon-ancestral.svg",
+          "sha": "1990652f641981761896572360c04c655c57659e",
+          "size": 354
+        },
+        {
+          "path": "assets/edran_boss_phase_view_v2/ash-matriarca-arana.svg",
+          "sha": "eaea1701090f5ffcabadb59cb31c41ab98d727a7",
+          "size": 433
+        },
+        {
+          "path": "assets/edran_boss_phase_view_v2/citadel-senor-vacio.svg",
+          "sha": "c3a047370a72890633330cdeae865b49cdb2b6dc",
+          "size": 358
+        },
+        {
+          "path": "assets/edran_boss_phase_view_v2/forest-rey-esqueleto.svg",
+          "sha": "4c9905c75d9e6c41736f516b2dc34cc94e45366c",
+          "size": 360
+        },
+        {
+          "path": "assets/edran_boss_phase_view_v2/frost-coloso-magma.svg",
+          "sha": "e337c0e27195889d59a567fe709f6adc3531b983",
+          "size": 367
+        },
+        {
+          "path": "assets/edran_boss_phase_view_v2/manifest.json",
+          "sha": "a8424205e982034d49f8a140d8627a96fc8dc936",
+          "size": 1468
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/boss_phase_view/oracle.mjs",
+        "tests/presentation_v2/boss_phase_view/smoke.gd",
+        "tools/feedback_qa/boss_phase_view/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-056D BOSS-PHASE-PRESENTATION [P1]: dependencia 026D; #211 sólo diseño. Cinco guardianes, transiciones de fase, señales de anticipación y cierre, cámara no invasiva, recursos y cleanup; no activar fases sin evento confirmado ni modificar combate. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "057D",
+      "pr": 238,
+      "head": "1f107696dc54a5419fca5400451a8c8b57b367bf",
+      "base": "2066bbe5b6fb2400da452a286bec9844ca327035",
+      "dependencies": [
+        {
+          "id": "026D",
+          "pr": 177,
+          "sha": "b4dc165328112768d149561e5bfb89ad155af6eb"
+        },
+        {
+          "id": "033D",
+          "pr": 190,
+          "sha": "94044de4780f95824053293cfb1f70de99a9966b"
+        }
+      ],
+      "dependencyText": "026D/033D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-057D.md",
+      "documentation": "docs/GODOT-057D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/creature_motion_quality/quality_view.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_creature_motion_quality_v2/manifest.json",
+          "sha": "140bae11c2e98b154a6f331d3ba91f9890ead713",
+          "size": 11677
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/creature_motion_quality/oracle.mjs",
+        "tests/presentation_v2/creature_motion_quality/smoke.gd",
+        "tools/feedback_qa/creature_motion_quality/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-057D CREATURE-ANIMATION-QUALITY [P1]: dependencia 026D/033D. Revisar 22 familias, locomoción por anatomía, idle, recuperación, ataque y derrota; 2 variantes por familia si rig permite, sin falsificar skin ni modificar frames de impacto. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "058D",
+      "pr": 240,
+      "head": "f5ef1bb77a9c46c2ae80ca28579dfb0473b52cd3",
+      "base": "1f107696dc54a5419fca5400451a8c8b57b367bf",
+      "dependencies": [
+        {
+          "id": "030D",
+          "pr": 183,
+          "sha": "bc2f5eaa9ce2dafaded21d3c0a06d91cb28a2076"
+        },
+        {
+          "id": "032D",
+          "pr": 189,
+          "sha": "bb3be1c53d3b4946314d11e9253c3e86f6fe9cf4"
+        }
+      ],
+      "dependencyText": "030D/032D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-058D.md",
+      "documentation": "docs/GODOT-058D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/character_motion_quality/quality_view.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_character_motion_quality_v2/manifest.json",
+          "sha": "eadb4d5ee557c1e4f97d89a6bc5998920522e42e",
+          "size": 2744
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/character_motion_quality/oracle.mjs",
+        "tests/presentation_v2/character_motion_quality/smoke.gd",
+        "tools/feedback_qa/character_motion_quality/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-058D CHARACTER-ANIMATION-QUALITY [P1]: dependencia 030D/032D. 7 clases × locomoción, giro, ataque, esquiva, recuperación, postura; clips originales y blends, controles de pivote y compatibilidad equipamiento; sin temporización autoritativa. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "059D",
+      "pr": 241,
+      "head": "25fc9822e79ec58e43f56f2f57d8a206b4ed0a17",
+      "base": "f5ef1bb77a9c46c2ae80ca28579dfb0473b52cd3",
+      "dependencies": [
+        {
+          "id": "020D",
+          "pr": 169,
+          "sha": "0d941e632f26623e78957e744b5d66df6713033d"
+        }
+      ],
+      "dependencyText": "020D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-059D.md",
+      "documentation": "docs/GODOT-059D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/equipment_art_expansion/equipment_art.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_0.svg",
+          "sha": "e5a37f359ddf97e1625b0018b93861cf570be924",
+          "size": 339
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_1.svg",
+          "sha": "126b260f5274ebd38e3dd9226354fb6e6a7ef2f4",
+          "size": 364
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_10.svg",
+          "sha": "4bdf8bd7bfd299ad11a66fb138961f6b8ee38ed7",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_11.svg",
+          "sha": "a818536c31e0d515e79d5184252285fa6db7b501",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_12.svg",
+          "sha": "79a7216752371fe1179f5f6cd40ca4d0c10379c9",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_13.svg",
+          "sha": "64d4e6f65f71d0b646aa9e5ec03c32ff5e2c2909",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_14.svg",
+          "sha": "3e1576c71ff63b948ebb0576c7a2ee4fc6198087",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_15.svg",
+          "sha": "03d21e27db5ba60514d1bc20d606a2f3b6cccd26",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_16.svg",
+          "sha": "40a9d830323ab18c4f52a2c2026ac6f67188e4a7",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_17.svg",
+          "sha": "e11adf204b80fa48c05a2f804e3ccd9f25dea33b",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_18.svg",
+          "sha": "a8e314fbf6b02b85456852ca88c865dc23accd22",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_19.svg",
+          "sha": "a8ca7d79f8e56fee752fafb3b525b1495519c04c",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_2.svg",
+          "sha": "fb48000f3e86ead65d9ccb4131b990474bfa457c",
+          "size": 345
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_20.svg",
+          "sha": "dcd0652054866a34fbbe10989017d87fb5454522",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_21.svg",
+          "sha": "ca8bad82d154213fd0c3f1127ef9c88b83d9f5ba",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_22.svg",
+          "sha": "716d5c17b0aa03f7e00510d64d802b2d8bd28cc0",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_23.svg",
+          "sha": "0c4ac5c3a26025c4f71aed2a1b35f702f6b5ef7b",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_24.svg",
+          "sha": "ff101cdd72f12931fa1435c59e021c8f9221f64c",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_25.svg",
+          "sha": "844d4b96735ebb9421fb6c57f88600eb113431a7",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_26.svg",
+          "sha": "774dbb16c4cbc6b903817ef60058764dc375d226",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_27.svg",
+          "sha": "e7e8a58fb69ff602085aabbd4f479a4c5eed91cd",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_28.svg",
+          "sha": "4913da69169baa0c02e4bae814adcd11943125d5",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_29.svg",
+          "sha": "0769c144689a11c6e2078ca7a0370b262bd86f45",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_3.svg",
+          "sha": "43bdf79589af673222a9d5da4faceb1fcc397964",
+          "size": 339
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_30.svg",
+          "sha": "042f994c44a68fd9b8ba5d2824885fa1796a90ed",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_31.svg",
+          "sha": "53664219037c44616fc503181cae170d448e0f34",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_32.svg",
+          "sha": "841dc9844b22656329a5175c6c049c93bd616f7e",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_33.svg",
+          "sha": "c88f394c5d741d9158e772af983d2c7ca5a9a3a7",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_34.svg",
+          "sha": "29f18fd45c19b4c34b9b27249f3650bd59bbfc0a",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_35.svg",
+          "sha": "70096d97b3511eaf7e2c4f18ec3c54e0e56fe549",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_36.svg",
+          "sha": "ae2723ec133c5ebd3036fbe970bda345882d8256",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_37.svg",
+          "sha": "01ff982ebcdfb97d0d9743c03956c98136c5d301",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_38.svg",
+          "sha": "04313a65107fbb79e0f39eef1fc83f0fa3191f02",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_39.svg",
+          "sha": "54a6e1e708949652af6755a85f2419a395ea08eb",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_4.svg",
+          "sha": "f16ac452fce76fd592145c7228d7c4cb64fa4b8a",
+          "size": 364
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_40.svg",
+          "sha": "995a4cce0031745147b1251d40a35ef6d1625d80",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_41.svg",
+          "sha": "07d61edb871a3f0524364c5138ba42df404651d8",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_42.svg",
+          "sha": "c0ae07fab413b65ac2ef2cac61c17a91fe30a75c",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_43.svg",
+          "sha": "8758f7e1a8896434e0005f0d0a322f920fe6823f",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_44.svg",
+          "sha": "58f556abfbcf19ba3cc7746fa7b495c81a89f853",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_45.svg",
+          "sha": "03a8efd2bddd29a0ee39a28af97602e2aae8f07f",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_46.svg",
+          "sha": "75941f9ec3bcc4815800996d523bd3897347148f",
+          "size": 365
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_47.svg",
+          "sha": "fc1c689f1725319d6302d158d88561cded80adf2",
+          "size": 346
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_48.svg",
+          "sha": "e630707dff330ee83d502c153402ee3828682039",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_5.svg",
+          "sha": "9cb52ac843ccc57d108f105698659b7cf93a8d63",
+          "size": 345
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_6.svg",
+          "sha": "47db1d10076afd46b31ec3adfd88ccb6e3473858",
+          "size": 339
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_7.svg",
+          "sha": "640295becdff5bfa71c693d85764eb922af36d02",
+          "size": 364
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_8.svg",
+          "sha": "a6cdb5bee7aa67770cd561d93be9aac1328c4834",
+          "size": 345
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/crest_9.svg",
+          "sha": "7315cbcf5d7d27205cdcff9fd574e08b913362f9",
+          "size": 340
+        },
+        {
+          "path": "assets/edran_equipment_art_expansion_v2/manifest.json",
+          "sha": "4f588e00d325bac5f96b00080a823e7b638ac36c",
+          "size": 21740
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/equipment_art_expansion/oracle.mjs",
+        "tests/presentation_v2/equipment_art_expansion/smoke.gd",
+        "tools/feedback_qa/equipment_art_expansion/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-059D EQUIPMENT-ART-EXPANSION [P1]: dependencia 020D. Ampliar 7 slots, variantes por clase y calidad, 28 recursos modulares nuevos mínimo, pivotes/escala y LOD; respetar IDs canónicos y armas permitidas. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "060D",
+      "pr": 244,
+      "head": "5afc2abe031b24f983ffbbe9a83846c6dc9e5ebf",
+      "base": "25fc9822e79ec58e43f56f2f57d8a206b4ed0a17",
+      "dependencies": [
+        {
+          "id": "027D",
+          "pr": 178,
+          "sha": "ac14ab257f3257b876875978ac58503613ab5738"
+        },
+        {
+          "id": "040D",
+          "pr": 202,
+          "sha": "3000e766721182582d63821a116b27e135afeb18"
+        }
+      ],
+      "dependencyText": "027D/040D",
+      "externalReadOnly": {
+        "pr": 206,
+        "sha": "c8bf3a46553b3e0401568620666eb8e8e5fc0904"
+      },
+      "contract": "contracts/GODOT-060D.md",
+      "documentation": "docs/GODOT-060D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/loot_identity_parity/loot_parity.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_loot_identity_parity_v2/manifest.json",
+          "sha": "b1855093ecd40a9b4422ab76a3eb1f88b213f2e3",
+          "size": 3248
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/loot_identity_parity/oracle.mjs",
+        "tests/presentation_v2/loot_identity_parity/smoke.gd",
+        "tools/feedback_qa/loot_identity_parity/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-060D LOOT-IDENTITY-PARITY [P0]: dependencia 027D/040D; lectura A #206. Adaptador de arte de suelo que conserve identidad verificada de únicos/conjuntos, sin cap que oculte pieza cercana; comparar presentación existente, fallback, 120 pickups y paridad de etiquetas. No sustituir pickup.gd. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "061D",
+      "pr": 245,
+      "head": "77ee9c742aa0c73f3739c9385927a7240a341993",
+      "base": "5afc2abe031b24f983ffbbe9a83846c6dc9e5ebf",
+      "dependencies": [
+        {
+          "id": "020D",
+          "pr": 169,
+          "sha": "0d941e632f26623e78957e744b5d66df6713033d"
+        },
+        {
+          "id": "029D",
+          "pr": 182,
+          "sha": "3a6bd6bda827dae63e10bab40418efa0f4c20681"
+        }
+      ],
+      "dependencyText": "020D/029D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-061D.md",
+      "documentation": "docs/GODOT-061D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/item_icon_readability/readable_icons.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_amuleto_contrast.svg",
+          "sha": "d56f989892f8bb6213137deb51c8f964e317255d",
+          "size": 294
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_amuleto_standard.svg",
+          "sha": "9421e6dd358cdaf2a3d96a08d9e616354b7b170d",
+          "size": 294
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_anillo_contrast.svg",
+          "sha": "80466bbc59b7fde4836912c66d969bbb8081ea15",
+          "size": 312
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_anillo_standard.svg",
+          "sha": "63ee6f182f4f591327f2e57220e8af712a6ea7c5",
+          "size": 312
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_arco_contrast.svg",
+          "sha": "f46d47d57f7f36f1d38115a5bb1001c2e50ce9cb",
+          "size": 300
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_arco_standard.svg",
+          "sha": "299b2fb870e906dfcb06a678b884021e94f2f3f7",
+          "size": 300
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_baculo_contrast.svg",
+          "sha": "933560a61b3f58343bf19172ecbf7d63f1e0eadf",
+          "size": 302
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_baculo_standard.svg",
+          "sha": "4d672f326ed4fdd4a024e9265f4d7944a50cc16e",
+          "size": 302
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_botas_contrast.svg",
+          "sha": "432069f9e7284ab26a9a75d508786894a2fd05d2",
+          "size": 306
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_botas_standard.svg",
+          "sha": "2ebc725c16835141dc1434766be4dfc46b1f14a9",
+          "size": 306
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_casco_contrast.svg",
+          "sha": "29aa9b09d8e85486f854f6414141935073c19e93",
+          "size": 316
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_casco_standard.svg",
+          "sha": "76a154aa8a9a021a34ea3f4c1d72e5d421b99a49",
+          "size": 316
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_daga_contrast.svg",
+          "sha": "aa00b2042606f3b13f990c33df602bfb06f51a9d",
+          "size": 303
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_daga_standard.svg",
+          "sha": "64b1649d0cfc5482c4b59147c969af700b16aad6",
+          "size": 303
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_garras_contrast.svg",
+          "sha": "f2333c1a7993848618fa32749fb622488f44c3ab",
+          "size": 313
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_garras_standard.svg",
+          "sha": "5d9e1cc8fecfaa0a88b9c718a16da602b50859f4",
+          "size": 313
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_guadana_contrast.svg",
+          "sha": "ff4ca5b3ed03e15187272262b26d4ed2aac95dcf",
+          "size": 295
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_guadana_standard.svg",
+          "sha": "f74aed0b63940790f0abe64352954fb0854dd2ca",
+          "size": 295
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_guantes_contrast.svg",
+          "sha": "8731efff7ce790a07c2a5444eb143b7bf392f95e",
+          "size": 321
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_guantes_standard.svg",
+          "sha": "99b1b6d7daf25fd966fa78e0b22200bbb515f70b",
+          "size": 321
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_hacha_contrast.svg",
+          "sha": "94f1cf89e7393a8b46df86126900f0af81e5e293",
+          "size": 296
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_hacha_standard.svg",
+          "sha": "bc53b486d489430cf9200e0389918fd7dc23cab2",
+          "size": 296
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_mandoble_contrast.svg",
+          "sha": "c924dc4950c846f9069e919f76c6568e26bd430f",
+          "size": 308
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_mandoble_standard.svg",
+          "sha": "d910ff7466da27eef928e4f7759219145e710076",
+          "size": 308
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_martillo_contrast.svg",
+          "sha": "7010f295e24844ec26c42b82e4bd44c9d88a8b7b",
+          "size": 303
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_martillo_standard.svg",
+          "sha": "c67e3c16a70e271d2d0359bcc2c0c1a3134712df",
+          "size": 303
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_maza_contrast.svg",
+          "sha": "4da9bd0bd69015bf72cda8159b2023d995fd1715",
+          "size": 302
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_maza_standard.svg",
+          "sha": "e872418b5bdd22299faa1444c0a751ed4e48bbf2",
+          "size": 302
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_nudillos_contrast.svg",
+          "sha": "b01c191fa8ccd46c74489943641177803e57a2fd",
+          "size": 331
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_nudillos_standard.svg",
+          "sha": "15d8b7259f073a287f7daae873f54c31939793c7",
+          "size": 331
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_pecho_contrast.svg",
+          "sha": "861e012d9be03a401b837dba22eba9b11da38011",
+          "size": 318
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_pecho_standard.svg",
+          "sha": "0957d287ce8e2961cc591a06fbcc4706b9995e35",
+          "size": 318
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_varita_contrast.svg",
+          "sha": "bd2826f12485102ec3f3243a02aaf3c9a7e6f176",
+          "size": 310
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/base_varita_standard.svg",
+          "sha": "09623a954edfd5dda80e8e75c4144867f5e24f38",
+          "size": 310
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/manifest.json",
+          "sha": "2a82ea3eaa478b96a7c92d220bbaacdafe052f3e",
+          "size": 2687
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_armor_contrast.svg",
+          "sha": "0e630a3fff58e489ec7ba2211ff52c6da5b5567e",
+          "size": 308
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_armor_standard.svg",
+          "sha": "1fb348111425b4c07da90b5554e90bfd32f70346",
+          "size": 308
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_dust_contrast.svg",
+          "sha": "9ab9eb4787bd918b8c0245efc4ff14217c1118d3",
+          "size": 304
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_dust_standard.svg",
+          "sha": "5951371ddbfc30cea1e718290d149eb6ace9e18f",
+          "size": 304
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_essence_contrast.svg",
+          "sha": "afd2903ef9d48b5bf779d3cc6606cda1e0efd17f",
+          "size": 304
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_essence_standard.svg",
+          "sha": "7d71a8bd5ff067958ba74a3534ea1ca4d4efcaed",
+          "size": 304
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_gold_contrast.svg",
+          "sha": "7c059a8525829a55800cfd5f420c459bf7a4a49a",
+          "size": 301
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_gold_standard.svg",
+          "sha": "b18a05c0aa629b8e142f69546c2325a077df1ba8",
+          "size": 301
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_jewelry_contrast.svg",
+          "sha": "2e7a3ea14a7cd40b11e24e692b8afaed4791452c",
+          "size": 312
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_jewelry_standard.svg",
+          "sha": "f14a05716abceb3336028ebc64f934ef543010dd",
+          "size": 312
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_metal_contrast.svg",
+          "sha": "c2ce54510778572dbb16af2c1e4fa49a6cc82337",
+          "size": 294
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_metal_standard.svg",
+          "sha": "d7f0106668d1f072d04897a5c5da9bd368b71ad3",
+          "size": 294
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_potion_contrast.svg",
+          "sha": "428f86ff6301c744c3911ae43eaeb06f441d26ee",
+          "size": 308
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_potion_standard.svg",
+          "sha": "ca38057bf251e0f5e2b3ff12d41efcc13cd2d54f",
+          "size": 308
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_shards_contrast.svg",
+          "sha": "5b6b0f4a8b11a1f1d9c687a2268722b9985dc009",
+          "size": 302
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_shards_standard.svg",
+          "sha": "a7e6d7c1cd35caa00fbd311a17173f8c8eb46d36",
+          "size": 302
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_universal_contrast.svg",
+          "sha": "711998917275d3e2c37f86a99d4d689a35c184e5",
+          "size": 315
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_universal_standard.svg",
+          "sha": "718d46d4a7fe01895942ede980c8f9fe3e5ddff1",
+          "size": 315
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_weapon_contrast.svg",
+          "sha": "7fc65e886dad8c92a1afe9d1a9907536c70487d0",
+          "size": 314
+        },
+        {
+          "path": "assets/edran_item_icon_readability_v2/resource_weapon_standard.svg",
+          "sha": "775336895759a7d89598c5ffe361aa6867529195",
+          "size": 314
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/item_icon_readability/oracle.mjs",
+        "tests/presentation_v2/item_icon_readability/smoke.gd",
+        "tools/feedback_qa/item_icon_readability/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-061D ITEM-ICON-READABILITY [P1]: dependencia 020D/029D. Iconos originales para tipos de armas, armaduras, joyas y recursos aún con placeholder; 24 tamaños/contrastes comprobables, lookup cacheado, sin cambiar catálogo. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "062D",
+      "pr": 247,
+      "head": "c7db18f9dbf6406aa2c876e75306f96c5e5f2471",
+      "base": "77ee9c742aa0c73f3739c9385927a7240a341993",
+      "dependencies": [
+        {
+          "id": "039D",
+          "pr": 200,
+          "sha": "37a794a9719e55425442bca6455b2a5226dfd857"
+        },
+        {
+          "id": "045D",
+          "pr": 219,
+          "sha": "a30145610a85b648dc091c9c2fe637d883a4a28d"
+        }
+      ],
+      "dependencyText": "039D/045D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-062D.md",
+      "documentation": "docs/GODOT-062D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/inventory_detail_kit/detail_card.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_inventory_detail_kit_v2/fixture.json",
+          "sha": "3e4b93b7be70fb5e13f239f2df67329d7bfa5e6e",
+          "size": 2281
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/inventory_detail_kit/oracle.mjs",
+        "tests/presentation_v2/inventory_detail_kit/smoke.gd",
+        "tools/feedback_qa/inventory_detail_kit/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-062D INVENTORY-DETAIL-KIT [P1]: dependencia 039D/045D. Tarjetas y tooltips con nombre completo, slot, precio, afijos, requisitos y comparación de DTO; inventario/equipado/favorito/engarces, foco y escala; sin mutaciones. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "063D",
+      "pr": 249,
+      "head": "db2d1bf0e638733efaefa1f937a364c2fe2a840d",
+      "base": "c7db18f9dbf6406aa2c876e75306f96c5e5f2471",
+      "dependencies": [
+        {
+          "id": "045D",
+          "pr": 219,
+          "sha": "a30145610a85b648dc091c9c2fe637d883a4a28d"
+        },
+        {
+          "id": "029D",
+          "pr": 182,
+          "sha": "3a6bd6bda827dae63e10bab40418efa0f4c20681"
+        }
+      ],
+      "dependencyText": "045D/029D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-063D.md",
+      "documentation": "docs/GODOT-063D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/artisan_responsive/artisan_gallery.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_artisan_responsive_v2/fixture.json",
+          "sha": "1eef81f5a11873b4edcd393a6295dec1b35901d8",
+          "size": 7713
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/artisan_responsive/oracle.mjs",
+        "tests/presentation_v2/artisan_responsive/smoke.gd",
+        "tools/feedback_qa/artisan_responsive/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-063D ARTISAN-RESPONSIVE-KIT [P1]: dependencia 045D/029D. Galerías herrero/joyero: recetas, materiales suficientes/faltantes, vista previa, piezas equipadas, confirmación fija y errores; 1112×632 y 1280×720, no transacciones. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "064D",
+      "pr": 251,
+      "head": "961c96f1eb447e4fa0cf3819c25f44d7a2312992",
+      "base": "db2d1bf0e638733efaefa1f937a364c2fe2a840d",
+      "dependencies": [
+        {
+          "id": "029D",
+          "pr": 182,
+          "sha": "3a6bd6bda827dae63e10bab40418efa0f4c20681"
+        },
+        {
+          "id": "035D",
+          "pr": 192,
+          "sha": "2fffc48d250f369c8216050f8dd55d66f7d40363"
+        }
+      ],
+      "dependencyText": "029D/035D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-064D.md",
+      "documentation": "docs/GODOT-064D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/progression_art/board.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_progression_art_v2/armor.svg",
+          "sha": "a2c76443cfd4c5ac4d54006bd081bbd0494d6de1",
+          "size": 354
+        },
+        {
+          "path": "assets/edran_progression_art_v2/clave.svg",
+          "sha": "8f08dc496320578bb30ca13d010ac14970bee6c8",
+          "size": 342
+        },
+        {
+          "path": "assets/edran_progression_art_v2/defensiva.svg",
+          "sha": "e0f2a5ef65505c9d48378f8e42d28d3d034d99e8",
+          "size": 352
+        },
+        {
+          "path": "assets/edran_progression_art_v2/dominio.svg",
+          "sha": "5e4a715ea25da3408e7d00ac4233b60f9a14182f",
+          "size": 380
+        },
+        {
+          "path": "assets/edran_progression_art_v2/engarce.svg",
+          "sha": "2de99ddc310187b901d374cc93da62997b70ecd4",
+          "size": 351
+        },
+        {
+          "path": "assets/edran_progression_art_v2/especializacion.svg",
+          "sha": "02388ee03cc491222cd98a162e3f045ddf69f36b",
+          "size": 343
+        },
+        {
+          "path": "assets/edran_progression_art_v2/jewelry.svg",
+          "sha": "de0dd4a93802f73fad9638db0ebdad3ff0ee9508",
+          "size": 358
+        },
+        {
+          "path": "assets/edran_progression_art_v2/maestria.svg",
+          "sha": "b58dbad451ba6c614fa01eb1143d4b90384a768a",
+          "size": 338
+        },
+        {
+          "path": "assets/edran_progression_art_v2/manifest.json",
+          "sha": "346af2ce029077406763f2a251ef79477bb154fa",
+          "size": 5742
+        },
+        {
+          "path": "assets/edran_progression_art_v2/menor.svg",
+          "sha": "7cb480c1dd7ab79f8a71fdd786f6c13ef7914c10",
+          "size": 319
+        },
+        {
+          "path": "assets/edran_progression_art_v2/notable.svg",
+          "sha": "466c1f9ae4535e51ca238792d584571562f45b69",
+          "size": 322
+        },
+        {
+          "path": "assets/edran_progression_art_v2/ofensiva.svg",
+          "sha": "f992441fbabdb1a2ce94583b23556f96cc7cf95d",
+          "size": 329
+        },
+        {
+          "path": "assets/edran_progression_art_v2/raiz.svg",
+          "sha": "db82c657759de7a2e80af1b3e6d36dd4ac10347a",
+          "size": 359
+        },
+        {
+          "path": "assets/edran_progression_art_v2/utilidad.svg",
+          "sha": "1b344ad3e49af2cae57cfbfe2bf9a79f84141dac",
+          "size": 342
+        },
+        {
+          "path": "assets/edran_progression_art_v2/weapon.svg",
+          "sha": "f0ddabe17e1383c9a583cdf6935a2cd304f68217",
+          "size": 341
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/progression_art/oracle.mjs",
+        "tests/presentation_v2/progression_art/smoke.gd",
+        "tools/feedback_qa/progression_art/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-064D CUBE-PARAGON-ATLAS-VISUALS [P1]: dependencia 029D/035D. Iconos/tableros para poderes del Cubo, nodos Paragon y Atlas, zoom, búsqueda/foco, estados y lectura DTO; no fórmulas, adquisición ni gasto. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "065D",
+      "pr": 252,
+      "head": "ef20c62cc275c3068995d628d72ff820ac37372b",
+      "base": "961c96f1eb447e4fa0cf3819c25f44d7a2312992",
+      "dependencies": [
+        {
+          "id": "037D",
+          "pr": 196,
+          "sha": "e4ec0bf1234895fb8a6a9f3c92818cae65e71401"
+        }
+      ],
+      "dependencyText": "037D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-065D.md",
+      "documentation": "docs/GODOT-065D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/map_presentation/map_view.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_map_presentation_v2/event.svg",
+          "sha": "faaebcba6be8b9c1adad0309aabcafa5955fc89f",
+          "size": 214
+        },
+        {
+          "path": "assets/edran_map_presentation_v2/gate.svg",
+          "sha": "9e4bb240c7ecffd5047b2d1f4f6273a3c4bdd623",
+          "size": 217
+        },
+        {
+          "path": "assets/edran_map_presentation_v2/player.svg",
+          "sha": "9d419ee8da9d96a0e9907302e0d635dc56130855",
+          "size": 205
+        },
+        {
+          "path": "assets/edran_map_presentation_v2/poi.svg",
+          "sha": "ded60f255ecc486c5afb7e6bdf38898a016f7a1c",
+          "size": 238
+        },
+        {
+          "path": "assets/edran_map_presentation_v2/region.svg",
+          "sha": "3c5c444c74e0b9c9b87f4dd482355305a367495a",
+          "size": 210
+        },
+        {
+          "path": "assets/edran_map_presentation_v2/waypoint.svg",
+          "sha": "35805e593c5cb3b8c1397d769a7e759632e1f78b",
+          "size": 215
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/map_presentation/oracle.mjs",
+        "tests/presentation_v2/map_presentation/smoke.gd",
+        "tools/feedback_qa/map_presentation/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-065D MINIMAP-AND-WORLD-MAP [P1]: dependencia 037D; DTO B lectura. Símbolos de puertas, waypoint, eventos, rutas y POI; leyenda, zoom y contraste; mostrar sólo descubrimiento confirmado, no revelar secretos. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "066D",
+      "pr": 254,
+      "head": "40aa042fd273ebd9f18b6bf13febe0b1c660a329",
+      "base": "ef20c62cc275c3068995d628d72ff820ac37372b",
+      "dependencies": [
+        {
+          "id": "035D",
+          "pr": 192,
+          "sha": "2fffc48d250f369c8216050f8dd55d66f7d40363"
+        }
+      ],
+      "dependencyText": "035D",
+      "externalReadOnly": {
+        "pr": 211,
+        "sha": "90667ef403af1007924f9924da8ea9937e67a986"
+      },
+      "contract": "contracts/GODOT-066D.md",
+      "documentation": "docs/GODOT-066D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/quest_event_feedback/quest_feedback.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_quest_event_feedback_v2/active.svg",
+          "sha": "3653e5efdad96c7da0d24aff92f1367a6b508892",
+          "size": 292
+        },
+        {
+          "path": "assets/edran_quest_event_feedback_v2/cancelled.svg",
+          "sha": "ba69a4198b89eb1bf6e8d22231278142e0eafc16",
+          "size": 284
+        },
+        {
+          "path": "assets/edran_quest_event_feedback_v2/completed.svg",
+          "sha": "7f5f1f7125858674078694ffcb86369958f7aa31",
+          "size": 293
+        },
+        {
+          "path": "assets/edran_quest_event_feedback_v2/failed.svg",
+          "sha": "21c6de54a3fdd6d62729476ef244f597e5ff7432",
+          "size": 299
+        },
+        {
+          "path": "assets/edran_quest_event_feedback_v2/manifest.json",
+          "sha": "5a9f57fa8bad1af34d096e8bffea29160ca6bde2",
+          "size": 8372
+        },
+        {
+          "path": "assets/edran_quest_event_feedback_v2/offered.svg",
+          "sha": "f1d1ab94cd6f765235b612f27e4a8d79f8ca3039",
+          "size": 295
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/quest_event_feedback/oracle.mjs",
+        "tests/presentation_v2/quest_event_feedback/smoke.gd",
+        "tools/feedback_qa/quest_event_feedback/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-066D QUEST-AND-EVENT-FEEDBACK [P1]: dependencia 035D; #211 DTO lectura. Tarjetas de objetivo, progreso, éxito/fallo y señales ambientales de 28 encargos candidatos; no adjudicar estados ni recompensas. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "067D",
+      "pr": 255,
+      "head": "98abce42607c2ff8f5bb272f3ee23540452589ab",
+      "base": "40aa042fd273ebd9f18b6bf13febe0b1c660a329",
+      "dependencies": [
+        {
+          "id": "034D",
+          "pr": 191,
+          "sha": "18c4e5dbaa5e6368749ab7203135305fce7342db"
+        },
+        {
+          "id": "044D",
+          "pr": 217,
+          "sha": "8835e9e4f1a66e87cd1c6694fed41877e35d8a13"
+        }
+      ],
+      "dependencyText": "034D/044D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-067D.md",
+      "documentation": "docs/GODOT-067D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/hub_identity/hub_art.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_hub_identity_v2/manifest.json",
+          "sha": "ee6bf322b9d8e9ffa09066e631bcfdeec6e00576",
+          "size": 9065
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_0_0.svg",
+          "sha": "f44685630745b577c26b2346ae287123a67f4b55",
+          "size": 349
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_0_1.svg",
+          "sha": "e0452a8a73803e855a99b5fbaedb15de051657d0",
+          "size": 342
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_0_2.svg",
+          "sha": "9016543bc83543ec41d718b1577c3f5aff4f14a4",
+          "size": 356
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_0_3.svg",
+          "sha": "694ef9f8713fc5b370e967db7c3554c5a038dda8",
+          "size": 358
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_0_4.svg",
+          "sha": "47ebb2f1f34db747977f6481cdecf81fc22d05a7",
+          "size": 352
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_0_5.svg",
+          "sha": "89b39d79819eae0c7584d50a0de7f4994e3b925f",
+          "size": 355
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_1_0.svg",
+          "sha": "7bb0bcb8c1a828d3b9fbe81431771bba0a8acf55",
+          "size": 349
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_1_1.svg",
+          "sha": "33950ee0506249d0bab3d21490c3924942bfa52d",
+          "size": 342
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_1_2.svg",
+          "sha": "4b77e36158cd516958e16cafd0ed4badbc51d781",
+          "size": 356
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_1_3.svg",
+          "sha": "96a8d089926283e425e056d6930182d04a0e0e6d",
+          "size": 358
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_1_4.svg",
+          "sha": "d5f4b9e48816d63c5434ec7c106e1b368b9be80c",
+          "size": 352
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_1_5.svg",
+          "sha": "20a21b2b7d771b46839b8ba930c9e2ff3ea76d27",
+          "size": 355
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_2_0.svg",
+          "sha": "d062c486aff537141cac731f97a9a2522b979cc1",
+          "size": 349
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_2_1.svg",
+          "sha": "c7b537639c524070d0697c27392e4223868e9443",
+          "size": 342
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_2_2.svg",
+          "sha": "bacfca272573c55113308415d9d66e9b604c3eae",
+          "size": 356
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_2_3.svg",
+          "sha": "c619176bfa2b6aa6b6c02caf7995ac484e39049b",
+          "size": 358
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_2_4.svg",
+          "sha": "022731ec7223f6c9e732fd11cb286348804ceeb5",
+          "size": 352
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_2_5.svg",
+          "sha": "77741a3e082d0cdc2e8798797eb30d6e04fe740a",
+          "size": 355
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_3_0.svg",
+          "sha": "10a3a73016fe8b5db3e241223f115066f1cff7f4",
+          "size": 350
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_3_1.svg",
+          "sha": "1a7be30444354c687dd03f6e77fe419889267055",
+          "size": 343
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_3_2.svg",
+          "sha": "74296539fe579c3e034d2c8439fd257fa1679197",
+          "size": 357
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_3_3.svg",
+          "sha": "cfe48838b3491ccbfa1a683eb2c5f7511e54e113",
+          "size": 359
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_3_4.svg",
+          "sha": "f6d26bd18d6df542f7ef8f7d8f8399576254b152",
+          "size": 353
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_3_5.svg",
+          "sha": "b2d9f113c5d506e5cd65c48f2cf12c4264a3af39",
+          "size": 356
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_4_0.svg",
+          "sha": "efbeb5e3798ee5505543885699bdea60353f9ec0",
+          "size": 350
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_4_1.svg",
+          "sha": "d87b14008061147ebb738335d40d6551a40ac27a",
+          "size": 343
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_4_2.svg",
+          "sha": "0c3ab51d6af0bdd23934b8b09894b0cdcc3af311",
+          "size": 357
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_4_3.svg",
+          "sha": "d66457cee8bc71e0e40f39a24479ba8c8eded4f1",
+          "size": 359
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_4_4.svg",
+          "sha": "75aea9b1b359b53b8d5c0baa94d49783c055df81",
+          "size": 353
+        },
+        {
+          "path": "assets/edran_hub_identity_v2/sign_4_5.svg",
+          "sha": "4c1a35a0c0ddd726b0a61dd25f0aa9c2e5becc9b",
+          "size": 356
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/hub_identity/oracle.mjs",
+        "tests/presentation_v2/hub_identity/smoke.gd",
+        "tools/feedback_qa/hub_identity/gallery.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-067D HUB-IDENTITY [P1]: dependencia 034D/044D. 5 hubs diferenciados, 6 módulos de servicios por hub con señales y decoración; huellas/entradas y variantes de luz, no alterar física. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "068D",
+      "pr": 257,
+      "head": "3824a92610fd70112e1bcd004a26ad4d7076394b",
+      "base": "98abce42607c2ff8f5bb272f3ee23540452589ab",
+      "dependencies": [
+        {
+          "id": "038D",
+          "pr": 197,
+          "sha": "602bf7b40a0ea34742b5171de90f4a6187dba969"
+        }
+      ],
+      "dependencyText": "038D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-068D.md",
+      "documentation": "docs/GODOT-068D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/ambient_sound_expansion/director.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/abyss_depths.wav",
+          "sha": "de99cdb35a655b37c3018df01bcd791614b2b5d9",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/abyss_open.wav",
+          "sha": "8f2dda2f8fd59dea78010c2a37e594963cbbc67a",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/abyss_settlement.wav",
+          "sha": "c45f86d81550c191e3b63b43705f086fc253ecc8",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/abyss_sheltered.wav",
+          "sha": "7b50f1da4bcff59f2cf392874a21e145346d54c5",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/ash_depths.wav",
+          "sha": "4fbf45580de04941743908ff0cec5fca3a672ac5",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/ash_open.wav",
+          "sha": "2f50c90920129af52c1061601df1f8d622f23eb4",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/ash_settlement.wav",
+          "sha": "ef71f14baabeff7a85bbb79200ec33942b454a25",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/ash_sheltered.wav",
+          "sha": "2cd53ac9a9f0c749d0a49972a88d8048ccfa8243",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/citadel_depths.wav",
+          "sha": "7fd474f0d0b0f8acaf6df6a323a51d76453eb1c9",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/citadel_open.wav",
+          "sha": "1618f8d14156e38c0450c34386046c143fb4a753",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/citadel_settlement.wav",
+          "sha": "7caaeea77e835c9b004aa53a70f3c88714eea447",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/citadel_sheltered.wav",
+          "sha": "455bd5b77fd0a70d317019ee0cd92aac869c264f",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/forest_depths.wav",
+          "sha": "32f29dc4d81cf42f2b278b247ef556b02320079e",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/forest_open.wav",
+          "sha": "4a3849baf47a74257919f30cb6370f093af51490",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/forest_settlement.wav",
+          "sha": "7add601da97d37f4722f53639905165b536dc73e",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/forest_sheltered.wav",
+          "sha": "d13ef8035037e9426ae77615222ba5650b535832",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/frost_depths.wav",
+          "sha": "0b8f71e1e193f90b12d5dbfad4492cf9fdf84199",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/frost_open.wav",
+          "sha": "0ac16d7753eb22b388c84f4ce82e8463613518ed",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/frost_settlement.wav",
+          "sha": "739c8758fce6d2da383f486cedf7925bb1bb4685",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/frost_sheltered.wav",
+          "sha": "be1bc08f406299a7f1100e454389de537b55df2c",
+          "size": 88244
+        },
+        {
+          "path": "assets/edran_ambient_sound_expansion_v2/manifest.json",
+          "sha": "fc59f7cd52abe73d7fbb98a6fd8d3b7c32989f21",
+          "size": 4699
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/ambient_sound_expansion/oracle.mjs",
+        "tests/presentation_v2/ambient_sound_expansion/smoke.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-068D AMBIENT-SOUNDS-EXPANSION [P2]: dependencia 038D. Biblioteca original de 5 actos × 4 ambientes, transiciones y mezcla con 002D/028D; recursos acotados y sin segundo sink ni música ajena. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "069D",
+      "pr": 258,
+      "head": "a48855a484e6ddb61a3d752f1af01fec32c12194",
+      "base": "3824a92610fd70112e1bcd004a26ad4d7076394b",
+      "dependencies": [
+        {
+          "id": "028D",
+          "pr": 181,
+          "sha": "e33504f723d8535322c9134ed63bcad7f0825dcb"
+        },
+        {
+          "id": "046D",
+          "pr": 221,
+          "sha": "43582a41d862bf1d508deb776e405b817c059c39"
+        }
+      ],
+      "dependencyText": "028D/046D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-069D.md",
+      "documentation": "docs/GODOT-069D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/creature_audio_identity/identity_audio.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_creature_audio_identity_v2/bank.wav",
+          "sha": "fc21617a87d605eb11b24f4633f4a1b825269cd6",
+          "size": 465740
+        },
+        {
+          "path": "assets/edran_creature_audio_identity_v2/manifest.json",
+          "sha": "26c70b72aca47de914e9240fa1d6d30c9b0ed66d",
+          "size": 9264
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/creature_audio_identity/oracle.mjs",
+        "tests/presentation_v2/creature_audio_identity/smoke.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-069D CREATURE-AUDIO-IDENTITY [P1]: dependencia 028D/046D. 22 familias con señales de presencia, ataque y derrota diferenciadas de forma original; tabla de cues desde eventos confirmados, caps y prioridad, no audio duplicado. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "070D",
+      "pr": 259,
+      "head": "cec64d5a5feccae54c2bb7532b3e34b92e18eecf",
+      "base": "a48855a484e6ddb61a3d752f1af01fec32c12194",
+      "dependencies": [
+        {
+          "id": "022D",
+          "pr": 170,
+          "sha": "963649ad48772279eee9017819709b6a9e958cbf"
+        },
+        {
+          "id": "028D",
+          "pr": 181,
+          "sha": "e33504f723d8535322c9134ed63bcad7f0825dcb"
+        }
+      ],
+      "dependencyText": "022D/028D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-070D.md",
+      "documentation": "docs/GODOT-070D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/skill_vfx_polish/polish_view.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_skill_vfx_polish_v2/manifest.json",
+          "sha": "8e8ede5fd1e4c9378a1d1282e7c80480ed50d3ce",
+          "size": 99895
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/skill_vfx_polish/oracle.mjs",
+        "tests/presentation_v2/skill_vfx_polish/smoke.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-070D COMBAT-SKILL-VFX-POLISH [P1]: dependencia 022D/028D. Priorizar 7 clases, 6 habilidades activas por clase y runas frecuentes; lectura espacial, variantes accesibles, pooling y fallback, sin modificar daño/cooldown/alcance. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "071D",
+      "pr": 260,
+      "head": "ffcb94c6faba02f23e55b2054c1a9cd1248b40e3",
+      "base": "cec64d5a5feccae54c2bb7532b3e34b92e18eecf",
+      "dependencies": [
+        {
+          "id": "028D",
+          "pr": 181,
+          "sha": "e33504f723d8535322c9134ed63bcad7f0825dcb"
+        },
+        {
+          "id": "035D",
+          "pr": 192,
+          "sha": "2fffc48d250f369c8216050f8dd55d66f7d40363"
+        }
+      ],
+      "dependencyText": "028D/035D",
+      "externalReadOnly": {
+        "pr": 209,
+        "sha": "963c48bef129a3a6da5aa88acc7d2775a289a545"
+      },
+      "contract": "contracts/GODOT-071D.md",
+      "documentation": "docs/GODOT-071D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/impact_readability/impact_view.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_impact_readability_v2/manifest.json",
+          "sha": "dab4d809b6785bb406d9ad86be2f8de4babbccad",
+          "size": 467
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/impact_readability/oracle.mjs",
+        "tests/presentation_v2/impact_readability/smoke.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-071D IMPACT-READABILITY [P0]: dependencia 028D/035D. Feedback de impacto crítico/normal/bloqueo/evitación desde eventos confirmados, contraste y movimiento reducido; validar densidad de números sin modificar feedback.gd A #209. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "072D",
+      "pr": 261,
+      "head": "157279fda1ed09fcd19cf9a3e28b3f76633d7c6b",
+      "base": "ffcb94c6faba02f23e55b2054c1a9cd1248b40e3",
+      "dependencies": [
+        {
+          "id": "033D",
+          "pr": 190,
+          "sha": "94044de4780f95824053293cfb1f70de99a9966b"
+        },
+        {
+          "id": "040D",
+          "pr": 202,
+          "sha": "3000e766721182582d63821a116b27e135afeb18"
+        }
+      ],
+      "dependencyText": "033D/040D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-072D.md",
+      "documentation": "docs/GODOT-072D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/asset_warmup/warmup.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_asset_warmup_v2/manifest.json",
+          "sha": "c49438a8595331b4ba5b362bdce2d9f4b8db997e",
+          "size": 37649
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/asset_warmup/oracle.mjs",
+        "tests/presentation_v2/asset_warmup/smoke.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-072D SEAMLESS-ASSET-WARMUP [P0]: dependencia 033D/040D. Plan de precarga por bioma y manifiesto de recursos finitos, tiempos reales sólo si motor, presupuesto de memoria y limpieza; no cargar todo el mundo ni cambiar arena. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "073D",
+      "pr": 262,
+      "head": "f9bb0a1f4f17f6d8543b419658c1b52881b8e209",
+      "base": "157279fda1ed09fcd19cf9a3e28b3f76633d7c6b",
+      "dependencies": [
+        {
+          "id": "052D",
+          "pr": 229,
+          "sha": "b8f6f1dcb8ebf9509231d76d01666206f15ac454"
+        },
+        {
+          "id": "053D",
+          "pr": 231,
+          "sha": "33fee5473e7c1dd96cb55e7089bd0d03491b6424"
+        },
+        {
+          "id": "054D",
+          "pr": 233,
+          "sha": "69a144499144ffd74b42eea2089c68e263c3eaf2"
+        },
+        {
+          "id": "072D",
+          "pr": 261,
+          "sha": "157279fda1ed09fcd19cf9a3e28b3f76633d7c6b"
+        }
+      ],
+      "dependencyText": "052D/053D/054D/072D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-073D.md",
+      "documentation": "docs/GODOT-073D.md",
+      "entrypoints": [],
+      "resources": [
+        {
+          "path": "assets/edran_world_detail_qa_v2/manifest.json",
+          "sha": "7a49f5fcf0c96a7ada41b67487b0c1d0e547c34d",
+          "size": 588
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/world_detail_qa/oracle.mjs",
+        "tools/feedback_qa/world_detail_qa/benchmark.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-073D WORLD-DETAIL-LOD-QA [P0]: dependencia 052D/053D/054D/072D. Escenas sintéticas equivalentes con 32/64/128/256 criaturas y sectores decorados; medir CPU/intervalos/memoria, mismos counts y visibilidad, GPU sólo real; no extrapolar FPS. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "074D",
+      "pr": 263,
+      "head": "57f70c0049e626f02bc7c9885c8da2c24b61bec3",
+      "base": "f9bb0a1f4f17f6d8543b419658c1b52881b8e209",
+      "dependencies": [
+        {
+          "id": "045D",
+          "pr": 219,
+          "sha": "a30145610a85b648dc091c9c2fe637d883a4a28d"
+        },
+        {
+          "id": "047D",
+          "pr": 222,
+          "sha": "a26903fae7758d853390b686e314eacc95591c6b"
+        },
+        {
+          "id": "062D",
+          "pr": 247,
+          "sha": "c7db18f9dbf6406aa2c876e75306f96c5e5f2471"
+        },
+        {
+          "id": "063D",
+          "pr": 249,
+          "sha": "db2d1bf0e638733efaefa1f937a364c2fe2a840d"
+        }
+      ],
+      "dependencyText": "045D/047D/062D/063D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-074D.md",
+      "documentation": "docs/GODOT-074D.md",
+      "entrypoints": [
+        "scripts/presentation_v2/ui_accessibility_regression/artisan_safe.gd",
+        "scripts/presentation_v2/ui_accessibility_regression/merchant_safe.gd",
+        "scripts/presentation_v2/ui_accessibility_regression/streak_safe.gd"
+      ],
+      "resources": [
+        {
+          "path": "assets/edran_ui_accessibility_regression_v2/matrix.json",
+          "sha": "0b02cfa92767f6ced85e6bb5ba57652a0550daab",
+          "size": 1747
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/ui_accessibility_regression/oracle.mjs",
+        "tools/feedback_qa/ui_accessibility_regression/run.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-074D UI-ACCESSIBILITY-REGRESSION [P0]: dependencia 045D/047D/062D/063D. Pruebas de geometría, clipping, teclado, foco y texto en 4 tamaños; comparadores DTO completos, sin screenshots inventadas; informe y correcciones exclusivamente D. ",
+      "validation": "reference/source only; engine pending"
+    },
+    {
+      "id": "075D",
+      "pr": 264,
+      "head": "f4fc39e39363252e31be1e5845a79b3f6b741820",
+      "base": "57f70c0049e626f02bc7c9885c8da2c24b61bec3",
+      "dependencies": [
+        {
+          "id": "057D",
+          "pr": 238,
+          "sha": "1f107696dc54a5419fca5400451a8c8b57b367bf"
+        },
+        {
+          "id": "058D",
+          "pr": 240,
+          "sha": "f5ef1bb77a9c46c2ae80ca28579dfb0473b52cd3"
+        },
+        {
+          "id": "059D",
+          "pr": 241,
+          "sha": "25fc9822e79ec58e43f56f2f57d8a206b4ed0a17"
+        }
+      ],
+      "dependencyText": "057D/058D/059D",
+      "externalReadOnly": null,
+      "contract": "contracts/GODOT-075D.md",
+      "documentation": "docs/GODOT-075D.md",
+      "entrypoints": [],
+      "resources": [
+        {
+          "path": "assets/edran_model_import_audit_v2/manifest.json",
+          "sha": "0c823b2a600f8ba2dcf330e646b1579716503cf1",
+          "size": 64325
+        }
+      ],
+      "tests": [
+        "tests/presentation_v2/model_import_audit/oracle.mjs",
+        "tools/feedback_qa/model_import_audit/run.gd"
+      ],
+      "runtimeEnabled": false,
+      "scope": "- READY GODOT-075D MODEL-IMPORT-AUDIT [P1]: dependencia 057D/058D/059D. Manifest de modelos, clips, piel/pesos, texturas, materiales, escala/pivote y fallback; verificar import real sólo si motor, no reemplazar assets A. ",
+      "validation": "reference/source only; engine pending"
+    }
+  ],
+  "recommendedOrder": [
+    "043D",
+    "044D",
+    "045D",
+    "046D",
+    "047D",
+    "048D",
+    "049D",
+    "050D",
+    "051D",
+    "052D",
+    "053D",
+    "054D",
+    "055D",
+    "056D",
+    "057D",
+    "058D",
+    "059D",
+    "060D",
+    "061D",
+    "062D",
+    "063D",
+    "064D",
+    "065D",
+    "066D",
+    "067D",
+    "068D",
+    "069D",
+    "070D",
+    "071D",
+    "072D",
+    "073D",
+    "074D",
+    "075D"
+  ],
+  "knownRisks": [
+    "060D A #206 assets and labels must match target, no pickup replacement",
+    "068D/069D single director and pool, never second sink",
+    "070D recycled labels require engine regression",
+    "071D 16 nodes per view versus A #209 lazy allocation",
+    "065D fixed legend clipping and conservative secret mask",
+    "074D corrective subclasses need real focus/clipping tests",
+    "072D source bytes not resident memory; 073D no GPU inference"
+  ],
+  "activation": "A only",
+  "checks": 156
+}
