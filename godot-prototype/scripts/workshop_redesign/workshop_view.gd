@@ -81,7 +81,8 @@ func _select_gem(index: int) -> void:
 	message.text = "Elegí un hueco para revisar el coste." if targets.size() else "Sin huecos compatibles."
 	for target in targets:
 		var button := Button.new()
-		button.text = "%s   ·   Hueco %d" % [target.label,target.index+1]
+		button.text = "%s · %s · Hueco %d" % ["EQUIPADO" if target.get("equipped",false) else "Mochila",target.label,target.index+1]
+		if target.get("equipped",false):button.add_theme_color_override("font_color",Color("#83cca2"))
 		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		button.custom_minimum_size.y = 46
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT

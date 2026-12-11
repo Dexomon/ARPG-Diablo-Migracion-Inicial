@@ -19,6 +19,10 @@ func _run()->void:
 	check(feedback.inspection().active.is_empty(),"clear at transition")
 	root.remove_child(feedback)
 	feedback.free()
+	# Player fixture deliberately never enters the tree; these two nodes
+	# would normally be parented by Player._ready(). Free them explicitly.
+	player.health.free()
+	player.visual.free()
 	player.free()
 	var session=Session.new()
 	check(session.configure_feedback_pool(true) and session.sfx is Audio,"single audio manager")

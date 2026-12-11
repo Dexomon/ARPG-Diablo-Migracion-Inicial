@@ -36,6 +36,8 @@ func run():
 		quit(1)
 		return
 	var target: Dictionary = choices[0]
+	if not target.get("equipped",false) or target.get("slot")!=item.slot:
+		push_error("equipped target must be explicitly marked");quit(1);return
 	var fields:Dictionary={"itemId":item.id,"gemId":id,"index":target.index}
 	var q:Dictionary=workshop.quote("insert",fields)
 	if q.get("cost")!=target.cost or workshop.snapshot()!=before:

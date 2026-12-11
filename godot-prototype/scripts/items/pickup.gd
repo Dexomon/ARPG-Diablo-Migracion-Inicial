@@ -6,18 +6,21 @@ var collected: bool = false
 var display_name: String = ""
 var art_identity:Dictionary = {}
 var art:Sprite3D
+static var _shared_mesh:SphereMesh
+static var _shared_material:StandardMaterial3D
 
 func _ready() -> void:
 	var mesh := MeshInstance3D.new()
-	var gem := SphereMesh.new()
-	gem.radius = 0.24
-	gem.height = 0.48
-	mesh.mesh = gem
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#e3bc65")
-	mat.emission_enabled = true
-	mat.emission = Color("#b37b28")
-	mesh.material_override = mat
+	if _shared_mesh==null:
+		_shared_mesh=SphereMesh.new()
+		_shared_mesh.radius=.24
+		_shared_mesh.height=.48
+		_shared_material=StandardMaterial3D.new()
+		_shared_material.albedo_color=Color("#e3bc65")
+		_shared_material.emission_enabled=true
+		_shared_material.emission=Color("#b37b28")
+	mesh.mesh=_shared_mesh
+	mesh.material_override=_shared_material
 	mesh.position.y = 0.35
 	add_child(mesh)
 	var texture:=Symbols.new().item_icon(payload,art_identity)

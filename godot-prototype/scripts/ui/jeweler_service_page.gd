@@ -55,7 +55,8 @@ func refresh()->void:
 			var original:Dictionary=wrapper.original
 			if inventory.is_stashed(original.id):continue
 			var icon:Texture2D=_symbols.item_icon(original,authority.identity(original))
-			var title:String=inventory.label_for(original)
+			var worn:bool=inventory.equipment().get(original.slot,{}).get("id")==original.id
+			var title:String=("EQUIPADO · " if worn else "Mochila · ")+inventory.label_for(original)
 			if operation=="add":
 				_row(title,icon,{"itemId":original.id,"method":"materials"},"%s\nEngarces: %d / %d"%[title,wrapper.sockets.size(),original.maxSockets])
 			else:

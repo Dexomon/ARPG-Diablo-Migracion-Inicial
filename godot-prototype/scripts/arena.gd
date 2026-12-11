@@ -363,6 +363,7 @@ func _ready() -> void:
 		legacy_inventory_panel.open_gem=gem_action
 	inventory_panel.inventory = inventory
 	inventory_panel.compare_provider = _compare_item
+	inventory_panel.drop_provider = _drop_bag_item
 	if workshop.cube_ready(): inventory_panel.identity_provider = workshop.identity
 	if calibrated: inventory_panel.inspect_selected = _open_build_inspector
 	add_child(inventory_panel)
@@ -391,6 +392,7 @@ func _ready() -> void:
 			add_child(artisan_panel)
 			merchant_panel=MerchantPanel.new()
 			merchant_panel.authority=workshop
+			merchant_panel.compare_provider=_compare_merchant
 			merchant_panel.character_id=Profile.campaign_id(selected_class,character_id)
 			merchant_panel.allowed=func(): return _merchant_contact()
 			add_child(merchant_panel)
@@ -1356,7 +1358,7 @@ func _record_enemy_defeat(enemy) -> void:
 	if inventory.mode() == "demo":
 		payload = Rewards.enemy_drop(enemy.get_instance_id(), enemy.boss)
 	elif inventory.mode() == "loot2":
-		payload = reward_issuer.issue(reward_id,source,encounter_level,inventory.character_class,inventory.level,difficulty)
+		payload = reward_issuer.issue_enemy(reward_id,source,encounter_level,inventory.character_class,inventory.level,difficulty)
 		session.items[-1] = inventory.label_for(payload) if not payload.is_empty() else "Sin botín"
 	else:
 		session.items[-1] = "Loot no disponible"
@@ -1409,6 +1411,20 @@ func _compare_item(id: String) -> Dictionary:
 	var allocation: Dictionary = paragon.snapshot()
 	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation,_atlas_sources())
 	var next: Dictionary = workshop.preview_replacement(id,inventory.character_class,state,{},allocation,_atlas_sources())
+	return _compare_loadouts(old,next)
+
+func _compare_merchant(offer_id:String,revision:int)->Dictionary:
+	if not calibrated or not workshop.ready() or not _merchant_contact():return {"available":false,"reason":"Oferta no disponible."}
+	var piece:Dictionary=workshop.merchant_piece(offer_id,revision)
+	if piece.is_empty():return {"available":false,"reason":"Oferta vencida."}
+	var state:Dictionary=player.progression.snapshot()
+	var allocation:Dictionary=paragon.snapshot()
+	var result:=_compare_loadouts(workshop.preview(inventory.character_class,state,{},allocation,_atlas_sources()),workshop.preview_merchant(offer_id,revision,inventory.character_class,state,allocation,_atlas_sources()))
+	var equipped:Dictionary=inventory.equipment().get(piece.slot,{})
+	result.current=inventory.label_for(equipped) if not equipped.is_empty() else "Ranura vacía"
+	return result
+
+func _compare_loadouts(old:Dictionary,next:Dictionary)->Dictionary:
 	if old.is_empty() or next.is_empty():
 		return {"available":false,"reason":"No equipable: clase, nivel o combinación de gemas/equipo."}
 	var old_attack: Dictionary = battle.attack_profile(old.effective)
@@ -1422,6 +1438,21 @@ func _compare_item(id: String) -> Dictionary:
 
 # Read-only connection to C's published 036C/037C views. The same live
 # evaluator backs both this panel and inventory comparison.
+func _drop_bag_item(id:String)->bool:
+	if not calibrated or not workshop.ready() or _transitioning or in_refuge or interior_view!=null or not is_instance_valid(_zone) or not player.health.alive() or not inventory_panel.panel.visible:return false
+	for node in get_tree().get_nodes_in_group("interactables"):
+		if node is Pickup and node.available() and node.payload.get("id")==id:return false
+	var piece:Dictionary=workshop.drop_to_ground(id)
+	if piece.is_empty():return false
+	var pickup=Pickup.new()
+	pickup.payload=piece
+	pickup.display_name=inventory.label_for(piece)
+	pickup.art_identity=workshop.identity(piece)
+	# Same walkable position as the player; collectible via E after menu closes.
+	pickup.position=_zone.to_local(player.global_position)
+	_zone.add_child(pickup)
+	return true
+
 func _find_bag_item(id: String) -> Dictionary:
 	for item in inventory.bag():
 		if item.id == id: return item
