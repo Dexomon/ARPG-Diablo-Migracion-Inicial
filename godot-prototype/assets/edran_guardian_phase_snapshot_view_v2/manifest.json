@@ -1,0 +1,36 @@
+{
+  "schema": "edran-guardian-snapshot-view-1",
+  "reference": "74e02b7220154195b3a0aef1ddf30b36b8fd63b9",
+  "enemyBlob": "890d42da7efd99ff31819c07f9d67c7b934fc26f",
+  "inspection": "\treturn {\"name\":display_name,\"archetype\":creature_content.get(\"archetype\",\"jefe\" if boss else \"normal\"),\"level\":creature_content.get(\"level\",0),\"hp\":health.current,\"maxHp\":health.maximum,\"boss\":boss,\"attack\":attack_label(),\"windup\":state == State.WINDUP,\"shield\":shield_remaining,\"shieldMax\":shield_capacity,\"leader\":regional_leader,\"aura\":aura_active(),\"phase\":phase_stage+1 if phases_enabled else 0,\"damageType\":damage_channel.label,\"elementalFraction\":damage_channel.fraction,\"affixes\":EliteAffixes.label(elite_affixes),\"affixIds\":confirmed_affix_ids()}",
+  "emblems": [
+    {
+      "id": "forest-rey-esqueleto",
+      "path": "assets/edran_boss_phase_view_v2/forest-rey-esqueleto.svg",
+      "blob": "4c9905c75d9e6c41736f516b2dc34cc94e45366c"
+    },
+    {
+      "id": "ash-matriarca-arana",
+      "path": "assets/edran_boss_phase_view_v2/ash-matriarca-arana.svg",
+      "blob": "eaea1701090f5ffcabadb59cb31c41ab98d727a7"
+    },
+    {
+      "id": "frost-coloso-magma",
+      "path": "assets/edran_boss_phase_view_v2/frost-coloso-magma.svg",
+      "blob": "e337c0e27195889d59a567fe709f6adc3531b983"
+    },
+    {
+      "id": "citadel-senor-vacio",
+      "path": "assets/edran_boss_phase_view_v2/citadel-senor-vacio.svg",
+      "blob": "c3a047370a72890633330cdeae865b49cdb2b6dc"
+    },
+    {
+      "id": "abyss-dragon-ancestral",
+      "path": "assets/edran_boss_phase_view_v2/abyss-dragon-ancestral.svg",
+      "blob": "1990652f641981761896572360c04c655c57659e"
+    }
+  ],
+  "fixtureCases": 150,
+  "checks": 622,
+  "engineExecuted": false
+}
