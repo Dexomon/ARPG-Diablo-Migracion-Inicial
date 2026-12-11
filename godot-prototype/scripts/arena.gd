@@ -1261,6 +1261,8 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 		remaining-=1
 		if not region_journey.defeated(member.id):
 			_spawn(row.pos,false,row.profile,member.id,row.creature)
+			if member.has("eventId") and region_journey.start_random_event(member.eventId):
+				hud.notice.text="Evento: Emboscada" if member.eventKind=="ambush" else "Evento: Altar maldito · derrotá al guardián y sus escoltas"
 			_region_population_last_batch+=1
 	var waiting: Array[Dictionary] = []
 	for row in _region_spawn_pending:
@@ -1376,6 +1378,8 @@ func _record_enemy_defeat(enemy) -> void:
 		if not region_journey.record_defeat(spawn_id): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
+	if region_journey!=null and not region_journey.complete_random_event(str(enemy.get_meta("region_spawn_id",""))).is_empty():
+		hud.notice.text="Evento completado · enemigos derrotados"
 	var streak_multiplier:float=1.0
 	if _streak_eligible():
 		streak_multiplier=kill_streak.record_defeat()

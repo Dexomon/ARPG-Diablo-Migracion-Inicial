@@ -1,0 +1,5 @@
+# GODOT-077A — Primeros eventos aleatorios regionales
+Base 6d6cad95e72be4f6898a1230f5003b45ad1b2cf4. Legacy js/main.js 636–640: ocho tipos, 10 exterior/4 secundarios. Piloto recupera emboscada y altar maldito (élite + escoltas) como grupos adicionales en celdas disponibles, sin tocar reservas ni anclas, hasta 10/4 por mapa según espacio. Se elige tipo por semilla y se mantiene coherencia de roster. Activación 12m, grupo completo dentro del batch; aviso al aparecer y al derrotar a todos, registro de inicio/fin por expedición y derrotas canónicas conservadas. No da premio adicional aparte de bajas normales/élite. Falta fuente, cristal, mercader errante, tesoro, cofre y jefe errante, arte de marcadores y prueba visual. Smokes de selección/35 regiones ampliados, gate después de 076A.
+
+## Corrección de gate
+Run 48715266107: preparación f0 vacía y test accedió arrival. Acto I PROFILES excluye élite; guardián de altar usa perfil base permitido en Acto I, élite sólo si región permite, fallback normal del mismo grupo si pool vacío. Mensaje guardián, no élite garantizado. Se agrega guard explícito del test y comprobación de perfiles por región.
