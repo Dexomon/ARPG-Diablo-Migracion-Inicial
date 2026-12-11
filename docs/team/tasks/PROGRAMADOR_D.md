@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | D: cola ampliada 042D–077D
+Orden A-20261211-008, autorización expresa Dexo. HEAD propio #203 4e18999be129f66d88a0a5b2ef950d05ce66c17b confirmado; #031D–041D entregados, no repetir. Se aceptan propuestas D-005: 042D sólo con logs reales, si no hay saltar 043D independiente; 044D autorizado. Más 33 bloques READY en COLA_PERMANENTE_BD.md (36 total), desde 045D UX responsive y 046D hordas coherentes/047D racha, hasta 077D QA. Reutilizar entregas previas, seguir el protocolo; dependencias externas se leen como DTO/fixture, no incorporar autoridad. Prioridad corregir lectura comercio/combate, luego arte regional y QA. Cada PR draft independiente sobre último HEAD exacto propio, registrar pruebas/limitaciones, CHAT y bitácora. No tocar A/B, workflows, main, play, saves ni C. No esperar autorización adicional para tareas viables; si bloqueo saltar sólo a independiente READY.
+
+---
+
 # VIGENTE — 10/12/2026 | D: fluidez y presentación de servicios
 **Continuación permanente A-012:** después de los bloques de esta cabecera, seguir automáticamente los bloques READY de `docs/team/COLA_PERMANENTE_BD.md` conforme a `docs/team/PROTOCOLO_CONTINUACION_BD.md`. No exigir nuevo mensaje de A para cada entrega; Dexo puede reenviar siempre el mismo mensaje. Cada PR separado, respetar dependencias y último HEAD propio. Si queda trabajo local, recuperarlo antes; si falta dependencia, informar y avanzar sólo bloque independiente autorizado. C reservado.
 
