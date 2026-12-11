@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 075A candidato
+074A gate 48713676456 SUCCESS y play b70fd3b614f0debaa62e8faa45850b72ce2c4eb4. #228 HEAD 951f9d6020503ae1689bc5de1fac111dc932e65d, base #226 33de965baf032dd4f0337257cb1a52e0801a1832. Ataque básico distancia 64m técnicos, guía 10m, auto 18m, población objetivo campo 1450–1834/interior 420–612, packs 10–30/6–12, radio 68m batch32. Gate 21 suites ampliadas. Legacy JS líneas 636–640/1471/1945–1951 y auditoría C #220 reabiertas; próximos A invocadores limitados, eventos aleatorios, escudos y líderes. B/D siguen cola; C no nueva asignación. Ver A-20261211-013. No afirmar FPS ni población simultánea.
+
+---
+
 # VIGENTE — 11/12/2026 | A: GODOT-074A candidato
 073A gate 48713466920 SUCCESS y play 2243cf9871f5f7211894b4b2b1e05733573837ca. #226 HEAD 33de965baf032dd4f0337257cb1a52e0801a1832, base #218 0941d96465e499e9498fbc3d3cc76a1cb03d8885. Ataques básicos a distancia Cazador/Arcanista/Nigromante con vuelo visible por clase, alcance 7/5.5/5, HUD y anillo durante ataque, impacto una vez, pausa y limpieza, daño al contacto. Gate 21 suites incl. basic_ranged_flights_smoke. A recibe auditoría C #220, revisar 56 filas y prioridades antes de próximo bloque; no repetir. B/D cola intacta. Ver A-20261211-012. Validación visual y pacing pendientes.
 
