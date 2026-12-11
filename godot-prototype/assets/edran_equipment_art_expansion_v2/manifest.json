@@ -1,0 +1,1141 @@
+{
+  "schema": "edran-equipment-art-expansion-1",
+  "rows": [
+    {
+      "id": "equipment-art/0/arma",
+      "classId": "guerrero",
+      "slot": "arma",
+      "bases": [
+        "mandoble",
+        "martillo",
+        "hacha"
+      ],
+      "shape": "box",
+      "size": [
+        0.22,
+        0.65,
+        0.22
+      ],
+      "accent": "#77818a",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "grip_reference",
+      "crestPath": "crest_0.svg"
+    },
+    {
+      "id": "equipment-art/0/casco",
+      "classId": "guerrero",
+      "slot": "casco",
+      "bases": [
+        "casco"
+      ],
+      "shape": "sphere",
+      "size": [
+        0.42,
+        0.31,
+        0.43
+      ],
+      "accent": "#b49a69",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_1.svg"
+    },
+    {
+      "id": "equipment-art/0/pecho",
+      "classId": "guerrero",
+      "slot": "pecho",
+      "bases": [
+        "pecho"
+      ],
+      "shape": "box",
+      "size": [
+        0.61,
+        0.52,
+        0.36
+      ],
+      "accent": "#a491b9",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_2.svg"
+    },
+    {
+      "id": "equipment-art/0/guantes",
+      "classId": "guerrero",
+      "slot": "guantes",
+      "bases": [
+        "guantes"
+      ],
+      "shape": "box",
+      "size": [
+        0.19,
+        0.21,
+        0.18
+      ],
+      "accent": "#537e81",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_3.svg"
+    },
+    {
+      "id": "equipment-art/0/botas",
+      "classId": "guerrero",
+      "slot": "botas",
+      "bases": [
+        "botas"
+      ],
+      "shape": "box",
+      "size": [
+        0.23,
+        0.31,
+        0.35
+      ],
+      "accent": "#77818a",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_4.svg"
+    },
+    {
+      "id": "equipment-art/0/anillo",
+      "classId": "guerrero",
+      "slot": "anillo",
+      "bases": [
+        "anillo"
+      ],
+      "shape": "torus",
+      "size": [
+        0.14,
+        0.14,
+        0.04
+      ],
+      "accent": "#b49a69",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_5.svg"
+    },
+    {
+      "id": "equipment-art/0/amuleto",
+      "classId": "guerrero",
+      "slot": "amuleto",
+      "bases": [
+        "amuleto"
+      ],
+      "shape": "torus",
+      "size": [
+        0.23,
+        0.27,
+        0.06
+      ],
+      "accent": "#a491b9",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_6.svg"
+    },
+    {
+      "id": "equipment-art/1/arma",
+      "classId": "cazador",
+      "slot": "arma",
+      "bases": [
+        "daga",
+        "arco"
+      ],
+      "shape": "box",
+      "size": [
+        0.22,
+        0.65,
+        0.22
+      ],
+      "accent": "#b49a69",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "grip_reference",
+      "crestPath": "crest_7.svg"
+    },
+    {
+      "id": "equipment-art/1/casco",
+      "classId": "cazador",
+      "slot": "casco",
+      "bases": [
+        "casco"
+      ],
+      "shape": "sphere",
+      "size": [
+        0.42,
+        0.31,
+        0.43
+      ],
+      "accent": "#a491b9",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_8.svg"
+    },
+    {
+      "id": "equipment-art/1/pecho",
+      "classId": "cazador",
+      "slot": "pecho",
+      "bases": [
+        "pecho"
+      ],
+      "shape": "box",
+      "size": [
+        0.61,
+        0.52,
+        0.36
+      ],
+      "accent": "#537e81",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_9.svg"
+    },
+    {
+      "id": "equipment-art/1/guantes",
+      "classId": "cazador",
+      "slot": "guantes",
+      "bases": [
+        "guantes"
+      ],
+      "shape": "box",
+      "size": [
+        0.19,
+        0.21,
+        0.18
+      ],
+      "accent": "#77818a",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_10.svg"
+    },
+    {
+      "id": "equipment-art/1/botas",
+      "classId": "cazador",
+      "slot": "botas",
+      "bases": [
+        "botas"
+      ],
+      "shape": "box",
+      "size": [
+        0.23,
+        0.31,
+        0.35
+      ],
+      "accent": "#b49a69",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_11.svg"
+    },
+    {
+      "id": "equipment-art/1/anillo",
+      "classId": "cazador",
+      "slot": "anillo",
+      "bases": [
+        "anillo"
+      ],
+      "shape": "torus",
+      "size": [
+        0.14,
+        0.14,
+        0.04
+      ],
+      "accent": "#a491b9",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_12.svg"
+    },
+    {
+      "id": "equipment-art/1/amuleto",
+      "classId": "cazador",
+      "slot": "amuleto",
+      "bases": [
+        "amuleto"
+      ],
+      "shape": "torus",
+      "size": [
+        0.23,
+        0.27,
+        0.06
+      ],
+      "accent": "#537e81",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_13.svg"
+    },
+    {
+      "id": "equipment-art/2/arma",
+      "classId": "arcanista",
+      "slot": "arma",
+      "bases": [
+        "baculo",
+        "guadana",
+        "varita"
+      ],
+      "shape": "box",
+      "size": [
+        0.22,
+        0.65,
+        0.22
+      ],
+      "accent": "#a491b9",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "grip_reference",
+      "crestPath": "crest_14.svg"
+    },
+    {
+      "id": "equipment-art/2/casco",
+      "classId": "arcanista",
+      "slot": "casco",
+      "bases": [
+        "casco"
+      ],
+      "shape": "sphere",
+      "size": [
+        0.42,
+        0.31,
+        0.43
+      ],
+      "accent": "#537e81",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_15.svg"
+    },
+    {
+      "id": "equipment-art/2/pecho",
+      "classId": "arcanista",
+      "slot": "pecho",
+      "bases": [
+        "pecho"
+      ],
+      "shape": "box",
+      "size": [
+        0.61,
+        0.52,
+        0.36
+      ],
+      "accent": "#77818a",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_16.svg"
+    },
+    {
+      "id": "equipment-art/2/guantes",
+      "classId": "arcanista",
+      "slot": "guantes",
+      "bases": [
+        "guantes"
+      ],
+      "shape": "box",
+      "size": [
+        0.19,
+        0.21,
+        0.18
+      ],
+      "accent": "#b49a69",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_17.svg"
+    },
+    {
+      "id": "equipment-art/2/botas",
+      "classId": "arcanista",
+      "slot": "botas",
+      "bases": [
+        "botas"
+      ],
+      "shape": "box",
+      "size": [
+        0.23,
+        0.31,
+        0.35
+      ],
+      "accent": "#a491b9",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_18.svg"
+    },
+    {
+      "id": "equipment-art/2/anillo",
+      "classId": "arcanista",
+      "slot": "anillo",
+      "bases": [
+        "anillo"
+      ],
+      "shape": "torus",
+      "size": [
+        0.14,
+        0.14,
+        0.04
+      ],
+      "accent": "#537e81",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_19.svg"
+    },
+    {
+      "id": "equipment-art/2/amuleto",
+      "classId": "arcanista",
+      "slot": "amuleto",
+      "bases": [
+        "amuleto"
+      ],
+      "shape": "torus",
+      "size": [
+        0.23,
+        0.27,
+        0.06
+      ],
+      "accent": "#77818a",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_20.svg"
+    },
+    {
+      "id": "equipment-art/3/arma",
+      "classId": "paladín",
+      "slot": "arma",
+      "bases": [
+        "hacha",
+        "maza"
+      ],
+      "shape": "box",
+      "size": [
+        0.22,
+        0.65,
+        0.22
+      ],
+      "accent": "#537e81",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "grip_reference",
+      "crestPath": "crest_21.svg"
+    },
+    {
+      "id": "equipment-art/3/casco",
+      "classId": "paladín",
+      "slot": "casco",
+      "bases": [
+        "casco"
+      ],
+      "shape": "sphere",
+      "size": [
+        0.42,
+        0.31,
+        0.43
+      ],
+      "accent": "#77818a",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_22.svg"
+    },
+    {
+      "id": "equipment-art/3/pecho",
+      "classId": "paladín",
+      "slot": "pecho",
+      "bases": [
+        "pecho"
+      ],
+      "shape": "box",
+      "size": [
+        0.61,
+        0.52,
+        0.36
+      ],
+      "accent": "#b49a69",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_23.svg"
+    },
+    {
+      "id": "equipment-art/3/guantes",
+      "classId": "paladín",
+      "slot": "guantes",
+      "bases": [
+        "guantes"
+      ],
+      "shape": "box",
+      "size": [
+        0.19,
+        0.21,
+        0.18
+      ],
+      "accent": "#a491b9",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_24.svg"
+    },
+    {
+      "id": "equipment-art/3/botas",
+      "classId": "paladín",
+      "slot": "botas",
+      "bases": [
+        "botas"
+      ],
+      "shape": "box",
+      "size": [
+        0.23,
+        0.31,
+        0.35
+      ],
+      "accent": "#537e81",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_25.svg"
+    },
+    {
+      "id": "equipment-art/3/anillo",
+      "classId": "paladín",
+      "slot": "anillo",
+      "bases": [
+        "anillo"
+      ],
+      "shape": "torus",
+      "size": [
+        0.14,
+        0.14,
+        0.04
+      ],
+      "accent": "#77818a",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_26.svg"
+    },
+    {
+      "id": "equipment-art/3/amuleto",
+      "classId": "paladín",
+      "slot": "amuleto",
+      "bases": [
+        "amuleto"
+      ],
+      "shape": "torus",
+      "size": [
+        0.23,
+        0.27,
+        0.06
+      ],
+      "accent": "#b49a69",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_27.svg"
+    },
+    {
+      "id": "equipment-art/4/arma",
+      "classId": "asesino",
+      "slot": "arma",
+      "bases": [
+        "daga",
+        "garras"
+      ],
+      "shape": "box",
+      "size": [
+        0.22,
+        0.65,
+        0.22
+      ],
+      "accent": "#77818a",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "grip_reference",
+      "crestPath": "crest_28.svg"
+    },
+    {
+      "id": "equipment-art/4/casco",
+      "classId": "asesino",
+      "slot": "casco",
+      "bases": [
+        "casco"
+      ],
+      "shape": "sphere",
+      "size": [
+        0.42,
+        0.31,
+        0.43
+      ],
+      "accent": "#b49a69",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_29.svg"
+    },
+    {
+      "id": "equipment-art/4/pecho",
+      "classId": "asesino",
+      "slot": "pecho",
+      "bases": [
+        "pecho"
+      ],
+      "shape": "box",
+      "size": [
+        0.61,
+        0.52,
+        0.36
+      ],
+      "accent": "#a491b9",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_30.svg"
+    },
+    {
+      "id": "equipment-art/4/guantes",
+      "classId": "asesino",
+      "slot": "guantes",
+      "bases": [
+        "guantes"
+      ],
+      "shape": "box",
+      "size": [
+        0.19,
+        0.21,
+        0.18
+      ],
+      "accent": "#537e81",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_31.svg"
+    },
+    {
+      "id": "equipment-art/4/botas",
+      "classId": "asesino",
+      "slot": "botas",
+      "bases": [
+        "botas"
+      ],
+      "shape": "box",
+      "size": [
+        0.23,
+        0.31,
+        0.35
+      ],
+      "accent": "#77818a",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_32.svg"
+    },
+    {
+      "id": "equipment-art/4/anillo",
+      "classId": "asesino",
+      "slot": "anillo",
+      "bases": [
+        "anillo"
+      ],
+      "shape": "torus",
+      "size": [
+        0.14,
+        0.14,
+        0.04
+      ],
+      "accent": "#b49a69",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_33.svg"
+    },
+    {
+      "id": "equipment-art/4/amuleto",
+      "classId": "asesino",
+      "slot": "amuleto",
+      "bases": [
+        "amuleto"
+      ],
+      "shape": "torus",
+      "size": [
+        0.23,
+        0.27,
+        0.06
+      ],
+      "accent": "#a491b9",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_34.svg"
+    },
+    {
+      "id": "equipment-art/5/arma",
+      "classId": "nigromante",
+      "slot": "arma",
+      "bases": [
+        "baculo",
+        "guadana",
+        "varita"
+      ],
+      "shape": "box",
+      "size": [
+        0.22,
+        0.65,
+        0.22
+      ],
+      "accent": "#b49a69",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "grip_reference",
+      "crestPath": "crest_35.svg"
+    },
+    {
+      "id": "equipment-art/5/casco",
+      "classId": "nigromante",
+      "slot": "casco",
+      "bases": [
+        "casco"
+      ],
+      "shape": "sphere",
+      "size": [
+        0.42,
+        0.31,
+        0.43
+      ],
+      "accent": "#a491b9",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_36.svg"
+    },
+    {
+      "id": "equipment-art/5/pecho",
+      "classId": "nigromante",
+      "slot": "pecho",
+      "bases": [
+        "pecho"
+      ],
+      "shape": "box",
+      "size": [
+        0.61,
+        0.52,
+        0.36
+      ],
+      "accent": "#537e81",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_37.svg"
+    },
+    {
+      "id": "equipment-art/5/guantes",
+      "classId": "nigromante",
+      "slot": "guantes",
+      "bases": [
+        "guantes"
+      ],
+      "shape": "box",
+      "size": [
+        0.19,
+        0.21,
+        0.18
+      ],
+      "accent": "#77818a",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_38.svg"
+    },
+    {
+      "id": "equipment-art/5/botas",
+      "classId": "nigromante",
+      "slot": "botas",
+      "bases": [
+        "botas"
+      ],
+      "shape": "box",
+      "size": [
+        0.23,
+        0.31,
+        0.35
+      ],
+      "accent": "#b49a69",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_39.svg"
+    },
+    {
+      "id": "equipment-art/5/anillo",
+      "classId": "nigromante",
+      "slot": "anillo",
+      "bases": [
+        "anillo"
+      ],
+      "shape": "torus",
+      "size": [
+        0.14,
+        0.14,
+        0.04
+      ],
+      "accent": "#a491b9",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_40.svg"
+    },
+    {
+      "id": "equipment-art/5/amuleto",
+      "classId": "nigromante",
+      "slot": "amuleto",
+      "bases": [
+        "amuleto"
+      ],
+      "shape": "torus",
+      "size": [
+        0.23,
+        0.27,
+        0.06
+      ],
+      "accent": "#537e81",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_41.svg"
+    },
+    {
+      "id": "equipment-art/6/arma",
+      "classId": "monje",
+      "slot": "arma",
+      "bases": [
+        "nudillos"
+      ],
+      "shape": "box",
+      "size": [
+        0.22,
+        0.65,
+        0.22
+      ],
+      "accent": "#a491b9",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "grip_reference",
+      "crestPath": "crest_42.svg"
+    },
+    {
+      "id": "equipment-art/6/casco",
+      "classId": "monje",
+      "slot": "casco",
+      "bases": [
+        "casco"
+      ],
+      "shape": "sphere",
+      "size": [
+        0.42,
+        0.31,
+        0.43
+      ],
+      "accent": "#537e81",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_43.svg"
+    },
+    {
+      "id": "equipment-art/6/pecho",
+      "classId": "monje",
+      "slot": "pecho",
+      "bases": [
+        "pecho"
+      ],
+      "shape": "box",
+      "size": [
+        0.61,
+        0.52,
+        0.36
+      ],
+      "accent": "#77818a",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_44.svg"
+    },
+    {
+      "id": "equipment-art/6/guantes",
+      "classId": "monje",
+      "slot": "guantes",
+      "bases": [
+        "guantes"
+      ],
+      "shape": "box",
+      "size": [
+        0.19,
+        0.21,
+        0.18
+      ],
+      "accent": "#b49a69",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_45.svg"
+    },
+    {
+      "id": "equipment-art/6/botas",
+      "classId": "monje",
+      "slot": "botas",
+      "bases": [
+        "botas"
+      ],
+      "shape": "box",
+      "size": [
+        0.23,
+        0.31,
+        0.35
+      ],
+      "accent": "#a491b9",
+      "crest": 1,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_46.svg"
+    },
+    {
+      "id": "equipment-art/6/anillo",
+      "classId": "monje",
+      "slot": "anillo",
+      "bases": [
+        "anillo"
+      ],
+      "shape": "torus",
+      "size": [
+        0.14,
+        0.14,
+        0.04
+      ],
+      "accent": "#537e81",
+      "crest": 2,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_47.svg"
+    },
+    {
+      "id": "equipment-art/6/amuleto",
+      "classId": "monje",
+      "slot": "amuleto",
+      "bases": [
+        "amuleto"
+      ],
+      "shape": "torus",
+      "size": [
+        0.23,
+        0.27,
+        0.06
+      ],
+      "accent": "#77818a",
+      "crest": 0,
+      "quality": [
+        "ordinaria",
+        "ancestral",
+        "primordial"
+      ],
+      "mode": "display_reference",
+      "crestPath": "crest_48.svg"
+    }
+  ]
+}

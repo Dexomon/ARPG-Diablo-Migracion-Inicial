@@ -1,0 +1,2 @@
+# GODOT-059D
+Base f5ef1bb77a9c46c2ae80ca28579dfb0473b52cd3. 49 original recipe IDs and 49 SVG crest variants, class/slot/quality references, canonical catalog. 554 V8 manifest checks. Node oracle and Godot smoke prepared; smoke/import/render not run. Reused actual weapon/armor reference; modular display emblems and jewelry primitives not 49 independent sculpted meshes. No fit/LOD performance certification. 
