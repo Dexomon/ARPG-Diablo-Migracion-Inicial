@@ -5,10 +5,10 @@ const Validator = preload("res://scripts/region_core/region_validator.gd")
 const Sites = preload("res://scripts/open_world_content/catalog.gd")
 const SitePlanner = preload("res://scripts/open_world_content/planner.gd")
 const Waypoints = preload("res://scripts/waypoint_core/projection.gd")
-const FIELD_TARGET := 640
-const FIELD_CAP := 832
-const OTHER_TARGET := 210
-const OTHER_CAP := 306
+const FIELD_TARGET := 820
+const FIELD_CAP := 1012
+const OTHER_TARGET := 260
+const OTHER_CAP := 356
 const PACK_SPACING := 2
 
 static func tile_size(zone_id: String) -> float:
@@ -102,10 +102,11 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 		for i in range(candidates.size()):
 			distances[i]=mini(distances[i],_distance(point,candidates[i]))
 		var base: Dictionary = bases[rng.randi_range(0,bases.size()-1)]
-		var count := mini(9 if field else 6,target-result.size())
-		var spread := tile_size(layout.zoneId)*.28
-		# Nine independent slots; even in a 6 m tile the centers are separated.
-		var offsets := [Vector2(-spread,-spread),Vector2(spread,-spread),Vector2(-spread,spread),Vector2(spread,spread),Vector2(0,-spread),Vector2(0,spread),Vector2(-spread,0),Vector2(spread,0),Vector2.ZERO]
+		var count := mini(rng.randi_range(5,16) if field else rng.randi_range(4,9),target-result.size())
+		# Variable groups, with independent positions within the walkable tile.
+		var columns:=4 if count>9 else 3
+		var rows:=ceili(float(count)/float(columns))
+		var step:=tile_size(layout.zoneId)*.76/float(maxi(columns,rows))
 		for i in range(count):
 			var member: Dictionary = base.duplicate(true)
 			member["id"] = "%s/roam/%03d/%d" % [base.id,pack_index,i]
@@ -115,7 +116,7 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 			if i % 3 != 0: member["archetype"] = "normal"
 			member["x"] = point.x
 			member["y"] = point.y
-			member["offsetX"] = offsets[i].x
-			member["offsetZ"] = offsets[i].y
+			member["offsetX"] = (float(i%columns)-float(columns-1)*.5)*step
+			member["offsetZ"] = (float(floori(float(i)/float(columns)))-float(rows-1)*.5)*step
 			result.append(member)
 		pack_index+=1

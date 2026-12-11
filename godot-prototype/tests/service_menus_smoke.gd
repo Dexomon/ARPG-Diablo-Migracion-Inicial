@@ -30,6 +30,12 @@ func _run()->void:
 		return {"available":not next.is_empty(),"current":"Ranura vacía","metrics":[{"name":"Vida máxima","old":old.effective.health,"new":next.get("effective",{}).get("health",0)}]}
 	root.add_child(vendor)
 	vendor.toggle()
+	root.size=Vector2i(1112,632)
+	await process_frame
+	await process_frame
+	check(vendor.panel.size.x<=1112 and vendor.panel.size.y<=632,"merchant fits reported viewport")
+	check(vendor._view.confirm.get_global_rect().end.y<=vendor.panel.get_global_rect().end.y,"confirm visible inside panel")
+	check(vendor._view.offers.size.y>=64 and vendor._view.offers.icon_mode==ItemList.ICON_MODE_LEFT,"readable full width rows")
 	check(vendor.panel.visible and vendor._view._tabs.size()==3 and vendor._view.offers.item_count>0,"merchant grid and visible tabs")
 	if vendor._view.offers.item_count==0:quit(1);return
 	var all_count:int=vendor._view.offers.item_count
