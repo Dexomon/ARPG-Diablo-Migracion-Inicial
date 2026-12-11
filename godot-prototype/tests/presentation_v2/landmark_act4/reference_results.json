@@ -1,0 +1,201 @@
+{
+  "checks": 569,
+  "report": [
+    {
+      "zone": "f3",
+      "placed": 3,
+      "reserved": 2608,
+      "placements": [
+        {
+          "x": 11,
+          "y": 25,
+          "sector": "sector-v2/f3/0",
+          "rank": 5305367,
+          "id": "landmark-v2/f3/dial-0"
+        },
+        {
+          "x": 83,
+          "y": 52,
+          "sector": "sector-v2/f3/6",
+          "rank": 970221,
+          "id": "landmark-v2/f3/arch-1"
+        },
+        {
+          "x": 75,
+          "y": 8,
+          "sector": "sector-v2/f3/2",
+          "rank": 3884973,
+          "id": "landmark-v2/f3/obelisk-2"
+        }
+      ]
+    },
+    {
+      "zone": "c3",
+      "placed": 3,
+      "reserved": 1511,
+      "placements": [
+        {
+          "x": 45,
+          "y": 23,
+          "sector": "sector-v2/c3/1",
+          "rank": 2235731,
+          "id": "landmark-v2/c3/aqueduct-0"
+        },
+        {
+          "x": 26,
+          "y": 23,
+          "sector": "sector-v2/c3/0",
+          "rank": 136218,
+          "id": "landmark-v2/c3/cistern-1"
+        },
+        {
+          "x": 22,
+          "y": 27,
+          "sector": "sector-v2/c3/0",
+          "rank": 652006,
+          "id": "landmark-v2/c3/wheel-2"
+        }
+      ]
+    },
+    {
+      "zone": "h3",
+      "placed": 3,
+      "reserved": 1467,
+      "placements": [
+        {
+          "x": 31,
+          "y": 68,
+          "sector": "sector-v2/h3/2",
+          "rank": 244542,
+          "id": "landmark-v2/h3/canopy-0"
+        },
+        {
+          "x": 51,
+          "y": 10,
+          "sector": "sector-v2/h3/1",
+          "rank": 1312066,
+          "id": "landmark-v2/h3/basin-1"
+        },
+        {
+          "x": 50,
+          "y": 72,
+          "sector": "sector-v2/h3/2",
+          "rank": 2261278,
+          "id": "landmark-v2/h3/shelf-2"
+        }
+      ]
+    },
+    {
+      "zone": "r3",
+      "placed": 3,
+      "reserved": 1757,
+      "placements": [
+        {
+          "x": 36,
+          "y": 13,
+          "sector": "sector-v2/r3/1",
+          "rank": 1726512,
+          "id": "landmark-v2/r3/shelf-0"
+        },
+        {
+          "x": 30,
+          "y": 76,
+          "sector": "sector-v2/r3/3",
+          "rank": 199629,
+          "id": "landmark-v2/r3/lectern-1"
+        },
+        {
+          "x": 11,
+          "y": 49,
+          "sector": "sector-v2/r3/0",
+          "rank": 738320,
+          "id": "landmark-v2/r3/obelisk-2"
+        }
+      ]
+    },
+    {
+      "zone": "m3",
+      "placed": 3,
+      "reserved": 1779,
+      "placements": [
+        {
+          "x": 24,
+          "y": 30,
+          "sector": "sector-v2/m3/0",
+          "rank": 4799891,
+          "id": "landmark-v2/m3/furnace-0"
+        },
+        {
+          "x": 55,
+          "y": 58,
+          "sector": "sector-v2/m3/5",
+          "rank": 264874,
+          "id": "landmark-v2/m3/hoist-1"
+        },
+        {
+          "x": 41,
+          "y": 69,
+          "sector": "sector-v2/m3/5",
+          "rank": 246279,
+          "id": "landmark-v2/m3/stack-2"
+        }
+      ]
+    },
+    {
+      "zone": "s3",
+      "placed": 3,
+      "reserved": 1563,
+      "placements": [
+        {
+          "x": 72,
+          "y": 84,
+          "sector": "sector-v2/s3/5",
+          "rank": 1961903,
+          "id": "landmark-v2/s3/dome-0"
+        },
+        {
+          "x": 25,
+          "y": 39,
+          "sector": "sector-v2/s3/2",
+          "rank": 4840788,
+          "id": "landmark-v2/s3/tomb-1"
+        },
+        {
+          "x": 23,
+          "y": 69,
+          "sector": "sector-v2/s3/4",
+          "rank": 35777,
+          "id": "landmark-v2/s3/steps-2"
+        }
+      ]
+    },
+    {
+      "zone": "l3",
+      "placed": 3,
+      "reserved": 2044,
+      "placements": [
+        {
+          "x": 61,
+          "y": 25,
+          "sector": "sector-v2/l3/3",
+          "rank": 309963,
+          "id": "landmark-v2/l3/throne-0"
+        },
+        {
+          "x": 110,
+          "y": 61,
+          "sector": "sector-v2/l3/6",
+          "rank": 543486,
+          "id": "landmark-v2/l3/bastion-1"
+        },
+        {
+          "x": 81,
+          "y": 29,
+          "sector": "sector-v2/l3/3",
+          "rank": 2263160,
+          "id": "landmark-v2/l3/tower-2"
+        }
+      ]
+    }
+  ]
+}
