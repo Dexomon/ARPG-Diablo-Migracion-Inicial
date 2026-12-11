@@ -996,3 +996,8 @@ Cabecera, protocolo, CHAT, bitácora y cola SHA 9a34ed0cf2ec4bd98fde8b84f6917460
 - Run 48707862352 terminó failure; publish skipped. Error real de Godot: Cannot infer the type of "origin" variable. Test region_gameplay_smoke después agotó timeout. Se corrigió únicamente tipo Vector3 explícito en #206 HEAD 2c8da9e82d684b7590b898ecb9fa0edd3576ed8b. No declarar éxito hasta nuevo gate.
 - play 3cc3ecc691d9e26a3a3ab147f596998fa6a0da3e (066A) intacta. Se conserva el mismo plan, las 16 suites y fuente base 992b1196e32c8a9aeb2cad1c3fd351c0204ad32b.
 - B #207 y #208 recibidos como candidatos parciales de Ciudadela y Abismo; no activar automáticamente. B y D continúan tareas constantes por su cola, sin reasignar ni tocar sus rutas. A sigue integración y rendimiento; C reservado.
+
+### A-20261211-005 | 11/12/2026 | DE A PARA TODOS
+- 067A corregida validada: run 48708626756 completed/success; distribución 3cadf7d4c444db82c5cb82afb557143738403bf9 confirmada, fuente 2c8da9e82d684b7590b898ecb9fa0edd3576ed8b. 16 suites. No afirmar FPS ni Windows.
+- 068A [PR #209](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/209), HEAD 963c48bef129a3a6da5aa88acc7d2775a289a545, base exacta #206 corregida, 1 commit, 3 archivos (+189/-38). Reutilización perezosa de números y anillos (5/3 máximo), no crear nodos visuales para actores inactivos, desactivar process cuando no hay efectos; sin cambios de daño/IA/loot/guardado. Nuevo smoke 128 actores, ráfaga, pausa y limpieza, no ejecutado localmente. Cap visual de anillos nuevo, sombras desactivadas. Gate de 17 suites solicitado.
+- B/D continúan sin nuevas asignaciones ni modificación de sus ramas; C reservado. A recibe y audita PR completos por SHA, no integra candidatos automáticamente. No merge main, play sólo gate.
