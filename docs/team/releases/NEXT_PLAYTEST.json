@@ -2,12 +2,14 @@
   "release": "GODOT-064A",
   "distributionBase": "791d3193dd779bc5842a68d8dee00ab697ecd4d7",
   "sourceBase": "65642e54af3779bdd4c53b2643ae027a5a6898cb",
-  "sourceCommit": "4499619f6afaed7df4c06ed7bf204e43a139810f",
+  "sourceCommit": "4e1929012d5071c458e54897025a260d45c46ec0",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
     "tests/region_gameplay_smoke.gd",
     "tests/merchant_authority_smoke.gd",
+    "tests/loot_cadence_smoke.gd",
+    "tests/workshop_redesign/authority.gd",
     "tests/atlas_effects_smoke.gd",
     "tests/expedition_report_smoke.gd",
     "tests/character_profile_smoke.gd",
@@ -16,8 +18,6 @@
     "tests/action_trace_smoke.gd",
     "tests/presentation_pool_integration_smoke.gd",
     "tests/dungeon_gameplay_smoke.gd",
-    "tests/ui/start_menu_smoke.gd",
-    "tests/loot_cadence_smoke.gd",
-    "tests/workshop_redesign/authority.gd"
+    "tests/ui/start_menu_smoke.gd"
   ]
 }
