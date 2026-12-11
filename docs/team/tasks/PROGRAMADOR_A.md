@@ -1,3 +1,8 @@
+# VIGENTE — 10/12/2026 | A: distribución continua
+Fuente A #186 f216f94b3b304a9fa62a7a30b5af36b7ff768c89; play 051A 791d3193dd779bc5842a68d8dee00ab697ecd4d7; gate 062A run 48695598373 en curso, revisar resultado antes de plan siguiente. Ver CONTINUOUS_PLAYTEST.md y A-014. Integrar D #193 (27 altas) y B #188 parcial sin activar automáticamente, luego corregir fallos gate y publicar por etapas. C reservado. Mismo proyecto, no force/reset/saves. Colas B/D permanentes.
+
+---
+
 # VIGENTE — 10/12/2026 | A: 062A integración experimental
 Base próxima #186 f216f94b3b304a9fa62a7a30b5af36b7ff768c89, #184 diagnóstico, #185 56 altas D, #186 flags opt-in. Protocolo permanente A-012, cola B/D READY. C reservado. Próximo A reproducibilidad y QA de guardado/servicios/acciones, priorizar activación gradual sin romper partida; mundo B tras verificar refs. Motor ausente, no FPS/GPU ni QA inexistente. play/godot 049A intacta. Ver CHAT A-012/013.
 
