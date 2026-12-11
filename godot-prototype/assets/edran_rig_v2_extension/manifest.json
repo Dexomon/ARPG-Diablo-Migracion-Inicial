@@ -1,0 +1,490 @@
+{
+  "schema": "edran-rig-extension-1",
+  "source": "original Edran source GLTF, derived converter 025D",
+  "classes": {
+    "paladín": {
+      "sourceFile": "class-paladin.gltf",
+      "sourceBlob": "486807ab4908113585d148c704a19566f63745bc",
+      "lods": [
+        {
+          "checks": 21055,
+          "poseChecks": 3170,
+          "vertices": 4424,
+          "triangles": 2352,
+          "blended": 968,
+          "jointCount": 16,
+          "slots": {
+            "body": {
+              "triangles": 1472,
+              "primitives": 7
+            },
+            "casco": {
+              "triangles": 180,
+              "primitives": 3
+            },
+            "pecho": {
+              "triangles": 220,
+              "primitives": 3
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.2375,
+              -0.003249999999999989,
+              -0.6095173992865335
+            ],
+            "max": [
+              0.315625,
+              1.9045,
+              0.6095173992865335
+            ]
+          },
+          "sockets": [
+            "weapon-maza-handR"
+          ],
+          "removed": 0,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 17,
+          "file": "paladin_lod0.gltf",
+          "bytes": 266171
+        },
+        {
+          "checks": 15081,
+          "poseChecks": 2265,
+          "vertices": 3164,
+          "triangles": 1688,
+          "blended": 520,
+          "jointCount": 16,
+          "slots": {
+            "body": {
+              "triangles": 1028,
+              "primitives": 7
+            },
+            "casco": {
+              "triangles": 120,
+              "primitives": 2
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.2375,
+              -0.003249999999999989,
+              -0.6095173992865335
+            ],
+            "max": [
+              0.315625,
+              1.8395000000000001,
+              0.6095173992865335
+            ]
+          },
+          "sockets": [
+            "weapon-maza-handR"
+          ],
+          "removed": 13,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 14,
+          "file": "paladin_lod1.gltf",
+          "bytes": 204380
+        }
+      ]
+    },
+    "asesino": {
+      "sourceFile": "class-asesino.gltf",
+      "sourceBlob": "8be632ddd7ba03d20fe3798cd98b73e42b464f78",
+      "lods": [
+        {
+          "checks": 20235,
+          "poseChecks": 3045,
+          "vertices": 4252,
+          "triangles": 2272,
+          "blended": 1052,
+          "jointCount": 17,
+          "slots": {
+            "body": {
+              "triangles": 1508,
+              "primitives": 7
+            },
+            "casco": {
+              "triangles": 224,
+              "primitives": 3
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.24375000000000002,
+              -0.0030000000000000443,
+              -0.40802554072420566
+            ],
+            "max": [
+              0.303125,
+              1.797,
+              0.40802554072420566
+            ]
+          },
+          "sockets": [
+            "weapon-garras-handR",
+            "weapon-garras-handL"
+          ],
+          "removed": 0,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 15,
+          "file": "asesino_lod0.gltf",
+          "bytes": 251196
+        },
+        {
+          "checks": 15177,
+          "poseChecks": 2280,
+          "vertices": 3184,
+          "triangles": 1708,
+          "blended": 604,
+          "jointCount": 17,
+          "slots": {
+            "body": {
+              "triangles": 1064,
+              "primitives": 7
+            },
+            "casco": {
+              "triangles": 104,
+              "primitives": 2
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.24375000000000002,
+              -0.0030000000000000443,
+              -0.40802554072420566
+            ],
+            "max": [
+              0.275,
+              1.797,
+              0.40802554072420566
+            ]
+          },
+          "sockets": [
+            "weapon-garras-handR",
+            "weapon-garras-handL"
+          ],
+          "removed": 10,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 14,
+          "file": "asesino_lod1.gltf",
+          "bytes": 200195
+        }
+      ]
+    },
+    "nigromante": {
+      "sourceFile": "class-nigromante.gltf",
+      "sourceBlob": "67c58052e45c62965fa31809381dff03966b3220",
+      "lods": [
+        {
+          "checks": 23415,
+          "poseChecks": 3525,
+          "vertices": 4924,
+          "triangles": 2632,
+          "blended": 984,
+          "jointCount": 16,
+          "slots": {
+            "body": {
+              "triangles": 1868,
+              "primitives": 8
+            },
+            "casco": {
+              "triangles": 224,
+              "primitives": 3
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.3087784690797408,
+              -0.003218750000000048,
+              -0.45452796395540146
+            ],
+            "max": [
+              0.303125,
+              1.9280312499999999,
+              0.45452796395540146
+            ]
+          },
+          "sockets": [
+            "weapon-guadana-handR"
+          ],
+          "removed": 0,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 16,
+          "file": "nigromante_lod0.gltf",
+          "bytes": 287055
+        },
+        {
+          "checks": 14645,
+          "poseChecks": 2200,
+          "vertices": 3072,
+          "triangles": 1648,
+          "blended": 536,
+          "jointCount": 16,
+          "slots": {
+            "body": {
+              "triangles": 1004,
+              "primitives": 6
+            },
+            "casco": {
+              "triangles": 104,
+              "primitives": 2
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.2935520930571013,
+              -0.003218750000000048,
+              -0.45452796395540146
+            ],
+            "max": [
+              0.275,
+              1.9280312499999999,
+              0.45452796395540146
+            ]
+          },
+          "sockets": [
+            "weapon-guadana-handR"
+          ],
+          "removed": 17,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 13,
+          "file": "nigromante_lod1.gltf",
+          "bytes": 197472
+        }
+      ]
+    },
+    "monje": {
+      "sourceFile": "class-monje.gltf",
+      "sourceBlob": "c3ca175c12d47e2dfa0443b436fe9ee183d57494",
+      "lods": [
+        {
+          "checks": 18791,
+          "poseChecks": 2825,
+          "vertices": 3948,
+          "triangles": 2108,
+          "blended": 996,
+          "jointCount": 17,
+          "slots": {
+            "body": {
+              "triangles": 1508,
+              "primitives": 7
+            },
+            "casco": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.2375,
+              -0.0030625000000000305,
+              -0.45452796395540146
+            ],
+            "max": [
+              0.303125,
+              1.7425624999999998,
+              0.45452796395540146
+            ]
+          },
+          "sockets": [
+            "weapon-nudillos-handR",
+            "weapon-nudillos-handL"
+          ],
+          "removed": 0,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 13,
+          "file": "monje_lod0.gltf",
+          "bytes": 234979
+        },
+        {
+          "checks": 14794,
+          "poseChecks": 2220,
+          "vertices": 3104,
+          "triangles": 1664,
+          "blended": 548,
+          "jointCount": 17,
+          "slots": {
+            "body": {
+              "triangles": 1064,
+              "primitives": 7
+            },
+            "casco": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.2375,
+              -0.0030625000000000305,
+              -0.45452796395540146
+            ],
+            "max": [
+              0.275,
+              1.7425624999999998,
+              0.45452796395540146
+            ]
+          },
+          "sockets": [
+            "weapon-nudillos-handR",
+            "weapon-nudillos-handL"
+          ],
+          "removed": 8,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 13,
+          "file": "monje_lod1.gltf",
+          "bytes": 195386
+        }
+      ]
+    }
+  }
+}
