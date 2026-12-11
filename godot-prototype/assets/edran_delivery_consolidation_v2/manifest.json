@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "candidate_head": "262149af01e9dbff0887dbd562100c1fedaa1fdc",
+  "tree": "35e5201f27f09dc85363d0ff46a30340ddb046fe",
+  "reference_a": "e5303d6fd2c83bba213353caeced3e6e5c975f08",
+  "verified_blobs": 70,
+  "blocks": [
+    {
+      "id": "078D",
+      "pr": 295,
+      "head": "5b5863f3405b6cbae1c56726859a150e1bd6b74e",
+      "base": "66a548d943bf388ca54e543ab8841a759ee8886c",
+      "files": [
+        {
+          "path": "assets/edran_live_playtest_baseline_v2/manifest.json",
+          "sha": "d6c75b66586b671b5231211a4477234ae798b01b",
+          "bytes": 5223
+        },
+        {
+          "path": "contracts/GODOT-078D.md",
+          "sha": "b15d5e8f8caf64d5d3174adbbb826a163b69bd4c",
+          "bytes": 229
+        },
+        {
+          "path": "docs/GODOT-078D.md",
+          "sha": "8706a07490e3fb12c19c396f9ae879e99918059b",
+          "bytes": 3125
+        },
+        {
+          "path": "scripts/presentation_v2/live_playtest_baseline/baseline.gd",
+          "sha": "2ca81828737440d3f13035ee217885a2edc782ff",
+          "bytes": 776
+        },
+        {
+          "path": "tests/presentation_v2/live_playtest_baseline/oracle.mjs",
+          "sha": "cecdba82f9d3aa64b17eb8ec90b782f11523ac11",
+          "bytes": 617
+        },
+        {
+          "path": "tests/presentation_v2/live_playtest_baseline/smoke.gd",
+          "sha": "02db1be3f20edb33d06e670f3f0ed6ebb2da29f9",
+          "bytes": 442
+        },
+        {
+          "path": "tools/feedback_qa/live_playtest_baseline/README.md",
+          "sha": "01b393252b1872eb641c6319ce3dcfc952d49111",
+          "bytes": 3057
+        }
+      ],
+      "oracle": "tests/presentation_v2/live_playtest_baseline/oracle.mjs",
+      "smoke": "tests/presentation_v2/live_playtest_baseline/smoke.gd"
+    },
+    {
+      "id": "079D",
+      "pr": 297,
+      "head": "761e9ac621451aa685e6403d8c24ca1fc0b7e7a0",
+      "base": "5b5863f3405b6cbae1c56726859a150e1bd6b74e",
+      "files": [
+        {
+          "path": "assets/edran_ranged_projectile_readability_v2/manifest.json",
+          "sha": "fd00fb28cd3b2d45867786b85adb9c65a6daa085",
+          "bytes": 5898
+        },
+        {
+          "path": "contracts/GODOT-079D.md",
+          "sha": "4c19dea345a4e3a43596121a8d12a5ed78f136de",
+          "bytes": 610
+        },
+        {
+          "path": "docs/GODOT-079D.md",
+          "sha": "35a0cb4cfab27e3196e340205dfb1aea0e37e99f",
+          "bytes": 1157
+        },
+        {
+          "path": "scripts/presentation_v2/ranged_projectile_readability/view.gd",
+          "sha": "569b1fe0cbd503bc8326ec8771ee133e0e44a05d",
+          "bytes": 3039
+        },
+        {
+          "path": "tests/presentation_v2/ranged_projectile_readability/oracle.mjs",
+          "sha": "de0015caf55edeec3272a61a0b9f3ab157ab455c",
+          "bytes": 482
+        },
+        {
+          "path": "tests/presentation_v2/ranged_projectile_readability/smoke.gd",
+          "sha": "198c10f0545141d9ca9da2d44298c7b2767ecdb2",
+          "bytes": 751
+        }
+      ],
+      "oracle": "tests/presentation_v2/ranged_projectile_readability/oracle.mjs",
+      "smoke": "tests/presentation_v2/ranged_projectile_readability/smoke.gd"
+    },
+    {
+      "id": "080D",
+      "pr": 299,
+      "head": "ba592a6a8b3d6e8e6309cba0dd466ab2464e5339",
+      "base": "761e9ac621451aa685e6403d8c24ca1fc0b7e7a0",
+      "files": [
+        {
+          "path": "assets/edran_target_hud_layout_v2/manifest.json",
+          "sha": "e343587cac4bc9da8902aa6afeefdb903e8ddade",
+          "bytes": 1209
+        },
+        {
+          "path": "contracts/GODOT-080D.md",
+          "sha": "9579276f33eb8b0a7d324c792963cbcbc858b6a2",
+          "bytes": 376
+        },
+        {
+          "path": "docs/GODOT-080D.md",
+          "sha": "8d4d12c982021828b37ce16e716627ae20b45334",
+          "bytes": 1199
+        },
+        {
+          "path": "scripts/presentation_v2/target_hud_layout/layout.gd",
+          "sha": "94ea9661ec4062f093ed09e830e8995f32237f1d",
+          "bytes": 912
+        },
+        {
+          "path": "tests/presentation_v2/target_hud_layout/oracle.mjs",
+          "sha": "0958612a6ce8e4401bec5b7f3d85a14eecc0bb64",
+          "bytes": 790
+        },
+        {
+          "path": "tests/presentation_v2/target_hud_layout/smoke.gd",
+          "sha": "f50bbe639adfed132b0d77a5128173f9d60d81a0",
+          "bytes": 565
+        }
+      ],
+      "oracle": "tests/presentation_v2/target_hud_layout/oracle.mjs",
+      "smoke": "tests/presentation_v2/target_hud_layout/smoke.gd"
+    },
+    {
+      "id": "081D",
+      "pr": 301,
+      "head": "37d93cd784791ad516105fef0cac607ce778e184",
+      "base": "ba592a6a8b3d6e8e6309cba0dd466ab2464e5339",
+      "files": [
+        {
+          "path": "assets/edran_guardian_phase_snapshot_view_v2/manifest.json",
+          "sha": "035caae5ea1b7d1a0bf515bdb1b2abe2d593ab94",
+          "bytes": 1767
+        },
+        {
+          "path": "contracts/GODOT-081D.md",
+          "sha": "edd15b87429cc904275c450b6e5f9339f285926a",
+          "bytes": 471
+        },
+        {
+          "path": "docs/GODOT-081D.md",
+          "sha": "ff1c1f121e0af7d862d315fdfa877d0d4b1fe3cc",
+          "bytes": 859
+        },
+        {
+          "path": "scripts/presentation_v2/guardian_phase_snapshot_view/view.gd",
+          "sha": "fd7276ecab11d4f7213837a944ee0a25b407ab4f",
+          "bytes": 2577
+        },
+        {
+          "path": "tests/presentation_v2/guardian_phase_snapshot_view/oracle.mjs",
+          "sha": "0798f82b47055fb7f5a56fa799664010b26d523b",
+          "bytes": 831
+        },
+        {
+          "path": "tests/presentation_v2/guardian_phase_snapshot_view/smoke.gd",
+          "sha": "4c36f80613c32ae76e4aba5e35f9213644604124",
+          "bytes": 622
+        }
+      ],
+      "oracle": "tests/presentation_v2/guardian_phase_snapshot_view/oracle.mjs",
+      "smoke": "tests/presentation_v2/guardian_phase_snapshot_view/smoke.gd"
+    },
+    {
+      "id": "082D",
+      "pr": 312,
+      "head": "c18c276923a5d3b9abd68fc838e01479791e5f05",
+      "base": "37d93cd784791ad516105fef0cac607ce778e184",
+      "files": [
+        {
+          "path": "assets/edran_regional_pack_visual_identity_v2/manifest.json",
+          "sha": "89af8e80748f0769ae30fff55153261d1a7cd707",
+          "bytes": 1219
+        },
+        {
+          "path": "contracts/GODOT-082D.md",
+          "sha": "28a389ac3e61dfd8831f02c1875dee0716569152",
+          "bytes": 414
+        },
+        {
+          "path": "docs/GODOT-082D.md",
+          "sha": "65f12096e667c99ef9f05db070293a6ddda5eec6",
+          "bytes": 804
+        },
+        {
+          "path": "scripts/presentation_v2/regional_pack_visual_identity/projection.gd",
+          "sha": "7fbb114c93d7d8066ccc7b5c2d55154360532e03",
+          "bytes": 1828
+        },
+        {
+          "path": "tests/presentation_v2/regional_pack_visual_identity/oracle.mjs",
+          "sha": "bcc74ce8960afae1d5de11b6f7b8824cbfc8a69e",
+          "bytes": 1261
+        },
+        {
+          "path": "tests/presentation_v2/regional_pack_visual_identity/smoke.gd",
+          "sha": "b1816360896b27a0d472c276b8139ef66910af13",
+          "bytes": 743
+        }
+      ],
+      "oracle": "tests/presentation_v2/regional_pack_visual_identity/oracle.mjs",
+      "smoke": "tests/presentation_v2/regional_pack_visual_identity/smoke.gd"
+    },
+    {
+      "id": "083D",
+      "pr": 315,
+      "head": "db5970f39723c223269bb91001e157cbf9a0c644",
+      "base": "c18c276923a5d3b9abd68fc838e01479791e5f05",
+      "files": [
+        {
+          "path": "assets/edran_commerce_comparison_regression_v2/manifest.json",
+          "sha": "b63d6200b826d928c143302d8031b7658cf3ea47",
+          "bytes": 8960
+        },
+        {
+          "path": "contracts/GODOT-083D.md",
+          "sha": "4cdac56bd30c2148f6f791b2baa788f5c676d1f1",
+          "bytes": 423
+        },
+        {
+          "path": "docs/GODOT-083D.md",
+          "sha": "95b45fb26338c3f90f2f31fbc0fba2680db8eef4",
+          "bytes": 988
+        },
+        {
+          "path": "scripts/presentation_v2/commerce_comparison_regression/matrix.gd",
+          "sha": "70ec9e5f34d3798fdd0fde88940367d3ea72650f",
+          "bytes": 2404
+        },
+        {
+          "path": "tests/presentation_v2/commerce_comparison_regression/oracle.mjs",
+          "sha": "f9c71f4f49ed7fb8837ef10cc4773b492bd4f0b8",
+          "bytes": 783
+        },
+        {
+          "path": "tests/presentation_v2/commerce_comparison_regression/smoke.gd",
+          "sha": "b23bffe337105e8a7e07d32e530264df5b6cdca0",
+          "bytes": 249
+        },
+        {
+          "path": "tools/feedback_qa/commerce_comparison_regression/ui_smoke.gd",
+          "sha": "92c19008026b0cf95023614311430a49aa5a39e3",
+          "bytes": 2056
+        }
+      ],
+      "oracle": "tests/presentation_v2/commerce_comparison_regression/oracle.mjs",
+      "smoke": "tests/presentation_v2/commerce_comparison_regression/smoke.gd"
+    },
+    {
+      "id": "084D",
+      "pr": 317,
+      "head": "145ab3a6c3dc0555d9591b6768237fde30d2a628",
+      "base": "db5970f39723c223269bb91001e157cbf9a0c644",
+      "files": [
+        {
+          "path": "assets/edran_stash_socket_readability_v2/manifest.json",
+          "sha": "1c111c2cb9a8048f6f4bb78864db79dba1200f23",
+          "bytes": 1239
+        },
+        {
+          "path": "contracts/GODOT-084D.md",
+          "sha": "3ec4b6230d4a7f8f07a333bcdb3ac34494dc6621",
+          "bytes": 449
+        },
+        {
+          "path": "docs/GODOT-084D.md",
+          "sha": "c8dbc5b6aa328aa90327658bb4465295108fdcf7",
+          "bytes": 1059
+        },
+        {
+          "path": "scripts/presentation_v2/stash_socket_readability/projection.gd",
+          "sha": "da70b948effc045408f944da72764c0da2b8e18b",
+          "bytes": 1722
+        },
+        {
+          "path": "scripts/presentation_v2/stash_socket_readability/view.gd",
+          "sha": "39b9fae4a32e2e6a00dee1c281b0a1cd6a8ac3c0",
+          "bytes": 2005
+        },
+        {
+          "path": "tests/presentation_v2/stash_socket_readability/oracle.mjs",
+          "sha": "569071163dd1d7406f8d3b98a67152fa12f19722",
+          "bytes": 1343
+        },
+        {
+          "path": "tests/presentation_v2/stash_socket_readability/smoke.gd",
+          "sha": "b6926bd5d98e7dffe72b9bf40adcb2c7bc991fef",
+          "bytes": 1173
+        }
+      ],
+      "oracle": "tests/presentation_v2/stash_socket_readability/oracle.mjs",
+      "smoke": "tests/presentation_v2/stash_socket_readability/smoke.gd"
+    },
+    {
+      "id": "085D",
+      "pr": 319,
+      "head": "ea2526be72fbbdcc7a3b99ffe8c23d4351fd65c3",
+      "base": "145ab3a6c3dc0555d9591b6768237fde30d2a628",
+      "files": [
+        {
+          "path": "assets/edran_loot_stress_presentation_v2/manifest.json",
+          "sha": "a27d3a8ebbac49981ab1c3865b586aedc3211ac4",
+          "bytes": 434
+        },
+        {
+          "path": "contracts/GODOT-085D.md",
+          "sha": "67e5d20d4ec008733747cb95806f0ef7e1557127",
+          "bytes": 489
+        },
+        {
+          "path": "docs/GODOT-085D.md",
+          "sha": "8ff37b62deb405126e21ebfeabd03e2b5b1de4d3",
+          "bytes": 1038
+        },
+        {
+          "path": "scripts/presentation_v2/loot_stress_presentation/stress_view.gd",
+          "sha": "ff8515aff9bc1e46ccd62fe990373a987f1fc357",
+          "bytes": 2123
+        },
+        {
+          "path": "tests/presentation_v2/loot_stress_presentation/oracle.mjs",
+          "sha": "2ee64ab4b9f861be60d299959f5ee1ab925df1fe",
+          "bytes": 762
+        },
+        {
+          "path": "tests/presentation_v2/loot_stress_presentation/smoke.gd",
+          "sha": "3e3a0b8eebcb0d367b9105a5dae5e02761388cda",
+          "bytes": 1530
+        }
+      ],
+      "oracle": "tests/presentation_v2/loot_stress_presentation/oracle.mjs",
+      "smoke": "tests/presentation_v2/loot_stress_presentation/smoke.gd"
+    },
+    {
+      "id": "086D",
+      "pr": 322,
+      "head": "56dfcecf39e6894c2c53abee543ff02a984e9a9a",
+      "base": "ea2526be72fbbdcc7a3b99ffe8c23d4351fd65c3",
+      "files": [
+        {
+          "path": "assets/edran_world_v2_scenic_adapter_v2/manifest.json",
+          "sha": "fa6ad2328ee1d78446f94e85a0be450a4348c463",
+          "bytes": 8938
+        },
+        {
+          "path": "contracts/GODOT-086D.md",
+          "sha": "32a45c6354a45213fef79213608712942076f8e7",
+          "bytes": 623
+        },
+        {
+          "path": "docs/GODOT-086D.md",
+          "sha": "a3c8297049ca2bf8b85a5792b25f8818cb0decc8",
+          "bytes": 1156
+        },
+        {
+          "path": "scripts/presentation_v2/world_v2_scenic_adapter/adapter.gd",
+          "sha": "73809ef586eaacccb70454977b7e85d2674b5617",
+          "bytes": 8797
+        },
+        {
+          "path": "tests/presentation_v2/world_v2_scenic_adapter/oracle.mjs",
+          "sha": "eecdf352e9d6c7a6874f280033a3bc035ca31dee",
+          "bytes": 706
+        },
+        {
+          "path": "tests/presentation_v2/world_v2_scenic_adapter/smoke.gd",
+          "sha": "a55a2088ce3a6447258a87f6c5d02fc947dfc546",
+          "bytes": 966
+        }
+      ],
+      "oracle": "tests/presentation_v2/world_v2_scenic_adapter/oracle.mjs",
+      "smoke": "tests/presentation_v2/world_v2_scenic_adapter/smoke.gd"
+    },
+    {
+      "id": "087D",
+      "pr": 323,
+      "head": "9620f7d516c493d3803f838cd7a9b92bdafc7441",
+      "base": "56dfcecf39e6894c2c53abee543ff02a984e9a9a",
+      "files": [
+        {
+          "path": "assets/edran_frame_pacing_diagnostics_v2/manifest.json",
+          "sha": "cd9e2a48a216002bf36ea95d93aec0b5ec7d9ce2",
+          "bytes": 748
+        },
+        {
+          "path": "contracts/GODOT-087D.md",
+          "sha": "1802a4419a2b72538463b80f6b3d09bc9829e01f",
+          "bytes": 414
+        },
+        {
+          "path": "docs/GODOT-087D.md",
+          "sha": "a362667f3a644904cf1e0171569434e8d160b2f7",
+          "bytes": 1095
+        },
+        {
+          "path": "scripts/presentation_v2/frame_pacing_diagnostics/collector.gd",
+          "sha": "323104bdb74ff2b0747b9c3894661df787296cf5",
+          "bytes": 2887
+        },
+        {
+          "path": "tests/presentation_v2/frame_pacing_diagnostics/oracle.mjs",
+          "sha": "845d905ff2d4e0eee5dfd26398270533d7c7437b",
+          "bytes": 667
+        },
+        {
+          "path": "tests/presentation_v2/frame_pacing_diagnostics/smoke.gd",
+          "sha": "eb0996925e13f8303ab23fed38dff095962d8f50",
+          "bytes": 611
+        },
+        {
+          "path": "tools/feedback_qa/frame_pacing_diagnostics/run.gd",
+          "sha": "886b5d6939a7f96e61a7086486ce5da34b1c4055",
+          "bytes": 1194
+        }
+      ],
+      "oracle": "tests/presentation_v2/frame_pacing_diagnostics/oracle.mjs",
+      "smoke": "tests/presentation_v2/frame_pacing_diagnostics/smoke.gd"
+    },
+    {
+      "id": "088D",
+      "pr": 326,
+      "head": "262149af01e9dbff0887dbd562100c1fedaa1fdc",
+      "base": "9620f7d516c493d3803f838cd7a9b92bdafc7441",
+      "files": [
+        {
+          "path": "assets/edran_audio_mix_regression_v2/manifest.json",
+          "sha": "6cd20b0b575fd3deb751106def44bdeb6e143598",
+          "bytes": 2396
+        },
+        {
+          "path": "contracts/GODOT-088D.md",
+          "sha": "1c8120d178f2d3cf6ac3302dcd5fb9d4d68d4fb2",
+          "bytes": 462
+        },
+        {
+          "path": "docs/GODOT-088D.md",
+          "sha": "14c7eb351ef0d38426d382a73fc2d511a440538e",
+          "bytes": 1000
+        },
+        {
+          "path": "scripts/presentation_v2/audio_mix_regression/fixture.gd",
+          "sha": "42ae69dec39ccf173dc67738c061079e5f9bbf6d",
+          "bytes": 1745
+        },
+        {
+          "path": "tests/presentation_v2/audio_mix_regression/oracle.mjs",
+          "sha": "feeb2eaff02460073e6615ac015a62eba7a875d5",
+          "bytes": 599
+        },
+        {
+          "path": "tests/presentation_v2/audio_mix_regression/smoke.gd",
+          "sha": "8a4289a290895bcd82a89e15de4db21420582138",
+          "bytes": 4096
+        }
+      ],
+      "oracle": "tests/presentation_v2/audio_mix_regression/oracle.mjs",
+      "smoke": "tests/presentation_v2/audio_mix_regression/smoke.gd"
+    }
+  ],
+  "limits": [
+    "source identity only",
+    "no Godot execution",
+    "083D UI requires A view",
+    "087D benchmark opt-in"
+  ]
+}

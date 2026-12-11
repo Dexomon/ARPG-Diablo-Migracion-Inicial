@@ -1,0 +1,2 @@
+# GODOT-089D
+Consolidación 078D–088D desde 262149af01e9dbff0887dbd562100c1fedaa1fdc. Se cotejaron 70 blobs añadidos de 11 PR con el árbol exacto 35e5201f27f09dc85363d0ff46a30340ddb046fe; todos coinciden. El manifiesto fija SHA, tamaño, base, HEAD, oracle y smoke. No es integración ni aceptación de motor. Runner sin Godot, sólo verifica blobs y opcionalmente ejecuta oracles Node en checkout. Los smokes de motor quedan explícitos; 083D UI necesita A 092A y 087D benchmark requiere opt-in. Sin cambios de autoridad.
