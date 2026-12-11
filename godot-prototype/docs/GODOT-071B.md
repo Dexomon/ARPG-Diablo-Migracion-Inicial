@@ -1,0 +1,2 @@
+# GODOT-071B
+Base #279 d6b6e2c5972084528bfbe9ef2af900a73314bbc3. Five sealed crypt candidates, reuse secret route and canonical dungeon, guardian evidence and access gating. V8 105 reference checks against actual data (including 80 boolean combinations); no motor execution, no positive generated layout certification. node godot-prototype/tests/world_v2/sealed_crypts/oracle.mjs. Smoke written, not run. No keys, travel, rewards, saves or activation.
