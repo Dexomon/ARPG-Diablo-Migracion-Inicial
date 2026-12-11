@@ -1,0 +1,2 @@
+# GODOT-066D
+Base ef20c62cc275c3068995d628d72ff820ac37372b; B #211 90667ef403af1007924f9924da8ea9937e67a986 read only, 28 proposal IDs and 84 step IDs copied for validation. Five status glyphs and explicit text/progress rows; no candidate titles or target locations stored. 3417 V8 checks of manifest IDs and disclosure reference masks, not actual GDScript. Node oracle and Godot smoke/gallery authored, not motor-run. No gameplay integration or quest activation.
