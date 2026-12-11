@@ -1335,6 +1335,9 @@ func _refresh_regional_auras(actors:Array[Node3D])->void:
 func _tick_regional_boss_reinforcements(origin:Vector3)->int:
 	if region_journey==null or get_tree().paused or _transitioning:return 0
 	var actors:Array=get_tree().get_nodes_in_group("enemies")
+	var guardians:Array=actors.filter(func(actor):
+		return is_instance_valid(actor) and actor.get_parent()==_zone and actor.health.alive() and actor.phases_enabled and actor.phase_stage>=1 and actor.global_position.distance_squared_to(origin)<=28.0*28.0 and not region_journey.boss_reinforced(str(actor.get_meta("region_spawn_id",""))))
+	if guardians.is_empty():return 0
 	var reserved:Dictionary={}
 	for row in region_layout.spawns+region_layout.gates+region_layout.props+[region_layout.entrance]+region_view.site_placements:
 		reserved[Vector2i(row.x,row.y)]=true
@@ -1344,11 +1347,8 @@ func _tick_regional_boss_reinforcements(origin:Vector3)->int:
 		for d in [Vector2i.ZERO,Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:reserved[center+d]=true
 	for actor in actors:
 		if is_instance_valid(actor) and actor.get_parent()==_zone and actor.health.alive():reserved[region_view.cell_at(actor.global_position)]=true
-	for actor in actors:
-		if not is_instance_valid(actor) or actor.get_parent()!=_zone or not actor.health.alive() or not actor.phases_enabled or actor.phase_stage<1:continue
-		if actor.global_position.distance_squared_to(origin)>28.0*28.0:continue
+	for actor in guardians:
 		var id:String=str(actor.get_meta("region_spawn_id",""))
-		if region_journey.boss_reinforced(id):continue
 		var center:Vector2i=region_view.cell_at(actor.global_position)
 		var cells:Array[Vector2i]=[]
 		for radius in range(1,4):
