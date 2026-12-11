@@ -27,6 +27,8 @@ var state: State = State.IDLE
 var timer: float = 0.0
 var heading := Vector3.FORWARD
 var telegraph: MeshInstance3D
+const Elements=preload("res://scripts/integration/elemental_channels.gd")
+var damage_channel:Dictionary={"id":"physical","fraction":0.0,"label":"Físico"}
 var damage_amount: int = 12
 var reach: float = 1.7
 var move_speed: float = 2.4
@@ -191,7 +193,7 @@ func attack_label() -> String:
 	return "Golpe cercano"
 
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0}
+	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction}
 
 
 func _ready() -> void:
@@ -247,6 +249,7 @@ func _ready() -> void:
 				source_front_x=bool(presentation.sourceFrontX)
 				model_scale=float(presentation.scale)
 	var spawn_id:String=str(get_meta("region_spawn_id",""))
+	if not spawn_id.is_empty():damage_channel=Elements.channel(str(creature_content.get("creatureId","")))
 	if creature_content.get("wanderingBoss",false):display_name+=" · Jefe errante"
 	elif spawn_id.begins_with("summon/"):display_name+=" · Esbirro"
 	elif has_meta("region_spawn_id") and not boss and preload("res://scripts/integration/region_summon_ledger.gd").eligible(spawn_id,str(creature_content.get("creatureId",""))):display_name+=" · Invocador"
@@ -280,7 +283,10 @@ func _resolve_attack() -> bool:
 	telegraph.hide()
 	var hit := false
 	if is_instance_valid(target) and target.health.alive() and Attacks.contains(attack_plan,target.global_position) and Combat.clear_path(self,target):
-		hit = target.receive_hit(effective_damage())
+		if float(damage_channel.fraction)>0.0 and target.has_method("receive_elemental_hit"):
+			hit=target.receive_elemental_hit(effective_damage(),float(damage_channel.fraction))
+		else:
+			hit = target.receive_hit(effective_damage())
 	attack_plan = {}
 	state = State.RECOVERY
 	timer = 1.2 if _phase_pulse_attack else attack_spec.recovery
