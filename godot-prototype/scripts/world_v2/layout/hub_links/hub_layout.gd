@@ -4,7 +4,8 @@ const HUBS := {
 	"hub/act-0":{"style":"forest-hub","names":["Patio del Alba","Plaza de los guías","Pórtico del bosque"]},
 	"hub/act-1":{"style":"ash-hub","names":["Pozo de Sahran","Patio de las caravanas","Pórtico de las dunas"]},
 	"hub/act-2":{"style":"frost-hub","names":["Patio del Bastión","Refugio del Paso Blanco","Pórtico del viento"]},
-	"hub/act-3":{"style":"citadel-hub","names":["Patio de la guardia","Plaza de los oficios","Pórtico de la ciudadela"]}
+	"hub/act-3":{"style":"citadel-hub","names":["Patio de la guardia","Plaza de los oficios","Pórtico de la ciudadela"]},
+	"hub/act-4":{"style":"abyss-hub","names":["Atrio del umbral","Refugio de los fragmentos","Pórtico de los cuatro"]}
 }
 
 static func generate_hub(id: String,seed: int) -> Dictionary:
