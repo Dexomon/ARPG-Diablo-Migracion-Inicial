@@ -1,0 +1,136 @@
+{
+  "schema": "edran-waypoint-art-2",
+  "styles": {
+    "forest": {
+      "accent": "#a4c092",
+      "label": "Raíz y piedra",
+      "sides": 8,
+      "core": [
+        0.48,
+        1.4,
+        0.48
+      ],
+      "posts": 4,
+      "post": [
+        0.32,
+        1.25,
+        0.32
+      ],
+      "radial": 0.82,
+      "shape": "box",
+      "symbol": "M16 31Q4 15 16 3Q28 15 16 31ZM16 8V26M8 16L16 21 24 16",
+      "footprint": [
+        2.6,
+        2.6
+      ],
+      "clearance": 0.35,
+      "height": 2.55
+    },
+    "ash": {
+      "accent": "#e3b077",
+      "label": "Obelisco de arenisca",
+      "sides": 6,
+      "core": [
+        0.7,
+        1.85,
+        0.7
+      ],
+      "posts": 2,
+      "post": [
+        0.42,
+        1.05,
+        0.42
+      ],
+      "radial": 0.83,
+      "shape": "box",
+      "symbol": "M16 3L29 26H3ZM16 11V22",
+      "footprint": [
+        2.6,
+        2.6
+      ],
+      "clearance": 0.35,
+      "height": 2.55
+    },
+    "frost": {
+      "accent": "#b4e2f5",
+      "label": "Prisma de escarcha",
+      "sides": 6,
+      "core": [
+        0.65,
+        1.65,
+        0.65
+      ],
+      "posts": 3,
+      "post": [
+        0.37,
+        1.55,
+        0.37
+      ],
+      "radial": 0.79,
+      "shape": "cone",
+      "symbol": "M16 2L29 16 16 30 3 16ZM16 2V30M3 16H29",
+      "footprint": [
+        2.6,
+        2.6
+      ],
+      "clearance": 0.35,
+      "height": 2.55
+    },
+    "citadel": {
+      "accent": "#c0aadf",
+      "label": "Umbral de la Ciudadela",
+      "sides": 4,
+      "core": [
+        0.55,
+        1.35,
+        0.55
+      ],
+      "posts": 4,
+      "post": [
+        0.4,
+        1.75,
+        0.4
+      ],
+      "radial": 0.8,
+      "shape": "box",
+      "symbol": "M5 29V11Q5 3 16 3Q27 3 27 11V29M11 29V14Q11 9 16 9Q21 9 21 14V29",
+      "footprint": [
+        2.6,
+        2.6
+      ],
+      "clearance": 0.35,
+      "height": 2.55
+    },
+    "abyss": {
+      "accent": "#e3a4ad",
+      "label": "Corona de basalto",
+      "sides": 10,
+      "core": [
+        0.72,
+        1.2,
+        0.72
+      ],
+      "posts": 5,
+      "post": [
+        0.35,
+        1.6,
+        0.35
+      ],
+      "radial": 0.79,
+      "shape": "cone",
+      "symbol": "M3 13L10 18 16 3 22 18 29 13 26 28H6Z",
+      "footprint": [
+        2.6,
+        2.6
+      ],
+      "clearance": 0.35,
+      "height": 2.55
+    }
+  },
+  "hubStyle": "forest",
+  "states": [
+    "active",
+    "inactive"
+  ],
+  "source": "Original procedural geometry and SVG, uses 031D stone; not portal mechanics"
+}
