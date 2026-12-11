@@ -1252,10 +1252,13 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 	var started_usec := Time.get_ticks_usec()
 	var origin: Vector3 = player.global_position
 	var alive_nodes := 0
+	var aura_actors:Array[Node3D]=[]
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or not enemy.health.alive(): continue
 		alive_nodes+=1
 		enemy.update_region_dormancy(origin)
+		if not enemy.region_dormant():aura_actors.append(enemy)
+	_refresh_regional_auras(aura_actors)
 	_region_population_last_batch=0
 	if not immediate:
 		_region_population_last_batch=_tick_regional_summoners(origin)
@@ -1298,6 +1301,34 @@ func region_population_snapshot() -> Dictionary:
 		"active":active,"dormant":dormant,"liveNodes":active+dormant,
 		"peakLiveNodes":_region_population_peak_nodes,"lastBatch":_region_population_last_batch,
 		"lastTickUsec":_region_population_last_usec,"balanced":remaining==active+dormant+_region_spawn_pending.size()}
+
+# Only active, same-family local creatures are eligible. No full-map pairwise
+# scan: group leaders in spatial cells and inspect the adjacent nine cells.
+func _refresh_regional_auras(actors:Array[Node3D])->void:
+	var buckets:Dictionary={}
+	for actor in actors:
+		if not actor.regional_leader:continue
+		var cell:=Vector2i(floori(actor.global_position.x/Enemy.AURA_RADIUS),floori(actor.global_position.z/Enemy.AURA_RADIUS))
+		if not buckets.has(cell):buckets[cell]=[]
+		buckets[cell].append(actor)
+	for actor in actors:
+		if actor.boss or actor.regional_leader or actor.creature_content.get("wanderingBoss",false) or actor.has_meta("campaign_elite_id"):
+			actor.set_aura_source(null)
+			continue
+		var family:int=RegionBridge.faction(str(actor.creature_content.get("creatureId","")))
+		var nearest:Node3D=null
+		var best:=Enemy.AURA_RADIUS*Enemy.AURA_RADIUS
+		var cell:=Vector2i(floori(actor.global_position.x/Enemy.AURA_RADIUS),floori(actor.global_position.z/Enemy.AURA_RADIUS))
+		if family>=0:
+			for x in range(-1,2):
+				for z in range(-1,2):
+					for leader in buckets.get(cell+Vector2i(x,z),[]):
+						if RegionBridge.faction(str(leader.creature_content.get("creatureId","")))!=family:continue
+						var distance:float=actor.global_position.distance_squared_to(leader.global_position)
+						if distance<=best:
+							best=distance
+							nearest=leader
+		actor.set_aura_source(nearest)
 
 func _tick_regional_summoners(origin:Vector3)->int:
 	if region_journey==null or get_tree().paused or _transitioning:return 0
@@ -1344,6 +1375,8 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	if calibrated:
 		var encounter_level := mini(70, inventory.level + (1 if boss else 0))
 		enemy.encounter_profile = profile.duplicate(true) if not profile.is_empty() else battle.encounter(encounter_level,difficulty,"minijefe" if boss else "normal")
+	if region_journey!=null and not boss and campaign_elite_id.is_empty() and not creature.get("wanderingBoss",false):
+		enemy.regional_leader=Enemy.leader_eligible(spawn_id,enemy.encounter_profile)
 	enemy.defeated.connect(_on_enemy_defeated)
 	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
