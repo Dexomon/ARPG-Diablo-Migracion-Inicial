@@ -134,12 +134,8 @@ func _ready() -> void:
 	if not boss and not creature_content.is_empty() and visual.model==null:
 		if Silhouette.build(visual,str(creature_content.creatureId),tint): visual.fallback.hide()
 	telegraph = MeshInstance3D.new()
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.92, 0.25, 0.10, 0.42)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	telegraph.material_override = mat
+	telegraph.material_override=Attacks.telegraph_material()
+	telegraph.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(telegraph)
 	telegraph.top_level = true
 	telegraph.hide()
