@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-086A",
-  "distributionBase": "d6ae51b4ad045db0559cfce020dce50abd878f78",
-  "sourceBase": "b2d40eac931588dccfbd955d15ec23ee95ccfb6f",
-  "sourceCommit": "27c5b727b17015ff076174b28bcbd8c0f6774c4a",
+  "release": "GODOT-087A",
+  "distributionBase": "d204a1d0848d52ea08b05a66562616bf5c7d29c7",
+  "sourceBase": "27c5b727b17015ff076174b28bcbd8c0f6774c4a",
+  "sourceCommit": "74e02b7220154195b3a0aef1ddf30b36b8fd63b9",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -33,6 +33,7 @@
     "tests/elemental_channels_smoke.gd",
     "tests/elite_affixes_smoke.gd",
     "tests/presentation_v2/kill_streak_view/smoke.gd",
-    "tests/streak_hud_integration_smoke.gd"
+    "tests/streak_hud_integration_smoke.gd",
+    "tests/target_affix_badges_smoke.gd"
   ]
 }
