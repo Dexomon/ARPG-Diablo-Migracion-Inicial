@@ -103,7 +103,7 @@ func _render(plan:Dictionary={})->void:
 		slot.rarity.texture=_icons[row.styleKey]
 		slot.rarity.visible=slot.rarity.texture!=null
 		var status:=_catalog.state(row.state)
-		var caption:=row.rarity+" · "+row.quality
+		var caption:String=String(row.rarity)+" · "+String(row.quality)
 		if _settings.showNames: caption=row.displayName+"\n"+caption
 		if row.state!="available": caption+="\n"+String(status.symbol)+" "+String(status.label)
 		slot.label.text=caption
