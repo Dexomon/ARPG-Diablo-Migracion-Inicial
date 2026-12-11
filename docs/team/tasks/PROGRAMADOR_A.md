@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 088A candidato, 086A playtest positivo
+Dexo confirma 086A funciona bien en su PC; no implica QA exhaustivo ni FPS medidos. Play d204a1d0848d52ea08b05a66562616bf5c7d29c7 intacta. #293 GODOT-088A HEAD 30235867b3af568a9faf918bacd28420eed4146c, base #275 74e02b7220154195b3a0aef1ddf30b36b8fd63b9, árbol 83c349cbbe63255440170df01b008385b9652b50. Cinco SVG exactos D #237, fila HUD desde snapshot real, fase/escudo/aviso, sin lógica paralela. 11 checks de blobs/anclajes, smoke escrito no ejecutado. Gate 087A pendiente, después 31 suites incl. guardian_status_smoke. B 082B confirmado, D 078D–089D autorizado, C reservado. Siguiente A importar dependencias World V2 de #274/#285 con verificación exacta, mantener desactivado hasta adaptación/gate. Ver A-20261211-029.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 087A candidato
 086A gate 48789795467 SUCCESS y play d204a1d0848d52ea08b05a66562616bf5c7d29c7. #275 GODOT-087A HEAD 74e02b7220154195b3a0aef1ddf30b36b8fd63b9, base #272 27c5b727b17015ff076174b28bcbd8c0f6774c4a: integración selectiva de cinco iconos D 055D #234, HUD con IDs confirmados, texto, caché y separación dinámica de racha. Gate 30 suites incl. target_affix_badges_smoke. Sin activar efectos ni otros afijos. B 063B–106B vigente (#271/#273 entregados, 065B bloqueado), D cola vigente, C reservado. Próximo A presentación fases D y más integración de mundo. Ver A-20261211-027. Sin afirmar aceptación visual/FPS.
 
