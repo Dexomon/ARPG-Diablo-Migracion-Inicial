@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 076A candidato
+075A gate 48714749502 SUCCESS y play 624c3238eb92067e900490df8ba18cebeb7a11c7. #232 HEAD 6d6cad95e72be4f6898a1230f5003b45ad1b2cf4, base #228 951f9d6020503ae1689bc5de1fac111dc932e65d. Invocadores regionales (cultistas y 30% determinista magos/fantasmas elegibles), 3 slots, reposición 15s, 3 generaciones/slot, 48 por región/expedición, hasta 2 por tick incluidos batch32, ledger regional y recompensas normales, no recursión. Gate 22 suites incl. region_summon_ledger_smoke. Próximo eventos aleatorios legacy, 8 tipos originales, integrar por separado. B/D cola vigente, C sin nueva tarea. Ver A-20261211-014. Falta playtest de presión, FPS y arte.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 075A candidato
 074A gate 48713676456 SUCCESS y play b70fd3b614f0debaa62e8faa45850b72ce2c4eb4. #228 HEAD 951f9d6020503ae1689bc5de1fac111dc932e65d, base #226 33de965baf032dd4f0337257cb1a52e0801a1832. Ataque básico distancia 64m técnicos, guía 10m, auto 18m, población objetivo campo 1450–1834/interior 420–612, packs 10–30/6–12, radio 68m batch32. Gate 21 suites ampliadas. Legacy JS líneas 636–640/1471/1945–1951 y auditoría C #220 reabiertas; próximos A invocadores limitados, eventos aleatorios, escudos y líderes. B/D siguen cola; C no nueva asignación. Ver A-20261211-013. No afirmar FPS ni población simultánea.
 
