@@ -61,7 +61,7 @@
           ],
           "primitives": 17,
           "file": "paladin_lod0.gltf",
-          "bytes": 266171
+          "bytes": 266172
         },
         {
           "checks": 15081,
@@ -118,7 +118,7 @@
           ],
           "primitives": 14,
           "file": "paladin_lod1.gltf",
-          "bytes": 204380
+          "bytes": 204381
         }
       ]
     },
