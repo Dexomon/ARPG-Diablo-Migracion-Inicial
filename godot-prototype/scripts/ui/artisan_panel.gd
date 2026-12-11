@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Presentation over the existing workshop authority. No private wallet writes.
 const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 const Symbols = preload("res://scripts/ui/item_symbols.gd")
+const Service=preload("res://scripts/ui/service_layout.gd")
 const RECIPES := [["arma","Armas"],["casco","Cascos"],["pecho","Armaduras"],["guantes","Guantes"],["botas","Botas"],["anillo","Anillos"],["amuleto","Amuletos"]]
 const CURRENCIES := {"gold":"Oro","dust":"Polvo","metal":"Metal","essence":"Esencia","shards":"Fragmentos"}
 var authority
@@ -21,29 +22,33 @@ var _confirm: Button
 var _cancel_button: Button
 var _workshop: Button
 var _gems: Button
+var _mode:=0
+var _tabs:Array[Button]=[]
 var _pending: Dictionary = {}
 var _last_quote: Dictionary = {}
 
 func _ready() -> void:
 	layer = 6
 	panel = Style.panel(self)
+	panel.theme=Service.theme()
 	var body := Style.stack(panel,"Artesanos del Refugio","Esc · cerrar","Fabricación y servicios")
 	_title = Style.label(body,"Herrería",Style.ACCENT,22)
 	_balance = Style.pin(body,"",Style.ACCENT,14)
+	_tabs=Service.tabs(body,["Fabricar","Reciclar","Mejorar"],_set_mode)
 	var columns := HBoxContainer.new()
 	body.add_child(columns)
-	var recipes := Style.section(columns,"Catálogo")
+	var recipes := Style.section(columns,"Recetas y piezas")
 	_search=LineEdit.new()
 	_search.placeholder_text="Buscar receta u objeto"
 	recipes.add_child(_search)
 	_search.text_changed.connect(func(_text): refresh())
 	_list = Style.list(recipes,1,220,220)
-	_list.fixed_icon_size=Vector2i(44,44)
+	Service.grid(_list,3,112)
 	_list.item_selected.connect(func(_i): _inspect())
 	var details := Style.section(columns,"Detalle")
 	details.custom_minimum_size.x=240
 	_details = Style.label(details,"Elegí una receta.")
-	_workshop=Style.button(details,"Mejoras, afijos y reciclaje",func(): if open_workshop.is_valid():open_workshop.call())
+	_workshop=Style.button(details,"Afijos y reforja",func(): if open_workshop.is_valid():open_workshop.call())
 	_gems=Style.button(details,"Gemas y engarces",func(): if open_gems.is_valid():open_gems.call())
 	var footer := HBoxContainer.new()
 	var frame := body.get_parent().get_parent()
@@ -68,7 +73,20 @@ func configure(role: String) -> void:
 	_role = role if role in ["herrero","armero","mercader"] else "herrero"
 	if is_instance_valid(panel):
 		_search.set_text("")
+		_mode=0
+		Service.select_tab(_tabs,0)
 		refresh()
+
+func _set_mode(index:int)->void:
+	_mode=index
+	Service.select_tab(_tabs,index)
+	refresh()
+
+func _operation()->String:
+	return ["fabricate","salvage","star"][_mode]
+
+func _action_caption()->String:
+	return ["Fabricar pieza","Reciclar pieza","Mejorar estrella"][_mode]
 
 func toggle() -> void:
 	panel.visible = not panel.visible
@@ -107,7 +125,7 @@ func refresh() -> void:
 	_last_quote.clear()
 	_list.clear()
 	_confirm.disabled=true
-	_confirm.text="Fabricar pieza"
+	_confirm.text=_action_caption()
 	_message.text=""
 	var state: Dictionary = authority.snapshot()
 	if state.is_empty(): return
@@ -126,12 +144,23 @@ func refresh() -> void:
 			_list.set_item_metadata(index,item.duplicate(true))
 		_details.text="Consulta de tu mochila. Compra, venta y recompra todavía no están habilitadas; no se modificarán tus objetos."
 		_message.text="Mercancía y precios pendientes de la autoridad comercial."
-	else:
+	elif _mode==0:
 		for recipe in RECIPES:
 			if not _search.text.strip_edges().to_lower() in (str(recipe[0])+" "+str(recipe[1])).to_lower(): continue
 			var index := _list.add_item(recipe[1],_symbols.icon(recipe[0]))
 			_list.set_item_metadata(index,recipe[0])
-		_details.text="Elegí una categoría. La pieza resultante se genera según el nivel y las reglas de botín; no se garantiza un afijo ni una rareza concreta."
+		_details.text="Elegí una receta. Resultado aleatorio compatible con tu clase y nivel."
+	else:
+		var items:Array=inventory.bag()
+		if _mode==2: items.append_array(inventory.equipment().values())
+		for item in items:
+			var title:String=inventory.label_for(item)
+			if not _search.text.strip_edges().to_lower() in title.to_lower():continue
+			var protected:bool=authority.is_favorite(item.id)
+			var idx:=_list.add_item(("★ " if protected else "")+title,_symbols.item_icon(item,authority.identity(item)))
+			_list.set_item_metadata(idx,item.duplicate(true))
+			_list.set_item_tooltip(idx,inventory.details_for(item))
+		_details.text="Elegí una pieza de la mochila para recuperar materiales." if _mode==1 else "Elegí una pieza para mejorar una estrella."
 	if _list.item_count>0:
 		var next_index:=0
 		for i in _list.item_count:
@@ -148,12 +177,27 @@ func _inspect() -> void:
 	_cancel_button.disabled=true
 	_last_quote.clear()
 	_confirm.disabled=true
-	_confirm.text="Fabricar pieza"
+	_confirm.text=_action_caption()
 	var selected:=_list.get_selected_items()
 	if selected.size()!=1:return
 	var value:Variant=_list.get_item_metadata(selected[0])
 	if _role=="mercader":
 		_details.text=inventory.details_for(value)+"\n\nVenta no disponible todavía."
+		return
+	if _mode!=0:
+		if not value is Dictionary:return
+		var fields:Dictionary={"itemId":value.id}
+		var quote:Dictionary=authority.quote(_operation(),fields)
+		var inspected:Dictionary=authority.inspect(value.id)
+		_last_quote=quote.duplicate(true)
+		var available:bool=not quote.is_empty() and (_mode==1 or _affordable(quote.get("cost",{}),authority.snapshot()))
+		if _mode==1 and authority.is_favorite(value.id):available=false
+		if _mode==1:
+			for wrapper in authority.snapshot().shop.items:
+				if wrapper.original.id==value.id and wrapper.sockets.any(func(g):return g!=null):available=false
+		_details.text=inventory.details_for(value)+"\n\n"+("Recuperás: "+_amounts(quote.get("gain",{})) if _mode==1 else "Estrellas: %d/5\nCoste: %s"%[inspected.get("stars",0),_amounts(quote.get("cost",{}))])
+		_message.text="Listo para revisar." if available else "Operación no disponible: revisá protección, gemas o materiales."
+		_confirm.disabled=not available
 		return
 	if not value is String:return
 	var fields:Dictionary={"slot":value}
@@ -175,22 +219,24 @@ func _fabricate() -> void:
 	if _role=="mercader" or _confirm.disabled:return
 	var selected:=_list.get_selected_items()
 	if selected.size()!=1:return
-	var fields:Dictionary={"slot":str(_list.get_item_metadata(selected[0]))}
-	var quote:Dictionary=authority.quote("fabricate",fields)
-	if quote.is_empty() or quote!=_last_quote or not _affordable(quote.get("cost",{}),authority.snapshot()) or inventory.bag().size()>=inventory.capacity:
+	var value:Variant=_list.get_item_metadata(selected[0])
+	var fields:Dictionary={"slot":str(value)} if _mode==0 else {"itemId":value.id}
+	var op:=_operation()
+	var quote:Dictionary=authority.quote(op,fields)
+	if quote.is_empty() or quote!=_last_quote or (_mode!=1 and not _affordable(quote.get("cost",{}),authority.snapshot())) or (_mode==0 and inventory.bag().size()>=inventory.capacity):
 		_inspect()
 		_message.text="La cotización o la capacidad cambió; revisá antes de fabricar."
 		return
 	if _pending.is_empty():
-		_pending={"fields":fields,"quote":quote}
-		_confirm.text="Confirmar fabricación"
+		_pending={"fields":fields,"quote":quote,"type":op}
+		_confirm.text="Confirmar: "+_action_caption()
 		_cancel_button.disabled=false
-		_message.text="Confirmá: "+_amounts(quote.cost)
+		_message.text="Confirmá: "+_amounts(quote.get("gain",{}) if _mode==1 else quote.get("cost",{}))
 		return
-	if _pending.fields!=fields or _pending.quote!=quote:
+	if _pending.fields!=fields or _pending.quote!=quote or _pending.type!=op:
 		_inspect()
 		return
 	_pending.clear()
-	var result:Dictionary=authority.execute("fabricate",fields)
+	var result:Dictionary=authority.execute(op,fields)
 	refresh()
-	_message.text="No se fabricó ninguna pieza; no se gastaron materiales." if result.is_empty() else "Pieza fabricada. Revisá tu inventario."
+	_message.text="Operación rechazada; no se modificaron tus piezas ni recursos." if result.is_empty() else "Operación realizada. Revisá tu inventario."

@@ -148,6 +148,9 @@ func _choice(option:OptionButton)->int:
 func _button(parent: Control, caption: String, type: String) -> void:
 	Style.button(parent, caption, _request.bind(type))
 
+func show_affixes() -> void:
+	if is_instance_valid(_tabs): _tabs.current_tab=2
+
 func toggle() -> bool:
 	panel.visible = not panel.visible
 	if panel.visible: refresh()
