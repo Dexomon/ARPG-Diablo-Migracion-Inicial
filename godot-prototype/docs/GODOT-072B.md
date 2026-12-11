@@ -1,0 +1,2 @@
+# GODOT-072B
+Base #280 a5319e0e62a80143ac365c3973550e642f53aaa3. Five act references, six candidate slots, approach/return and reserved cells, existing treasure references. 315 V8 reference checks, 150 synthetic selection cases; data references real, not actual generated placement, no engine. node godot-prototype/tests/world_v2/goblin_realm/oracle.mjs. Smoke written not executed. No actual realm or teleports, no rewards, no saves.

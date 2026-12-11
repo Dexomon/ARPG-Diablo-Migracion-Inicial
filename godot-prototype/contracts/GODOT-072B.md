@@ -1,0 +1,2 @@
+# 072B goblin realm candidate
+Five secret-site references, canonical normal goblin roster, confirmed identity/access/discovery/eligibility. Requires canonical layout and 064B route; preserves approach and square reserves, excludes existing pack cells; six candidate cells or omit. 069B buried treasure references only, no prize. No new geometry, spawn, portal, loot, state or travel. A authenticates evidence and validates actual placement before any runtime use. runtimeEnabled=false.
