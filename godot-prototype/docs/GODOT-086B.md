@@ -1,0 +1,2 @@
+# GODOT-086B
+Base #298 24c98aa8cb8e3cfb9723cafa15f16ce08cb020d7. Read-only A #232/#268 and actual ledger/bridge examined; normal 3 slots, 2 per batch, 48 cap, guardian 4 atomically. Candidate coordinates and legal family pool; no allocation of actual IDs. 28800 V8 checks / 7200 synthetic budget/availability combinations, 2367 nonempty/4833 deferred. Repro node godot-prototype/tests/world_v2/summon_placement/oracle.mjs. Engine smoke written not executed; no actual spatial/roster or summon certification. No merges, saves, activation or C.
