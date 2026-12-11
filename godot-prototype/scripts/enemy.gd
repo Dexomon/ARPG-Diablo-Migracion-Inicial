@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 signal defeated(enemy)
+signal regional_hit(enemy)
 signal presentation_event(kind: String, position: Vector3, direction: Vector3)
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
@@ -40,6 +41,28 @@ var attack_plan: Dictionary = {}
 const REGION_SLEEP_DISTANCE := 48.0
 const REGION_WAKE_DISTANCE := 36.0
 var _region_dormant := false
+const REGION_ACQUIRE_DISTANCE:=18.0
+const REGION_RETAIN_DISTANCE:=28.0
+var _regional_engaged:=false
+
+# Regional-only hysteresis: a group does not drop pursuit at the acquire edge.
+# This is transient behavior, not a change to damage, XP or enemy identity.
+func regional_pursuit(distance:float)->bool:
+	if not has_meta("region_spawn_id"):return distance<=13.0
+	if not is_finite(distance) or distance<0.0 or distance>REGION_RETAIN_DISTANCE:
+		_regional_engaged=false
+	elif distance<=REGION_ACQUIRE_DISTANCE:
+		_regional_engaged=true
+	return _regional_engaged
+
+func alert_region(observer:Vector3)->bool:
+	if not has_meta("region_spawn_id") or not health.alive() or boss or not observer.is_finite():return false
+	var offset:=observer-global_position
+	offset.y=0.0
+	if offset.length_squared()>REGION_RETAIN_DISTANCE*REGION_RETAIN_DISTANCE:return false
+	_regional_engaged=true
+	_wake_region_actor()
+	return true
 
 func attack_label() -> String:
 	match attack_spec.get("shape","disk"):
@@ -159,6 +182,7 @@ func update_region_dormancy(observer: Vector3) -> bool:
 	if boss or busy or not is_physics_processing() or distance_squared<=REGION_SLEEP_DISTANCE*REGION_SLEEP_DISTANCE:
 		return false
 	_region_dormant=true
+	_regional_engaged=false
 	state=State.IDLE
 	velocity=Vector3.ZERO
 	visual.play("idle")
@@ -181,10 +205,14 @@ func receive_hit(amount: int) -> bool:
 	var before: int = health.current
 	if not health.damage(roundi(amount*1.3) if skill_mark>0 else amount): return false
 	feedback.damage_number(before - health.current, Color("#f0cd8a"), 3.0 if boss else 2.0)
+	if has_meta("region_spawn_id") and not boss:
+		if is_instance_valid(target):alert_region(target.global_position)
+		regional_hit.emit(self)
 	return true
 
 func _defeat() -> void:
 	_region_dormant=false
+	_regional_engaged=false
 	visual.set_selected(false)
 	state = State.DEAD
 	attack_plan = {}
@@ -202,6 +230,7 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(target) or not target.health.alive():
 		telegraph.hide()
 		attack_plan = {}
+		_regional_engaged=false
 		state = State.IDLE
 		return
 	skill_slow=maxf(0,skill_slow-delta)
@@ -212,6 +241,7 @@ func _physics_process(delta: float) -> void:
 	var distance := offset.length()
 	# Leave ongoing attacks/status timers intact, but skip distant idle actors.
 	if has_meta("region_spawn_id") and distance > 32 and state in [State.IDLE,State.CHASE]:
+		_regional_engaged=false
 		state = State.IDLE
 		velocity = Vector3.ZERO
 		visual.play("idle")
@@ -222,7 +252,7 @@ func _physics_process(delta: float) -> void:
 	var desired := Vector3.ZERO
 	match state:
 		State.IDLE, State.CHASE:
-			if distance > (18.0 if has_meta("region_spawn_id") else 13.0):
+			if not regional_pursuit(distance):
 				state = State.IDLE
 				visual.play("idle")
 			elif distance <= reach and Combat.clear_path(self, target):
