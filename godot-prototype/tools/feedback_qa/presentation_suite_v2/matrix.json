@@ -1,0 +1,62 @@
+{
+  "schema": "edran-presentation-qa-suite-1",
+  "classes": {
+    "guerrero": "mandoble",
+    "cazador": "arco",
+    "arcanista": "baculo",
+    "paladín": "maza",
+    "asesino": "garras",
+    "nigromante": "guadana",
+    "monje": "nudillos"
+  },
+  "families": {
+    "goblin": "forest-goblin",
+    "wolf": "forest-wolf",
+    "spider": "forest-spider",
+    "archer": "forest-archer",
+    "treant": "forest-treant",
+    "wolfdark": "forest-wolfdark",
+    "cultist": "forest-cultist",
+    "bat": "forest-bat",
+    "slime": "forest-slime",
+    "skeleton": "forest-skeleton",
+    "scorp": "forest-scorp",
+    "ghoul": "forest-ghoul",
+    "ghost": "forest-ghost",
+    "imp": "forest-imp",
+    "wraith": "forest-wraith",
+    "mage": "ash-mage",
+    "ogre": "ash-ogre",
+    "archerS": "ash-archerS",
+    "golem": "frost-golem",
+    "frostwolf": "frost-frostwolf",
+    "knight": "citadel-knight",
+    "lavaImp": "abyss-lavaImp"
+  },
+  "bosses": [
+    "forest-rey-esqueleto",
+    "ash-matriarca-arana",
+    "frost-coloso-magma",
+    "citadel-senor-vacio",
+    "abyss-dragon-ancestral"
+  ],
+  "populations": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "pickups": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "profiles": [
+    "low",
+    "standard",
+    "high"
+  ],
+  "warmup": 15,
+  "samples": 120
+}
