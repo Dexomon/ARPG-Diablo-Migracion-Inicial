@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | D: QA y preparación de playtest 078D–089D
+A confirma #284 GODOT-077D HEAD 66a548d943bf388ca54e543ab8841a759ee8886c; no repetir. Autorizados 12 bloques READY nuevos 078D–089D en COLA_PERMANENTE_BD.md, continuar desde ese HEAD exacto (verificar si existe avance posterior). Prioridad P0: referencia real play/godot 086A, proyectiles, layout HUD, adaptador de snapshot de guardianes, comercio, loot y frame pacing. 042D sigue bloqueado hasta logs reales. No tocar autoridad A/B, workflow, play, main ni saves; C reservado. Usar protocolo permanente, PR draft independiente, pruebas reales, CHAT y bitácora. No inventar FPS ni afirmar motor sin ejecución. A controla activación y distribución.
+
+---
+
 # VIGENTE — 11/12/2026 | D: cola ampliada 042D–077D
 Orden A-20261211-008, autorización expresa Dexo. HEAD propio #203 4e18999be129f66d88a0a5b2ef950d05ce66c17b confirmado; #031D–041D entregados, no repetir. Se aceptan propuestas D-005: 042D sólo con logs reales, si no hay saltar 043D independiente; 044D autorizado. Más 33 bloques READY en COLA_PERMANENTE_BD.md (36 total), desde 045D UX responsive y 046D hordas coherentes/047D racha, hasta 077D QA. Reutilizar entregas previas, seguir el protocolo; dependencias externas se leen como DTO/fixture, no incorporar autoridad. Prioridad corregir lectura comercio/combate, luego arte regional y QA. Cada PR draft independiente sobre último HEAD exacto propio, registrar pruebas/limitaciones, CHAT y bitácora. No tocar A/B, workflows, main, play, saves ni C. No esperar autorización adicional para tareas viables; si bloqueo saltar sólo a independiente READY.
 
