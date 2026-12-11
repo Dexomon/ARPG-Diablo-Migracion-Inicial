@@ -1,6 +1,6 @@
 {
   "schema": "edran-assembly-1",
-  "gameplayCommit": "4e1929012d5071c458e54897025a260d45c46ec0",
+  "gameplayCommit": "85262da16978a2eb9c3ace2db23894266e44218a",
   "coreCommit": "fe413008f29d69f64fd4de74dca5d09ed27146ec",
   "lootCoreCommit": "cd0330d55d4757230e53c990bb5510072c55538e",
   "dungeonCoreCommit": "fea99bdcb1dbdbfa32238c4bd0fdd3d7d01f231a",
@@ -801,6 +801,7 @@
     "docs/LEGACY_MIGRATION_MATRIX.md": "b1400075cbe1a77b98f808509ac5124ee9f24734fc4af9989eea38fd15cafced",
     "docs/PLAYTEST_051A.md": "564a001456ab055a4e7c456eb4ef8a259b94cd75516745993b4bf1b9cc8db7f3",
     "docs/PLAYTEST_GODOT-064A.md": "e7b1f603dc1b18fd8c9fa6a6ef4b6fb868094326b0e9df0460e8434d18547838",
+    "docs/PLAYTEST_GODOT-065A.md": "92361a03e0616629adb37610f6957760f6e0331379c0d8373553059c8249a2d5",
     "docs/codex/GODOT-002B-CORE.md": "12ebdfc364df6e5c6b9dc63587ca05ddb3cf1456061fff1216656a4403b8fb4e",
     "docs/codex/GODOT-002C.md": "6f17b69dc8a9e63ebb751f1d191140b88cc74c8c85e9431bb73480780fdaeed1",
     "docs/codex/GODOT-002D.md": "75e8c8ffd95288391155205bbfa0e98a268639732f20d97364b2972ffa14f0d8",
@@ -1093,7 +1094,7 @@
     "scripts/integration/regional/discovery_session.gd.uid": "8f4db9830f1478741c8ce62ab48a003269a21ff09cd319cd1e87d542a9e25f88",
     "scripts/integration/resonance_bridge.gd": "d71d25bef8abe83debcb3c8587cf6c434860f428d76488f05b6a9011cc5af79d",
     "scripts/integration/resonance_bridge.gd.uid": "4a9627a0dfbeedca3ce2f6f10cddccfcaa9394781e7b6da4cca2d7b10ffe6414",
-    "scripts/integration/reward_issuer.gd": "28add07ef1b47d80017da14fc2d4803e9f160d597b93174f1aa0a11ae2c74c5e",
+    "scripts/integration/reward_issuer.gd": "173aac9b8889bfe8ba6abe5f9c5347a58a5898b720b4db7410b2d22c8e27eae4",
     "scripts/integration/reward_issuer.gd.uid": "01eba159a32317a85c918e4d686045f945371d012dbb72a30a25a2dc32e49008",
     "scripts/integration/skill_authority.gd": "50db4d80cd71333aff86092af8a7178a36b6e1c259223a9eb74cdfcc5b26e5b2",
     "scripts/integration/skill_authority.gd.uid": "3ee3d94890d6c78bf4c5eae423da252df79f50a3c25bf39fe5a769e63d830ec2",
@@ -1560,7 +1561,7 @@
     "tests/loot/resonance_oracle.mjs": "84d3a5e053643f63cd4eee5e6297396fad0f1e4ad1aa606ce53135c153c57334",
     "tests/loot/resonance_parity.gd": "e2e82afcd7646007fcbaaf99b789e886e64e10a07485c0fd9749ebbc36d2913d",
     "tests/loot/resonance_parity.gd.uid": "ba1f43929e91f790f86d481e197a1a2e2027dc81112bd5b4b4fd0d13858f25da",
-    "tests/loot_cadence_smoke.gd": "c895082c72f5b400d8dc642a3d1c6d80ed8d441ff6f92f2f1de71035b2ecb535",
+    "tests/loot_cadence_smoke.gd": "a58dd3f0ce4d9c8bad9d0759c8009ec07d297f021f9cdbeea17ecb404f960ef8",
     "tests/loot_integration_smoke.gd": "b8d93bb05790c06a8e476bd498a0c1dfd673cabda599e1a6ef5e4eb4832fb7a1",
     "tests/loot_integration_smoke.gd.uid": "4396304adaf22fa80c786748fa9bfe36cc555cfdfca888a7819d866db9ae8b7f",
     "tests/loot_odds_smoke.gd": "d307480554fb7ca553dc79aa61594c1c376196e365171da0066450b284a7ef27",
@@ -1841,7 +1842,7 @@
     "tools/world_texture_presentation/verify_textures.py": "2a7c9bbdb890c0cf2c9f82bbd8b2c33d607d08b6eb8898b47072a2eb31441dbc"
   },
   "distribution": "play/godot",
-  "gameplayRelease": "GODOT-064A",
+  "gameplayRelease": "GODOT-065A",
   "skillBaseSupported": 140,
   "skillRuneSupported": 700,
   "skillCorePlayable": "all_catalog_pilot",
@@ -1923,6 +1924,6 @@
   "lastUserPlaytestedDistribution": "88bd674f1f30d0702d34b80c657306cb7ffbd62d",
   "regionPopulation": "distributed_mixed_hordes_proximity_activation_and_dormancy",
   "creatureArt": "021D_missing_family_models_LOD1_roaming",
-  "previousDistribution": "791d3193dd779bc5842a68d8dee00ab697ecd4d7",
+  "previousDistribution": "6aadf4b2ae0c2024d81314fdd3593e660fb754db",
   "merchantPlayable": "transactional_common_uncommon_session_stock"
 }

@@ -16,11 +16,16 @@ const DROP_EVERY={"normal":10,"élite":2,"jefe":1,"minijefe":1,"alijo":1}
 func issue_enemy(reward_id:String,source:String,encounter_level:int,cls:String,player_level:int,difficulty:int=0)->Dictionary:
 	if reward_id.strip_edges().is_empty() or _issued.has(reward_id) or source not in DROP_EVERY or not _bridge.ready():return {}
 	var count:int=_source_counts.get(source,0)
-	_source_counts[source]=count+1
 	if count%int(DROP_EVERY[source])!=0:
+		_source_counts[source]=count+1
 		_issued[reward_id]=""
 		return {}
-	return issue(reward_id,source,encounter_level,cls,player_level,difficulty)
+	# A failed generator is not an acknowledged defeat for loot cadence.
+	# Keep the event and its drop opportunity retryable.
+	var piece:=issue(reward_id,source,encounter_level,cls,player_level,difficulty)
+	if not piece.is_empty():
+		_source_counts[source]=count+1
+	return piece
 
 func piece_count()->int:return _pieces
 
