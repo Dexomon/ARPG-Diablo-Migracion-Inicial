@@ -1,0 +1,2 @@
+# GODOT-085B
+Base #296 1e82233d67baf340bf2706f601f4d929467ab332. Three composition variants and legal single-role fallback, per-pack summaries, preserving slots and elite companion. V8 114300 checks / 22860 normal-only reference compositions from actual ecology/faction/region data (15480 single-role, 7380 multi-role). Reconstructed narrow roster, not GDScript or elite-preservation execution. Repro node godot-prototype/tests/world_v2/encounter_role_distribution/oracle.mjs. Smoke written not run. No real spawns or combat.
