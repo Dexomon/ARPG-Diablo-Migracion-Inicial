@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-087A",
+  "release": "GODOT-088A",
   "distributionBase": "d204a1d0848d52ea08b05a66562616bf5c7d29c7",
   "sourceBase": "27c5b727b17015ff076174b28bcbd8c0f6774c4a",
-  "sourceCommit": "74e02b7220154195b3a0aef1ddf30b36b8fd63b9",
+  "sourceCommit": "7802c85263270b69a50d0e1c2ee6bc36dace37e8",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -34,6 +34,7 @@
     "tests/elite_affixes_smoke.gd",
     "tests/presentation_v2/kill_streak_view/smoke.gd",
     "tests/streak_hud_integration_smoke.gd",
-    "tests/target_affix_badges_smoke.gd"
+    "tests/target_affix_badges_smoke.gd",
+    "tests/guardian_status_smoke.gd"
   ]
 }
