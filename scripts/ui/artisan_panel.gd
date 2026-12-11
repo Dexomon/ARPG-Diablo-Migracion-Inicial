@@ -14,6 +14,7 @@ var _role := "herrero"
 var _title: Label
 var _balance: Label
 var _list: ItemList
+var _search: LineEdit
 var _details: Label
 var _message: Label
 var _confirm: Button
@@ -32,6 +33,10 @@ func _ready() -> void:
 	var columns := HBoxContainer.new()
 	body.add_child(columns)
 	var recipes := Style.section(columns,"Catálogo")
+	_search=LineEdit.new()
+	_search.placeholder_text="Buscar receta u objeto"
+	recipes.add_child(_search)
+	_search.text_changed.connect(func(_text): refresh())
 	_list = Style.list(recipes,1,220,220)
 	_list.fixed_icon_size=Vector2i(44,44)
 	_list.item_selected.connect(func(_i): _inspect())
@@ -61,7 +66,9 @@ func _ready() -> void:
 
 func configure(role: String) -> void:
 	_role = role if role in ["herrero","armero","mercader"] else "herrero"
-	if is_instance_valid(panel): refresh()
+	if is_instance_valid(panel):
+		_search.set_text("")
+		refresh()
 
 func toggle() -> void:
 	panel.visible = not panel.visible
@@ -113,6 +120,7 @@ func refresh() -> void:
 	_cancel_button.visible=not merchant
 	if merchant:
 		for item in inventory.bag():
+			if not _search.text.strip_edges().to_lower() in inventory.label_for(item).to_lower(): continue
 			var identity: Dictionary = authority.identity(item)
 			var index := _list.add_item(inventory.label_for(item),_symbols.item_icon(item,identity))
 			_list.set_item_metadata(index,item.duplicate(true))
@@ -120,6 +128,7 @@ func refresh() -> void:
 		_message.text="Mercancía y precios pendientes de la autoridad comercial."
 	else:
 		for recipe in RECIPES:
+			if not _search.text.strip_edges().to_lower() in (str(recipe[0])+" "+str(recipe[1])).to_lower(): continue
 			var index := _list.add_item(recipe[1],_symbols.icon(recipe[0]))
 			_list.set_item_metadata(index,recipe[0])
 		_details.text="Elegí una categoría. La pieza resultante se genera según el nivel y las reglas de botín; no se garantiza un afijo ni una rareza concreta."

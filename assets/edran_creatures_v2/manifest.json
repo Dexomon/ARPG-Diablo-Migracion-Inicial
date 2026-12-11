@@ -1,0 +1,1161 @@
+{
+  "version": "edran-creatures-presentation-2",
+  "base": "b2d7a74223f316cfe9ece4748f2f161ac79849fd",
+  "original": true,
+  "license": "Original de Edran, mismos términos del repositorio",
+  "checks": 241717,
+  "generated": [
+    {
+      "family": "wolf",
+      "modelKey": "edran-v2-wolf",
+      "lods": [
+        {
+          "file": "wolf.gltf",
+          "triangles": 1368,
+          "primitives": 17,
+          "nodes": 8,
+          "bounds": {
+            "min": [
+              -0.33,
+              -0.002000000000000113,
+              -1.17
+            ],
+            "max": [
+              0.33,
+              1.29,
+              1.1
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 54239,
+          "checks": 9935
+        },
+        {
+          "file": "wolf-lod1.gltf",
+          "triangles": 614,
+          "primitives": 16,
+          "nodes": 8,
+          "bounds": {
+            "min": [
+              -0.3253503690480396,
+              -0.002000000000000113,
+              -1.17
+            ],
+            "max": [
+              0.3253503690480396,
+              1.29,
+              1.1
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 35189,
+          "checks": 4959
+        }
+      ]
+    },
+    {
+      "family": "wolfdark",
+      "modelKey": "edran-v2-wolfdark",
+      "lods": [
+        {
+          "file": "wolfdark.gltf",
+          "triangles": 1368,
+          "primitives": 17,
+          "nodes": 8,
+          "bounds": {
+            "min": [
+              -0.37845,
+              -0.0023400000000000087,
+              -1.3688999999999998
+            ],
+            "max": [
+              0.37845,
+              1.5092999999999999,
+              1.2768
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 54327,
+          "checks": 9935
+        },
+        {
+          "file": "wolfdark-lod1.gltf",
+          "triangles": 614,
+          "primitives": 16,
+          "nodes": 8,
+          "bounds": {
+            "min": [
+              -0.37300993178620634,
+              -0.0023400000000000087,
+              -1.3688999999999998
+            ],
+            "max": [
+              0.37300993178620634,
+              1.5092999999999999,
+              1.2768
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 35270,
+          "checks": 4959
+        }
+      ]
+    },
+    {
+      "family": "frostwolf",
+      "modelKey": "edran-v2-frostwolf",
+      "lods": [
+        {
+          "file": "frostwolf.gltf",
+          "triangles": 1368,
+          "primitives": 18,
+          "nodes": 8,
+          "bounds": {
+            "min": [
+              -0.33,
+              -0.002000000000000113,
+              -1.17
+            ],
+            "max": [
+              0.33,
+              1.29,
+              1.1
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 54832,
+          "checks": 9940
+        },
+        {
+          "file": "frostwolf-lod1.gltf",
+          "triangles": 614,
+          "primitives": 17,
+          "nodes": 8,
+          "bounds": {
+            "min": [
+              -0.3253503690480396,
+              -0.002000000000000113,
+              -1.17
+            ],
+            "max": [
+              0.3253503690480396,
+              1.29,
+              1.1
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 35783,
+          "checks": 4964
+        }
+      ]
+    },
+    {
+      "family": "archer",
+      "modelKey": "edran-v2-archer",
+      "lods": [
+        {
+          "file": "archer.gltf",
+          "triangles": 1122,
+          "primitives": 13,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.47320000000000007,
+              -0.005160000000000053,
+              -0.168
+            ],
+            "max": [
+              0.6166681642309491,
+              1.700736,
+              0.23
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 43773,
+          "checks": 8093
+        },
+        {
+          "file": "archer-lod1.gltf",
+          "triangles": 478,
+          "primitives": 13,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.47004803964940794,
+              -0.005160000000000053,
+              -0.1359148550549912
+            ],
+            "max": [
+              0.6209793842411182,
+              1.700736,
+              0.23
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 28087,
+          "checks": 3865
+        }
+      ]
+    },
+    {
+      "family": "archerS",
+      "modelKey": "edran-v2-archerS",
+      "lods": [
+        {
+          "file": "archerS.gltf",
+          "triangles": 1620,
+          "primitives": 14,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.3718,
+              -0.005160000000000053,
+              -0.13
+            ],
+            "max": [
+              0.5290681642309489,
+              1.700736,
+              0.24000000000000002
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 57490,
+          "checks": 11573
+        },
+        {
+          "file": "archerS-lod1.gltf",
+          "triangles": 840,
+          "primitives": 14,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.36932345972453484,
+              -0.005160000000000053,
+              -0.10517220926874318
+            ],
+            "max": [
+              0.5333793842411182,
+              1.700736,
+              0.24000000000000002
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 38755,
+          "checks": 6503
+        }
+      ]
+    },
+    {
+      "family": "cultist",
+      "modelKey": "edran-v2-cultist",
+      "lods": [
+        {
+          "file": "cultist.gltf",
+          "triangles": 1210,
+          "primitives": 15,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.47320000000000007,
+              -0.005160000000000053,
+              -0.3
+            ],
+            "max": [
+              0.5298618956597702,
+              1.7964,
+              0.3
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 47166,
+          "checks": 8689
+        },
+        {
+          "file": "cultist-lod1.gltf",
+          "triangles": 588,
+          "primitives": 15,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.47004803964940794,
+              -0.005160000000000053,
+              -0.24270509831248427
+            ],
+            "max": [
+              0.4943950864665639,
+              1.7964,
+              0.3097233890227039
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 32076,
+          "checks": 4618
+        }
+      ]
+    },
+    {
+      "family": "mage",
+      "modelKey": "edran-v2-mage",
+      "lods": [
+        {
+          "file": "mage.gltf",
+          "triangles": 1210,
+          "primitives": 15,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.47320000000000007,
+              -0.005160000000000053,
+              -0.3
+            ],
+            "max": [
+              0.5298618956597702,
+              1.7964,
+              0.3
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 47158,
+          "checks": 8689
+        },
+        {
+          "file": "mage-lod1.gltf",
+          "triangles": 588,
+          "primitives": 15,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.47004803964940794,
+              -0.005160000000000053,
+              -0.24270509831248427
+            ],
+            "max": [
+              0.4943950864665639,
+              1.7964,
+              0.3097233890227039
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 32068,
+          "checks": 4618
+        }
+      ]
+    },
+    {
+      "family": "treant",
+      "modelKey": "edran-v2-treant",
+      "lods": [
+        {
+          "file": "treant.gltf",
+          "triangles": 1730,
+          "primitives": 13,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.7746999999999999,
+              -0.006750000000000034,
+              -0.258
+            ],
+            "max": [
+              0.7746999999999999,
+              2.4775,
+              0.2672
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 59362,
+          "checks": 12255
+        },
+        {
+          "file": "treant-lod1.gltf",
+          "triangles": 618,
+          "primitives": 13,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.7746999999999999,
+              -0.006750000000000034,
+              -0.246440267133465
+            ],
+            "max": [
+              0.7746999999999999,
+              2.3275,
+              0.258
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 31806,
+          "checks": 4845
+        }
+      ]
+    },
+    {
+      "family": "ogre",
+      "modelKey": "edran-v2-ogre",
+      "lods": [
+        {
+          "file": "ogre.gltf",
+          "triangles": 1302,
+          "primitives": 14,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.7267,
+              -0.006149999999999989,
+              -0.258
+            ],
+            "max": [
+              0.7267,
+              2.02704,
+              0.3
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 48780,
+          "checks": 9268
+        },
+        {
+          "file": "ogre-lod1.gltf",
+          "triangles": 536,
+          "primitives": 14,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.7218594894615906,
+              -0.006149999999999989,
+              -0.2087263845487365
+            ],
+            "max": [
+              0.7218594894615906,
+              2.02704,
+              0.3
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 30172,
+          "checks": 4247
+        }
+      ]
+    },
+    {
+      "family": "ghoul",
+      "modelKey": "edran-v2-ghoul",
+      "lods": [
+        {
+          "file": "ghoul.gltf",
+          "triangles": 1182,
+          "primitives": 14,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.47320000000000007,
+              -0.0045600000000000085,
+              -0.168
+            ],
+            "max": [
+              0.47320000000000007,
+              1.502976,
+              0.29
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 45875,
+          "checks": 8502
+        },
+        {
+          "file": "ghoul-lod1.gltf",
+          "triangles": 542,
+          "primitives": 14,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.47004803964940794,
+              -0.0045600000000000085,
+              -0.1359148550549912
+            ],
+            "max": [
+              0.47004803964940794,
+              1.502976,
+              0.29
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 30291,
+          "checks": 4300
+        }
+      ]
+    },
+    {
+      "family": "knight",
+      "modelKey": "edran-v2-knight",
+      "lods": [
+        {
+          "file": "knight.gltf",
+          "triangles": 1508,
+          "primitives": 17,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.5746,
+              -0.005160000000000053,
+              -0.20400000000000001
+            ],
+            "max": [
+              0.6264000000000001,
+              1.700736,
+              0.2724974533952391
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 55833,
+          "checks": 10706
+        },
+        {
+          "file": "knight-lod1.gltf",
+          "triangles": 688,
+          "primitives": 17,
+          "nodes": 7,
+          "bounds": {
+            "min": [
+              -0.570772619574281,
+              -0.005160000000000053,
+              -0.16503946685248932
+            ],
+            "max": [
+              0.6264000000000001,
+              1.700736,
+              0.2848904210421426
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 35915,
+          "checks": 5334
+        }
+      ]
+    },
+    {
+      "family": "bat",
+      "modelKey": "edran-v2-bat",
+      "lods": [
+        {
+          "file": "bat.gltf",
+          "triangles": 728,
+          "primitives": 12,
+          "nodes": 5,
+          "bounds": {
+            "min": [
+              -1.334783603408717,
+              0.4147549396562407,
+              -0.22
+            ],
+            "max": [
+              1.334783603408717,
+              1.5,
+              0.22
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 31897,
+          "checks": 5415
+        },
+        {
+          "file": "bat-lod1.gltf",
+          "triangles": 372,
+          "primitives": 8,
+          "nodes": 5,
+          "bounds": {
+            "min": [
+              -1.3308221083073204,
+              0.4161009356631747,
+              -0.17798373876248846
+            ],
+            "max": [
+              1.3308221083073204,
+              1.5,
+              0.22
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 20677,
+          "checks": 3025
+        }
+      ]
+    },
+    {
+      "family": "scorp",
+      "modelKey": "edran-v2-scorp",
+      "lods": [
+        {
+          "file": "scorp.gltf",
+          "triangles": 1738,
+          "primitives": 27,
+          "nodes": 14,
+          "bounds": {
+            "min": [
+              -0.8570366022400655,
+              0.05212340743833266,
+              -0.8206478163523097
+            ],
+            "max": [
+              0.8570366022400655,
+              1.3920000000000001,
+              1.1400000000000001
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 74545,
+          "checks": 12881
+        },
+        {
+          "file": "scorp-lod1.gltf",
+          "triangles": 772,
+          "primitives": 27,
+          "nodes": 14,
+          "bounds": {
+            "min": [
+              -0.8552982858513535,
+              0.05090489432844869,
+              -0.8206478163523097
+            ],
+            "max": [
+              0.8552982858513535,
+              1.3880000000000001,
+              1.1400000000000001
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 51043,
+          "checks": 6546
+        }
+      ]
+    },
+    {
+      "family": "ghost",
+      "modelKey": "edran-v2-ghost",
+      "lods": [
+        {
+          "file": "ghost.gltf",
+          "triangles": 748,
+          "primitives": 9,
+          "nodes": 5,
+          "bounds": {
+            "min": [
+              -0.681355912791888,
+              0.08,
+              -0.31
+            ],
+            "max": [
+              0.680792301766027,
+              1.748,
+              0.31
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 29932,
+          "checks": 5376
+        },
+        {
+          "file": "ghost-lod1.gltf",
+          "triangles": 340,
+          "primitives": 9,
+          "nodes": 5,
+          "bounds": {
+            "min": [
+              -0.680792301766027,
+              0.23,
+              -0.2022542485937369
+            ],
+            "max": [
+              0.680792301766027,
+              1.748,
+              0.31
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 19841,
+          "checks": 2668
+        }
+      ]
+    },
+    {
+      "family": "wraith",
+      "modelKey": "edran-v2-wraith",
+      "lods": [
+        {
+          "file": "wraith.gltf",
+          "triangles": 856,
+          "primitives": 12,
+          "nodes": 5,
+          "bounds": {
+            "min": [
+              -0.7501836298708614,
+              0.08,
+              -0.31
+            ],
+            "max": [
+              0.7509826734053906,
+              1.97,
+              0.47
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 34497,
+          "checks": 6135
+        },
+        {
+          "file": "wraith-lod1.gltf",
+          "triangles": 418,
+          "primitives": 12,
+          "nodes": 5,
+          "bounds": {
+            "min": [
+              -0.7509826734053906,
+              0.23,
+              -0.21202532463968146
+            ],
+            "max": [
+              0.7509826734053906,
+              1.97,
+              0.47
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 23705,
+          "checks": 3232
+        }
+      ]
+    },
+    {
+      "family": "imp",
+      "modelKey": "edran-v2-imp",
+      "lods": [
+        {
+          "file": "imp.gltf",
+          "triangles": 1222,
+          "primitives": 22,
+          "nodes": 10,
+          "bounds": {
+            "min": [
+              -0.64,
+              -0.00384000000000001,
+              -0.86
+            ],
+            "max": [
+              0.64,
+              1.4836,
+              0.29
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 54893,
+          "checks": 9110
+        },
+        {
+          "file": "imp-lod1.gltf",
+          "triangles": 682,
+          "primitives": 22,
+          "nodes": 10,
+          "bounds": {
+            "min": [
+              -0.64,
+              -0.00384000000000001,
+              -0.86
+            ],
+            "max": [
+              0.64,
+              1.4836,
+              0.29
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 41904,
+          "checks": 5600
+        }
+      ]
+    },
+    {
+      "family": "lavaImp",
+      "modelKey": "edran-v2-lavaImp",
+      "lods": [
+        {
+          "file": "lavaImp.gltf",
+          "triangles": 1222,
+          "primitives": 22,
+          "nodes": 10,
+          "bounds": {
+            "min": [
+              -0.64,
+              -0.00384000000000001,
+              -0.86
+            ],
+            "max": [
+              0.64,
+              1.4836,
+              0.29
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 54869,
+          "checks": 9110
+        },
+        {
+          "file": "lavaImp-lod1.gltf",
+          "triangles": 682,
+          "primitives": 22,
+          "nodes": 10,
+          "bounds": {
+            "min": [
+              -0.64,
+              -0.00384000000000001,
+              -0.86
+            ],
+            "max": [
+              0.64,
+              1.4836,
+              0.29
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 41880,
+          "checks": 5600
+        }
+      ]
+    },
+    {
+      "family": "slime",
+      "modelKey": "edran-v2-slime",
+      "lods": [
+        {
+          "file": "slime.gltf",
+          "triangles": 640,
+          "primitives": 3,
+          "nodes": 2,
+          "bounds": {
+            "min": [
+              -0.6136892939661782,
+              0.035,
+              -0.5565059246964085
+            ],
+            "max": [
+              0.6136892939661783,
+              1,
+              0.58
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 0,
+          "bytes": 22247,
+          "checks": 4484
+        },
+        {
+          "file": "slime-lod1.gltf",
+          "triangles": 220,
+          "primitives": 3,
+          "nodes": 2,
+          "bounds": {
+            "min": [
+              -0.6044553055527306,
+              0.035,
+              -0.5225619433834031
+            ],
+            "max": [
+              0.6044553055527306,
+              1,
+              0.58
+            ]
+          },
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "defeat"
+          ],
+          "rig": "rigid_hierarchy",
+          "forward": "+Z",
+          "lod": 1,
+          "bytes": 11822,
+          "checks": 1684
+        }
+      ]
+    }
+  ]
+}

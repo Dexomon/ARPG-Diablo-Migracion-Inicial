@@ -5,6 +5,7 @@ const Generator = preload("res://scripts/region_core/region_generator.gd")
 const Validator = preload("res://scripts/region_core/region_validator.gd")
 const World = preload("res://scripts/world_core/world_catalog.gd")
 const Content = preload("res://scripts/encounter_core/encounter_content.gd")
+const Creatures = preload("res://scripts/encounter_core/creature_catalog.gd")
 const Travel = preload("res://scripts/world_core/world_travel.gd")
 const Population = preload("res://scripts/integration/region_population.gd")
 var travel = Travel.new()
@@ -52,10 +53,12 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 		for entry in content: creatures[entry.spawnId] = entry
 		var profiles := {}
 		var members := Population.compose(layout)
+		var pools := {}
+		var cursors := {}
 		for spawn in members:
 			if spawn.id != spawn.baseId:
-				var companion: Dictionary = creatures[spawn.baseId].duplicate(true)
-				companion.spawnId = spawn.id
+				var companion := companion_content(layout,spawn,pools,cursors)
+				if companion.is_empty(): return {}
 				creatures[spawn.id] = companion
 			var profile: Dictionary = battle.encounter(spawn.level,layout.difficultyIndex,spawn.archetype)
 			if profile.is_empty(): return {}
@@ -162,3 +165,27 @@ func finish_site(id: String, status: String) -> bool:
 	if not _sites_found.has(id) or Sites.get_site(id).get("zoneId","") != zone() or _site_results.has(id) or status not in ["success","failure"]: return false
 	_site_results[id] = status
 	return true
+
+## Runtime companions have stable IDs but independent species. Rotate through
+## allowed roster entries instead of cloning the canonical base's species.
+## Field packs may also use local-biome cave/ruin families from the legacy catalog.
+static func companion_content(layout: Dictionary,member: Dictionary,pools: Dictionary,cursors: Dictionary) -> Dictionary:
+	var archetype: String = member.archetype
+	if not pools.has(archetype):
+		var pool := Creatures.list_for_zone(layout.zoneId,archetype)
+		var meta := Catalog.get_region(layout.zoneId)
+		if meta.get("kind","")=="field":
+			var seen := {}
+			for row in pool: seen[row.id]=true
+			for row in Creatures.list_creatures():
+				if row.biome==meta.biome and archetype in row.archetypes and not seen.has(row.id):
+					pool.append(row)
+					seen[row.id]=true
+		if pool.is_empty(): return {}
+		pools[archetype]=pool
+		cursors[archetype]=int(layout.seed)%pool.size()
+	var candidates: Array = pools[archetype]
+	var index: int = cursors[archetype]
+	var row: Dictionary = candidates[index%candidates.size()]
+	cursors[archetype]=index+1
+	return {"spawnId":member.id,"creatureId":row.id,"role":row.role,"modelKey":row.modelKey,"patternId":row.patternId,"tint":row.tint,"archetype":archetype,"level":member.level}

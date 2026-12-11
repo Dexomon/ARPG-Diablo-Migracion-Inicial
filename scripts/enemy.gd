@@ -8,6 +8,9 @@ const Visual = preload("res://scripts/visual.gd")
 const Attacks = preload("res://scripts/integration/encounter_attack.gd")
 const Assets=preload("res://scripts/asset_core/asset_catalog.gd")
 const Creatures = preload("res://scripts/encounter_core/creature_catalog.gd")
+const Silhouette = preload("res://scripts/integration/creature_silhouette.gd")
+const CreaturePresentation = preload("res://scripts/presentation_v2/creatures/creature_presentation.gd")
+static var _presentation_registry: CreaturePresentation
 const Feedback = preload("res://scripts/abilities/feedback.gd")
 var feedback = Feedback.new()
 
@@ -70,6 +73,8 @@ func _ready() -> void:
 	add_child(feedback)
 	var asset := "res://assets/models/rey_esqueleto.gltf" if boss else "res://assets/models/esqueleto.gltf"
 	var tint := Color("#ad6552") if boss else Color("#c6c0a0")
+	var source_front_x := true
+	var model_scale := 1.0
 	display_name = "Guardián de entrenamiento" if boss else "Esqueleto"
 	if not creature_content.is_empty():
 		var creature := Creatures.get_creature(creature_content.creatureId)
@@ -84,9 +89,23 @@ func _ready() -> void:
 		# Art upgrade only. Existing catalog, combat/collision/loot stay canonical.
 		if creature_content.creatureId == "frost-golem" and ResourceLoader.exists("res://assets/edran_world_detail/frost_guardian.glb"):
 			asset = "res://assets/edran_world_detail/frost_guardian.glb"
+	# Preserve existing working models; fill missing regular-family art from D.
+		if asset.is_empty() and not boss:
+			if _presentation_registry==null: _presentation_registry=CreaturePresentation.new()
+			var lod := 1 if "/roam/" in str(get_meta("region_spawn_id","")) else 0
+			var presentation: Dictionary = _presentation_registry.resolve(str(creature_content.creatureId),lod)
+			if not presentation.is_empty():
+				asset=presentation.resourcePath
+				source_front_x=bool(presentation.sourceFrontX)
+				model_scale=float(presentation.scale)
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	reach = attack_spec.range
-	visual.setup(asset,tint,r,h,true)
+	visual.setup(asset,tint,r,h,source_front_x)
+	if is_instance_valid(visual.model): visual.model.scale*=model_scale
+	# Preserve imported models; an original lightweight silhouette replaces
+	# the generic capsule only for missing regular-creature art.
+	if not boss and not creature_content.is_empty() and visual.model==null:
+		if Silhouette.build(visual,str(creature_content.creatureId),tint): visual.fallback.hide()
 	telegraph = MeshInstance3D.new()
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.92, 0.25, 0.10, 0.42)
@@ -162,7 +181,7 @@ func _physics_process(delta: float) -> void:
 	var desired := Vector3.ZERO
 	match state:
 		State.IDLE, State.CHASE:
-			if distance > 13:
+			if distance > (18.0 if has_meta("region_spawn_id") else 13.0):
 				state = State.IDLE
 				visual.play("idle")
 			elif distance <= reach and Combat.clear_path(self, target):

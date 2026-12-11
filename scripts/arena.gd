@@ -94,6 +94,11 @@ var inventory_panel = InventoryPanel.new()
 var session = Session.new()
 var hud = Hud.new()
 var remaining: int = 0
+# Pending roaming actors are logical members of the current expedition.
+const REGION_SPAWN_RADIUS := 42.0
+const REGION_SPAWN_BATCH := 32
+var _region_spawn_pending: Array[Dictionary] = []
+var _region_spawn_timer := 0.0
 var boss_spawned: bool = false
 const DungeonBridge = preload("res://scripts/integration/dungeon_scene_bridge.gd")
 const DungeonView = preload("res://scripts/world/dungeon_view.gd")
@@ -625,6 +630,8 @@ func _waypoint_intent(intent:Dictionary)->void:
 
 func _return_safe() -> bool:
 	if region_journey == null or region_journey.zone() not in ["f0","f1","f2","f3","f4"] or interior_view != null or _transitioning or not player.health.alive() or player.attack_timer>0 or player.skill_timer>0 or player.dodge_timer>0: return false
+	for row in _region_spawn_pending:
+		if player.global_position.distance_squared_to(row.pos)<144.0: return false
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if is_instance_valid(enemy) and enemy.get_parent()==_zone and enemy.health.alive() and player.global_position.distance_to(enemy.global_position)<12.0: return false
 	return true
@@ -719,6 +726,8 @@ func _clear_cursor_selection() -> void:
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
+	_region_spawn_pending.clear()
+	_region_spawn_timer=0.0
 	_clear_cursor_selection()
 	waypoint_node=null
 	waypoint_cell=Vector2i(-1,-1)
@@ -1017,6 +1026,7 @@ func _start_region(destination: String, seed: int = -1, via_waypoint:bool=false)
 	_enter_region(preparation,view,true)
 	if via_waypoint and is_instance_valid(waypoint_node):
 		player.global_position=waypoint_node.global_position+Vector3(0,.1,0)
+		_tick_region_population(0.0,true)
 		_snap_camera()
 	_transitioning = false
 	return true
@@ -1048,8 +1058,14 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 		player.global_position = arrival
 		player.velocity = Vector3.ZERO
 	for spawn in preparation.members:
-		if not region_journey.defeated(spawn.id):
-			_spawn(view.position_for_member(spawn),spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id,preparation.creatures[spawn.id],spawn.get("campaignEliteId",""))
+		if region_journey.defeated(spawn.id): continue
+		var pos: Vector3 = view.position_for_member(spawn)
+		if "/roam/" in spawn.id:
+			_region_spawn_pending.append({"pos":pos,"spawn":spawn,"profile":preparation.profiles[spawn.id],"creature":preparation.creatures[spawn.id]})
+			remaining+=1
+		else:
+			_spawn(pos,spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id,preparation.creatures[spawn.id],spawn.get("campaignEliteId",""))
+	_tick_region_population(0.0,true)
 	view.update_level(inventory.level)
 	discovery = Discovery.new()
 	view.add_child(discovery)
@@ -1135,6 +1151,35 @@ func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 	body.add_child(mesh)
 	body.add_child(collider)
 	_zone.add_child(body)
+
+## Materialize nearby packs in small batches, nearest first. Pending members
+## count toward remaining before they get a node. No respawn or reward on load.
+func _tick_region_population(delta: float, immediate: bool = false) -> void:
+	if region_journey==null or not is_instance_valid(_zone) or not player.health.alive() or _region_spawn_pending.is_empty(): return
+	if not immediate:
+		if get_tree().paused or _transitioning: return
+		_region_spawn_timer-=delta
+		if _region_spawn_timer>0: return
+	_region_spawn_timer=.20
+	var origin: Vector3 = player.global_position
+	var nearby: Array[Dictionary] = []
+	for row in _region_spawn_pending:
+		var distance: float = origin.distance_squared_to(row.pos)
+		if distance<=REGION_SPAWN_RADIUS*REGION_SPAWN_RADIUS:
+			nearby.append({"row":row,"distance":distance})
+	nearby.sort_custom(func(a,b): return a.distance<b.distance if a.distance!=b.distance else a.row.spawn.id<b.row.spawn.id)
+	var consumed := {}
+	for i in range(mini(nearby.size(),REGION_SPAWN_BATCH)):
+		var row: Dictionary = nearby[i].row
+		var member: Dictionary = row.spawn
+		consumed[member.id]=true
+		remaining-=1
+		if not region_journey.defeated(member.id):
+			_spawn(row.pos,false,row.profile,member.id,row.creature)
+	var waiting: Array[Dictionary] = []
+	for row in _region_spawn_pending:
+		if not consumed.has(row.spawn.id): waiting.append(row)
+	_region_spawn_pending=waiting
 
 func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "", creature: Dictionary = {}, campaign_elite_id: String = "") -> void:
 	var enemy := Enemy.new()
@@ -1579,6 +1624,7 @@ func _process(delta: float) -> void:
 		if not calibrated or not _save_allowed or save_character():
 			get_tree().reload_current_scene()
 		return
+	_tick_region_population(delta)
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)

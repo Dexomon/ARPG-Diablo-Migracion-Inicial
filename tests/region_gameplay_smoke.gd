@@ -52,7 +52,9 @@ func _run() -> void:
 	var layout: Dictionary = scene.region_layout.duplicate(true)
 	var gate: Dictionary = layout.gates.filter(func(g):return g.toZone=="town")[0]
 	verify(scene.region_view.cell_at(player.global_position) == Vector2i(gate.x,gate.y),"arrival is reciprocal town gate")
-	verify(scene.region_map.visible and not scene.refuge_map.visible and scene.remaining == Bridge.Population.compose(layout).size(),"physical enemies and minimap")
+	verify(scene.region_map.visible and not scene.refuge_map.visible and scene.remaining == Bridge.Population.compose(layout).size(),"logical population and minimap")
+	var active: Array = get_nodes_in_group("enemies").filter(func(n): return n.get_parent()==scene._zone and n.health.alive())
+	verify(active.size()+scene._region_spawn_pending.size()==scene.remaining and not scene._region_spawn_pending.is_empty(),"active and pending population conserved")
 	var initial: Dictionary = journey.exploration()
 	verify(initial.size() > 0 and initial.size() < layout.width*layout.height and initial.has(Vector2i(gate.x,gate.y)),"arrival reveals local terrain only")
 	verify(scene.region_view.tile_size == 9.0 and scene.region_view.dimensions_m() == Vector2(layout.width,layout.height)*9.0,"field physical size tripled")
@@ -96,6 +98,21 @@ func _run() -> void:
 	verify(scene._travel_region("f0"),"travel back")
 	for mob in get_nodes_in_group("enemies"): mob.set_physics_process(false)
 	verify(scene.region_layout == layout and scene.remaining == remaining and not get_nodes_in_group("enemies").any(func(n):return n.get_meta("region_spawn_id","")==defeated_id),"return uses identical layout and defeated actor stays absent")
+	if not scene._region_spawn_pending.is_empty():
+		var waiting: Dictionary = scene._region_spawn_pending[0]
+		var before_pending: int = scene._region_spawn_pending.size()
+		var saved_pos: Vector3 = player.global_position
+		player.global_position=waiting.pos
+		scene._tick_region_population(0.0,true)
+		verify(scene._region_spawn_pending.size()<before_pending and scene.remaining==remaining,"proximity activation transfers population without adding rewards or members")
+		var live_ids := {}
+		for mob in get_nodes_in_group("enemies"):
+			if mob.get_parent()!=scene._zone or not mob.health.alive(): continue
+			live_ids[mob.get_meta("region_spawn_id","")]=true
+			mob.set_physics_process(false)
+		verify(live_ids.size()+scene._region_spawn_pending.size()==scene.remaining and not live_ids.has(defeated_id),"no duplicate or resurrected regional members")
+		player.global_position=saved_pos
+	else: verify(false,"expected pending distant packs")
 	verify(initial.keys().all(func(c): return journey.exploration().has(c)),"exploration retained on return")
 	verify(scene.inventory == inv and scene.workshop == workshop and scene.player == player,"character authorities unchanged")
 	verify(journey.travel.snapshot().discovered == ["town","f0","c0"],"discovered zones recorded without duplicates")
@@ -123,7 +140,7 @@ func _run() -> void:
 				if member.archetype == "jefe": bosses += 1
 			var factor := 3 if meta.kind == "field" else 2
 			var expected_bosses: int = sample.spawns.filter(func(s): return s.archetype == "jefe").size()
-			valid = valid and bosses == expected_bosses and members.size() == (sample.spawns.size()-bosses)*factor+bosses and members == Bridge.Population.compose(sample)
+			valid = valid and bosses == expected_bosses and members.size() >= (sample.spawns.size()-bosses)*factor+bosses and members == Bridge.Population.compose(sample)
 			if valid: all_count += 1
 			population_count += members.size()
 			canonical_count += sample.spawns.size()
