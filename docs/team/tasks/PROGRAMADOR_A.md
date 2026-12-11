@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 081A retry y 082A candidato
+080A publicada 5c4ac629b3dcafd4645a39cdc94d6b1e1213589f. 081A run 48776059397 failure por tipo hp en nuevo smoke, no publicar. #265 HEAD corregido 9bf0cc9d005440835bbf6c708acf14d56696b3c9; repetir gate completo 23 suites. #266 082A HEAD a5288799f2413ae5474f436dbde7a872deaccdfc, base #265 corregida: líderes élite regionales ~35%, aura misma familia 12m, +20% daño/+25% movimiento, no acumulable, expira fuera de radio/muerte, HUD y anillo. Gate 24 suites sólo tras publicación 081A, añadir tests/enemy_leaders_smoke.gd. B/D mantienen colas vigentes, C reservado. Próximo A fases de jefes, revisar integración/pacing. Ver A-20261211-020. Sin afirmar rendimiento ni aceptación visual.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 081A candidato
 079A gate 48771579675 SUCCESS y play 816aad268b3917575ab452e0981af891f9768c3b; 080A gate 48775742323 SUCCESS y play 5c4ac629b3dcafd4645a39cdc94d6b1e1213589f. #265 GODOT-081A HEAD be68fd5a67c4bcbfdcf5afbc8645ed2bf2a28f2a, base #253 68902c8020db64847368f4f0b13a1bfc71b4c5c7. Escudo regional de 50% HP, selección determinista ~7% roaming, absorción previa a vida, HUD y estado por expedición. Gate 23 suites incl. enemy_shields_smoke. Próximo A líderes con aura y fases; B/D colas vigentes, C reservado. Ver A-20261211-019. No afirmar FPS ni aprobación visual.
 
