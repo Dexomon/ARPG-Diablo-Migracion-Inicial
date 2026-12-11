@@ -1,0 +1,2004 @@
+{
+  "schema": "edran-round2-static-1",
+  "sourceHead": "ece030f5c96072d673c36b834874de93e1fe08ed",
+  "targetHead": "74e02b7220154195b3a0aef1ddf30b36b8fd63b9",
+  "checks": 906,
+  "refs": 189,
+  "resources": 241,
+  "treeTruncated": false,
+  "destinationCounts": {
+    "same": 12,
+    "missing": 263,
+    "different": 0
+  },
+  "sourcePins": [
+    {
+      "block": "043D",
+      "path": "scripts/presentation_v2/landmark_act1/landmark_kit.gd",
+      "sha": "61d785fc3631f6b634abdbc92e661efa1f2fe054",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "043D",
+      "path": "assets/edran_landmark_act1_v2/manifest.json",
+      "sha": "4f33d103a9846b013520ae4322d969f28b6b85e6",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "044D",
+      "path": "scripts/presentation_v2/service_npc_motion/service_motion.gd",
+      "sha": "d19b7267696fd7052b1094ee59338d27937cef2a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "044D",
+      "path": "assets/edran_service_npc_motion_v2/manifest.json",
+      "sha": "18fd3ae5c1be8a61907813621ae6baa48020dfa5",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "045D",
+      "path": "scripts/presentation_v2/merchant_responsive/responsive_gallery.gd",
+      "sha": "487c306d2817ad7568992f31dba18d68b9033816",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "045D",
+      "path": "assets/edran_merchant_responsive_v2/layout.svg",
+      "sha": "4be5b013a8c390b61760188ad1d6d6f18a5608a1",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "046D",
+      "path": "scripts/presentation_v2/horde_identity/horde_identity.gd",
+      "sha": "1b0bfca8703a50265ae8aa8a00be97f20d8aaf2d",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "046D",
+      "path": "assets/edran_horde_identity_v2/manifest.json",
+      "sha": "dbbcb1da9aef8d257d194d4a0eb55608197313f4",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "047D",
+      "path": "scripts/presentation_v2/kill_streak_view/streak_view.gd",
+      "sha": "1d307b7da74d71d3cbefdf272e96283b88e1aa15",
+      "targetSha": "1d307b7da74d71d3cbefdf272e96283b88e1aa15",
+      "status": "same"
+    },
+    {
+      "block": "047D",
+      "path": "assets/edran_kill_streak_view_v2/manifest.json",
+      "sha": "ed3fdc49294f9eaaf0b6a62c1ed0c8079093adb0",
+      "targetSha": "ed3fdc49294f9eaaf0b6a62c1ed0c8079093adb0",
+      "status": "same"
+    },
+    {
+      "block": "047D",
+      "path": "assets/edran_kill_streak_view_v2/tier_10.svg",
+      "sha": "1e9654a99185ad0aecca5f5edc1741fbc0008e24",
+      "targetSha": "1e9654a99185ad0aecca5f5edc1741fbc0008e24",
+      "status": "same"
+    },
+    {
+      "block": "047D",
+      "path": "assets/edran_kill_streak_view_v2/tier_100.svg",
+      "sha": "f0ac69f661ae2516d9c776589eb7d69b2cbd3eea",
+      "targetSha": "f0ac69f661ae2516d9c776589eb7d69b2cbd3eea",
+      "status": "same"
+    },
+    {
+      "block": "047D",
+      "path": "assets/edran_kill_streak_view_v2/tier_150.svg",
+      "sha": "cbd3b2cb502ea36899899c35ec8d928b46bfad83",
+      "targetSha": "cbd3b2cb502ea36899899c35ec8d928b46bfad83",
+      "status": "same"
+    },
+    {
+      "block": "047D",
+      "path": "assets/edran_kill_streak_view_v2/tier_25.svg",
+      "sha": "483098d96740e768e5cc02dbaecca46e19f3967e",
+      "targetSha": "483098d96740e768e5cc02dbaecca46e19f3967e",
+      "status": "same"
+    },
+    {
+      "block": "047D",
+      "path": "assets/edran_kill_streak_view_v2/tier_50.svg",
+      "sha": "405bb3f5f5545b838ccbddad165e9a9fbf1b966e",
+      "targetSha": "405bb3f5f5545b838ccbddad165e9a9fbf1b966e",
+      "status": "same"
+    },
+    {
+      "block": "048D",
+      "path": "scripts/presentation_v2/landmark_act2/kit.gd",
+      "sha": "e578accf5c4bc02baf31ec74cbf2c8b84c8415de",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "048D",
+      "path": "scripts/presentation_v2/landmark_act2/later_act_kit.gd",
+      "sha": "6ca8bc656a8b784b80d4f5b7c33eaccbcf386e79",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "048D",
+      "path": "assets/edran_landmark_act2_v2/manifest.json",
+      "sha": "79539c7bc437923e6e07426fc5ff7d23bad5aaeb",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "049D",
+      "path": "scripts/presentation_v2/landmark_act3/kit.gd",
+      "sha": "3d15a02caa94f7a0ef8c7d3a2cc3821015bf9785",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "049D",
+      "path": "assets/edran_landmark_act3_v2/manifest.json",
+      "sha": "c0c905aa0a6405fb9b6e8845a3e022aeb5f50d31",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "050D",
+      "path": "scripts/presentation_v2/landmark_act4/kit.gd",
+      "sha": "c088b149e57933c12d4145e1128a2000a325c57b",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "050D",
+      "path": "assets/edran_landmark_act4_v2/manifest.json",
+      "sha": "0ffdea0878d21322abae37a3a9bda4e877e6b3a0",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "051D",
+      "path": "scripts/presentation_v2/landmark_act5/kit.gd",
+      "sha": "9525b0b91f392c8b58d902ec2b92bb2a371f7dbc",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "051D",
+      "path": "assets/edran_landmark_act5_v2/manifest.json",
+      "sha": "30730aa377ba0b6ee607ed6f17e139096f829b03",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "052D",
+      "path": "scripts/presentation_v2/environment_dressing/dressing.gd",
+      "sha": "c1187116acce5874d1b17c613d84a93aca2e79de",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "052D",
+      "path": "assets/edran_environment_dressing_v2/manifest.json",
+      "sha": "6239054a5b1db9aea0bc35bfb14c67c1f4bab6a3",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "053D",
+      "path": "scripts/presentation_v2/biome_lighting/lighting.gd",
+      "sha": "ef2bfdc80cff46971bc384c9dad5361c608ee90f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "053D",
+      "path": "assets/edran_biome_lighting_v2/manifest.json",
+      "sha": "cb4473b4615a8e0cc2e534458791e5ea96ec6adf",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "054D",
+      "path": "scripts/presentation_v2/dungeon_art_variants/dungeon_art.gd",
+      "sha": "695ebfc1d87604a0a95bcfc4ed664064ade96dc3",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "054D",
+      "path": "assets/edran_dungeon_art_variants_v2/manifest.json",
+      "sha": "7535136f8e8a3576628dd67b015c88addd0b4c29",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "scripts/presentation_v2/elite_affix_visuals/affix_view.gd",
+      "sha": "9438038c5a58b951a23b44d8ff28ca3043e74f34",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/blindado.svg",
+      "sha": "000cb69f61d91167d605c9682eb313620d75190c",
+      "targetSha": "000cb69f61d91167d605c9682eb313620d75190c",
+      "status": "same"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/boss-ground.svg",
+      "sha": "c825d25ef27492af17fac48bdbbd28f47988fce0",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/boss-minions.svg",
+      "sha": "48b24d58329aa91dcafd61da382fc124e2d8722f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/cong.svg",
+      "sha": "a4bd88bb8d3192311ec7d78a75fa0f079923e093",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/fund.svg",
+      "sha": "08a04cf9db0895f202bddb32752a2393ed79f6d8",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/furioso.svg",
+      "sha": "aa946ec253f2790cfbdc5c7e65b51246c7a0f66d",
+      "targetSha": "aa946ec253f2790cfbdc5c7e65b51246c7a0f66d",
+      "status": "same"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/goblinT.svg",
+      "sha": "dda1697c0c9f9f27aa72da918b84cbf62a30e9d9",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/lider.svg",
+      "sha": "c2c391c337380be9976ee0c913aa209232b1a72f",
+      "targetSha": "c2c391c337380be9976ee0c913aa209232b1a72f",
+      "status": "same"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/manifest.json",
+      "sha": "6894958ae533d8c2b800fa879271a3a984d4890a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/miniboss.svg",
+      "sha": "69df86e5e284c24f303e24f28b75a52ba3e1bda6",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/orbi.svg",
+      "sha": "a1e85d9c11bd39571fb288f76f75e11cf26c4230",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/plag.svg",
+      "sha": "3efac60696610e84654962370d924c33c2204fe1",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/prisn.svg",
+      "sha": "13834d499fef6372a266918cafaccc5845105d76",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/refl.svg",
+      "sha": "ec36b52d89be6bfb90bddb440f0e05291df5db34",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/secret-ring.svg",
+      "sha": "506dbb766df1d730d299072b524b65c44d0d2d98",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/secret-slam.svg",
+      "sha": "6886f4e4c1b39ab5fb1cd2a8950f538413d8f1af",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/secret-summon.svg",
+      "sha": "3e0820e3b87d71b1debdb4336da7aa248b1abdd6",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/summoner.svg",
+      "sha": "6199e3978b89a035c353117c7dec49ed9bfa0e5f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/tele.svg",
+      "sha": "3fd2bf72dadeda9928d432ac12e1ce3a51b30793",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/vamp.svg",
+      "sha": "477c194d6d7c7cb5d9e6dcf60bcef1f7b75dfc71",
+      "targetSha": "477c194d6d7c7cb5d9e6dcf60bcef1f7b75dfc71",
+      "status": "same"
+    },
+    {
+      "block": "055D",
+      "path": "assets/edran_elite_affix_visuals_v2/veloz.svg",
+      "sha": "00fc893616e23a26e8e58b42b4fd9ce10036866b",
+      "targetSha": "00fc893616e23a26e8e58b42b4fd9ce10036866b",
+      "status": "same"
+    },
+    {
+      "block": "056D",
+      "path": "scripts/presentation_v2/boss_phase_view/phase_view.gd",
+      "sha": "5e503c00efd6c44bffe1bfa12abdc7f4f1fc12ba",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "056D",
+      "path": "assets/edran_boss_phase_view_v2/abyss-dragon-ancestral.svg",
+      "sha": "1990652f641981761896572360c04c655c57659e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "056D",
+      "path": "assets/edran_boss_phase_view_v2/ash-matriarca-arana.svg",
+      "sha": "eaea1701090f5ffcabadb59cb31c41ab98d727a7",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "056D",
+      "path": "assets/edran_boss_phase_view_v2/citadel-senor-vacio.svg",
+      "sha": "c3a047370a72890633330cdeae865b49cdb2b6dc",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "056D",
+      "path": "assets/edran_boss_phase_view_v2/forest-rey-esqueleto.svg",
+      "sha": "4c9905c75d9e6c41736f516b2dc34cc94e45366c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "056D",
+      "path": "assets/edran_boss_phase_view_v2/frost-coloso-magma.svg",
+      "sha": "e337c0e27195889d59a567fe709f6adc3531b983",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "056D",
+      "path": "assets/edran_boss_phase_view_v2/manifest.json",
+      "sha": "a8424205e982034d49f8a140d8627a96fc8dc936",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "057D",
+      "path": "scripts/presentation_v2/creature_motion_quality/quality_view.gd",
+      "sha": "4702b333350ff790bc79115201a8e39e9dcf741f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "057D",
+      "path": "assets/edran_creature_motion_quality_v2/manifest.json",
+      "sha": "140bae11c2e98b154a6f331d3ba91f9890ead713",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "058D",
+      "path": "scripts/presentation_v2/character_motion_quality/quality_view.gd",
+      "sha": "310c711e45754a4a3830d29105ee9567eb08774a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "058D",
+      "path": "assets/edran_character_motion_quality_v2/manifest.json",
+      "sha": "eadb4d5ee557c1e4f97d89a6bc5998920522e42e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "scripts/presentation_v2/equipment_art_expansion/equipment_art.gd",
+      "sha": "abbc9feb35db84f161b8d2ea7b1c92dc5c43af3d",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_0.svg",
+      "sha": "e5a37f359ddf97e1625b0018b93861cf570be924",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_1.svg",
+      "sha": "126b260f5274ebd38e3dd9226354fb6e6a7ef2f4",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_10.svg",
+      "sha": "4bdf8bd7bfd299ad11a66fb138961f6b8ee38ed7",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_11.svg",
+      "sha": "a818536c31e0d515e79d5184252285fa6db7b501",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_12.svg",
+      "sha": "79a7216752371fe1179f5f6cd40ca4d0c10379c9",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_13.svg",
+      "sha": "64d4e6f65f71d0b646aa9e5ec03c32ff5e2c2909",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_14.svg",
+      "sha": "3e1576c71ff63b948ebb0576c7a2ee4fc6198087",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_15.svg",
+      "sha": "03d21e27db5ba60514d1bc20d606a2f3b6cccd26",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_16.svg",
+      "sha": "40a9d830323ab18c4f52a2c2026ac6f67188e4a7",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_17.svg",
+      "sha": "e11adf204b80fa48c05a2f804e3ccd9f25dea33b",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_18.svg",
+      "sha": "a8e314fbf6b02b85456852ca88c865dc23accd22",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_19.svg",
+      "sha": "a8ca7d79f8e56fee752fafb3b525b1495519c04c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_2.svg",
+      "sha": "fb48000f3e86ead65d9ccb4131b990474bfa457c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_20.svg",
+      "sha": "dcd0652054866a34fbbe10989017d87fb5454522",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_21.svg",
+      "sha": "ca8bad82d154213fd0c3f1127ef9c88b83d9f5ba",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_22.svg",
+      "sha": "716d5c17b0aa03f7e00510d64d802b2d8bd28cc0",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_23.svg",
+      "sha": "0c4ac5c3a26025c4f71aed2a1b35f702f6b5ef7b",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_24.svg",
+      "sha": "ff101cdd72f12931fa1435c59e021c8f9221f64c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_25.svg",
+      "sha": "844d4b96735ebb9421fb6c57f88600eb113431a7",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_26.svg",
+      "sha": "774dbb16c4cbc6b903817ef60058764dc375d226",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_27.svg",
+      "sha": "e7e8a58fb69ff602085aabbd4f479a4c5eed91cd",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_28.svg",
+      "sha": "4913da69169baa0c02e4bae814adcd11943125d5",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_29.svg",
+      "sha": "0769c144689a11c6e2078ca7a0370b262bd86f45",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_3.svg",
+      "sha": "43bdf79589af673222a9d5da4faceb1fcc397964",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_30.svg",
+      "sha": "042f994c44a68fd9b8ba5d2824885fa1796a90ed",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_31.svg",
+      "sha": "53664219037c44616fc503181cae170d448e0f34",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_32.svg",
+      "sha": "841dc9844b22656329a5175c6c049c93bd616f7e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_33.svg",
+      "sha": "c88f394c5d741d9158e772af983d2c7ca5a9a3a7",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_34.svg",
+      "sha": "29f18fd45c19b4c34b9b27249f3650bd59bbfc0a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_35.svg",
+      "sha": "70096d97b3511eaf7e2c4f18ec3c54e0e56fe549",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_36.svg",
+      "sha": "ae2723ec133c5ebd3036fbe970bda345882d8256",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_37.svg",
+      "sha": "01ff982ebcdfb97d0d9743c03956c98136c5d301",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_38.svg",
+      "sha": "04313a65107fbb79e0f39eef1fc83f0fa3191f02",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_39.svg",
+      "sha": "54a6e1e708949652af6755a85f2419a395ea08eb",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_4.svg",
+      "sha": "f16ac452fce76fd592145c7228d7c4cb64fa4b8a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_40.svg",
+      "sha": "995a4cce0031745147b1251d40a35ef6d1625d80",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_41.svg",
+      "sha": "07d61edb871a3f0524364c5138ba42df404651d8",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_42.svg",
+      "sha": "c0ae07fab413b65ac2ef2cac61c17a91fe30a75c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_43.svg",
+      "sha": "8758f7e1a8896434e0005f0d0a322f920fe6823f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_44.svg",
+      "sha": "58f556abfbcf19ba3cc7746fa7b495c81a89f853",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_45.svg",
+      "sha": "03a8efd2bddd29a0ee39a28af97602e2aae8f07f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_46.svg",
+      "sha": "75941f9ec3bcc4815800996d523bd3897347148f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_47.svg",
+      "sha": "fc1c689f1725319d6302d158d88561cded80adf2",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_48.svg",
+      "sha": "e630707dff330ee83d502c153402ee3828682039",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_5.svg",
+      "sha": "9cb52ac843ccc57d108f105698659b7cf93a8d63",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_6.svg",
+      "sha": "47db1d10076afd46b31ec3adfd88ccb6e3473858",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_7.svg",
+      "sha": "640295becdff5bfa71c693d85764eb922af36d02",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_8.svg",
+      "sha": "a6cdb5bee7aa67770cd561d93be9aac1328c4834",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/crest_9.svg",
+      "sha": "7315cbcf5d7d27205cdcff9fd574e08b913362f9",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "059D",
+      "path": "assets/edran_equipment_art_expansion_v2/manifest.json",
+      "sha": "4f588e00d325bac5f96b00080a823e7b638ac36c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "060D",
+      "path": "scripts/presentation_v2/loot_identity_parity/loot_parity.gd",
+      "sha": "fb23b7b32556eb276ffc049afa2514579d159438",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "060D",
+      "path": "assets/edran_loot_identity_parity_v2/manifest.json",
+      "sha": "b1855093ecd40a9b4422ab76a3eb1f88b213f2e3",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "scripts/presentation_v2/item_icon_readability/readable_icons.gd",
+      "sha": "2ee3150815f153ff18b33763f36a2cbf7e8d2647",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_amuleto_contrast.svg",
+      "sha": "d56f989892f8bb6213137deb51c8f964e317255d",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_amuleto_standard.svg",
+      "sha": "9421e6dd358cdaf2a3d96a08d9e616354b7b170d",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_anillo_contrast.svg",
+      "sha": "80466bbc59b7fde4836912c66d969bbb8081ea15",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_anillo_standard.svg",
+      "sha": "63ee6f182f4f591327f2e57220e8af712a6ea7c5",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_arco_contrast.svg",
+      "sha": "f46d47d57f7f36f1d38115a5bb1001c2e50ce9cb",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_arco_standard.svg",
+      "sha": "299b2fb870e906dfcb06a678b884021e94f2f3f7",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_baculo_contrast.svg",
+      "sha": "933560a61b3f58343bf19172ecbf7d63f1e0eadf",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_baculo_standard.svg",
+      "sha": "4d672f326ed4fdd4a024e9265f4d7944a50cc16e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_botas_contrast.svg",
+      "sha": "432069f9e7284ab26a9a75d508786894a2fd05d2",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_botas_standard.svg",
+      "sha": "2ebc725c16835141dc1434766be4dfc46b1f14a9",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_casco_contrast.svg",
+      "sha": "29aa9b09d8e85486f854f6414141935073c19e93",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_casco_standard.svg",
+      "sha": "76a154aa8a9a021a34ea3f4c1d72e5d421b99a49",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_daga_contrast.svg",
+      "sha": "aa00b2042606f3b13f990c33df602bfb06f51a9d",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_daga_standard.svg",
+      "sha": "64b1649d0cfc5482c4b59147c969af700b16aad6",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_garras_contrast.svg",
+      "sha": "f2333c1a7993848618fa32749fb622488f44c3ab",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_garras_standard.svg",
+      "sha": "5d9e1cc8fecfaa0a88b9c718a16da602b50859f4",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_guadana_contrast.svg",
+      "sha": "ff4ca5b3ed03e15187272262b26d4ed2aac95dcf",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_guadana_standard.svg",
+      "sha": "f74aed0b63940790f0abe64352954fb0854dd2ca",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_guantes_contrast.svg",
+      "sha": "8731efff7ce790a07c2a5444eb143b7bf392f95e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_guantes_standard.svg",
+      "sha": "99b1b6d7daf25fd966fa78e0b22200bbb515f70b",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_hacha_contrast.svg",
+      "sha": "94f1cf89e7393a8b46df86126900f0af81e5e293",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_hacha_standard.svg",
+      "sha": "bc53b486d489430cf9200e0389918fd7dc23cab2",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_mandoble_contrast.svg",
+      "sha": "c924dc4950c846f9069e919f76c6568e26bd430f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_mandoble_standard.svg",
+      "sha": "d910ff7466da27eef928e4f7759219145e710076",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_martillo_contrast.svg",
+      "sha": "7010f295e24844ec26c42b82e4bd44c9d88a8b7b",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_martillo_standard.svg",
+      "sha": "c67e3c16a70e271d2d0359bcc2c0c1a3134712df",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_maza_contrast.svg",
+      "sha": "4da9bd0bd69015bf72cda8159b2023d995fd1715",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_maza_standard.svg",
+      "sha": "e872418b5bdd22299faa1444c0a751ed4e48bbf2",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_nudillos_contrast.svg",
+      "sha": "b01c191fa8ccd46c74489943641177803e57a2fd",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_nudillos_standard.svg",
+      "sha": "15d8b7259f073a287f7daae873f54c31939793c7",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_pecho_contrast.svg",
+      "sha": "861e012d9be03a401b837dba22eba9b11da38011",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_pecho_standard.svg",
+      "sha": "0957d287ce8e2961cc591a06fbcc4706b9995e35",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_varita_contrast.svg",
+      "sha": "bd2826f12485102ec3f3243a02aaf3c9a7e6f176",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/base_varita_standard.svg",
+      "sha": "09623a954edfd5dda80e8e75c4144867f5e24f38",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/manifest.json",
+      "sha": "2a82ea3eaa478b96a7c92d220bbaacdafe052f3e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_armor_contrast.svg",
+      "sha": "0e630a3fff58e489ec7ba2211ff52c6da5b5567e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_armor_standard.svg",
+      "sha": "1fb348111425b4c07da90b5554e90bfd32f70346",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_dust_contrast.svg",
+      "sha": "9ab9eb4787bd918b8c0245efc4ff14217c1118d3",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_dust_standard.svg",
+      "sha": "5951371ddbfc30cea1e718290d149eb6ace9e18f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_essence_contrast.svg",
+      "sha": "afd2903ef9d48b5bf779d3cc6606cda1e0efd17f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_essence_standard.svg",
+      "sha": "7d71a8bd5ff067958ba74a3534ea1ca4d4efcaed",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_gold_contrast.svg",
+      "sha": "7c059a8525829a55800cfd5f420c459bf7a4a49a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_gold_standard.svg",
+      "sha": "b18a05c0aa629b8e142f69546c2325a077df1ba8",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_jewelry_contrast.svg",
+      "sha": "2e7a3ea14a7cd40b11e24e692b8afaed4791452c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_jewelry_standard.svg",
+      "sha": "f14a05716abceb3336028ebc64f934ef543010dd",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_metal_contrast.svg",
+      "sha": "c2ce54510778572dbb16af2c1e4fa49a6cc82337",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_metal_standard.svg",
+      "sha": "d7f0106668d1f072d04897a5c5da9bd368b71ad3",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_potion_contrast.svg",
+      "sha": "428f86ff6301c744c3911ae43eaeb06f441d26ee",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_potion_standard.svg",
+      "sha": "ca38057bf251e0f5e2b3ff12d41efcc13cd2d54f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_shards_contrast.svg",
+      "sha": "5b6b0f4a8b11a1f1d9c687a2268722b9985dc009",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_shards_standard.svg",
+      "sha": "a7e6d7c1cd35caa00fbd311a17173f8c8eb46d36",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_universal_contrast.svg",
+      "sha": "711998917275d3e2c37f86a99d4d689a35c184e5",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_universal_standard.svg",
+      "sha": "718d46d4a7fe01895942ede980c8f9fe3e5ddff1",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_weapon_contrast.svg",
+      "sha": "7fc65e886dad8c92a1afe9d1a9907536c70487d0",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "061D",
+      "path": "assets/edran_item_icon_readability_v2/resource_weapon_standard.svg",
+      "sha": "775336895759a7d89598c5ffe361aa6867529195",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "062D",
+      "path": "scripts/presentation_v2/inventory_detail_kit/detail_card.gd",
+      "sha": "d4ebeea5b59d597e40c313393e2c6383326a2b20",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "062D",
+      "path": "assets/edran_inventory_detail_kit_v2/fixture.json",
+      "sha": "3e4b93b7be70fb5e13f239f2df67329d7bfa5e6e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "063D",
+      "path": "scripts/presentation_v2/artisan_responsive/artisan_gallery.gd",
+      "sha": "4489f9a6186676676100df2588d64a16b460cccb",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "063D",
+      "path": "assets/edran_artisan_responsive_v2/fixture.json",
+      "sha": "1eef81f5a11873b4edcd393a6295dec1b35901d8",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "scripts/presentation_v2/progression_art/board.gd",
+      "sha": "066a002ed9a954a751bd365e83bc5d0e9ed0c13e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/armor.svg",
+      "sha": "a2c76443cfd4c5ac4d54006bd081bbd0494d6de1",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/clave.svg",
+      "sha": "8f08dc496320578bb30ca13d010ac14970bee6c8",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/defensiva.svg",
+      "sha": "e0f2a5ef65505c9d48378f8e42d28d3d034d99e8",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/dominio.svg",
+      "sha": "5e4a715ea25da3408e7d00ac4233b60f9a14182f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/engarce.svg",
+      "sha": "2de99ddc310187b901d374cc93da62997b70ecd4",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/especializacion.svg",
+      "sha": "02388ee03cc491222cd98a162e3f045ddf69f36b",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/jewelry.svg",
+      "sha": "de0dd4a93802f73fad9638db0ebdad3ff0ee9508",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/maestria.svg",
+      "sha": "b58dbad451ba6c614fa01eb1143d4b90384a768a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/manifest.json",
+      "sha": "346af2ce029077406763f2a251ef79477bb154fa",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/menor.svg",
+      "sha": "7cb480c1dd7ab79f8a71fdd786f6c13ef7914c10",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/notable.svg",
+      "sha": "466c1f9ae4535e51ca238792d584571562f45b69",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/ofensiva.svg",
+      "sha": "f992441fbabdb1a2ce94583b23556f96cc7cf95d",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/raiz.svg",
+      "sha": "db82c657759de7a2e80af1b3e6d36dd4ac10347a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/utilidad.svg",
+      "sha": "1b344ad3e49af2cae57cfbfe2bf9a79f84141dac",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "064D",
+      "path": "assets/edran_progression_art_v2/weapon.svg",
+      "sha": "f0ddabe17e1383c9a583cdf6935a2cd304f68217",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "065D",
+      "path": "scripts/presentation_v2/map_presentation/map_view.gd",
+      "sha": "4b116abc733371d1756d9fd7b73b389003218df3",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "065D",
+      "path": "assets/edran_map_presentation_v2/event.svg",
+      "sha": "faaebcba6be8b9c1adad0309aabcafa5955fc89f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "065D",
+      "path": "assets/edran_map_presentation_v2/gate.svg",
+      "sha": "9e4bb240c7ecffd5047b2d1f4f6273a3c4bdd623",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "065D",
+      "path": "assets/edran_map_presentation_v2/player.svg",
+      "sha": "9d419ee8da9d96a0e9907302e0d635dc56130855",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "065D",
+      "path": "assets/edran_map_presentation_v2/poi.svg",
+      "sha": "ded60f255ecc486c5afb7e6bdf38898a016f7a1c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "065D",
+      "path": "assets/edran_map_presentation_v2/region.svg",
+      "sha": "3c5c444c74e0b9c9b87f4dd482355305a367495a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "065D",
+      "path": "assets/edran_map_presentation_v2/waypoint.svg",
+      "sha": "35805e593c5cb3b8c1397d769a7e759632e1f78b",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "066D",
+      "path": "scripts/presentation_v2/quest_event_feedback/quest_feedback.gd",
+      "sha": "67641978a29941fa4b9cb58a8e975282c8fcd338",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "066D",
+      "path": "assets/edran_quest_event_feedback_v2/active.svg",
+      "sha": "3653e5efdad96c7da0d24aff92f1367a6b508892",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "066D",
+      "path": "assets/edran_quest_event_feedback_v2/cancelled.svg",
+      "sha": "ba69a4198b89eb1bf6e8d22231278142e0eafc16",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "066D",
+      "path": "assets/edran_quest_event_feedback_v2/completed.svg",
+      "sha": "7f5f1f7125858674078694ffcb86369958f7aa31",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "066D",
+      "path": "assets/edran_quest_event_feedback_v2/failed.svg",
+      "sha": "21c6de54a3fdd6d62729476ef244f597e5ff7432",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "066D",
+      "path": "assets/edran_quest_event_feedback_v2/manifest.json",
+      "sha": "5a9f57fa8bad1af34d096e8bffea29160ca6bde2",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "066D",
+      "path": "assets/edran_quest_event_feedback_v2/offered.svg",
+      "sha": "f1d1ab94cd6f765235b612f27e4a8d79f8ca3039",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "scripts/presentation_v2/hub_identity/hub_art.gd",
+      "sha": "9923f3a2780452425bd4973e0bda9ad1c03e1173",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/manifest.json",
+      "sha": "ee6bf322b9d8e9ffa09066e631bcfdeec6e00576",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_0_0.svg",
+      "sha": "f44685630745b577c26b2346ae287123a67f4b55",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_0_1.svg",
+      "sha": "e0452a8a73803e855a99b5fbaedb15de051657d0",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_0_2.svg",
+      "sha": "9016543bc83543ec41d718b1577c3f5aff4f14a4",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_0_3.svg",
+      "sha": "694ef9f8713fc5b370e967db7c3554c5a038dda8",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_0_4.svg",
+      "sha": "47ebb2f1f34db747977f6481cdecf81fc22d05a7",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_0_5.svg",
+      "sha": "89b39d79819eae0c7584d50a0de7f4994e3b925f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_1_0.svg",
+      "sha": "7bb0bcb8c1a828d3b9fbe81431771bba0a8acf55",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_1_1.svg",
+      "sha": "33950ee0506249d0bab3d21490c3924942bfa52d",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_1_2.svg",
+      "sha": "4b77e36158cd516958e16cafd0ed4badbc51d781",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_1_3.svg",
+      "sha": "96a8d089926283e425e056d6930182d04a0e0e6d",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_1_4.svg",
+      "sha": "d5f4b9e48816d63c5434ec7c106e1b368b9be80c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_1_5.svg",
+      "sha": "20a21b2b7d771b46839b8ba930c9e2ff3ea76d27",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_2_0.svg",
+      "sha": "d062c486aff537141cac731f97a9a2522b979cc1",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_2_1.svg",
+      "sha": "c7b537639c524070d0697c27392e4223868e9443",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_2_2.svg",
+      "sha": "bacfca272573c55113308415d9d66e9b604c3eae",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_2_3.svg",
+      "sha": "c619176bfa2b6aa6b6c02caf7995ac484e39049b",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_2_4.svg",
+      "sha": "022731ec7223f6c9e732fd11cb286348804ceeb5",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_2_5.svg",
+      "sha": "77741a3e082d0cdc2e8798797eb30d6e04fe740a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_3_0.svg",
+      "sha": "10a3a73016fe8b5db3e241223f115066f1cff7f4",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_3_1.svg",
+      "sha": "1a7be30444354c687dd03f6e77fe419889267055",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_3_2.svg",
+      "sha": "74296539fe579c3e034d2c8439fd257fa1679197",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_3_3.svg",
+      "sha": "cfe48838b3491ccbfa1a683eb2c5f7511e54e113",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_3_4.svg",
+      "sha": "f6d26bd18d6df542f7ef8f7d8f8399576254b152",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_3_5.svg",
+      "sha": "b2d9f113c5d506e5cd65c48f2cf12c4264a3af39",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_4_0.svg",
+      "sha": "efbeb5e3798ee5505543885699bdea60353f9ec0",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_4_1.svg",
+      "sha": "d87b14008061147ebb738335d40d6551a40ac27a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_4_2.svg",
+      "sha": "0c3ab51d6af0bdd23934b8b09894b0cdcc3af311",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_4_3.svg",
+      "sha": "d66457cee8bc71e0e40f39a24479ba8c8eded4f1",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_4_4.svg",
+      "sha": "75aea9b1b359b53b8d5c0baa94d49783c055df81",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "067D",
+      "path": "assets/edran_hub_identity_v2/sign_4_5.svg",
+      "sha": "4c1a35a0c0ddd726b0a61dd25f0aa9c2e5becc9b",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "scripts/presentation_v2/ambient_sound_expansion/director.gd",
+      "sha": "e03330e66c376279cb86ed072a6916c2b5a7760c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/abyss_depths.wav",
+      "sha": "de99cdb35a655b37c3018df01bcd791614b2b5d9",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/abyss_open.wav",
+      "sha": "8f2dda2f8fd59dea78010c2a37e594963cbbc67a",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/abyss_settlement.wav",
+      "sha": "c45f86d81550c191e3b63b43705f086fc253ecc8",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/abyss_sheltered.wav",
+      "sha": "7b50f1da4bcff59f2cf392874a21e145346d54c5",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/ash_depths.wav",
+      "sha": "4fbf45580de04941743908ff0cec5fca3a672ac5",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/ash_open.wav",
+      "sha": "2f50c90920129af52c1061601df1f8d622f23eb4",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/ash_settlement.wav",
+      "sha": "ef71f14baabeff7a85bbb79200ec33942b454a25",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/ash_sheltered.wav",
+      "sha": "2cd53ac9a9f0c749d0a49972a88d8048ccfa8243",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/citadel_depths.wav",
+      "sha": "7fd474f0d0b0f8acaf6df6a323a51d76453eb1c9",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/citadel_open.wav",
+      "sha": "1618f8d14156e38c0450c34386046c143fb4a753",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/citadel_settlement.wav",
+      "sha": "7caaeea77e835c9b004aa53a70f3c88714eea447",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/citadel_sheltered.wav",
+      "sha": "455bd5b77fd0a70d317019ee0cd92aac869c264f",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/forest_depths.wav",
+      "sha": "32f29dc4d81cf42f2b278b247ef556b02320079e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/forest_open.wav",
+      "sha": "4a3849baf47a74257919f30cb6370f093af51490",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/forest_settlement.wav",
+      "sha": "7add601da97d37f4722f53639905165b536dc73e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/forest_sheltered.wav",
+      "sha": "d13ef8035037e9426ae77615222ba5650b535832",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/frost_depths.wav",
+      "sha": "0b8f71e1e193f90b12d5dbfad4492cf9fdf84199",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/frost_open.wav",
+      "sha": "0ac16d7753eb22b388c84f4ce82e8463613518ed",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/frost_settlement.wav",
+      "sha": "739c8758fce6d2da383f486cedf7925bb1bb4685",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/frost_sheltered.wav",
+      "sha": "be1bc08f406299a7f1100e454389de537b55df2c",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "068D",
+      "path": "assets/edran_ambient_sound_expansion_v2/manifest.json",
+      "sha": "fc59f7cd52abe73d7fbb98a6fd8d3b7c32989f21",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "069D",
+      "path": "scripts/presentation_v2/creature_audio_identity/identity_audio.gd",
+      "sha": "2390b513a40b240a7e117fa0aeb1dae110c797af",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "069D",
+      "path": "assets/edran_creature_audio_identity_v2/bank.wav",
+      "sha": "fc21617a87d605eb11b24f4633f4a1b825269cd6",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "069D",
+      "path": "assets/edran_creature_audio_identity_v2/manifest.json",
+      "sha": "26c70b72aca47de914e9240fa1d6d30c9b0ed66d",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "070D",
+      "path": "scripts/presentation_v2/skill_vfx_polish/polish_view.gd",
+      "sha": "4599bcc368ca4cf16f1dfa1d68e48a9964a6e7d3",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "070D",
+      "path": "assets/edran_skill_vfx_polish_v2/manifest.json",
+      "sha": "8e8ede5fd1e4c9378a1d1282e7c80480ed50d3ce",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "071D",
+      "path": "scripts/presentation_v2/impact_readability/impact_view.gd",
+      "sha": "7c25a3f5649e312f31e279f30daabf1ae98b9bc7",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "071D",
+      "path": "assets/edran_impact_readability_v2/manifest.json",
+      "sha": "dab4d809b6785bb406d9ad86be2f8de4babbccad",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "072D",
+      "path": "scripts/presentation_v2/asset_warmup/warmup.gd",
+      "sha": "4a2a8e74cd1600155d2f472824bbb081f8b2eb22",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "072D",
+      "path": "assets/edran_asset_warmup_v2/manifest.json",
+      "sha": "c49438a8595331b4ba5b362bdce2d9f4b8db997e",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "073D",
+      "path": "assets/edran_world_detail_qa_v2/manifest.json",
+      "sha": "7a49f5fcf0c96a7ada41b67487b0c1d0e547c34d",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "074D",
+      "path": "scripts/presentation_v2/ui_accessibility_regression/artisan_safe.gd",
+      "sha": "3101fae707f7d9c5b1c4fb784fe16beb41458e75",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "074D",
+      "path": "scripts/presentation_v2/ui_accessibility_regression/merchant_safe.gd",
+      "sha": "6bd50a457b34398c33711957326fe554bbfaa557",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "074D",
+      "path": "scripts/presentation_v2/ui_accessibility_regression/streak_safe.gd",
+      "sha": "22d6978904caee738043f28f794c29b93ad906d0",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "074D",
+      "path": "assets/edran_ui_accessibility_regression_v2/matrix.json",
+      "sha": "0b02cfa92767f6ced85e6bb5ba57652a0550daab",
+      "targetSha": null,
+      "status": "missing"
+    },
+    {
+      "block": "075D",
+      "path": "assets/edran_model_import_audit_v2/manifest.json",
+      "sha": "0c823b2a600f8ba2dcf330e646b1579716503cf1",
+      "targetSha": null,
+      "status": "missing"
+    }
+  ],
+  "planned": {
+    "reference": 33,
+    "headless": 35
+  },
+  "engineExecuted": false,
+  "importExecuted": false,
+  "gpuExecuted": false,
+  "findings": [
+    {
+      "id": "D077-01",
+      "priority": "P1",
+      "status": "static evidence, correction candidate",
+      "block": "065D",
+      "evidence": "fixed 12px one-line legend at minimum 240px; no width check",
+      "correction": "map_safe.gd measures text; two-line compact legend",
+      "pending": "actual font/raster and clip test"
+    },
+    {
+      "id": "D077-02",
+      "priority": "P0",
+      "status": "static evidence, correction candidate",
+      "block": "070D",
+      "evidence": "polish writes font_size and modulate; base release/acquire do not restore them; non-priority consumption omits polish refresh",
+      "correction": "polish_safe.gd restores non-priority font/color after all consumes and updates",
+      "pending": "actual slot reuse and visual QA"
+    },
+    {
+      "id": "D077-03",
+      "priority": "P0",
+      "status": "integration risk",
+      "block": "071D",
+      "evidence": "local view preallocates 16 child nodes; A uses lazy feedback",
+      "correction": "do not mount one per idle actor; A chooses activation",
+      "pending": "equivalent load measurement"
+    },
+    {
+      "id": "D077-04",
+      "priority": "P0",
+      "status": "integration risk",
+      "block": "060D",
+      "evidence": "A icon assets must be present; full snapshot resolves art before distance filter",
+      "correction": "do not replace existing pickup; test full identity and cache warmup",
+      "pending": "import and stress"
+    },
+    {
+      "id": "D077-05",
+      "priority": "P1",
+      "status": "verified mapping, no defect",
+      "block": "067D",
+      "evidence": "all 30 serviceId values found in 044D manifest; service ID differs from npcId by design",
+      "correction": "none",
+      "pending": "actual presentation"
+    },
+    {
+      "id": "D077-06",
+      "priority": "P0",
+      "status": "blocked",
+      "block": "042D",
+      "evidence": "no push/pull_request runs for exact #203 HEAD; engine absent",
+      "correction": "none until actual logs",
+      "pending": "real #203 evidence"
+    }
+  ]
+}
