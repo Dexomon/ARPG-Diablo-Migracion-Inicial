@@ -1,0 +1,97 @@
+{
+  "reference": "6e870556d8b819f2923547b7d3a30c3817251cd2",
+  "source": "c04b29cf3eb5e22cf5b26d70fdcf4b9a89aaa15a",
+  "status": "candidate art; no service authority",
+  "kits": [
+    {
+      "id": "hub/act-0",
+      "name": "Refugio del Alba",
+      "biome": "forest",
+      "base": "#47694a",
+      "accent": "#c6a875",
+      "sign": "Pórtico del bosque",
+      "size": [
+        1.2,
+        2.6,
+        1.1
+      ],
+      "silhouette": "canopy",
+      "maximumFootprint": [
+        3.6,
+        3.6
+      ]
+    },
+    {
+      "id": "hub/act-1",
+      "name": "Oasis de Sahran",
+      "biome": "ash",
+      "base": "#b48049",
+      "accent": "#e8c581",
+      "sign": "Pórtico de las dunas",
+      "size": [
+        1.5,
+        2.1,
+        1.1
+      ],
+      "silhouette": "arch",
+      "maximumFootprint": [
+        3.6,
+        3.6
+      ]
+    },
+    {
+      "id": "hub/act-2",
+      "name": "Bastión del Paso Blanco",
+      "biome": "frost",
+      "base": "#658292",
+      "accent": "#d8e7ed",
+      "sign": "Pórtico del viento",
+      "size": [
+        1.1,
+        3.2,
+        1.1
+      ],
+      "silhouette": "spire",
+      "maximumFootprint": [
+        3.6,
+        3.6
+      ]
+    },
+    {
+      "id": "hub/act-3",
+      "name": "Barrio de la Última Guardia",
+      "biome": "citadel",
+      "base": "#5c6071",
+      "accent": "#d6b58a",
+      "sign": "Pórtico de la ciudadela",
+      "size": [
+        1.3,
+        2.8,
+        1.2
+      ],
+      "silhouette": "bastion",
+      "maximumFootprint": [
+        3.6,
+        3.6
+      ]
+    },
+    {
+      "id": "hub/act-4",
+      "name": "Umbral de los Cuatro",
+      "biome": "abyss",
+      "base": "#59456f",
+      "accent": "#bca1dc",
+      "sign": "Pórtico de los cuatro",
+      "size": [
+        1.1,
+        3.4,
+        1.1
+      ],
+      "silhouette": "obelisk",
+      "maximumFootprint": [
+        3.6,
+        3.6
+      ]
+    }
+  ]
+}
