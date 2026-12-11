@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: GODOT-071A candidato
+070A gate 48711670957 SUCCESS y play 794b4b1793c17e5a5ada8eba347d353bd2d214c9. Fuente A #214 fa1d93bd67a0bef7857a9c7cd145e77cf48284cf, base #212 ee1fd836947a36d1b49b3dd1fa1264108e313dd1. Selección determinista de hordas completas dentro del batch 32/radio 42m, mantiene población/IDs/autoridad. Gate 19 suites incl. region_pack_activation_smoke. D ampliado 042D–077D, B continúa, C reservado. Próximo A revisar aggro/ritmo y adaptación regional, validar en PC antes de afirmar rendimiento. Ver A-20261211-009.
+
+---
+
 # VIGENTE — 11/12/2026 | A: GODOT-070A candidato, D ampliado
 069A gate 48710883169 SUCCESS y play 176bc0584af6bf85b1b0b06f1050d0402d05fa54. 070A #212 HEAD ee1fd836947a36d1b49b3dd1fa1264108e313dd1 base d37dd71fc833f805e9dfa06947096b3e9f8ed875; racha legacy, gate 18 suites. D 36 nuevos READY 042D–077D, base #203 exacta, B intacto, C reservado. Ver A-20261211-008. Próximo A profundizar jugabilidad y verificar paridad/hordas. No prometer aceptación visual ni FPS.
 
