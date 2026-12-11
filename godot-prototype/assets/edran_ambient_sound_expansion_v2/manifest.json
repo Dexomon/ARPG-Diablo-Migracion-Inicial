@@ -1,0 +1,208 @@
+{
+  "schema": "edran-ambient-expansion-1",
+  "sampleRate": 11025,
+  "channels": 1,
+  "seconds": 4,
+  "rows": [
+    {
+      "id": "forest_open",
+      "act": 0,
+      "environment": "open",
+      "sha": "4a3849baf47a74257919f30cb6370f093af51490",
+      "bytes": 88244,
+      "peak": 4988,
+      "seam": 176,
+      "maxStep": 176
+    },
+    {
+      "id": "forest_sheltered",
+      "act": 0,
+      "environment": "sheltered",
+      "sha": "d13ef8035037e9426ae77615222ba5650b535832",
+      "bytes": 88244,
+      "peak": 2985,
+      "seam": 10,
+      "maxStep": 143
+    },
+    {
+      "id": "forest_settlement",
+      "act": 0,
+      "environment": "settlement",
+      "sha": "7add601da97d37f4722f53639905165b536dc73e",
+      "bytes": 88244,
+      "peak": 4682,
+      "seam": 32,
+      "maxStep": 199
+    },
+    {
+      "id": "forest_depths",
+      "act": 0,
+      "environment": "depths",
+      "sha": "32f29dc4d81cf42f2b278b247ef556b02320079e",
+      "bytes": 88244,
+      "peak": 3892,
+      "seam": 134,
+      "maxStep": 193
+    },
+    {
+      "id": "ash_open",
+      "act": 1,
+      "environment": "open",
+      "sha": "2f50c90920129af52c1061601df1f8d622f23eb4",
+      "bytes": 88244,
+      "peak": 4775,
+      "seam": 45,
+      "maxStep": 202
+    },
+    {
+      "id": "ash_sheltered",
+      "act": 1,
+      "environment": "sheltered",
+      "sha": "2cd53ac9a9f0c749d0a49972a88d8048ccfa8243",
+      "bytes": 88244,
+      "peak": 2910,
+      "seam": 111,
+      "maxStep": 117
+    },
+    {
+      "id": "ash_settlement",
+      "act": 1,
+      "environment": "settlement",
+      "sha": "ef71f14baabeff7a85bbb79200ec33942b454a25",
+      "bytes": 88244,
+      "peak": 4520,
+      "seam": 130,
+      "maxStep": 218
+    },
+    {
+      "id": "ash_depths",
+      "act": 1,
+      "environment": "depths",
+      "sha": "4fbf45580de04941743908ff0cec5fca3a672ac5",
+      "bytes": 88244,
+      "peak": 3861,
+      "seam": 25,
+      "maxStep": 193
+    },
+    {
+      "id": "frost_open",
+      "act": 2,
+      "environment": "open",
+      "sha": "0ac16d7753eb22b388c84f4ce82e8463613518ed",
+      "bytes": 88244,
+      "peak": 4152,
+      "seam": 141,
+      "maxStep": 223
+    },
+    {
+      "id": "frost_sheltered",
+      "act": 2,
+      "environment": "sheltered",
+      "sha": "be1bc08f406299a7f1100e454389de537b55df2c",
+      "bytes": 88244,
+      "peak": 3970,
+      "seam": 58,
+      "maxStep": 168
+    },
+    {
+      "id": "frost_settlement",
+      "act": 2,
+      "environment": "settlement",
+      "sha": "739c8758fce6d2da383f486cedf7925bb1bb4685",
+      "bytes": 88244,
+      "peak": 4195,
+      "seam": 117,
+      "maxStep": 203
+    },
+    {
+      "id": "frost_depths",
+      "act": 2,
+      "environment": "depths",
+      "sha": "0b8f71e1e193f90b12d5dbfad4492cf9fdf84199",
+      "bytes": 88244,
+      "peak": 3630,
+      "seam": 153,
+      "maxStep": 168
+    },
+    {
+      "id": "citadel_open",
+      "act": 3,
+      "environment": "open",
+      "sha": "1618f8d14156e38c0450c34386046c143fb4a753",
+      "bytes": 88244,
+      "peak": 5102,
+      "seam": 151,
+      "maxStep": 228
+    },
+    {
+      "id": "citadel_sheltered",
+      "act": 3,
+      "environment": "sheltered",
+      "sha": "455bd5b77fd0a70d317019ee0cd92aac869c264f",
+      "bytes": 88244,
+      "peak": 3303,
+      "seam": 37,
+      "maxStep": 166
+    },
+    {
+      "id": "citadel_settlement",
+      "act": 3,
+      "environment": "settlement",
+      "sha": "7caaeea77e835c9b004aa53a70f3c88714eea447",
+      "bytes": 88244,
+      "peak": 5334,
+      "seam": 26,
+      "maxStep": 262
+    },
+    {
+      "id": "citadel_depths",
+      "act": 3,
+      "environment": "depths",
+      "sha": "7fd474f0d0b0f8acaf6df6a323a51d76453eb1c9",
+      "bytes": 88244,
+      "peak": 3373,
+      "seam": 198,
+      "maxStep": 198
+    },
+    {
+      "id": "abyss_open",
+      "act": 4,
+      "environment": "open",
+      "sha": "8f2dda2f8fd59dea78010c2a37e594963cbbc67a",
+      "bytes": 88244,
+      "peak": 4565,
+      "seam": 42,
+      "maxStep": 259
+    },
+    {
+      "id": "abyss_sheltered",
+      "act": 4,
+      "environment": "sheltered",
+      "sha": "7b50f1da4bcff59f2cf392874a21e145346d54c5",
+      "bytes": 88244,
+      "peak": 3301,
+      "seam": 82,
+      "maxStep": 150
+    },
+    {
+      "id": "abyss_settlement",
+      "act": 4,
+      "environment": "settlement",
+      "sha": "c45f86d81550c191e3b63b43705f086fc253ecc8",
+      "bytes": 88244,
+      "peak": 3941,
+      "seam": 152,
+      "maxStep": 241
+    },
+    {
+      "id": "abyss_depths",
+      "act": 4,
+      "environment": "depths",
+      "sha": "de99cdb35a655b37c3018df01bcd791614b2b5d9",
+      "bytes": 88244,
+      "peak": 4201,
+      "seam": 61,
+      "maxStep": 236
+    }
+  ]
+}
