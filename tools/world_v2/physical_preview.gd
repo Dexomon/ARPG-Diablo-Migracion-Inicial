@@ -3,6 +3,7 @@ extends Node3D
 const View=preload("res://scripts/world/region_v2_view.gd")
 const Fixture=preload("res://scripts/world_v2/integration_fixtures/world_fixture.gd")
 const World=preload("res://scripts/world_v2/world_catalog.gd")
+const Hubs=preload("res://scripts/world_v2/layout/hub_links/hub_layout.gd")
 var _view:View
 var _actor:CharacterBody3D
 var _camera:Camera3D
@@ -66,7 +67,8 @@ func _ready()->void:
 	stack.add_child(title)
 	_choice=OptionButton.new()
 	_regions=World.list_regions()
-	for row in _regions:_choice.add_item("%d · %s"%[int(row.actIndex)+1,row.name])
+	_regions.append_array(World.list_hubs())
+	for row in _regions:_choice.add_item("%d · %s%s"%[int(row.actIndex)+1,"Refugio · " if row.id.begins_with("hub/") else "",row.name])
 	stack.add_child(_choice)
 	_seed=SpinBox.new()
 	_seed.min_value=0
@@ -95,7 +97,7 @@ func _ready()->void:
 func _load_region()->void:
 	if _choice.selected<0 or _choice.selected>=_regions.size():return
 	var row:Dictionary=_regions[_choice.selected]
-	var raw:=Fixture.layout(row.id,int(_seed.value),int(row.actIndex)*14+1,0)
+	var raw:=Hubs.generate_hub(row.id,int(_seed.value)) if row.id.begins_with("hub/") else Fixture.layout(row.id,int(_seed.value),int(row.actIndex)*14+1,0)
 	var next:=View.new()
 	if not next.configure_v2(raw):
 		next.free()

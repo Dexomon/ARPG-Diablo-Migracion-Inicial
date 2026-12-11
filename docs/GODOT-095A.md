@@ -1,0 +1,2 @@
+# GODOT-095A — World V2 session minimap
+Base #318 6e870556d8b819f2923547b7d3a30c3817251cd2. Actual physical layout, cached texture, bounded four-step flood discovery (walls block propagation), player marker and only discovered gates/sites/waypoint, access color derived from pilot Journey. TAB toggles overview. Fog per region preserved on gate travel, manual region selection resets expedition. No campaign/save mutation or waypoint unlock. Runtime pilot adapter pending D art refinement; smoke written, engine pending.
