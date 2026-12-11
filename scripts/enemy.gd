@@ -34,6 +34,49 @@ var skill_slow := 0.0
 var skill_stun:=0.0
 var skill_mark:=0.0
 # Shield is a separate finite pool; the canonical health/defeat signal stays unchanged.
+const AURA_RADIUS:=12.0
+const AURA_DAMAGE:=1.2
+const AURA_SPEED:=1.25
+var regional_leader:=false
+var _aura_source:WeakRef
+var _leader_ring:MeshInstance3D
+static var _leader_mesh:TorusMesh
+static var _leader_material:StandardMaterial3D
+
+static func leader_eligible(id:String,profile:Dictionary)->bool:
+	return not id.is_empty() and not id.begins_with("summon/") and profile.get("archetype","")=="élite" and posmod(("leader/"+id).hash(),100)<35
+
+func set_aura_source(source:Node3D)->void:
+	_aura_source=weakref(source) if is_instance_valid(source) else null
+
+func aura_active()->bool:
+	if _aura_source==null or not health.alive() or boss or regional_leader:return false
+	var source=_aura_source.get_ref()
+	return is_instance_valid(source) and source!=self and source.regional_leader and source.health.alive() and source.get_parent()==get_parent() and source.global_position.distance_squared_to(global_position)<=AURA_RADIUS*AURA_RADIUS
+
+func effective_damage()->int:
+	return roundi(damage_amount*AURA_DAMAGE) if aura_active() else damage_amount
+
+func effective_move_speed()->float:
+	return move_speed*AURA_SPEED if aura_active() else move_speed
+
+func _setup_leader()->void:
+	if not regional_leader:return
+	if _leader_mesh==null:
+		_leader_mesh=TorusMesh.new()
+		_leader_mesh.inner_radius=.85
+		_leader_mesh.outer_radius=.96
+		_leader_material=StandardMaterial3D.new()
+		_leader_material.albedo_color=Color("#e7b75d")
+		_leader_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	_leader_ring=MeshInstance3D.new()
+	_leader_ring.mesh=_leader_mesh
+	_leader_ring.material_override=_leader_material
+	_leader_ring.position.y=.09
+	_leader_ring.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_leader_ring)
+	display_name+=" · Líder"
+
 var shield_enabled:=false
 var initial_shield:=-1
 var shield_remaining:=0
@@ -104,7 +147,7 @@ func attack_label() -> String:
 	return "Golpe cercano"
 
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity}
+	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active()}
 
 
 func _ready() -> void:
@@ -163,6 +206,7 @@ func _ready() -> void:
 	if creature_content.get("wanderingBoss",false):display_name+=" · Jefe errante"
 	elif spawn_id.begins_with("summon/"):display_name+=" · Esbirro"
 	elif has_meta("region_spawn_id") and not boss and preload("res://scripts/integration/region_summon_ledger.gd").eligible(spawn_id,str(creature_content.get("creatureId",""))):display_name+=" · Invocador"
+	_setup_leader()
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	reach = attack_spec.range
 	visual.setup(asset,tint,r,h,source_front_x)
@@ -192,7 +236,7 @@ func _resolve_attack() -> bool:
 	telegraph.hide()
 	var hit := false
 	if is_instance_valid(target) and target.health.alive() and Attacks.contains(attack_plan,target.global_position) and Combat.clear_path(self,target):
-		hit = target.receive_hit(damage_amount)
+		hit = target.receive_hit(effective_damage())
 	attack_plan = {}
 	state = State.RECOVERY
 	timer = attack_spec.recovery
@@ -257,6 +301,8 @@ func receive_hit(amount: int) -> bool:
 	return true
 
 func _defeat() -> void:
+	if is_instance_valid(_leader_ring):_leader_ring.hide()
+	_aura_source=null
 	if is_instance_valid(_shield_ring):_shield_ring.hide()
 	_region_dormant=false
 	_regional_engaged=false
@@ -311,7 +357,7 @@ func _physics_process(delta: float) -> void:
 					pursuit = path_provider.call(global_position,target.global_position)-global_position
 					pursuit.y = 0
 				if pursuit.length_squared() > .0001: heading = pursuit.normalized()
-				desired = pursuit.normalized() * move_speed * (.4 if skill_slow>0 else 1.0)
+				desired = pursuit.normalized() * effective_move_speed() * (.4 if skill_slow>0 else 1.0)
 				visual.play("walk")
 		State.WINDUP:
 			timer -= delta
