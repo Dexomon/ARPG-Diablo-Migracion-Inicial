@@ -22,6 +22,9 @@ var _sites_found: Dictionary = {}
 var _site_results: Dictionary = {}
 var _random_event_started:Dictionary={}
 var _random_event_finished:Dictionary={}
+var _treasures:Dictionary={}
+var _treasure_pieces:Dictionary={}
+var _treasure_claimed:Dictionary={}
 const Sites = preload("res://scripts/open_world_content/catalog.gd")
 
 func configure(id: String, world_seed: int, difficulty_index: int) -> bool:
@@ -261,3 +264,30 @@ func complete_random_event(spawn_id:String)->String:
 		if row.get("eventId","")==event_id and not defeated(row.id):return ""
 	_random_event_finished[event_id]=true
 	return event_id
+
+# Treasure identity and pending piece survive regional travel within an expedition.
+func register_treasure(id:String,spec:Dictionary)->bool:
+	if id.is_empty() or spec.get("zone","")!=zone() or spec.get("kind","") not in ["guarded_chest","buried"]:return false
+	if _treasures.has(id):return _treasures[id]==spec
+	_treasures[id]=spec.duplicate(true)
+	return true
+
+func treasure_available(id:String)->bool:
+	if not _treasures.has(id) or _treasures[id].zone!=zone() or _treasure_claimed.has(id):return false
+	return _treasures[id].kind=="buried" or _random_event_finished.has(_treasures[id].eventId)
+
+func treasure_claimed(id:String)->bool:return _treasure_claimed.has(id)
+
+func treasure_payload(id:String,provider:Callable)->Dictionary:
+	if not treasure_available(id) or not provider.is_valid():return {}
+	if not _treasure_pieces.has(id):
+		var piece:Dictionary=provider.call()
+		if piece.is_empty():return {}
+		_treasure_pieces[id]=piece.duplicate(true)
+	return _treasure_pieces[id].duplicate(true)
+
+func claim_treasure(id:String)->bool:
+	if not treasure_available(id) or not _treasure_pieces.has(id):return false
+	_treasure_claimed[id]=true
+	_treasure_pieces.erase(id)
+	return true
