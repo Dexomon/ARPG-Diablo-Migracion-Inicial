@@ -1,0 +1,2 @@
+# GODOT-063A — corrección de compilación de servicios
+Run 48695598373: Godot 4.7.2 importación y portada ejecutadas; dormancia 14/14, región 50/50 con errores de compilación en service_layout.gd por nombre Skin nativo; gate rechazó correctamente pese a assertions verdes. Renombrar alias a ServiceSkin y mantener referencias tipadas. No cambiar autoridad, estilos ni condiciones de aprobación. Reintentar gate con fuente exacta; play 051A intacta hasta éxito.
