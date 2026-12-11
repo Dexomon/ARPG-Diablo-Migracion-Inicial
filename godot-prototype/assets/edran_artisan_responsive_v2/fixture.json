@@ -1,0 +1,339 @@
+{
+  "confirmed": true,
+  "fixture": true,
+  "revision": 1,
+  "recipes": [
+    {
+      "id": "forge/arma",
+      "artisan": "Herrería",
+      "slot": "arma",
+      "name": "Fabricar arma",
+      "learned": true,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 100
+        },
+        {
+          "id": "metal",
+          "name": "Metal",
+          "owned": 15,
+          "required": 5
+        }
+      ],
+      "outcome": "random",
+      "description": "Pieza de categoría elegida; resultado aleatorio.",
+      "requirements": "Espacio en mochila",
+      "eligible": true,
+      "action": "fabricate",
+      "fields": {
+        "slot": "arma"
+      }
+    },
+    {
+      "id": "forge/casco",
+      "artisan": "Herrería",
+      "slot": "casco",
+      "name": "Fabricar casco",
+      "learned": false,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 150
+        },
+        {
+          "id": "metal",
+          "name": "Metal",
+          "owned": 2,
+          "required": 5
+        }
+      ],
+      "outcome": "random",
+      "description": "Pieza de categoría elegida; resultado aleatorio.",
+      "requirements": "Espacio en mochila",
+      "eligible": true,
+      "action": "fabricate",
+      "fields": {
+        "slot": "casco"
+      }
+    },
+    {
+      "id": "forge/pecho",
+      "artisan": "Herrería",
+      "slot": "pecho",
+      "name": "Fabricar pecho",
+      "learned": null,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 200
+        },
+        {
+          "id": "metal",
+          "name": "Metal",
+          "owned": 15,
+          "required": 5
+        }
+      ],
+      "outcome": "random",
+      "description": "Pieza de categoría elegida; resultado aleatorio.",
+      "requirements": "Espacio en mochila",
+      "eligible": true,
+      "action": "fabricate",
+      "fields": {
+        "slot": "pecho"
+      }
+    },
+    {
+      "id": "forge/guantes",
+      "artisan": "Herrería",
+      "slot": "guantes",
+      "name": "Fabricar guantes",
+      "learned": true,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 250
+        },
+        {
+          "id": "metal",
+          "name": "Metal",
+          "owned": 2,
+          "required": 5
+        }
+      ],
+      "outcome": "random",
+      "description": "Pieza de categoría elegida; resultado aleatorio.",
+      "requirements": "Espacio en mochila",
+      "eligible": true,
+      "action": "fabricate",
+      "fields": {
+        "slot": "guantes"
+      }
+    },
+    {
+      "id": "forge/botas",
+      "artisan": "Herrería",
+      "slot": "botas",
+      "name": "Fabricar botas",
+      "learned": false,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 300
+        },
+        {
+          "id": "metal",
+          "name": "Metal",
+          "owned": 15,
+          "required": 5
+        }
+      ],
+      "outcome": "random",
+      "description": "Pieza de categoría elegida; resultado aleatorio.",
+      "requirements": "Espacio en mochila",
+      "eligible": true,
+      "action": "fabricate",
+      "fields": {
+        "slot": "botas"
+      }
+    },
+    {
+      "id": "forge/anillo",
+      "artisan": "Herrería",
+      "slot": "anillo",
+      "name": "Fabricar anillo",
+      "learned": null,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 350
+        },
+        {
+          "id": "metal",
+          "name": "Metal",
+          "owned": 2,
+          "required": 5
+        }
+      ],
+      "outcome": "random",
+      "description": "Pieza de categoría elegida; resultado aleatorio.",
+      "requirements": "Espacio en mochila",
+      "eligible": false,
+      "action": "fabricate",
+      "fields": {
+        "slot": "anillo"
+      }
+    },
+    {
+      "id": "forge/amuleto",
+      "artisan": "Herrería",
+      "slot": "amuleto",
+      "name": "Fabricar amuleto",
+      "learned": true,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 400
+        },
+        {
+          "id": "metal",
+          "name": "Metal",
+          "owned": 15,
+          "required": 5
+        }
+      ],
+      "outcome": "random",
+      "description": "Pieza de categoría elegida; resultado aleatorio.",
+      "requirements": "Espacio en mochila",
+      "eligible": true,
+      "action": "fabricate",
+      "fields": {
+        "slot": "amuleto"
+      }
+    },
+    {
+      "id": "jewel/insert",
+      "artisan": "Joyería",
+      "slot": "pecho",
+      "name": "Engarzar Rubí",
+      "learned": true,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 100
+        },
+        {
+          "id": "dust",
+          "name": "Polvo",
+          "owned": 10,
+          "required": 5
+        }
+      ],
+      "outcome": "fixed",
+      "description": "Resultado ilustrativo confirmado por fixture",
+      "requirements": "Objetivo compatible",
+      "eligible": true,
+      "action": "insert",
+      "fields": {},
+      "target": {
+        "label": "Coraza de muestra",
+        "equipped": true,
+        "index": 0
+      }
+    },
+    {
+      "id": "jewel/combine",
+      "artisan": "Joyería",
+      "slot": "pecho",
+      "name": "Combinar gemas",
+      "learned": true,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 100
+        },
+        {
+          "id": "dust",
+          "name": "Polvo",
+          "owned": 10,
+          "required": 5
+        }
+      ],
+      "outcome": "fixed",
+      "description": "Resultado ilustrativo confirmado por fixture",
+      "requirements": "Objetivo compatible",
+      "eligible": true,
+      "action": "combine",
+      "fields": {},
+      "target": {
+        "label": "Coraza de muestra",
+        "equipped": false,
+        "index": 0
+      }
+    },
+    {
+      "id": "jewel/remove",
+      "artisan": "Joyería",
+      "slot": "pecho",
+      "name": "Extraer gema",
+      "learned": true,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 100
+        },
+        {
+          "id": "dust",
+          "name": "Polvo",
+          "owned": null,
+          "required": 5
+        }
+      ],
+      "outcome": "fixed",
+      "description": "Resultado ilustrativo confirmado por fixture",
+      "requirements": "Objetivo compatible",
+      "eligible": true,
+      "action": "remove",
+      "fields": {},
+      "target": {
+        "label": "Coraza de muestra",
+        "equipped": true,
+        "index": 0
+      }
+    },
+    {
+      "id": "jewel/add",
+      "artisan": "Joyería",
+      "slot": "pecho",
+      "name": "Añadir hueco",
+      "learned": true,
+      "materials": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "owned": 1200,
+          "required": 100
+        },
+        {
+          "id": "dust",
+          "name": "Polvo",
+          "owned": 10,
+          "required": 5
+        }
+      ],
+      "outcome": "fixed",
+      "description": "Resultado ilustrativo confirmado por fixture",
+      "requirements": "Objetivo compatible",
+      "eligible": false,
+      "action": "add",
+      "fields": {},
+      "target": {
+        "label": "Coraza de muestra",
+        "equipped": false,
+        "index": 0
+      }
+    }
+  ],
+  "error": ""
+}

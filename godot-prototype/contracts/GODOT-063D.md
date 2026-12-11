@@ -1,0 +1,2 @@
+# 063D
+Confirmed read-only recipe snapshot with revision:int, fixture:bool, recipes from A recipe_catalog valid shape (A maps jeweler rows to same shape), optional target {label,equipped,index}, optional error. Display learned/unknown, fixed/random result and material counts sufficient/missing/unknown. Comparison of counts is presentation only, not transaction authority; button always disabled, no signals, quotes, calls or receipts. Internal scroll, fixed footer, category/search and selection, 035D theme. Clear. No changes to live smith/jeweler. 
