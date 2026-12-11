@@ -18,6 +18,7 @@
     "tests/action_trace_smoke.gd",
     "tests/presentation_pool_integration_smoke.gd",
     "tests/dungeon_gameplay_smoke.gd",
-    "tests/ui/start_menu_smoke.gd"
+    "tests/ui/start_menu_smoke.gd",
+    "tests/ui/roster_runtime_smoke.gd"
   ]
 }

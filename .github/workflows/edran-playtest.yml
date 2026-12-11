@@ -55,15 +55,21 @@ jobs:
             local name="$1"; shift
             local isolated
             isolated="$(mktemp -d)"
-            mkdir -p "$isolated/data" "$isolated/config" "$isolated/cache"
-            XDG_DATA_HOME="$isolated/data" XDG_CONFIG_HOME="$isolated/config" XDG_CACHE_HOME="$isolated/cache" timeout 240 "$engine" --headless --path "$stage" "$@" 2>&1 | tee "$logs/$name.log"
+            local data_dir="$isolated/data"
+            if [[ "$name" == tests_ui_roster_runtime_smoke.gd ]]; then data_dir="$isolated/edran-roster-ci"; fi
+            mkdir -p "$data_dir" "$isolated/config" "$isolated/cache"
+            XDG_DATA_HOME="$data_dir" XDG_CONFIG_HOME="$isolated/config" XDG_CACHE_HOME="$isolated/cache" timeout 240 "$engine" --headless --path "$stage" "$@" 2>&1 | tee "$logs/$name.log"
             if grep -Eq 'SCRIPT ERROR|^ERROR:|Parse Error|Failed to load script' "$logs/$name.log"; then return 1; fi
           }
           check import --editor --import
           check title --quit-after 5
           while IFS= read -r suite; do
             test -f "$stage/$suite"
-            check "$(echo "$suite" | tr / _)" --script "res://$suite"
+            if [[ "$suite" == tests/ui/start_menu_smoke.gd ]]; then
+              check "$(echo "$suite" | tr / _)" --script "res://$suite" -- --no-save --legacy-title
+            else
+              check "$(echo "$suite" | tr / _)" --script "res://$suite"
+            fi
           done < <(python3 -c 'import json; print("\n".join(json.load(open("docs/team/releases/NEXT_PLAYTEST.json"))["criticalSuites"]))')
       - name: Preserve validation logs
         if: always()
