@@ -209,8 +209,19 @@ func attack_label() -> String:
 		"circle": return "Impacto de área"
 	return "Golpe cercano"
 
+# Only present affixes actually configured on this actor, not catalog entries.
+func confirmed_affix_ids()->Array[String]:
+	var result:Array[String]=[]
+	if not health.alive():return result
+	var base_id:String={"fast":"veloz","armored":"blindado","furious":"furioso"}.get(str(elite_affixes.get("base","")),"")
+	if not base_id.is_empty():
+		result.append(base_id)
+		if elite_affixes.get("vampiric",false):result.append("vamp")
+	if regional_leader:result.append("lider")
+	return result
+
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes)}
+	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes),"affixIds":confirmed_affix_ids()}
 
 
 func _ready() -> void:
