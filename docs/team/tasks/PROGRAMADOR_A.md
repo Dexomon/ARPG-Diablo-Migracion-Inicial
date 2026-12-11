@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 087A candidato
+086A gate 48789795467 SUCCESS y play d204a1d0848d52ea08b05a66562616bf5c7d29c7. #275 GODOT-087A HEAD 74e02b7220154195b3a0aef1ddf30b36b8fd63b9, base #272 27c5b727b17015ff076174b28bcbd8c0f6774c4a: integración selectiva de cinco iconos D 055D #234, HUD con IDs confirmados, texto, caché y separación dinámica de racha. Gate 30 suites incl. target_affix_badges_smoke. Sin activar efectos ni otros afijos. B 063B–106B vigente (#271/#273 entregados, 065B bloqueado), D cola vigente, C reservado. Próximo A presentación fases D y más integración de mundo. Ver A-20261211-027. Sin afirmar aceptación visual/FPS.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 086A candidato
 085A inicial 48785962393 26/27 fallo distribución; corrección SHA256 b2d40eac931588dccfbd955d15ec23ee95ccfb6f, gate 48789364533 SUCCESS, play d6ae51b4ad045db0559cfce020dce50abd878f78. #272 GODOT-086A HEAD 27c5b727b17015ff076174b28bcbd8c0f6774c4a, base #270 corregida. Integración selectiva D 047D #222 y acceso 035D, 10 blobs exactos, HUD único conectado a snapshot real, 5 hitos, barra/tiempo/EXP, clear y pausa; no XP ni sink nuevo. Gate 29 suites incl. tests/presentation_v2/kill_streak_view/smoke.gd y tests/streak_hud_integration_smoke.gd. B 44 bloques, D cola vigente, C reservado. Próximo A ampliar integración D (iconos y presentación de guardianes), afijos avanzados y criptas; números de bloques previos eran tentativos. Ver A-20261211-026. Sin afirmar visual/FPS.
 
