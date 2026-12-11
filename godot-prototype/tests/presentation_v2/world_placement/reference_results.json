@@ -1,0 +1,121 @@
+{
+  "sourceB": {
+    "commit": "8076f6037ae4d497e66cb7507a9c30ab9f75a753",
+    "method": "projected DTOs from exact JS forest oracle; no B runtime dependency",
+    "seed": 17,
+    "level": 10,
+    "difficulty": 2
+  },
+  "batch": {
+    "seedsPerRegion": 10,
+    "qualities": [
+      "low",
+      "standard",
+      "high"
+    ],
+    "cases": 210,
+    "checks": 177990,
+    "totals": {
+      "min": 48,
+      "max": 216,
+      "triMax": 21824
+    }
+  },
+  "futureSynthetic": {
+    "cases": 84,
+    "checks": 20214
+  },
+  "fixtureSummaries": [
+    {
+      "zoneId": "f0",
+      "summary": {
+        "instances": 144,
+        "triangleEstimateLod0": 14232,
+        "triangleEstimateLod1": 6528,
+        "reservedCells": 2304,
+        "occupiedCells": 144,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    {
+      "zoneId": "c0",
+      "summary": {
+        "instances": 112,
+        "triangleEstimateLod0": 12028,
+        "triangleEstimateLod1": 6128,
+        "reservedCells": 1087,
+        "occupiedCells": 112,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    {
+      "zoneId": "h0",
+      "summary": {
+        "instances": 112,
+        "triangleEstimateLod0": 9024,
+        "triangleEstimateLod1": 3884,
+        "reservedCells": 1213,
+        "occupiedCells": 144,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    {
+      "zoneId": "r0",
+      "summary": {
+        "instances": 112,
+        "triangleEstimateLod0": 14260,
+        "triangleEstimateLod1": 6124,
+        "reservedCells": 1467,
+        "occupiedCells": 112,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    {
+      "zoneId": "m0",
+      "summary": {
+        "instances": 128,
+        "triangleEstimateLod0": 10608,
+        "triangleEstimateLod1": 5344,
+        "reservedCells": 1498,
+        "occupiedCells": 128,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    {
+      "zoneId": "s0",
+      "summary": {
+        "instances": 112,
+        "triangleEstimateLod0": 10732,
+        "triangleEstimateLod1": 5216,
+        "reservedCells": 1138,
+        "occupiedCells": 112,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    {
+      "zoneId": "l0",
+      "summary": {
+        "instances": 96,
+        "triangleEstimateLod0": 10228,
+        "triangleEstimateLod1": 5204,
+        "reservedCells": 955,
+        "occupiedCells": 96,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    }
+  ]
+}
