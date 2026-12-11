@@ -130,6 +130,30 @@ func _run() -> void:
 		player.global_position=saved_pos
 	else: verify(false,"expected pending distant packs")
 	verify(initial.keys().all(func(c): return journey.exploration().has(c)),"exploration retained on return")
+	# Live reserved sites, not a synthetic effect callback.
+	var blessings:Dictionary=scene.blessings.inspection()
+	verify(blessings.size()==2,"healing and power POIs prepared")
+	var original_pos:Vector3=player.global_position
+	var original_hp:int=player.health.current
+	for site_id in blessings:
+		var row:Dictionary=blessings[site_id]
+		player.global_position=row.position+Vector3(.35,.1,0)
+		if row.kind=="healing":
+			player.health.current=maxi(1,player.health.maximum-10)
+			scene.blessings.advance(.2)
+			verify(player.health.current==player.health.maximum and journey.site_result(site_id)=="success","healing fountain restores life and records receipt")
+			player.health.current=maxi(1,player.health.maximum-10)
+			scene.blessings.advance(.2)
+			verify(player.health.current<player.health.maximum,"used fountain cannot heal twice")
+		else:
+			player.skill_runtime.buff_time=0.0
+			scene.blessings.advance(.2)
+			verify(player.skill_runtime.buff_time==30.0 and is_equal_approx(player.skill_runtime.damage_multiplier(),1.4) and is_equal_approx(player.skill_runtime.attack_speed_multiplier(),1.3),"power crystal applies existing timed buff")
+			player.skill_runtime.buff_time=0.0
+			scene.blessings.advance(.2)
+			verify(player.skill_runtime.buff_time==0.0,"used crystal cannot refresh")
+	player.health.current=original_hp
+	player.global_position=original_pos
 	verify(scene.inventory == inv and scene.workshop == workshop and scene.player == player,"character authorities unchanged")
 	verify(journey.travel.snapshot().discovered == ["town","f0","c0"],"discovered zones recorded without duplicates")
 	# All 35 map projections: instantiate at legal technical level and verify path field/gates.
