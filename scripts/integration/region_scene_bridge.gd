@@ -57,7 +57,7 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 		var cursors := {}
 		for spawn in members:
 			if spawn.id != spawn.baseId:
-				var companion := companion_content(layout,spawn,pools,cursors)
+				var companion := companion_content(layout,spawn,pools,cursors,creatures.get(spawn.baseId,{}))
 				if companion.is_empty(): return {}
 				creatures[spawn.id] = companion
 			var profile: Dictionary = battle.encounter(spawn.level,layout.difficultyIndex,spawn.archetype)
@@ -166,26 +166,40 @@ func finish_site(id: String, status: String) -> bool:
 	_site_results[id] = status
 	return true
 
-## Runtime companions have stable IDs but independent species. Rotate through
-## allowed roster entries instead of cloning the canonical base's species.
-## Field packs may also use local-biome cave/ruin families from the legacy catalog.
-static func companion_content(layout: Dictionary,member: Dictionary,pools: Dictionary,cursors: Dictionary) -> Dictionary:
+## Members share a coherent faction; allowed regional roster only.
+## Canonical boss/elite identity is unchanged. No arbitrary biome-wide mixing.
+const FACTIONS=[
+	["goblin","ogre","archer","cultist","mage"],
+	["wolf","wolfdark","frostwolf"],
+	["spider","scorp"],
+	["skeleton","archerS","ghoul","ghost","wraith","knight"],
+	["imp","lavaImp"],
+	["treant","golem"],
+	["bat"],
+	["slime"]
+]
+static func faction(id:String)->int:
+	var key:=id.get_slice("-",1)
+	for i in range(FACTIONS.size()):
+		if key in FACTIONS[i]:return i
+	return -1
+
+static func companion_content(layout: Dictionary,member: Dictionary,pools: Dictionary,cursors: Dictionary,anchor:Dictionary={}) -> Dictionary:
 	var archetype: String = member.archetype
-	if not pools.has(archetype):
-		var pool := Creatures.list_for_zone(layout.zoneId,archetype)
-		var meta := Catalog.get_region(layout.zoneId)
-		if meta.get("kind","")=="field":
-			var seen := {}
-			for row in pool: seen[row.id]=true
-			for row in Creatures.list_creatures():
-				if row.biome==meta.biome and archetype in row.archetypes and not seen.has(row.id):
-					pool.append(row)
-					seen[row.id]=true
-		if pool.is_empty(): return {}
-		pools[archetype]=pool
-		cursors[archetype]=int(layout.seed)%pool.size()
-	var candidates: Array = pools[archetype]
-	var index: int = cursors[archetype]
-	var row: Dictionary = candidates[index%candidates.size()]
-	cursors[archetype]=index+1
+	var group:=faction(str(anchor.get("creatureId","")))
+	var key:="%s/%d"%[archetype,group]
+	if not pools.has(key):
+		var pool:=Creatures.list_for_zone(layout.zoneId,archetype)
+		var coherent:Array[Dictionary]=[]
+		for row in pool:
+			if group<0 or faction(row.id)==group:coherent.append(row)
+		# If no matching role is legal, repeat anchor species only when legal.
+		# Caller selects a compatible profile for roaming members before this.
+		if coherent.is_empty():return {}
+		pools[key]=coherent
+		cursors[key]=int(layout.seed)%coherent.size()
+	var candidates:Array=pools[key]
+	var index:int=cursors[key]
+	var row:Dictionary=candidates[index%candidates.size()]
+	cursors[key]=index+1
 	return {"spawnId":member.id,"creatureId":row.id,"role":row.role,"modelKey":row.modelKey,"patternId":row.patternId,"tint":row.tint,"archetype":archetype,"level":member.level}

@@ -5,6 +5,8 @@ const Player = preload("res://scripts/player.gd")
 const Enemy = preload("res://scripts/enemy.gd")
 const CombatPath = preload("res://scripts/combat.gd")
 const Session = preload("res://scripts/session.gd")
+const Streak=preload("res://scripts/integration/kill_streak.gd")
+var kill_streak=Streak.new()
 const Hud = preload("res://scripts/hud.gd")
 const Audiovisual = preload("res://scripts/integration/audiovisual_session.gd")
 var audiovisual
@@ -103,6 +105,8 @@ var session = Session.new()
 var hud = Hud.new()
 var remaining: int = 0
 # Pending roaming actors are logical members of the current expedition.
+const PackActivation=preload("res://scripts/integration/region_pack_activation.gd")
+var _alerted_region_packs:Dictionary={}
 const REGION_SPAWN_RADIUS := 42.0
 const REGION_SPAWN_BATCH := 32
 var _region_spawn_pending: Array[Dictionary] = []
@@ -294,6 +298,8 @@ func _ready() -> void:
 	audiovisual.configure_feedback_pool("--pooled-feedback" in args)
 	add_child(audiovisual)
 	player.presentation_event.connect(audiovisual.emit_event)
+	player.presentation_event.connect(_streak_event)
+	player.strike.connect(_streak_strike)
 	var listener := AudioListener3D.new()
 	player.add_child(listener)
 	listener.make_current()
@@ -769,6 +775,8 @@ func _clear_cursor_selection() -> void:
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
+	_alerted_region_packs.clear()
+	kill_streak.reset()
 	_region_spawn_pending.clear()
 	_region_spawn_timer=0.0
 	_region_population_last_usec=0
@@ -797,6 +805,7 @@ func _dispose_world() -> void:
 	_zone = null
 
 func _fresh_run(prefix: String) -> void:
+	kill_streak.reset()
 	_run_id = prefix + ":" + Crypto.new().generate_random_bytes(16).hex_encode()
 	_spawn_sequence = 0
 	session = Session.new()
@@ -1237,15 +1246,11 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 	if _region_spawn_pending.is_empty():
 		_region_population_last_usec=Time.get_ticks_usec()-started_usec
 		return
-	var nearby: Array[Dictionary] = []
-	for row in _region_spawn_pending:
-		var distance: float = origin.distance_squared_to(row.pos)
-		if distance<=REGION_SPAWN_RADIUS*REGION_SPAWN_RADIUS:
-			nearby.append({"row":row,"distance":distance})
-	nearby.sort_custom(func(a,b): return a.distance<b.distance if a.distance!=b.distance else a.row.spawn.id<b.row.spawn.id)
+	# Preserve full roaming groups: nearest member brings its pack into play.
+	# A group that doesn't fit waits for the next bounded tick.
+	var nearby:=PackActivation.select(_region_spawn_pending,origin,REGION_SPAWN_RADIUS,REGION_SPAWN_BATCH)
 	var consumed := {}
-	for i in range(mini(nearby.size(),REGION_SPAWN_BATCH)):
-		var row: Dictionary = nearby[i].row
+	for row in nearby:
 		var member: Dictionary = row.spawn
 		consumed[member.id]=true
 		remaining-=1
@@ -1287,6 +1292,7 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 		enemy.set_meta("region_spawn_id",spawn_id)
 		enemy.set_meta("region_run_id",_run_id)
 		enemy.path_provider = region_view.next_waypoint
+		enemy.regional_hit.connect(_alert_region_pack)
 	elif not spawn_id.is_empty():
 		enemy.set_meta("dungeon_spawn_id",spawn_id)
 		enemy.set_meta("dungeon_run_id",_run_id)
@@ -1298,6 +1304,26 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
 	remaining += 1
+
+# At most one group scan per roaming pack per zone visit. No cross-pack
+# alerts, no newly spawned actors, and no change to encounter receipts.
+func _alert_region_pack(enemy)->void:
+	if region_journey==null or _transitioning or get_tree().paused or not is_instance_valid(player) or not player.health.alive():return
+	if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or enemy.get_meta("region_run_id","")!=_run_id:return
+	var id:String=str(enemy.get_meta("region_spawn_id",""))
+	if not "/roam/" in id:return
+	var key:=PackActivation.pack_key(id)
+	if _alerted_region_packs.has(key):return
+	var origin:Vector3=player.global_position
+	var offset:Vector3=enemy.global_position-origin
+	offset.y=0.0
+	if offset.length_squared()>Enemy.REGION_RETAIN_DISTANCE*Enemy.REGION_RETAIN_DISTANCE:return
+	_alerted_region_packs[key]=true
+	for member in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(member) or member==enemy or member.get_parent()!=_zone:continue
+		if member.get_meta("region_run_id","")!=_run_id:continue
+		if PackActivation.pack_key(str(member.get_meta("region_spawn_id","")))!=key:continue
+		member.alert_region(origin)
 
 func _on_enemy_defeated(enemy) -> void:
 	var started:int=action_trace.begin() if action_trace!=null else -1
@@ -1325,6 +1351,9 @@ func _record_enemy_defeat(enemy) -> void:
 		if not region_journey.record_defeat(spawn_id): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
+	var streak_multiplier:float=1.0
+	if _streak_eligible():
+		streak_multiplier=kill_streak.record_defeat()
 	audiovisual.emit_event("death", enemy.global_position)
 	if not enemy.creature_content.is_empty(): collection.defeat(enemy.creature_content.creatureId,enemy.encounter_profile.get("archetype",""))
 	if region_journey != null and campaign != null and not get_tree().paused:
@@ -1348,7 +1377,7 @@ func _record_enemy_defeat(enemy) -> void:
 		encounter_level = int(enemy.encounter_profile.level)
 		source = DungeonBridge.loot_source(enemy.encounter_profile.archetype)
 		event_id = _run_id + "/" + reward_id
-		xp = battle.xp(enemy.encounter_profile, inventory.level)
+		xp = battle.xp(enemy.encounter_profile, inventory.level)*streak_multiplier
 		var gain: Dictionary = workshop.credit_encounter(_context(reward_id,source,encounter_level),event_id)
 		if dungeon_run!=null and not gain.is_empty():
 			_expedition_report.record_income(event_id,gain)
@@ -1755,9 +1784,20 @@ func _tick_pickup_presentation(delta:float)->void:
 		if is_instance_valid(node) and node is Pickup and _zone.is_ancestor_of(node):
 			node.update_presentation(origin)
 
+func _streak_eligible()->bool:
+	return calibrated and not in_refuge and (region_journey!=null or dungeon_run!=null) and not _transitioning and not get_tree().paused and is_instance_valid(player) and player.health.alive()
+
+func _streak_event(kind:String,_position:Vector3,_direction:Vector3)->void:
+	if kind in ["impact","critical"] and _streak_eligible():kill_streak.record_hit()
+
+func _streak_strike(count:int)->void:
+	if count>0 and _streak_eligible():kill_streak.record_hit()
+
 func _process(delta: float) -> void:
 	if action_trace.enabled:action_trace.frame(Time.get_ticks_usec(),not get_tree().paused and not _transitioning and is_instance_valid(player) and player.health.alive())
 	var menu_open := _handle_menus()
+	if not player.health.alive():kill_streak.reset()
+	elif not menu_open and _streak_eligible():kill_streak.advance(delta)
 	_tick_field_return(delta)
 	_update_audiovisual(delta)
 	if menu_open:
@@ -1916,6 +1956,7 @@ F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
 	elif not checkpoint_status.is_empty():
 		hud.set_expedition(checkpoint_status)
 	hud.set_interaction(_interaction_prompt())
+	hud.set_streak(kill_streak.snapshot())
 
 
 # Campaign pilot: physical contacts and committed transitions are the sole sources.

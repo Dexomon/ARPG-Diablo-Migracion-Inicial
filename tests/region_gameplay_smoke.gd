@@ -58,6 +58,17 @@ func _run() -> void:
 	var population: Dictionary = scene.region_population_snapshot()
 	verify(population.balanced and population.liveNodes==active.size() and population.dormant>0,"regional dormant nodes keep identity and logical population")
 	verify(population.lastBatch<=scene.REGION_SPAWN_BATCH and population.lastTickUsec>=0,"bounded batch and measured CPU tick")
+	var prepared_live:Dictionary=journey._prepared["f0"]
+	var coherent:=true
+	for member in prepared_live.members:
+		if member.id==member.baseId:continue
+		var anchor:Dictionary=prepared_live.creatures[member.baseId]
+		var companion:Dictionary=prepared_live.creatures[member.id]
+		if not anchor.has("spawnId") or not companion.has("spawnId"):coherent=false;break
+		# Campaign elite overrides a canonical anchor after preparation.
+		if member.baseId in prepared_live.members.filter(func(m):return m.has("campaignEliteId")).map(func(m):return m.id):continue
+		if Bridge.faction(anchor.creatureId)!=Bridge.faction(companion.creatureId):coherent=false;break
+	verify(coherent,"companions share coherent regional faction")
 	var initial: Dictionary = journey.exploration()
 	verify(initial.size() > 0 and initial.size() < layout.width*layout.height and initial.has(Vector2i(gate.x,gate.y)),"arrival reveals local terrain only")
 	verify(scene.region_view.tile_size == 9.0 and scene.region_view.dimensions_m() == Vector2(layout.width,layout.height)*9.0,"field physical size tripled")

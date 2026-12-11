@@ -30,6 +30,19 @@ func _run()->void:
 		return {"available":not next.is_empty(),"current":"Ranura vacía","metrics":[{"name":"Vida máxima","old":old.effective.health,"new":next.get("effective",{}).get("health",0)}]}
 	root.add_child(vendor)
 	vendor.toggle()
+	# Project scales canvas to a 1280x720 logical viewport by default.
+	# Disable that scaling for an actual 1112x632 logical layout regression.
+	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_size=Vector2i.ZERO
+	root.size=Vector2i(1112,632)
+	await process_frame
+	await process_frame
+	var viewport_size:Vector2=root.get_visible_rect().size
+	print("MERCHANT_LAYOUT: window=",root.size," viewport=",viewport_size," panel=",vendor.panel.size," min=",vendor.panel.get_combined_minimum_size())
+	check(viewport_size==Vector2(1112,632),"test viewport is the reported size")
+	check(vendor.panel.size.x<=viewport_size.x and vendor.panel.size.y<=viewport_size.y,"merchant fits reported viewport")
+	check(vendor._view.confirm.get_global_rect().end.y<=vendor.panel.get_global_rect().end.y,"confirm visible inside panel")
+	check(vendor._view.offers.size.y>=64 and vendor._view.offers.icon_mode==ItemList.ICON_MODE_LEFT,"readable full width rows")
 	check(vendor.panel.visible and vendor._view._tabs.size()==3 and vendor._view.offers.item_count>0,"merchant grid and visible tabs")
 	if vendor._view.offers.item_count==0:quit(1);return
 	var all_count:int=vendor._view.offers.item_count

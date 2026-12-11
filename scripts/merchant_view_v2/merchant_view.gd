@@ -37,7 +37,10 @@ var comparison:=VBoxContainer.new()
 
 func _ready():
 	theme = Service.theme()
+	add_theme_stylebox_override("panel",Style.box(Service.DARK,Service.EDGE,6))
+	clip_contents=true
 	var frame := VBoxContainer.new()
+	frame.add_theme_constant_override("separation",5)
 	add_child(frame)
 	frame.add_child(balance)
 	balance.add_theme_font_size_override("font_size",20)
@@ -68,40 +71,61 @@ func _ready():
 	var panels := HBoxContainer.new()
 	frame.add_child(panels)
 	panels.size_flags_vertical = SIZE_EXPAND_FILL
-	var left:=Style.section(panels,"")
-	stock_label=Style.label(left,"Mercancía",Service.GOLD,20)
+	var left:=VBoxContainer.new()
+	left.size_flags_horizontal=SIZE_EXPAND_FILL
+	left.size_flags_stretch_ratio=1.7
+	panels.add_child(left)
+	stock_label=Style.label(left,"Mercancía",Service.GOLD,18)
 	left.add_child(offers)
-	Service.grid(offers,3,106)
-	var right:=Style.section(panels,"")
-	bag_label=Style.label(right,"Mochila",Service.GOLD,20)
+	_configure_list(offers)
+	var right:=VBoxContainer.new()
+	right.size_flags_horizontal=SIZE_EXPAND_FILL
+	right.size_flags_stretch_ratio=1.0
+	right.custom_minimum_size.x=220
+	panels.add_child(right)
+	bag_label=Style.label(right,"Mochila",Service.GOLD,16)
 	right.add_child(backpack)
-	Service.grid(backpack,3,92)
-	backpack.custom_minimum_size.y=210
+	_configure_list(backpack)
+	backpack.size_flags_stretch_ratio=.7
 	backpack.item_selected.connect(_select_bag)
 	var scroll:=ScrollContainer.new()
-	scroll.custom_minimum_size.y=160
 	scroll.size_flags_vertical=SIZE_EXPAND_FILL
+	scroll.size_flags_stretch_ratio=1.2
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	right.add_child(scroll)
 	var detail_body:=VBoxContainer.new()
 	detail_body.size_flags_horizontal=SIZE_EXPAND_FILL
 	scroll.add_child(detail_body)
-	detail_body.add_child(comparison)
 	detail_body.add_child(details)
+	detail_body.add_child(comparison)
 	details.size_flags_horizontal=SIZE_EXPAND_FILL
 	details.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var footer := HBoxContainer.new()
 	frame.add_child(footer)
+	footer.alignment=BoxContainer.ALIGNMENT_END
 	footer.add_child(cancel)
-	cancel.text = "Cancelar"
+	cancel.text = "Deseleccionar"
 	footer.add_child(confirm)
 	confirm.text = "Confirmar"
+	confirm.custom_minimum_size=Vector2(180,40)
 	confirm.disabled = true
 	cancel.pressed.connect(_clear)
 	confirm.pressed.connect(_confirm)
 	offers.item_selected.connect(_select)
 	search.text_changed.connect(func(_s): _list())
 	mode.item_selected.connect(_set_mode)
+
+# Full-width rows, readable item and price; scroll only within each list.
+func _configure_list(items:ItemList)->void:
+	items.max_columns=1
+	items.fixed_icon_size=Vector2i(32,32)
+	items.icon_mode=ItemList.ICON_MODE_LEFT
+	items.max_text_lines=1
+	items.custom_minimum_size=Vector2(0,64)
+	items.size_flags_horizontal=SIZE_EXPAND_FILL
+	items.size_flags_vertical=SIZE_EXPAND_FILL
+	items.allow_reselect=true
+	items.clip_contents=true
 
 func configure(model: Dictionary, time_source: Callable, receipt_source: Callable) -> bool:
 	if not time_source.is_valid() or not receipt_source.is_valid() or not data.is_empty(): return false
@@ -180,7 +204,7 @@ func _list():
 		if _offer_counts.has(row.slot) and row.slot!="":_offer_counts[row.slot]+=1
 		if not _slot_matches(row):continue
 		if not query.is_empty() and not query in (row.name+" "+row.slot).to_lower():continue
-		var idx:=offers.add_item("%s · %d %s"%[row.name,row.price,data.currency],art.icon(row.slot))
+		var idx:=offers.add_item("%d %s  |  %s"%[row.price,data.currency,row.name],art.icon(row.slot))
 		offers.set_item_metadata(idx,row.id)
 		offers.set_item_tooltip(idx,row.name+"\n"+row.get("description","")+"\n"+str(row.price)+" "+data.currency+("\nProtegido" if row.protected else ""))
 	for i in SLOT_IDS.size():

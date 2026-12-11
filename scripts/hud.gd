@@ -50,6 +50,9 @@ var _skill_hud_updates:=0
 var _last_prompt:Dictionary={}
 var _last_prompt_valid:=false
 var _last_prompt_key:=""
+var _streak_panel:PanelContainer
+var _streak_label:Label
+var _streak_bar:ProgressBar
 
 func _frame(parent: Control, preset: int, offsets: Vector4) -> VBoxContainer:
 	var panel := PanelContainer.new()
@@ -112,6 +115,15 @@ func _ready() -> void:
 	_target_detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	target_stack.add_child(_target_detail)
 	_target_panel.hide()
+	var streak_stack:=_frame(_root,Control.PRESET_CENTER_TOP,Vector4(-145,108,145,158))
+	_streak_panel=streak_stack.get_parent()
+	_streak_label=Style.label("",20,Color("#fbbf24"))
+	_streak_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	streak_stack.add_child(_streak_label)
+	_streak_bar=Style.bar(Color("#cf9a45"),Vector2(180,7))
+	_streak_bar.max_value=5.0
+	streak_stack.add_child(_streak_bar)
+	_streak_panel.hide()
 	get_viewport().size_changed.connect(_fit_target)
 	_fit_target()
 	var action := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-325,-190,325,-12))
@@ -394,3 +406,12 @@ func _fit_target() -> void:
 	var half := clampf(get_viewport().get_visible_rect().size.x*.5-355,115,165)
 	_target_panel.offset_left = -half
 	_target_panel.offset_right = half
+
+func set_streak(state:Dictionary)->void:
+	if not is_instance_valid(_streak_panel):return
+	var count:int=int(state.get("count",0))
+	_streak_panel.visible=count>0
+	if count<=0:return
+	var title:="Racha %d · EXP ×%.2f"%[count,float(state.get("multiplier",1.0))]
+	if _streak_label.text!=title:_streak_label.text=title
+	_streak_bar.value=float(state.get("remaining",0.0))

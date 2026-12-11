@@ -15,15 +15,36 @@ func _ready() -> void:
 	layer=6
 	panel=Style.panel(self)
 	panel.theme=Service.theme()
-	var body:=Style.stack(panel,"Mercader del Refugio","Esc · cerrar","Compra, venta y recompra · Oro")
-	Style.label(body,"Elegí una pieza para ver su precio. Los objetos protegidos no se venden. Existencias y recompra: sólo esta sesión.",Style.MUTED,14)
+	# No outer ScrollContainer: the transaction footer stays visible.
+	panel.clip_contents=true
+	panel.offset_left=12
+	panel.offset_right=-12
+	panel.offset_top=12
+	panel.offset_bottom=-12
+	var body:=VBoxContainer.new()
+	body.add_theme_constant_override("separation",6)
+	panel.add_child(body)
+	var header:=HBoxContainer.new()
+	body.add_child(header)
+	var title:=Style.label(header,"Mercader del Refugio",Service.GOLD,22)
+	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var close:=Button.new()
+	close.text="Cerrar · Esc"
+	close.pressed.connect(panel.hide)
+	header.add_child(close)
 	_view=MerchantView.new()
 	_view.compare_provider=compare_provider
-	_view.custom_minimum_size=Vector2(620,350)
+	_view.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	body.add_child(_view)
 	_view.action_requested.connect(_trade)
-	_status=Style.label(body,"",Style.MUTED,14)
-	Style.button(body,"Actualizar cotización",func(): _refresh())
+	var footer:=HBoxContainer.new()
+	body.add_child(footer)
+	_status=Style.label(footer,"",Style.MUTED,14)
+	_status.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var refresh_button:=Button.new()
+	refresh_button.text="Actualizar cotización"
+	refresh_button.pressed.connect(func(): _refresh())
+	footer.add_child(refresh_button)
 	Style.focus_when_open(panel,_view.offers)
 	panel.hide()
 

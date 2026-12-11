@@ -2,6 +2,9 @@ extends RefCounted
 ## Regional attacks: one frozen floor shape is shared by preview and impact.
 const Patterns = preload("res://scripts/encounter_core/attack_patterns.gd")
 const HALF_ANGLE := 65.0
+const GEOMETRY_CACHE_CAP:=64
+static var _geometry_cache:Dictionary={}
+static var _shared_material:StandardMaterial3D
 
 static func spec(pattern_id: String, boss: bool) -> Dictionary:
 	var pattern := Patterns.get_pattern(pattern_id)
@@ -32,35 +35,57 @@ static func contains(p: Dictionary, point: Vector3) -> bool:
 			return rel.length_squared() <= p.radius*p.radius
 	return false
 
-static func visualize(instance: MeshInstance3D, p: Dictionary) -> void:
-	var mesh: Mesh
-	var pos: Vector3 = p.origin
-	var yaw := 0.0
+# Resources are immutable by convention: only each instance transform/visibility
+# changes. Cache key includes every dimension that affects the floor shape.
+static func telegraph_material()->StandardMaterial3D:
+	if _shared_material==null:
+		_shared_material=StandardMaterial3D.new()
+		_shared_material.albedo_color=Color(0.92,0.25,0.10,0.42)
+		_shared_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		_shared_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		_shared_material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	return _shared_material
+
+static func _geometry(p:Dictionary)->Mesh:
+	var key:="%s|%s|%s"%[p.shape,str(p.range),str(p.radius)]
+	if _geometry_cache.has(key):return _geometry_cache[key]
+	var mesh:Mesh
 	match p.shape:
 		"disk","circle":
-			var disk := CylinderMesh.new()
-			disk.top_radius = p.radius if p.shape == "circle" else p.range
-			disk.bottom_radius = disk.top_radius
-			disk.height = .025
-			mesh = disk
-			if p.shape == "circle": pos = p.center
+			var disk:=CylinderMesh.new()
+			disk.top_radius=p.radius if p.shape=="circle" else p.range
+			disk.bottom_radius=disk.top_radius
+			disk.height=.025
+			mesh=disk
 		"line":
-			var box := BoxMesh.new()
-			box.size = Vector3(p.radius*2,.025,p.range)
-			mesh = box
-			pos += p.forward*p.range*.5
-			yaw = atan2(p.forward.x,p.forward.z)
+			var box:=BoxMesh.new()
+			box.size=Vector3(p.radius*2,.025,p.range)
+			mesh=box
 		"arc":
-			var fan := SurfaceTool.new()
+			var fan:=SurfaceTool.new()
 			fan.begin(Mesh.PRIMITIVE_TRIANGLES)
 			for i in range(32):
-				var a := deg_to_rad(-HALF_ANGLE+2*HALF_ANGLE*i/32.0)
-				var b := deg_to_rad(-HALF_ANGLE+2*HALF_ANGLE*(i+1)/32.0)
+				var a:=deg_to_rad(-HALF_ANGLE+2*HALF_ANGLE*i/32.0)
+				var b:=deg_to_rad(-HALF_ANGLE+2*HALF_ANGLE*(i+1)/32.0)
 				fan.add_vertex(Vector3.ZERO)
 				fan.add_vertex(Vector3(sin(a),0,cos(a))*p.range)
 				fan.add_vertex(Vector3(sin(b),0,cos(b))*p.range)
-			mesh = fan.commit()
-			yaw = atan2(p.forward.x,p.forward.z)
-	instance.mesh = mesh
-	instance.global_transform = Transform3D(Basis(Vector3.UP,yaw),pos)
+			mesh=fan.commit()
+	if mesh!=null and _geometry_cache.size()<GEOMETRY_CACHE_CAP:_geometry_cache[key]=mesh
+	return mesh
+
+static func cached_geometry_count()->int:
+	return _geometry_cache.size()
+
+static func visualize(instance:MeshInstance3D,p:Dictionary)->void:
+	var pos:Vector3=p.origin
+	var yaw:=0.0
+	match p.shape:
+		"circle":pos=p.center
+		"line":
+			pos+=p.forward*p.range*.5
+			yaw=atan2(p.forward.x,p.forward.z)
+		"arc":yaw=atan2(p.forward.x,p.forward.z)
+	instance.mesh=_geometry(p)
+	instance.global_transform=Transform3D(Basis(Vector3.UP,yaw),pos)
 	instance.show()
