@@ -1,6 +1,6 @@
 extends RefCounted
 ## Presentation settings only. A owns persistence, controls and confirmed event emission.
-const Skin=preload("res://scripts/presentation_v2/service_skin/service_skin.gd")
+const ServiceSkin=preload("res://scripts/presentation_v2/service_skin/service_skin.gd")
 const PRESETS={
 	"standard":{"reducedMotion":false,"highContrast":false,"cosmeticRings":true,"flash":true,"shake":true,"uiScale":1.0,"textScale":1.0,"showNames":true,"quality":"standard","spatialAudio":true},
 	"reduced":{"reducedMotion":true,"highContrast":false,"cosmeticRings":false,"flash":false,"shake":false,"uiScale":1.0,"textScale":1.0,"showNames":true,"quality":"low","spatialAudio":true},
@@ -20,7 +20,7 @@ const SIGNALS={
 	"loot_legendary":{"text":"BOTÍN ESPECIAL","symbol":"◇"},
 	"loot_set":{"text":"BOTÍN DE CONJUNTO","symbol":"◇"}}
 var _settings:Dictionary=PRESETS.standard.duplicate()
-var _skin:=Skin.new()
+var _skin:=ServiceSkin.new()
 var _contrast_themes:Dictionary={}
 func preset(id:String)->bool:
 	if not PRESETS.has(id): return false
