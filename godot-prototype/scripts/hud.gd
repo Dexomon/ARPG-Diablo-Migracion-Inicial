@@ -402,7 +402,7 @@ func show_target(info: Dictionary) -> void:
 	_target_name.text = "%s%s · %s" % [info.name," · Nv %d" % info.level if info.level > 0 else "",info.archetype.capitalize()]
 	_target_health.max_value = info.maxHp
 	_target_health.value = info.hp
-	_target_detail.text = "%d / %d%s" % [info.hp,info.maxHp," · ¡Aviso!" if info.windup else ""]
+	_target_detail.text = "%d / %d%s%s" % [info.hp,info.maxHp," · Escudo %d"%int(info.get("shield",0)) if int(info.get("shield",0))>0 else ""," · ¡Aviso!" if info.windup else ""]
 	_target_detail.add_theme_color_override("font_color",Color("#efae79") if info.windup else Style.MUTED)
 
 func _fit_target() -> void:

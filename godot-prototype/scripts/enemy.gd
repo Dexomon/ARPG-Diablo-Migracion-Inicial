@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal defeated(enemy)
 signal regional_hit(enemy)
+signal shield_changed(remaining:int)
 signal presentation_event(kind: String, position: Vector3, direction: Vector3)
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
@@ -32,6 +33,37 @@ var path_provider: Callable
 var skill_slow := 0.0
 var skill_stun:=0.0
 var skill_mark:=0.0
+# Shield is a separate finite pool; the canonical health/defeat signal stays unchanged.
+var shield_enabled:=false
+var initial_shield:=-1
+var shield_remaining:=0
+var shield_capacity:=0
+var _shield_ring:MeshInstance3D
+static var _shield_mesh:TorusMesh
+static var _shield_material:StandardMaterial3D
+
+static func regional_shield_eligible(id:String)->bool:
+	return "/roam/" in id and posmod(id.hash(),100)<7
+
+func _setup_shield()->void:
+	if not shield_enabled or boss:return
+	shield_capacity=maxi(1,roundi(float(health.maximum)*.5))
+	shield_remaining=shield_capacity if initial_shield<0 else clampi(initial_shield,0,shield_capacity)
+	if shield_remaining==0:return
+	if _shield_mesh==null:
+		_shield_mesh=TorusMesh.new()
+		_shield_mesh.inner_radius=.62
+		_shield_mesh.outer_radius=.69
+		_shield_material=StandardMaterial3D.new()
+		_shield_material.albedo_color=Color("#93c5fd")
+		_shield_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	_shield_ring=MeshInstance3D.new()
+	_shield_ring.mesh=_shield_mesh
+	_shield_ring.material_override=_shield_material
+	_shield_ring.position.y=.07
+	_shield_ring.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_shield_ring)
+
 # Only validated region metadata; never used to calculate damage or rewards.
 var creature_content: Dictionary = {}
 var display_name := ""
@@ -72,7 +104,7 @@ func attack_label() -> String:
 	return "Golpe cercano"
 
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP}
+	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity}
 
 
 func _ready() -> void:
@@ -82,6 +114,7 @@ func _ready() -> void:
 	add_child(health)
 	health.setup(roundi(encounter_profile.health) if not encounter_profile.is_empty() else (220 if boss else 56))
 	if creature_content.get("wanderingBoss",false):health.setup(health.maximum*3)
+	_setup_shield()
 	health.defeated.connect(_defeat)
 	if boss:
 		damage_amount = 25
@@ -203,15 +236,28 @@ func _wake_region_actor() -> void:
 
 func receive_hit(amount: int) -> bool:
 	_wake_region_actor()
-	var before: int = health.current
-	if not health.damage(roundi(amount*1.3) if skill_mark>0 else amount): return false
-	feedback.damage_number(before - health.current, Color("#f0cd8a"), 3.0 if boss else 2.0)
+	if amount<=0 or not health.alive() or health.invulnerable:return false
+	var applied:=roundi(amount*1.3) if skill_mark>0 else amount
+	if shield_remaining>0:
+		var absorbed:=mini(applied,shield_remaining)
+		shield_remaining-=absorbed
+		applied-=absorbed
+		feedback.damage_number(absorbed,Color("#93c5fd"),2.4)
+		if shield_remaining==0:
+			if is_instance_valid(_shield_ring):_shield_ring.hide()
+			feedback.combat_text("Escudo roto",Color("#93c5fd"),2.65)
+		shield_changed.emit(shield_remaining)
+	if applied>0:
+		var before:int=health.current
+		if not health.damage(applied):return false
+		feedback.damage_number(before-health.current,Color("#f0cd8a"),3.0 if boss else 2.0)
 	if has_meta("region_spawn_id") and not boss:
 		if is_instance_valid(target):alert_region(target.global_position)
 		regional_hit.emit(self)
 	return true
 
 func _defeat() -> void:
+	if is_instance_valid(_shield_ring):_shield_ring.hide()
 	_region_dormant=false
 	_regional_engaged=false
 	visual.set_selected(false)
