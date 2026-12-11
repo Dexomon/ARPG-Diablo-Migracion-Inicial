@@ -1,0 +1,2 @@
+# 084D
+Projection.project(row) / snapshot({confirmed,revision,rows}) and View.consume(snapshot), clear(). Rows {id,name,slot,location:bag/stash/equipped,favorite:bool,sockets:null|Array[null|{type,rank}]}; null means unknown, [] confirmed zero. Reject duplicate IDs/invalid rows atomically; revision monotonic until clear. All values from A; no persisted state or item authority. Do not attach second inventory or duplicate live panels; QA-only UI.
