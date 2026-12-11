@@ -41,7 +41,8 @@ func _run()->void:
 	root.add_child(badge)
 	for b in Boss.list_bosses():
 		check(badge.configure(b.id,"qa/boss"),"configure boss")
-		var intent:={"id":"qa/boss/boss/1/warning","kind":"warning","mechanicId":b.legacyParams.skill,"shape":b.shape,"atMs":0,"dueMs":b.warningMs,"phase":0,"count":1}
+		var count:=int(b.legacyParams.get("projectiles",b.legacyParams.get("markers",b.legacyParams.get("requestedMinions",1))))
+		var intent:={"id":"qa/boss/boss/1/warning","kind":"warning","mechanicId":b.legacyParams.skill,"shape":b.shape,"atMs":0,"dueMs":b.warningMs,"phase":0,"count":count}
 		check(badge.consume(intent,Vector3.ZERO),"confirmed warning")
 		check(badge.inspection().visible,"badge")
 		check(not badge.consume(intent,Vector3.ZERO),"dedup")

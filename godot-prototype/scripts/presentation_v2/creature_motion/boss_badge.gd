@@ -68,14 +68,21 @@ func consume(intent:Dictionary,position:Vector3)->bool:
 			if serial<=_serial or not _pending.is_empty() or intent.phase!=_phase or intent.dueMs<=intent.atMs or intent.count<1: return false
 			if intent.mechanicId==canonical.legacyParams.skill:
 				if intent.shape!=canonical.shape: return false
+				var legacy:Dictionary=canonical.legacyParams
+				var expected:=int(legacy.get("projectiles",legacy.get("markers",legacy.get("requestedMinions",1))))
+				if intent.dueMs-intent.atMs!=int(canonical.warningMs): return false
+				if intent.mechanicId=="summon":
+					if intent.count>expected: return false
+				elif intent.count!=expected: return false
 			elif intent.mechanicId=="phase-minions":
-				if intent.phase!=1 or intent.shape!="support": return false
+				if intent.phase!=1 or intent.shape!="support" or intent.count>4 or intent.dueMs-intent.atMs!=850: return false
 			elif intent.mechanicId=="phase-ring":
-				if intent.phase!=3 or intent.shape!="circle": return false
+				if intent.phase!=3 or intent.shape!="circle" or intent.count!=16 or intent.dueMs-intent.atMs!=1200: return false
 			else: return false
 		"action","cancel":
 			if _pending.is_empty() or serial!=_serial or intent.mechanicId!=_pending.mechanicId or intent.phase!=_pending.phase or intent.shape!=_pending.shape or intent.dueMs!=_pending.dueMs: return false
 			if intent.kind=="action" and (intent.atMs<intent.dueMs or intent.count<1 or intent.count>_pending.count): return false
+			if intent.kind=="action" and intent.mechanicId not in ["summon","phase-minions"] and intent.count!=_pending.count: return false
 			if intent.kind=="cancel" and intent.count!=0: return false
 	advance(intent.atMs)
 	_seen[intent.id]=true
