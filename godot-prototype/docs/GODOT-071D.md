@@ -1,0 +1,2 @@
+# GODOT-071D
+Base cec64d5a5feccae54c2bb7532b3e34b92e18eecf, A #209 963c48bef129a3a6da5aa88acc7d2775a289a545 read only. Four outcome labels, 5 text slots, priority replacement and lane occupancy, explicit counts, confirmed amounts only. 25400 V8 reference checks on 100×120 abstract burst cases, not actual GDScript/pixel test. Node oracle and Godot smoke written, not executed. Parent pool preallocates 16 children on each view; A #209 allocates lazily, do not enable on every idle enemy without budget comparison. No FPS, visibility or performance claim. No live feedback edits.
