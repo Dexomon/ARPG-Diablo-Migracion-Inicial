@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 083A candidato
+081A gate 48776454213 SUCCESS, 082A gate 48778609510 SUCCESS y play d798ba30384ec5372755dad6fe866175245edbaf. #268 GODOT-083A HEAD f324981b49cf3f33d0efd8e6b0192f02e57a3c16, base #266 a5288799f2413ae5474f436dbde7a872deaccdfc. Fases guardianes regionales <70/40/15%, cuatro refuerzos registrados una vez por expedición, daño x1.25/movimiento x1.4, escudo 10% y pulso advertido (piloto, no 16 proyectiles legacy), HUD/feedback. Gate 25 suites incl. boss_phases_smoke. B cola renovada 063B–074B por A-021, D mantiene 042D–077D, C reservado. Próximo A daño elemental/resistencias y afijos; priorizar integración real B/D. Ver A-20261211-022. Sin afirmar aceptación visual/FPS.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 081A retry y 082A candidato
 080A publicada 5c4ac629b3dcafd4645a39cdc94d6b1e1213589f. 081A run 48776059397 failure por tipo hp en nuevo smoke, no publicar. #265 HEAD corregido 9bf0cc9d005440835bbf6c708acf14d56696b3c9; repetir gate completo 23 suites. #266 082A HEAD a5288799f2413ae5474f436dbde7a872deaccdfc, base #265 corregida: líderes élite regionales ~35%, aura misma familia 12m, +20% daño/+25% movimiento, no acumulable, expira fuera de radio/muerte, HUD y anillo. Gate 24 suites sólo tras publicación 081A, añadir tests/enemy_leaders_smoke.gd. B/D mantienen colas vigentes, C reservado. Próximo A fases de jefes, revisar integración/pacing. Ver A-20261211-020. Sin afirmar rendimiento ni aceptación visual.
 
