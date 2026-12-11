@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-080A",
-  "distributionBase": "816aad268b3917575ab452e0981af891f9768c3b",
-  "sourceBase": "b56cf4639d315b370f21228261d43da27223984b",
-  "sourceCommit": "68902c8020db64847368f4f0b13a1bfc71b4c5c7",
+  "release": "GODOT-081A",
+  "distributionBase": "5c4ac629b3dcafd4645a39cdc94d6b1e1213589f",
+  "sourceBase": "68902c8020db64847368f4f0b13a1bfc71b4c5c7",
+  "sourceCommit": "be68fd5a67c4bcbfdcf5afbc8645ed2bf2a28f2a",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -26,6 +26,7 @@
     "tests/region_pack_activation_smoke.gd",
     "tests/telegraph_cache_smoke.gd",
     "tests/basic_ranged_flights_smoke.gd",
-    "tests/region_summon_ledger_smoke.gd"
+    "tests/region_summon_ledger_smoke.gd",
+    "tests/enemy_shields_smoke.gd"
   ]
 }
