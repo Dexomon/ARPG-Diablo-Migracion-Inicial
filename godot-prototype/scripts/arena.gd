@@ -274,6 +274,7 @@ func _ready() -> void:
 	player.attack_mode = MenuSettings.read_combat_mode() if _save_allowed else clampi(int(ProjectSettings.get_setting("edran/attack_mode",1)),0,2)
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	player.action_trace=action_trace
+	player.configure_feedback_pool("--pooled-feedback" in args)
 	player.character_class = selected_class
 	if inventory.mode() == "loot2":
 		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
@@ -288,6 +289,7 @@ func _ready() -> void:
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
 	audiovisual = Audiovisual.new()
+	audiovisual.configure_feedback_pool("--pooled-feedback" in args)
 	add_child(audiovisual)
 	player.presentation_event.connect(audiovisual.emit_event)
 	var listener := AudioListener3D.new()
@@ -782,7 +784,9 @@ func _dispose_world() -> void:
 	if is_instance_valid(hud.quest_label): hud.quest_label.get_parent().get_parent().show()
 	if is_instance_valid(_world_env): _world_env.environment = _base_environment
 	if is_instance_valid(camera): camera.size = 13
-	if is_instance_valid(player) and player.skill_runtime!=null: player.skill_runtime.clear_flights()
+	if is_instance_valid(player):
+		if player.skill_runtime!=null:player.skill_runtime.clear_flights()
+		if player.feedback.has_method("clear"):player.feedback.clear()
 	if is_instance_valid(_zone):
 		remove_child(_zone)
 		_zone.queue_free()
@@ -895,7 +899,7 @@ func _return_title() -> bool:
 
 func _exit_tree() -> void:
 	if action_trace.enabled:
-		var metadata:Dictionary={"renderer":ProjectSettings.get_setting("rendering/renderer/rendering_method","unknown"),"engine":Engine.get_version_info().get("string",""),"cache":workshop.preview_diagnostics() if workshop.ready() else {}}
+		var metadata:Dictionary={"renderer":ProjectSettings.get_setting("rendering/renderer/rendering_method","unknown"),"engine":Engine.get_version_info().get("string",""),"pooledFeedback":"--pooled-feedback" in OS.get_cmdline_user_args(),"serviceSkin":"--service-skin-v2" in OS.get_cmdline_user_args(),"cache":workshop.preview_diagnostics() if workshop.ready() else {}}
 		if action_trace.export_report("user://edran-action-profile.json",metadata):print("EDRAN action profile: ",ProjectSettings.globalize_path("user://edran-action-profile.json"))
 	_exiting = true
 	if _owns_menu_pause:

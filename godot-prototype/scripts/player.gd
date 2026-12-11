@@ -14,6 +14,7 @@ const Abilities = preload("res://scripts/abilities/controller.gd")
 const Status = preload("res://scripts/abilities/status_effects.gd")
 const Targeting = preload("res://scripts/abilities/targeting.gd")
 const Feedback = preload("res://scripts/abilities/feedback.gd")
+const PooledFeedback=preload("res://scripts/presentation_v2/action_feedback_pool/local_feedback.gd")
 const Progression = preload("res://scripts/progression/progression.gd")
 const Stats = preload("res://scripts/progression/stats.gd")
 var progression = Progression.new()
@@ -76,6 +77,13 @@ const Assets=preload("res://scripts/asset_core/asset_catalog.gd")
 var abilities = Abilities.new()
 var effects = Status.new()
 var feedback = Feedback.new()
+func configure_feedback_pool(enabled:bool)->bool:
+	if is_inside_tree():return false
+	if not enabled or feedback is PooledFeedback:return true
+	feedback.free()
+	feedback=PooledFeedback.new()
+	return true
+
 var skill_timer: float = 0.0
 var health = Health.new()
 var visual = Visual.new()
@@ -422,6 +430,7 @@ func _physics_process(delta: float) -> void:
 
 # New local expedition; preserve the character/progression authority.
 func reset_expedition(destination: Vector3) -> void:
+	if feedback is PooledFeedback:feedback.clear()
 	if skill_runtime != null: skill_runtime.reset()
 	global_position = destination
 	velocity = Vector3.ZERO

@@ -90,12 +90,13 @@ func consume(event:Dictionary)->bool:
 	_counts.played+=1
 	_reused+=1
 	return true
-func clear()->void:
+func clear(keep_cache:bool=true)->void:
 	while not _voices.is_empty(): _remove(_voices.size()-1)
 	_seen.clear()
 	_last.clear()
 	_clock=-1
-	# Keep warm streams for future zones; no async callbacks or queued frees.
+	if not keep_cache:_cache.clear()
+	# Default retains warm streams; explicit false releases resources until prewarm().
 func inspection()->Dictionary:
 	var r:=super.inspection()
 	r.merge({"pool2D":VOICE_CAP,"pool3D":VOICE_CAP,"free2D":_free_2d.size(),"free3D":_free_3d.size(),"warm":_warm,"cachedCues":_cache.size(),"leases":_reused,"simulated":simulate_playback})
