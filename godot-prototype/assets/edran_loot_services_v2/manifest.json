@@ -1,0 +1,203 @@
+{
+  "schema": "edran-loot-services-1",
+  "rarities": [
+    "común",
+    "poco común",
+    "épico",
+    "legendario",
+    "mítico"
+  ],
+  "qualities": [
+    "ordinaria",
+    "ancestral",
+    "primordial"
+  ],
+  "slots": [
+    "arma",
+    "casco",
+    "pecho",
+    "guantes",
+    "botas",
+    "anillo",
+    "amuleto"
+  ],
+  "bases": {
+    "mandoble": {
+      "slot": "arma",
+      "classes": [
+        "guerrero"
+      ]
+    },
+    "martillo": {
+      "slot": "arma",
+      "classes": [
+        "guerrero"
+      ]
+    },
+    "hacha": {
+      "slot": "arma",
+      "classes": [
+        "guerrero",
+        "paladín"
+      ]
+    },
+    "maza": {
+      "slot": "arma",
+      "classes": [
+        "paladín"
+      ]
+    },
+    "daga": {
+      "slot": "arma",
+      "classes": [
+        "cazador",
+        "asesino"
+      ]
+    },
+    "garras": {
+      "slot": "arma",
+      "classes": [
+        "asesino"
+      ]
+    },
+    "nudillos": {
+      "slot": "arma",
+      "classes": [
+        "monje"
+      ]
+    },
+    "arco": {
+      "slot": "arma",
+      "classes": [
+        "cazador"
+      ]
+    },
+    "baculo": {
+      "slot": "arma",
+      "classes": [
+        "arcanista",
+        "nigromante"
+      ]
+    },
+    "guadana": {
+      "slot": "arma",
+      "classes": [
+        "arcanista",
+        "nigromante"
+      ]
+    },
+    "varita": {
+      "slot": "arma",
+      "classes": [
+        "arcanista",
+        "nigromante"
+      ]
+    },
+    "casco": {
+      "slot": "casco"
+    },
+    "pecho": {
+      "slot": "pecho"
+    },
+    "guantes": {
+      "slot": "guantes"
+    },
+    "botas": {
+      "slot": "botas"
+    },
+    "anillo": {
+      "slot": "anillo"
+    },
+    "amuleto": {
+      "slot": "amuleto"
+    }
+  },
+  "services": {
+    "smith": {
+      "serviceId": "herrero-equipment",
+      "label": "Herrero",
+      "source": "023D"
+    },
+    "merchant": {
+      "serviceId": "mercader-shop",
+      "label": "Mercader",
+      "source": "023D"
+    },
+    "jeweler": {
+      "serviceId": "joyero-gems",
+      "label": "Joyero",
+      "source": "new"
+    },
+    "stash": {
+      "serviceId": "",
+      "label": "Alijo",
+      "source": "presentation_only"
+    },
+    "board": {
+      "serviceId": "tablon-quests",
+      "label": "Tablón",
+      "source": "new"
+    }
+  },
+  "styles": {
+    "común": {
+      "color": "#c3c1b7",
+      "sides": 3,
+      "label": "común"
+    },
+    "poco común": {
+      "color": "#80c7a1",
+      "sides": 4,
+      "label": "poco común"
+    },
+    "épico": {
+      "color": "#b49bea",
+      "sides": 5,
+      "label": "épico"
+    },
+    "legendario": {
+      "color": "#e9b562",
+      "sides": 6,
+      "label": "legendario"
+    },
+    "mítico": {
+      "color": "#e887b0",
+      "sides": 8,
+      "label": "mítico"
+    },
+    "primordial": {
+      "color": "#f6a077",
+      "sides": 10,
+      "label": "primordial"
+    }
+  },
+  "states": {
+    "available": {
+      "label": "Disponible",
+      "symbol": "+"
+    },
+    "focused": {
+      "label": "Seleccionado",
+      "symbol": ">"
+    },
+    "blocked": {
+      "label": "No disponible",
+      "symbol": "×"
+    },
+    "busy": {
+      "label": "En uso",
+      "symbol": "…"
+    },
+    "unknown": {
+      "label": "Sin confirmar",
+      "symbol": "?"
+    }
+  },
+  "limits": {
+    "pool": 64,
+    "snapshot": 512,
+    "low": 16,
+    "standard": 32,
+    "high": 64
+  }
+}
