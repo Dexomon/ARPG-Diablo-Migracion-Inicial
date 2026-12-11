@@ -29,7 +29,18 @@ const DATA := [
     ],
     "guardianZone": "l1",
     "minLevel": 15,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l1",
+      "m1",
+      "c1",
+      "f1"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/c1/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/cenizas/rift",
@@ -59,7 +70,18 @@ const DATA := [
     ],
     "guardianZone": "l1",
     "minLevel": 15,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l1",
+      "s1",
+      "r1",
+      "f1"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/r1/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/cenizas/extreme_rift",
@@ -90,7 +112,19 @@ const DATA := [
     ],
     "guardianZone": "l1",
     "minLevel": 70,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l1",
+      "s1",
+      "r1",
+      "h1",
+      "f1"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/h1/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/escarcha/contract",
@@ -122,7 +156,20 @@ const DATA := [
     ],
     "guardianZone": "l2",
     "minLevel": 29,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l2",
+      "m2",
+      "c2",
+      "h2",
+      "r2",
+      "f2"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/r2/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/escarcha/rift",
@@ -153,30 +200,46 @@ const DATA := [
     ],
     "guardianZone": "l2",
     "minLevel": 29,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l2",
+      "s2",
+      "h2",
+      "r2",
+      "f2"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/r2/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/escarcha/extreme_rift",
     "act": 2,
-    "title": "Circuito glacial",
+    "title": "Circuito glacial de regreso",
     "activityType": "extreme_rift",
     "dungeonId": "caverns",
     "route": [
       "f2",
       "r2",
       "h2",
-      "c2",
+      "s2",
+      "l2",
       "m2",
+      "c2",
+      "h2",
+      "s2",
       "l2"
     ],
     "objectives": [
       {
         "kind": "inspect",
-        "siteId": "site/r2/ruin"
+        "siteId": "site/c2/ruin"
       },
       {
         "kind": "inspect",
-        "siteId": "site/m2/altar"
+        "siteId": "site/s2/altar"
       },
       {
         "kind": "report",
@@ -185,7 +248,24 @@ const DATA := [
     ],
     "guardianZone": "l2",
     "minLevel": 70,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l2",
+      "s2",
+      "h2",
+      "c2",
+      "m2",
+      "l2",
+      "s2",
+      "h2",
+      "r2",
+      "f2"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/c2/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/ciudadela/contract",
@@ -215,7 +295,18 @@ const DATA := [
     ],
     "guardianZone": "l3",
     "minLevel": 43,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l3",
+      "m3",
+      "c3",
+      "f3"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/c3/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/ciudadela/rift",
@@ -245,7 +336,18 @@ const DATA := [
     ],
     "guardianZone": "l3",
     "minLevel": 43,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l3",
+      "r3",
+      "h3",
+      "f3"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/h3/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/ciudadela/extreme_rift",
@@ -275,7 +377,18 @@ const DATA := [
     ],
     "guardianZone": "l3",
     "minLevel": 70,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l3",
+      "s3",
+      "c3",
+      "f3"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/c3/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/abismo/contract",
@@ -307,7 +420,20 @@ const DATA := [
     ],
     "guardianZone": "l4",
     "minLevel": 57,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l4",
+      "s4",
+      "m4",
+      "c4",
+      "r4",
+      "f4"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/r4/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/abismo/rift",
@@ -337,7 +463,18 @@ const DATA := [
     ],
     "guardianZone": "l4",
     "minLevel": 57,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l4",
+      "h4",
+      "r4",
+      "f4"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/r4/ruin"
+    },
+    "guardianIntentOnly": true
   },
   {
     "id": "expedition-v2/abismo/extreme_rift",
@@ -368,6 +505,18 @@ const DATA := [
     ],
     "guardianZone": "l4",
     "minLevel": 70,
-    "status": "proposal"
+    "status": "proposal",
+    "returnRoute": [
+      "l4",
+      "s4",
+      "h4",
+      "r4",
+      "f4"
+    ],
+    "eventReference": {
+      "templateId": "ruin-research",
+      "siteId": "site/r4/ruin"
+    },
+    "guardianIntentOnly": true
   }
 ]
