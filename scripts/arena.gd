@@ -105,6 +105,7 @@ var session = Session.new()
 var hud = Hud.new()
 var remaining: int = 0
 # Pending roaming actors are logical members of the current expedition.
+const PackActivation=preload("res://scripts/integration/region_pack_activation.gd")
 const REGION_SPAWN_RADIUS := 42.0
 const REGION_SPAWN_BATCH := 32
 var _region_spawn_pending: Array[Dictionary] = []
@@ -1243,15 +1244,11 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 	if _region_spawn_pending.is_empty():
 		_region_population_last_usec=Time.get_ticks_usec()-started_usec
 		return
-	var nearby: Array[Dictionary] = []
-	for row in _region_spawn_pending:
-		var distance: float = origin.distance_squared_to(row.pos)
-		if distance<=REGION_SPAWN_RADIUS*REGION_SPAWN_RADIUS:
-			nearby.append({"row":row,"distance":distance})
-	nearby.sort_custom(func(a,b): return a.distance<b.distance if a.distance!=b.distance else a.row.spawn.id<b.row.spawn.id)
+	# Preserve full roaming groups: nearest member brings its pack into play.
+	# A group that doesn't fit waits for the next bounded tick.
+	var nearby:=PackActivation.select(_region_spawn_pending,origin,REGION_SPAWN_RADIUS,REGION_SPAWN_BATCH)
 	var consumed := {}
-	for i in range(mini(nearby.size(),REGION_SPAWN_BATCH)):
-		var row: Dictionary = nearby[i].row
+	for row in nearby:
 		var member: Dictionary = row.spawn
 		consumed[member.id]=true
 		remaining-=1
