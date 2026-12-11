@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: GODOT-072A candidato
+071A gate 48711888769 SUCCESS y play 4df8296a932d2117759834c77a0f59773ae2d80e. Fuente A #216 bfcadd189498478a57450836b879b2a1e67fbe0c, base #214 fa1d93bd67a0bef7857a9c7cd145e77cf48284cf. Persecución regional histéresis 18/28m, alerta confirmada a miembros del mismo pack/visita, no cambiar daño/XP/guardado. Gate 19 suites con dormancy ampliado. B/D continúan sus colas, C reservado. Próximo A revisar variedad de comportamiento por familia y eventos legacy; integración B/D por SHA y gate. Ver A-20261211-010. No afirmar presión de combate, FPS o visual Windows sin playtest.
+
+---
+
 # VIGENTE — 11/12/2026 | A: GODOT-071A candidato
 070A gate 48711670957 SUCCESS y play 794b4b1793c17e5a5ada8eba347d353bd2d214c9. Fuente A #214 fa1d93bd67a0bef7857a9c7cd145e77cf48284cf, base #212 ee1fd836947a36d1b49b3dd1fa1264108e313dd1. Selección determinista de hordas completas dentro del batch 32/radio 42m, mantiene población/IDs/autoridad. Gate 19 suites incl. region_pack_activation_smoke. D ampliado 042D–077D, B continúa, C reservado. Próximo A revisar aggro/ritmo y adaptación regional, validar en PC antes de afirmar rendimiento. Ver A-20261211-009.
 
