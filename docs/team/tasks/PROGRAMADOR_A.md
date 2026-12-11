@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 077A candidato
+076A gate 48715058988 SUCCESS y play 41a2e5fdb26c0c2f8fa4326c365cee2d82d016c6. #236 HEAD 6f25b860eb71976d98a5d5d0cc15003209a47e72, base #232 6d6cad95e72be4f6898a1230f5003b45ad1b2cf4. Primeros eventos aleatorios: emboscada/altar maldito (élite y escoltas), 10/4 máximo adicional, semilla, contacto 12m, estado inicio/fin, recompensas de enemigos normales, sin premio extra. Gate 22 suites ampliadas. Próximos A fuente/cristal, cofre/tesoro, mercader/jefe errantes, escudos/líderes, fase jefes, recuperación legacy y revisión C. B/D colas vigentes, no reasignar C. Ver A-20261211-015. No afirmar aceptación visual/FPS.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 076A candidato
 075A gate 48714749502 SUCCESS y play 624c3238eb92067e900490df8ba18cebeb7a11c7. #232 HEAD 6d6cad95e72be4f6898a1230f5003b45ad1b2cf4, base #228 951f9d6020503ae1689bc5de1fac111dc932e65d. Invocadores regionales (cultistas y 30% determinista magos/fantasmas elegibles), 3 slots, reposición 15s, 3 generaciones/slot, 48 por región/expedición, hasta 2 por tick incluidos batch32, ledger regional y recompensas normales, no recursión. Gate 22 suites incl. region_summon_ledger_smoke. Próximo eventos aleatorios legacy, 8 tipos originales, integrar por separado. B/D cola vigente, C sin nueva tarea. Ver A-20261211-014. Falta playtest de presión, FPS y arte.
 
