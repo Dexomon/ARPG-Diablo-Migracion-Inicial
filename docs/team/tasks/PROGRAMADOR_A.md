@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: GODOT-074A candidato
+073A gate 48713466920 SUCCESS y play 2243cf9871f5f7211894b4b2b1e05733573837ca. #226 HEAD 33de965baf032dd4f0337257cb1a52e0801a1832, base #218 0941d96465e499e9498fbc3d3cc76a1cb03d8885. Ataques básicos a distancia Cazador/Arcanista/Nigromante con vuelo visible por clase, alcance 7/5.5/5, HUD y anillo durante ataque, impacto una vez, pausa y limpieza, daño al contacto. Gate 21 suites incl. basic_ranged_flights_smoke. A recibe auditoría C #220, revisar 56 filas y prioridades antes de próximo bloque; no repetir. B/D cola intacta. Ver A-20261211-012. Validación visual y pacing pendientes.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 072A gate, 073A candidato
 071A publicada 4df8296a932d2117759834c77a0f59773ae2d80e. 072A #216 bfcadd189498478a57450836b879b2a1e67fbe0c gate 48712179725 en ejecución, no modificar plan hasta resultado. 073A #218 0941d96465e499e9498fbc3d3cc76a1cb03d8885 base #216 exacta, cache de geometrías de telegraph (cap 64), material compartido, conserva impacto y transform. Gate siguiente 20 suites con tests/telegraph_cache_smoke.gd tras 072A validada. B/D cola intacta, C reservado. Ver A-20261211-011. No afirmar FPS/visual/presión sin PC.
 
