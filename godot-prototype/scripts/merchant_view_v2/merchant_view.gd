@@ -4,6 +4,8 @@ const Trade = preload("res://scripts/merchant_core/trade.gd")
 const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 const Art = preload("res://scripts/ui/item_symbols.gd")
 const Service=preload("res://scripts/ui/service_layout.gd")
+const UX=preload("res://scripts/presentation_v2/merchant_ux/ux_model.gd")
+const UX_ART="res://assets/edran_merchant_ux_v2/"
 const TITLES := ["Comprar","Vender","Recomprar"]
 const ERRORS := {"expired":"Oferta vencida","empty":"Sin existencias","protected":"Pieza protegida","capacity":"Mochila llena","funds":"Saldo insuficiente","overflow":"Saldo fuera de rango"}
 var art := Art.new()
@@ -22,8 +24,12 @@ var cancel := Button.new()
 var _tabs:Array[Button]=[]
 var backpack:=ItemList.new()
 var stock_label:Label
-const SLOT_IDS=["","arma","casco","pecho","guantes","botas","anillo","amuleto"]
-const SLOT_LABELS=["Todos","Armas","Cascos","Armaduras","Guantes","Botas","Anillos","Amuletos"]
+var bag_label:Label
+var _ux_icons:Dictionary={}
+var _offer_counts:Dictionary={}
+var _bag_summary:Dictionary={}
+const SLOT_IDS=UX.SLOT_IDS
+const SLOT_LABELS=UX.SLOT_LABELS
 var _slot_index:=0
 var _slot_buttons:Array[Button]=[]
 var compare_provider:Callable
@@ -45,7 +51,7 @@ func _ready():
 		b.toggle_mode=true
 		b.button_group=group
 		b.set_pressed_no_signal(i==0)
-		if i>0:b.icon=art.icon(SLOT_IDS[i])
+		b.icon=_ux_icon("all") if i==0 else art.icon(SLOT_IDS[i])
 		b.add_theme_constant_override("icon_max_width",20)
 		b.pressed.connect(_set_slot.bind(i))
 		types.add_child(b)
@@ -57,6 +63,7 @@ func _ready():
 	mode.hide()
 	bar.add_child(search)
 	search.placeholder_text = "Buscar pieza o ranura"
+	search.max_length=128
 	search.size_flags_horizontal = SIZE_EXPAND_FILL
 	var panels := HBoxContainer.new()
 	frame.add_child(panels)
@@ -65,7 +72,8 @@ func _ready():
 	stock_label=Style.label(left,"Mercancía",Service.GOLD,20)
 	left.add_child(offers)
 	Service.grid(offers,3,106)
-	var right:=Style.section(panels,"Tu mochila")
+	var right:=Style.section(panels,"")
+	bag_label=Style.label(right,"Mochila",Service.GOLD,20)
 	right.add_child(backpack)
 	Service.grid(backpack,3,92)
 	backpack.custom_minimum_size.y=210
@@ -74,9 +82,12 @@ func _ready():
 	scroll.custom_minimum_size.y=160
 	scroll.size_flags_vertical=SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
-	right.add_child(comparison)
 	right.add_child(scroll)
-	scroll.add_child(details)
+	var detail_body:=VBoxContainer.new()
+	detail_body.size_flags_horizontal=SIZE_EXPAND_FILL
+	scroll.add_child(detail_body)
+	detail_body.add_child(comparison)
+	detail_body.add_child(details)
 	details.size_flags_horizontal=SIZE_EXPAND_FILL
 	details.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var footer := HBoxContainer.new()
@@ -142,22 +153,45 @@ func _select_bag(index:int)->void:
 			_select(i)
 			return
 
+func _ux_icon(key:String)->Texture2D:
+	if not _ux_icons.has(key):
+		var path:=UX_ART+key+".svg"
+		_ux_icons[key]=load(path) as Texture2D if ResourceLoader.exists(path,"Texture2D") else null
+	return _ux_icons[key]
+
 func _list():
 	_clear()
 	offers.clear()
 	backpack.clear()
-	stock_label.text=["Mercancía","Objetos para vender","Recompra de esta sesión"][mode.selected]
+	_offer_counts.clear()
+	for key in SLOT_IDS:_offer_counts[key]=0
+	var bag_used:=0
+	var query:=search.text.strip_edges().to_lower()
+	var action:String=Trade.ACTIONS[mode.selected]
 	for row in data.get("offers",[]):
-		if row.action=="sell" and _slot_matches(row):
-			var b:=backpack.add_item(("Protegido · " if row.protected else "")+row.name,art.icon(row.slot))
-			backpack.set_item_metadata(b,row.id)
-			backpack.set_item_tooltip(b,row.name+("\nProtegido" if row.protected else "\nSeleccioná para vender"))
-	for row in data.get("offers",[]):
-		if row.action != Trade.ACTIONS[mode.selected] or not _slot_matches(row): continue
-		if not search.text.is_empty() and not search.text.to_lower() in (row.name+" "+row.slot).to_lower(): continue
-		var idx := offers.add_item("%s · %d %s" % [row.name,row.price,data.currency],art.icon(row.slot))
+		if row.action=="sell":
+			bag_used+=1
+			if _slot_matches(row):
+				var b:=backpack.add_item(("Protegido · " if row.protected else "")+row.name,art.icon(row.slot))
+				backpack.set_item_metadata(b,row.id)
+				backpack.set_item_tooltip(b,row.name+("\nProtegido" if row.protected else "\nSeleccioná para vender"))
+		if row.action!=action:continue
+		_offer_counts[""]+=1
+		if _offer_counts.has(row.slot) and row.slot!="":_offer_counts[row.slot]+=1
+		if not _slot_matches(row):continue
+		if not query.is_empty() and not query in (row.name+" "+row.slot).to_lower():continue
+		var idx:=offers.add_item("%s · %d %s"%[row.name,row.price,data.currency],art.icon(row.slot))
 		offers.set_item_metadata(idx,row.id)
 		offers.set_item_tooltip(idx,row.name+"\n"+row.get("description","")+"\n"+str(row.price)+" "+data.currency+("\nProtegido" if row.protected else ""))
+	for i in SLOT_IDS.size():
+		_slot_buttons[i].text="%s (%d)"%[SLOT_LABELS[i],_offer_counts[SLOT_IDS[i]]]
+	stock_label.text="%s · %d de %d"%[["Mercancía","Objetos para vender","Recompra de esta sesión"][mode.selected],offers.item_count,_offer_counts[SLOT_IDS[_slot_index]]]
+	# Each sell row corresponds to one bag item; freeSlots is supplied by authority.
+	_bag_summary=UX.bag_capacity(bag_used,bag_used+int(data.get("freeSlots",0)))
+	bag_label.text=str(_bag_summary.get("text","Mochila"))
+	if not _bag_summary.is_empty():bag_label.text+=" · %d libres"%_bag_summary.free
+	if offers.item_count==0:
+		details.text="No hay piezas en esta categoría o búsqueda." if not query.is_empty() or _slot_index!=0 else "No hay ofertas disponibles en esta pestaña."
 
 func _select(index: int):
 	var id: String = offers.get_item_metadata(index)
@@ -185,14 +219,29 @@ func _confirm():
 
 func _show_compare(result:Dictionary)->void:
 	Style.label(comparison,"AL EQUIPAR",Service.GOLD,17)
-	if result.has("current"):Style.label(comparison,"Reemplaza: "+str(result.current),Style.MUTED,13)
-	if not result.get("available",false):
-		Style.label(comparison,str(result.get("reason","Comparación no disponible")),Style.MUTED,13)
+	var display:=UX.comparison(result)
+	if display.is_empty():
+		Style.label(comparison,"Comparación no disponible",Style.MUTED,13)
 		return
-	for metric in result.metrics:
-		var delta:float=metric.new-metric.old
-		var color:=Color("#77c9a0") if delta>.00001 else (Color("#e39a90") if delta<-.00001 else Style.MUTED)
-		var change:="↑ " if delta>.00001 else ("↓ " if delta<-.00001 else "= ")
-		var formatted:="%+.1f%%"%(delta/metric.old*100.0) if absf(metric.old)>.00001 else "%+.2f"%delta
-		var line:=Style.label(comparison,"%s  %.2f → %.2f   %s%s"%[metric.name,metric.old,metric.new,change,formatted],color,15)
+	if not display.available:
+		Style.label(comparison,str(display.reason),Style.MUTED,13)
+		return
+	Style.label(comparison,"Reemplaza: "+str(display.current),Style.MUTED,13)
+	for i in display.rows.size():
+		var metric:Dictionary=display.rows[i]
+		var original:Dictionary=result.metrics[i]
+		var delta:float=float(original.new)-float(original.old)
+		var percent:float=delta/float(original.old)*100.0 if absf(float(original.old))>.00001 else 0.0
+		var suffix:=" (%+.1f%%)"%percent if absf(float(original.old))>.00001 and is_finite(percent) else ""
+		var color:=Color("#77c9a0") if metric.direction=="up" else (Color("#e39a90") if metric.direction=="down" else Style.MUTED)
+		var row:=HBoxContainer.new()
+		comparison.add_child(row)
+		var icon:=TextureRect.new()
+		icon.texture=_ux_icon(metric.direction)
+		icon.custom_minimum_size=Vector2(22,22)
+		icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(icon)
+		var line:=Style.label(row,"%s  %s → %s   %s%s"%[metric.name,metric.oldText,metric.newText,metric.changeText,suffix],color,15)
+		line.size_flags_horizontal=SIZE_EXPAND_FILL
 		line.tooltip_text="Comparación sin efectos temporales"
