@@ -1,0 +1,237 @@
+{
+  "schema": "edran-progression-art-1",
+  "kinds": [
+    "weapon",
+    "armor",
+    "jewelry",
+    "ofensiva",
+    "defensiva",
+    "utilidad",
+    "dominio",
+    "menor",
+    "notable",
+    "especializacion",
+    "engarce",
+    "maestria",
+    "clave",
+    "raiz"
+  ],
+  "states": [
+    "locked",
+    "available",
+    "assigned",
+    "active",
+    "inactive",
+    "unknown"
+  ],
+  "fixtures": {
+    "confirmed": true,
+    "fixture": true,
+    "revision": 1,
+    "boards": [
+      {
+        "id": "cube",
+        "title": "Cubo de resonancias",
+        "summary": "Presupuesto ilustrativo 7/12",
+        "nodes": [
+          {
+            "id": "cube/weapon",
+            "label": "Familia de arma",
+            "kind": "weapon",
+            "status": "available",
+            "position": [
+              24,
+              32
+            ],
+            "detail": "Poder de muestra · no se puede asignar"
+          },
+          {
+            "id": "cube/armor",
+            "label": "Familia de armadura",
+            "kind": "armor",
+            "status": "assigned",
+            "position": [
+              284,
+              32
+            ],
+            "detail": "Poder de muestra · no se puede asignar"
+          },
+          {
+            "id": "cube/jewelry",
+            "label": "Familia de joyería",
+            "kind": "jewelry",
+            "status": "active",
+            "position": [
+              544,
+              32
+            ],
+            "detail": "Poder de muestra · no se puede asignar"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": "paragon",
+        "title": "Paragon",
+        "summary": "Rango y puntos ilustrativos",
+        "nodes": [
+          {
+            "id": "paragon/ofensiva",
+            "label": "ofensiva",
+            "kind": "ofensiva",
+            "status": "locked",
+            "position": [
+              24,
+              32
+            ],
+            "detail": "Puntos informados de muestra: 0"
+          },
+          {
+            "id": "paragon/defensiva",
+            "label": "defensiva",
+            "kind": "defensiva",
+            "status": "available",
+            "position": [
+              284,
+              32
+            ],
+            "detail": "Puntos informados de muestra: 1"
+          },
+          {
+            "id": "paragon/utilidad",
+            "label": "utilidad",
+            "kind": "utilidad",
+            "status": "assigned",
+            "position": [
+              24,
+              172
+            ],
+            "detail": "Puntos informados de muestra: 2"
+          },
+          {
+            "id": "paragon/dominio",
+            "label": "dominio",
+            "kind": "dominio",
+            "status": "active",
+            "position": [
+              284,
+              172
+            ],
+            "detail": "Puntos informados de muestra: 3"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": "atlas",
+        "title": "Atlas pasivo",
+        "summary": "Conexiones ilustrativas, no rutas reales",
+        "nodes": [
+          {
+            "id": "atlas/raiz",
+            "label": "raiz",
+            "kind": "raiz",
+            "status": "locked",
+            "position": [
+              24,
+              24
+            ],
+            "detail": "Nodo de muestra; requisitos informados por A"
+          },
+          {
+            "id": "atlas/menor",
+            "label": "menor",
+            "kind": "menor",
+            "status": "available",
+            "position": [
+              274,
+              24
+            ],
+            "detail": "Nodo de muestra; requisitos informados por A"
+          },
+          {
+            "id": "atlas/notable",
+            "label": "notable",
+            "kind": "notable",
+            "status": "assigned",
+            "position": [
+              524,
+              24
+            ],
+            "detail": "Nodo de muestra; requisitos informados por A"
+          },
+          {
+            "id": "atlas/especializacion",
+            "label": "especializacion",
+            "kind": "especializacion",
+            "status": "active",
+            "position": [
+              24,
+              154
+            ],
+            "detail": "Nodo de muestra; requisitos informados por A"
+          },
+          {
+            "id": "atlas/engarce",
+            "label": "engarce",
+            "kind": "engarce",
+            "status": "inactive",
+            "position": [
+              274,
+              154
+            ],
+            "detail": "Nodo de muestra; requisitos informados por A"
+          },
+          {
+            "id": "atlas/maestria",
+            "label": "maestria",
+            "kind": "maestria",
+            "status": "unknown",
+            "position": [
+              524,
+              154
+            ],
+            "detail": "Nodo de muestra; requisitos informados por A"
+          },
+          {
+            "id": "atlas/clave",
+            "label": "clave",
+            "kind": "clave",
+            "status": "locked",
+            "position": [
+              24,
+              284
+            ],
+            "detail": "Nodo de muestra; requisitos informados por A"
+          }
+        ],
+        "edges": [
+          [
+            "atlas/raiz",
+            "atlas/menor"
+          ],
+          [
+            "atlas/menor",
+            "atlas/notable"
+          ],
+          [
+            "atlas/notable",
+            "atlas/especializacion"
+          ],
+          [
+            "atlas/especializacion",
+            "atlas/engarce"
+          ],
+          [
+            "atlas/engarce",
+            "atlas/maestria"
+          ],
+          [
+            "atlas/maestria",
+            "atlas/clave"
+          ]
+        ]
+      }
+    ]
+  }
+}
