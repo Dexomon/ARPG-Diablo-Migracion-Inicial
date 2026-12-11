@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 067A corrección de compilación
+066A sigue publicada 3cc3ecc691d9e26a3a3ab147f596998fa6a0da3e. Run 48707862352 de 067A falló por inferencia de tipo de origin en arena.gd; corregido Vector3 explícito en #206 HEAD 2c8da9e82d684b7590b898ecb9fa0edd3576ed8b. Repetir gate completo 16 suites sin bajar criterios. B #207/208 Actos IV/V candidatos; D continúa cola. C reservado. Próximo A 068A reutilización perezosa de números flotantes y efectos, sin asignación masiva por enemigo. Ver A-20261211-004.
+
+---
+
 # VIGENTE — 11/12/2026 | A: GODOT-067A candidato
 066A gate 48706090368 SUCCESS y play 3cc3ecc691d9e26a3a3ab147f596998fa6a0da3e. Fuente A #206 c8bf3a46553b3e0401568620666eb8e8e5fc0904, base #204 992b1196e32c8a9aeb2cad1c3fd351c0204ad32b. Presentación de pickup perezosa >26m, histéresis 26/30m, actualización central 5Hz, conserva arte/recogida. Gate 16 suites con pickup_presentation_smoke. D #202/203 no activos, evaluar dependencias y equivalencia visual; B #205 Acto III candidato parcial, no activar. B/D conservan cola, C reservado. Ver A-20261211-003. No cambiar proyecto/saves.
 
