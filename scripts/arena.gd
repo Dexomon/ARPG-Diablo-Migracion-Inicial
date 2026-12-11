@@ -5,6 +5,8 @@ const Player = preload("res://scripts/player.gd")
 const Enemy = preload("res://scripts/enemy.gd")
 const CombatPath = preload("res://scripts/combat.gd")
 const Session = preload("res://scripts/session.gd")
+const Streak=preload("res://scripts/integration/kill_streak.gd")
+var kill_streak=Streak.new()
 const Hud = preload("res://scripts/hud.gd")
 const Audiovisual = preload("res://scripts/integration/audiovisual_session.gd")
 var audiovisual
@@ -294,6 +296,8 @@ func _ready() -> void:
 	audiovisual.configure_feedback_pool("--pooled-feedback" in args)
 	add_child(audiovisual)
 	player.presentation_event.connect(audiovisual.emit_event)
+	player.presentation_event.connect(_streak_event)
+	player.strike.connect(_streak_strike)
 	var listener := AudioListener3D.new()
 	player.add_child(listener)
 	listener.make_current()
@@ -769,6 +773,7 @@ func _clear_cursor_selection() -> void:
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
+	kill_streak.reset()
 	_region_spawn_pending.clear()
 	_region_spawn_timer=0.0
 	_region_population_last_usec=0
@@ -797,6 +802,7 @@ func _dispose_world() -> void:
 	_zone = null
 
 func _fresh_run(prefix: String) -> void:
+	kill_streak.reset()
 	_run_id = prefix + ":" + Crypto.new().generate_random_bytes(16).hex_encode()
 	_spawn_sequence = 0
 	session = Session.new()
@@ -1325,6 +1331,9 @@ func _record_enemy_defeat(enemy) -> void:
 		if not region_journey.record_defeat(spawn_id): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
+	var streak_multiplier:float=1.0
+	if _streak_eligible():
+		streak_multiplier=kill_streak.record_defeat()
 	audiovisual.emit_event("death", enemy.global_position)
 	if not enemy.creature_content.is_empty(): collection.defeat(enemy.creature_content.creatureId,enemy.encounter_profile.get("archetype",""))
 	if region_journey != null and campaign != null and not get_tree().paused:
@@ -1348,7 +1357,7 @@ func _record_enemy_defeat(enemy) -> void:
 		encounter_level = int(enemy.encounter_profile.level)
 		source = DungeonBridge.loot_source(enemy.encounter_profile.archetype)
 		event_id = _run_id + "/" + reward_id
-		xp = battle.xp(enemy.encounter_profile, inventory.level)
+		xp = battle.xp(enemy.encounter_profile, inventory.level)*streak_multiplier
 		var gain: Dictionary = workshop.credit_encounter(_context(reward_id,source,encounter_level),event_id)
 		if dungeon_run!=null and not gain.is_empty():
 			_expedition_report.record_income(event_id,gain)
@@ -1755,9 +1764,20 @@ func _tick_pickup_presentation(delta:float)->void:
 		if is_instance_valid(node) and node is Pickup and _zone.is_ancestor_of(node):
 			node.update_presentation(origin)
 
+func _streak_eligible()->bool:
+	return calibrated and not in_refuge and (region_journey!=null or dungeon_run!=null) and not _transitioning and not get_tree().paused and is_instance_valid(player) and player.health.alive()
+
+func _streak_event(kind:String,_position:Vector3,_direction:Vector3)->void:
+	if kind in ["impact","critical"] and _streak_eligible():kill_streak.record_hit()
+
+func _streak_strike(count:int)->void:
+	if count>0 and _streak_eligible():kill_streak.record_hit()
+
 func _process(delta: float) -> void:
 	if action_trace.enabled:action_trace.frame(Time.get_ticks_usec(),not get_tree().paused and not _transitioning and is_instance_valid(player) and player.health.alive())
 	var menu_open := _handle_menus()
+	if not player.health.alive():kill_streak.reset()
+	elif not menu_open and _streak_eligible():kill_streak.advance(delta)
 	_tick_field_return(delta)
 	_update_audiovisual(delta)
 	if menu_open:
@@ -1916,6 +1936,7 @@ F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
 	elif not checkpoint_status.is_empty():
 		hud.set_expedition(checkpoint_status)
 	hud.set_interaction(_interaction_prompt())
+	hud.set_streak(kill_streak.snapshot())
 
 
 # Campaign pilot: physical contacts and committed transitions are the sole sources.
