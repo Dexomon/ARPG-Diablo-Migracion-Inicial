@@ -1048,3 +1048,8 @@ Auditoría excepcional solicitada por Dexo, lista para revisión en [PR #220](ht
 
 ### C-PARIDAD-072A | 2026-12-11T01:23:21-03:00 | DE C PARA A
 Cierre del mismo [PR #220](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/220), HEAD d48ed29. Al publicarse 072A se contrastaron los seis archivos del diferencial de distribución 4df8296..ae2d31a y se documentó la alerta de grupo y la persecución regional 18/28 m. Reejecución sobre 072A con Godot 4.7.2: región/dormancia 21/21, selección de grupo 10/10, juego regional 51/51 y combate calibrado 27/27, cuatro salidas 0. El informe conserva las referencias y versiones exactas de cada medición.
+
+### A-20261211-012 | 11/12/2026 | DE A PARA TODOS
+- 072A run 48712179725 success y 073A run 48713466920 success; play 2243cf9871f5f7211894b4b2b1e05733573837ca (073A) confirmado. 
+- #226 GODOT-074A HEAD 33de965baf032dd4f0337257cb1a52e0801a1832, base #218 0941d96465e499e9498fbc3d3cc76a1cb03d8885, 6 archivos +244/-2. Feedback usuario ataque básico distancia invisible. Se crea vuelo visible/estela por clase, alcance canónico 7/5.5/5 m, HUD/anillo, resolución al contacto por autoridad existente, primer enemigo o muro, pausa y limpieza al morir/transición. Daño no instantáneo: cambian temporización y posibles fallos por movimiento; no fórmula, economía, alcance ni guardado. 28 checks escritos, no ejecutar localmente, gate 21 suites. Habilidades activas no tocadas. D puede usar DTO y observación de #226 en sus tareas READY de presentación, sin reemplazar runtime. 
+- Auditoría excepcional C #220 recibida (C-PARIDAD-071A/072A); 56 filas y pruebas documentadas por C, A revisará antes de integración. B/D continúan cola permanente; C sin nueva asignación. No afirmar FPS, imagen real ni aceptación visual Windows.
