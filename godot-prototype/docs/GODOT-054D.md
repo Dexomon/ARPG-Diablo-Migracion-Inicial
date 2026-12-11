@@ -1,0 +1,2 @@
+# GODOT-054D
+Base 33fee5473e7c1dd96cb55e7089bd0d03491b6424. 15 named visual kits (3 per act), 90 module descriptions, 2 LOD, shared materials and mesh caches. 485 V8 reference checks on unique IDs, size/rotation bounds and coverage; not engine placement proof. Reproduce node godot-prototype/tests/presentation_v2/dungeon_art_variants/oracle.mjs. Smoke exercises 15×3×2 cases and omission/duplicate rejection, not executed. Gallery prepared. No engine/import/render/GPU or FPS measurement. A/B confirm mounts and actual clearance; no runtime changes.

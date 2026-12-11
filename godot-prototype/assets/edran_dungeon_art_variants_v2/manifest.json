@@ -1,0 +1,1040 @@
+{
+  "schema": "edran-dungeon-art-1",
+  "rows": [
+    {
+      "id": "dungeon-art/forest/root-cellar",
+      "biome": "forest",
+      "theme": "root-cellar",
+      "variant": "base",
+      "accent": "#8c7852",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "band"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/forest/moss-crypt",
+      "biome": "forest",
+      "theme": "moss-crypt",
+      "variant": "weathered",
+      "accent": "#657855",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "cap"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/forest/timber-fort",
+      "biome": "forest",
+      "theme": "timber-fort",
+      "variant": "base",
+      "accent": "#998764",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "ribs"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/ash/salt-cave",
+      "biome": "ash",
+      "theme": "salt-cave",
+      "variant": "base",
+      "accent": "#bc9a65",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "band"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/ash/sun-tomb",
+      "biome": "ash",
+      "theme": "sun-tomb",
+      "variant": "weathered",
+      "accent": "#b98a57",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "cap"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/ash/sandstone-keep",
+      "biome": "ash",
+      "theme": "sandstone-keep",
+      "variant": "base",
+      "accent": "#947650",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "ribs"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/frost/ice-cavern",
+      "biome": "frost",
+      "theme": "ice-cavern",
+      "variant": "base",
+      "accent": "#a2c2d7",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "band"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/frost/frost-crypt",
+      "biome": "frost",
+      "theme": "frost-crypt",
+      "variant": "weathered",
+      "accent": "#748fa5",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "cap"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/frost/winter-fort",
+      "biome": "frost",
+      "theme": "winter-fort",
+      "variant": "base",
+      "accent": "#b6c3cb",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "ribs"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/citadel/cistern",
+      "biome": "citadel",
+      "theme": "cistern",
+      "variant": "base",
+      "accent": "#a6977e",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "band"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/citadel/catacomb",
+      "biome": "citadel",
+      "theme": "catacomb",
+      "variant": "weathered",
+      "accent": "#78758b",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "cap"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/citadel/bronze-keep",
+      "biome": "citadel",
+      "theme": "bronze-keep",
+      "variant": "base",
+      "accent": "#b59560",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "ribs"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/abyss/obsidian-cave",
+      "biome": "abyss",
+      "theme": "obsidian-cave",
+      "variant": "base",
+      "accent": "#8d72a0",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "band"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "band"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/abyss/memory-crypt",
+      "biome": "abyss",
+      "theme": "memory-crypt",
+      "variant": "weathered",
+      "accent": "#706883",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "cap"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "cap"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-art/abyss/fractured-fort",
+      "biome": "abyss",
+      "theme": "fractured-fort",
+      "variant": "base",
+      "accent": "#ac8e88",
+      "modules": [
+        {
+          "kind": "floor",
+          "surface": "ground",
+          "size": [
+            3,
+            0.08,
+            3
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "wall",
+          "surface": "wall",
+          "size": [
+            3,
+            2.4,
+            0.18
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "corner",
+          "surface": "wall",
+          "size": [
+            0.45,
+            2.4,
+            0.45
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "entry",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.7,
+            0.55
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "exit",
+          "surface": "wall",
+          "size": [
+            0.55,
+            2.1,
+            0.55
+          ],
+          "detail": "ribs"
+        },
+        {
+          "kind": "sign",
+          "surface": "path",
+          "size": [
+            0.6,
+            1.2,
+            0.28
+          ],
+          "detail": "ribs"
+        }
+      ]
+    }
+  ]
+}
