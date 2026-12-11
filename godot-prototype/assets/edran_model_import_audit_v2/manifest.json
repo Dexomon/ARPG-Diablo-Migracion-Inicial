@@ -1,0 +1,2652 @@
+{
+  "schema": "edran-model-import-audit-v2",
+  "sourceHead": "57f70c0049e626f02bc7c9885c8da2c24b61bec3",
+  "resources": [
+    {
+      "path": "res://assets/edran_rig_v2/guerrero_lod0.gltf",
+      "kind": "rig",
+      "id": "guerrero",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 16,
+      "triangles": 2268,
+      "bounds": {
+        "min": [
+          -0.2375,
+          -0.003218750000000048,
+          -0.6857287124402338
+        ],
+        "max": [
+          0.303125,
+          1.8861875,
+          0.6857287124402338
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-guerrero.gltf",
+      "sha": "d773b8d30eced8ede4e65e58093d3bcd7bbdeb3a",
+      "bytes": 258277
+    },
+    {
+      "path": "res://assets/edran_rig_v2/guerrero_lod1.gltf",
+      "kind": "rig",
+      "id": "guerrero",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 16,
+      "triangles": 1604,
+      "bounds": {
+        "min": [
+          -0.2375,
+          -0.003218750000000048,
+          -0.6857287124402338
+        ],
+        "max": [
+          0.275,
+          1.8218124999999998,
+          0.6857287124402338
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-guerrero.gltf",
+      "sha": "6ae91c3dfa8e8c5ba83116d86f70fd989b3017e2",
+      "bytes": 195612
+    },
+    {
+      "path": "res://assets/edran_rig_v2/cazador_lod0.gltf",
+      "kind": "rig",
+      "id": "cazador",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 16,
+      "triangles": 2332,
+      "bounds": {
+        "min": [
+          -0.3087784690797408,
+          -0.0031250000000000167,
+          -0.4333386632015408
+        ],
+        "max": [
+          0.4214228682389261,
+          1.871875,
+          0.4309786273398036
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-cazador.gltf",
+      "sha": "e808f3c25e9f2e0363152a8cb079b6b41d3a71ce",
+      "bytes": 259106
+    },
+    {
+      "path": "res://assets/edran_rig_v2/cazador_lod1.gltf",
+      "kind": "rig",
+      "id": "cazador",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 16,
+      "triangles": 1648,
+      "bounds": {
+        "min": [
+          -0.2935520930571013,
+          -0.0031250000000000167,
+          -0.4333386632015408
+        ],
+        "max": [
+          0.4214228682389261,
+          1.871875,
+          0.4309786273398036
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-cazador.gltf",
+      "sha": "6d697fcb0b4fe3387abe5d5fcf1b6ad3bf94097c",
+      "bytes": 196704
+    },
+    {
+      "path": "res://assets/edran_rig_v2/arcanista_lod0.gltf",
+      "kind": "rig",
+      "id": "arcanista",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 16,
+      "triangles": 2312,
+      "bounds": {
+        "min": [
+          -0.3087784690797408,
+          -0.003187500000000003,
+          -0.4309786273398036
+        ],
+        "max": [
+          0.303125,
+          1.9284375,
+          0.4309786273398036
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-arcanista.gltf",
+      "sha": "29868904b653e3e97df1da0036abcd79de281706",
+      "bytes": 257539
+    },
+    {
+      "path": "res://assets/edran_rig_v2/arcanista_lod1.gltf",
+      "kind": "rig",
+      "id": "arcanista",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 16,
+      "triangles": 1628,
+      "bounds": {
+        "min": [
+          -0.2935520930571013,
+          -0.003187500000000003,
+          -0.4309786273398036
+        ],
+        "max": [
+          0.275,
+          1.9284375,
+          0.4309786273398036
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-arcanista.gltf",
+      "sha": "819d552150ac1dc5fc3779c29abdb1ef64f7ffbe",
+      "bytes": 196004
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/paladin_lod0.gltf",
+      "kind": "rig",
+      "id": "paladín",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 16,
+      "triangles": 2352,
+      "bounds": {
+        "min": [
+          -0.2375,
+          -0.003249999999999989,
+          -0.6095173992865335
+        ],
+        "max": [
+          0.315625,
+          1.9045,
+          0.6095173992865335
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-paladin.gltf",
+      "sha": "b63e2e910545c8e832e9f4085bc04882925452db",
+      "bytes": 266172
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/paladin_lod1.gltf",
+      "kind": "rig",
+      "id": "paladín",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 16,
+      "triangles": 1688,
+      "bounds": {
+        "min": [
+          -0.2375,
+          -0.003249999999999989,
+          -0.6095173992865335
+        ],
+        "max": [
+          0.315625,
+          1.8395000000000001,
+          0.6095173992865335
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-paladin.gltf",
+      "sha": "2409cf47dcafb86c0f37ce027ef037c06b74148c",
+      "bytes": 204381
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/asesino_lod0.gltf",
+      "kind": "rig",
+      "id": "asesino",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 17,
+      "triangles": 2272,
+      "bounds": {
+        "min": [
+          -0.24375000000000002,
+          -0.0030000000000000443,
+          -0.40802554072420566
+        ],
+        "max": [
+          0.303125,
+          1.797,
+          0.40802554072420566
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-asesino.gltf",
+      "sha": "c6390959341a01b15114b0f8ba6cfea2f81222b5",
+      "bytes": 251196
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/asesino_lod1.gltf",
+      "kind": "rig",
+      "id": "asesino",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 17,
+      "triangles": 1708,
+      "bounds": {
+        "min": [
+          -0.24375000000000002,
+          -0.0030000000000000443,
+          -0.40802554072420566
+        ],
+        "max": [
+          0.275,
+          1.797,
+          0.40802554072420566
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-asesino.gltf",
+      "sha": "356cc263f1f29c2cbf975425d863710977148aac",
+      "bytes": 200195
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/nigromante_lod0.gltf",
+      "kind": "rig",
+      "id": "nigromante",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 16,
+      "triangles": 2632,
+      "bounds": {
+        "min": [
+          -0.3087784690797408,
+          -0.003218750000000048,
+          -0.45452796395540146
+        ],
+        "max": [
+          0.303125,
+          1.9280312499999999,
+          0.45452796395540146
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-nigromante.gltf",
+      "sha": "bb9685b3df5d71ac1459e72f27a383fc0b8c3bcd",
+      "bytes": 287055
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/nigromante_lod1.gltf",
+      "kind": "rig",
+      "id": "nigromante",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 16,
+      "triangles": 1648,
+      "bounds": {
+        "min": [
+          -0.2935520930571013,
+          -0.003218750000000048,
+          -0.45452796395540146
+        ],
+        "max": [
+          0.275,
+          1.9280312499999999,
+          0.45452796395540146
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-nigromante.gltf",
+      "sha": "6807a9465bc2ee24170cc0b2fa90b8f95b9231de",
+      "bytes": 197472
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/monje_lod0.gltf",
+      "kind": "rig",
+      "id": "monje",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 17,
+      "triangles": 2108,
+      "bounds": {
+        "min": [
+          -0.2375,
+          -0.0030625000000000305,
+          -0.45452796395540146
+        ],
+        "max": [
+          0.303125,
+          1.7425624999999998,
+          0.45452796395540146
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-monje.gltf",
+      "sha": "0bd9dc135c87262978b47207473b4038647ad4f8",
+      "bytes": 234979
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/monje_lod1.gltf",
+      "kind": "rig",
+      "id": "monje",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "joints": 17,
+      "triangles": 1664,
+      "bounds": {
+        "min": [
+          -0.2375,
+          -0.0030625000000000305,
+          -0.45452796395540146
+        ],
+        "max": [
+          0.275,
+          1.7425624999999998,
+          0.45452796395540146
+        ]
+      },
+      "scalePolicy": "authored transforms",
+      "pivotPolicy": "authored root",
+      "fallback": "res://assets/edran_creatures/class-monje.gltf",
+      "sha": "0893cc1f017d5453eeb0f2952feb3bf258bacccf",
+      "bytes": 195386
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/wolf.gltf",
+      "kind": "creature",
+      "id": "edran-v2-wolf",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1368,
+      "bounds": {
+        "min": [
+          -0.33,
+          -0.002000000000000113,
+          -1.17
+        ],
+        "max": [
+          0.33,
+          1.29,
+          1.1
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/wolf.gltf",
+      "sha": "9466f09d7025f09314ba86b5f78404d667d23746",
+      "bytes": 54239
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/wolf-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-wolf",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 614,
+      "bounds": {
+        "min": [
+          -0.3253503690480396,
+          -0.002000000000000113,
+          -1.17
+        ],
+        "max": [
+          0.3253503690480396,
+          1.29,
+          1.1
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/wolf.gltf",
+      "sha": "f316043d1db320f68599249959493d3346c21cd3",
+      "bytes": 35189
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/wolfdark.gltf",
+      "kind": "creature",
+      "id": "edran-v2-wolfdark",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1368,
+      "bounds": {
+        "min": [
+          -0.37845,
+          -0.0023400000000000087,
+          -1.3688999999999998
+        ],
+        "max": [
+          0.37845,
+          1.5092999999999999,
+          1.2768
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/wolfdark.gltf",
+      "sha": "6c19687a95c9641fb5a74026a3377f2607f3d20d",
+      "bytes": 54327
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/wolfdark-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-wolfdark",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 614,
+      "bounds": {
+        "min": [
+          -0.37300993178620634,
+          -0.0023400000000000087,
+          -1.3688999999999998
+        ],
+        "max": [
+          0.37300993178620634,
+          1.5092999999999999,
+          1.2768
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/wolfdark.gltf",
+      "sha": "a4885bf1df1ca73a7d78e01e3e7b79f21a8bdad3",
+      "bytes": 35270
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/frostwolf.gltf",
+      "kind": "creature",
+      "id": "edran-v2-frostwolf",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1368,
+      "bounds": {
+        "min": [
+          -0.33,
+          -0.002000000000000113,
+          -1.17
+        ],
+        "max": [
+          0.33,
+          1.29,
+          1.1
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/frostwolf.gltf",
+      "sha": "1fbd60e2386a59a3dad72685f950170d3ae081d0",
+      "bytes": 54832
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/frostwolf-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-frostwolf",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 614,
+      "bounds": {
+        "min": [
+          -0.3253503690480396,
+          -0.002000000000000113,
+          -1.17
+        ],
+        "max": [
+          0.3253503690480396,
+          1.29,
+          1.1
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/frostwolf.gltf",
+      "sha": "d766868c8b6acc0221030e64644c0c40da65faab",
+      "bytes": 35783
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/archer.gltf",
+      "kind": "creature",
+      "id": "edran-v2-archer",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1122,
+      "bounds": {
+        "min": [
+          -0.47320000000000007,
+          -0.005160000000000053,
+          -0.168
+        ],
+        "max": [
+          0.6166681642309491,
+          1.700736,
+          0.23
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/archer.gltf",
+      "sha": "3a4c8e57bb6d12a390b5d5f01005aea7300b3334",
+      "bytes": 43773
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/archer-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-archer",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 478,
+      "bounds": {
+        "min": [
+          -0.47004803964940794,
+          -0.005160000000000053,
+          -0.1359148550549912
+        ],
+        "max": [
+          0.6209793842411182,
+          1.700736,
+          0.23
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/archer.gltf",
+      "sha": "ca31ebdefcd3f5fa42bba3a625fd5adf061b39d5",
+      "bytes": 28087
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/archerS.gltf",
+      "kind": "creature",
+      "id": "edran-v2-archerS",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1620,
+      "bounds": {
+        "min": [
+          -0.3718,
+          -0.005160000000000053,
+          -0.13
+        ],
+        "max": [
+          0.5290681642309489,
+          1.700736,
+          0.24000000000000002
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/archerS.gltf",
+      "sha": "57288c5c0b51c3b28f3d2f86e3f7c168936e81da",
+      "bytes": 57490
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/archerS-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-archerS",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 840,
+      "bounds": {
+        "min": [
+          -0.36932345972453484,
+          -0.005160000000000053,
+          -0.10517220926874318
+        ],
+        "max": [
+          0.5333793842411182,
+          1.700736,
+          0.24000000000000002
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/archerS.gltf",
+      "sha": "d2ce9e091f5243352af4317ed174f943cd162dfb",
+      "bytes": 38755
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/cultist.gltf",
+      "kind": "creature",
+      "id": "edran-v2-cultist",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1210,
+      "bounds": {
+        "min": [
+          -0.47320000000000007,
+          -0.005160000000000053,
+          -0.3
+        ],
+        "max": [
+          0.5298618956597702,
+          1.7964,
+          0.3
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/cultist.gltf",
+      "sha": "a27c94607aefe7854598288cd48d9ed2e60d2034",
+      "bytes": 47166
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/cultist-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-cultist",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 588,
+      "bounds": {
+        "min": [
+          -0.47004803964940794,
+          -0.005160000000000053,
+          -0.24270509831248427
+        ],
+        "max": [
+          0.4943950864665639,
+          1.7964,
+          0.3097233890227039
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/cultist.gltf",
+      "sha": "f8055d75de9c7ea0be34423a2d38f153f8da5600",
+      "bytes": 32076
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/mage.gltf",
+      "kind": "creature",
+      "id": "edran-v2-mage",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1210,
+      "bounds": {
+        "min": [
+          -0.47320000000000007,
+          -0.005160000000000053,
+          -0.3
+        ],
+        "max": [
+          0.5298618956597702,
+          1.7964,
+          0.3
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/mage.gltf",
+      "sha": "a8e750ec625f0d44bce3cfc600cbf97d5339c81c",
+      "bytes": 47158
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/mage-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-mage",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 588,
+      "bounds": {
+        "min": [
+          -0.47004803964940794,
+          -0.005160000000000053,
+          -0.24270509831248427
+        ],
+        "max": [
+          0.4943950864665639,
+          1.7964,
+          0.3097233890227039
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/mage.gltf",
+      "sha": "d0e12afc1be2d1d4c3385a4cf9f0b93327b664e3",
+      "bytes": 32068
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/treant.gltf",
+      "kind": "creature",
+      "id": "edran-v2-treant",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1730,
+      "bounds": {
+        "min": [
+          -0.7746999999999999,
+          -0.006750000000000034,
+          -0.258
+        ],
+        "max": [
+          0.7746999999999999,
+          2.4775,
+          0.2672
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/treant.gltf",
+      "sha": "886299139d6651d45ca7527f1b8af09000927efb",
+      "bytes": 59362
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/treant-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-treant",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 618,
+      "bounds": {
+        "min": [
+          -0.7746999999999999,
+          -0.006750000000000034,
+          -0.246440267133465
+        ],
+        "max": [
+          0.7746999999999999,
+          2.3275,
+          0.258
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/treant.gltf",
+      "sha": "b4fc04d7e2d777379a9054528bd0af8f39fa6d79",
+      "bytes": 31806
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/ogre.gltf",
+      "kind": "creature",
+      "id": "edran-v2-ogre",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1302,
+      "bounds": {
+        "min": [
+          -0.7267,
+          -0.006149999999999989,
+          -0.258
+        ],
+        "max": [
+          0.7267,
+          2.02704,
+          0.3
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/ogre.gltf",
+      "sha": "17104bdfc1d76f67d21067d7f75e916101529014",
+      "bytes": 48780
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/ogre-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-ogre",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 536,
+      "bounds": {
+        "min": [
+          -0.7218594894615906,
+          -0.006149999999999989,
+          -0.2087263845487365
+        ],
+        "max": [
+          0.7218594894615906,
+          2.02704,
+          0.3
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/ogre.gltf",
+      "sha": "53e1a26a3dfbecb3b30d5615eb4f29d8a4bf9c24",
+      "bytes": 30172
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/ghoul.gltf",
+      "kind": "creature",
+      "id": "edran-v2-ghoul",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1182,
+      "bounds": {
+        "min": [
+          -0.47320000000000007,
+          -0.0045600000000000085,
+          -0.168
+        ],
+        "max": [
+          0.47320000000000007,
+          1.502976,
+          0.29
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/ghoul.gltf",
+      "sha": "6a6a7e15684ede75177655fec05c0eceb624661a",
+      "bytes": 45875
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/ghoul-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-ghoul",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 542,
+      "bounds": {
+        "min": [
+          -0.47004803964940794,
+          -0.0045600000000000085,
+          -0.1359148550549912
+        ],
+        "max": [
+          0.47004803964940794,
+          1.502976,
+          0.29
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/ghoul.gltf",
+      "sha": "ea40379288e3cfa3a1dd9cef4ae543a312b5f96a",
+      "bytes": 30291
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/knight.gltf",
+      "kind": "creature",
+      "id": "edran-v2-knight",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1508,
+      "bounds": {
+        "min": [
+          -0.5746,
+          -0.005160000000000053,
+          -0.20400000000000001
+        ],
+        "max": [
+          0.6264000000000001,
+          1.700736,
+          0.2724974533952391
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/knight.gltf",
+      "sha": "602324c5ec9ee0633a87f1e6af1f12afefa54b73",
+      "bytes": 55833
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/knight-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-knight",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 688,
+      "bounds": {
+        "min": [
+          -0.570772619574281,
+          -0.005160000000000053,
+          -0.16503946685248932
+        ],
+        "max": [
+          0.6264000000000001,
+          1.700736,
+          0.2848904210421426
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/knight.gltf",
+      "sha": "1d59aa7d5409fa51f64952b6d545e4120507d3cf",
+      "bytes": 35915
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/bat.gltf",
+      "kind": "creature",
+      "id": "edran-v2-bat",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 728,
+      "bounds": {
+        "min": [
+          -1.334783603408717,
+          0.4147549396562407,
+          -0.22
+        ],
+        "max": [
+          1.334783603408717,
+          1.5,
+          0.22
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/bat.gltf",
+      "sha": "f87d69fd8a885f074afd438912334e0549f4db73",
+      "bytes": 31897
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/bat-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-bat",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 372,
+      "bounds": {
+        "min": [
+          -1.3308221083073204,
+          0.4161009356631747,
+          -0.17798373876248846
+        ],
+        "max": [
+          1.3308221083073204,
+          1.5,
+          0.22
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/bat.gltf",
+      "sha": "ce660422746f05147aff2f903117f7a5afd82050",
+      "bytes": 20677
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/scorp.gltf",
+      "kind": "creature",
+      "id": "edran-v2-scorp",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1738,
+      "bounds": {
+        "min": [
+          -0.8570366022400655,
+          0.05212340743833266,
+          -0.8206478163523097
+        ],
+        "max": [
+          0.8570366022400655,
+          1.3920000000000001,
+          1.1400000000000001
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/scorp.gltf",
+      "sha": "742923d80f5635781daf80be344d55ca7f51208e",
+      "bytes": 74545
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/scorp-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-scorp",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 772,
+      "bounds": {
+        "min": [
+          -0.8552982858513535,
+          0.05090489432844869,
+          -0.8206478163523097
+        ],
+        "max": [
+          0.8552982858513535,
+          1.3880000000000001,
+          1.1400000000000001
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/scorp.gltf",
+      "sha": "8e7f9de2e57e03b88cadf6a07a42ecaa1241d0e4",
+      "bytes": 51043
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/ghost.gltf",
+      "kind": "creature",
+      "id": "edran-v2-ghost",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 748,
+      "bounds": {
+        "min": [
+          -0.681355912791888,
+          0.08,
+          -0.31
+        ],
+        "max": [
+          0.680792301766027,
+          1.748,
+          0.31
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/ghost.gltf",
+      "sha": "4bfeba0d543027a38075e7a294da954adaa35da5",
+      "bytes": 29932
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/ghost-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-ghost",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 340,
+      "bounds": {
+        "min": [
+          -0.680792301766027,
+          0.23,
+          -0.2022542485937369
+        ],
+        "max": [
+          0.680792301766027,
+          1.748,
+          0.31
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/ghost.gltf",
+      "sha": "9d876b02d2e97e5f7a68b73f6d4c95882d4ef44e",
+      "bytes": 19841
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/wraith.gltf",
+      "kind": "creature",
+      "id": "edran-v2-wraith",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 856,
+      "bounds": {
+        "min": [
+          -0.7501836298708614,
+          0.08,
+          -0.31
+        ],
+        "max": [
+          0.7509826734053906,
+          1.97,
+          0.47
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/wraith.gltf",
+      "sha": "4cbcec1f36b189e177ea172c80ad325aac72223f",
+      "bytes": 34497
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/wraith-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-wraith",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 418,
+      "bounds": {
+        "min": [
+          -0.7509826734053906,
+          0.23,
+          -0.21202532463968146
+        ],
+        "max": [
+          0.7509826734053906,
+          1.97,
+          0.47
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/wraith.gltf",
+      "sha": "07bc2881eff46a9c3f66718cbb563e543e472182",
+      "bytes": 23705
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/imp.gltf",
+      "kind": "creature",
+      "id": "edran-v2-imp",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1222,
+      "bounds": {
+        "min": [
+          -0.64,
+          -0.00384000000000001,
+          -0.86
+        ],
+        "max": [
+          0.64,
+          1.4836,
+          0.29
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/imp.gltf",
+      "sha": "692ef07e44392caff560bab4c7949b6d79e37e20",
+      "bytes": 54893
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/imp-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-imp",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 682,
+      "bounds": {
+        "min": [
+          -0.64,
+          -0.00384000000000001,
+          -0.86
+        ],
+        "max": [
+          0.64,
+          1.4836,
+          0.29
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/imp.gltf",
+      "sha": "c4833f92a5df6f3788856b07c40a10524567e972",
+      "bytes": 41904
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/lavaImp.gltf",
+      "kind": "creature",
+      "id": "edran-v2-lavaImp",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 1222,
+      "bounds": {
+        "min": [
+          -0.64,
+          -0.00384000000000001,
+          -0.86
+        ],
+        "max": [
+          0.64,
+          1.4836,
+          0.29
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/lavaImp.gltf",
+      "sha": "117624cb82c40b15fd4578e660a9a18e2e22d8ad",
+      "bytes": 54869
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/lavaImp-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-lavaImp",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 682,
+      "bounds": {
+        "min": [
+          -0.64,
+          -0.00384000000000001,
+          -0.86
+        ],
+        "max": [
+          0.64,
+          1.4836,
+          0.29
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/lavaImp.gltf",
+      "sha": "c943548b13ffe71203006f66678e54822fbecdca",
+      "bytes": 41880
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/slime.gltf",
+      "kind": "creature",
+      "id": "edran-v2-slime",
+      "lod": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 640,
+      "bounds": {
+        "min": [
+          -0.6136892939661782,
+          0.035,
+          -0.5565059246964085
+        ],
+        "max": [
+          0.6136892939661783,
+          1,
+          0.58
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/slime.gltf",
+      "sha": "d55c50e2b5a04f93a20f00eb11070ddb71870ea5",
+      "bytes": 22247
+    },
+    {
+      "path": "res://assets/edran_creatures_v2/slime-lod1.gltf",
+      "kind": "creature",
+      "id": "edran-v2-slime",
+      "lod": 1,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "triangles": 220,
+      "bounds": {
+        "min": [
+          -0.6044553055527306,
+          0.035,
+          -0.5225619433834031
+        ],
+        "max": [
+          0.6044553055527306,
+          1,
+          0.58
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": false,
+      "fallback": "res://assets/edran_creatures_v2/slime.gltf",
+      "sha": "2690b2f14fc482fdaad9c21a59715e0afc6bef8d",
+      "bytes": 11822
+    },
+    {
+      "path": "res://assets/edran_creatures/rey-esqueleto.gltf",
+      "kind": "creature",
+      "id": "rey-esqueleto",
+      "lod": 0,
+      "clips": [
+        "rey-esqueleto/idle",
+        "rey-esqueleto/walk",
+        "rey-esqueleto/attack",
+        "rey-esqueleto/defeat"
+      ],
+      "triangles": 2584,
+      "bounds": {
+        "min": [
+          -0.48262775754273846,
+          -0.004312500000000061,
+          -0.7783257006051088
+        ],
+        "max": [
+          1.0176948838075393,
+          2.8873665715030885,
+          0.7783257006051088
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/rey-esqueleto.gltf",
+      "sha": "d8c265185087c1fa1f41eebf1426e8cc046de5c1",
+      "bytes": 47727
+    },
+    {
+      "path": "res://assets/edran_creatures/matriarca-arana.gltf",
+      "kind": "creature",
+      "id": "matriarca-arana",
+      "lod": 0,
+      "clips": [
+        "matriarca-arana/idle",
+        "matriarca-arana/walk",
+        "matriarca-arana/attack",
+        "matriarca-arana/defeat"
+      ],
+      "triangles": 1720,
+      "bounds": {
+        "min": [
+          -1.4427994596037692,
+          -0.07719717191319432,
+          -1.5692505407419002
+        ],
+        "max": [
+          0.8601391627040196,
+          1.404798812330754,
+          1.5692505407419002
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/matriarca-arana.gltf",
+      "sha": "11a465832a65313fe821426cac63f00e14cedab5",
+      "bytes": 47862
+    },
+    {
+      "path": "res://assets/edran_creatures/coloso-magma.gltf",
+      "kind": "creature",
+      "id": "coloso-magma",
+      "lod": 0,
+      "clips": [
+        "coloso-magma/idle",
+        "coloso-magma/walk",
+        "coloso-magma/attack",
+        "coloso-magma/defeat"
+      ],
+      "triangles": 1500,
+      "bounds": {
+        "min": [
+          -0.4961250000000001,
+          -0.06074999999999997,
+          -1.2113957162381401
+        ],
+        "max": [
+          0.6075,
+          3.01725,
+          1.2113957162381401
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/coloso-magma.gltf",
+      "sha": "46d40b22c277f609c4509523db07912cb2fd32c4",
+      "bytes": 32193
+    },
+    {
+      "path": "res://assets/edran_creatures/senor-vacio.gltf",
+      "kind": "creature",
+      "id": "senor-vacio",
+      "lod": 0,
+      "clips": [
+        "senor-vacio/idle",
+        "senor-vacio/walk",
+        "senor-vacio/attack",
+        "senor-vacio/defeat"
+      ],
+      "triangles": 1372,
+      "bounds": {
+        "min": [
+          -0.434875,
+          0.2591278765104914,
+          -0.7570047969855016
+        ],
+        "max": [
+          0.7627824996320723,
+          3.2148244835545814,
+          0.7570047969855016
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/senor-vacio.gltf",
+      "sha": "81ec193adec5b83024783309f2c32fb2191e07e6",
+      "bytes": 38158
+    },
+    {
+      "path": "res://assets/edran_creatures/dragon-ancestral.gltf",
+      "kind": "creature",
+      "id": "dragon-ancestral",
+      "lod": 0,
+      "clips": [
+        "dragon-ancestral/idle",
+        "dragon-ancestral/walk",
+        "dragon-ancestral/attack",
+        "dragon-ancestral/defeat"
+      ],
+      "triangles": 1908,
+      "bounds": {
+        "min": [
+          -2.6915312178138064,
+          0.046875,
+          -2.480993973514384
+        ],
+        "max": [
+          1.960617936738868,
+          2.5838224450057643,
+          2.480993973514384
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/dragon-ancestral.gltf",
+      "sha": "cdd9ac1bc083ed84361e90e5e21f39d056fe5ec5",
+      "bytes": 45361
+    },
+    {
+      "path": "res://assets/edran_creatures/skeleton-crypt.gltf",
+      "kind": "creature",
+      "id": "skeleton-crypt",
+      "lod": 0,
+      "clips": [
+        "skeleton-crypt/idle",
+        "skeleton-crypt/walk",
+        "skeleton-crypt/attack",
+        "skeleton-crypt/defeat"
+      ],
+      "triangles": 1948,
+      "bounds": {
+        "min": [
+          -0.18400000000000002,
+          -0.002875000000000041,
+          -0.5188838004034059
+        ],
+        "max": [
+          0.4457996907473323,
+          1.5352500000000002,
+          0.5188838004034059
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/skeleton-crypt.gltf",
+      "sha": "7d8349ef0ddba4e76314489c543b89feb259b9b7",
+      "bytes": 33147
+    },
+    {
+      "path": "res://assets/edran_creatures/skeleton-citadel.gltf",
+      "kind": "creature",
+      "id": "skeleton-citadel",
+      "lod": 0,
+      "clips": [
+        "skeleton-citadel/idle",
+        "skeleton-citadel/walk",
+        "skeleton-citadel/attack",
+        "skeleton-citadel/defeat"
+      ],
+      "triangles": 1992,
+      "bounds": {
+        "min": [
+          -0.192,
+          -0.0030000000000000426,
+          -0.5414439656383365
+        ],
+        "max": [
+          0.848184125483281,
+          2.074481619432809,
+          0.5414439656383365
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/skeleton-citadel.gltf",
+      "sha": "72aab33cd99a8a6e3496308d5b76bf00d3192ee5",
+      "bytes": 38176
+    },
+    {
+      "path": "res://assets/edran_creatures/goblin-forest.gltf",
+      "kind": "creature",
+      "id": "goblin-forest",
+      "lod": 0,
+      "clips": [
+        "goblin-forest/idle",
+        "goblin-forest/walk",
+        "goblin-forest/attack",
+        "goblin-forest/defeat"
+      ],
+      "triangles": 1788,
+      "bounds": {
+        "min": [
+          -0.1615,
+          -0.0023750000000000338,
+          -0.42864313946368315
+        ],
+        "max": [
+          0.40412077493169507,
+          1.292,
+          0.42864313946368315
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/goblin-forest.gltf",
+      "sha": "1af38c97ed951ed01dd734e9e326f51016229a37",
+      "bytes": 40606
+    },
+    {
+      "path": "res://assets/edran_creatures/goblin-ash.gltf",
+      "kind": "creature",
+      "id": "goblin-ash",
+      "lod": 0,
+      "clips": [
+        "goblin-ash/idle",
+        "goblin-ash/walk",
+        "goblin-ash/attack",
+        "goblin-ash/defeat"
+      ],
+      "triangles": 1872,
+      "bounds": {
+        "min": [
+          -0.16575,
+          -0.0024375000000000347,
+          -0.4399232220811485
+        ],
+        "max": [
+          0.5304524495829779,
+          1.25775,
+          0.4399232220811485
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/goblin-ash.gltf",
+      "sha": "0aac629c245c20a639b4fd83d073feddcec2ecba",
+      "bytes": 35048
+    },
+    {
+      "path": "res://assets/edran_creatures/spider-cave.gltf",
+      "kind": "creature",
+      "id": "spider-cave",
+      "lod": 0,
+      "clips": [
+        "spider-cave/idle",
+        "spider-cave/walk",
+        "spider-cave/attack",
+        "spider-cave/defeat"
+      ],
+      "triangles": 1720,
+      "bounds": {
+        "min": [
+          -0.7462755825536738,
+          0.004618842656609251,
+          -0.649345051341476
+        ],
+        "max": [
+          0.44489956691587224,
+          0.7266200753434935,
+          0.649345051341476
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/spider-cave.gltf",
+      "sha": "5011dd61428d533efc0237dc2803362c15e55f27",
+      "bytes": 47455
+    },
+    {
+      "path": "res://assets/edran_creatures/spider-ash.gltf",
+      "kind": "creature",
+      "id": "spider-ash",
+      "lod": 0,
+      "clips": [
+        "spider-ash/idle",
+        "spider-ash/walk",
+        "spider-ash/attack",
+        "spider-ash/defeat"
+      ],
+      "triangles": 1720,
+      "bounds": {
+        "min": [
+          -0.8159279702586832,
+          0.005049934637892781,
+          -0.7099505894666803
+        ],
+        "max": [
+          0.48642352649468695,
+          0.7944379490422195,
+          0.7099505894666803
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/spider-ash.gltf",
+      "sha": "f91007b27b0b5fa7f42b1b735cc2344dc0e2c2be",
+      "bytes": 47715
+    },
+    {
+      "path": "res://assets/edran_creatures/golem-frost.gltf",
+      "kind": "creature",
+      "id": "golem-frost",
+      "lod": 0,
+      "clips": [
+        "golem-frost/idle",
+        "golem-frost/walk",
+        "golem-frost/attack",
+        "golem-frost/defeat"
+      ],
+      "triangles": 1436,
+      "bounds": {
+        "min": [
+          -0.36,
+          -0.004000000000000057,
+          -0.8481585209394352
+        ],
+        "max": [
+          0.44,
+          2.432,
+          0.8481585209394352
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/golem-frost.gltf",
+      "sha": "007e422c674af4b3a9f7d470105bd62f4521089d",
+      "bytes": 35808
+    },
+    {
+      "path": "res://assets/edran_creatures/golem-abyss.gltf",
+      "kind": "creature",
+      "id": "golem-abyss",
+      "lod": 0,
+      "clips": [
+        "golem-abyss/idle",
+        "golem-abyss/walk",
+        "golem-abyss/attack",
+        "golem-abyss/defeat"
+      ],
+      "triangles": 1452,
+      "bounds": {
+        "min": [
+          -0.37125,
+          -0.004125000000000059,
+          -0.8746634747187926
+        ],
+        "max": [
+          0.45375000000000004,
+          2.38425,
+          0.8746634747187926
+        ]
+      },
+      "rig": "rigid_hierarchy",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_creatures/golem-abyss.gltf",
+      "sha": "be943ef25e05f851bb640b05e0a5ed3ccacd89ca",
+      "bytes": 31161
+    },
+    {
+      "path": "res://assets/edran_world_detail/frost_guardian.glb",
+      "kind": "creature",
+      "id": "frost_guardian",
+      "lod": 0,
+      "clips": [
+        "guardian_idle",
+        "guardian_walk",
+        "guardian_attack",
+        "guardian_defeat"
+      ],
+      "triangles": 2814,
+      "bounds": {
+        "min": [
+          -0.3475669324398041,
+          0,
+          -0.6706252098083496
+        ],
+        "max": [
+          0.39228829741477966,
+          1.706939935684204,
+          0.6619489789009094
+        ]
+      },
+      "rig": "skinned",
+      "scale": 1,
+      "sourceFrontX": true,
+      "fallback": "res://assets/edran_world_detail/frost_guardian.glb",
+      "sha": "fe56fb3869dcd06343f3d86f1e669710154d7512",
+      "bytes": 367848
+    },
+    {
+      "path": "res://assets/edran_creatures/class-guerrero.gltf",
+      "kind": "original_class",
+      "id": "guerrero",
+      "clips": [
+        "guerrero/idle",
+        "guerrero/walk",
+        "guerrero/attack",
+        "guerrero/dodge",
+        "guerrero/defeat"
+      ],
+      "anchors": [
+        [
+          "handR",
+          "weapon-mandoble"
+        ]
+      ],
+      "fallback": "procedural display",
+      "sha": "6bc1a9fa54de61e8606faa4c7ecfcc1bf9af3144",
+      "bytes": 47142
+    },
+    {
+      "path": "res://assets/edran_creatures/class-cazador.gltf",
+      "kind": "original_class",
+      "id": "cazador",
+      "clips": [
+        "cazador/idle",
+        "cazador/walk",
+        "cazador/attack",
+        "cazador/dodge",
+        "cazador/defeat"
+      ],
+      "anchors": [
+        [
+          "handL",
+          "weapon-arco"
+        ]
+      ],
+      "fallback": "procedural display",
+      "sha": "b66145c68ebe4fc5e82d5a66b20a3b9a1f13b402",
+      "bytes": 44710
+    },
+    {
+      "path": "res://assets/edran_creatures/class-arcanista.gltf",
+      "kind": "original_class",
+      "id": "arcanista",
+      "clips": [
+        "arcanista/idle",
+        "arcanista/walk",
+        "arcanista/attack",
+        "arcanista/dodge",
+        "arcanista/defeat"
+      ],
+      "anchors": [
+        [
+          "handR",
+          "weapon-baculo"
+        ]
+      ],
+      "fallback": "procedural display",
+      "sha": "31fedc786cd733f0991c6173ee78a06b8e4eab1f",
+      "bytes": 44955
+    },
+    {
+      "path": "res://assets/edran_creatures/class-paladin.gltf",
+      "kind": "original_class",
+      "id": "paladín",
+      "clips": [
+        "paladin/idle",
+        "paladin/walk",
+        "paladin/attack",
+        "paladin/dodge",
+        "paladin/defeat"
+      ],
+      "anchors": [
+        [
+          "handR",
+          "weapon-maza"
+        ]
+      ],
+      "fallback": "procedural display",
+      "sha": "486807ab4908113585d148c704a19566f63745bc",
+      "bytes": 47566
+    },
+    {
+      "path": "res://assets/edran_creatures/class-asesino.gltf",
+      "kind": "original_class",
+      "id": "asesino",
+      "clips": [
+        "asesino/idle",
+        "asesino/walk",
+        "asesino/attack",
+        "asesino/dodge",
+        "asesino/defeat"
+      ],
+      "anchors": [
+        [
+          "handR",
+          "weapon-garras"
+        ],
+        [
+          "handL",
+          "weapon-garras"
+        ]
+      ],
+      "fallback": "procedural display",
+      "sha": "8be632ddd7ba03d20fe3798cd98b73e42b464f78",
+      "bytes": 42443
+    },
+    {
+      "path": "res://assets/edran_creatures/class-nigromante.gltf",
+      "kind": "original_class",
+      "id": "nigromante",
+      "clips": [
+        "nigromante/idle",
+        "nigromante/walk",
+        "nigromante/attack",
+        "nigromante/dodge",
+        "nigromante/defeat"
+      ],
+      "anchors": [
+        [
+          "handR",
+          "weapon-guadana"
+        ]
+      ],
+      "fallback": "procedural display",
+      "sha": "67c58052e45c62965fa31809381dff03966b3220",
+      "bytes": 46125
+    },
+    {
+      "path": "res://assets/edran_creatures/class-monje.gltf",
+      "kind": "original_class",
+      "id": "monje",
+      "clips": [
+        "monje/idle",
+        "monje/walk",
+        "monje/attack",
+        "monje/dodge",
+        "monje/defeat"
+      ],
+      "anchors": [
+        [
+          "handR",
+          "weapon-nudillos"
+        ],
+        [
+          "handL",
+          "weapon-nudillos"
+        ]
+      ],
+      "fallback": "procedural display",
+      "sha": "c3ca175c12d47e2dfa0443b436fe9ee183d57494",
+      "bytes": 40533
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/mandoble.glb",
+      "kind": "equipment",
+      "id": "mandoble",
+      "clips": [],
+      "triangles": 1408,
+      "sourceSha256": "f4a46d749c77e375c6c59c04a8df2845c438a35432052af82970fd5a6000047e",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "956abb2be3ff40e9dd34901a993a614f9a3971c3",
+      "bytes": 109724
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/martillo.glb",
+      "kind": "equipment",
+      "id": "martillo",
+      "clips": [],
+      "triangles": 1594,
+      "sourceSha256": "37488d80d8ed432347f6d897225c325eafccedb14648538e1dcecf38dd75d1e6",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "1c9c637359e802a25d284864ad9c98f108ea2dca",
+      "bytes": 116896
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/hacha.glb",
+      "kind": "equipment",
+      "id": "hacha",
+      "clips": [],
+      "triangles": 1522,
+      "sourceSha256": "96f04700cab613d1bbc9ae510669e7d2edd844a19f01cb1fb96b422f2c491ee3",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "14e141ce598c35e431cccc945ae6241a96e6163b",
+      "bytes": 112344
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/maza.glb",
+      "kind": "equipment",
+      "id": "maza",
+      "clips": [],
+      "triangles": 1638,
+      "sourceSha256": "9344ed52126d580bca28d26bf973cd4648f101e7358de41b3e2b6e0b75fecade",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "6de64c0b971eaefa4e387db8de4af5a59218962f",
+      "bytes": 115816
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/daga.glb",
+      "kind": "equipment",
+      "id": "daga",
+      "clips": [],
+      "triangles": 1236,
+      "sourceSha256": "2b7cb67b6a937ef75b282b1228e851206289ebfcdb83806574061d8cfd3724b5",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "230e96f723b8137673acd35531dad8326b18c718",
+      "bytes": 97232
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/garras.glb",
+      "kind": "equipment",
+      "id": "garras",
+      "clips": [],
+      "triangles": 280,
+      "sourceSha256": "431816dc7932b034217177107f11ff7184110259364882267995c95d2dca8c93",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "d144cf194a21759983940a042e5c937863c97d08",
+      "bytes": 24392
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/nudillos.glb",
+      "kind": "equipment",
+      "id": "nudillos",
+      "clips": [],
+      "triangles": 328,
+      "sourceSha256": "0be8331671fe6a79a7dac5346177dbf19d96c2e4156c3afcedd147635722bd27",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "4d32586d1d379d8260b768493b1fbf32122d7a74",
+      "bytes": 26308
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/arco.glb",
+      "kind": "equipment",
+      "id": "arco",
+      "clips": [],
+      "triangles": 1498,
+      "sourceSha256": "55fd98bac1d3388c460be3f30ff725116d12d3c72475e2bd48279b969257d4b5",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "74d8e908cd1a5707749a91800777cc23b235d793",
+      "bytes": 115684
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/baculo.glb",
+      "kind": "equipment",
+      "id": "baculo",
+      "clips": [],
+      "triangles": 1738,
+      "sourceSha256": "ecec2dd19f9106f1ed252afa1a522f490b18c499cc64d3e71ca9a138193da2f3",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "bf5fcf41935aca078b96c5ec0d3595edf1649b8b",
+      "bytes": 123204
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/guadana.glb",
+      "kind": "equipment",
+      "id": "guadana",
+      "clips": [],
+      "triangles": 1466,
+      "sourceSha256": "e23dcd630e41484546b131c59fb52ad72dbf700657c68baa20f1ad150c1a18e4",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "07e853f61e5f33586b91e8b2dce1f2cde01e1e53",
+      "bytes": 109180
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/weapons/varita.glb",
+      "kind": "equipment",
+      "id": "varita",
+      "clips": [],
+      "triangles": 1674,
+      "sourceSha256": "e488790965d8474cbd6659b6acbcf07327158e263009aacd5a54557e4e8084c3",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "451a8b9071b3d66a4bd4b95aef58a3282a7e5141",
+      "bytes": 118952
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/armor/casco.glb",
+      "kind": "equipment",
+      "id": "casco",
+      "clips": [],
+      "triangles": 660,
+      "sourceSha256": "6b50073534fda5b2e4e27f91e8458b021662d872cd4343b5f99d3ca62fa8e3b8",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "736f9f2b01f74b814dc761aa88abd04ce10f9753",
+      "bytes": 51656
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/armor/pecho.glb",
+      "kind": "equipment",
+      "id": "pecho",
+      "clips": [],
+      "triangles": 944,
+      "sourceSha256": "af0cf6b71c94dad1f9d24525dfd2937a793f84e940f16a89e5e220fa3eb7223d",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "17a2755fb01933ee6c1af62f31a3e24c6869586a",
+      "bytes": 71088
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/armor/guantes.glb",
+      "kind": "equipment",
+      "id": "guantes",
+      "clips": [],
+      "triangles": 1248,
+      "sourceSha256": "efc71a8ee5c409f081aa9370ce084c2d79478935abd0d06457928d7c4e731168",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "dd34342ff094a4e2178fe0c379935ed7ea63d6d3",
+      "bytes": 90084
+    },
+    {
+      "path": "res://assets/edran_equipment_3d/armor/botas.glb",
+      "kind": "equipment",
+      "id": "botas",
+      "clips": [],
+      "triangles": 1472,
+      "sourceSha256": "e8c757fa78d8170601014ff3ce65bfd555dafd2942e0e6173b3c247be7166bf1",
+      "scalePolicy": "catalog display",
+      "pivotPolicy": "catalog anchor",
+      "fallback": "procedural display",
+      "sha": "994e610eb9406bb4c2f60b378ffad400a705d633",
+      "bytes": 105084
+    }
+  ],
+  "sourceAudit": [
+    {
+      "path": "res://assets/edran_rig_v2/guerrero_lod0.gltf",
+      "checks": 38379,
+      "vertices": 4252,
+      "triangles": 2268,
+      "blended": 984,
+      "joints": 16,
+      "materials": 11,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2/guerrero_lod1.gltf",
+      "checks": 27031,
+      "vertices": 2992,
+      "triangles": 1604,
+      "blended": 536,
+      "joints": 16,
+      "materials": 11,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2/cazador_lod0.gltf",
+      "checks": 39383,
+      "vertices": 4364,
+      "triangles": 2332,
+      "blended": 948,
+      "joints": 16,
+      "materials": 9,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2/cazador_lod1.gltf",
+      "checks": 27751,
+      "vertices": 3072,
+      "triangles": 1648,
+      "blended": 528,
+      "joints": 16,
+      "materials": 9,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2/arcanista_lod0.gltf",
+      "checks": 39201,
+      "vertices": 4344,
+      "triangles": 2312,
+      "blended": 984,
+      "joints": 16,
+      "materials": 11,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2/arcanista_lod1.gltf",
+      "checks": 27571,
+      "vertices": 3052,
+      "triangles": 1628,
+      "blended": 536,
+      "joints": 16,
+      "materials": 11,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/paladin_lod0.gltf",
+      "checks": 39927,
+      "vertices": 4424,
+      "triangles": 2352,
+      "blended": 968,
+      "joints": 16,
+      "materials": 11,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/paladin_lod1.gltf",
+      "checks": 28581,
+      "vertices": 3164,
+      "triangles": 1688,
+      "blended": 520,
+      "joints": 16,
+      "materials": 11,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/asesino_lod0.gltf",
+      "checks": 38375,
+      "vertices": 4252,
+      "triangles": 2272,
+      "blended": 1052,
+      "joints": 17,
+      "materials": 10,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/asesino_lod1.gltf",
+      "checks": 28761,
+      "vertices": 3184,
+      "triangles": 1708,
+      "blended": 604,
+      "joints": 17,
+      "materials": 10,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/nigromante_lod0.gltf",
+      "checks": 44425,
+      "vertices": 4924,
+      "triangles": 2632,
+      "blended": 984,
+      "joints": 16,
+      "materials": 13,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/nigromante_lod1.gltf",
+      "checks": 27751,
+      "vertices": 3072,
+      "triangles": 1648,
+      "blended": 536,
+      "joints": 16,
+      "materials": 13,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/monje_lod0.gltf",
+      "checks": 35635,
+      "vertices": 3948,
+      "triangles": 2108,
+      "blended": 996,
+      "joints": 17,
+      "materials": 8,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    },
+    {
+      "path": "res://assets/edran_rig_v2_extension/monje_lod1.gltf",
+      "checks": 28039,
+      "vertices": 3104,
+      "triangles": 1664,
+      "blended": 548,
+      "joints": 17,
+      "materials": 8,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "dodge",
+        "defeat",
+        "run"
+      ],
+      "textures": 0,
+      "maxWeightError": 0,
+      "issues": []
+    }
+  ],
+  "sourceChecks": 470810,
+  "engineExecuted": false
+}

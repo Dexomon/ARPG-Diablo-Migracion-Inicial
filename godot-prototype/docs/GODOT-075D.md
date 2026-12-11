@@ -1,0 +1,4 @@
+# GODOT-075D
+Base 57f70c0049e626f02bc7c9885c8da2c24b61bec3. Inventario 86 recursos: 14 rigs, 50 LOD criaturas, 7 clases originales, 15 piezas. Auditoría V8 real de buffers de los 14 rigs: 470810 comprobaciones, sin errores de rango/suma de pesos, materiales o referencias de canales en el alcance. Otros recursos: identidad Git y metadatos declarados, no validación binaria completa. Los rigs auditados no referencian texturas; usan materiales. Escala/pivote declarados, ajuste visual pendiente. Ruta de equipo corregida a edran_equipment_3d.
+
+Reproducir: node godot-prototype/tests/presentation_v2/model_import_audit/oracle.mjs (escrito, no ejecutado localmente). Tras importar: godot --headless --path godot-prototype --script tools/feedback_qa/model_import_audit/run.gd. JSON aislado user://feedback_qa. No ejecutado: Godot ausente. No certifica importación, deformación ni render. No altera modelos A ni activa candidatos.
