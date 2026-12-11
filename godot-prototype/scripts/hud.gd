@@ -425,6 +425,7 @@ func clear_streak()->void:
 	_streak_visit+=1
 	_streak_sequence=0
 	_last_streak.clear()
+	_last_streak_paused=false
 	if is_instance_valid(_streak_panel):_streak_panel.clear()
 
 func set_streak(state:Dictionary)->void:
