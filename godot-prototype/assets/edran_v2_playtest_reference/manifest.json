@@ -1,0 +1,81 @@
+{
+  "release": "e5303d6fd2c83bba213353caeced3e6e5c975f08",
+  "source": "09a6ec6f9b755464ba14a3e9149f19b6b78e37ee",
+  "run": 48890824034,
+  "job": 150356588747,
+  "engine": "4.7.2",
+  "conclusion": "success",
+  "suites": [
+    [
+      "WORLD_V2_IMPORT",
+      246,
+      246
+    ],
+    [
+      "WORLD_V2_PHYSICAL",
+      58,
+      58
+    ],
+    [
+      "WORLD_V2_POPULATION",
+      10,
+      10
+    ],
+    [
+      "WORLD_V2_COMBAT_PREVIEW",
+      8,
+      8
+    ],
+    [
+      "WORLD_V2_TITLE",
+      7,
+      7
+    ]
+  ],
+  "scope": "092A optional combat sandbox",
+  "sources": {
+    "tools/world_v2/combat_preview.gd": "0a5418f79bc6bfb0eb7342b803eebc8bd908413c",
+    "tools/world_v2/physical_preview.gd": "abcbb156c801bb0cf1e2e02bd240e84584ec0822",
+    "scripts/integration/world_v2_population.gd": "02da0649aa7a187ac4b29d925a12c4860296b96c",
+    "scripts/world/region_v2_view.gd": "e9bd6b3447903ef129a0a6bc02861e6b4419c340",
+    "tests/world_v2_title_smoke.gd": "7939570c0899ccacd203c4d5981f600099483c0c"
+  },
+  "not_certified": [
+    "full V2 campaign",
+    "Windows/GPU rendering",
+    "visual quality",
+    "D candidate smokes",
+    "FPS",
+    "audio perceptual quality"
+  ],
+  "manual": [
+    [
+      "title",
+      "confirm/cancel and return"
+    ],
+    [
+      "controls",
+      "WASD; F/click; 1/2; Q; Space"
+    ],
+    [
+      "geometry",
+      "walls and arrival"
+    ],
+    [
+      "population",
+      "group activation, dormant/dead/pending counts"
+    ],
+    [
+      "class",
+      "fresh class and region reload"
+    ],
+    [
+      "isolation",
+      "no rewards or character save in pilot"
+    ],
+    [
+      "presentation",
+      "check camera, target readability, occlusion and UI on 720p/1080p/1440p"
+    ]
+  ]
+}
