@@ -30,6 +30,9 @@ var _cube := {}
 var _run_id: String
 var _sequence := 0
 var _busy := false
+const FAVORITE_BLOCKED := ["salvage","extract","ascend","transmute","reforge","sell"]
+var _favorite_ids: Dictionary={}
+
 var difficulty: int = 0
 
 func enable(inventory, equipment_stats, run_id: String) -> bool:
@@ -161,8 +164,49 @@ func _on_inventory_changed() -> void:
 		return
 	changed.emit()
 
+## Exact instance IDs, not base IDs or mutable item labels.
+func favorite_ids() -> Array:
+	var ids:=_favorite_ids.keys()
+	ids.sort()
+	return ids
+
+func is_favorite(id: String) -> bool:
+	return _favorite_ids.has(id)
+
+func set_favorite(id: String, marked: bool) -> bool:
+	if not ready() or _busy or not _inventory.owns(id) or is_favorite(id)==marked: return false
+	if marked: _favorite_ids[id]=true
+	else: _favorite_ids.erase(id)
+	# A quote issued before protection changed cannot be reused.
+	_merchant_revision+=1
+	_merchant_pending_receipt=""
+	changed.emit()
+	return true
+
+# Used only on a new workshop during semantic profile reconstruction.
+# Reject the entire candidate rather than silently dropping invalid IDs.
+func restore_favorites(ids: Variant) -> bool:
+	if not ready() or _busy or not _favorite_ids.is_empty() or not ids is Array or ids.size()>127: return false
+	var checked: Dictionary={}
+	for id in ids:
+		if not id is String or id.is_empty() or checked.has(id) or not _inventory.owns(id): return false
+		checked[id]=true
+	_favorite_ids=checked
+	return true
+
+func _favorite_command_blocked(type: String, fields: Dictionary) -> bool:
+	return type in FAVORITE_BLOCKED and fields.get("itemId") is String and is_favorite(fields.itemId)
+
+func _keeps_favorites(shop: Dictionary) -> bool:
+	if _favorite_ids.is_empty(): return true
+	var owned: Dictionary={}
+	for wrapper in shop.items: owned[wrapper.original.id]=true
+	for id in _favorite_ids:
+		if not owned.has(id): return false
+	return true
+
 func quote(type: String, fields: Dictionary = {}) -> Dictionary:
-	if not ready():
+	if not ready() or _favorite_command_blocked(type,fields):
 		return {}
 	var cmd := fields.duplicate(true)
 	cmd.type = type
@@ -180,7 +224,7 @@ func quote(type: String, fields: Dictionary = {}) -> Dictionary:
 # UI cannot grant income/rift XP or pick its own seed. Stable explicit ID is
 # accepted for retry/automation; one namespace across both core receipt ledgers.
 func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dictionary:
-	if not ready() or _busy or (type not in GEM_COMMANDS and type not in ECON_COMMANDS and type not in CUBE_COMMANDS):
+	if not ready() or _busy or _favorite_command_blocked(type,fields) or (type not in GEM_COMMANDS and type not in ECON_COMMANDS and type not in CUBE_COMMANDS):
 		return {}
 	if receipt.is_empty():
 		_sequence += 1
@@ -215,7 +259,7 @@ func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dic
 		next_shop = result.shop
 		next_economy = result.economy
 	next_shop = _gems.workshop(next_shop)
-	if next_shop.is_empty(): return {}
+	if next_shop.is_empty() or not _keeps_favorites(next_shop): return {}
 	next_economy = _econ.verify_economy(next_economy, next_shop)
 	if next_economy.is_empty() or not _validate_equipment(_inventory.equipment(),next_shop): return {}
 	if cube_ready():
@@ -395,7 +439,7 @@ func _merchant_model() -> Dictionary:
 	var equipped:=_equipped_ids()
 	for wrapper in _shop.items:
 		if wrapper.original.id in equipped: continue
-		offers.append(_merchant_offer(wrapper,"sell",not _merchant_pristine(wrapper) or _merchant_buyback.size()>=MERCHANT_BUYBACK_LIMIT))
+		offers.append(_merchant_offer(wrapper,"sell",is_favorite(wrapper.original.id) or not _merchant_pristine(wrapper) or _merchant_buyback.size()>=MERCHANT_BUYBACK_LIMIT))
 	var receipts: Array=[]
 	for receipt in _economy.receipts:
 		if str(receipt).begins_with("merchant/"): receipts.append(receipt)
@@ -435,7 +479,7 @@ func merchant_execute(character: String, request: Dictionary, now: int) -> Dicti
 	var next_buyback:=_merchant_buyback.duplicate(true)
 	var wrapper: Dictionary={}
 	if action=="sell":
-		if id in _equipped_ids() or next_buyback.size()>=MERCHANT_BUYBACK_LIMIT: return {}
+		if is_favorite(id) or id in _equipped_ids() or next_buyback.size()>=MERCHANT_BUYBACK_LIMIT: return {}
 		for entry in next_shop.items:
 			if entry.original.id==id:
 				wrapper=entry
@@ -455,7 +499,7 @@ func merchant_execute(character: String, request: Dictionary, now: int) -> Dicti
 	else: return {}
 	next_economy.receipts.append(receipt)
 	next_shop=_gems.workshop(next_shop)
-	if next_shop.is_empty(): return {}
+	if next_shop.is_empty() or not _keeps_favorites(next_shop): return {}
 	next_economy=_econ.verify_economy(next_economy,next_shop)
 	if next_economy.is_empty() or not _validate_equipment(_inventory.equipment(),next_shop): return {}
 	var next_cube:=_cube
