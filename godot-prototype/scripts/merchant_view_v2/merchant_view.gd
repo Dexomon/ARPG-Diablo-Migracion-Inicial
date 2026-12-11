@@ -89,6 +89,7 @@ func refresh(model: Dictionary) -> bool:
 func _clear():
 	preview.clear()
 	confirm.disabled = true
+	confirm.text=TITLES[mode.selected] if mode.selected>=0 else "Confirmar"
 	offers.deselect_all()
 	details.text = "Elegí una pieza."
 
@@ -100,6 +101,7 @@ func _set_mode(index:int)->void:
 
 func _select_bag(index:int)->void:
 	var id:String=backpack.get_item_metadata(index)
+	search.set_text("")
 	_set_mode(1)
 	for i in offers.item_count:
 		if offers.get_item_metadata(i)==id:
@@ -114,7 +116,7 @@ func _list():
 	stock_label.text=["Mercancía","Objetos para vender","Recompra de esta sesión"][mode.selected]
 	for row in data.get("offers",[]):
 		if row.action=="sell":
-			var b:=backpack.add_item(("★ " if row.protected else "")+row.name,art.icon(row.slot))
+			var b:=backpack.add_item(("Protegido · " if row.protected else "")+row.name,art.icon(row.slot))
 			backpack.set_item_metadata(b,row.id)
 			backpack.set_item_tooltip(b,row.name+("\nProtegido" if row.protected else "\nSeleccioná para vender"))
 	for row in data.get("offers",[]):

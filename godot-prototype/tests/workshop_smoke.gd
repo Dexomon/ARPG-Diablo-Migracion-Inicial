@@ -136,7 +136,8 @@ func _run() -> void:
 	await process_frame
 	check(scene.workshop.ready() and scene.workshop_panel != null and scene.player.stat_preview.mode == "balance_workshop_preview", "arena enables workshop")
 	check(scene.workshop_panel.toggle() and not scene.workshop_panel.toggle(), "UI toggle")
-	check(scene.inventory.add(original) and scene.workshop_panel.pieces.item_count == 1, "UI refresh from ownership signal")
+	check(scene.inventory.add(original), "canonical ownership signal")
+	check(scene.workshop_panel.toggle() and scene.workshop_panel.pieces.item_count == 1,"opening workshop refreshes current ownership")
 	scene.workshop_panel.pieces.select(0)
 	scene.workshop_panel._inspect()
 	check(scene.workshop_panel.details.text.contains("Estrellas: 0/5"), "UI detail")

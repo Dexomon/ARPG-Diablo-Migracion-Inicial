@@ -131,7 +131,7 @@ func refresh() -> void:
 	if state.is_empty(): return
 	_balance.text = "Oro: %d · Metal: %d · Esencia: %d · Fragmentos: %d" % [state.shop.wallet.gold,state.economy.stock.metal,state.economy.stock.essence,state.economy.stock.shards]
 	var merchant:=_role=="mercader"
-	_title.text="Mercader · inventario" if merchant else ("Armero" if _role=="armero" else "Herrería · recetas")
+	_title.text="Mercader · inventario" if merchant else (("Armero" if _role=="armero" else "Herrería")+" · "+["Fabricar","Reciclar","Mejorar"][_mode])
 	_workshop.visible=not merchant
 	_gems.visible=not merchant
 	_confirm.visible=not merchant
@@ -216,7 +216,7 @@ func _inspect() -> void:
 	_confirm.disabled=full or not available
 
 func _fabricate() -> void:
-	if _role=="mercader" or _confirm.disabled:return
+	if not panel.visible or _role=="mercader" or _confirm.disabled:return
 	var selected:=_list.get_selected_items()
 	if selected.size()!=1:return
 	var value:Variant=_list.get_item_metadata(selected[0])
