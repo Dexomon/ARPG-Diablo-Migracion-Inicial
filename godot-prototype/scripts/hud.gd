@@ -400,6 +400,8 @@ func show_target(info: Dictionary) -> void:
 	_target_panel.visible = not info.is_empty()
 	if info.is_empty(): return
 	_target_name.text = "%s%s · %s%s" % [info.name," · Nv %d" % info.level if info.level > 0 else "",info.archetype.capitalize()," · Fase %d"%int(info.phase) if int(info.get("phase",0))>0 else ""]
+	_target_name.tooltip_text=str(info.get("affixes",""))
+	if not str(info.get("affixes","")).is_empty():_target_name.text=info.name+" · "+str(info.affixes)
 	_target_health.max_value = info.maxHp
 	_target_health.value = info.hp
 	_target_detail.text = "%d / %d%s%s%s" % [info.hp,info.maxHp," · Escudo %d"%int(info.get("shield",0)) if int(info.get("shield",0))>0 else ""," · Aura" if info.get("aura",false) else (" · Líder" if info.get("leader",false) else "")," · ¡Aviso!" if info.windup else ""]

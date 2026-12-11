@@ -28,6 +28,23 @@ var timer: float = 0.0
 var heading := Vector3.FORWARD
 var telegraph: MeshInstance3D
 const Elements=preload("res://scripts/integration/elemental_channels.gd")
+const EliteAffixes=preload("res://scripts/integration/elite_affixes.gd")
+var elite_affixes:Dictionary={}
+var _affix_label:Label3D
+var _vamp_elapsed:=0.0
+
+func _tick_vampiric(delta:float,distance:float)->void:
+	if boss or not elite_affixes.get("vampiric",false) or not health.alive() or health.current>=health.maximum or not is_finite(distance) or distance>8.0:
+		_vamp_elapsed=0.0
+		return
+	if get_tree().paused or not is_finite(delta) or delta<=0.0:return
+	_vamp_elapsed+=minf(delta,1.0)
+	if _vamp_elapsed<1.0:return
+	_vamp_elapsed-=1.0
+	var amount:=mini(health.maximum-health.current,maxi(1,roundi(float(health.maximum)*.03)))
+	if health.heal(amount):
+		feedback.combat_text("+%d"%amount,Color("#86efac"),2.45)
+
 var damage_channel:Dictionary={"id":"physical","fraction":0.0,"label":"Físico"}
 var damage_amount: int = 12
 var reach: float = 1.7
@@ -193,7 +210,7 @@ func attack_label() -> String:
 	return "Golpe cercano"
 
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction}
+	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes)}
 
 
 func _ready() -> void:
@@ -201,7 +218,10 @@ func _ready() -> void:
 	collision_mask = 1 | 2 | 4
 	add_to_group("enemies")
 	add_child(health)
-	health.setup(roundi(encounter_profile.health) if not encounter_profile.is_empty() else (220 if boss else 56))
+	if boss:elite_affixes.clear()
+	var factors:=EliteAffixes.factors(elite_affixes)
+	var hp:int=roundi(encounter_profile.health) if not encounter_profile.is_empty() else (220 if boss else 56)
+	health.setup(roundi(float(hp)*float(factors.health)))
 	if creature_content.get("wanderingBoss",false):health.setup(health.maximum*3)
 	_setup_shield()
 	health.defeated.connect(_defeat)
@@ -210,6 +230,8 @@ func _ready() -> void:
 		reach = 2.8
 		move_speed = 1.8
 	if not encounter_profile.is_empty(): damage_amount = maxi(1,roundi(encounter_profile.damage))
+	damage_amount=maxi(1,roundi(float(damage_amount)*float(factors.damage)))
+	move_speed*=float(factors.speed)
 	var h := 2.5 if boss else 1.6
 	var r := 0.65 if boss else 0.35
 	var collider := CollisionShape3D.new()
@@ -254,6 +276,17 @@ func _ready() -> void:
 	elif spawn_id.begins_with("summon/"):display_name+=" · Esbirro"
 	elif has_meta("region_spawn_id") and not boss and preload("res://scripts/integration/region_summon_ledger.gd").eligible(spawn_id,str(creature_content.get("creatureId",""))):display_name+=" · Invocador"
 	_setup_leader()
+	var affix_text:=EliteAffixes.label(elite_affixes)
+	if not affix_text.is_empty():
+		_affix_label=Label3D.new()
+		_affix_label.text=affix_text
+		_affix_label.position.y=2.05
+		_affix_label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		_affix_label.font_size=27
+		_affix_label.outline_size=8
+		_affix_label.pixel_size=.008
+		_affix_label.modulate=Color("#f4ce79")
+		add_child(_affix_label)
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	reach = attack_spec.range
 	visual.setup(asset,tint,r,h,source_front_x)
@@ -311,6 +344,8 @@ func update_region_dormancy(observer: Vector3) -> bool:
 	if boss or busy or not is_physics_processing() or distance_squared<=REGION_SLEEP_DISTANCE*REGION_SLEEP_DISTANCE:
 		return false
 	_region_dormant=true
+	_vamp_elapsed=0.0
+	if is_instance_valid(_affix_label):_affix_label.hide()
 	_regional_engaged=false
 	state=State.IDLE
 	velocity=Vector3.ZERO
@@ -326,6 +361,7 @@ func _wake_region_actor() -> void:
 	if not _region_dormant: return
 	_region_dormant=false
 	if not health.alive(): return
+	if is_instance_valid(_affix_label):_affix_label.show()
 	set_physics_process(true)
 	if visual.animation_player!=null: visual.animation_player.active=true
 
@@ -353,6 +389,8 @@ func receive_hit(amount: int) -> bool:
 	return true
 
 func _defeat() -> void:
+	_vamp_elapsed=0.0
+	if is_instance_valid(_affix_label):_affix_label.hide()
 	_phase_pulse_pending=false
 	_phase_pulse_attack=false
 	if is_instance_valid(_leader_ring):_leader_ring.hide()
@@ -375,6 +413,7 @@ func _defeat() -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD: return
 	if not is_instance_valid(target) or not target.health.alive():
+		_vamp_elapsed=0.0
 		_phase_pulse_attack=false
 		telegraph.hide()
 		attack_plan = {}
@@ -387,6 +426,7 @@ func _physics_process(delta: float) -> void:
 	var offset: Vector3 = target.global_position - global_position
 	offset.y = 0
 	var distance := offset.length()
+	_tick_vampiric(delta,distance)
 	# Leave ongoing attacks/status timers intact, but skip distant idle actors.
 	if has_meta("region_spawn_id") and distance > 32 and state in [State.IDLE,State.CHASE]:
 		_regional_engaged=false

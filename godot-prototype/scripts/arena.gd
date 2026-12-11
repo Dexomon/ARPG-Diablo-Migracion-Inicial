@@ -1420,6 +1420,7 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 		enemy.boss_phase_changed.connect(func(stage:int):hud.notice.text="%s · Fase %d"%[enemy.display_name,stage+1])
 	if region_journey!=null and not boss and campaign_elite_id.is_empty() and not creature.get("wanderingBoss",false):
 		enemy.regional_leader=Enemy.leader_eligible(spawn_id,enemy.encounter_profile)
+		enemy.elite_affixes=Enemy.EliteAffixes.select(spawn_id,enemy.encounter_profile)
 	enemy.defeated.connect(_on_enemy_defeated)
 	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
