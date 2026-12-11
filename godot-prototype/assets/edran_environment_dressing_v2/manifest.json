@@ -1,0 +1,1085 @@
+{
+  "schema": "edran-dressing-1",
+  "rows": [
+    {
+      "id": "dress/forest/0",
+      "biome": "forest",
+      "name": "Helecho",
+      "shape": "cone",
+      "surface": "ground",
+      "size": [
+        0.55,
+        0.38,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/1",
+      "biome": "forest",
+      "name": "Seta",
+      "shape": "sphere",
+      "surface": "wall",
+      "size": [
+        0.78,
+        0.61,
+        0.76
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/2",
+      "biome": "forest",
+      "name": "Tronco",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.01,
+        0.8400000000000001,
+        1.04
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/3",
+      "biome": "forest",
+      "name": "Raíz",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.2400000000000002,
+        1.07,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/4",
+      "biome": "forest",
+      "name": "Cepa",
+      "shape": "cylinder",
+      "surface": "ground",
+      "size": [
+        0.55,
+        1.3,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/5",
+      "biome": "forest",
+      "name": "Guijarros",
+      "shape": "sphere",
+      "surface": "wall",
+      "size": [
+        0.78,
+        0.38,
+        1.04
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/6",
+      "biome": "forest",
+      "name": "Lajas",
+      "shape": "box",
+      "surface": "path",
+      "size": [
+        1.01,
+        0.61,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/7",
+      "biome": "forest",
+      "name": "Maleza",
+      "shape": "cone",
+      "surface": "ground",
+      "size": [
+        1.2400000000000002,
+        0.8400000000000001,
+        1.2400000000000002
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/8",
+      "biome": "forest",
+      "name": "Cántaro",
+      "shape": "cylinder",
+      "surface": "wall",
+      "size": [
+        0.55,
+        1.07,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/9",
+      "biome": "forest",
+      "name": "Poste",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        0.78,
+        1.3,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/10",
+      "biome": "forest",
+      "name": "Cesta",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.01,
+        0.38,
+        0.76
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/forest/11",
+      "biome": "forest",
+      "name": "Rama",
+      "shape": "cone",
+      "surface": "wall",
+      "size": [
+        1.2400000000000002,
+        0.61,
+        1.2400000000000002
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/0",
+      "biome": "ash",
+      "name": "Matorral seco",
+      "shape": "cone",
+      "surface": "ground",
+      "size": [
+        0.55,
+        0.38,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/1",
+      "biome": "ash",
+      "name": "Duna pétrea",
+      "shape": "sphere",
+      "surface": "wall",
+      "size": [
+        0.78,
+        0.61,
+        0.76
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/2",
+      "biome": "ash",
+      "name": "Astilla",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.01,
+        0.8400000000000001,
+        1.04
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/3",
+      "biome": "ash",
+      "name": "Columna rota",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.2400000000000002,
+        1.07,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/4",
+      "biome": "ash",
+      "name": "Cesta de sal",
+      "shape": "cylinder",
+      "surface": "ground",
+      "size": [
+        0.55,
+        1.3,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/5",
+      "biome": "ash",
+      "name": "Guijarros rojizos",
+      "shape": "sphere",
+      "surface": "wall",
+      "size": [
+        0.78,
+        0.38,
+        1.04
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/6",
+      "biome": "ash",
+      "name": "Lajas",
+      "shape": "box",
+      "surface": "path",
+      "size": [
+        1.01,
+        0.61,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/7",
+      "biome": "ash",
+      "name": "Juncos secos",
+      "shape": "cone",
+      "surface": "ground",
+      "size": [
+        1.2400000000000002,
+        0.8400000000000001,
+        1.2400000000000002
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/8",
+      "biome": "ash",
+      "name": "Ánfora",
+      "shape": "cylinder",
+      "surface": "wall",
+      "size": [
+        0.55,
+        1.07,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/9",
+      "biome": "ash",
+      "name": "Poste de caravana",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        0.78,
+        1.3,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/10",
+      "biome": "ash",
+      "name": "Caja",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.01,
+        0.38,
+        0.76
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/ash/11",
+      "biome": "ash",
+      "name": "Vasija",
+      "shape": "cone",
+      "surface": "wall",
+      "size": [
+        1.2400000000000002,
+        0.61,
+        1.2400000000000002
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/0",
+      "biome": "frost",
+      "name": "Abeto pequeño",
+      "shape": "cone",
+      "surface": "ground",
+      "size": [
+        0.55,
+        0.38,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/1",
+      "biome": "frost",
+      "name": "Cristal de hielo",
+      "shape": "sphere",
+      "surface": "wall",
+      "size": [
+        0.78,
+        0.61,
+        0.76
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/2",
+      "biome": "frost",
+      "name": "Leño",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.01,
+        0.8400000000000001,
+        1.04
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/3",
+      "biome": "frost",
+      "name": "Tocón nevado",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.2400000000000002,
+        1.07,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/4",
+      "biome": "frost",
+      "name": "Montículo",
+      "shape": "cylinder",
+      "surface": "ground",
+      "size": [
+        0.55,
+        1.3,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/5",
+      "biome": "frost",
+      "name": "Guijarros helados",
+      "shape": "sphere",
+      "surface": "wall",
+      "size": [
+        0.78,
+        0.38,
+        1.04
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/6",
+      "biome": "frost",
+      "name": "Lajas de escarcha",
+      "shape": "box",
+      "surface": "path",
+      "size": [
+        1.01,
+        0.61,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/7",
+      "biome": "frost",
+      "name": "Hierba seca",
+      "shape": "cone",
+      "surface": "ground",
+      "size": [
+        1.2400000000000002,
+        0.8400000000000001,
+        1.2400000000000002
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/8",
+      "biome": "frost",
+      "name": "Jarra",
+      "shape": "cylinder",
+      "surface": "wall",
+      "size": [
+        0.55,
+        1.07,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/9",
+      "biome": "frost",
+      "name": "Poste de refugio",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        0.78,
+        1.3,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/10",
+      "biome": "frost",
+      "name": "Caja de víveres",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.01,
+        0.38,
+        0.76
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/frost/11",
+      "biome": "frost",
+      "name": "Rama helada",
+      "shape": "cone",
+      "surface": "wall",
+      "size": [
+        1.2400000000000002,
+        0.61,
+        1.2400000000000002
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/0",
+      "biome": "citadel",
+      "name": "Arbusto de patio",
+      "shape": "cone",
+      "surface": "ground",
+      "size": [
+        0.55,
+        0.38,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/1",
+      "biome": "citadel",
+      "name": "Remate de columna",
+      "shape": "sphere",
+      "surface": "wall",
+      "size": [
+        0.78,
+        0.61,
+        0.76
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/2",
+      "biome": "citadel",
+      "name": "Madero",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.01,
+        0.8400000000000001,
+        1.04
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/3",
+      "biome": "citadel",
+      "name": "Pedestal roto",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.2400000000000002,
+        1.07,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/4",
+      "biome": "citadel",
+      "name": "Fragmento de moldura",
+      "shape": "cylinder",
+      "surface": "ground",
+      "size": [
+        0.55,
+        1.3,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/5",
+      "biome": "citadel",
+      "name": "Guijarros",
+      "shape": "sphere",
+      "surface": "wall",
+      "size": [
+        0.78,
+        0.38,
+        1.04
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/6",
+      "biome": "citadel",
+      "name": "Lajas urbanas",
+      "shape": "box",
+      "surface": "path",
+      "size": [
+        1.01,
+        0.61,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/7",
+      "biome": "citadel",
+      "name": "Hierba de grieta",
+      "shape": "cone",
+      "surface": "ground",
+      "size": [
+        1.2400000000000002,
+        0.8400000000000001,
+        1.2400000000000002
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/8",
+      "biome": "citadel",
+      "name": "Ánfora de taller",
+      "shape": "cylinder",
+      "surface": "wall",
+      "size": [
+        0.55,
+        1.07,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/9",
+      "biome": "citadel",
+      "name": "Poste de gremio",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        0.78,
+        1.3,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/10",
+      "biome": "citadel",
+      "name": "Cajón",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.01,
+        0.38,
+        0.76
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/citadel/11",
+      "biome": "citadel",
+      "name": "Teja rota",
+      "shape": "cone",
+      "surface": "wall",
+      "size": [
+        1.2400000000000002,
+        0.61,
+        1.2400000000000002
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/0",
+      "biome": "abyss",
+      "name": "Brote mineral",
+      "shape": "cone",
+      "surface": "ground",
+      "size": [
+        0.55,
+        0.38,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/1",
+      "biome": "abyss",
+      "name": "Astilla de obsidiana",
+      "shape": "sphere",
+      "surface": "wall",
+      "size": [
+        0.78,
+        0.61,
+        0.76
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/2",
+      "biome": "abyss",
+      "name": "Fragmento oscuro",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.01,
+        0.8400000000000001,
+        1.04
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/3",
+      "biome": "abyss",
+      "name": "Pilar caído",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.2400000000000002,
+        1.07,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/4",
+      "biome": "abyss",
+      "name": "Nódulo",
+      "shape": "cylinder",
+      "surface": "ground",
+      "size": [
+        0.55,
+        1.3,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/5",
+      "biome": "abyss",
+      "name": "Guijarros negros",
+      "shape": "sphere",
+      "surface": "wall",
+      "size": [
+        0.78,
+        0.38,
+        1.04
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/6",
+      "biome": "abyss",
+      "name": "Lajas fracturadas",
+      "shape": "box",
+      "surface": "path",
+      "size": [
+        1.01,
+        0.61,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/7",
+      "biome": "abyss",
+      "name": "Filamento mineral",
+      "shape": "cone",
+      "surface": "ground",
+      "size": [
+        1.2400000000000002,
+        0.8400000000000001,
+        1.2400000000000002
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/8",
+      "biome": "abyss",
+      "name": "Urna",
+      "shape": "cylinder",
+      "surface": "wall",
+      "size": [
+        0.55,
+        1.07,
+        0.55
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/9",
+      "biome": "abyss",
+      "name": "Hito erosionado",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        0.78,
+        1.3,
+        0.48
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/10",
+      "biome": "abyss",
+      "name": "Bloque labrado",
+      "shape": "box",
+      "surface": "wall",
+      "size": [
+        1.01,
+        0.38,
+        0.76
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    },
+    {
+      "id": "dress/abyss/11",
+      "biome": "abyss",
+      "name": "Fragmento vítreo",
+      "shape": "cone",
+      "surface": "wall",
+      "size": [
+        1.2400000000000002,
+        0.61,
+        1.2400000000000002
+      ],
+      "clearance": 0.15,
+      "variants": [
+        0.85,
+        1,
+        1.15
+      ]
+    }
+  ]
+}
