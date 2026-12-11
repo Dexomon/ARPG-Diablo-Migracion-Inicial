@@ -20,6 +20,7 @@ var _configured := false
 var campaign # optional, actual campaign authority owned by Arena
 var _sites_found: Dictionary = {}
 var _site_results: Dictionary = {}
+var _boss_reinforced:Dictionary={}
 var _random_event_started:Dictionary={}
 var _random_event_finished:Dictionary={}
 var _treasures:Dictionary={}
@@ -294,3 +295,38 @@ func claim_treasure(id:String)->bool:
 	_treasure_claimed[id]=true
 	_treasure_pieces.erase(id)
 	return true
+
+# Four normal regional companions, once per guardian/expedition. Register all
+# members before scene creation, preserving ordinary defeat receipts and travel.
+func boss_reinforced(id:String)->bool:return _boss_reinforced.has(id)
+
+func register_boss_reinforcements(owner_id:String,cells:Array[Vector2i],battle)->Array[Dictionary]:
+	var out:Array[Dictionary]=[]
+	var current:=zone()
+	var data:Dictionary=_prepared.get(current,{})
+	if data.is_empty() or defeated(owner_id) or boss_reinforced(owner_id) or cells.size()!=4:return out
+	if not data.profiles.has(owner_id) or data.profiles[owner_id].archetype!="jefe":return out
+	var seen:Dictionary={}
+	for cell in cells:
+		if seen.has(cell) or not _inside(data.layout,cell) or data.layout.tiles[cell.y][cell.x]!=0:return []
+		for row in data.layout.gates+data.layout.props+[data.layout.entrance]:
+			if Vector2i(row.x,row.y)==cell:return []
+		seen[cell]=true
+	var pool:=Creatures.list_for_zone(current,"normal")
+	if pool.is_empty():return out
+	var level:int=data.profiles[owner_id].level
+	var profile:Dictionary=battle.encounter(level,data.layout.difficultyIndex,"normal")
+	if profile.is_empty():return out
+	for i in range(4):
+		var id:="summon/%s/guardian/%s/%d"%[current,owner_id.sha256_text().substr(0,16),i]
+		if data.creatures.has(id):return []
+		var row:Dictionary=pool[posmod(id.hash(),pool.size())]
+		var member:Dictionary={"id":id,"baseId":id,"archetype":"normal","level":level,"x":cells[i].x,"y":cells[i].y,"offsetX":0.0,"offsetZ":0.0,"summonedBy":owner_id}
+		var content:Dictionary={"spawnId":id,"creatureId":row.id,"role":row.role,"modelKey":row.modelKey,"patternId":row.patternId,"tint":row.tint,"archetype":"normal","level":level}
+		out.append({"spawn":member,"profile":profile.duplicate(true),"creature":content})
+	for row in out:
+		data.members.append(row.spawn)
+		data.profiles[row.spawn.id]=row.profile
+		data.creatures[row.spawn.id]=row.creature
+	_boss_reinforced[owner_id]=true
+	return out
