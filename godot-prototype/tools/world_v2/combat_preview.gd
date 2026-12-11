@@ -7,6 +7,9 @@ const CombatBridge=preload("res://scripts/integration/combat_bridge.gd")
 const BalanceBridge=preload("res://scripts/progression/balance_bridge.gd")
 const Progression=preload("res://scripts/progression/progression.gd")
 const Population=preload("res://scripts/integration/world_v2_population.gd")
+const Journey=preload("res://scripts/integration/world_v2_journey.gd")
+var _journey:Journey
+var _travel_prompt:Label
 var _battle:=CombatBridge.new()
 var _balance:=BalanceBridge.new()
 var _population:Population
@@ -30,10 +33,12 @@ func _ready()->void:
 	_combat_status=Label.new()
 	_combat_status.text="Sin recompensas ni guardados."
 	stack.add_child(_combat_status)
+	_travel_prompt=Label.new()
+	stack.add_child(_travel_prompt)
 	_markers.button_pressed=false
 	if is_instance_valid(_view):_view.set_member_preview(false)
 	var hint:=Label.new()
-	hint.text="WASD · F/click ataque · 1/2 habilidad · Q cura · Espacio esquiva"
+	hint.text="WASD · F/click ataque · 1/2 habilidad · Q cura · Espacio esquiva · E viajar"
 	stack.add_child(hint)
 	var back:=Button.new()
 	back.text="Volver al menú principal"
@@ -54,6 +59,7 @@ func _load_region()->void:
 	super._load_region()
 	if not is_instance_valid(_view) or _view==previous:return
 	_population=null
+	_journey=null
 	if not _ready_for_combat:
 		_status.text+=" · Balance no disponible; combate desactivado."
 		return
@@ -94,9 +100,51 @@ func _load_region()->void:
 		return
 	_population=pop
 	_view.add_child(pop)
+	_journey=Journey.new()
+	if not _journey.configure(projection.layout.zoneId,projection.layout.seed,level,projection.layout.difficultyIndex):_journey=null
 	pop.tick()
 	_view.set_member_preview(_markers.button_pressed)
 	_update_camera()
+
+func _travel_gate()->bool:
+	var p:=_actor as Player
+	if p==null or not is_instance_valid(_journey) or not is_instance_valid(_population) or not p.active or p.inventory_open or p.attack_timer>0 or p.skill_timer>0 or p.dodge_timer>0:return false
+	var q:=_journey.quote(_view,p)
+	if q.is_empty():return false
+	var next:=View.new()
+	if not next.configure_v2(_journey.layout_for(q.to),q.from):
+		next.free()
+		return false
+	add_child(next)
+	var pop:=Population.new()
+	if not pop.configure(next,p,_battle,_journey.defeated_for(q.to)):
+		pop.free()
+		remove_child(next)
+		next.queue_free()
+		return false
+	if not _journey.commit(q,_view,p,_population,next,pop):
+		pop.free()
+		remove_child(next)
+		next.queue_free()
+		return false
+	# No physics frame between prepare and swap. Same player and progression.
+	p.clear_basic_flights()
+	remove_child(_view)
+	_view.queue_free()
+	_view=next
+	_population=pop
+	_view.add_child(pop)
+	p.global_position=_view.arrival_position()
+	p.velocity=Vector3.ZERO
+	pop.tick()
+	_view.set_member_preview(_markers.button_pressed)
+	for i in range(_regions.size()):
+		if _regions[i].id==q.to:
+			_choice.select(i)
+			break
+	_status.text="%s · %d × %d m · Viaje confirmado"%[str(_regions[_choice.selected].name),int(_view.dimensions_m().x),int(_view.dimensions_m().y)]
+	_update_camera()
+	return true
 
 func _physics_process(delta:float)->void:
 	if not is_instance_valid(_view):return
@@ -106,6 +154,11 @@ func _physics_process(delta:float)->void:
 		return
 	p.inventory_open=get_viewport().gui_get_focus_owner() is LineEdit
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
+	if not p.inventory_open and Input.is_action_just_pressed("interact"):_travel_gate()
+	if is_instance_valid(_travel_prompt):
+		var gate:=_view.gate_near(p.global_position)
+		var dest:=str(gate.get("toZone",""))
+		_travel_prompt.text="" if dest.is_empty() else ("E · Viajar a "+dest if is_instance_valid(_journey) and _journey.allows(dest) else "Frontera o nivel no disponible")
 	_update_camera()
 	_status_left-=delta
 	if _status_left<=0.0 and is_instance_valid(_combat_status) and is_instance_valid(_population):

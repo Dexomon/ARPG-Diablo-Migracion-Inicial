@@ -175,5 +175,23 @@ func arrival_position()->Vector3:
 func projection_snapshot()->Dictionary:
 	return _projection.duplicate(true)
 
+func context()->Dictionary:
+	if _layout.is_empty():return {}
+	return {"zoneId":_layout.zoneId,"seed":_layout.seed,"level":_layout.level,"difficultyIndex":_layout.difficultyIndex}
+
+func gate_near(position:Vector3)->Dictionary:
+	if not _built or not position.is_finite():return {}
+	var nearest:Dictionary={}
+	var distance:=1.8*1.8
+	for gate in _layout.gates:
+		var delta:=position-position_for(gate)
+		if absf(delta.y)>2.0:continue
+		delta.y=0.0
+		var d:=delta.length_squared()
+		if d<=distance:
+			distance=d
+			nearest=gate
+	return nearest.duplicate(true)
+
 func inspection()->Dictionary:
 	return {"built":_built,"wallRects":wall_bodies,"wallTiles":_wall_tiles,"candidateMembers":_projection.get("members",[]).size(),"gates":_layout.get("gates",[]).size(),"sites":_projection.get("sitePlacements",[]).size(),"runtimeEnabled":false}

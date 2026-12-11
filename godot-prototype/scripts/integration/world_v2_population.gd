@@ -27,7 +27,7 @@ static func pack_key(id:String,zone:String)->String:
 	if parts.size()!=4 or parts[0]!="pack-v2" or parts[1]!=zone or not parts[2].is_valid_int() or not parts[3].is_valid_int():return ""
 	return "pack-v2/%s/%s"%[zone,parts[2]]
 
-func configure(view:View,target:CharacterBody3D,battle)->bool:
+func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[])->bool:
 	if _configured or is_inside_tree() or not is_instance_valid(view) or not view.is_node_ready() or not is_instance_valid(target) or not target.is_node_ready() or not battle.ready():return false
 	var p:=view.projection_snapshot()
 	if not p.get("ok",false) or p.get("populationProvider","")!="v2_exact_members":return false
@@ -50,6 +50,17 @@ func configure(view:View,target:CharacterBody3D,battle)->bool:
 		if key.begins_with("guardian-v2/"):
 			if size!=1 or groups[key][0].spawn.archetype!="jefe":return false
 		elif size<6 or size>15:return false
+	var restored:Dictionary={}
+	for id in initial_defeated:
+		if not id is String or not indexed.has(id) or restored.has(id):return false
+		restored[id]=true
+	for key in groups.keys():
+		var survivors:Array=[]
+		for row in groups[key]:
+			if not restored.has(row.spawn.id):survivors.append(row)
+		if survivors.is_empty():groups.erase(key)
+		else:groups[key]=survivors
+	_dead=restored
 	_view=view
 	_target=target
 	_pending=groups
@@ -151,6 +162,12 @@ func _refresh_auras()->void:
 						best=d
 						nearest=leader
 			actor.set_aura_source(nearest)
+
+func defeated_ids()->Array:
+	return _dead.keys().duplicate()
+
+func belongs_to(view:View,target:CharacterBody3D)->bool:
+	return _configured and _view==view and _target==target
 
 func inspection()->Dictionary:
 	var pending:=0
