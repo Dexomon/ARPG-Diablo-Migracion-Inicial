@@ -1,0 +1,2 @@
+# GODOT-063D
+Base c7db18f9dbf6406aa2c876e75306f96c5e5f2471. 7 forge +4 jeweler synthetic recipes, no transactions. Read A recipe_catalog, insert_preview, workshop_view and jeweler_service_page. 96 V8 reference checks on fixture and unknown/sufficient/missing flags. Node oracle and Godot smoke at 1112×632 and 1280×720 ×3 presets prepared, no actual engine/layout/focus tests. Actual A adapter/activation pending. 
