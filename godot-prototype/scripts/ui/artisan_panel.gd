@@ -138,7 +138,7 @@ func refresh() -> void:
 	_cancel_button.visible=not merchant
 	if merchant:
 		for item in inventory.bag():
-			if not _search.text.strip_edges().to_lower() in inventory.label_for(item).to_lower(): continue
+			if not _search.text.strip_edges().is_empty() and not _search.text.strip_edges().to_lower() in inventory.label_for(item).to_lower(): continue
 			var identity: Dictionary = authority.identity(item)
 			var index := _list.add_item(inventory.label_for(item),_symbols.item_icon(item,identity))
 			_list.set_item_metadata(index,item.duplicate(true))
@@ -146,7 +146,7 @@ func refresh() -> void:
 		_message.text="Mercancía y precios pendientes de la autoridad comercial."
 	elif _mode==0:
 		for recipe in RECIPES:
-			if not _search.text.strip_edges().to_lower() in (str(recipe[0])+" "+str(recipe[1])).to_lower(): continue
+			if not _search.text.strip_edges().is_empty() and not _search.text.strip_edges().to_lower() in (str(recipe[0])+" "+str(recipe[1])).to_lower(): continue
 			var index := _list.add_item(recipe[1],_symbols.icon(recipe[0]))
 			_list.set_item_metadata(index,recipe[0])
 		_details.text="Elegí una receta. Resultado aleatorio compatible con tu clase y nivel."
@@ -155,7 +155,7 @@ func refresh() -> void:
 		if _mode==2: items.append_array(inventory.equipment().values())
 		for item in items:
 			var title:String=inventory.label_for(item)
-			if not _search.text.strip_edges().to_lower() in title.to_lower():continue
+			if not _search.text.strip_edges().is_empty() and not _search.text.strip_edges().to_lower() in title.to_lower():continue
 			var protected:bool=authority.is_favorite(item.id)
 			var idx:=_list.add_item(("★ " if protected else "")+title,_symbols.item_icon(item,authority.identity(item)))
 			_list.set_item_metadata(idx,item.duplicate(true))

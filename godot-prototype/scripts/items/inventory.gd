@@ -53,7 +53,7 @@ func _eligible(item: Dictionary) -> bool:
 func _slot(item: Dictionary) -> String:
 	return item.slot if _mode == MODE_LOOT2 else Catalog.base(item.base_id).slot
 
-var capacity: int = 24
+var capacity: int = 60
 var character_class: String = "guerrero"
 var level: int = 1
 var _bag: Array[Dictionary] = []

@@ -35,5 +35,7 @@ func targets(gem_id: String) -> Array:
 				var slot: String = item.original.slot
 				if _equipped.get(slot,{}).get("id") == item.original.id: equipped.append(item)
 			if _api.contributions(equipped,_cls,_level,{}).is_empty(): continue
-			result.append({"itemId":wrapper.original.id,"label":wrapper.original.name,"index":index,"cost":next.cost.duplicate(true)})
+			var worn:bool=_equipped.get(wrapper.original.slot,{}).get("id")==wrapper.original.id
+			result.append({"itemId":wrapper.original.id,"label":wrapper.original.name,"slot":wrapper.original.slot,"equipped":worn,"index":index,"cost":next.cost.duplicate(true)})
+	result.sort_custom(func(a,b):return (int(a.equipped)>int(b.equipped)) if a.equipped!=b.equipped else (str(a.slot)+str(a.itemId)+str(a.index))<(str(b.slot)+str(b.itemId)+str(b.index)))
 	return result
