@@ -107,6 +107,8 @@ var remaining: int = 0
 # Pending roaming actors are logical members of the current expedition.
 const PackActivation=preload("res://scripts/integration/region_pack_activation.gd")
 const SummonLedger=preload("res://scripts/integration/region_summon_ledger.gd")
+const Blessings=preload("res://scripts/integration/regional/blessings.gd")
+var blessings:Blessings
 var _alerted_region_packs:Dictionary={}
 const REGION_SPAWN_RADIUS := 68.0
 const REGION_SPAWN_BATCH := 32
@@ -791,6 +793,7 @@ func _dispose_world() -> void:
 	if is_instance_valid(audiovisual): audiovisual.clear_world()
 	_clear_campaign_context()
 	interior_view = null
+	blessings=null
 	if is_instance_valid(discovery):
 		discovery.cancel()
 		discovery = null
@@ -1140,6 +1143,10 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 	discovery = Discovery.new()
 	view.add_child(discovery)
 	discovery.configure(region_journey,view,player,func(): return inventory.level)
+	blessings=Blessings.new()
+	view.add_child(blessings)
+	blessings.configure(region_journey,view,player,region_layout)
+	blessings.activated.connect(func(message:String):hud.notice.text=message)
 	_world_env.environment = RegionView.Presentation.make_environment(region_layout.paletteId)
 	camera.size = 18
 	_last_region_cell = view.cell_at(player.global_position)
@@ -1894,6 +1901,7 @@ func _process(delta: float) -> void:
 		if is_instance_valid(discovery):
 			discovery.advance(delta)
 			hud.quest_label.get_parent().get_parent().visible = not discovery.hud_visible()
+		if is_instance_valid(blessings):blessings.advance(delta)
 		hud.set_quest("%s · %s" % [RegionBridge.World.display_name(region_layout.zoneId),campaign.hint()],campaign.guidance(region_layout.zoneId))
 		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
 		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
