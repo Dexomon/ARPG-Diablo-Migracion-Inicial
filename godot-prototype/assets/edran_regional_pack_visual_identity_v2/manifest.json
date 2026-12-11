@@ -1,0 +1,69 @@
+{
+  "schema": "edran-pack-visual-identity-1",
+  "sources": {
+    "horde": "dbbcb1da9aef8d257d194d4a0eb55608197313f4",
+    "factions": "c406f064e99a995f40a12075258bbe2deb2bcc20",
+    "population": "02da0649aa7a187ac4b29d925a12c4860296b96c"
+  },
+  "families": {
+    "goblin": 0,
+    "ogre": 0,
+    "archer": 0,
+    "cultist": 0,
+    "mage": 0,
+    "wolf": 1,
+    "wolfdark": 1,
+    "frostwolf": 1,
+    "spider": 2,
+    "scorp": 2,
+    "skeleton": 3,
+    "archerS": 3,
+    "ghoul": 3,
+    "ghost": 3,
+    "wraith": 3,
+    "knight": 3,
+    "imp": 4,
+    "lavaImp": 4,
+    "treant": 5,
+    "golem": 5,
+    "bat": 6,
+    "slime": 7
+  },
+  "groups": [
+    {
+      "id": "hostiles",
+      "color": "#8b785b"
+    },
+    {
+      "id": "manada",
+      "color": "#91867c"
+    },
+    {
+      "id": "artropodos",
+      "color": "#907963"
+    },
+    {
+      "id": "no_muertos",
+      "color": "#a2a29a"
+    },
+    {
+      "id": "demonios",
+      "color": "#9c6c58"
+    },
+    {
+      "id": "constructos",
+      "color": "#777b63"
+    },
+    {
+      "id": "voladores",
+      "color": "#82768e"
+    },
+    {
+      "id": "viscosos",
+      "color": "#728b72"
+    }
+  ],
+  "fixtureCases": 704,
+  "checks": 1419,
+  "engineExecuted": false
+}
