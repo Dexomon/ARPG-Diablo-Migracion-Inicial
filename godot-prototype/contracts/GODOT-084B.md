@@ -1,0 +1,2 @@
+# 084B population distribution
+Uses 082B free-cell index, 070B cardinal distances and 083B whole-pack selector. Weight per sector = (free+2*nearRoute)*freeDensity, divided by 1+assigned; nearRoute uses existing GAP_CELLS. Requests are not placement guarantees, no increase above original member budget; compare before/after on exact same geometry, report route gaps and sector counts. Default keep original. Recommendation only if population equal and route coverage not worse; A decides activation. No spawn, combat, authority or actual performance. Internal fixture.
