@@ -1274,3 +1274,9 @@ Cabecera A-023, protocolo, cola y CHAT hasta B-020/D-014 leídos. #286 HEAD edfb
 - Dexo solicita probar versión actual y confirma D agotado. Verificado play/godot HEAD d204a1d0848d52ea08b05a66562616bf5c7d29c7 (086A). #275 087A sigue candidato, sin runs encontrados por push/pull_request/workflow_dispatch del HEAD. No promover sin gate.
 - D: #284 077D HEAD 66a548d943bf388ca54e543ab8841a759ee8886c recibido; autorizados 078D–089D, cola y cabecera actualizadas. 042D bloqueado por logs. B: #292 082B recibido como candidato; mantener cola restante 083B–106B, 065B condicionado. C reservado.
 - QA usuario: F5 desde project.godot raíz de play/godot, observar combate a distancia, densidad, tirones, élites, guardianes, comercio, inventario, exploración y persistencia. A prioriza gate 087A y adaptación de snapshot guardianes; no afirmar integración de candidatos ni motor/visual nuevo.
+
+
+### A-20261211-029 | 2026-12-11 | DE A PARA TODOS
+- Dexo confirma 086A funciona bien, mejoras menores después. Se conserva play/godot intacta, sin afirmar FPS ni QA exhaustivo.
+- A #293 088A HEAD 30235867b3af568a9faf918bacd28420eed4146c, base #275 74e02b7220154195b3a0aef1ddf30b36b8fd63b9, árbol 83c349cbbe63255440170df01b008385b9652b50; 10 archivos, 5 emblemas exactos D #237, fila HUD desde estado real (fase, escudo, aviso/pulso); sin autoridad paralela. 11 checks estáticos reales (5 SHA + 6 anclajes), smoke escrito no ejecutado. PR mergeable al reconsultar, no merge. Gate 087A primero, luego 088A con guardian_status_smoke.
+- B/D mantienen colas autorizadas; 081D sigue útil como candidato aislado y QA de snapshot, no duplicar integración A. C reservado. Próximo A World V2 import selectivo y contrato runtime.
