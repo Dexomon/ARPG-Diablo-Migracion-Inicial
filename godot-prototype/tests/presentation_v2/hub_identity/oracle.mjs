@@ -1,0 +1,2 @@
+export function verify(m){let n=0;const ck=(v)=>{n++;if(!v)throw Error("hub art")};const ids=new Set;for(const r of m.rows){ck(!ids.has(r.id));ids.add(r.id);ck(r.act>=0&&r.act<=4);ck(r.palette.every(x=>/^#[a-f0-9]{6}$/.test(x)));ck(["smith","merchant","jeweler","poi"].includes(r.theme));}for(let act=0;act<5;act++)ck(m.rows.filter(r=>r.act===act).length===6);return n}
+import fs from "node:fs";console.log(verify(JSON.parse(fs.readFileSync(new URL("../../../assets/edran_hub_identity_v2/manifest.json",import.meta.url),"utf8"))));
