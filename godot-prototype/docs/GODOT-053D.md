@@ -1,0 +1,2 @@
+# GODOT-053D
+Base b8f6f1dcb8ebf9509231d76d01666206f15ac454. 15 distinct authored lighting recipes; 45 profile combinations, maximum three unshadowed lights, 031D reuse. 215 V8 reference checks of finite budgets, palette and coverage. Reproduce node godot-prototype/tests/presentation_v2/biome_lighting/oracle.mjs. Smoke: godot --headless --path godot-prototype --script tests/presentation_v2/biome_lighting/smoke.gd; gallery cycles 45 cases. Engine/import/GL renderer visual tests NOT executed; no claims of measured contrast, readability or FPS. No changes to A WorldEnvironment.
