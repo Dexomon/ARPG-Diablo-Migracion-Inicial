@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-072A",
-  "distributionBase": "4df8296a932d2117759834c77a0f59773ae2d80e",
-  "sourceBase": "fa1d93bd67a0bef7857a9c7cd145e77cf48284cf",
-  "sourceCommit": "bfcadd189498478a57450836b879b2a1e67fbe0c",
+  "release": "GODOT-073A",
+  "distributionBase": "ae2d31a8168039552a77b1444c3108a5339ff6d1",
+  "sourceBase": "bfcadd189498478a57450836b879b2a1e67fbe0c",
+  "sourceCommit": "0941d96465e499e9498fbc3d3cc76a1cb03d8885",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -23,6 +23,7 @@
     "tests/pickup_presentation_smoke.gd",
     "tests/lazy_combat_feedback_smoke.gd",
     "tests/kill_streak_smoke.gd",
-    "tests/region_pack_activation_smoke.gd"
+    "tests/region_pack_activation_smoke.gd",
+    "tests/telegraph_cache_smoke.gd"
   ]
 }
