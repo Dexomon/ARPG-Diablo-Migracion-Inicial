@@ -13,13 +13,14 @@ static func select(pending:Array[Dictionary],origin:Vector3,radius:float,budget:
 		var id:String=row.spawn.id
 		var key:=pack_key(id)
 		var distance:float=origin.distance_squared_to(row.pos)
-		if not groups.has(key):groups[key]={"key":key,"distance":distance,"rows":[]}
+		if not groups.has(key):groups[key]={"key":key,"distance":distance,"rows":[],"event":row.spawn.has("eventId")}
 		var group:Dictionary=groups[key]
 		group.distance=minf(group.distance,distance)
 		group.rows.append(row)
 	var nearby:Array[Dictionary]=[]
 	for group in groups.values():
-		if group.distance<=radius*radius and group.rows.size()<=budget:nearby.append(group)
+		var activation_radius:=minf(radius,12.0) if group.event else radius
+		if group.distance<=activation_radius*activation_radius and group.rows.size()<=budget:nearby.append(group)
 	nearby.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else a.key<b.key)
 	for group in nearby:
 		if result.size()+group.rows.size()>budget:continue

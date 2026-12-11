@@ -135,6 +135,7 @@ func _run() -> void:
 	var field_sizes: Array[String] = []
 	var population_count := 0
 	var largest_pack:=0
+	var event_total:=0
 	var canonical_count := 0
 	for meta in Bridge.Catalog.list_regions():
 		var sample := Bridge.Generator.generate(meta.zoneId,713,meta.minLevel,0)
@@ -146,10 +147,14 @@ func _run() -> void:
 				valid = valid and view.distance_tiles(start,Vector2i(point.x,point.y)) >= 0
 			var members := Bridge.Population.compose(sample)
 			var pack_sizes:Dictionary={}
+			var events:Dictionary={}
 			for member in members:
+				if member.has("eventId"):events[member.eventId]=member.eventKind
 				if "/roam/" in member.id:
 					var key:String=str(member.id).get_base_dir()
 					pack_sizes[key]=int(pack_sizes.get(key,0))+1
+			event_total+=events.size()
+			if events.size()>(10 if meta.kind=="field" else 4):valid=false
 			for size in pack_sizes.values():
 				largest_pack=maxi(largest_pack,int(size))
 				if int(size)>30:valid=false
@@ -171,6 +176,7 @@ func _run() -> void:
 		view.free()
 	verify(all_count == 35,"all 35 layouts supported with deterministic group positions and unique bosses")
 	verify(largest_pack>=22 and largest_pack<=30,"large roaming hordes within activation budget")
+	verify(event_total>0,"seeded random event groups generated on free cells")
 	print("REGION_SCALE: ",field_sizes," ; members ",population_count," vs ",canonical_count," ; largest pack ",largest_pack)
 	player.global_position = scene.region_view.position_for(gate)
 	await physics_frame

@@ -20,6 +20,8 @@ var _configured := false
 var campaign # optional, actual campaign authority owned by Arena
 var _sites_found: Dictionary = {}
 var _site_results: Dictionary = {}
+var _random_event_started:Dictionary={}
+var _random_event_finished:Dictionary={}
 const Sites = preload("res://scripts/open_world_content/catalog.gd")
 
 func configure(id: String, world_seed: int, difficulty_index: int) -> bool:
@@ -234,3 +236,25 @@ func register_summon(owner_id:String,slot:int,cell:Vector2i,battle)->Dictionary:
 	data.profiles[id]=profile
 	data.creatures[id]=content
 	return {"spawn":member,"profile":profile,"creature":content}
+
+func start_random_event(event_id:String)->bool:
+	if _random_event_started.has(event_id) or not _prepared.has(zone()):return false
+	for row in _prepared[zone()].members:
+		if row.get("eventId","")==event_id and not defeated(row.id):
+			_random_event_started[event_id]=true
+			return true
+	return false
+
+func complete_random_event(spawn_id:String)->String:
+	if not _prepared.has(zone()) or not defeated(spawn_id):return ""
+	var members:Array=_prepared[zone()].members
+	var event_id:=""
+	for row in members:
+		if row.id==spawn_id:
+			event_id=str(row.get("eventId",""))
+			break
+	if event_id.is_empty() or not _random_event_started.has(event_id) or _random_event_finished.has(event_id):return ""
+	for row in members:
+		if row.get("eventId","")==event_id and not defeated(row.id):return ""
+	_random_event_finished[event_id]=true
+	return event_id

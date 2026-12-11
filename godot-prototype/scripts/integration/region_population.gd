@@ -82,9 +82,11 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 	rng.seed = layout.seed ^ 0x4ED0A
 	var pack_index := 0
 	var minimum_spacing := PACK_SPACING
+	var event_index:=0
+	var event_limit:=10 if field else 4
 	# Greedy farthest-first placement fills empty sectors instead of stacking
 	# more actors at the original encounter clusters. Bounded by target.
-	while result.size()<target and not candidates.is_empty():
+	while (result.size()<target or event_index<event_limit) and not candidates.is_empty():
 		var best := -1
 		var best_distance := minimum_spacing-1
 		for i in range(candidates.size()):
@@ -104,7 +106,12 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 		var base: Dictionary = bases[rng.randi_range(0,bases.size()-1)]
 		var desired:=rng.randi_range(10,20) if field else rng.randi_range(6,12)
 		if field and pack_index%4==0:desired=rng.randi_range(22,30)
-		var count:=mini(desired,target-result.size())
+		var is_event:=result.size()>=target
+		var event_kind:=""
+		if is_event:
+			event_kind="ambush" if rng.randi_range(0,1)==0 else "cursed_altar"
+			desired=rng.randi_range(8,14) if event_kind=="ambush" else rng.randi_range(5,8)
+		var count:=desired if is_event else mini(desired,target-result.size())
 		# Variable groups, with independent positions within the walkable tile.
 		var columns:=6 if count>20 else (5 if count>12 else (4 if count>9 else 3))
 		var rows:=ceili(float(count)/float(columns))
@@ -116,9 +123,14 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 			# Most roaming actors are regular enemies, not wall-to-wall elites.
 			# Other allowed regular archetypes retain their canonical profiles.
 			if i % 3 != 0: member["archetype"] = "normal"
+			if is_event:
+				member["eventKind"]=event_kind
+				member["eventId"]="event/%s/%02d"%[layout.zoneId,event_index]
+				member["archetype"]="élite" if event_kind=="cursed_altar" and i==0 else "normal"
 			member["x"] = point.x
 			member["y"] = point.y
 			member["offsetX"] = (float(i%columns)-float(columns-1)*.5)*step
 			member["offsetZ"] = (float(floori(float(i)/float(columns)))-float(rows-1)*.5)*step
 			result.append(member)
 		pack_index+=1
+		if is_event:event_index+=1
