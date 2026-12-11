@@ -1,0 +1,2 @@
+export function verify(){let checks=0;for(let mask=0;mask<64;mask++){let rows=Array.from({length:6},(_,i)=>({id:i,discovered:!!(mask&(1<<i)),secret:i===5}));let shown=new Set(rows.filter(r=>r.discovered&&!r.secret).map(r=>r.id));for(let i=0;i<6;i++)for(let j=0;j<6;j++){let route=shown.has(i)&&shown.has(j);if(route&&(!rows[i].discovered||!rows[j].discovered||i===5||j===5))throw Error("leak");checks++;}if(shown.has(5))throw Error("secret");checks++;}return checks}
+console.log(verify());

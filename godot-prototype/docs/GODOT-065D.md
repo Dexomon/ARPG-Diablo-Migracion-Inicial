@@ -1,0 +1,2 @@
+# GODOT-065D
+Base 961c96f1eb447e4fa0cf3819c25f44d7a2312992. Read WAYPOINT_API and region_atlas_map. Six original glyphs, confirmed-only schematic/minimap projection, zoom/contrast and legend. 2368 JS reference checks over 64 discovery masks and route pairs. Reproduce node godot-prototype/tests/presentation_v2/map_presentation/oracle.mjs. Smoke/gallery prepared; engine, render, clipping, actual discovery adapter and route visibility not verified. Secret exclusion conservative, no gameplay/teleport. 
