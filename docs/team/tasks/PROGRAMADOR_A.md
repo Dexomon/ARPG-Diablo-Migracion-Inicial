@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 079A candidato
+078A gate 48716357021 SUCCESS, play ada18076097527a0c478799a7828b25892ace2ff. #248 GODOT-079A HEAD b56cf4639d315b370f21228261d43da27223984b, base #242 07f7e025273958e8ef4b0a3b50894d00b381566e. Cofre custodiado con 5 guardianes, tesoro enterrado en ruina reservada, ítem y oro canónico, recibo único y caché de pieza por expedición, interacción E. Gate 22 suites ampliadas. Próximo A mercader/jefe errantes, escudos/líderes y fases. B/D siguen colas vigentes, C reservado. Ver A-20261211-017. Sin afirmar aceptación visual/FPS.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 078A candidato
 077A gate inicial 48715266107 failure por preparación f0 (élite no permitido); corrección #236 HEAD 3f56323259a8139560358db4762740e659daf93b, gate 48716100882 SUCCESS, play 7b83ff13db57b1aa9a953e99bde11f0f6d05ff39. #242 GODOT-078A HEAD 07f7e025273958e8ef4b0a3b50894d00b381566e: fuente curativa y cristal 30s con buff existente, POI reservado, contacto y recibo único; smoke regional ampliado. Gate 22 suites. Próximo A cofre/tesoro, mercader/jefe errantes, escudos/líderes, fases y revisión C. B/D siguen colas vigentes; no reasignar C. Ver A-20261211-016. No afirmar rendimiento/aceptación visual.
 
