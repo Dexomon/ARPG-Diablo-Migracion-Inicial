@@ -2,6 +2,8 @@ extends CharacterBody3D
 
 signal defeated(enemy)
 signal regional_hit(enemy)
+signal shield_changed(remaining:int)
+signal boss_phase_changed(stage:int)
 signal presentation_event(kind: String, position: Vector3, direction: Vector3)
 const Health = preload("res://scripts/health.gd")
 const Combat = preload("res://scripts/combat.gd")
@@ -25,6 +27,25 @@ var state: State = State.IDLE
 var timer: float = 0.0
 var heading := Vector3.FORWARD
 var telegraph: MeshInstance3D
+const Elements=preload("res://scripts/integration/elemental_channels.gd")
+const EliteAffixes=preload("res://scripts/integration/elite_affixes.gd")
+var elite_affixes:Dictionary={}
+var _affix_label:Label3D
+var _vamp_elapsed:=0.0
+
+func _tick_vampiric(delta:float,distance:float)->void:
+	if boss or not elite_affixes.get("vampiric",false) or not health.alive() or health.current>=health.maximum or not is_finite(distance) or distance>8.0:
+		_vamp_elapsed=0.0
+		return
+	if get_tree().paused or not is_finite(delta) or delta<=0.0:return
+	_vamp_elapsed+=minf(delta,1.0)
+	if _vamp_elapsed<1.0:return
+	_vamp_elapsed-=1.0
+	var amount:=mini(health.maximum-health.current,maxi(1,roundi(float(health.maximum)*.03)))
+	if health.heal(amount):
+		feedback.combat_text("+%d"%amount,Color("#86efac"),2.45)
+
+var damage_channel:Dictionary={"id":"physical","fraction":0.0,"label":"Físico"}
 var damage_amount: int = 12
 var reach: float = 1.7
 var move_speed: float = 2.4
@@ -32,6 +53,123 @@ var path_provider: Callable
 var skill_slow := 0.0
 var skill_stun:=0.0
 var skill_mark:=0.0
+# Shield is a separate finite pool; the canonical health/defeat signal stays unchanged.
+const AURA_RADIUS:=12.0
+const AURA_DAMAGE:=1.2
+const AURA_SPEED:=1.25
+var regional_leader:=false
+var _aura_source:WeakRef
+var _leader_ring:MeshInstance3D
+static var _leader_mesh:TorusMesh
+static var _leader_material:StandardMaterial3D
+
+static func leader_eligible(id:String,profile:Dictionary)->bool:
+	return not id.is_empty() and not id.begins_with("summon/") and profile.get("archetype","")=="élite" and posmod(("leader/"+id).hash(),100)<35
+
+func set_aura_source(source:Node3D)->void:
+	_aura_source=weakref(source) if is_instance_valid(source) else null
+
+func aura_active()->bool:
+	if _aura_source==null or not health.alive() or boss or regional_leader:return false
+	var source=_aura_source.get_ref()
+	return is_instance_valid(source) and source!=self and source.regional_leader and source.health.alive() and source.get_parent()==get_parent() and source.global_position.distance_squared_to(global_position)<=AURA_RADIUS*AURA_RADIUS
+
+func effective_damage()->int:
+	return roundi(damage_amount*1.25) if phases_enabled and phase_stage>=2 else (roundi(damage_amount*AURA_DAMAGE) if aura_active() else damage_amount)
+
+func effective_move_speed()->float:
+	return move_speed*1.4 if phases_enabled and phase_stage>=2 else (move_speed*AURA_SPEED if aura_active() else move_speed)
+
+func _setup_leader()->void:
+	if not regional_leader:return
+	if _leader_mesh==null:
+		_leader_mesh=TorusMesh.new()
+		_leader_mesh.inner_radius=.85
+		_leader_mesh.outer_radius=.96
+		_leader_material=StandardMaterial3D.new()
+		_leader_material.albedo_color=Color("#e7b75d")
+		_leader_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	_leader_ring=MeshInstance3D.new()
+	_leader_ring.mesh=_leader_mesh
+	_leader_ring.material_override=_leader_material
+	_leader_ring.position.y=.09
+	_leader_ring.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_leader_ring)
+	display_name+=" · Líder"
+
+# Regional guardian phases; training and dungeon enemies stay unchanged.
+var phases_enabled:=false
+var phase_stage:=0
+var _phase_pulse_pending:=false
+var _phase_pulse_attack:=false
+
+static func phase_for_health(hp:int,maximum:int)->int:
+	if hp<=0 or maximum<=0:return 0
+	var ratio:=float(hp)/float(maximum)
+	return 3 if ratio<.15 else (2 if ratio<.40 else (1 if ratio<.70 else 0))
+
+func _advance_boss_phase()->void:
+	if not phases_enabled or not boss or not health.alive():return
+	var next:=phase_for_health(health.current,health.maximum)
+	while phase_stage<next:
+		phase_stage+=1
+		if phase_stage==3:
+			shield_capacity=maxi(1,roundi(float(health.maximum)*.1))
+			shield_remaining=shield_capacity
+			_show_shield()
+			_phase_pulse_pending=true
+		feedback.flash(Color("#c084fc"),2.1)
+		feedback.combat_text("Fase %d"%(phase_stage+1),Color("#dfb6ff"),3.2)
+		boss_phase_changed.emit(phase_stage)
+
+func _begin_phase_pulse()->void:
+	_phase_pulse_pending=false
+	_phase_pulse_attack=true
+	state=State.WINDUP
+	timer=1.2
+	attack_plan=Attacks.plan({"shape":"disk","range":6.0,"radius":0.0},global_position,target.global_position)
+	heading=attack_plan.forward
+	Attacks.visualize(telegraph,attack_plan)
+	presentation_event.emit("boss_warning",global_position,heading)
+	visual.play("attack",true,timer)
+
+var shield_enabled:=false
+var initial_shield:=-1
+var shield_remaining:=0
+var shield_capacity:=0
+var _shield_ring:MeshInstance3D
+static var _shield_mesh:TorusMesh
+static var _shield_material:StandardMaterial3D
+
+static func regional_shield_eligible(id:String)->bool:
+	return "/roam/" in id and posmod(id.hash(),100)<7
+
+func _setup_shield()->void:
+	if not shield_enabled or boss:return
+	shield_capacity=maxi(1,roundi(float(health.maximum)*.5))
+	shield_remaining=shield_capacity if initial_shield<0 else clampi(initial_shield,0,shield_capacity)
+	if shield_remaining==0:return
+	_show_shield()
+
+func _show_shield()->void:
+	if is_instance_valid(_shield_ring):
+		_shield_ring.show()
+		return
+	if _shield_mesh==null:
+		_shield_mesh=TorusMesh.new()
+		_shield_mesh.inner_radius=.62
+		_shield_mesh.outer_radius=.69
+		_shield_material=StandardMaterial3D.new()
+		_shield_material.albedo_color=Color("#93c5fd")
+		_shield_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	_shield_ring=MeshInstance3D.new()
+	_shield_ring.mesh=_shield_mesh
+	_shield_ring.material_override=_shield_material
+	_shield_ring.position.y=.07
+	if boss:_shield_ring.scale=Vector3(1.7,1.0,1.7)
+	_shield_ring.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_shield_ring)
+
 # Only validated region metadata; never used to calculate damage or rewards.
 var creature_content: Dictionary = {}
 var display_name := ""
@@ -72,7 +210,7 @@ func attack_label() -> String:
 	return "Golpe cercano"
 
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP}
+	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes)}
 
 
 func _ready() -> void:
@@ -80,13 +218,20 @@ func _ready() -> void:
 	collision_mask = 1 | 2 | 4
 	add_to_group("enemies")
 	add_child(health)
-	health.setup(roundi(encounter_profile.health) if not encounter_profile.is_empty() else (220 if boss else 56))
+	if boss:elite_affixes.clear()
+	var factors:=EliteAffixes.factors(elite_affixes)
+	var hp:int=roundi(encounter_profile.health) if not encounter_profile.is_empty() else (220 if boss else 56)
+	health.setup(roundi(float(hp)*float(factors.health)))
+	if creature_content.get("wanderingBoss",false):health.setup(health.maximum*3)
+	_setup_shield()
 	health.defeated.connect(_defeat)
 	if boss:
 		damage_amount = 25
 		reach = 2.8
 		move_speed = 1.8
 	if not encounter_profile.is_empty(): damage_amount = maxi(1,roundi(encounter_profile.damage))
+	damage_amount=maxi(1,roundi(float(damage_amount)*float(factors.damage)))
+	move_speed*=float(factors.speed)
 	var h := 2.5 if boss else 1.6
 	var r := 0.65 if boss else 0.35
 	var collider := CollisionShape3D.new()
@@ -126,8 +271,22 @@ func _ready() -> void:
 				source_front_x=bool(presentation.sourceFrontX)
 				model_scale=float(presentation.scale)
 	var spawn_id:String=str(get_meta("region_spawn_id",""))
-	if spawn_id.begins_with("summon/"):display_name+=" · Esbirro"
+	if not spawn_id.is_empty():damage_channel=Elements.channel(str(creature_content.get("creatureId","")))
+	if creature_content.get("wanderingBoss",false):display_name+=" · Jefe errante"
+	elif spawn_id.begins_with("summon/"):display_name+=" · Esbirro"
 	elif has_meta("region_spawn_id") and not boss and preload("res://scripts/integration/region_summon_ledger.gd").eligible(spawn_id,str(creature_content.get("creatureId",""))):display_name+=" · Invocador"
+	_setup_leader()
+	var affix_text:=EliteAffixes.label(elite_affixes)
+	if not affix_text.is_empty():
+		_affix_label=Label3D.new()
+		_affix_label.text=affix_text
+		_affix_label.position.y=2.05
+		_affix_label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		_affix_label.font_size=27
+		_affix_label.outline_size=8
+		_affix_label.pixel_size=.008
+		_affix_label.modulate=Color("#f4ce79")
+		add_child(_affix_label)
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	reach = attack_spec.range
 	visual.setup(asset,tint,r,h,source_front_x)
@@ -157,10 +316,14 @@ func _resolve_attack() -> bool:
 	telegraph.hide()
 	var hit := false
 	if is_instance_valid(target) and target.health.alive() and Attacks.contains(attack_plan,target.global_position) and Combat.clear_path(self,target):
-		hit = target.receive_hit(damage_amount)
+		if float(damage_channel.fraction)>0.0 and target.has_method("receive_elemental_hit"):
+			hit=target.receive_elemental_hit(effective_damage(),float(damage_channel.fraction))
+		else:
+			hit = target.receive_hit(effective_damage())
 	attack_plan = {}
 	state = State.RECOVERY
-	timer = attack_spec.recovery
+	timer = 1.2 if _phase_pulse_attack else attack_spec.recovery
+	_phase_pulse_attack=false
 	return hit
 
 ## Only Arena calls this at the regional population tick. Hysteresis keeps
@@ -181,6 +344,8 @@ func update_region_dormancy(observer: Vector3) -> bool:
 	if boss or busy or not is_physics_processing() or distance_squared<=REGION_SLEEP_DISTANCE*REGION_SLEEP_DISTANCE:
 		return false
 	_region_dormant=true
+	_vamp_elapsed=0.0
+	if is_instance_valid(_affix_label):_affix_label.hide()
 	_regional_engaged=false
 	state=State.IDLE
 	velocity=Vector3.ZERO
@@ -196,20 +361,41 @@ func _wake_region_actor() -> void:
 	if not _region_dormant: return
 	_region_dormant=false
 	if not health.alive(): return
+	if is_instance_valid(_affix_label):_affix_label.show()
 	set_physics_process(true)
 	if visual.animation_player!=null: visual.animation_player.active=true
 
 func receive_hit(amount: int) -> bool:
 	_wake_region_actor()
-	var before: int = health.current
-	if not health.damage(roundi(amount*1.3) if skill_mark>0 else amount): return false
-	feedback.damage_number(before - health.current, Color("#f0cd8a"), 3.0 if boss else 2.0)
+	if amount<=0 or not health.alive() or health.invulnerable:return false
+	var applied:=roundi(amount*1.3) if skill_mark>0 else amount
+	if shield_remaining>0:
+		var absorbed:=mini(applied,shield_remaining)
+		shield_remaining-=absorbed
+		applied-=absorbed
+		feedback.damage_number(absorbed,Color("#93c5fd"),2.4)
+		if shield_remaining==0:
+			if is_instance_valid(_shield_ring):_shield_ring.hide()
+			feedback.combat_text("Escudo roto",Color("#93c5fd"),2.65)
+		shield_changed.emit(shield_remaining)
+	if applied>0:
+		var before:int=health.current
+		if not health.damage(applied):return false
+		feedback.damage_number(before-health.current,Color("#f0cd8a"),3.0 if boss else 2.0)
+		_advance_boss_phase()
 	if has_meta("region_spawn_id") and not boss:
 		if is_instance_valid(target):alert_region(target.global_position)
 		regional_hit.emit(self)
 	return true
 
 func _defeat() -> void:
+	_vamp_elapsed=0.0
+	if is_instance_valid(_affix_label):_affix_label.hide()
+	_phase_pulse_pending=false
+	_phase_pulse_attack=false
+	if is_instance_valid(_leader_ring):_leader_ring.hide()
+	_aura_source=null
+	if is_instance_valid(_shield_ring):_shield_ring.hide()
 	_region_dormant=false
 	_regional_engaged=false
 	visual.set_selected(false)
@@ -227,6 +413,8 @@ func _defeat() -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD: return
 	if not is_instance_valid(target) or not target.health.alive():
+		_vamp_elapsed=0.0
+		_phase_pulse_attack=false
 		telegraph.hide()
 		attack_plan = {}
 		_regional_engaged=false
@@ -238,6 +426,7 @@ func _physics_process(delta: float) -> void:
 	var offset: Vector3 = target.global_position - global_position
 	offset.y = 0
 	var distance := offset.length()
+	_tick_vampiric(delta,distance)
 	# Leave ongoing attacks/status timers intact, but skip distant idle actors.
 	if has_meta("region_spawn_id") and distance > 32 and state in [State.IDLE,State.CHASE]:
 		_regional_engaged=false
@@ -251,7 +440,9 @@ func _physics_process(delta: float) -> void:
 	var desired := Vector3.ZERO
 	match state:
 		State.IDLE, State.CHASE:
-			if not regional_pursuit(distance):
+			if _phase_pulse_pending and distance<=6.0 and Combat.clear_path(self,target):
+				_begin_phase_pulse()
+			elif not regional_pursuit(distance):
 				state = State.IDLE
 				visual.play("idle")
 			elif distance <= reach and Combat.clear_path(self, target):
@@ -263,7 +454,7 @@ func _physics_process(delta: float) -> void:
 					pursuit = path_provider.call(global_position,target.global_position)-global_position
 					pursuit.y = 0
 				if pursuit.length_squared() > .0001: heading = pursuit.normalized()
-				desired = pursuit.normalized() * move_speed * (.4 if skill_slow>0 else 1.0)
+				desired = pursuit.normalized() * effective_move_speed() * (.4 if skill_slow>0 else 1.0)
 				visual.play("walk")
 		State.WINDUP:
 			timer -= delta

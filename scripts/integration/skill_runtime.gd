@@ -560,7 +560,7 @@ func _hit(mob,coefficient: float,stats: Dictionary,element:String="") -> bool:
 	var before:int=mob.health.current
 	var ok: bool=mob.receive_hit(q.damage)
 	if ok:
-		player.last_combat_event="Crítico · %d"%(before-mob.health.current) if q.critical else "Habilidad · %d"%(before-mob.health.current)
+		player.last_combat_event="Escudo absorbió el impacto" if before==mob.health.current else ("Crítico · %d"%(before-mob.health.current) if q.critical else "Habilidad · %d"%(before-mob.health.current))
 		player.presentation_event.emit("critical" if q.critical else "impact",mob.global_position,player.heading)
 		if not element.is_empty(): _element(mob,element,stats)
 	return ok

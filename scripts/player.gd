@@ -61,7 +61,7 @@ func _hit_calibrated_impl(target, skill: String = "", committed_stats: Dictionar
 	var before:int=target.health.current
 	var amount:int=roundi(outcome.damage*skill_runtime.damage_multiplier()) if skill_runtime!=null else outcome.damage
 	if not target.receive_hit(amount): return false
-	last_combat_event = ("Crítico" if outcome.critical else "Golpe") + " · %d" % (before-target.health.current)
+	last_combat_event = "Escudo absorbió el impacto" if before==target.health.current else (("Crítico" if outcome.critical else "Golpe") + " · %d" % (before-target.health.current))
 	presentation_event.emit("critical" if outcome.critical else "impact", target.global_position, heading)
 	return true
 
@@ -154,21 +154,26 @@ func _on_progression_changed(_result: Dictionary) -> void:
 	changed.emit()
 
 func receive_hit(amount: int) -> bool:
+	return receive_elemental_hit(amount,0.0)
+
+func receive_elemental_hit(amount:int,fraction:float)->bool:
 	var started:int=action_trace.begin() if action_trace!=null else -1
-	var result: bool=_receive_hit_impl(amount)
+	var result: bool=_receive_hit_impl(amount,fraction)
 	if started>=0:action_trace.end("incoming_hit",started)
 	return result
 
-func _receive_hit_impl(amount: int) -> bool:
+func _receive_hit_impl(amount: int,fraction:float=0.0) -> bool:
+	var channels:=preload("res://scripts/integration/elemental_channels.gd").split(amount,fraction)
+	if channels.is_empty():return false
 	if health.invulnerable or (skill_runtime != null and skill_runtime.inv_time>0): return false
 	var applied := amount
 	if calibrated and amount > 0 and not health.invulnerable and health.alive():
-		var outcome: Dictionary = combat_bridge.incoming(stat_preview.effective,progression.snapshot().level,float(amount),0.0,float(rng.randi()) / 4294967296.0,float(rng.randi()) / 4294967296.0)
+		var outcome: Dictionary = combat_bridge.incoming(stat_preview.effective,progression.snapshot().level,channels.physical,channels.elemental,float(rng.randi()) / 4294967296.0,float(rng.randi()) / 4294967296.0)
 		if outcome.is_empty(): return false
 		if outcome.dodged:
 			last_combat_event = "Esquivado"
 			return false
-		last_combat_event = ("Bloqueo" if outcome.blocked else "Impacto") + " · %d" % outcome.damage
+		last_combat_event = ("Bloqueo" if outcome.blocked else ("Impacto elemental" if fraction>0.0 else "Impacto")) + " · %d" % outcome.damage
 		applied = outcome.damage
 	var final_damage: int = effects.mitigate_demo(applied)
 	if calibrated and effects.remaining("guard") > 0 and final_damage < applied:

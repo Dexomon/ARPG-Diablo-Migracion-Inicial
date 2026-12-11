@@ -109,7 +109,10 @@ const PackActivation=preload("res://scripts/integration/region_pack_activation.g
 const SummonLedger=preload("res://scripts/integration/region_summon_ledger.gd")
 const Blessings=preload("res://scripts/integration/regional/blessings.gd")
 var blessings:Blessings
+const RegionalTreasure=preload("res://scripts/integration/regional/treasure_chest.gd")
+var regional_treasures:Dictionary={}
 var _alerted_region_packs:Dictionary={}
+var _regional_shields:Dictionary={}
 const REGION_SPAWN_RADIUS := 68.0
 const REGION_SPAWN_BATCH := 32
 var _region_spawn_pending: Array[Dictionary] = []
@@ -778,6 +781,7 @@ func _clear_cursor_selection() -> void:
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
+	if is_instance_valid(hud):hud.clear_streak()
 	_alerted_region_packs.clear()
 	kill_streak.reset()
 	_region_spawn_pending.clear()
@@ -793,6 +797,7 @@ func _dispose_world() -> void:
 	if is_instance_valid(audiovisual): audiovisual.clear_world()
 	_clear_campaign_context()
 	interior_view = null
+	regional_treasures.clear()
 	blessings=null
 	if is_instance_valid(discovery):
 		discovery.cancel()
@@ -810,6 +815,8 @@ func _dispose_world() -> void:
 	_zone = null
 
 func _fresh_run(prefix: String) -> void:
+	if is_instance_valid(hud):hud.clear_streak()
+	_regional_shields.clear()
 	kill_streak.reset()
 	_run_id = prefix + ":" + Crypto.new().generate_random_bytes(16).hex_encode()
 	_spawn_sequence = 0
@@ -1147,6 +1154,7 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 	view.add_child(blessings)
 	blessings.configure(region_journey,view,player,region_layout)
 	blessings.activated.connect(func(message:String):hud.notice.text=message)
+	_build_regional_treasures(preparation.members)
 	_world_env.environment = RegionView.Presentation.make_environment(region_layout.paletteId)
 	camera.size = 18
 	_last_region_cell = view.cell_at(player.global_position)
@@ -1246,13 +1254,16 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 	var started_usec := Time.get_ticks_usec()
 	var origin: Vector3 = player.global_position
 	var alive_nodes := 0
+	var aura_actors:Array[Node3D]=[]
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or not enemy.health.alive(): continue
 		alive_nodes+=1
 		enemy.update_region_dormancy(origin)
+		if not enemy.region_dormant():aura_actors.append(enemy)
+	_refresh_regional_auras(aura_actors)
 	_region_population_last_batch=0
 	if not immediate:
-		_region_population_last_batch=_tick_regional_summoners(origin)
+		_region_population_last_batch=_tick_regional_boss_reinforcements(origin)+_tick_regional_summoners(origin)
 		alive_nodes+=_region_population_last_batch
 	_region_population_peak_nodes=maxi(_region_population_peak_nodes,alive_nodes)
 	if _region_spawn_pending.is_empty():
@@ -1269,7 +1280,7 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 		if not region_journey.defeated(member.id):
 			_spawn(row.pos,false,row.profile,member.id,row.creature)
 			if member.has("eventId") and region_journey.start_random_event(member.eventId):
-				hud.notice.text="Evento: Emboscada" if member.eventKind=="ambush" else "Evento: Altar maldito · derrotá al guardián y sus escoltas"
+				hud.notice.text={"ambush":"Evento: Emboscada","cursed_altar":"Evento: Altar maldito · derrotá al guardián y sus escoltas","guarded_chest":"Evento: Cofre custodiado · derrotá a los guardianes","wandering_boss":"Evento: Jefe errante · campeón regional"}.get(member.eventKind,"Evento regional")
 			_region_population_last_batch+=1
 	var waiting: Array[Dictionary] = []
 	for row in _region_spawn_pending:
@@ -1292,6 +1303,74 @@ func region_population_snapshot() -> Dictionary:
 		"active":active,"dormant":dormant,"liveNodes":active+dormant,
 		"peakLiveNodes":_region_population_peak_nodes,"lastBatch":_region_population_last_batch,
 		"lastTickUsec":_region_population_last_usec,"balanced":remaining==active+dormant+_region_spawn_pending.size()}
+
+# Only active, same-family local creatures are eligible. No full-map pairwise
+# scan: group leaders in spatial cells and inspect the adjacent nine cells.
+func _refresh_regional_auras(actors:Array[Node3D])->void:
+	var buckets:Dictionary={}
+	for actor in actors:
+		if not actor.regional_leader:continue
+		var cell:=Vector2i(floori(actor.global_position.x/Enemy.AURA_RADIUS),floori(actor.global_position.z/Enemy.AURA_RADIUS))
+		if not buckets.has(cell):buckets[cell]=[]
+		buckets[cell].append(actor)
+	for actor in actors:
+		if actor.boss or actor.regional_leader or actor.creature_content.get("wanderingBoss",false) or actor.has_meta("campaign_elite_id"):
+			actor.set_aura_source(null)
+			continue
+		var family:int=RegionBridge.faction(str(actor.creature_content.get("creatureId","")))
+		var nearest:Node3D=null
+		var best:=Enemy.AURA_RADIUS*Enemy.AURA_RADIUS
+		var cell:=Vector2i(floori(actor.global_position.x/Enemy.AURA_RADIUS),floori(actor.global_position.z/Enemy.AURA_RADIUS))
+		if family>=0:
+			for x in range(-1,2):
+				for z in range(-1,2):
+					for leader in buckets.get(cell+Vector2i(x,z),[]):
+						if RegionBridge.faction(str(leader.creature_content.get("creatureId","")))!=family:continue
+						var distance:float=actor.global_position.distance_squared_to(leader.global_position)
+						if distance<=best:
+							best=distance
+							nearest=leader
+		actor.set_aura_source(nearest)
+
+# At most one guardian reinforcement group per population tick. Candidate cells
+# exclude canonical anchors, reserved POIs, waypoints and live actors.
+func _tick_regional_boss_reinforcements(origin:Vector3)->int:
+	if region_journey==null or get_tree().paused or _transitioning:return 0
+	var actors:Array=get_tree().get_nodes_in_group("enemies")
+	var guardians:Array=actors.filter(func(actor):
+		return is_instance_valid(actor) and actor.get_parent()==_zone and actor.health.alive() and actor.phases_enabled and actor.phase_stage>=1 and actor.global_position.distance_squared_to(origin)<=28.0*28.0 and not region_journey.boss_reinforced(str(actor.get_meta("region_spawn_id",""))))
+	if guardians.is_empty():return 0
+	var reserved:Dictionary={}
+	for row in region_layout.spawns+region_layout.gates+region_layout.props+[region_layout.entrance]+region_view.site_placements:
+		reserved[Vector2i(row.x,row.y)]=true
+	if not region_view.waypoint_placement.is_empty():
+		var waypoint:Dictionary=region_view.waypoint_placement.cell
+		var center:=Vector2i(waypoint.x,waypoint.y)
+		for d in [Vector2i.ZERO,Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:reserved[center+d]=true
+	for actor in actors:
+		if is_instance_valid(actor) and actor.get_parent()==_zone and actor.health.alive():reserved[region_view.cell_at(actor.global_position)]=true
+	for actor in guardians:
+		var id:String=str(actor.get_meta("region_spawn_id",""))
+		var center:Vector2i=region_view.cell_at(actor.global_position)
+		var cells:Array[Vector2i]=[]
+		for radius in range(1,4):
+			for dx in range(-radius,radius+1):
+				for dz in range(-radius,radius+1):
+					if maxi(absi(dx),absi(dz))!=radius:continue
+					var cell:=center+Vector2i(dx,dz)
+					if reserved.has(cell) or not region_view.walkable(cell) or region_view.distance_tiles(center,cell)<0:continue
+					cells.append(cell)
+					reserved[cell]=true
+					if cells.size()==4:break
+				if cells.size()==4:break
+			if cells.size()==4:break
+		if cells.size()!=4:continue
+		var rows:Array=region_journey.register_boss_reinforcements(id,cells,battle)
+		for row in rows:_spawn(region_view.position_for_member(row.spawn),false,row.profile,row.spawn.id,row.creature)
+		if not rows.is_empty():
+			hud.notice.text="El guardián convocó refuerzos"
+			return rows.size()
+	return 0
 
 func _tick_regional_summoners(origin:Vector3)->int:
 	if region_journey==null or get_tree().paused or _transitioning:return 0
@@ -1327,6 +1406,10 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 		enemy.set_meta("region_run_id",_run_id)
 		enemy.path_provider = region_view.next_waypoint
 		enemy.regional_hit.connect(_alert_region_pack)
+		if not boss and campaign_elite_id.is_empty() and Enemy.regional_shield_eligible(spawn_id) and not creature.get("wanderingBoss",false):
+			enemy.shield_enabled=true
+			enemy.initial_shield=int(_regional_shields.get(spawn_id,-1))
+			enemy.shield_changed.connect(_remember_regional_shield.bind(spawn_id,_run_id))
 	elif not spawn_id.is_empty():
 		enemy.set_meta("dungeon_spawn_id",spawn_id)
 		enemy.set_meta("dungeon_run_id",_run_id)
@@ -1334,6 +1417,12 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	if calibrated:
 		var encounter_level := mini(70, inventory.level + (1 if boss else 0))
 		enemy.encounter_profile = profile.duplicate(true) if not profile.is_empty() else battle.encounter(encounter_level,difficulty,"minijefe" if boss else "normal")
+	if region_journey!=null and boss and profile.get("archetype","")=="jefe":
+		enemy.phases_enabled=true
+		enemy.boss_phase_changed.connect(func(stage:int):hud.notice.text="%s · Fase %d"%[enemy.display_name,stage+1])
+	if region_journey!=null and not boss and campaign_elite_id.is_empty() and not creature.get("wanderingBoss",false):
+		enemy.regional_leader=Enemy.leader_eligible(spawn_id,enemy.encounter_profile)
+		enemy.elite_affixes=Enemy.EliteAffixes.select(spawn_id,enemy.encounter_profile)
 	enemy.defeated.connect(_on_enemy_defeated)
 	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
@@ -1341,6 +1430,9 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 
 # At most one group scan per roaming pack per zone visit. No cross-pack
 # alerts, no newly spawned actors, and no change to encounter receipts.
+func _remember_regional_shield(value:int,id:String,run:String)->void:
+	if region_journey!=null and run==_run_id:_regional_shields[id]=value
+
 func _alert_region_pack(enemy)->void:
 	if region_journey==null or _transitioning or get_tree().paused or not is_instance_valid(player) or not player.health.alive():return
 	if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or enemy.get_meta("region_run_id","")!=_run_id:return
@@ -1385,8 +1477,12 @@ func _record_enemy_defeat(enemy) -> void:
 		if not region_journey.record_defeat(spawn_id): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
-	if region_journey!=null and not region_journey.complete_random_event(str(enemy.get_meta("region_spawn_id",""))).is_empty():
-		hud.notice.text="Evento completado · enemigos derrotados"
+	if region_journey!=null:
+		var completed:String=region_journey.complete_random_event(str(enemy.get_meta("region_spawn_id","")))
+		if not completed.is_empty():
+			hud.notice.text="Evento completado · enemigos derrotados"
+			for chest in regional_treasures.values():
+				if is_instance_valid(chest):chest.refresh_caption()
 	var streak_multiplier:float=1.0
 	if _streak_eligible():
 		streak_multiplier=kill_streak.record_defeat()
@@ -1411,7 +1507,7 @@ func _record_enemy_defeat(enemy) -> void:
 	if calibrated:
 		# Snapshot from spawn, not a recalculation using a level after the kill.
 		encounter_level = int(enemy.encounter_profile.level)
-		source = DungeonBridge.loot_source(enemy.encounter_profile.archetype)
+		source = "minijefe" if enemy.creature_content.get("wanderingBoss",false) else DungeonBridge.loot_source(enemy.encounter_profile.archetype)
 		event_id = _run_id + "/" + reward_id
 		xp = battle.xp(enemy.encounter_profile, inventory.level)*streak_multiplier
 		var gain: Dictionary = workshop.credit_encounter(_context(reward_id,source,encounter_level),event_id)
@@ -1464,6 +1560,32 @@ func _grant_starter_weapon() -> void:
 			inventory.add(candidate)
 			inventory.equip(candidate.id)
 			return
+
+# Construct only from the current prepared encounter/validated POI projection.
+func _build_regional_treasures(members:Array)->void:
+	for spec in RegionalTreasure.plan(region_layout,members,region_view.site_placements):
+		var id:String=spec.id
+		if not region_journey.register_treasure(id,spec) or region_journey.treasure_claimed(id):continue
+		var chest:=RegionalTreasure.new()
+		chest.chest_id=id
+		chest.journey=region_journey
+		chest.spec=spec
+		chest.position=region_view.position_for(spec)
+		chest.payload_provider=_regional_treasure_payload.bind(id,int(spec.level),str(spec.kind))
+		chest.claimed.connect(_regional_treasure_claimed.bind(id,int(spec.level),str(spec.kind)))
+		_zone.add_child(chest)
+		regional_treasures[id]=chest
+
+func _regional_treasure_payload(id:String,level:int,kind:String)->Dictionary:
+	if region_journey==null or inventory.mode()!="loot2" or _transitioning or get_tree().paused:return {}
+	var source:="normal" if kind=="buried" else ("jefe" if kind=="wandering_merchant" else "alijo")
+	return region_journey.treasure_payload(id,func():return reward_issuer.issue(id,source,level,inventory.character_class,inventory.level,difficulty))
+
+func _regional_treasure_claimed(id:String,level:int,kind:String)->void:
+	if kind=="buried":
+		var gain:Dictionary=workshop.credit_encounter(_context(id,"normal",level),_run_id+"/"+id)
+		if gain.is_empty():push_error("Buried treasure income rejected: "+id)
+	hud.notice.text={"buried":"Tesoro recuperado","guarded_chest":"Cofre custodiado abierto","wandering_merchant":"Mercader errante · regalo recibido"}.get(kind,"Tesoro recibido")
 
 func _chest_payload() -> Dictionary:
 	if inventory.mode() != "loot2":
@@ -1670,6 +1792,8 @@ func _interaction_prompt() -> Dictionary:
 		return _prompt("Recoger · "+item_name)
 	if nearest is Chest:
 		if inventory.bag_count() >= inventory.capacity: return _prompt("Inventario lleno · Cofre",false)
+		if nearest is RegionalTreasure:
+			return _prompt({"buried":"Desenterrar tesoro","wandering_merchant":"Recibir regalo · Mercader errante"}.get(nearest.spec.kind,"Abrir cofre"))
 		return _prompt("Abrir cofre")
 	if nearest is TrainingNPC: return _prompt("Hablar · Instructor")
 	if region_journey != null:
