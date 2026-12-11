@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: GODOT-066A candidato
+065A gate 48705545672 SUCCESS y play 43e4ed397b07c8e8907203308691f028735049dc. Fuente A #204 992b1196e32c8a9aeb2cad1c3fd351c0204ad32b, base #201 85262da16978a2eb9c3ace2db23894266e44218a. Integra parcialmente #200 (UXModel y 5 SVG exactos), mercader real: categorías, capacidad, comparación y scroll, autoridad intacta. Gate 15 suites con service_menus ampliado. #202 D candidato rendimiento, pendiente revisión de dependencias y benchmark, no activar automáticamente. B/D conservan cola, C reservado. Próximo A: medir/integrar optimización y regiones con pruebas. Ver A-20261211-002. Sin cambios de proyecto ni guardados.
+
+---
+
 # VIGENTE — 11/12/2026 | A: GODOT-065A candidato
 Fuente A PR #201 85262da16978a2eb9c3ace2db23894266e44218a, base #199 4e1929012d5071c458e54897025a260d45c46ec0. Distribución confirmada 064A 6aadf4b2ae0c2024d81314fdd3593e660fb754db. 065A corrige consumo de turno cuando falla el generador de loot, amplía smoke de cadencia. Gate con mismas 15 suites; no declarar publicación hasta verificar HEAD. Sin motor local. B/D conservan cola vigente; C reservado. Siguiente A: integrar entregas D/B por SHA exacto, revisar rendimiento y comercio sin duplicar autoridad. Mismo proyecto, no force/reset ni saves. Ver CHAT A-20261211-001.
 
