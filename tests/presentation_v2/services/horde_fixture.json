@@ -1,0 +1,84 @@
+{
+  "schema": "edran-horde-qa-1",
+  "ids": [
+    "forest-archer",
+    "ash-archerS",
+    "abyss-bat",
+    "abyss-cultist",
+    "frost-frostwolf",
+    "abyss-ghost",
+    "abyss-ghoul",
+    "abyss-imp",
+    "abyss-knight",
+    "abyss-lavaImp",
+    "abyss-mage",
+    "abyss-ogre",
+    "abyss-scorp",
+    "abyss-slime",
+    "forest-treant",
+    "forest-wolf",
+    "forest-wolfdark",
+    "abyss-wraith"
+  ],
+  "cases": [
+    {
+      "count": 32,
+      "lod0": {
+        "triangles": 38962,
+        "primitives": 489,
+        "sourceNodes": 234
+      },
+      "lod1": {
+        "triangles": 18148,
+        "primitives": 477,
+        "sourceNodes": 234
+      }
+    },
+    {
+      "count": 64,
+      "lod0": {
+        "triangles": 78356,
+        "primitives": 978,
+        "sourceNodes": 466
+      },
+      "lod1": {
+        "triangles": 36444,
+        "primitives": 952,
+        "sourceNodes": 466
+      }
+    },
+    {
+      "count": 128,
+      "lod0": {
+        "triangles": 157736,
+        "primitives": 1945,
+        "sourceNodes": 931
+      },
+      "lod1": {
+        "triangles": 72760,
+        "primitives": 1896,
+        "sourceNodes": 931
+      }
+    },
+    {
+      "count": 256,
+      "lod0": {
+        "triangles": 314668,
+        "primitives": 3890,
+        "sourceNodes": 1860
+      },
+      "lod1": {
+        "triangles": 145162,
+        "primitives": 3788,
+        "sourceNodes": 1860
+      }
+    }
+  ],
+  "logicalCounts": [
+    640,
+    832
+  ],
+  "warmup": 30,
+  "samples": 120,
+  "measurement": "structural estimates only, no engine/renderer"
+}

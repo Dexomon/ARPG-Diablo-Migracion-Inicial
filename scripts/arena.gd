@@ -44,8 +44,14 @@ var workshop_panel
 const ArtisanPanel = preload("res://scripts/ui/artisan_panel.gd")
 var artisan_panel
 const MerchantPanel = preload("res://scripts/ui/merchant_panel.gd")
+const StashPanel=preload("res://scripts/ui/stash_panel.gd")
+var stash_panel
 var merchant_panel
 var _outlined_enemy: Node3D
+# Fallback HUD focus is advisory only; cursor targeting remains immediate.
+const HUD_FOCUS_INTERVAL := 0.10
+var _hud_focus: Node3D
+var _hud_focus_left := 0.0
 const Paragon = preload("res://scripts/progression/paragon_allocation.gd")
 const ParagonPanel = preload("res://scripts/progression/paragon_panel.gd")
 var paragon
@@ -180,6 +186,11 @@ var passive_panel
 var _owns_menu_pause := false
 var _exiting := false
 var _last_activity := ""
+const ActionTrace=preload("res://scripts/integration/action_trace.gd")
+var action_trace=ActionTrace.new()
+const ExpeditionReport=preload("res://scripts/integration/expedition_report.gd")
+var _expedition_report=ExpeditionReport.new()
+var _last_expedition_report: Dictionary={}
 
 var camera: Camera3D
 # Fixed training rewards, not the encounter XP formula of Balance 2.0.
@@ -198,6 +209,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Inputs.configure()
 	var args := OS.get_cmdline_user_args()
+	action_trace.enabled="--profile-actions" in args
 	_run_id = "arena:" + Crypto.new().generate_random_bytes(16).hex_encode()
 	var requested: bool = "--demo" not in args and "--training" not in args and (calibrated_requested or "--calibrated" in args or ProjectSettings.get_setting("edran/calibrated_combat",false))
 	if "--demo" not in args and (requested or loot2_requested or "--loot2" in args or ProjectSettings.get_setting("edran/loot2_enabled", false)):
@@ -261,6 +273,8 @@ func _ready() -> void:
 	player = Player.new()
 	player.attack_mode = MenuSettings.read_combat_mode() if _save_allowed else clampi(int(ProjectSettings.get_setting("edran/attack_mode",1)),0,2)
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
+	player.action_trace=action_trace
+	player.configure_feedback_pool("--pooled-feedback" in args)
 	player.character_class = selected_class
 	if inventory.mode() == "loot2":
 		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
@@ -275,6 +289,7 @@ func _ready() -> void:
 	player.position = Vector3(0, 0.1, 4)
 	add_child(player)
 	audiovisual = Audiovisual.new()
+	audiovisual.configure_feedback_pool("--pooled-feedback" in args)
 	add_child(audiovisual)
 	player.presentation_event.connect(audiovisual.emit_event)
 	var listener := AudioListener3D.new()
@@ -292,12 +307,15 @@ func _ready() -> void:
 	if requested and not calibrated:
 		checkpoint_status = "Combate calibrado no disponible; entrenamiento."
 	player.calibrated = calibrated
+	if calibrated and passive_authority!=null: passive_authority.changed.connect(_refresh_equipped_stats)
 	player.combat_bridge = battle
 	player.combat_stats_provider = _combat_snapshot
 	player.resonance_context_changed.connect(_refresh_equipped_stats)
 	if calibrated and restored.is_empty():
 		_grant_starter_weapon()
-	inventory.changed.connect(_refresh_equipped_stats)
+	# Workshop emits after validating canonical inventory changes; do not
+	# evaluate the same snapshot twice through Inventory and Workshop.
+	if not workshop.ready(): inventory.changed.connect(_refresh_equipped_stats)
 	_refresh_equipped_stats()
 	if calibrated and not player.apply_calibrated_stats(true):
 		calibrated = false
@@ -345,6 +363,7 @@ func _ready() -> void:
 		legacy_inventory_panel.open_gem=gem_action
 	inventory_panel.inventory = inventory
 	inventory_panel.compare_provider = _compare_item
+	inventory_panel.drop_provider = _drop_bag_item
 	if workshop.cube_ready(): inventory_panel.identity_provider = workshop.identity
 	if calibrated: inventory_panel.inspect_selected = _open_build_inspector
 	add_child(inventory_panel)
@@ -365,14 +384,23 @@ func _ready() -> void:
 			artisan_panel = ArtisanPanel.new()
 			artisan_panel.authority = workshop
 			artisan_panel.inventory = inventory
-			artisan_panel.open_workshop = func(): _toggle_menu(legacy_workshop_panel if legacy_workshop_panel != null else workshop_panel)
+			artisan_panel.open_workshop = func():
+				var target=legacy_workshop_panel if legacy_workshop_panel!=null else workshop_panel
+				_toggle_menu(target)
+				if target.has_method("show_affixes"):target.show_affixes()
 			artisan_panel.open_gems = func(): _toggle_menu(workshop_panel)
 			add_child(artisan_panel)
 			merchant_panel=MerchantPanel.new()
 			merchant_panel.authority=workshop
+			merchant_panel.compare_provider=_compare_merchant
 			merchant_panel.character_id=Profile.campaign_id(selected_class,character_id)
 			merchant_panel.allowed=func(): return _merchant_contact()
 			add_child(merchant_panel)
+			if workshop.bind_stash_access(Profile.campaign_id(selected_class,character_id),_stash_contact):
+				stash_panel=StashPanel.new()
+				stash_panel.authority=workshop
+				stash_panel.inventory=inventory
+				add_child(stash_panel)
 	if workshop.cube_ready():
 		cube_panel = CubePanel.new()
 		cube_panel.authority = workshop
@@ -395,6 +423,7 @@ func _ready() -> void:
 		dungeon_panel = DungeonPanel.new()
 		dungeon_panel.prepare = start_dungeon
 		dungeon_panel.leave = abandon_dungeon
+		dungeon_panel.report_provider = expedition_report_snapshot
 		add_child(dungeon_panel)
 		dungeon_minimap = DungeonMap.new()
 		dungeon_minimap.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -733,6 +762,8 @@ func _build_arena_world() -> void:
 func _clear_cursor_selection() -> void:
 	if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(false)
 	_outlined_enemy=null
+	_hud_focus=null
+	_hud_focus_left=0.0
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
@@ -755,7 +786,9 @@ func _dispose_world() -> void:
 	if is_instance_valid(hud.quest_label): hud.quest_label.get_parent().get_parent().show()
 	if is_instance_valid(_world_env): _world_env.environment = _base_environment
 	if is_instance_valid(camera): camera.size = 13
-	if is_instance_valid(player) and player.skill_runtime!=null: player.skill_runtime.clear_flights()
+	if is_instance_valid(player):
+		if player.skill_runtime!=null:player.skill_runtime.clear_flights()
+		if player.feedback.has_method("clear"):player.feedback.clear()
 	if is_instance_valid(_zone):
 		remove_child(_zone)
 		_zone.queue_free()
@@ -770,7 +803,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,stash_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -867,6 +900,9 @@ func _return_title() -> bool:
 	return true
 
 func _exit_tree() -> void:
+	if action_trace.enabled:
+		var metadata:Dictionary={"renderer":ProjectSettings.get_setting("rendering/renderer/rendering_method","unknown"),"engine":Engine.get_version_info().get("string",""),"pooledFeedback":"--pooled-feedback" in OS.get_cmdline_user_args(),"serviceSkin":"--service-skin-v2" in OS.get_cmdline_user_args(),"cache":workshop.preview_diagnostics() if workshop.ready() else {}}
+		if action_trace.export_report("user://edran-action-profile.json",metadata):print("EDRAN action profile: ",ProjectSettings.globalize_path("user://edran-action-profile.json"))
 	_exiting = true
 	if _owns_menu_pause:
 		get_tree().paused = false
@@ -945,6 +981,8 @@ func start_dungeon(activity_id: String, seed: int = -1) -> bool:
 	reward_issuer = RewardIssuer.new(loot_bridge,_run_id,chosen_seed)
 	dungeon_layout = prepared.layout
 	dungeon_run = prepared.run
+	_expedition_report=ExpeditionReport.new()
+	_expedition_report.configure(run_id,activity_id,dungeon_layout.spawns.size(),int(dungeon_layout.difficultyIndex),inventory.level)
 	dungeon_view = view
 	_zone = view
 	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -974,6 +1012,7 @@ func try_dungeon_exit() -> bool:
 	if not dungeon_run.can_exit() or not dungeon_portal.in_reach(player) or not CombatPath.clear_path(player,dungeon_portal): return false
 	if _save_allowed and not save_character(): return false
 	if not dungeon_run.complete(): return false
+	_last_expedition_report=_expedition_report.finish(dungeon_run.snapshot(),"completed",inventory.level)
 	_last_activity = "Mazmorra completada: " + str(dungeon_layout.activityId)
 	_return_to_arena()
 	return true
@@ -981,9 +1020,14 @@ func try_dungeon_exit() -> bool:
 func abandon_dungeon() -> bool:
 	if _transitioning or dungeon_run == null: return false
 	if _save_allowed and not save_character(): return false
+	_last_expedition_report=_expedition_report.finish(dungeon_run.snapshot(),"abandoned" if player.health.alive() else "defeated",inventory.level)
 	_last_activity = "Mazmorra abandonada. Se conserva el botín recogido."
 	_return_to_arena()
 	return true
+
+func expedition_report_snapshot() -> Dictionary:
+	if dungeon_run!=null: return _expedition_report.live(dungeon_run.snapshot(),inventory.level)
+	return _last_expedition_report.duplicate(true)
 
 func _return_to_arena() -> void:
 	_transitioning = true
@@ -1168,6 +1212,11 @@ func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 ## Materialize nearby packs in small batches, nearest first. Pending members
 ## count toward remaining before they get a node. No respawn or reward on load.
 func _tick_region_population(delta: float, immediate: bool = false) -> void:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	_tick_region_population_impl(delta,immediate)
+	if started>=0:action_trace.end("region_population",started)
+
+func _tick_region_population_impl(delta: float, immediate: bool = false) -> void:
 	if region_journey==null or not is_instance_valid(_zone) or not player.health.alive(): return
 	if not immediate:
 		if get_tree().paused or _transitioning: return
@@ -1249,6 +1298,11 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	remaining += 1
 
 func _on_enemy_defeated(enemy) -> void:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	_record_enemy_defeat(enemy)
+	if started>=0:action_trace.end("defeat_rewards",started)
+
+func _record_enemy_defeat(enemy) -> void:
 	if not is_instance_valid(enemy) or enemy.get_parent() != _zone or enemy.health.alive() or _transitioning:
 		return
 	if dungeon_run != null:
@@ -1294,6 +1348,8 @@ func _on_enemy_defeated(enemy) -> void:
 		event_id = _run_id + "/" + reward_id
 		xp = battle.xp(enemy.encounter_profile, inventory.level)
 		var gain: Dictionary = workshop.credit_encounter(_context(reward_id,source,encounter_level),event_id)
+		if dungeon_run!=null and not gain.is_empty():
+			_expedition_report.record_income(event_id,gain)
 		if gain.is_empty():
 			checkpoint_status = "Ingreso rechazado por la autoridad: " + reward_id
 			push_error("Canonical income rejected: " + event_id)
@@ -1302,12 +1358,16 @@ func _on_enemy_defeated(enemy) -> void:
 	if inventory.mode() == "demo":
 		payload = Rewards.enemy_drop(enemy.get_instance_id(), enemy.boss)
 	elif inventory.mode() == "loot2":
-		payload = reward_issuer.issue(reward_id,source,encounter_level,inventory.character_class,inventory.level,difficulty)
+		payload = reward_issuer.issue_enemy(reward_id,source,encounter_level,inventory.character_class,inventory.level,difficulty)
 		session.items[-1] = inventory.label_for(payload) if not payload.is_empty() else "Sin botín"
 	else:
 		session.items[-1] = "Loot no disponible"
-	if xp > 0 and player.progression.grant(event_id, xp).is_empty():
-		push_error("XP receipt rejected: " + event_id)
+	if xp > 0:
+		var before_xp: float=player.progression.snapshot().totalXp
+		if player.progression.grant(event_id,xp).is_empty():
+			push_error("XP receipt rejected: " + event_id)
+		elif dungeon_run!=null:
+			_expedition_report.record_xp(event_id,maxf(0.0,float(player.progression.snapshot().totalXp)-before_xp))
 	if dungeon_run == null and region_journey == null: journal.record(event_id, "enemy_defeated", "skeleton_king" if enemy.boss else "skeleton")
 	if not payload.is_empty():
 		var pickup = Pickup.new()
@@ -1349,8 +1409,22 @@ func _compare_item(id: String) -> Dictionary:
 		return {"available":false,"reason":"Comparación real disponible en combate calibrado."}
 	var state: Dictionary = player.progression.snapshot()
 	var allocation: Dictionary = paragon.snapshot()
-	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation)
-	var next: Dictionary = workshop.preview_replacement(id,inventory.character_class,state,{},allocation)
+	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation,_atlas_sources())
+	var next: Dictionary = workshop.preview_replacement(id,inventory.character_class,state,{},allocation,_atlas_sources())
+	return _compare_loadouts(old,next)
+
+func _compare_merchant(offer_id:String,revision:int)->Dictionary:
+	if not calibrated or not workshop.ready() or not _merchant_contact():return {"available":false,"reason":"Oferta no disponible."}
+	var piece:Dictionary=workshop.merchant_piece(offer_id,revision)
+	if piece.is_empty():return {"available":false,"reason":"Oferta vencida."}
+	var state:Dictionary=player.progression.snapshot()
+	var allocation:Dictionary=paragon.snapshot()
+	var result:=_compare_loadouts(workshop.preview(inventory.character_class,state,{},allocation,_atlas_sources()),workshop.preview_merchant(offer_id,revision,inventory.character_class,state,allocation,_atlas_sources()))
+	var equipped:Dictionary=inventory.equipment().get(piece.slot,{})
+	result.current=inventory.label_for(equipped) if not equipped.is_empty() else "Ranura vacía"
+	return result
+
+func _compare_loadouts(old:Dictionary,next:Dictionary)->Dictionary:
 	if old.is_empty() or next.is_empty():
 		return {"available":false,"reason":"No equipable: clase, nivel o combinación de gemas/equipo."}
 	var old_attack: Dictionary = battle.attack_profile(old.effective)
@@ -1364,6 +1438,21 @@ func _compare_item(id: String) -> Dictionary:
 
 # Read-only connection to C's published 036C/037C views. The same live
 # evaluator backs both this panel and inventory comparison.
+func _drop_bag_item(id:String)->bool:
+	if not calibrated or not workshop.ready() or _transitioning or in_refuge or interior_view!=null or not is_instance_valid(_zone) or not player.health.alive() or not inventory_panel.panel.visible:return false
+	for node in get_tree().get_nodes_in_group("interactables"):
+		if node is Pickup and node.available() and node.payload.get("id")==id:return false
+	var piece:Dictionary=workshop.drop_to_ground(id)
+	if piece.is_empty():return false
+	var pickup=Pickup.new()
+	pickup.payload=piece
+	pickup.display_name=inventory.label_for(piece)
+	pickup.art_identity=workshop.identity(piece)
+	# Same walkable position as the player; collectible via E after menu closes.
+	pickup.position=_zone.to_local(player.global_position)
+	_zone.add_child(pickup)
+	return true
+
 func _find_bag_item(id: String) -> Dictionary:
 	for item in inventory.bag():
 		if item.id == id: return item
@@ -1381,8 +1470,8 @@ func _inspection_snapshot() -> Dictionary:
 	if item.is_empty(): return {}
 	var state: Dictionary = player.progression.snapshot()
 	var allocation: Dictionary = paragon.snapshot()
-	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation)
-	var next: Dictionary = workshop.preview_replacement(item.id,inventory.character_class,state,{},allocation)
+	var old: Dictionary = workshop.preview(inventory.character_class,state,{},allocation,_atlas_sources())
+	var next: Dictionary = workshop.preview_replacement(item.id,inventory.character_class,state,{},allocation,_atlas_sources())
 	var model := {"characterId":Profile.campaign_id(selected_class,character_id),"cls":selected_class,"candidateId":item.id,"slot":item.slot,"targetSlot":item.slot,"twoHand":item.get("twoHand",false),"twoHandVerified":false,
 		"comparison":_compare_item(item.id),"before":old.get("contributions",[]),"after":next.get("contributions",[])}
 	if model != _inspect_last:
@@ -1413,11 +1502,20 @@ func _progression_snapshot() -> Dictionary:
 	model.snapshot = model.authority.duplicate(true)
 	return model
 
+func _atlas_sources() -> Array:
+	return passive_authority.contributions() if calibrated and passive_authority!=null and passive_authority.ready() else []
+
 func _combat_snapshot(extra: Dictionary = {}) -> Dictionary:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	var result: Dictionary=_combat_snapshot_impl(extra)
+	if started>=0:action_trace.end("combat_snapshot",started)
+	return result
+
+func _combat_snapshot_impl(extra: Dictionary = {}) -> Dictionary:
 	if not workshop.ready(): return {}
 	var flags := extra.duplicate()
 	if workshop.cube_ready(): flags.guard = player.effects.remaining("guard") > 0
-	return workshop.preview(inventory.character_class,player.progression.snapshot(),flags,paragon.snapshot() if calibrated else {})
+	return workshop.preview(inventory.character_class,player.progression.snapshot(),flags,paragon.snapshot() if calibrated else {},_atlas_sources())
 
 func _refresh_equipped_stats() -> void:
 	var next: Dictionary = {}
@@ -1431,6 +1529,8 @@ func _refresh_equipped_stats() -> void:
 		if next.is_empty():
 			push_error("Invalid equipped combat profile; kept last valid snapshot.")
 			return
+		# Identical effective snapshot: no HP/resource resizing or setter churn.
+		if next==player.stat_preview: return
 		var previous: Dictionary = player.stat_preview
 		player.stat_preview = next
 		if not player.apply_calibrated_stats():
@@ -1441,12 +1541,15 @@ func _refresh_equipped_stats() -> void:
 	if cube_panel != null and cube_panel.panel.visible: cube_panel.update_budget()
 
 func _on_progression_changed(result: Dictionary) -> void:
+	var changed_level: bool=inventory.level!=result.state.level
 	inventory.level = result.state.level
-	if passive_authority != null: passive_authority.sync()
-	if is_instance_valid(region_view): region_view.update_level(inventory.level)
-	if is_instance_valid(refuge_view): refuge_view.update_level(inventory.level)
-	_refresh_equipped_stats()
-	if inventory_panel.bag_list != null: inventory_panel.refresh()
+	if changed_level and passive_authority != null: passive_authority.sync()
+	if changed_level:
+		if is_instance_valid(region_view): region_view.update_level(inventory.level)
+		if is_instance_valid(refuge_view): refuge_view.update_level(inventory.level)
+	if changed_level or result.get("paragonUps",0)>0: _refresh_equipped_stats()
+	if changed_level and inventory_panel.bag_list!=null and inventory_panel.panel.visible: inventory_panel.refresh()
+	if changed_level and is_instance_valid(legacy_inventory_panel) and legacy_inventory_panel.panel.visible: legacy_inventory_panel.refresh()
 
 func _update_camera(delta: float) -> void:
 	var desired: Vector3 = player.global_position + Vector3(0, 10, 8.39)
@@ -1484,6 +1587,7 @@ func _interaction_prompt() -> Dictionary:
 		var id: String = refuge_view.nearby(player)
 		if id in ["i0","i1","i2","i3"]: return _prompt("Entrar · "+RefugeView.NAMES[id])
 		if id == "world": return _prompt("Elegir destino")
+		if id == "stash" and stash_panel!=null:return _prompt("Abrir alijo")
 		if id == "smith" and workshop_panel != null: return _prompt("Abrir herrería")
 		if id == "cube" and cube_panel != null: return _prompt("Abrir Cubo")
 		if id in ["crypt","ruins","caverns"]:
@@ -1493,11 +1597,11 @@ func _interaction_prompt() -> Dictionary:
 		return {}
 	var nearest := _nearest_interactable()
 	if nearest is Pickup:
-		if inventory.bag().size() >= inventory.capacity: return _prompt("Inventario lleno",false)
+		if inventory.bag_count() >= inventory.capacity: return _prompt("Inventario lleno",false)
 		var item_name: String = nearest.display_name if not nearest.display_name.is_empty() else inventory.label_for(nearest.payload)
 		return _prompt("Recoger · "+item_name)
 	if nearest is Chest:
-		if inventory.bag().size() >= inventory.capacity: return _prompt("Inventario lleno · Cofre",false)
+		if inventory.bag_count() >= inventory.capacity: return _prompt("Inventario lleno · Cofre",false)
 		return _prompt("Abrir cofre")
 	if nearest is TrainingNPC: return _prompt("Hablar · Instructor")
 	if region_journey != null:
@@ -1521,6 +1625,12 @@ func _interaction_prompt() -> Dictionary:
 	return {}
 
 func _interact() -> bool:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	var result: bool=_interact_impl()
+	if started>=0:action_trace.end("interact",started)
+	return result
+
+func _interact_impl() -> bool:
 	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning:
 		return false
 	if _near_waypoint() and waypoint_panel!=null:
@@ -1546,6 +1656,9 @@ func _interact() -> bool:
 		if id == "world":
 			_toggle_menu(region_panel)
 			return true
+		if id=="stash" and stash_panel!=null:
+			_toggle_menu(stash_panel)
+			return true
 		if id == "smith" and workshop_panel != null:
 			if artisan_panel != null:
 				artisan_panel.configure("herrero")
@@ -1563,7 +1676,9 @@ func _interact() -> bool:
 		return false
 	var nearest := _nearest_interactable()
 	if nearest != null and nearest.interact(inventory,player.global_position):
-		if nearest is Pickup: audiovisual.collected_item(nearest.payload)
+		if nearest is Pickup:
+			audiovisual.collected_item(nearest.payload)
+			if dungeon_run!=null: _expedition_report.record_pickup(str(nearest.payload.get("id","")))
 		return true
 	if region_journey != null:
 		var destination: String = region_view.nearby(player)
@@ -1578,6 +1693,12 @@ func _interact() -> bool:
 	return try_dungeon_exit() if dungeon_run != null else false
 
 func save_character() -> bool:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	var result: bool=_save_character_impl()
+	if started>=0:action_trace.end("checkpoint",started)
+	return result
+
+func _save_character_impl() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
@@ -1621,6 +1742,7 @@ func _set_combat_mode(mode:int)->void:
 	hud.notice.text="Combate: "+["Clásico","Manual móvil","Automático móvil"][mode]
 
 func _process(delta: float) -> void:
+	if action_trace.enabled:action_trace.frame(Time.get_ticks_usec(),not get_tree().paused and not _transitioning and is_instance_valid(player) and player.health.alive())
 	var menu_open := _handle_menus()
 	_tick_field_return(delta)
 	_update_audiovisual(delta)
@@ -1628,7 +1750,7 @@ func _process(delta: float) -> void:
 		if is_instance_valid(discovery):
 			discovery.advance(0)
 			hud.quest_label.get_parent().get_parent().show()
-		_refresh_hud()
+		_refresh_hud(delta)
 		return
 	if calibrated:
 		if Input.is_action_just_pressed("combat_mode"):
@@ -1670,8 +1792,9 @@ func _process(delta: float) -> void:
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)
-	_refresh_hud()
+	_refresh_hud(delta)
 	if dungeon_run != null:
+		_expedition_report.advance(delta)
 		dungeon_minimap.update_marker(dungeon_view.cell_at(player.global_position),dungeon_run.can_exit())
 		hud.set_quest("%s · %d/%d derrotados · %s" % [
 			DungeonBridge.Catalog.get_activity(dungeon_layout.activityId).name,
@@ -1714,11 +1837,37 @@ func _update_audiovisual(delta: float) -> void:
 		biome = "interior"
 	audiovisual.tick(delta,get_tree().paused,zone,biome,player,_zone)
 
-func _refresh_hud() -> void:
+func _valid_hud_focus(enemy: Node3D) -> bool:
+	return is_instance_valid(enemy) and enemy.get_parent()==_zone and enemy.health.alive() and player.global_position.distance_squared_to(enemy.global_position)<81.0 and camera.is_position_in_frustum(enemy.global_position+Vector3.UP)
+
+func _nearby_hud_focus(delta: float) -> Node3D:
+	# Bounded scans even when nothing is close. Validate cached target every
+	# frame (death, zone, range, camera); cursor and combat are independent.
+	if not is_instance_valid(_hud_focus) or not _valid_hud_focus(_hud_focus):
+		_hud_focus=null
+	_hud_focus_left-=maxf(delta,0.0)
+	if delta>=0.0 and _hud_focus_left>0.0: return _hud_focus
+	_hud_focus_left=HUD_FOCUS_INTERVAL
+	var best:=81.0
+	_hud_focus=null
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or not enemy.health.alive(): continue
+		var distance: float=player.global_position.distance_squared_to(enemy.global_position)
+		if distance>=best or not camera.is_position_in_frustum(enemy.global_position+Vector3.UP): continue
+		best=distance
+		_hud_focus=enemy
+	return _hud_focus
+
+func _refresh_hud(delta: float = -1.0) -> void:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	_refresh_hud_impl(delta)
+	if started>=0:action_trace.end("hud",started)
+
+func _refresh_hud_impl(delta: float = -1.0) -> void:
 	var wallet: int = -1
 	if calibrated and workshop.ready():
 		wallet = workshop.wallet_gold()
-	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge or region_journey != null or interior_view != null)
+	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge or region_journey != null or interior_view != null,delta)
 	hud.set_return_available(region_journey!=null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and interior_view==null, _return_time)
 	if admin_training: hud.status.text="Laboratorio · sin guardado"
 	var focus = null
@@ -1730,15 +1879,16 @@ func _refresh_hud() -> void:
 		if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(false)
 		_outlined_enemy = hovered
 		if is_instance_valid(_outlined_enemy): _outlined_enemy.visual.set_selected(true)
-	var best := 9.0
-	if not in_refuge and not player.inventory_open and player.health.alive():
-		for enemy in get_tree().get_nodes_in_group("enemies"):
-			if not is_instance_valid(enemy) or enemy.get_parent() != _zone or not enemy.health.alive() or not camera.is_position_in_frustum(enemy.global_position+Vector3.UP): continue
-			var distance: float = player.global_position.distance_to(enemy.global_position)
-			if distance < best:
-				best = distance
-				focus = enemy
-	if is_instance_valid(hovered): focus = hovered
+	if is_instance_valid(hovered):
+		focus=hovered
+		# When the cursor leaves, choose a fresh fallback on the next frame.
+		_hud_focus=null
+		_hud_focus_left=0.0
+	elif not in_refuge and not player.inventory_open and not _transitioning and player.health.alive():
+		focus=_nearby_hud_focus(delta)
+	else:
+		_hud_focus=null
+		_hud_focus_left=0.0
 	hud.show_target(focus.inspection() if focus != null else {})
 	if region_journey != null and remaining == 0 and player.health.alive() and _return_time<=0 and not _pending_region_gate.is_empty():
 		hud.notice.text = "E otra vez para viajar; botín no recogido."
@@ -1774,6 +1924,9 @@ func _campaign_snapshot() -> Dictionary:
 			services.append({"id":service.id,"available":true,"revision":_campaign_context_revision})
 		return campaign.snapshot(_campaign_dialogue,services)
 	return campaign.snapshot()
+
+func _stash_contact()->bool:
+	return calibrated and in_refuge and interior_view==null and not _transitioning and is_instance_valid(player) and player.health.alive() and is_instance_valid(refuge_view) and refuge_view.nearby(player)=="stash"
 
 func _merchant_contact() -> bool:
 	return calibrated and not _transitioning and not _changing_class and is_instance_valid(player) and player.health.alive() and interior_view!=null and interior_view.nearby(player)=="mercader"

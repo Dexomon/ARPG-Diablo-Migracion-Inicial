@@ -43,6 +43,13 @@ var _target_panel: PanelContainer
 var _target_name: Label
 var _target_health: ProgressBar
 var _target_detail: Label
+const SKILL_HUD_INTERVAL:=0.10
+var _skill_hud_left:=0.0
+var _skill_hud_key:Array=[]
+var _skill_hud_updates:=0
+var _last_prompt:Dictionary={}
+var _last_prompt_valid:=false
+var _last_prompt_key:=""
 
 func _frame(parent: Control, preset: int, offsets: Vector4) -> VBoxContainer:
 	var panel := PanelContainer.new()
@@ -239,7 +246,7 @@ func set_paused(value: bool) -> void:
 		_details.hide()
 		set_interaction({})
 
-func refresh(player, session, remaining: int, loot_mode: String = "demo", workshop_gold: int = -1, safe_zone: bool = false) -> void:
+func refresh(player, session, remaining: int, loot_mode: String = "demo", workshop_gold: int = -1, safe_zone: bool = false,delta:float=-1.0) -> void:
 	label.text = Classes.definition(player.character_class).name if player.calibrated else "EDRAN · Entrenamiento"
 	health_bar.max_value = player.health.maximum
 	health_bar.value = player.health.current
@@ -262,51 +269,59 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 		_resource_bar.add_theme_stylebox_override("fill",Style.frame(color,color,0))
 	_resource_bar.max_value = player.abilities.maximum
 	_resource_bar.value = player.abilities.resource
-	var first := Skills.get_skill(player.skill_ids[0])
-	var second := Skills.get_skill(player.skill_ids[1])
-	if player.skill_runtime!=null:
-		for i in range(3,7): _slot_tiles[i].show()
-		for i in 6:
-			var q:Dictionary=player.skill_runtime.inspection(i)
-			var skill:Dictionary=q.effectSpec.get("skill",{})
-			_skills[i+1].text=str(i+1)
-			_icons[i+1].texture=_symbols.skill_icon(str(skill.get("id","")),str(skill.get("legacyParams",{}).get("mx",skill.get("type",""))))
-			_slot_tiles[i+1].tooltip_text="%s\nCoste %d · Recarga %.1fs"%[skill.get("name","—"),q.cost,q.cooldownSeconds]
-			_slot_tiles[i+1].mouse_filter=Control.MOUSE_FILTER_PASS
-			var reason:String=q.reason
-			var busy: bool=player.attack_timer>0 or player.dodge_timer>0 or player.skill_timer>0 or not player.active
-			var ready: bool=q.allowed and not busy
-			var caption:String=""
-			match reason:
-				"locked": caption="Nv %d"%skill.get("unlockLevel",1)
-				"pending": caption="Pendiente"
-				"resource": caption="Sin recurso"
-				"cooldown": caption="%.1fs"%q.remaining
-				"return": caption="Volver %.1fs"%q.beaconRemaining
-				"channel": caption="Canal"
-				_: caption="" if ready else "Espera"
-			if q.get("charges",-1)>=0 and reason not in ["locked","pending","return","channel"]: caption=("%d/2"%q.charges)+( " · "+caption if not caption.is_empty() else "")
-			_skill_status[i+1].text=caption
-			_skills[i+1].modulate=Style.TEXT if ready else Style.MUTED
-			_icons[i+1].modulate=Style.TEXT if ready else Style.MUTED
-			_skill_status[i+1].add_theme_color_override("font_color",Color("#91c89c") if ready else Style.MUTED)
-			_skill_cooldown[i+1].value=1.0-clampf(q.remaining/maxf(.001,q.cooldownSeconds),0,1) if reason not in ["locked","pending"] else 0
-	else:
-		for i in range(3,7): _slot_tiles[i].hide()
-	for i in range(2 if player.skill_runtime==null else 0):
-		var skill: Dictionary = [first,second][i]
-		var quote: Dictionary = player.abilities.inspection(skill.id)
-		var left: float = quote.get("remaining",0.0)
-		var cost: float = quote.get("cost",skill.cost)
-		var busy: bool = player.attack_timer > 0 or player.dodge_timer > 0 or player.skill_timer > 0
-		var available: bool = quote.get("ready",false) and not busy and player.active and not player.inventory_open
-		_skills[i+1].text = str(i+1)
-		_icons[i+1].texture=_symbols.icon(str(skill.get("kind","")))
-		_slot_tiles[i+1].tooltip_text=skill.name
-		_skills[i+1].modulate = Style.TEXT if available else Style.MUTED
-		_skill_status[i+1].text = "Recarga %.1fs" % left if left > 0 else ("Falta recurso · %.0f" % cost if player.abilities.resource < cost else ("Listo · %.0f" % cost if available else "En espera"))
-		_skill_status[i+1].add_theme_color_override("font_color",Color("#91c89c") if available else Style.MUTED)
-		_skill_cooldown[i+1].value = 1.0-clampf(left/maxf(.001,quote.get("cooldown",skill.cooldown)),0,1)
+	# Cosmetic skill availability is sampled at 10 Hz; life/resource/basic
+	# cooldown remain per-frame and runtime.cast still checks the live quote.
+	var skill_key:Array=[player.character_class,progress.level,player.skill_runtime!=null,player.active,player.inventory_open,player.attack_timer>0 or player.dodge_timer>0 or player.skill_timer>0]
+	_skill_hud_left-=maxf(0.0,delta)
+	var first:=Skills.get_skill(player.skill_ids[0])
+	var second:=Skills.get_skill(player.skill_ids[1])
+	if delta<0.0 or _skill_hud_left<=0.0 or skill_key!=_skill_hud_key:
+		_skill_hud_key=skill_key
+		_skill_hud_left=SKILL_HUD_INTERVAL
+		_skill_hud_updates+=1
+		if player.skill_runtime!=null:
+			for i in range(3,7): _slot_tiles[i].show()
+			for i in 6:
+				var q:Dictionary=player.skill_runtime.inspection(i)
+				var skill:Dictionary=q.effectSpec.get("skill",{})
+				_skills[i+1].text=str(i+1)
+				_icons[i+1].texture=_symbols.skill_icon(str(skill.get("id","")),str(skill.get("legacyParams",{}).get("mx",skill.get("type",""))))
+				_slot_tiles[i+1].tooltip_text="%s\nCoste %d · Recarga %.1fs"%[skill.get("name","—"),q.cost,q.cooldownSeconds]
+				_slot_tiles[i+1].mouse_filter=Control.MOUSE_FILTER_PASS
+				var reason:String=q.reason
+				var busy: bool=player.attack_timer>0 or player.dodge_timer>0 or player.skill_timer>0 or not player.active
+				var ready: bool=q.allowed and not busy
+				var caption:String=""
+				match reason:
+					"locked": caption="Nv %d"%skill.get("unlockLevel",1)
+					"pending": caption="Pendiente"
+					"resource": caption="Sin recurso"
+					"cooldown": caption="%.1fs"%q.remaining
+					"return": caption="Volver %.1fs"%q.beaconRemaining
+					"channel": caption="Canal"
+					_: caption="" if ready else "Espera"
+				if q.get("charges",-1)>=0 and reason not in ["locked","pending","return","channel"]: caption=("%d/2"%q.charges)+( " · "+caption if not caption.is_empty() else "")
+				_skill_status[i+1].text=caption
+				_skills[i+1].modulate=Style.TEXT if ready else Style.MUTED
+				_icons[i+1].modulate=Style.TEXT if ready else Style.MUTED
+				_skill_status[i+1].add_theme_color_override("font_color",Color("#91c89c") if ready else Style.MUTED)
+				_skill_cooldown[i+1].value=1.0-clampf(q.remaining/maxf(.001,q.cooldownSeconds),0,1) if reason not in ["locked","pending"] else 0
+		else:
+			for i in range(3,7): _slot_tiles[i].hide()
+		for i in range(2 if player.skill_runtime==null else 0):
+			var skill: Dictionary = [first,second][i]
+			var quote: Dictionary = player.abilities.inspection(skill.id)
+			var left: float = quote.get("remaining",0.0)
+			var cost: float = quote.get("cost",skill.cost)
+			var busy: bool = player.attack_timer > 0 or player.dodge_timer > 0 or player.skill_timer > 0
+			var available: bool = quote.get("ready",false) and not busy and player.active and not player.inventory_open
+			_skills[i+1].text = str(i+1)
+			_icons[i+1].texture=_symbols.icon(str(skill.get("kind","")))
+			_slot_tiles[i+1].tooltip_text=skill.name
+			_skills[i+1].modulate = Style.TEXT if available else Style.MUTED
+			_skill_status[i+1].text = "Recarga %.1fs" % left if left > 0 else ("Falta recurso · %.0f" % cost if player.abilities.resource < cost else ("Listo · %.0f" % cost if available else "En espera"))
+			_skill_status[i+1].add_theme_color_override("font_color",Color("#91c89c") if available else Style.MUTED)
+			_skill_cooldown[i+1].value = 1.0-clampf(left/maxf(.001,quote.get("cooldown",skill.cooldown)),0,1)
 	_icons[0].texture=_symbols.icon("attack")
 	_skills[0].text="F"
 	_skill_status[0].text = "%.1fs" % player.cooldown if player.cooldown > 0 else ""
@@ -339,7 +354,9 @@ func set_interaction(info: Dictionary) -> void:
 	var has_prompt := not info.is_empty()
 	_interaction_panel.visible=has_prompt
 	notice.visible=not has_prompt
-	if not has_prompt: return
+	if not has_prompt:
+		_last_prompt_valid=false
+		return
 	var enabled: bool=info.get("available",false)
 	var key_name:="E"
 	if InputMap.has_action("interact"):
@@ -347,6 +364,10 @@ func set_interaction(info: Dictionary) -> void:
 			if event is InputEventKey:
 				key_name=OS.get_keycode_string(event.physical_keycode if event.physical_keycode!=0 else event.keycode)
 				break
+	if _last_prompt_valid and _last_prompt==info and _last_prompt_key==key_name:return
+	_last_prompt=info.duplicate(true)
+	_last_prompt_key=key_name
+	_last_prompt_valid=true
 	_interaction_key.text=key_name if enabled else "—"
 	_interaction_text.text=str(info.get("text",""))
 	_interaction_text.tooltip_text=_interaction_text.text
@@ -358,7 +379,7 @@ func set_quest(value: String, guidance: String = "") -> void:
 	if quest_label.tooltip_text != caption: quest_label.tooltip_text = caption
 
 func set_expedition(value: String) -> void:
-	expedition_label.text = value
+	if expedition_label.text!=value:expedition_label.text = value
 
 func show_target(info: Dictionary) -> void:
 	_target_panel.visible = not info.is_empty()

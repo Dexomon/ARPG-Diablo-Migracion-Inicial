@@ -27,7 +27,7 @@ func _draw() -> void:
 		var entry := View.Catalog.get_activity(id)
 		var locked: bool = not entry.is_empty() and _level < entry.minLevel
 		draw_circle(_point(View.LOCATIONS[id]),5,Color("#9b676b") if locked else Color("#83c4b0"))
-		var names := {"crypt":"C","ruins":"R","caverns":"V","world":"W","training":"E","smith":"T","cube":"U","i0":"1","i1":"2","i2":"3","i3":"4"}
+		var names := {"crypt":"C","ruins":"R","caverns":"V","world":"W","training":"E","smith":"T","cube":"U","stash":"A","i0":"1","i1":"2","i2":"3","i3":"4"}
 		draw_string(ThemeDB.fallback_font,_point(View.LOCATIONS[id])+Vector2(-3,-8),names[id],HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#e4e4df"))
 	if not _objective.is_empty():
 		var objective_point := _point(View.LOCATIONS[_objective])

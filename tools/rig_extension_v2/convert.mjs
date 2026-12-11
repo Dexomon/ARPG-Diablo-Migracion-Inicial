@@ -1,0 +1,52 @@
+// Derived from 025D tools/character_rig_v2/convert.mjs (unchanged original). Extension changes: dual socket names, monk headband, two-socket cap.
+const structuredClone=x=>JSON.parse(JSON.stringify(x));
+function convert(src,cls,lod){
+ const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+ const decode=s=>{const out=[];for(let i=0;i<s.length;i+=4){const [a,b,c,d]=[...s.slice(i,i+4)].map(x=>alphabet.indexOf(x));out.push(a*4+(b>>4));if(c>=0)out.push((b&15)*16+(c>>2));if(d>=0)out.push((c&3)*64+d);}return Uint8Array.from(out)};
+ const encode=b=>{let s="";for(let i=0;i<b.length;i+=3){const [x,y=0,z=0]=b.slice(i,i+3);s+=alphabet[x>>2]+alphabet[(x&3)*16+(y>>4)]+(i+1<b.length?alphabet[(y&15)*4+(z>>6)]:"=")+(i+2<b.length?alphabet[z&63]:"=");}return s};
+ const orig=decode(src.buffers[0].uri.split(",")[1]),dv=new DataView(orig.buffer),bytes=Array.from(orig);
+ const views=structuredClone(src.bufferViews),acc=structuredClone(src.accessors),dims={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16},sizes={5121:1,5123:2,5125:4,5126:4};
+ let checks=0;const ck=(ok,m)=>{checks++;if(!ok)throw Error(cls+"/"+lod+" "+m)};
+ function read(i){const a=src.accessors[i],v=src.bufferViews[a.bufferView],n=dims[a.type],s=sizes[a.componentType],o=(v.byteOffset??0)+(a.byteOffset??0),stride=v.byteStride??s*n;return Array.from({length:a.count*n},(_,k)=>{const p=o+Math.floor(k/n)*stride+(k%n)*s;return s===1?dv.getUint8(p):s===2?dv.getUint16(p,true):a.componentType===5126?dv.getFloat32(p,true):dv.getUint32(p,true)})}
+ function append(data,type,ct,target=0,norm=false,bounds=false){while(bytes.length%4)bytes.push(0);const o=bytes.length,s=sizes[ct],n=dims[type],b=new ArrayBuffer(s*data.length),v=new DataView(b);data.forEach((x,i)=>ct===5126?v.setFloat32(i*s,x,true):ct===5123?v.setUint16(i*s,x,true):v.setUint8(i*s,x));for(const x of new Uint8Array(b))bytes.push(x);const bv={buffer:0,byteOffset:o,byteLength:b.byteLength};if(target)bv.target=target;const a={bufferView:views.push(bv)-1,componentType:ct,count:data.length/n,type};if(norm)a.normalized=true;if(bounds){a.min=Array(n).fill(Infinity);a.max=Array(n).fill(-Infinity);data.forEach((x,i)=>{a.min[i%n]=Math.min(a.min[i%n],x);a.max[i%n]=Math.max(a.max[i%n],x)})}return acc.push(a)-1}
+ const I=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ const mul=(a,b)=>Array.from({length:16},(_,i)=>[0,1,2,3].reduce((s,k)=>s+a[(i>>2)*4+k]*b[k*4+i%4],0));
+ function inv(m){const a=Array.from({length:4},(_,r)=>[...m.slice(r*4,r*4+4),...I().slice(r*4,r*4+4)]);for(let k=0;k<4;k++){let p=k;for(let r=k+1;r<4;r++)if(Math.abs(a[r][k])>Math.abs(a[p][k]))p=r;[a[k],a[p]]=[a[p],a[k]];const d=a[k][k];if(Math.abs(d)<1e-12)throw Error("singular");a[k]=a[k].map(x=>x/d);for(let r=0;r<4;r++)if(r!==k){const c=a[r][k];a[r]=a[r].map((x,i)=>x-c*a[k][i])}}return a.flatMap(x=>x.slice(4))}
+ function trs(n,q=n.rotation??[0,0,0,1]){const [x,y,z,w]=q,s=n.scale??[1,1,1],t=n.translation??[0,0,0];return [(1-2*y*y-2*z*z)*s[0],(2*x*y-2*z*w)*s[1],(2*x*z+2*y*w)*s[2],t[0],(2*x*y+2*z*w)*s[0],(1-2*x*x-2*z*z)*s[1],(2*y*z-2*x*w)*s[2],t[1],(2*x*z-2*y*w)*s[0],(2*y*z+2*x*w)*s[1],(1-2*x*x-2*y*y)*s[2],t[2],0,0,0,1]}
+ const pt=(m,p)=>[0,1,2].map(r=>m[r*4]*p[0]+m[r*4+1]*p[1]+m[r*4+2]*p[2]+m[r*4+3]);
+ const normal=(m,p)=>{const q=[0,1,2].map(r=>m[r]*p[0]+m[4+r]*p[1]+m[8+r]*p[2]),len=Math.hypot(...q);return q.map(x=>x/len)};
+ const root=src.scenes[0].nodes[0],wrap=src.nodes[root],unit=wrap.scale[0];ck(unit===.0625&&wrap.scale.every(v=>v===unit),"unit");const nodes=[],parents=[],world=[],parts=[],sockets=[],map=new Map();
+ function walk(i,parent=-1,xf=I(),weapon=false){const n=src.nodes[i];if(weapon)return;const node={name:n.name,translation:(n.translation??[0,0,0]).map(x=>x*unit),rotation:n.rotation??[0,0,0,1],scale:n.scale??[1,1,1]};
+ if(n.mesh!==undefined){node.scale=node.scale.map(x=>x*unit);parts.push({name:n.name,mesh:n.mesh,parent,xf:mul(xf,trs(node))});return;}
+ const index=nodes.length;map.set(i,index);nodes.push({...node,children:[]});parents.push(parent);if(parent>=0)nodes[parent].children.push(index);world.push(mul(xf,trs(node)));const socket=n.name.startsWith("weapon-");if(socket){if(nodes[parent].name==="handL"||nodes[parent].name==="handR")nodes[index].name=n.name+"-"+nodes[parent].name;sockets.push(nodes[index].name);}for(const child of n.children??[])walk(child,index,world[index],socket);}
+ walk(wrap.children[0]);const count=nodes.length;ck(count<256&&(sockets.length===1||sockets.length===2),"joints");const inverse=world.map(inv);
+ for(let i=0;i<count;i++)ck(mul(world[i],inverse[i]).every((x,k)=>Math.abs(x-I()[k])<1e-8),"bind inverse");
+ const ib=append(inverse.flatMap(m=>Array.from({length:16},(_,i)=>m[(i%4)*4+(i>>2)])),"MAT4",5126);
+ function slot(p){const par=nodes[p.parent].name,n=p.name;if(par==="head"&&/^(yelmo|visor|cresta|capucha|máscara|ribete capucha|tocado|diadema|cinta)/.test(n))return "casco";if(par==="torso"&&/^(coraza|placa pecho|remache)/.test(n))return "pecho";if(/^forearm/.test(par)&&/^(brazal|banda)/.test(n))return "guantes";if(/^foot/.test(par)&&/^(bota|puntera)/.test(n))return "botas";return "body"}
+ const groups=new Map(),bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};let vertices=0,triangles=0,blended=0,removed=0;
+ for(const p of parts){const sl=slot(p);if(lod&&/^(remache|ribete|borde|cresta|hebilla|placa pecho|panel túnica|faldón)/.test(p.name)){removed++;continue;}const ni=inv(p.xf);
+ for(const prim of src.meshes[p.mesh].primitives){ck(prim.mode===4,"mode");const pp=read(prim.attributes.POSITION),nn=read(prim.attributes.NORMAL),indices=prim.indices===undefined?Array.from({length:pp.length/3},(_,i)=>i):read(prim.indices);ck(indices.length%3===0,"triangles");
+ const key=sl+"|"+prim.material;if(!groups.has(key))groups.set(key,{sl,material:prim.material,p:[],n:[],j:[],w:[],i:[],seen:new Map()});const g=groups.get(key);
+ for(const vi of indices){const pos=pt(p.xf,pp.slice(vi*3,vi*3+3)),nor=normal(ni,nn.slice(vi*3,vi*3+3));const parent=parents[p.parent];let j2=p.parent,weight=255;
+ if(sl==="body"&&parent>=0&&/^(arm[RL]|leg[RL]|forearm[RL]|shin[RL])$/.test(nodes[p.parent].name)&&Math.abs(pos[1]-world[p.parent][7])<.14){j2=parent;weight=204}
+ const vkey=[...pos,...nor,p.parent,j2,weight].map(Math.fround).join(",");let idx=g.seen.get(vkey);
+ if(idx===undefined){idx=g.p.length/3;g.seen.set(vkey,idx);g.p.push(...pos);g.n.push(...nor);g.j.push(p.parent,j2,0,0);g.w.push(weight,255-weight,0,0);vertices++;if(weight!==255)blended++;
+ ck(pos.every(Number.isFinite)&&Math.abs(Math.hypot(...nor)-1)<1e-8,"vertex");ck(p.parent<count&&j2<count,"joints");ck(weight+(255-weight)===255,"weights");const rest=pt(mul(world[p.parent],inverse[p.parent]),pos);ck(rest.every((x,k)=>Math.abs(x-pos[k])<1e-7),"rest");for(let k=0;k<3;k++){bounds.min[k]=Math.min(bounds.min[k],pos[k]);bounds.max[k]=Math.max(bounds.max[k],pos[k]);}}
+ g.i.push(idx);}triangles+=indices.length/3;}}
+ const meshes=[],sceneNodes=[0],slots={};
+ for(const sl of ["body","casco","pecho","guantes","botas"]){const primitives=[];let tris=0;for(const g of groups.values())if(g.sl===sl){ck(g.p.length/3<65536,"index cap");primitives.push({attributes:{POSITION:append(g.p,"VEC3",5126,34962,false,true),NORMAL:append(g.n,"VEC3",5126,34962),JOINTS_0:append(g.j,"VEC4",5121,34962),WEIGHTS_0:append(g.w,"VEC4",5121,34962,true)},indices:append(g.i,"SCALAR",5123,34963),mode:4,material:g.material});tris+=g.i.length/3;}ck(primitives.length>0,sl);const mi=meshes.push({name:"RigMesh_"+sl,primitives})-1;sceneNodes.push(nodes.push({name:"RigMesh_"+sl,mesh:mi,skin:0})-1);slots[sl]={triangles:tris,primitives:primitives.length};}
+ const animations=src.animations.map(a=>({name:a.name.split("/").pop(),samplers:structuredClone(a.samplers),channels:a.channels.map(c=>{ck(map.has(c.target.node),"clip joint");return {sampler:c.sampler,target:{node:map.get(c.target.node),path:c.target.path}}})}));
+ const run=structuredClone(animations.find(a=>a.name==="walk"));run.name="run";const tm=new Map();for(const s of run.samplers){if(!tm.has(s.input))tm.set(s.input,append(read(s.input).map(x=>x*.65),"SCALAR",5126,0,false,true));s.input=tm.get(s.input)}animations.push(run);
+ let poseChecks=0;for(const a of src.animations){const changes=new Map();for(const c of a.channels){const q=read(a.samplers[c.sampler].output).slice(4,8);ck(q.length===4&&Math.abs(Math.hypot(...q)-1)<1e-4,"quat");changes.set(map.get(c.target.node),q);}
+ const posed=[];for(let i=0;i<count;i++)posed.push(mul(parents[i]<0?I():posed[parents[i]],trs(nodes[i],changes.get(i))));
+ let moved=0;for(const g of groups.values())for(let i=0;i<g.p.length/3;i+=7){const p=g.p.slice(i*3,i*3+3),j=g.j[i*4],k=g.j[i*4+1],w=g.w[i*4]/255,a=pt(mul(posed[j],inverse[j]),p),b=pt(mul(posed[k],inverse[k]),p),q=a.map((x,k)=>x*w+b[k]*(1-w));ck(q.every(Number.isFinite)&&Math.hypot(...q)<10,"pose");if(Math.hypot(...q.map((x,i)=>x-p[i]))>1e-4)moved++;poseChecks++;}ck(moved>0,a.name);}
+ ck(blended>0,"blended");ck(bounds.min[1]>-.4&&bounds.max[1]<3.5&&bounds.max[1]-bounds.min[1]>1,"height "+JSON.stringify(bounds));for(const n of nodes)if(n.children?.length===0)delete n.children;
+ return {gltf:{asset:{version:"2.0",generator:"Edran 030D skin extension"},scene:0,scenes:[{name:"RigPilot_"+cls,nodes:sceneNodes}],nodes,meshes,materials:src.materials,skins:[{name:"EdranSkin",joints:Array.from({length:count},(_,i)=>i),skeleton:0,inverseBindMatrices:ib}],buffers:[{byteLength:bytes.length,uri:"data:application/octet-stream;base64,"+encode(bytes)}],bufferViews:views,accessors:acc,animations},stats:{checks,poseChecks,vertices,triangles,blended,jointCount:count,slots,bounds,sockets,removed,clips:animations.map(a=>a.name),primitives:meshes.reduce((s,m)=>s+m.primitives.length,0)}};
+}
+
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const m=JSON.parse(fs.readFileSync(path.join(root,'assets/edran_rig_v2_extension/manifest.json'),'utf8'));
+for(const [cls,row] of Object.entries(m.classes)){const src=JSON.parse(fs.readFileSync(path.join(root,'assets/edran_creatures',row.sourceFile),'utf8'));for(let lod=0;lod<2;lod++){const r=convert(src,cls,lod),file=path.join(root,'assets/edran_rig_v2_extension',row.lods[lod].file),content=JSON.stringify(r.gltf)+'\n';if(process.argv.includes('--check')){if(fs.readFileSync(file,'utf8')!==content)throw Error('mismatch '+file);}else fs.writeFileSync(file,content);console.log(cls,lod,r.stats);}}

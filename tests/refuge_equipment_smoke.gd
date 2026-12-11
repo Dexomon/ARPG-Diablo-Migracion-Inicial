@@ -79,7 +79,7 @@ func _run() -> void:
 	verify(not scene._interact() and scene.in_refuge and scene.dungeon_run == null,"locked ruins rejects level one")
 	player.global_position = scene.RefugeView.LOCATIONS.smith+Vector3(0,.1,0)
 	await physics_frame
-	verify(scene._interact() and paused and scene.workshop_panel.panel.visible,"physical workshop interaction")
+	verify(scene._interact() and paused and scene.artisan_panel!=null and scene.artisan_panel.panel.visible,"physical smith opens current artisan menu")
 	scene._close_panels()
 	player.global_position = scene.RefugeView.LOCATIONS.crypt+Vector3(0,.1,0)
 	await physics_frame

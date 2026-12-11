@@ -7,6 +7,8 @@ var button: Button
 var info: Label
 var prepare: Callable
 var leave: Callable
+var report_provider: Callable
+var report_label: Label
 var active_id := ""
 var level := 1
 var difficulty := 0
@@ -25,6 +27,8 @@ func _ready() -> void:
 	detail.custom_minimum_size.x = 360
 	info = Style.label(detail, "", Style.INK, 18)
 	button = Style.button(detail, "Entrar en mazmorra", confirm)
+	report_label = Style.label(stack,"",Style.MUTED,16)
+	report_label.hide()
 	panel.visibility_changed.connect(func():
 		_pending = ""
 		refresh_info()
@@ -54,6 +58,7 @@ func configure(player_level: int, next_difficulty: int, current_id: String) -> v
 	refresh_info()
 
 func refresh_info() -> void:
+	_refresh_report()
 	if not active_id.is_empty():
 		info.text = "Expedición activa. Abandonar vuelve a la arena, conserva lo recogido y no entrega premio de finalización."
 		button.text = "Abandonar expedición"
@@ -90,3 +95,19 @@ func toggle() -> bool:
 	panel.visible = not panel.visible
 	_pending = ""
 	return panel.visible
+
+func _refresh_report() -> void:
+	if not is_instance_valid(report_label): return
+	var r: Dictionary=report_provider.call() if report_provider.is_valid() else {}
+	report_label.visible=not r.is_empty()
+	if r.is_empty(): return
+	var activity:=Catalog.get_activity(r.activityId)
+	var status: String={"active":"En curso","completed":"Completada","abandoned":"Abandonada","defeated":"Derrotado"}.get(r.status,"")
+	var seconds:=floori(r.elapsedSeconds)
+	var materials:=PackedStringArray()
+	var names: Dictionary={"metal":"Metal","essence":"Esencia","shards":"Fragmentos","dust":"Polvo"}
+	for key in names:
+		var n: int=r.materials.get(key,0)
+		if n>0: materials.append("%s %d"%[names[key],n])
+	report_label.text="%s · %s · %s\nEnemigos: %d/%d · Tiempo activo: %d:%02d · Nv. %d → %d\nXP: %s · Oro obtenido: %d · Piezas recogidas: %d\n%s\nRecompensas de bajas ya acreditadas. Sin premio extra por finalizar."%[
+		"Expedición actual" if r.status=="active" else "Última expedición",activity.get("name",r.activityId),status,r.defeated,r.total,seconds/60,seconds%60,r.startLevel,r.endLevel,String.num(r.xp,2),r.gold,r.collected," · ".join(materials)]

@@ -21,7 +21,7 @@ const WEAPON_SHAPES := {
 	"garras":'<path d="M5 27l4-10 6-5 8-8-4 13 8-10-5 15 6-8-4 13-8 3z"/>',
 	"nudillos":'<path d="M5 13h22v13H5zM6 13V8h5v5m0 0V6h5v7m0 0V6h5v7m0 0V8h5v5M8 19h16"/>'
 }
-var _cache := {}
+static var _cache := {}
 func icon(slot: String, base_id: String = "") -> Texture2D:
 	# Empty equipment slots retain the original outline; actual base IDs use art.
 	if not base_id.is_empty():

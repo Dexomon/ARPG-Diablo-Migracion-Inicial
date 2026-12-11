@@ -62,6 +62,18 @@ func advance(now_ms: int) -> bool:
 	for id in _seen.keys():
 		if now_ms - int(_seen[id]) > 30000: _seen.erase(id)
 	return true
+## Load once while constructing the session, not during the first hit/pickup.
+## Keep references through regional transitions; clear() still releases by default.
+func prewarm() -> int:
+	for kind in KINDS:
+		for cue in KINDS[kind]:
+			if _cache.has(cue): continue
+			var path: String=ROOT+cue+".wav"
+			if ResourceLoader.exists(path):
+				var stream:=load(path) as AudioStreamWAV
+				if stream!=null: _cache[cue]=stream
+	return _cache.size()
+
 func consume(event: Dictionary) -> bool:
 	var id = event.get("id")
 	var kind = event.get("kind")
@@ -118,13 +130,13 @@ func consume(event: Dictionary) -> bool:
 	_last[kind] = now
 	_counts.played += 1
 	return true
-func clear() -> void:
+func clear(keep_cache: bool=false) -> void:
 	while not _voices.is_empty(): _remove(_voices.size()-1)
 	_seen.clear()
 	_last.clear()
-	_cache.clear()
+	if not keep_cache: _cache.clear()
 	_clock = -1
 func inspection() -> Dictionary:
 	var result := _counts.duplicate()
-	result.merge({"voices":_voices.size(),"maxVoices":_settings.maxVoices,"clock":_clock,"seen":_seen.size(),"settings":_settings.duplicate(),"cues":_voices.map(func(v): return v.cue)})
+	result.merge({"voices":_voices.size(),"maxVoices":_settings.maxVoices,"clock":_clock,"seen":_seen.size(),"settings":_settings.duplicate(),"cachedCues":_cache.size(),"cues":_voices.map(func(v): return v.cue)})
 	return result

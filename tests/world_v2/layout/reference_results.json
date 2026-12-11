@@ -1,0 +1,62 @@
+{
+  "checks": 973734,
+  "cases": 700,
+  "metrics": {
+    "f0": {
+      "min": 890,
+      "max": 1143,
+      "minFloor": 4957,
+      "maxFloor": 5101,
+      "minTargetRatio": 0.994413407821229,
+      "families": 15
+    },
+    "c0": {
+      "min": 354,
+      "max": 446,
+      "minFloor": 1691,
+      "maxFloor": 1756,
+      "minTargetRatio": 0.9613636363636363,
+      "families": 6
+    },
+    "h0": {
+      "min": 399,
+      "max": 515,
+      "minFloor": 2212,
+      "maxFloor": 2291,
+      "minTargetRatio": 0.9876237623762376,
+      "families": 6
+    },
+    "r0": {
+      "min": 427,
+      "max": 546,
+      "minFloor": 2394,
+      "maxFloor": 2436,
+      "minTargetRatio": 0.9884259259259259,
+      "families": 7
+    },
+    "m0": {
+      "min": 528,
+      "max": 660,
+      "minFloor": 2540,
+      "maxFloor": 2593,
+      "minTargetRatio": 0.9906191369606003,
+      "families": 6
+    },
+    "s0": {
+      "min": 337,
+      "max": 428,
+      "minFloor": 1781,
+      "maxFloor": 1826,
+      "minTargetRatio": 0.9813519813519813,
+      "families": 6
+    },
+    "l0": {
+      "min": 221,
+      "max": 307,
+      "minFloor": 1609,
+      "maxFloor": 1666,
+      "minTargetRatio": 0.9802371541501976,
+      "families": 7
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# GODOT-050B
+Base #157 6ef0c35a4c9162f7c82ea8c8f9d13186e7028c98. 7 planos procedurales candidatos, 51 sectores, 60 POI existentes, puertas WORLD_V2, 7 piedras y guardián l0, packs 6–15. Consulta resultados exactos en tests/world_v2/layout/reference_results.json. V8 973734 comprobaciones aprobadas sobre 700 generaciones de referencia; Godot ausente, smoke escrito no ejecutado. No modificar v1, integrar ni migrar perfiles. D debe validar arte, obstáculos y colisión, A autoridad de viaje/actores/recibos. Siguiente 051B preautorizada.

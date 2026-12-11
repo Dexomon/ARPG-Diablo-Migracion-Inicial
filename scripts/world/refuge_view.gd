@@ -8,10 +8,10 @@ const SPAWN := Vector3(0,0.1,9)
 const EXTENT := 25.0
 const LOCATIONS := {
 	"crypt":Vector3(-16,0,-15),"ruins":Vector3(0,0,-19),"caverns":Vector3(16,0,-15),
-	"world":Vector3(0,0,-9),"training":Vector3(0,0,20),"smith":Vector3(-16,0,4),"cube":Vector3(16,0,4),
+	"world":Vector3(0,0,-9),"training":Vector3(0,0,20),"smith":Vector3(-16,0,4),"cube":Vector3(16,0,4),"stash":Vector3(5,0,12),
 	"i0":Vector3(-15,0,13),"i1":Vector3(15,0,13),"i2":Vector3(-14,0,-5),"i3":Vector3(14,0,-5)
 }
-const NAMES := {"crypt":"Cripta","ruins":"Ruinas","caverns":"Cavernas","world":"Camino al mundo","training":"Campo de entrenamiento","smith":"Taller","cube":"Cubo","i0":"Herrería","i1":"Tienda","i2":"Gremio","i3":"Templo"}
+const NAMES := {"crypt":"Cripta","ruins":"Ruinas","caverns":"Cavernas","world":"Camino al mundo","training":"Campo de entrenamiento","smith":"Taller","cube":"Cubo","stash":"Alijo","i0":"Herrería","i1":"Tienda","i2":"Gremio","i3":"Templo"}
 var _labels := {}
 var _rings := {}
 var _level := 1

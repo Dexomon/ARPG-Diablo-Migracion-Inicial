@@ -6,6 +6,23 @@ var _bridge
 var _encounter_id: String
 var _seed: int
 var _issued: Dictionary = {}
+var _source_counts:Dictionary={}
+var _pieces:=0
+
+# Fixed per-source cadence, deterministic for the same ordered defeats.
+# First ordinary/elite defeat yields a piece, then 1/10 and 1/2 respectively.
+# A skipped drop still consumes its event ID; XP/income are separate.
+const DROP_EVERY={"normal":10,"élite":2,"jefe":1,"minijefe":1,"alijo":1}
+func issue_enemy(reward_id:String,source:String,encounter_level:int,cls:String,player_level:int,difficulty:int=0)->Dictionary:
+	if reward_id.strip_edges().is_empty() or _issued.has(reward_id) or source not in DROP_EVERY or not _bridge.ready():return {}
+	var count:int=_source_counts.get(source,0)
+	_source_counts[source]=count+1
+	if count%int(DROP_EVERY[source])!=0:
+		_issued[reward_id]=""
+		return {}
+	return issue(reward_id,source,encounter_level,cls,player_level,difficulty)
+
+func piece_count()->int:return _pieces
 
 func _init(bridge, encounter_id: String, seed: int) -> void:
 	_bridge = bridge
@@ -24,6 +41,7 @@ func issue(reward_id: String, source: String, encounter_level: int, cls: String,
 	if piece.is_empty():
 		return {}
 	_issued[reward_id] = piece.id
+	_pieces+=1
 	return piece
 
 func has_receipt(reward_id: String) -> bool:

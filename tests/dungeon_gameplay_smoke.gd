@@ -167,6 +167,8 @@ func _run() -> void:
 	var after: Dictionary = workshop.snapshot()
 	scene._on_enemy_defeated(first)
 	verify(workshop.snapshot() == after and scene.remaining == enemies.size()-1 and scene.session.kills == 1 and run.snapshot().defeatedSpawnIds.size() == 1,"duplicate signal can't pay or count twice")
+	var report: Dictionary=scene.expedition_report_snapshot()
+	verify(report.defeated==1 and report.gold==gain.gold and is_equal_approx(report.xp,expected_xp),"report counts confirmed credits only")
 	var pick: Node3D
 	for obj in get_nodes_in_group("interactables"):
 		if obj is Pickup: pick = obj
@@ -188,6 +190,8 @@ func _run() -> void:
 	var before_exit_gold: int = workshop.wallet_gold()
 	var before_bag: Array = inventory.bag()
 	verify(scene.try_dungeon_exit() and run.snapshot().completed and not run.can_exit(),"contact exit completes once")
+	report=scene.expedition_report_snapshot()
+	verify(report.status=="completed" and report.runId==run_id and report.defeated==report.total and report.gold==before_exit_gold-gold and is_equal_approx(report.xp,before_exit_xp-old_xp) and report.collected==1 and not report.completionBonus,"frozen completion report matches confirmed run earnings")
 	await physics_frame
 	for enemy in get_nodes_in_group("enemies"): enemy.set_physics_process(false)
 	verify(scene.dungeon_run == null and not scene.dungeon_minimap.visible and scene.remaining == 3 and scene._run_id != run_id,"return to fresh arena without old spawns")

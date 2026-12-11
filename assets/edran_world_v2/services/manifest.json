@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "provenance": "Edran original vector signs, no external assets",
+  "ids": [
+    "herrero-equipment",
+    "mercader-shop",
+    "joyero-gems",
+    "tablon-quests",
+    "mapa-routes"
+  ],
+  "dimensions": [
+    64,
+    64
+  ],
+  "mesh": "procedural plaque; no collision; service authority external"
+}

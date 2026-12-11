@@ -62,6 +62,7 @@ func _run() -> void:
 	scene.workshop.execute("star",{"itemId":weapon.id},"profile-star")
 	scene.player.progression.grant("profile-xp",1900.75)
 	scene.next_difficulty = 2
+	verify(scene.workshop.set_favorite(weapon.id,true) and not scene.workshop.set_favorite("foreign-instance",true),"favorite only exact owned ID")
 	verify(scene.save_character(),"Arena saves validated character")
 	var loaded: Dictionary = scene.profile_store.candidates()[0].profile
 	var next: Dictionary = Profile.reconstruct(loaded,loot,equipment,"fresh-run")
@@ -72,6 +73,16 @@ func _run() -> void:
 	verify(next.progression.snapshot() == scene.player.progression.snapshot(),"all XP fields retained")
 	verify(next.inventory.equipment() == scene.inventory.equipment() and next.inventory.bag() == scene.inventory.bag(),"canonical inventory retained")
 	verify(next.workshop.snapshot() == scene.workshop.snapshot(),"wallet, gems, affixes and receipts retained")
+	verify(next.workshop.favorite_ids()==[weapon.id] and next.workshop.is_favorite(weapon.id),"favorite persists with same canonical instance")
+	var invalid_favorites:=loaded.duplicate(true)
+	invalid_favorites.favoriteIds=[weapon.id,"unknown"]
+	verify(Profile.reconstruct(invalid_favorites,loot,equipment,"bad-favorites").is_empty(),"foreign favorite rejects checkpoint")
+	invalid_favorites.favoriteIds=[weapon.id,weapon.id]
+	verify(Profile.reconstruct(invalid_favorites,loot,equipment,"duplicate-favorites").is_empty(),"duplicate favorite rejects checkpoint")
+	var old_profile:=loaded.duplicate(true)
+	old_profile.erase("favoriteIds")
+	var old_restored:=Profile.reconstruct(old_profile,loot,equipment,"legacy-favorites")
+	verify(not old_restored.is_empty() and old_restored.workshop.favorite_ids().is_empty(),"old checkpoint without favorites compatible")
 	verify(next.workshop.execute("star",{"itemId":weapon.id},"profile-star").is_empty(),"saved workshop receipt retained")
 	verify(next.difficulty == 2,"next difficulty retained")
 	var corrupt := loaded.duplicate(true)
@@ -98,6 +109,7 @@ func _run() -> void:
 	await physics_frame
 	verify(new_scene.calibrated and new_scene.difficulty == 2 and new_scene.player.progression.snapshot() == next.progression.snapshot(),"actual new expedition restores character")
 	verify(new_scene.inventory.equipment() == next.inventory.equipment() and new_scene.workshop.snapshot() == next.workshop.snapshot(),"new arena no free duplicate starter kit")
+	verify(new_scene.workshop.is_favorite(weapon.id),"actual reopened arena restores favorite")
 	verify(new_scene._run_id != scene._run_id if is_instance_valid(scene) else true,"new encounter namespace")
 	verify(new_scene.player.health.current == new_scene.player.health.maximum and new_scene.session.kills == 0,"fresh arena transient state")
 	var enemies := get_nodes_in_group("enemies")

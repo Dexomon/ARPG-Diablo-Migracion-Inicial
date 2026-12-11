@@ -42,7 +42,7 @@ func _run() -> void:
 	chamber.add_child(actor)
 	actor.set_physics_process(false)
 	await physics_frame
-	verify(actor.display_name == "Arquero hostil" and actor.visual.fallback.visible and actor.attack_spec.shape=="line","real regional actor name, model fallback and pattern")
+	verify(actor.display_name == "Arquero hostil" and actor.visual.model!=null and not actor.visual.fallback.visible and actor.attack_spec.shape=="line","real regional actor name, imported archer model and pattern")
 	actor._begin_attack()
 	var stored := actor.attack_plan.duplicate(true)
 	verify(actor.telegraph.visible and actor.telegraph.mesh is BoxMesh and actor.inspection().windup,"line warning before impact")
@@ -122,23 +122,30 @@ func _run() -> void:
 	verify(scene._start_region("f0",713),"real regional entry")
 	await physics_frame
 	var all_ok:=true
-	var composition:=Content.compose(scene.region_layout)
-	var members := Bridge.Population.compose(scene.region_layout)
+	var prepared: Dictionary=scene.region_journey._prepared[scene.region_layout.zoneId]
+	var members: Array=prepared.members
+	var seen: Dictionary={}
+	var canonical: Dictionary={}
+	for row in Content.compose(scene.region_layout): canonical[row.spawnId]=row
 	for mob in get_nodes_in_group("enemies"):
 		mob.set_physics_process(false)
 		var id: String = mob.get_meta("region_spawn_id","")
 		var member := members.filter(func(x): return x.id == id)
-		if member.size()!=1:
+		if member.size()!=1 or seen.has(id) or not prepared.creatures.has(id):
 			all_ok=false
 			continue
-		var entry: Array = composition.filter(func(x): return x.spawnId==member[0].baseId)
-		if entry.size()!=1:
-			all_ok=false
-			continue
-		var expected: Dictionary = entry[0].duplicate(true)
-		expected.spawnId = id
-		if mob.creature_content!=expected or mob.encounter_profile!=scene.battle.encounter(expected.level,0,expected.archetype): all_ok=false
-	verify(all_ok and members.size()==scene.remaining,"all real actors use content and unchanged mathematics")
+		seen[id]=true
+		var expected: Dictionary=prepared.creatures[id]
+		var original: Dictionary=canonical.get(id,{})
+		if not original.is_empty() and not member[0].has("campaignEliteId") and expected!=original: all_ok=false
+		var species:=Bridge.Creatures.get_creature(expected.creatureId)
+		if species.is_empty() or expected.archetype!=member[0].archetype or expected.level!=member[0].level: all_ok=false
+		if mob.creature_content!=expected or mob.encounter_profile!=scene.battle.encounter(expected.level,scene.region_layout.difficultyIndex,expected.archetype): all_ok=false
+	for row in scene._region_spawn_pending:
+		var id: String=row.spawn.id
+		if seen.has(id) or not prepared.creatures.has(id) or row.creature!=prepared.creatures[id] or row.profile!=prepared.profiles[id]: all_ok=false
+		seen[id]=true
+	verify(all_ok and seen.size()==members.size() and members.size()==scene.remaining,"live plus pending actors use frozen content, unique IDs and unchanged mathematics")
 	var near = get_nodes_in_group("enemies")[0]
 	near.global_position=scene.player.global_position+Vector3(0,0,-1)
 	scene._refresh_hud()

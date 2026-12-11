@@ -17,6 +17,10 @@ func run() -> void:
 		for cue in Audio.KINDS[kind]:
 			var stream = load(Audio.ROOT+cue+".wav")
 			check(stream is AudioStreamWAV and stream.get_length() > 0.08 and stream.get_length() < 1.0,cue)
+	var warmed:=a.prewarm()
+	check(warmed>0 and a.inspection().cachedCues==warmed,"prewarm resources")
+	a.clear(true)
+	check(a.inspection().cachedCues==warmed and a.get_child_count()==0,"zone cleanup retains loaded cues")
 	check(a.configure({"maxVoices":2}),"configure")
 	check(a.consume(event("a","melee",0)),"melee")
 	check(not a.consume(event("a","impact",0)),"dedup")

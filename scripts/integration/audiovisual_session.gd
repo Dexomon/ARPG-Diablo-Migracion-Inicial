@@ -2,11 +2,19 @@ extends Node3D
 ## Translates confirmed gameplay events into presentation. Never grants damage,
 ## XP, loot or objective progress. The master bus is owned by menu_settings.
 const Audio = preload("res://scripts/audio_feedback/combat_audio.gd")
+const PooledAudio=preload("res://scripts/presentation_v2/action_feedback_pool/pooled_audio.gd")
 const Ambient = preload("res://scripts/ambient_audio/ambient_director.gd")
 const UiFeedback = preload("res://scripts/ui_feedback_view/ui_feedback.gd")
 const Effects = preload("res://scripts/combat_feedback_view/feedback_view.gd")
 const VFX := ["melee","area","dash","guard","heal","impact","critical","death"]
 var sfx = Audio.new()
+func configure_feedback_pool(enabled:bool)->bool:
+	if is_inside_tree():return false
+	if not enabled or sfx is PooledAudio:return true
+	sfx.free()
+	sfx=PooledAudio.new()
+	return true
+
 var ui = UiFeedback.new()
 var _ui_sequence:=0
 var ambient = Ambient.new()
@@ -27,6 +35,7 @@ func _ready() -> void:
 	ambient.simulate_playback = sfx.simulate_playback
 	add_child(sfx)
 	sfx.configure({"maxVoices":13})
+	sfx.prewarm()
 	ui.simulate_playback=sfx.simulate_playback
 	add_child(ui)
 	ui.bind_combat_audio(sfx)
@@ -82,7 +91,7 @@ func collected_item(payload: Dictionary) -> void:
 	emit_event(kind,Vector3.ZERO)
 
 func clear_world() -> void:
-	sfx.clear()
+	sfx.clear(true)
 	effects.clear()
 	_scan_at = 0
 	_mode = "exploration"

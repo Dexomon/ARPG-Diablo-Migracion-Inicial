@@ -69,7 +69,14 @@ func _run() -> void:
 	scene.player.global_position = origin
 	verify(scene._interact() and drop.collected, "pick up near enemy")
 	verify(not drop.interact(scene.inventory, origin), "pickup cannot duplicate")
-	verify(scene.inventory.bag().size() == 2 and scene.inventory_panel.bag_list.item_count == 2, "inventory HUD synced")
-	verify(scene.inventory_panel.toggle() and not scene.inventory_panel.toggle(), "inventory toggle")
+	# Closed inventory deliberately defers expensive grid refresh; reopening
+	# must show both committed item instances, not merely a stale hidden list.
+	verify(scene.inventory.bag().size() == 2,"two committed items")
+	verify(scene.inventory_panel.toggle() and scene.inventory_panel.bag_list.item_count == 2,"opened inventory synced")
+	var shown: Array=[]
+	for idx in range(scene.inventory_panel.bag_list.item_count):
+		shown.append(scene.inventory_panel.bag_list.get_item_metadata(idx))
+	verify(scene.inventory.bag().all(func(item): return item.id in shown),"UI displays exact owned IDs")
+	verify(not scene.inventory_panel.toggle(),"inventory closes")
 	print("INVENTORY_SMOKE: ", checks-failures, "/", checks)
 	quit(0 if failures == 0 else 1)

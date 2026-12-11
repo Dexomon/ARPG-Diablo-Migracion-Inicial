@@ -151,7 +151,13 @@ func _run() -> void:
 	# Use a deterministic eligible fixture instead of relying on the random scene drops.
 	verify(scene.inventory.add(first_build.casco) and scene.inventory.equip(first_build.casco.id)
 		and scene.player.stat_preview.equipmentCount == 1, "scene equipment updates actual stat preview")
-	verify(scene.inventory_panel.gear_list.get_item_tooltip(0).contains("Engarces naturales"), "UI item inspection tooltip")
+	scene.inventory_panel.toggle()
+	var visible_gear: bool=false
+	for index in range(scene.inventory_panel.gear_list.item_count):
+		if scene.inventory_panel.gear_list.get_item_metadata(index)=="casco":
+			visible_gear=scene.inventory_panel.gear_list.get_item_tooltip(index).contains("Engarces naturales")
+	verify(visible_gear,"opened inventory shows canonical helmet tooltip")
+	scene.inventory_panel.toggle()
 	await process_frame
 	await process_frame
 	verify(scene.hud.stats_label.text.contains("Balance equipado") and scene.player.health.maximum == 100, "HUD truthful and combat unchanged")

@@ -14,12 +14,14 @@ const Abilities = preload("res://scripts/abilities/controller.gd")
 const Status = preload("res://scripts/abilities/status_effects.gd")
 const Targeting = preload("res://scripts/abilities/targeting.gd")
 const Feedback = preload("res://scripts/abilities/feedback.gd")
+const PooledFeedback=preload("res://scripts/presentation_v2/action_feedback_pool/local_feedback.gd")
 const Progression = preload("res://scripts/progression/progression.gd")
 const Stats = preload("res://scripts/progression/stats.gd")
 var progression = Progression.new()
 var stat_preview: Dictionary = {}
 var calibrated: bool = false
 var combat_stats_provider: Callable
+var action_trace
 var combat_bridge
 var rng := RandomNumberGenerator.new()
 var _attack_hit_at: float = 0.65
@@ -44,6 +46,12 @@ func apply_calibrated_stats(refill: bool = false) -> bool:
 	return true
 
 func _hit_calibrated(target, skill: String = "", committed_stats: Dictionary = {}) -> bool:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	var result: bool=_hit_calibrated_impl(target,skill,committed_stats)
+	if started>=0:action_trace.end("outgoing_hit",started)
+	return result
+
+func _hit_calibrated_impl(target, skill: String = "", committed_stats: Dictionary = {}) -> bool:
 	var stats: Dictionary = stat_preview.effective if committed_stats.is_empty() else committed_stats
 	if skill_runtime!=null: stats=skill_runtime._effective_stats(stats)
 	var outcome: Dictionary = combat_bridge.outgoing(stats,skill,float(rng.randi()) / 4294967296.0)
@@ -69,6 +77,13 @@ const Assets=preload("res://scripts/asset_core/asset_catalog.gd")
 var abilities = Abilities.new()
 var effects = Status.new()
 var feedback = Feedback.new()
+func configure_feedback_pool(enabled:bool)->bool:
+	if is_inside_tree():return false
+	if not enabled or feedback is PooledFeedback:return true
+	feedback.free()
+	feedback=PooledFeedback.new()
+	return true
+
 var skill_timer: float = 0.0
 var health = Health.new()
 var visual = Visual.new()
@@ -133,6 +148,12 @@ func _on_progression_changed(_result: Dictionary) -> void:
 	changed.emit()
 
 func receive_hit(amount: int) -> bool:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	var result: bool=_receive_hit_impl(amount)
+	if started>=0:action_trace.end("incoming_hit",started)
+	return result
+
+func _receive_hit_impl(amount: int) -> bool:
 	if health.invulnerable or (skill_runtime != null and skill_runtime.inv_time>0): return false
 	var applied := amount
 	if calibrated and amount > 0 and not health.invulnerable and health.alive():
@@ -178,6 +199,12 @@ func try_heal() -> bool:
 	return true
 
 func _execute_skill(skill: Dictionary, _cast_id: int) -> bool:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	var result: bool=_execute_skill_impl(skill,_cast_id)
+	if started>=0:action_trace.end("legacy_skill",started)
+	return result
+
+func _execute_skill_impl(skill: Dictionary, _cast_id: int) -> bool:
 	if skill.shape == "self":
 		if not effects.add_guard():
 			return false
@@ -403,6 +430,7 @@ func _physics_process(delta: float) -> void:
 
 # New local expedition; preserve the character/progression authority.
 func reset_expedition(destination: Vector3) -> void:
+	if feedback is PooledFeedback:feedback.clear()
 	if skill_runtime != null: skill_runtime.reset()
 	global_position = destination
 	velocity = Vector3.ZERO

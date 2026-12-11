@@ -1,0 +1,1034 @@
+{
+  "schema": "edran-class-equipment-2",
+  "source": "GODOT-012D/013D, original rigid class collection",
+  "slots": [
+    "arma",
+    "casco",
+    "pecho",
+    "guantes",
+    "botas",
+    "anillo",
+    "amuleto"
+  ],
+  "rarities": [
+    "común",
+    "poco común",
+    "épico",
+    "legendario",
+    "mítico",
+    "primordial"
+  ],
+  "classes": {
+    "guerrero": {
+      "modelPath": "res://assets/edran_creatures/class-guerrero.gltf",
+      "anchors": {
+        "head": [
+          "cuello",
+          "rostro",
+          "ojo -1",
+          "ojo 1",
+          "yelmo",
+          "visor",
+          "cresta"
+        ],
+        "torso": [
+          "chaqueta",
+          "coraza",
+          "borde",
+          "faja",
+          "hebilla",
+          "faldón -1",
+          "faldón 1",
+          "placa pecho -1",
+          "remache -1",
+          "placa pecho 1",
+          "remache 1",
+          "head",
+          "armR",
+          "armL"
+        ],
+        "handR": [
+          "mano",
+          "weapon-mandoble"
+        ],
+        "handL": [
+          "mano"
+        ],
+        "footR": [
+          "bota",
+          "puntera"
+        ],
+        "footL": [
+          "bota",
+          "puntera"
+        ]
+      },
+      "weaponAnchors": [
+        [
+          "handR",
+          "weapon-mandoble"
+        ]
+      ],
+      "weaponCandidates": [
+        "mandoble",
+        "martillo",
+        "hacha"
+      ],
+      "headNames": [
+        "yelmo",
+        "visor",
+        "cresta"
+      ],
+      "sourceSkins": 0,
+      "clips": [
+        "guerrero/idle",
+        "guerrero/walk",
+        "guerrero/attack",
+        "guerrero/dodge",
+        "guerrero/defeat"
+      ]
+    },
+    "cazador": {
+      "modelPath": "res://assets/edran_creatures/class-cazador.gltf",
+      "anchors": {
+        "head": [
+          "cuello",
+          "rostro",
+          "ojo -1",
+          "ojo 1",
+          "capucha",
+          "máscara",
+          "ribete capucha -1",
+          "ribete capucha 1"
+        ],
+        "torso": [
+          "chaqueta",
+          "coraza",
+          "borde",
+          "faja",
+          "hebilla",
+          "faldón -1",
+          "faldón 1",
+          "capa",
+          "borde capa -1",
+          "borde capa 1",
+          "head",
+          "armR",
+          "armL"
+        ],
+        "handR": [
+          "mano"
+        ],
+        "handL": [
+          "mano",
+          "weapon-arco"
+        ],
+        "footR": [
+          "bota",
+          "puntera"
+        ],
+        "footL": [
+          "bota",
+          "puntera"
+        ]
+      },
+      "weaponAnchors": [
+        [
+          "handL",
+          "weapon-arco"
+        ]
+      ],
+      "weaponCandidates": [
+        "arco"
+      ],
+      "headNames": [
+        "capucha",
+        "máscara",
+        "ribete capucha -1",
+        "ribete capucha 1"
+      ],
+      "sourceSkins": 0,
+      "clips": [
+        "cazador/idle",
+        "cazador/walk",
+        "cazador/attack",
+        "cazador/dodge",
+        "cazador/defeat"
+      ]
+    },
+    "arcanista": {
+      "modelPath": "res://assets/edran_creatures/class-arcanista.gltf",
+      "anchors": {
+        "head": [
+          "cuello",
+          "rostro",
+          "ojo -1",
+          "ojo 1",
+          "tocado",
+          "diadema"
+        ],
+        "torso": [
+          "chaqueta",
+          "coraza",
+          "borde",
+          "faja",
+          "hebilla",
+          "faldón -1",
+          "faldón 1",
+          "capa",
+          "borde capa -1",
+          "borde capa 1",
+          "panel túnica -1",
+          "panel túnica 1",
+          "head",
+          "armR",
+          "armL"
+        ],
+        "handR": [
+          "mano",
+          "weapon-baculo"
+        ],
+        "handL": [
+          "mano"
+        ],
+        "footR": [
+          "bota",
+          "puntera"
+        ],
+        "footL": [
+          "bota",
+          "puntera"
+        ]
+      },
+      "weaponAnchors": [
+        [
+          "handR",
+          "weapon-baculo"
+        ]
+      ],
+      "weaponCandidates": [
+        "baculo",
+        "guadana",
+        "varita"
+      ],
+      "headNames": [
+        "tocado",
+        "diadema"
+      ],
+      "sourceSkins": 0,
+      "clips": [
+        "arcanista/idle",
+        "arcanista/walk",
+        "arcanista/attack",
+        "arcanista/dodge",
+        "arcanista/defeat"
+      ]
+    },
+    "paladín": {
+      "modelPath": "res://assets/edran_creatures/class-paladin.gltf",
+      "anchors": {
+        "head": [
+          "cuello",
+          "rostro",
+          "ojo -1",
+          "ojo 1",
+          "yelmo",
+          "visor",
+          "cresta"
+        ],
+        "torso": [
+          "chaqueta",
+          "coraza",
+          "borde",
+          "faja",
+          "hebilla",
+          "faldón -1",
+          "faldón 1",
+          "placa pecho -1",
+          "remache -1",
+          "placa pecho 1",
+          "remache 1",
+          "tabardo",
+          "emblema",
+          "head",
+          "armR",
+          "armL"
+        ],
+        "handR": [
+          "mano",
+          "weapon-maza"
+        ],
+        "handL": [
+          "mano"
+        ],
+        "footR": [
+          "bota",
+          "puntera"
+        ],
+        "footL": [
+          "bota",
+          "puntera"
+        ]
+      },
+      "weaponAnchors": [
+        [
+          "handR",
+          "weapon-maza"
+        ]
+      ],
+      "weaponCandidates": [
+        "maza",
+        "hacha"
+      ],
+      "headNames": [
+        "yelmo",
+        "visor",
+        "cresta"
+      ],
+      "sourceSkins": 0,
+      "clips": [
+        "paladin/idle",
+        "paladin/walk",
+        "paladin/attack",
+        "paladin/dodge",
+        "paladin/defeat"
+      ]
+    },
+    "asesino": {
+      "modelPath": "res://assets/edran_creatures/class-asesino.gltf",
+      "anchors": {
+        "head": [
+          "cuello",
+          "rostro",
+          "ojo -1",
+          "ojo 1",
+          "capucha",
+          "máscara",
+          "ribete capucha -1",
+          "ribete capucha 1"
+        ],
+        "torso": [
+          "chaqueta",
+          "coraza",
+          "borde",
+          "faja",
+          "hebilla",
+          "faldón -1",
+          "faldón 1",
+          "bandolera",
+          "head",
+          "armR",
+          "armL"
+        ],
+        "handR": [
+          "mano",
+          "weapon-garras"
+        ],
+        "handL": [
+          "mano",
+          "weapon-garras"
+        ],
+        "footR": [
+          "bota",
+          "puntera"
+        ],
+        "footL": [
+          "bota",
+          "puntera"
+        ]
+      },
+      "weaponAnchors": [
+        [
+          "handR",
+          "weapon-garras"
+        ],
+        [
+          "handL",
+          "weapon-garras"
+        ]
+      ],
+      "weaponCandidates": [
+        "garras"
+      ],
+      "headNames": [
+        "capucha",
+        "máscara",
+        "ribete capucha -1",
+        "ribete capucha 1"
+      ],
+      "sourceSkins": 0,
+      "clips": [
+        "asesino/idle",
+        "asesino/walk",
+        "asesino/attack",
+        "asesino/dodge",
+        "asesino/defeat"
+      ]
+    },
+    "nigromante": {
+      "modelPath": "res://assets/edran_creatures/class-nigromante.gltf",
+      "anchors": {
+        "head": [
+          "cuello",
+          "rostro",
+          "ojo -1",
+          "ojo 1",
+          "capucha",
+          "máscara",
+          "ribete capucha -1",
+          "ribete capucha 1"
+        ],
+        "torso": [
+          "chaqueta",
+          "coraza",
+          "borde",
+          "faja",
+          "hebilla",
+          "faldón -1",
+          "faldón 1",
+          "capa",
+          "borde capa -1",
+          "borde capa 1",
+          "panel túnica -1",
+          "panel túnica 1",
+          "ribete óseo 0",
+          "ribete óseo 1",
+          "ribete óseo 2",
+          "head",
+          "armR",
+          "armL"
+        ],
+        "handR": [
+          "mano",
+          "weapon-guadana"
+        ],
+        "handL": [
+          "mano"
+        ],
+        "footR": [
+          "bota",
+          "puntera"
+        ],
+        "footL": [
+          "bota",
+          "puntera"
+        ]
+      },
+      "weaponAnchors": [
+        [
+          "handR",
+          "weapon-guadana"
+        ]
+      ],
+      "weaponCandidates": [
+        "guadana",
+        "baculo",
+        "varita"
+      ],
+      "headNames": [
+        "capucha",
+        "máscara",
+        "ribete capucha -1",
+        "ribete capucha 1"
+      ],
+      "sourceSkins": 0,
+      "clips": [
+        "nigromante/idle",
+        "nigromante/walk",
+        "nigromante/attack",
+        "nigromante/dodge",
+        "nigromante/defeat"
+      ]
+    },
+    "monje": {
+      "modelPath": "res://assets/edran_creatures/class-monje.gltf",
+      "anchors": {
+        "head": [
+          "cuello",
+          "rostro",
+          "ojo -1",
+          "ojo 1",
+          "cabello",
+          "cinta"
+        ],
+        "torso": [
+          "chaqueta",
+          "coraza",
+          "borde",
+          "faja",
+          "hebilla",
+          "faldón -1",
+          "faldón 1",
+          "banda cruzada",
+          "head",
+          "armR",
+          "armL"
+        ],
+        "handR": [
+          "mano",
+          "weapon-nudillos"
+        ],
+        "handL": [
+          "mano",
+          "weapon-nudillos"
+        ],
+        "footR": [
+          "bota",
+          "puntera"
+        ],
+        "footL": [
+          "bota",
+          "puntera"
+        ]
+      },
+      "weaponAnchors": [
+        [
+          "handR",
+          "weapon-nudillos"
+        ],
+        [
+          "handL",
+          "weapon-nudillos"
+        ]
+      ],
+      "weaponCandidates": [
+        "nudillos"
+      ],
+      "headNames": [
+        "cabello",
+        "cinta"
+      ],
+      "sourceSkins": 0,
+      "clips": [
+        "monje/idle",
+        "monje/walk",
+        "monje/attack",
+        "monje/dodge",
+        "monje/defeat"
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "profileId": "qa-profile-0",
+      "classId": "guerrero",
+      "revision": 0,
+      "shieldOrnament": false,
+      "reducedMotion": true,
+      "equipment": {
+        "arma": {
+          "baseId": "mandoble",
+          "rarity": "común"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "poco común"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "épico"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "legendario"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "mítico"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "primordial"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "común"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-1",
+      "classId": "cazador",
+      "revision": 1,
+      "shieldOrnament": false,
+      "reducedMotion": false,
+      "equipment": {
+        "arma": {
+          "baseId": "arco",
+          "rarity": "poco común"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "épico"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "legendario"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "mítico"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "primordial"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "común"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "poco común"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-2",
+      "classId": "arcanista",
+      "revision": 2,
+      "shieldOrnament": false,
+      "reducedMotion": false,
+      "equipment": {
+        "arma": {
+          "baseId": "varita",
+          "rarity": "épico"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "legendario"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "mítico"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "primordial"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "común"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "poco común"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "épico"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-3",
+      "classId": "paladín",
+      "revision": 3,
+      "shieldOrnament": true,
+      "reducedMotion": true,
+      "equipment": {
+        "arma": {
+          "baseId": "hacha",
+          "rarity": "legendario"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "mítico"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "primordial"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "común"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "poco común"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "épico"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "legendario"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-4",
+      "classId": "asesino",
+      "revision": 4,
+      "shieldOrnament": false,
+      "reducedMotion": false,
+      "equipment": {
+        "arma": {
+          "baseId": "garras",
+          "rarity": "mítico"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "primordial"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "común"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "poco común"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "épico"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "legendario"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "mítico"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-5",
+      "classId": "nigromante",
+      "revision": 5,
+      "shieldOrnament": false,
+      "reducedMotion": false,
+      "equipment": {
+        "arma": {
+          "baseId": "varita",
+          "rarity": "primordial"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "común"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "poco común"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "épico"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "legendario"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "mítico"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "primordial"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-6",
+      "classId": "monje",
+      "revision": 6,
+      "shieldOrnament": false,
+      "reducedMotion": true,
+      "equipment": {
+        "arma": {
+          "baseId": "nudillos",
+          "rarity": "común"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "poco común"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "épico"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "legendario"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "mítico"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "primordial"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "común"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-7",
+      "classId": "guerrero",
+      "revision": 7,
+      "shieldOrnament": false,
+      "reducedMotion": false,
+      "equipment": {
+        "arma": {
+          "baseId": "martillo",
+          "rarity": "poco común"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "épico"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "legendario"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "mítico"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "primordial"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "común"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "poco común"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-8",
+      "classId": "cazador",
+      "revision": 8,
+      "shieldOrnament": false,
+      "reducedMotion": false,
+      "equipment": {
+        "arma": {
+          "baseId": "arco",
+          "rarity": "épico"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "legendario"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "mítico"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "primordial"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "común"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "poco común"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "épico"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-9",
+      "classId": "arcanista",
+      "revision": 9,
+      "shieldOrnament": false,
+      "reducedMotion": true,
+      "equipment": {
+        "arma": {
+          "baseId": "baculo",
+          "rarity": "legendario"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "mítico"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "primordial"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "común"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "poco común"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "épico"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "legendario"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-10",
+      "classId": "paladín",
+      "revision": 10,
+      "shieldOrnament": true,
+      "reducedMotion": false,
+      "equipment": {
+        "arma": {
+          "baseId": "maza",
+          "rarity": "mítico"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "primordial"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "común"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "poco común"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "épico"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "legendario"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "mítico"
+        }
+      }
+    },
+    {
+      "profileId": "qa-profile-11",
+      "classId": "asesino",
+      "revision": 11,
+      "shieldOrnament": false,
+      "reducedMotion": false,
+      "equipment": {
+        "arma": {
+          "baseId": "garras",
+          "rarity": "primordial"
+        },
+        "casco": {
+          "baseId": "casco",
+          "rarity": "común"
+        },
+        "pecho": {
+          "baseId": "pecho",
+          "rarity": "poco común"
+        },
+        "guantes": {
+          "baseId": "guantes",
+          "rarity": "épico"
+        },
+        "botas": {
+          "baseId": "botas",
+          "rarity": "legendario"
+        },
+        "anillo": {
+          "baseId": "anillo",
+          "rarity": "mítico"
+        },
+        "amuleto": {
+          "baseId": "amuleto",
+          "rarity": "primordial"
+        }
+      }
+    }
+  ],
+  "models": {
+    "mandoble": {
+      "triangles": 1408,
+      "sha256": "f4a46d749c77e375c6c59c04a8df2845c438a35432052af82970fd5a6000047e",
+      "path": "weapons/mandoble.glb"
+    },
+    "martillo": {
+      "triangles": 1594,
+      "sha256": "37488d80d8ed432347f6d897225c325eafccedb14648538e1dcecf38dd75d1e6",
+      "path": "weapons/martillo.glb"
+    },
+    "hacha": {
+      "triangles": 1522,
+      "sha256": "96f04700cab613d1bbc9ae510669e7d2edd844a19f01cb1fb96b422f2c491ee3",
+      "path": "weapons/hacha.glb"
+    },
+    "maza": {
+      "triangles": 1638,
+      "sha256": "9344ed52126d580bca28d26bf973cd4648f101e7358de41b3e2b6e0b75fecade",
+      "path": "weapons/maza.glb"
+    },
+    "daga": {
+      "triangles": 1236,
+      "sha256": "2b7cb67b6a937ef75b282b1228e851206289ebfcdb83806574061d8cfd3724b5",
+      "path": "weapons/daga.glb"
+    },
+    "garras": {
+      "triangles": 280,
+      "sha256": "431816dc7932b034217177107f11ff7184110259364882267995c95d2dca8c93",
+      "path": "weapons/garras.glb"
+    },
+    "nudillos": {
+      "triangles": 328,
+      "sha256": "0be8331671fe6a79a7dac5346177dbf19d96c2e4156c3afcedd147635722bd27",
+      "path": "weapons/nudillos.glb"
+    },
+    "arco": {
+      "triangles": 1498,
+      "sha256": "55fd98bac1d3388c460be3f30ff725116d12d3c72475e2bd48279b969257d4b5",
+      "path": "weapons/arco.glb"
+    },
+    "baculo": {
+      "triangles": 1738,
+      "sha256": "ecec2dd19f9106f1ed252afa1a522f490b18c499cc64d3e71ca9a138193da2f3",
+      "path": "weapons/baculo.glb"
+    },
+    "guadana": {
+      "triangles": 1466,
+      "sha256": "e23dcd630e41484546b131c59fb52ad72dbf700657c68baa20f1ad150c1a18e4",
+      "path": "weapons/guadana.glb"
+    },
+    "varita": {
+      "triangles": 1674,
+      "sha256": "e488790965d8474cbd6659b6acbcf07327158e263009aacd5a54557e4e8084c3",
+      "path": "weapons/varita.glb"
+    },
+    "casco": {
+      "triangles": 660,
+      "sha256": "6b50073534fda5b2e4e27f91e8458b021662d872cd4343b5f99d3ca62fa8e3b8",
+      "path": "armor/casco.glb"
+    },
+    "pecho": {
+      "triangles": 944,
+      "sha256": "af0cf6b71c94dad1f9d24525dfd2937a793f84e940f16a89e5e220fa3eb7223d",
+      "path": "armor/pecho.glb"
+    },
+    "guantes": {
+      "triangles": 1248,
+      "sha256": "efc71a8ee5c409f081aa9370ce084c2d79478935abd0d06457928d7c4e731168",
+      "path": "armor/guantes.glb"
+    },
+    "botas": {
+      "triangles": 1472,
+      "sha256": "e8c757fa78d8170601014ff3ce65bfd555dafd2942e0e6173b3c247be7166bf1",
+      "path": "armor/botas.glb"
+    }
+  }
+}

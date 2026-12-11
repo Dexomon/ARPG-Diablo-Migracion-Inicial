@@ -42,13 +42,22 @@ func describe(id: String) -> Dictionary:
 	for key in node.get("requirements",[]):
 		requirements.append("%s (%s)" % [nodes[key].label,"asignado" if key in state.allocated else "pendiente"])
 	var effects := PackedStringArray(["Efecto en combate: sin bonificación activa."])
+	var live: Dictionary=authority.effect_for_node(id) if authority.has_method("effect_for_node") else {}
 	var proposal := Design.proposed_node(id)
 	if not proposal.is_empty():
-		effects.append("Propuesta inactiva")
-		if proposal.options.is_empty(): effects.append(_amount(proposal))
+		if live.get("status")=="active":
+			effects=PackedStringArray(["Efecto en combate: activo (balance piloto)."])
+			for source in live.sources:
+				var mod: Dictionary=proposal.options.get(source.choice,proposal)
+				effects.append(_amount(mod))
+		elif live.get("status")=="jewel_pending":
+			effects.append("Engarce pendiente: no concede estadísticas.")
 		else:
-			for option in proposal.options:
-				effects.append("%s · %s" % [option.capitalize(),_amount(proposal.options[option])])
+			effects.append("Disponible al asignar" if live.get("status")=="available" else ("Elegí una maestría" if live.get("status")=="choose_mastery" else "Propuesta inactiva"))
+			if proposal.options.is_empty(): effects.append(_amount(proposal))
+			else:
+				for option in proposal.options:
+					effects.append("%s · %s" % [option.capitalize(),_amount(proposal.options[option])])
 		if Conditions.has(proposal.condition): effects.append(Conditions[proposal.condition])
 	var req := "Requisitos de maestría: "+", ".join(requirements) if requirements.size() else ("Sin requisitos adicionales." if root else "Requiere conexión con la raíz.")
 	if node.kind == "clave": req += " Máximo de tres claves asignadas."

@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),dir=path.join(root,'assets/edran_service_ui_v2'),m=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json')));let checks=0;const ck=x=>{assert.ok(x);checks++};
+for(const name of [...m.frames,...m.icons]){const s=fs.readFileSync(path.join(dir,name+'.svg'),'utf8');ck(s.startsWith('<svg'));ck(s.trimEnd().endsWith('</svg>'));ck(!/href=|<script|<image/.test(s));}
+for(const group of Object.values(m.operations))for(const id of group)ck(m.icons.includes(id));for(const id of [...m.resources,...m.protection])ck(m.icons.includes(id));for(const p of m.rarityPaths)ck(fs.existsSync(path.join(root,p.slice(6))));
+const lum=h=>{const c=h.match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722;};for(const bg of ['241c17','3b2c21','483323','171310','29211b'])ck((lum('f0e2c9')+.05)/(lum(bg)+.05)>=4.5);ck((lum('bcb0a3')+.05)/(lum('262220')+.05)>=4.5);console.log('service skin data checks',checks);

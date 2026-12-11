@@ -5,8 +5,12 @@ const Resonance = preload("res://scripts/integration/resonance_bridge.gd")
 const CUBE_COMMANDS := ["extract","ascend","transmute","distill","assign","clear"]
 const GemBridge = preload("res://scripts/integration/gem_bridge.gd")
 const Trade = preload("res://scripts/merchant_core/trade.gd")
+const StashRules=preload("res://scripts/stash_core/stash_rules.gd")
+var _stash_character: String=""
+var _stash_contact:Callable
 const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
-const MERCHANT_STOCK_LIMIT := 8
+const MERCHANT_STOCK_LIMIT := 21
+const MERCHANT_PER_SLOT := 3
 const MERCHANT_BUYBACK_LIMIT := 24
 const MERCHANT_QUOTE_MS := 600000
 var _merchant_character := ""
@@ -30,6 +34,25 @@ var _cube := {}
 var _run_id: String
 var _sequence := 0
 var _busy := false
+# The evaluator depends on class/level/rank, equipped instances and their
+# wrappers/history, cube assignment, contextual flags, Paragon and Atlas.
+# Wallet-only income, XP within one level and unequipped pickup cannot change it.
+const PREVIEW_CACHE_LIMIT := 16
+var _preview_cache: Array[Dictionary]=[]
+var _preview_hits:=0
+var _preview_misses:=0
+var _preview_last_usec:=0
+var _preview_peak_usec:=0
+
+func _invalidate_preview() -> void:
+	_preview_cache.clear()
+
+func preview_diagnostics() -> Dictionary:
+	return {"hits":_preview_hits,"misses":_preview_misses,"entries":_preview_cache.size(),"lastUsec":_preview_last_usec,"peakUsec":_preview_peak_usec}
+
+const FAVORITE_BLOCKED := ["salvage","extract","ascend","transmute","reforge","sell"]
+var _favorite_ids: Dictionary={}
+
 var difficulty: int = 0
 
 func enable(inventory, equipment_stats, run_id: String) -> bool:
@@ -103,7 +126,7 @@ func _validate_pickup(original: Dictionary) -> bool:
 func _cube_request() -> Dictionary:
 	var equipped := _equipped_ids()
 	return {"shop":_shop,"economy":_economy,"cube":_cube,"context":_context(),
-		"equipped":equipped,"capacity":_inventory.capacity+equipped.size()}
+		"equipped":equipped,"capacity":_inventory.capacity+equipped.size()+_inventory.stash_count()}
 
 func _context() -> Dictionary:
 	return {"encounterId":_run_id,"rewardId":"craft-context","source":"alijo","encounterLevel":_inventory.level,
@@ -115,6 +138,7 @@ func _equipped_ids() -> Array:
 func _sync_owned() -> bool:
 	var originals: Array = _inventory.bag()
 	originals.append_array(_inventory.equipment().values())
+	originals.append_array(_inventory.stash())
 	var existing := {}
 	for item in _shop.items:
 		existing[item.original.id] = item
@@ -161,8 +185,49 @@ func _on_inventory_changed() -> void:
 		return
 	changed.emit()
 
+## Exact instance IDs, not base IDs or mutable item labels.
+func favorite_ids() -> Array:
+	var ids:=_favorite_ids.keys()
+	ids.sort()
+	return ids
+
+func is_favorite(id: String) -> bool:
+	return _favorite_ids.has(id)
+
+func set_favorite(id: String, marked: bool) -> bool:
+	if not ready() or _busy or not _inventory.owns(id) or is_favorite(id)==marked: return false
+	if marked: _favorite_ids[id]=true
+	else: _favorite_ids.erase(id)
+	# A quote issued before protection changed cannot be reused.
+	_merchant_revision+=1
+	_merchant_pending_receipt=""
+	changed.emit()
+	return true
+
+# Used only on a new workshop during semantic profile reconstruction.
+# Reject the entire candidate rather than silently dropping invalid IDs.
+func restore_favorites(ids: Variant) -> bool:
+	if not ready() or _busy or not _favorite_ids.is_empty() or not ids is Array or ids.size()>247: return false
+	var checked: Dictionary={}
+	for id in ids:
+		if not id is String or id.is_empty() or checked.has(id) or not _inventory.owns(id): return false
+		checked[id]=true
+	_favorite_ids=checked
+	return true
+
+func _favorite_command_blocked(type: String, fields: Dictionary) -> bool:
+	return type in FAVORITE_BLOCKED and fields.get("itemId") is String and is_favorite(fields.itemId)
+
+func _keeps_favorites(shop: Dictionary) -> bool:
+	if _favorite_ids.is_empty(): return true
+	var owned: Dictionary={}
+	for wrapper in shop.items: owned[wrapper.original.id]=true
+	for id in _favorite_ids:
+		if not owned.has(id): return false
+	return true
+
 func quote(type: String, fields: Dictionary = {}) -> Dictionary:
-	if not ready():
+	if not ready() or _favorite_command_blocked(type,fields) or _stored_command_blocked(fields):
 		return {}
 	var cmd := fields.duplicate(true)
 	cmd.type = type
@@ -170,6 +235,15 @@ func quote(type: String, fields: Dictionary = {}) -> Dictionary:
 		return _resonance.quote(_cube_request(),cmd) if cube_ready() else {}
 	if type in ECON_COMMANDS:
 		return _econ.economy_quote(_economy, _shop, cmd, _context())
+	if type in ["insert","remove","combine"]:
+		# The gems core is pure: validate an isolated candidate, never commit
+		# its preview receipt or generated gem into the live workshop.
+		cmd.id="preview-gem/"+Crypto.new().generate_random_bytes(12).hex_encode()
+		var preview:Dictionary=_gems.transact(_shop,cmd)
+		if preview.is_empty() or not _validate_equipment(_inventory.equipment(),preview.state):return {}
+		var checked:Dictionary=_econ.verify_economy(_economy,preview.state)
+		if checked.is_empty() or (cube_ready() and _resonance.verify(_cube,preview.state,checked).is_empty()):return {}
+		return {"cost":preview.cost.duplicate(true)}
 	if type == "add":
 		for item in _shop.items:
 			if item.original.id == cmd.get("itemId"):
@@ -180,7 +254,7 @@ func quote(type: String, fields: Dictionary = {}) -> Dictionary:
 # UI cannot grant income/rift XP or pick its own seed. Stable explicit ID is
 # accepted for retry/automation; one namespace across both core receipt ledgers.
 func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dictionary:
-	if not ready() or _busy or (type not in GEM_COMMANDS and type not in ECON_COMMANDS and type not in CUBE_COMMANDS):
+	if not ready() or _busy or _favorite_command_blocked(type,fields) or _stored_command_blocked(fields) or (type not in GEM_COMMANDS and type not in ECON_COMMANDS and type not in CUBE_COMMANDS):
 		return {}
 	if receipt.is_empty():
 		_sequence += 1
@@ -210,12 +284,12 @@ func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dic
 	else:
 		var equipped := _equipped_ids()
 		result = _econ.economy_transact({"shop":_shop,"economy":_economy,"context":_context(),
-			"equipped":equipped,"capacity":_inventory.capacity+equipped.size()}, cmd)
+			"equipped":equipped,"capacity":_inventory.capacity+equipped.size()+_inventory.stash_count()}, cmd)
 		if result.is_empty(): return {}
 		next_shop = result.shop
 		next_economy = result.economy
 	next_shop = _gems.workshop(next_shop)
-	if next_shop.is_empty(): return {}
+	if next_shop.is_empty() or not _keeps_favorites(next_shop): return {}
 	next_economy = _econ.verify_economy(next_economy, next_shop)
 	if next_economy.is_empty() or not _validate_equipment(_inventory.equipment(),next_shop): return {}
 	if cube_ready():
@@ -229,6 +303,7 @@ func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dic
 	_shop = next_shop
 	_economy = next_economy
 	_cube = next_cube
+	_invalidate_preview()
 	_inventory.changed.emit()
 	changed.emit()
 	_busy = false
@@ -243,12 +318,32 @@ func inspect(item_id: String) -> Dictionary:
 			return result
 	return {}
 
-func preview(cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}) -> Dictionary:
-	return _preview_loadout(cls,state,_inventory.equipment(),conditions,paragon) if ready() else {}
+func preview(cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}, atlas_sources: Array = []) -> Dictionary:
+	if not ready() or not state.get("level") is int or not state.get("paragonRank") is int: return {}
+	var started:=Time.get_ticks_usec()
+	var equipment: Dictionary=_inventory.equipment()
+	var key: Dictionary={"cls":cls,"level":state.level,"rank":state.paragonRank,"equipment":equipment,"conditions":conditions,"paragon":paragon,"atlas":atlas_sources}
+	for i in range(_preview_cache.size()-1,-1,-1):
+		if _preview_cache[i].key==key:
+			var row: Dictionary=_preview_cache.pop_at(i)
+			_preview_cache.append(row)
+			_preview_hits+=1
+			var cached: Dictionary=row.value.duplicate(true)
+			_preview_last_usec=Time.get_ticks_usec()-started
+			_preview_peak_usec=maxi(_preview_peak_usec,_preview_last_usec)
+			return cached
+	_preview_misses+=1
+	var result:=_preview_loadout(cls,state,equipment,conditions,paragon,atlas_sources)
+	if not result.is_empty():
+		if _preview_cache.size()>=PREVIEW_CACHE_LIMIT: _preview_cache.pop_front()
+		_preview_cache.append({"key":key.duplicate(true),"value":result.duplicate(true)})
+	_preview_last_usec=Time.get_ticks_usec()-started
+	_preview_peak_usec=maxi(_preview_peak_usec,_preview_last_usec)
+	return result
 
 # Read-only equipment comparison. Resolve the same verified wrappers, stars, gems,
 # sets and cube as the live calculation. Never equip or transact for a preview.
-func preview_replacement(item_id: String, cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}) -> Dictionary:
+func preview_replacement(item_id: String, cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}, atlas_sources: Array = []) -> Dictionary:
 	if not ready() or cls != _inventory.character_class or state.get("level") != _inventory.level: return {}
 	var chosen := {}
 	for item in _inventory.bag():
@@ -259,15 +354,16 @@ func preview_replacement(item_id: String, cls: String, state: Dictionary, condit
 	var equipment: Dictionary = _inventory.equipment()
 	equipment[chosen.slot] = chosen
 	if not _validate_equipment(equipment,_shop): return {}
-	return _preview_loadout(cls,state,equipment,conditions,paragon)
+	return _preview_loadout(cls,state,equipment,conditions,paragon,atlas_sources)
 
-func _preview_loadout(cls: String, state: Dictionary, equipment: Dictionary, conditions: Dictionary, paragon: Dictionary) -> Dictionary:
+func _preview_loadout(cls: String, state: Dictionary, equipment: Dictionary, conditions: Dictionary, paragon: Dictionary, atlas_sources: Array = [], extra_wrapper:Dictionary={}) -> Dictionary:
 	if not ready(): return {}
 	var wanted := {}
 	for original in equipment.values(): wanted[original.id] = original
 	var wrapped := {}
 	var patches := {}
-	for item in _shop.items:
+	var candidates:Array=_shop.items if extra_wrapper.is_empty() else _shop.items+[extra_wrapper]
+	for item in candidates:
 		if not wanted.has(item.original.id): continue
 		if wanted[item.original.id] != item.original: return {}
 		wrapped[item.original.slot] = item
@@ -283,7 +379,7 @@ func _preview_loadout(cls: String, state: Dictionary, equipment: Dictionary, con
 		if resonance.is_empty(): return {}
 		resonance_sources = resonance.modifiers
 		gem_conditions = Resonance.gem_flags(conditions)
-	var result: Dictionary = _preview.evaluate(cls, state, wrapped, gem_conditions, patches, paragon,resonance_sources)
+	var result: Dictionary = _preview.evaluate(cls, state, wrapped, gem_conditions, patches, paragon,resonance_sources,atlas_sources)
 	if not result.is_empty() and cube_ready(): result.resonance = resonance
 	if not result.is_empty():
 		result.mode = "balance_workshop_preview"
@@ -306,7 +402,7 @@ func credit_encounter(context: Dictionary, claim_id: String) -> Dictionary:
 	var receipt := "income/" + claim_id
 	if receipt in _shop.receipts or receipt in _economy.receipts: return {}
 	var result: Dictionary = _econ.economy_transact({"shop":_shop,"economy":_economy,"context":context,
-		"equipped":_equipped_ids(),"capacity":_inventory.capacity+_equipped_ids().size()},
+		"equipped":_equipped_ids(),"capacity":_inventory.capacity+_equipped_ids().size()+_inventory.stash_count()},
 		{"id":receipt,"type":"income","claimId":claim_id})
 	if result.is_empty() or (cube_ready() and _resonance.verify(_cube,result.shop,result.economy).is_empty()): return {}
 	_shop = result.shop
@@ -340,6 +436,7 @@ func restore_state(input: Dictionary) -> bool:
 	_shop = next_shop
 	_economy = next_economy
 	_cube = next_cube
+	_invalidate_preview()
 	return true
 
 ## Merchant pilot — authority is this workshop, not the panel. Stock and
@@ -366,13 +463,16 @@ func _merchant_start(character: String) -> bool:
 	var token:=Crypto.new().generate_random_bytes(16).hex_encode()
 	var seed:=randi()
 	var stock: Dictionary={}
-	for i in range(96):
+	var counts:Dictionary={}
+	for i in range(512):
 		var ctx:=_context().merged({"rewardId":"merchant-stock/"+token+"/"+str(i),"source":"normal"},true)
 		var piece:=loot.generate(ctx,seed,i)
 		if piece.is_empty() or not loot.can_equip(piece,_inventory.character_class,_inventory.level) or _inventory.owns(piece.id) or stock.has(piece.id): continue
+		if int(counts.get(piece.slot,0))>=MERCHANT_PER_SLOT:continue
 		var wrapper: Dictionary=_gems.socketed_item(piece)
 		if not _merchant_pristine(wrapper): continue
 		stock[piece.id]=wrapper
+		counts[piece.slot]=int(counts.get(piece.slot,0))+1
 		if stock.size()>=MERCHANT_STOCK_LIMIT: break
 	_merchant_stock=stock
 	_merchant_character=character
@@ -394,13 +494,13 @@ func _merchant_model() -> Dictionary:
 		if not _inventory.owns(wrapper.original.id): offers.append(_merchant_offer(wrapper,"buyback",false))
 	var equipped:=_equipped_ids()
 	for wrapper in _shop.items:
-		if wrapper.original.id in equipped: continue
-		offers.append(_merchant_offer(wrapper,"sell",not _merchant_pristine(wrapper) or _merchant_buyback.size()>=MERCHANT_BUYBACK_LIMIT))
+		if wrapper.original.id in equipped or _inventory.is_stashed(wrapper.original.id): continue
+		offers.append(_merchant_offer(wrapper,"sell",is_favorite(wrapper.original.id) or not _merchant_pristine(wrapper) or _merchant_buyback.size()>=MERCHANT_BUYBACK_LIMIT))
 	var receipts: Array=[]
 	for receipt in _economy.receipts:
 		if str(receipt).begins_with("merchant/"): receipts.append(receipt)
 	return {"characterId":_merchant_character,"merchantId":"mercader","currency":"Oro","revision":_merchant_revision,
-		"balance":wallet_gold(),"freeSlots":maxi(0,_inventory.capacity-_inventory.bag().size()),
+		"balance":wallet_gold(),"freeSlots":maxi(0,_inventory.capacity-_inventory.bag_count()),
 		"fixture":false,"receipts":receipts,"offers":offers}
 
 func merchant_snapshot(character: String, now: int) -> Dictionary:
@@ -435,7 +535,7 @@ func merchant_execute(character: String, request: Dictionary, now: int) -> Dicti
 	var next_buyback:=_merchant_buyback.duplicate(true)
 	var wrapper: Dictionary={}
 	if action=="sell":
-		if id in _equipped_ids() or next_buyback.size()>=MERCHANT_BUYBACK_LIMIT: return {}
+		if is_favorite(id) or _inventory.is_stashed(id) or id in _equipped_ids() or next_buyback.size()>=MERCHANT_BUYBACK_LIMIT: return {}
 		for entry in next_shop.items:
 			if entry.original.id==id:
 				wrapper=entry
@@ -448,14 +548,14 @@ func merchant_execute(character: String, request: Dictionary, now: int) -> Dicti
 		var source: Dictionary=next_stock if action=="buy" else next_buyback
 		wrapper=source.get(id,{})
 		if not _merchant_pristine(wrapper) or _inventory.owns(id) or not _validate_pickup(wrapper.original): return {}
-		if _inventory.bag().size()>=_inventory.capacity or quote.price!=_merchant_price(wrapper,action) or next_shop.wallet.gold<quote.price: return {}
+		if _inventory.bag_count()>=_inventory.capacity or quote.price!=_merchant_price(wrapper,action) or next_shop.wallet.gold<quote.price: return {}
 		next_shop.wallet.gold-=quote.price
 		next_shop.items.append(wrapper)
 		source.erase(id)
 	else: return {}
 	next_economy.receipts.append(receipt)
 	next_shop=_gems.workshop(next_shop)
-	if next_shop.is_empty(): return {}
+	if next_shop.is_empty() or not _keeps_favorites(next_shop): return {}
 	next_economy=_econ.verify_economy(next_economy,next_shop)
 	if next_economy.is_empty() or not _validate_equipment(_inventory.equipment(),next_shop): return {}
 	var next_cube:=_cube
@@ -472,8 +572,109 @@ func merchant_execute(character: String, request: Dictionary, now: int) -> Dicti
 	_cube=next_cube
 	_merchant_stock=next_stock
 	_merchant_buyback=next_buyback
+	_invalidate_preview()
 	_merchant_revision+=1
 	_inventory.changed.emit()
 	changed.emit()
 	_busy=false
 	return {"receipt":receipt,"action":action,"itemId":id,"gold":quote.price}
+
+func _stored_command_blocked(fields:Dictionary)->bool:
+	var id:Variant=fields.get("itemId")
+	return id is String and _inventory.is_stashed(id)
+
+func bind_stash_access(character:String,contact:Callable)->bool:
+	if not ready() or not _stash_character.is_empty() or character.strip_edges().is_empty() or not contact.is_valid():return false
+	_stash_character=character
+	_stash_contact=contact
+	return true
+
+func _stash_model()->Dictionary:
+	if not ready() or _stash_character.is_empty():return {}
+	var rev:int=_inventory.revision()
+	var ids:Array=_inventory.stash().map(func(item):return item.id)
+	var authority:Dictionary={"characterId":_stash_character,"inventoryCapacity":_inventory.capacity,"inventoryRevision":rev,"bagIds":_inventory.bag().map(func(item):return item.id),"stashIds":ids,"equippedIds":_equipped_ids(),"inRefuge":_stash_contact.is_valid() and bool(_stash_contact.call())}
+	var state:Dictionary={"schema":"edran-stash-1","characterId":_stash_character,"revision":rev,"ids":ids}
+	return {"state":state,"authority":authority} if StashRules.validate(state,authority) else {}
+
+func stash_snapshot()->Dictionary:
+	var model:=_stash_model()
+	if model.is_empty() or not model.authority.inRefuge:return {}
+	return {"characterId":_stash_character,"revision":model.state.revision,"capacity":StashRules.STASH_CAPACITY,"bagCapacity":_inventory.capacity,"bag":_inventory.bag(),"stash":_inventory.stash()}
+
+func stash_quote(id:String,from:String,revision:int)->Dictionary:
+	var model:=_stash_model()
+	if model.is_empty() or _busy:return {}
+	return StashRules.quote_move(model.state,{"itemId":id,"from":from,"to":"stash" if from=="bag" else "bag","revision":revision},model.authority)
+
+func stash_execute(quote:Dictionary)->bool:
+	if not ready() or _busy:return false
+	var model:=_stash_model()
+	if model.is_empty():return false
+	var next:=StashRules.commit(model.state,quote,model.authority)
+	if next.is_empty():return false
+	# The wrapper, gem IDs, affix history and ledger stay in the one workshop.
+	# Only ownership location changes, no expensive re-generation or copying.
+	_busy=true
+	if not _inventory._move_stash(quote.itemId,quote.from,quote.inventoryRevision):
+		_busy=false
+		return false
+	_merchant_revision+=1
+	_merchant_pending_receipt=""
+	_inventory.changed.emit()
+	changed.emit()
+	_busy=false
+	return true
+
+# Comparison is read-only; offer revision and instance must still be current.
+func merchant_piece(offer_id:String,revision:int)->Dictionary:
+	if not ready() or revision!=_merchant_revision:return {}
+	for action in ["buy","buyback"]:
+		if not offer_id.begins_with(action+":"):continue
+		var id:=offer_id.trim_prefix(action+":")
+		var wrapper:Dictionary=(_merchant_stock if action=="buy" else _merchant_buyback).get(id,{})
+		if not wrapper.is_empty() and not _inventory.owns(id):return wrapper.original.duplicate(true)
+	return {}
+
+func preview_merchant(offer_id:String,revision:int,cls:String,state:Dictionary,paragon:Dictionary={},atlas_sources:Array=[])->Dictionary:
+	var piece:=merchant_piece(offer_id,revision)
+	if piece.is_empty() or cls!=_inventory.character_class or state.get("level")!=_inventory.level:return {}
+	var wrapper:Dictionary=(_merchant_stock if offer_id.begins_with("buy:") else _merchant_buyback).get(piece.id,{})
+	var equipment:Dictionary=_inventory.equipment()
+	equipment[piece.slot]=piece
+	return _preview_loadout(cls,state,equipment,{},paragon,atlas_sources,wrapper)
+
+func can_drop(id:String)->bool:
+	if not ready() or _busy or is_favorite(id) or _inventory.is_stashed(id) or id in _equipped_ids():return false
+	if not _inventory.bag().any(func(original):return original.id==id):return false
+	for wrapper in _shop.items:
+		if wrapper.original.id!=id:continue
+		return int(wrapper.get("added",0))==0 and not wrapper.sockets.any(func(g):return g!=null) and _econ.history_for(_economy,id).is_empty() and _validate_pickup(wrapper.original)
+	return false
+
+# Transfer only original, unmodified objects. No currency/reward and no
+# discarded wrapper history. The arena owns exactly one pickup after this.
+func drop_to_ground(id:String)->Dictionary:
+	if not can_drop(id):return {}
+	var next:Dictionary=_shop.duplicate(true)
+	var piece:Dictionary={}
+	for i in next.items.size():
+		if next.items[i].original.id==id:
+			piece=next.items[i].original.duplicate(true)
+			next.items.remove_at(i)
+			break
+	if piece.is_empty():return {}
+	next=_gems.workshop(next)
+	if next.is_empty() or not _keeps_favorites(next) or _econ.verify_economy(_economy,next).is_empty() or not _validate_equipment(_inventory.equipment(),next):return {}
+	if cube_ready() and _resonance.verify(_cube,next,_economy).is_empty():return {}
+	_busy=true
+	if not _inventory.apply_workshop_owned(next.items.map(func(row):return row.original),false):
+		_busy=false
+		return {}
+	_shop=next
+	_merchant_revision+=1
+	_merchant_pending_receipt=""
+	_inventory.changed.emit()
+	changed.emit()
+	_busy=false
+	return piece
