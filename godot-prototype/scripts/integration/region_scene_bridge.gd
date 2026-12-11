@@ -72,6 +72,9 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 				creatures[spawn.id] = companion
 			var profile: Dictionary = battle.encounter(spawn.level,layout.difficultyIndex,spawn.archetype)
 			if profile.is_empty(): return {}
+			if spawn.get("eventKind","")=="wandering_boss":
+				# Keep the canonical encounter profile; the event modifier is separate.
+				creatures[spawn.id]["wanderingBoss"]=true
 			profiles[spawn.id] = profile
 		data = {"layout":layout,"profiles":profiles,"creatures":creatures,"members":members}
 		if campaign != null and campaign.current().get("id","") == "camp-0-elites":
@@ -267,14 +270,14 @@ func complete_random_event(spawn_id:String)->String:
 
 # Treasure identity and pending piece survive regional travel within an expedition.
 func register_treasure(id:String,spec:Dictionary)->bool:
-	if id.is_empty() or spec.get("zone","")!=zone() or spec.get("kind","") not in ["guarded_chest","buried"]:return false
+	if id.is_empty() or spec.get("zone","")!=zone() or spec.get("kind","") not in ["guarded_chest","buried","wandering_merchant"]:return false
 	if _treasures.has(id):return _treasures[id]==spec
 	_treasures[id]=spec.duplicate(true)
 	return true
 
 func treasure_available(id:String)->bool:
 	if not _treasures.has(id) or _treasures[id].zone!=zone() or _treasure_claimed.has(id):return false
-	return _treasures[id].kind=="buried" or _random_event_finished.has(_treasures[id].eventId)
+	return _treasures[id].kind in ["buried","wandering_merchant"] or _random_event_finished.has(_treasures[id].eventId)
 
 func treasure_claimed(id:String)->bool:return _treasure_claimed.has(id)
 

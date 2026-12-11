@@ -157,9 +157,11 @@ func _run() -> void:
 	# Actual world treasure nodes and canonical inventory receipt.
 	var buried
 	var guarded
+	var merchant
 	for treasure in scene.regional_treasures.values():
 		if treasure.spec.kind=="buried":buried=treasure
-		elif guarded==null:guarded=treasure
+		elif treasure.spec.kind=="guarded_chest" and guarded==null:guarded=treasure
+		elif treasure.spec.kind=="wandering_merchant":merchant=treasure
 	verify(is_instance_valid(buried),"buried treasure at reserved ruin")
 	verify(is_instance_valid(guarded) and not guarded.available(),"guarded chest initially locked")
 	if is_instance_valid(buried):
@@ -181,6 +183,25 @@ func _run() -> void:
 		verify(guarded.available(),"all registered guards must be defeated")
 		var guarded_before:int=inv.bag_count()
 		verify(guarded.interact(inv,guarded.global_position) and inv.bag_count()==guarded_before+1 and not guarded.available(),"guarded chest transfers once")
+	verify(is_instance_valid(merchant),"wandering merchant uses reserved enclave")
+	if is_instance_valid(merchant):
+		var before_gift:int=inv.bag_count()
+		verify(merchant.interact(inv,merchant.global_position) and inv.bag_count()==before_gift+1,"merchant gift transferred")
+		verify(not merchant.interact(inv,merchant.global_position) and journey.treasure_claimed(merchant.chest_id),"merchant gift cannot replay")
+	var champions:Array=journey._prepared["f0"].members.filter(func(m):return m.get("eventKind","")=="wandering_boss")
+	verify(not champions.is_empty(),"wandering champion projected")
+	if not champions.is_empty():
+		var member:Dictionary=champions[0]
+		var content:Dictionary=journey._prepared["f0"].creatures[member.id]
+		var profile:Dictionary=journey._prepared["f0"].profiles[member.id]
+		var probe_enemy:=scene.Enemy.new()
+		probe_enemy.creature_content=content
+		probe_enemy.encounter_profile=profile
+		probe_enemy.set_meta("region_spawn_id",member.id)
+		root.add_child(probe_enemy)
+		probe_enemy.set_physics_process(false)
+		verify(content.wanderingBoss and not probe_enemy.boss and probe_enemy.health.maximum==roundi(profile.health)*3,"champion triple health without campaign boss")
+		probe_enemy.free()
 	verify(scene.inventory == inv and scene.workshop == workshop and scene.player == player,"character authorities unchanged")
 	verify(journey.travel.snapshot().discovered == ["town","f0","c0"],"discovered zones recorded without duplicates")
 	# All 35 map projections: instantiate at legal technical level and verify path field/gates.
