@@ -1,0 +1,31 @@
+{
+  "schema": "edran-world-detail-qa-1",
+  "source": "157279fda1ed09fcd19cf9a3e28b3f76633d7c6b",
+  "fixture": "res://tests/presentation_v2/world_placement/fixtures/f0.json",
+  "counts": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "ids": [
+    "forest-wolf",
+    "forest-archer",
+    "forest-treant",
+    "forest-bat",
+    "forest-slime",
+    "forest-wraith",
+    "forest-goblin",
+    "forest-spider"
+  ],
+  "lods": [
+    0,
+    1
+  ],
+  "warmFrames": 20,
+  "samples": 120,
+  "smokeSamples": 12,
+  "quality": "standard",
+  "light": "clear",
+  "dungeonKit": "dungeon-art/forest/root-cellar"
+}
