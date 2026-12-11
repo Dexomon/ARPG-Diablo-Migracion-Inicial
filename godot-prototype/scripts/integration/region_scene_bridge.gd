@@ -62,6 +62,9 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 		for spawn in members:
 			if spawn.id != spawn.baseId:
 				var companion := companion_content(layout,spawn,pools,cursors,creatures.get(spawn.baseId,{}))
+				if companion.is_empty() and spawn.has("eventId"):
+					spawn.archetype="normal"
+					companion=companion_content(layout,spawn,pools,cursors,creatures.get(spawn.baseId,{}))
 				if companion.is_empty(): return {}
 				creatures[spawn.id] = companion
 			var profile: Dictionary = battle.encounter(spawn.level,layout.difficultyIndex,spawn.archetype)

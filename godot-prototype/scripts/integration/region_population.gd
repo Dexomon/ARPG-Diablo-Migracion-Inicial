@@ -126,7 +126,10 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 			if is_event:
 				member["eventKind"]=event_kind
 				member["eventId"]="event/%s/%02d"%[layout.zoneId,event_index]
-				member["archetype"]="élite" if event_kind=="cursed_altar" and i==0 else "normal"
+				member["archetype"]="normal"
+				if event_kind=="cursed_altar" and i==0:
+					var permitted:Array=Catalog.get_region(layout.zoneId).enemyArchetypes
+					member["archetype"]="élite" if "élite" in permitted else base.archetype
 			member["x"] = point.x
 			member["y"] = point.y
 			member["offsetX"] = (float(i%columns)-float(columns-1)*.5)*step

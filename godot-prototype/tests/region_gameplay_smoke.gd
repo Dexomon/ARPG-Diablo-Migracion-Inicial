@@ -22,6 +22,8 @@ func _run() -> void:
 	var probe = Bridge.new()
 	verify(probe.configure("test-world",713,0),"isolated travel authority")
 	var prepared: Dictionary = probe.prepare("f0",1,scene.battle)
+	verify(not prepared.is_empty(),"Act I event population prepares successfully")
+	if prepared.is_empty():quit(1);return
 	var forged := prepared.duplicate(true)
 	forged.arrival.x += 1
 	verify(not probe.commit(forged,1,scene.battle) and probe.zone() == "town","mutated arrival rejected atomically")
@@ -149,7 +151,9 @@ func _run() -> void:
 			var pack_sizes:Dictionary={}
 			var events:Dictionary={}
 			for member in members:
-				if member.has("eventId"):events[member.eventId]=member.eventKind
+				if member.has("eventId"):
+					events[member.eventId]=member.eventKind
+					if member.archetype not in meta.enemyArchetypes:valid=false
 				if "/roam/" in member.id:
 					var key:String=str(member.id).get_base_dir()
 					pack_sizes[key]=int(pack_sizes.get(key,0))+1

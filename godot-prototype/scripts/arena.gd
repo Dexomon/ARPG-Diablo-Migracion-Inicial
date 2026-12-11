@@ -1262,7 +1262,7 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 		if not region_journey.defeated(member.id):
 			_spawn(row.pos,false,row.profile,member.id,row.creature)
 			if member.has("eventId") and region_journey.start_random_event(member.eventId):
-				hud.notice.text="Evento: Emboscada" if member.eventKind=="ambush" else "Evento: Altar maldito · derrotá al élite y sus escoltas"
+				hud.notice.text="Evento: Emboscada" if member.eventKind=="ambush" else "Evento: Altar maldito · derrotá al guardián y sus escoltas"
 			_region_population_last_batch+=1
 	var waiting: Array[Dictionary] = []
 	for row in _region_spawn_pending:
