@@ -40,6 +40,8 @@ static func capture(progression, inventory, workshop, difficulty: int, paragon, 
 	if not display_name.is_empty(): result.displayName = display_name
 	if not character_id.is_empty(): result.characterId=character_id
 	if not waypoints.is_empty():result.waypointZones=waypoints.duplicate()
+	var favorites: Array=workshop.favorite_ids()
+	if not favorites.is_empty(): result.favoriteIds=favorites
 	return result
 
 static func valid_display_name(value: Variant) -> bool:
@@ -65,7 +67,7 @@ static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expe
 	if input.schema != LEGACY_SCHEMA and (not input.get("passiveAtlas") is String or input.passiveAtlas.is_empty() or input.passiveAtlas.length() > Passive.MAX_RAW): return {}
 	if input.schema in [LEGACY_SCHEMA,ATLAS_SCHEMA] and input.has("skillLoadout"): return {}
 	if input.schema in [SKILLS_SCHEMA,SCHEMA] and not input.get("skillLoadout") is Dictionary: return {}
-	if input.schema != SCHEMA and input.has("campaign"): return {}
+	if input.schema != SCHEMA and (input.has("campaign") or input.has("favoriteIds")): return {}
 	if input.schema == SCHEMA and (not input.get("campaign") is Dictionary or input.campaign.is_empty()): return {}
 	var waypoints:Variant=input.get("waypointZones",[])
 	if not waypoints is Array or waypoints.size()>5:return {}
@@ -85,7 +87,7 @@ static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expe
 	inv.level = progress.snapshot().level
 	if not inv.restore_state(input.inventory): return {}
 	var workshop = Workshop.new()
-	if not workshop.enable(inv,equipment,run_id) or not workshop.restore_state(input.workshop): return {}
+	if not workshop.enable(inv,equipment,run_id) or not workshop.restore_state(input.workshop) or not workshop.restore_favorites(input.get("favoriteIds",[])): return {}
 	workshop.difficulty = int(difficulty)
 	if workshop.preview(inv.character_class,progress.snapshot(),{},paragon.snapshot()).is_empty(): return {}
 	var passive = Passive.new()
