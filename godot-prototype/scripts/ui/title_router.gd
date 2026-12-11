@@ -15,6 +15,7 @@ const DIFFICULTIES=["Normal","Difícil","Experto","Maestro"]
 const CLASS_SETTING="edran/session_class"
 const PLAY_SCENE="res://scenes/refuge_start.tscn"
 const ADMIN_SCENE="res://scenes/admin_training.tscn"
+const WORLD_V2_SCENE="res://tools/world_v2/combat_preview.tscn"
 var profile_root:String
 var settings_path:String=Settings.PATH
 var revision:int=0
@@ -103,7 +104,7 @@ func _model(message:String="")->Dictionary:
 		if row.id==selected and row.status=="saved":
 			last={"id":row.id,"name":row.name,"classId":row.classId,"level":row.level,"difficultyLabel":row.difficultyLabel}
 	var status:String="ready" if not last.is_empty() else ("blocked" if _rows().any(func(r):return r.status=="blocked") else "empty")
-	var m={"revision":revision,"canContinue":not last.is_empty(),"lastCharacter":last,"options":{"master":settings.volume,"fullscreen":settings.fullscreen},"capabilities":{"master":true,"fullscreen":true,"admin":true},"status":status}
+	var m={"revision":revision,"canContinue":not last.is_empty(),"lastCharacter":last,"options":{"master":settings.volume,"fullscreen":settings.fullscreen},"capabilities":{"master":true,"fullscreen":true,"admin":true,"worldV2":_world_v2_available()},"status":status}
 	if page!="cover":
 		m.page=page
 		m.status="error" if not message.is_empty() else "ready"
@@ -146,6 +147,20 @@ func _launch(id:String,admin:bool=false)->bool:
 		return false
 	return true
 
+func _world_v2_available()->bool:
+	return _core and ResourceLoader.exists(WORLD_V2_SCENE) and ResourceLoader.exists("res://balance/encounter.gd") and ResourceLoader.exists("res://balance/character.gd")
+
+func _launch_world_v2()->bool:
+	if _launching or not _world_v2_available():return false
+	# Do not write the character/session settings used by normal campaign launch.
+	_launching=true
+	if get_tree().change_scene_to_file(WORLD_V2_SCENE)!=OK:
+		_launching=false
+		_show(page,"No se pudo iniciar el piloto World V2.")
+		_sound("deny")
+		return false
+	return true
+
 func _request(req:Dictionary)->void:
 	if _busy or _launching or not req.get("revision") is int or req.revision!=revision or not req.get("kind") is String: return
 	_busy=true
@@ -168,6 +183,7 @@ func _handle(req:Dictionary)->void:
 	if page in ["options","help","credits"]:
 		if kind=="back": _sound("close"); _show("cover")
 		elif page=="options" and kind=="admin": _launch(selected if summaries.has(selected) else Classes.DEFAULT,true)
+		elif page=="options" and kind=="world_v2": _launch_world_v2()
 		elif page=="options" and kind=="apply_options":
 			var v:Variant=req.get("values")
 			if v is Dictionary and v.size()==2 and v.get("master") is int and v.master>=0 and v.master<=100 and v.get("fullscreen") is bool:
