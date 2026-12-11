@@ -1,0 +1,369 @@
+{
+  "schema": "edran-rig-pilot-1",
+  "source": "original collection, source bind coordinates",
+  "classes": {
+    "guerrero": {
+      "sourceBlob": "6bc1a9fa54de61e8606faa4c7ecfcc1bf9af3144",
+      "lods": [
+        {
+          "checks": 20238,
+          "poseChecks": 3045,
+          "vertices": 4252,
+          "triangles": 2268,
+          "blended": 984,
+          "jointCount": 16,
+          "slots": {
+            "body": {
+              "triangles": 1388,
+              "primitives": 7
+            },
+            "casco": {
+              "triangles": 180,
+              "primitives": 3
+            },
+            "pecho": {
+              "triangles": 220,
+              "primitives": 3
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.2375,
+              -0.003218750000000048,
+              -0.6857287124402338
+            ],
+            "max": [
+              0.303125,
+              1.8861875,
+              0.6857287124402338
+            ]
+          },
+          "sockets": [
+            "weapon-mandoble"
+          ],
+          "removed": 0,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 17,
+          "file": "guerrero_lod0.gltf",
+          "bytes": 258277
+        },
+        {
+          "checks": 14263,
+          "poseChecks": 2140,
+          "vertices": 2992,
+          "triangles": 1604,
+          "blended": 536,
+          "jointCount": 16,
+          "slots": {
+            "body": {
+              "triangles": 944,
+              "primitives": 6
+            },
+            "casco": {
+              "triangles": 120,
+              "primitives": 2
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.2375,
+              -0.003218750000000048,
+              -0.6857287124402338
+            ],
+            "max": [
+              0.275,
+              1.8218124999999998,
+              0.6857287124402338
+            ]
+          },
+          "sockets": [
+            "weapon-mandoble"
+          ],
+          "removed": 13,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 13,
+          "file": "guerrero_lod1.gltf",
+          "bytes": 195612
+        }
+      ]
+    },
+    "cazador": {
+      "sourceBlob": "b66145c68ebe4fc5e82d5a66b20a3b9a1f13b402",
+      "lods": [
+        {
+          "checks": 20764,
+          "poseChecks": 3125,
+          "vertices": 4364,
+          "triangles": 2332,
+          "blended": 948,
+          "jointCount": 16,
+          "slots": {
+            "body": {
+              "triangles": 1568,
+              "primitives": 7
+            },
+            "casco": {
+              "triangles": 224,
+              "primitives": 3
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.3087784690797408,
+              -0.0031250000000000167,
+              -0.4333386632015408
+            ],
+            "max": [
+              0.4214228682389261,
+              1.871875,
+              0.4309786273398036
+            ]
+          },
+          "sockets": [
+            "weapon-arco"
+          ],
+          "removed": 0,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 15,
+          "file": "cazador_lod0.gltf",
+          "bytes": 259106
+        },
+        {
+          "checks": 14645,
+          "poseChecks": 2200,
+          "vertices": 3072,
+          "triangles": 1648,
+          "blended": 528,
+          "jointCount": 16,
+          "slots": {
+            "body": {
+              "triangles": 1004,
+              "primitives": 6
+            },
+            "casco": {
+              "triangles": 104,
+              "primitives": 2
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.2935520930571013,
+              -0.0031250000000000167,
+              -0.4333386632015408
+            ],
+            "max": [
+              0.4214228682389261,
+              1.871875,
+              0.4309786273398036
+            ]
+          },
+          "sockets": [
+            "weapon-arco"
+          ],
+          "removed": 12,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 13,
+          "file": "cazador_lod1.gltf",
+          "bytes": 196704
+        }
+      ]
+    },
+    "arcanista": {
+      "sourceBlob": "31fedc786cd733f0991c6173ee78a06b8e4eab1f",
+      "lods": [
+        {
+          "checks": 20668,
+          "poseChecks": 3110,
+          "vertices": 4344,
+          "triangles": 2312,
+          "blended": 984,
+          "jointCount": 16,
+          "slots": {
+            "body": {
+              "triangles": 1688,
+              "primitives": 7
+            },
+            "casco": {
+              "triangles": 84,
+              "primitives": 2
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.3087784690797408,
+              -0.003187500000000003,
+              -0.4309786273398036
+            ],
+            "max": [
+              0.303125,
+              1.9284375,
+              0.4309786273398036
+            ]
+          },
+          "sockets": [
+            "weapon-baculo"
+          ],
+          "removed": 0,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 14,
+          "file": "arcanista_lod0.gltf",
+          "bytes": 257539
+        },
+        {
+          "checks": 14550,
+          "poseChecks": 2185,
+          "vertices": 3052,
+          "triangles": 1628,
+          "blended": 536,
+          "jointCount": 16,
+          "slots": {
+            "body": {
+              "triangles": 1004,
+              "primitives": 6
+            },
+            "casco": {
+              "triangles": 84,
+              "primitives": 2
+            },
+            "pecho": {
+              "triangles": 60,
+              "primitives": 1
+            },
+            "guantes": {
+              "triangles": 240,
+              "primitives": 2
+            },
+            "botas": {
+              "triangles": 240,
+              "primitives": 2
+            }
+          },
+          "bounds": {
+            "min": [
+              -0.2935520930571013,
+              -0.003187500000000003,
+              -0.4309786273398036
+            ],
+            "max": [
+              0.275,
+              1.9284375,
+              0.4309786273398036
+            ]
+          },
+          "sockets": [
+            "weapon-baculo"
+          ],
+          "removed": 12,
+          "clips": [
+            "idle",
+            "walk",
+            "attack",
+            "dodge",
+            "defeat",
+            "run"
+          ],
+          "primitives": 13,
+          "file": "arcanista_lod1.gltf",
+          "bytes": 196004
+        }
+      ]
+    }
+  },
+  "future": [
+    "paladín",
+    "asesino",
+    "nigromante",
+    "monje"
+  ]
+}
