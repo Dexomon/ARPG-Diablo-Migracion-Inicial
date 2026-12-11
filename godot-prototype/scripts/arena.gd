@@ -1273,7 +1273,7 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 		if not region_journey.defeated(member.id):
 			_spawn(row.pos,false,row.profile,member.id,row.creature)
 			if member.has("eventId") and region_journey.start_random_event(member.eventId):
-				hud.notice.text={"ambush":"Evento: Emboscada","cursed_altar":"Evento: Altar maldito · derrotá al guardián y sus escoltas","guarded_chest":"Evento: Cofre custodiado · derrotá a los guardianes"}.get(member.eventKind,"Evento regional")
+				hud.notice.text={"ambush":"Evento: Emboscada","cursed_altar":"Evento: Altar maldito · derrotá al guardián y sus escoltas","guarded_chest":"Evento: Cofre custodiado · derrotá a los guardianes","wandering_boss":"Evento: Jefe errante · campeón regional"}.get(member.eventKind,"Evento regional")
 			_region_population_last_batch+=1
 	var waiting: Array[Dictionary] = []
 	for row in _region_spawn_pending:
@@ -1419,7 +1419,7 @@ func _record_enemy_defeat(enemy) -> void:
 	if calibrated:
 		# Snapshot from spawn, not a recalculation using a level after the kill.
 		encounter_level = int(enemy.encounter_profile.level)
-		source = DungeonBridge.loot_source(enemy.encounter_profile.archetype)
+		source = "minijefe" if enemy.creature_content.get("wanderingBoss",false) else DungeonBridge.loot_source(enemy.encounter_profile.archetype)
 		event_id = _run_id + "/" + reward_id
 		xp = battle.xp(enemy.encounter_profile, inventory.level)*streak_multiplier
 		var gain: Dictionary = workshop.credit_encounter(_context(reward_id,source,encounter_level),event_id)
@@ -1490,14 +1490,14 @@ func _build_regional_treasures(members:Array)->void:
 
 func _regional_treasure_payload(id:String,level:int,kind:String)->Dictionary:
 	if region_journey==null or inventory.mode()!="loot2" or _transitioning or get_tree().paused:return {}
-	var source:="normal" if kind=="buried" else "alijo"
+	var source:="normal" if kind=="buried" else ("jefe" if kind=="wandering_merchant" else "alijo")
 	return region_journey.treasure_payload(id,func():return reward_issuer.issue(id,source,level,inventory.character_class,inventory.level,difficulty))
 
 func _regional_treasure_claimed(id:String,level:int,kind:String)->void:
 	if kind=="buried":
 		var gain:Dictionary=workshop.credit_encounter(_context(id,"normal",level),_run_id+"/"+id)
 		if gain.is_empty():push_error("Buried treasure income rejected: "+id)
-	hud.notice.text="Tesoro recuperado" if kind=="buried" else "Cofre custodiado abierto"
+	hud.notice.text={"buried":"Tesoro recuperado","guarded_chest":"Cofre custodiado abierto","wandering_merchant":"Mercader errante · regalo recibido"}.get(kind,"Tesoro recibido")
 
 func _chest_payload() -> Dictionary:
 	if inventory.mode() != "loot2":
@@ -1704,7 +1704,9 @@ func _interaction_prompt() -> Dictionary:
 		return _prompt("Recoger · "+item_name)
 	if nearest is Chest:
 		if inventory.bag_count() >= inventory.capacity: return _prompt("Inventario lleno · Cofre",false)
-		return _prompt("Desenterrar tesoro" if nearest is RegionalTreasure and nearest.spec.kind=="buried" else "Abrir cofre")
+		if nearest is RegionalTreasure:
+			return _prompt({"buried":"Desenterrar tesoro","wandering_merchant":"Recibir regalo · Mercader errante"}.get(nearest.spec.kind,"Abrir cofre"))
+		return _prompt("Abrir cofre")
 	if nearest is TrainingNPC: return _prompt("Hablar · Instructor")
 	if region_journey != null:
 		var destination: String = region_view.nearby(player)

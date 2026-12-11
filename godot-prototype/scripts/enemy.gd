@@ -81,6 +81,7 @@ func _ready() -> void:
 	add_to_group("enemies")
 	add_child(health)
 	health.setup(roundi(encounter_profile.health) if not encounter_profile.is_empty() else (220 if boss else 56))
+	if creature_content.get("wanderingBoss",false):health.setup(health.maximum*3)
 	health.defeated.connect(_defeat)
 	if boss:
 		damage_amount = 25
@@ -126,7 +127,8 @@ func _ready() -> void:
 				source_front_x=bool(presentation.sourceFrontX)
 				model_scale=float(presentation.scale)
 	var spawn_id:String=str(get_meta("region_spawn_id",""))
-	if spawn_id.begins_with("summon/"):display_name+=" · Esbirro"
+	if creature_content.get("wanderingBoss",false):display_name+=" · Jefe errante"
+	elif spawn_id.begins_with("summon/"):display_name+=" · Esbirro"
 	elif has_meta("region_spawn_id") and not boss and preload("res://scripts/integration/region_summon_ledger.gd").eligible(spawn_id,str(creature_content.get("creatureId",""))):display_name+=" · Invocador"
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	reach = attack_spec.range

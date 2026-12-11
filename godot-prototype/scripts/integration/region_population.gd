@@ -84,7 +84,7 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 	var minimum_spacing := PACK_SPACING
 	var event_index:=0
 	var event_limit:=10 if field else 4
-	var event_offset:=posmod(int(layout.seed),3)
+	var event_offset:=posmod(int(layout.seed),4)
 	# Greedy farthest-first placement fills empty sectors instead of stacking
 	# more actors at the original encounter clusters. Bounded by target.
 	while (result.size()<target or event_index<event_limit) and not candidates.is_empty():
@@ -110,8 +110,8 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 		var is_event:=result.size()>=target
 		var event_kind:=""
 		if is_event:
-			event_kind=["ambush","cursed_altar","guarded_chest"][(event_index+event_offset)%3]
-			desired=5 if event_kind=="guarded_chest" else (rng.randi_range(8,14) if event_kind=="ambush" else rng.randi_range(5,8))
+			event_kind=["ambush","cursed_altar","guarded_chest","wandering_boss"][(event_index+event_offset)%4]
+			desired=1 if event_kind=="wandering_boss" else (5 if event_kind=="guarded_chest" else (rng.randi_range(8,14) if event_kind=="ambush" else rng.randi_range(5,8)))
 		var count:=desired if is_event else mini(desired,target-result.size())
 		# Variable groups, with independent positions within the walkable tile.
 		var columns:=6 if count>20 else (5 if count>12 else (4 if count>9 else 3))
@@ -128,13 +128,14 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 				member["eventKind"]=event_kind
 				member["eventId"]="event/%s/%02d"%[layout.zoneId,event_index]
 				member["archetype"]="normal"
-				if event_kind=="cursed_altar" and i==0:
+				if event_kind in ["cursed_altar","wandering_boss"] and i==0:
 					var permitted:Array=Catalog.get_region(layout.zoneId).enemyArchetypes
 					member["archetype"]="élite" if "élite" in permitted else base.archetype
 			member["x"] = point.x
 			member["y"] = point.y
 			member["offsetX"] = (float(i%columns)-float(columns-1)*.5)*step
 			member["offsetZ"] = (float(floori(float(i)/float(columns)))-float(rows-1)*.5)*step
+			if count==1:member["offsetX"]=0.0
 			result.append(member)
 		pack_index+=1
 		if is_event:event_index+=1
