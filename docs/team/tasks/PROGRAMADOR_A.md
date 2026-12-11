@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: GODOT-068A candidato
+067A corregida gate 48708626756 SUCCESS y play 3cadf7d4c444db82c5cb82afb557143738403bf9. Fuente A #209 963c48bef129a3a6da5aa88acc7d2775a289a545, base #206 corregida 2c8da9e82d684b7590b898ecb9fa0edd3576ed8b. Feedback local perezoso hasta 5 textos y 3 anillos, sin tweens por evento, proceso sólo activo. Gate 17 suites incl. lazy_combat_feedback_smoke. B/D mantienen cola permanente y entregan continuamente; C reservado. Siguiente A revisión dependencias y regiones/arte, sin activar candidatos parciales. Ver A-20261211-005. Mismo proyecto y saves.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 067A corrección de compilación
 066A sigue publicada 3cc3ecc691d9e26a3a3ab147f596998fa6a0da3e. Run 48707862352 de 067A falló por inferencia de tipo de origin en arena.gd; corregido Vector3 explícito en #206 HEAD 2c8da9e82d684b7590b898ecb9fa0edd3576ed8b. Repetir gate completo 16 suites sin bajar criterios. B #207/208 Actos IV/V candidatos; D continúa cola. C reservado. Próximo A 068A reutilización perezosa de números flotantes y efectos, sin asignación masiva por enemigo. Ver A-20261211-004.
 
