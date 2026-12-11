@@ -1,0 +1,2 @@
+# GODOT-036D — NPC portraits
+Base de513d067d3866cb2b8c9acb385bfc00acc9358c. 21 stylized original NPC vector portraits × 2 backgrounds/contrast variants, 42 SVG, source catalog identities and 16 service aliases. 103 executed V8 generation checks (catalog/size/unique/variant/alias); SVG import/render/contrast not validated. Art style, faces and clothing are candidate decisions, not canon. Smoke written: godot --headless --path godot-prototype --script tests/presentation_v2/npc_portraits/smoke.gd. Godot not executed in this environment. No C, no merge/play.
