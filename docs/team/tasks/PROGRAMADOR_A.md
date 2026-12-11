@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 069A retry, 070A racha candidata
+068A play fc4f443dcb5de603bd787210489255acca56917d. Run 48710567346 de #210: región 51/51, servicios 21/22, fallo viewport 1112x632 (escala lógica del proyecto 1280x720). Se corrigió fixture para desactivar escalado y exigir dimensiones reales, imprime tamaño/min; HEAD #210 d37dd71fc833f805e9dfa06947096b3e9f8ed875. Gate 17 suites completo. #212 070A racha legacy HEAD 8f65e09abfda1ba7d5b9963b55975c4371bef948, pendiente sincronizar base 069A corregida y gate 18 suites. No afirmar publicado. C recomendado auditoría profunda de paridad HTML→Godot, sin activación hasta autorización. B/D cola permanente, sin tocar. Ver A-20261211-007.
+
+---
+
 # VIGENTE — 11/12/2026 | A: GODOT-069A candidato
 068A validada run 48708808778, play fc4f443dcb5de603bd787210489255acca56917d. #210 HEAD ab63a0a5c1948f57ab1d8fc54c9af1c5a5dbca8a, base 963c48bef129a3a6da5aa88acc7d2775a289a545. Feedback usuario: screenshot mercader 1112x632 roto por mínimos y scroll exterior, grupos fijos 9 y mezclas sin sentido, HTML más divertido. 069A corrige layout, filas con precio, confirmación fija, objetivos 820/260, packs variables y facción coherente, mantiene B/D y autoridad. Gate 17 suites con pruebas ampliadas. Próximo A racha de bajas legacy v19/v20, 5s renovada por golpe, revisar XP. Propuesta C auditoría especializada HTML→Godot, pendiente autorización explícita; no activar C automáticamente. B/D siguen cola. Ver A-20261211-006.
 
