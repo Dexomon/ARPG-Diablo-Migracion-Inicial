@@ -1,0 +1,63 @@
+{
+  "schema": "edran-stash-socket-readability-1",
+  "reference": "e5303d6fd2c83bba213353caeced3e6e5c975f08",
+  "sourceBlobs": {
+    "scripts/ui/stash_panel.gd": "22f191502e9e429c8bc7555fddbd11d7631aa672",
+    "scripts/workshop_redesign/insert_preview.gd": "4233a3f013cfa332958bdec31463a304f44367fb",
+    "scripts/workshop_redesign/workshop_view.gd": "08b71bcee4ae3f51f88a74501b773565010a2027",
+    "scripts/items/inventory_panel.gd": "a15e68983508b19e078951b9de343251f6020c12",
+    "scripts/workshop/workshop_authority.gd": "f8198e62743c5837fd036f7f91f7d21782f3f67e"
+  },
+  "slots": [
+    "arma",
+    "casco",
+    "pecho",
+    "guantes",
+    "botas",
+    "anillo",
+    "amuleto"
+  ],
+  "locations": [
+    "bag",
+    "stash",
+    "equipped"
+  ],
+  "variants": [
+    null,
+    [],
+    [
+      null
+    ],
+    [
+      {
+        "type": "rubí",
+        "rank": 1
+      }
+    ],
+    [
+      null,
+      {
+        "type": "topacio",
+        "rank": 3
+      },
+      null
+    ],
+    [
+      {
+        "type": "esmeralda",
+        "rank": 7
+      },
+      {
+        "type": "amatista",
+        "rank": 3
+      },
+      {
+        "type": "diamante",
+        "rank": 2
+      }
+    ]
+  ],
+  "cases": 252,
+  "checks": 780,
+  "engineExecuted": false
+}
