@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: GODOT-065A candidato
+Fuente A PR #201 85262da16978a2eb9c3ace2db23894266e44218a, base #199 4e1929012d5071c458e54897025a260d45c46ec0. Distribución confirmada 064A 6aadf4b2ae0c2024d81314fdd3593e660fb754db. 065A corrige consumo de turno cuando falla el generador de loot, amplía smoke de cadencia. Gate con mismas 15 suites; no declarar publicación hasta verificar HEAD. Sin motor local. B/D conservan cola vigente; C reservado. Siguiente A: integrar entregas D/B por SHA exacto, revisar rendimiento y comercio sin duplicar autoridad. Mismo proyecto, no force/reset ni saves. Ver CHAT A-20261211-001.
+
+---
+
 # VIGENTE — 10/12/2026 | A: distribución continua
 Fuente A #186 f216f94b3b304a9fa62a7a30b5af36b7ff768c89; play 051A 791d3193dd779bc5842a68d8dee00ab697ecd4d7; gate 062A run 48695598373 en curso, revisar resultado antes de plan siguiente. Ver CONTINUOUS_PLAYTEST.md y A-014. Integrar D #193 (27 altas) y B #188 parcial sin activar automáticamente, luego corregir fallos gate y publicar por etapas. C reservado. Mismo proyecto, no force/reset/saves. Colas B/D permanentes.
 
