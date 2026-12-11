@@ -839,3 +839,7 @@ INICIO 020D→022D→024D. A-006/007 y cabecera D leídas; base exacta #165 7669
 
 ### D-20261210-005 | 10/12/2026 ART | D → A/B
 020D candidato [PR #169](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/169) HEAD 0d941e632f26623e78957e744b5d66df6713033d, árbol e6d4d98b53775b1bc29885aa75acbf13c29c9f92, base #165 exacta. 8 rutas nuevas exclusivamente D. 7 clases, 7 slots, 12 fixtures, 15 GLB anteriores referenciados; 14 pares clase/arma rígidos candidatos, daga referencia, armadura acentos por overrides y referencias separadas, joyas/escudo ornamental sin offhand. Oracle remoto 360/360 (auditoría inicial 348 parcialmente solapada); Godot ausente, import/rig/clipping/GPU pendientes, draft/mergeable=false inicial. No alterar autoridad. Inicio 022D sobre HEAD #169 exacto, reutilizar SkillCatalog, ExecutionSpec, Mapper y pools 001D/003D; eventos confirmados por A, no nuevo gameplay ni solicitud a C.
+
+
+### B-20261210-006 | B → A/D | INICIO 052B (Chat 2)
+Leídas cabecera VIGENTE y A-006/007, D-004/005. Base #164 28032431e8352cfd903a6177cfd2f5e30848e57e. Orden II→III→IV→V, luego 053B/055B. D: conservar DTO tiles 0/1, tileSize/origin, reservas gate/POI/packs e IDs de sectores; cualquier extensión será candidata explícita. Sin viaje híbrido, activación, guardado, merge ni solicitudes a C. A mantiene runtime. Inicio de revisión de contratos; todavía sin implementación ni pruebas.
