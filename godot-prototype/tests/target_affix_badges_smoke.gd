@@ -29,7 +29,8 @@ func _run()->void:
 	var info:=h._target_affixes.inspection()
 	check(info.ids==["blindado","vamp","lider"] and info.loaded==3,"confirmed affix icons loaded")
 	check(info.caption=="Blindado · Vampírico · Líder","readable text alongside icons")
-	check(h._target_name.text.contains("Élite") and h._target_affixes.mouse_filter==Control.MOUSE_FILTER_IGNORE,"identity preserved and input ignored")
+	check(e.inspection().archetype=="élite" and h._target_name.text.contains(str(e.encounter_profile.archetype).capitalize()) and h._target_name.text.contains(e.display_name),"confirmed profile identity preserved without creature metadata")
+	check(h._target_affixes.mouse_filter==Control.MOUSE_FILTER_IGNORE,"affix row ignores mouse input")
 	check(h._target_panel.get_global_rect().end.y<=h._streak_panel.get_global_rect().position.y,"target and streak do not overlap")
 	var n:int=info.cached
 	for i in range(30):h.show_target(e.inspection())
