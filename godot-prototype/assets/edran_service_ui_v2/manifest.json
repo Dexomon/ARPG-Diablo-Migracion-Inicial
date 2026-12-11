@@ -1,0 +1,80 @@
+{
+  "schema": "edran-service-skin-2",
+  "frames": [
+    "normal",
+    "hover",
+    "pressed",
+    "disabled",
+    "focus",
+    "panel",
+    "slot"
+  ],
+  "icons": [
+    "buy",
+    "sell",
+    "buyback",
+    "craft",
+    "salvage",
+    "upgrade",
+    "insert",
+    "combine",
+    "remove",
+    "socket",
+    "stash",
+    "cube",
+    "gold",
+    "dust",
+    "weapon",
+    "armor",
+    "jewelry",
+    "universal",
+    "favorite",
+    "protected"
+  ],
+  "operations": {
+    "merchant": [
+      "buy",
+      "sell",
+      "buyback"
+    ],
+    "smith": [
+      "craft",
+      "salvage",
+      "upgrade"
+    ],
+    "jeweler": [
+      "insert",
+      "combine",
+      "remove",
+      "socket"
+    ],
+    "stash": [
+      "stash"
+    ],
+    "cube": [
+      "cube"
+    ]
+  },
+  "resources": [
+    "gold",
+    "dust",
+    "weapon",
+    "armor",
+    "jewelry",
+    "universal"
+  ],
+  "protection": [
+    "favorite",
+    "protected"
+  ],
+  "rarityPaths": [
+    "res://assets/edran_loot_services_v2/rarity_0.svg",
+    "res://assets/edran_loot_services_v2/rarity_1.svg",
+    "res://assets/edran_loot_services_v2/rarity_2.svg",
+    "res://assets/edran_loot_services_v2/rarity_3.svg",
+    "res://assets/edran_loot_services_v2/rarity_4.svg",
+    "res://assets/edran_loot_services_v2/rarity_5.svg"
+  ],
+  "source": "Original Edran 029D; rarity 027D reused",
+  "sliceMargin": 22
+}
