@@ -1,0 +1,2 @@
+# 095B waypoint route acceptance
+Canonical region or hub from frozen context, 082B reservations and 094B approved service mounts. Candidate waypoint floor, at least one cardinal contact, route from entrance and reciprocal local routes to every gate; external footprints and member cells block paths. Legacy destination support field/town only; V2 discovery/capability separate caller-confirmed observations, not new authority or unlock. No travel, no save, no reveal in UI. Negative outcome explicit, no relocation of stone. A owns actual contact, eligibility and physics.
