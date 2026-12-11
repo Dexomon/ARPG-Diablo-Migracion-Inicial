@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Bridge = preload("res://scripts/integration/loot_bridge.gd")
+const AtlasEffects=preload("res://scripts/integration/atlas_effects.gd")
 const BalanceBridge = preload("res://scripts/progression/balance_bridge.gd")
 const Stats = preload("res://scripts/progression/stats.gd")
 const POWER_PATH := "res://balance/power.gd"
@@ -29,7 +30,7 @@ func ready() -> bool:
 
 # Only validated originals; trusted workshop patches replace, never add to, original affixes.
 # Keep exactly one source for each base value and each affix.
-func evaluate(cls: String, state: Dictionary, equipment: Dictionary, gem_sources: Array = [], patches: Dictionary = {}, paragon: Dictionary = {}, resonance_sources: Array = []) -> Dictionary:
+func evaluate(cls: String, state: Dictionary, equipment: Dictionary, gem_sources: Array = [], patches: Dictionary = {}, paragon: Dictionary = {}, resonance_sources: Array = [], atlas_sources: Array = []) -> Dictionary:
 	if not ready() or not state.get("level") is int:
 		return {}
 	var level: int = state.level
@@ -89,10 +90,19 @@ func evaluate(cls: String, state: Dictionary, equipment: Dictionary, gem_sources
 		if source.category == "poder" and not ids.has(source.id.trim_prefix("poder/")):
 			return {}
 		mods.append(source.duplicate(true))
+	# Validate canonical amount and one modifier per node.
+	var atlas_seen: Dictionary={}
+	for source in atlas_sources:
+		if not AtlasEffects.valid_source(source) or atlas_seen.has(source.source): return {}
+		atlas_seen[source.source]=true
+		var modifier: Dictionary=source.duplicate(true)
+		modifier.erase("choice")
+		mods.append(modifier)
 	var result: Dictionary = _stats.evaluate(cls, state, mods, paragon, aps)
 	if result.is_empty():
 		return {}
 	result["mode"] = "balance_equipped"
 	result["equipmentCount"] = equipment.size()
+	result["atlasContributions"] = atlas_sources.duplicate(true)
 	result["contributions"] = mods.duplicate(true)
 	return result

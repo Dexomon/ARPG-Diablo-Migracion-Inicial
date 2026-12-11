@@ -2,9 +2,11 @@ extends CanvasLayer
 ## Mount C's existing view on A's modal router and validated workshop authority.
 const Style=preload("res://scripts/ui/secondary_menu_style.gd")
 const MerchantView=preload("res://scripts/merchant_view_v2/merchant_view.gd")
+const Service=preload("res://scripts/ui/service_layout.gd")
 var authority
 var character_id: String
 var allowed: Callable
+var compare_provider:Callable
 var panel: PanelContainer
 var _view: MerchantView
 var _status: Label
@@ -12,9 +14,11 @@ var _status: Label
 func _ready() -> void:
 	layer=6
 	panel=Style.panel(self)
+	panel.theme=Service.theme()
 	var body:=Style.stack(panel,"Mercader del Refugio","Esc · cerrar","Compra, venta y recompra · Oro")
-	Style.label(body,"Sólo se venden piezas comunes o poco comunes sin mejoras ni gemas. La recompra y las existencias duran esta sesión; al cerrar el juego se pierden las ofertas, no el oro ni el inventario guardados.",Style.MUTED,14)
+	Style.label(body,"Elegí una pieza para ver su precio. Los objetos protegidos no se venden. Existencias y recompra: sólo esta sesión.",Style.MUTED,14)
 	_view=MerchantView.new()
+	_view.compare_provider=compare_provider
 	_view.custom_minimum_size=Vector2(620,350)
 	body.add_child(_view)
 	_view.action_requested.connect(_trade)

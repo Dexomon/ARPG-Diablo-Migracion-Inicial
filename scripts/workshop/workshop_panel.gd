@@ -125,7 +125,7 @@ func _ready() -> void:
 	panel.visibility_changed.connect(_cancel)
 	Style.focus_when_open(panel, pieces)
 	panel.hide()
-	authority.changed.connect(refresh)
+	authority.changed.connect(_refresh_if_visible)
 	refresh()
 
 
@@ -148,6 +148,9 @@ func _choice(option:OptionButton)->int:
 func _button(parent: Control, caption: String, type: String) -> void:
 	Style.button(parent, caption, _request.bind(type))
 
+func show_affixes() -> void:
+	if is_instance_valid(_tabs): _tabs.current_tab=2
+
 func toggle() -> bool:
 	panel.visible = not panel.visible
 	if panel.visible: refresh()
@@ -162,6 +165,9 @@ func _selected_gems() -> Array:
 	for i in gems.get_selected_items():
 		ids.append(gems.get_item_metadata(i))
 	return ids
+
+func _refresh_if_visible() -> void:
+	if is_instance_valid(panel) and panel.visible: refresh()
 
 func refresh() -> void:
 	_cancel()
@@ -190,6 +196,7 @@ func refresh() -> void:
 	pieces.clear()
 	for item in state.shop.items:
 		var original: Dictionary = item.original
+		if inventory.is_stashed(original.id):continue
 		var identity:Dictionary=authority.identity(original)
 		var caption: String = _symbols.item_title(original,identity,inventory.label_for(original))
 		if identity.get("unique") is Dictionary: caption+=" · "+inventory.label_for(original)

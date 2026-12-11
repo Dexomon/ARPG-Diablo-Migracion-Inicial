@@ -41,6 +41,10 @@ var _detail: Label
 var _title: Label
 var _equip_button: Button
 var _remove_button: Button
+var _favorite_button: Button
+var _drop_button:Button
+var _drop_pending: String=""
+var drop_provider:Callable
 var _selected_kind := ""
 var _selected_key := ""
 var _filter:=Filters.default_filter()
@@ -199,6 +203,19 @@ func _ready() -> void:
 	_remove_button.custom_minimum_size.y = 40
 	_remove_button.pressed.connect(_unequip)
 	detail.add_child(_remove_button)
+	_favorite_button=Button.new()
+	_favorite_button.text="Marcar favorito"
+	_favorite_button.tooltip_text="Protege esta instancia contra venta, reciclaje, extracción, ascenso, transmutación y reforja."
+	_favorite_button.pressed.connect(_toggle_favorite)
+	_favorite_button.visible=workshop!=null and workshop.ready()
+	detail.add_child(_favorite_button)
+	_drop_button=Button.new()
+	_drop_button.text="Tirar al suelo"
+	_drop_button.tooltip_text="Sólo piezas sin gemas, modificaciones ni favorito. Se pierde al abandonar la zona."
+	_drop_button.visible=drop_provider.is_valid()
+	_drop_button.pressed.connect(_drop_selected)
+	detail.add_child(_drop_button)
+	panel.visibility_changed.connect(func():if not panel.visible:_drop_pending="")
 	message = Style.label("Clic: inspeccionar · derecho: equipar / desequipar · gema: engarzar",13,Style.MUTED)
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	stack.add_child(message)
@@ -300,6 +317,13 @@ func _tile(text: String, item: Dictionary, kind: String, key: String, dimensions
 		tile.add_theme_color_override("font_color",rarity)
 		tile.add_theme_stylebox_override("normal",Style.frame(Style.INK,rarity.darkened(.1),3))
 		tile.tooltip_text = _symbols.item_title(item,identity,inventory.label_for(item))+"\n"+inventory.details_for(item)
+		if workshop!=null and workshop.ready() and workshop.is_favorite(str(item.id)):
+			tile.tooltip_text+="\n★ Favorito · protegido"
+			var marker:=Style.label("★",15,Style.BRONZE)
+			tile.add_child(marker)
+			marker.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+			marker.offset_left=-18
+			marker.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		var sockets:=_socket_text(item)
 		if not sockets.is_empty():
 			tile.tooltip_text+="\n"+sockets
@@ -393,6 +417,7 @@ func _quick_action(kind:String,key:String,expected_id:String)->void:
 	elif kind=="gear": _unequip()
 
 func _select(kind: String, key: String) -> void:
+	_drop_pending=""
 	_selected_kind = kind
 	_selected_key = key
 	refresh()
@@ -410,6 +435,12 @@ func _show_detail() -> void:
 	_equip_button.visible = _selected_kind != "gear"
 	_remove_button.disabled = item.is_empty() or _selected_kind != "gear"
 	_remove_button.visible = _selected_kind == "gear"
+	if _favorite_button!=null and workshop!=null and workshop.ready():
+		_favorite_button.disabled=item.is_empty()
+		_favorite_button.text="Quitar favorito" if not item.is_empty() and workshop.is_favorite(str(item.id)) else "Marcar favorito"
+	if _drop_button!=null:
+		_drop_button.disabled=item.is_empty() or _selected_kind!="bag" or workshop==null or not workshop.ready() or not workshop.can_drop(str(item.id))
+		_drop_button.text="Confirmar tirar" if not _drop_pending.is_empty() and _drop_pending==str(item.get("id","")) else "Tirar al suelo"
 	_show_comparison(item)
 	var identity:=_identity(item)
 	_item_name.text = "Elegí una pieza" if item.is_empty() else _symbols.item_title(item,identity,_name(item))
@@ -493,3 +524,27 @@ func _unequip() -> void:
 	if chosen.size() > 0:
 		var slot: String = gear_list.get_item_metadata(chosen[0])
 		message.text = "Desequipado." if inventory.unequip(slot) else "Mochila llena."
+
+func _toggle_favorite() -> void:
+	if not panel.visible or workshop==null or not workshop.ready(): return
+	var id: String=""
+	if _selected_kind=="gear":
+		id=str(inventory.equipment().get(_selected_key,{}).get("id",""))
+	elif _selected_kind=="bag": id=_selected_key
+	if not id.is_empty() and inventory.owns(id):
+		var marked: bool=not workshop.is_favorite(id)
+		if workshop.set_favorite(id,marked):
+			message.text="Pieza protegida como favorita." if marked else "Protección de favorito retirada."
+
+func _drop_selected()->void:
+	if not panel.visible or _selected_kind!="bag" or not drop_provider.is_valid() or workshop==null or not workshop.can_drop(_selected_key):return
+	var id:=_selected_key
+	if _drop_pending!=id:
+		_drop_pending=id
+		_drop_button.text="Confirmar tirar"
+		message.text="Confirmá para dejar esta pieza en el suelo. Recuperable con E antes de salir de la zona."
+		return
+	_drop_pending=""
+	var ok:bool=drop_provider.call(id)
+	refresh()
+	message.text="Pieza en el suelo." if ok else "No se puede tirar aquí o la pieza está protegida."

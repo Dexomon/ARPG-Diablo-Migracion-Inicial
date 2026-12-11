@@ -87,8 +87,8 @@ func _ready() -> void:
 	panel.visibility_changed.connect(_clear_pending)
 	Style.focus_when_open(panel, _tabs.get_tab_bar())
 	panel.hide()
-	authority.changed.connect(refresh)
-	progression.changed.connect(func(_event): refresh())
+	authority.changed.connect(_refresh_if_visible)
+	progression.changed.connect(func(_event): _refresh_if_visible())
 	refresh()
 
 func _button(parent: Control, label: String, type: String) -> void:
@@ -118,6 +118,9 @@ func _append(list: ItemList, text: String, id: String, selected: String, icon:Te
 	Style.decorate(list, i, text)
 	if id == selected: list.select(i)
 
+func _refresh_if_visible() -> void:
+	if is_instance_valid(panel) and panel.visible: refresh()
+
 func refresh() -> void:
 	if pieces == null: return
 	_clear_pending()
@@ -129,6 +132,7 @@ func refresh() -> void:
 	pieces.clear()
 	for wrapper in state.shop.items:
 		var item: Dictionary = wrapper.original
+		if inventory.is_stashed(item.id):continue
 		var identity: Dictionary = authority.identity(item)
 		var suffix := ""
 		if identity.unique != null: suffix = " · " + identity.unique.name
