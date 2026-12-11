@@ -56,7 +56,7 @@ func _show_page(index:int)->void:
 	Service.select_tab(_tabs,index)
 	for i in _pages.size():_pages[i].visible=i==index
 	if index==0:refresh()
-	else:_pages[index].refresh()
+	else:_pages[index].call("refresh")
 func toggle()->void:
 	if panel.visible:panel.hide();return
 	panel.show()
@@ -69,7 +69,7 @@ func focus_gem(id:String)->void:
 			view._select_gem(i)
 			return
 func _request(req:Dictionary)->void:
-	if not panel.visible or req.get("revision")!=revision or req.get("type")!="insert":return
+	if not panel.visible or _active!=0 or req.get("revision")!=revision or req.get("type")!="insert":return
 	var fresh=Preview.new()
 	var model=fresh.capture(authority,inventory,revision)
 	var allowed:=false
