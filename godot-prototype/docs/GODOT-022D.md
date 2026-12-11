@@ -1,0 +1,2 @@
+# GODOT-022D — presentación de habilidades (candidato)
+Base #169. 7891 comprobaciones de referencia V8 ejecutadas sobre catálogo, Spec, Mapper y cue allowlist exactos. 140 habilidades, 700 runas, 840 variantes, 1461 operaciones y 149 variantes de prioridad 1–20. No motor: smoke de 840 lookups reales, límites, dedup, pausa, cancelación, limpieza, galería escritos NO ejecutados. 7 sigilos originales, reutiliza geometrías/audio/clips previos. No efectos de gameplay, no nuevos timings, no daño/SkillRuntime. Core 023/047 y backlog no cerrados. 
