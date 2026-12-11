@@ -1,0 +1,156 @@
+{
+  "schema": "edran-readable-icons-1",
+  "sizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "modes": {
+    "standard": {
+      "bg": "#211c19",
+      "fg": "#e8d8b6"
+    },
+    "contrast": {
+      "bg": "#101010",
+      "fg": "#ffffff"
+    }
+  },
+  "rows": [
+    {
+      "id": "base_mandoble",
+      "kind": "base",
+      "baseId": "mandoble"
+    },
+    {
+      "id": "base_martillo",
+      "kind": "base",
+      "baseId": "martillo"
+    },
+    {
+      "id": "base_hacha",
+      "kind": "base",
+      "baseId": "hacha"
+    },
+    {
+      "id": "base_maza",
+      "kind": "base",
+      "baseId": "maza"
+    },
+    {
+      "id": "base_daga",
+      "kind": "base",
+      "baseId": "daga"
+    },
+    {
+      "id": "base_garras",
+      "kind": "base",
+      "baseId": "garras"
+    },
+    {
+      "id": "base_nudillos",
+      "kind": "base",
+      "baseId": "nudillos"
+    },
+    {
+      "id": "base_arco",
+      "kind": "base",
+      "baseId": "arco"
+    },
+    {
+      "id": "base_baculo",
+      "kind": "base",
+      "baseId": "baculo"
+    },
+    {
+      "id": "base_guadana",
+      "kind": "base",
+      "baseId": "guadana"
+    },
+    {
+      "id": "base_varita",
+      "kind": "base",
+      "baseId": "varita"
+    },
+    {
+      "id": "base_casco",
+      "kind": "base",
+      "baseId": "casco"
+    },
+    {
+      "id": "base_pecho",
+      "kind": "base",
+      "baseId": "pecho"
+    },
+    {
+      "id": "base_guantes",
+      "kind": "base",
+      "baseId": "guantes"
+    },
+    {
+      "id": "base_botas",
+      "kind": "base",
+      "baseId": "botas"
+    },
+    {
+      "id": "base_anillo",
+      "kind": "base",
+      "baseId": "anillo"
+    },
+    {
+      "id": "base_amuleto",
+      "kind": "base",
+      "baseId": "amuleto"
+    },
+    {
+      "id": "resource_gold",
+      "kind": "resource",
+      "baseId": "gold"
+    },
+    {
+      "id": "resource_dust",
+      "kind": "resource",
+      "baseId": "dust"
+    },
+    {
+      "id": "resource_metal",
+      "kind": "resource",
+      "baseId": "metal"
+    },
+    {
+      "id": "resource_essence",
+      "kind": "resource",
+      "baseId": "essence"
+    },
+    {
+      "id": "resource_shards",
+      "kind": "resource",
+      "baseId": "shards"
+    },
+    {
+      "id": "resource_potion",
+      "kind": "resource",
+      "baseId": "potion"
+    },
+    {
+      "id": "resource_universal",
+      "kind": "resource",
+      "baseId": "universal"
+    },
+    {
+      "id": "resource_weapon",
+      "kind": "resource",
+      "baseId": "weapon"
+    },
+    {
+      "id": "resource_armor",
+      "kind": "resource",
+      "baseId": "armor"
+    },
+    {
+      "id": "resource_jewelry",
+      "kind": "resource",
+      "baseId": "jewelry"
+    }
+  ]
+}
