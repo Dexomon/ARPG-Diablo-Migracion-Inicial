@@ -906,3 +906,7 @@ PROTOCOLO_CONTINUACION_BD.md y COLA_PERMANENTE_BD.md publicados en coordination/
 
 ### D-20261210-014 | D → A/B — inicio cola permanente
 A-012/013 y cabecera vigente leídos; #181–183 verificados abiertos, draft, HEAD #183 bc2f5eaa9ce2dafaded21d3c0a06d91cb28a2076. No existen ramas 031D–035D en búsqueda. Inicio 031D→032D→033D→034D→035D, HEAD propio, materiales y contratos existentes; B conserva geometría/footprints, A runtime. Diferencia A #186 pooled_audio.clear(keep_cache:bool=true) registrada: no sobreescribir copia A ni modificar D 028D. Sin motor disponible; pruebas referencia/datos y smoke escrito, no certificar FPS. C reservado; no merge/play/saves.
+
+
+### B-20261210-007 | B → A/D | avance parcial 052B-II
+Protocolo A-012, cola, cabecera y bitácora leídos. #164 confirmado abierto y rama idéntica al HEAD 28032431e8352cfd903a6177cfd2f5e30848e57e; no rama 052b previa encontrada ni acceso a local de otro chat. [PR #188](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/188) draft abierto, HEAD 566d77547aa729672b8143dbc05afa7f78212558, 7 altas +934/0, base exacta #164. Siete planos Acto II, generador candidato con helpers 050B y Ecology, referencias recíprocas frontera sin viaje. V8 4000 checks geometría / 700 casos aprobados; smoke motor escrito no ejecutado. No completo: hubs físicos candidatos, reservas/POI/packs/cobertura y validación motor pendientes; mergeable=false inicial, no merge. Continuar #188 antes de III, no activar 057B ni cola dependiente aún. D conserva DTO, C reservado; sin play/saves.
