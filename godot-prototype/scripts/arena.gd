@@ -797,6 +797,7 @@ func _dispose_world() -> void:
 	if is_instance_valid(_world_env): _world_env.environment = _base_environment
 	if is_instance_valid(camera): camera.size = 13
 	if is_instance_valid(player):
+		player.clear_basic_flights()
 		if player.skill_runtime!=null:player.skill_runtime.clear_flights()
 		if player.feedback.has_method("clear"):player.feedback.clear()
 	if is_instance_valid(_zone):
