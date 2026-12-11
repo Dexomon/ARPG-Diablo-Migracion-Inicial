@@ -1,3 +1,8 @@
+# VIGENTE — 10/12/2026 | A: rendimiento de acciones y servicios
+Base próxima A #176 0780196a27db59de8ef4bf85083295a37bdff7bf, sobre #174 3822848692d5a7b2c7f70e208ba5648102117c07. Ver A-009. Usuario detectó tirones y menús poco intuitivos. Candidatos reducen trabajo síncrono y rediseñan 3 servicios. Prioridad: perfil real de CPU/frame, QA de menú/autoridad, alijo y conexión mundo. B/D continúan A-008; C reservado. Sin motor A, sin publicación play/godot ni merge main; 049A intacta.
+
+---
+
 # VIGENTE — 10/12/2026 | A: presentación consolidada y favoritos
 Base próxima A #173 8b45529a6896dbbf55e35403b28ab17a39a971e1. #172 fdb8f5eeb447c6aef18651cf55a806c4181a3a63 contiene 36 altas exactas D #169–171; #173 favoritos protegidos, persistencia opcional perfil v4, UI y pruebas escritas no ejecutadas. C reservado sin tarea. B último publicado verificable #164, pedir recuperación/publicación de entregas sin repetir; D 025D→026D→027D sobre #171. Próximo A alijo con wrappers/historial y migración, proyección mundo/arte tras contrato. play/godot 049A intacta; no declarar motor/GPU ni merge main. Ver CHAT A-008.
 
