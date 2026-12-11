@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 084A candidato
+083A gate 48779265660 SUCCESS y play 24cf2ba4d358f9c310f83c87775cfb654b43a89b. #269 GODOT-084A HEAD 2791bf3712f774fbb5be0f26c86333f7fbb9c462, base #268 f324981b49cf3f33d0efd8e6b0192f02e57a3c16. Canal elemental regional por especie (14 familias/guardianes), defensa canónica usa físico/elemental, HUD tipo, no cambia daño bruto ni fórmulas. Gate 26 suites incl. elemental_channels_smoke. B ampliado 063B–106B (44 bloques) A-023; D mantiene cola, #267 manifiesto D recibido para integración prioritaria; C reservado. Próximo A afijos élite y revisión integrable de candidatos D/B. Ver A-20261211-024. Sin afirmar rendimiento ni paridad completa.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 083A candidato
 081A gate 48776454213 SUCCESS, 082A gate 48778609510 SUCCESS y play d798ba30384ec5372755dad6fe866175245edbaf. #268 GODOT-083A HEAD f324981b49cf3f33d0efd8e6b0192f02e57a3c16, base #266 a5288799f2413ae5474f436dbde7a872deaccdfc. Fases guardianes regionales <70/40/15%, cuatro refuerzos registrados una vez por expedición, daño x1.25/movimiento x1.4, escudo 10% y pulso advertido (piloto, no 16 proyectiles legacy), HUD/feedback. Gate 25 suites incl. boss_phases_smoke. B cola renovada 063B–074B por A-021, D mantiene 042D–077D, C reservado. Próximo A daño elemental/resistencias y afijos; priorizar integración real B/D. Ver A-20261211-022. Sin afirmar aceptación visual/FPS.
 
