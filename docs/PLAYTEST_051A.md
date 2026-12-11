@@ -1,0 +1,3 @@
+# GODOT-051A — actualización de juego
+
+Publicación incremental sobre 049A. Incluye GODOT-050A y 051A, fuente 65642e54af3779bdd4c53b2643ae027a5a6898cb. C ejecutó pruebas de dormancia (14/14), región (50/50), comercio (16/16) y sonda de NPC/reapertura de guardado sobre overlay con complementos de distribución; ver PR #166. Esta distribución exacta no ha sido ejecutada en motor por A, ni Windows/GPU. Misma carpeta y project.godot. No incluye Atlas piloto, alijo, favoritos, UI 057A, pools/rigs, ni nuevos mapas. Se conserva el commit 049A como punto de recuperación. El comercio usa oro real y stock/recompra de sesión. Antes del Pull cerrar Godot y respaldar la carpeta de guardados, sin eliminar archivos locales.
