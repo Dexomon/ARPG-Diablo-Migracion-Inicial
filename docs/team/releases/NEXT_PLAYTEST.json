@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-093A",
+  "release": "GODOT-094A",
   "distributionBase": "e5303d6fd2c83bba213353caeced3e6e5c975f08",
   "sourceBase": "09a6ec6f9b755464ba14a3e9149f19b6b78e37ee",
-  "sourceCommit": "b5031f2bf3a5560e4b602d9a78ae0d2b444dcfb7",
+  "sourceCommit": "6e870556d8b819f2923547b7d3a30c3817251cd2",
   "promote": false,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -41,6 +41,7 @@
     "tests/world_v2_population_smoke.gd",
     "tests/world_v2_combat_preview_smoke.gd",
     "tests/world_v2_title_smoke.gd",
-    "tests/world_v2_hubs_smoke.gd"
+    "tests/world_v2_hubs_smoke.gd",
+    "tests/world_v2_travel_smoke.gd"
   ]
 }
