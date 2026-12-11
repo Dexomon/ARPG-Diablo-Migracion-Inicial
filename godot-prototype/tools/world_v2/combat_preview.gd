@@ -14,6 +14,7 @@ var _class_choice:OptionButton
 var _combat_status:Label
 var _ready_for_combat:=false
 var _status_left:=0.0
+var _returning:=false
 
 func _ready()->void:
 	Inputs.configure()
@@ -34,6 +35,19 @@ func _ready()->void:
 	var hint:=Label.new()
 	hint.text="WASD · F/click ataque · 1/2 habilidad · Q cura · Espacio esquiva"
 	stack.add_child(hint)
+	var back:=Button.new()
+	back.text="Volver al menú principal"
+	back.pressed.connect(_return_to_title)
+	stack.add_child(back)
+
+func _return_to_title()->void:
+	if _returning:return
+	_returning=true
+	ProjectSettings.set_setting("edran/title_from_game",true)
+	if get_tree().change_scene_to_file("res://scenes/start_menu.tscn")!=OK:
+		_returning=false
+		ProjectSettings.set_setting("edran/title_from_game",false)
+		_status.text="No se pudo regresar al menú."
 
 func _load_region()->void:
 	var previous:=_view
