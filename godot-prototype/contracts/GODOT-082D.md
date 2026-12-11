@@ -1,0 +1,2 @@
+# 082D
+project({confirmed:true,packId:String,members:Array[{confirmed:true,id:String,family:String,active:bool,leader:bool,summoner:bool}]}) -> Dictionary; max30, unique IDs, atomic rejection; empty active valid. Palette and semantic mark only for active members, no nodes or simulation. Caller owns all identity/role/lifecycle, no candidate role inference. Reuses 046D colors and leaves 057D animation unchanged.
