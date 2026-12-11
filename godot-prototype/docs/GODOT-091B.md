@@ -1,0 +1,2 @@
+# GODOT-091B
+Base #307 bf436d64f4be02120dc99196594e2255ea199f69. Per-room encounter DTO, optional legal single-faction references, original budget and exit required IDs. 48200 V8 checks/1800 synthetic room compositions based on actual ecology and activity data; 4100 room pools supported/4900 fallback in reference (not actual Godot roster). Repro node godot-prototype/tests/world_v2/dungeon_room_encounters/oracle.mjs. Smoke 600 written not run. No actual placement, combat, motor, rewards or activation.
