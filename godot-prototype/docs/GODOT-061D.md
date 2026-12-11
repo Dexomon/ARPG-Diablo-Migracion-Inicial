@@ -1,0 +1,2 @@
+# GODOT-061D
+Base 5afc2abe031b24f983ffbbe9a83846c6dc9e5ebf. Existing base/resource artwork present; alternates are optional, not claim of missing assets. 54 authored SVG files, 27 types, 216 size/mode combinations. 513 V8 checks for manifest, nominal stroke >=1px, WCAG luminance ratio on declared flat colors (not measured raster contrast). Node oracle, Godot smoke and scroll gallery prepared; no actual import/raster/visual QA. No replacement of special identity or item catalog.

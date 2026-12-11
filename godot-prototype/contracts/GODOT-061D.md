@@ -1,0 +1,2 @@
+# 061D
+27 original alternate symbolic silhouettes, 17 canonical equipment bases and 10 existing resources. Two contrast modes, four raster sizes, cache bounded to 216 entries. icon(id,mode,size) exact manifest; unknown null. item_icon uses existing Symbols for verified special identity, no replacement of unique/set art. Missing alternates fallback existing base or service skin. No catalog changes. Warm cache outside UI hot path; clear on teardown. Actual rendering and small-size recognition pending.
