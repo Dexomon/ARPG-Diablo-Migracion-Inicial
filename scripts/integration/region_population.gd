@@ -5,10 +5,10 @@ const Validator = preload("res://scripts/region_core/region_validator.gd")
 const Sites = preload("res://scripts/open_world_content/catalog.gd")
 const SitePlanner = preload("res://scripts/open_world_content/planner.gd")
 const Waypoints = preload("res://scripts/waypoint_core/projection.gd")
-const FIELD_TARGET := 820
-const FIELD_CAP := 1012
-const OTHER_TARGET := 260
-const OTHER_CAP := 356
+const FIELD_TARGET := 1450
+const FIELD_CAP := 1834
+const OTHER_TARGET := 420
+const OTHER_CAP := 612
 const PACK_SPACING := 2
 
 static func tile_size(zone_id: String) -> float:
@@ -48,7 +48,7 @@ static func _reserve(blocked: Dictionary,point: Vector2i,radius: int) -> void:
 
 static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> void:
 	var field := tile_size(layout.zoneId)==9.0
-	var target := mini(FIELD_CAP,FIELD_TARGET+64*int(layout.difficultyIndex)) if field else mini(OTHER_CAP,OTHER_TARGET+32*int(layout.difficultyIndex))
+	var target := mini(FIELD_CAP,FIELD_TARGET+128*int(layout.difficultyIndex)) if field else mini(OTHER_CAP,OTHER_TARGET+64*int(layout.difficultyIndex))
 	var bases: Array[Dictionary] = []
 	var centers: Array[Vector2i] = []
 	var blocked := {}
@@ -102,11 +102,13 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 		for i in range(candidates.size()):
 			distances[i]=mini(distances[i],_distance(point,candidates[i]))
 		var base: Dictionary = bases[rng.randi_range(0,bases.size()-1)]
-		var count := mini(rng.randi_range(5,16) if field else rng.randi_range(4,9),target-result.size())
+		var desired:=rng.randi_range(10,20) if field else rng.randi_range(6,12)
+		if field and pack_index%4==0:desired=rng.randi_range(22,30)
+		var count:=mini(desired,target-result.size())
 		# Variable groups, with independent positions within the walkable tile.
-		var columns:=4 if count>9 else 3
+		var columns:=6 if count>20 else (5 if count>12 else (4 if count>9 else 3))
 		var rows:=ceili(float(count)/float(columns))
-		var step:=tile_size(layout.zoneId)*.76/float(maxi(columns,rows))
+		var step:=tile_size(layout.zoneId)*.86/float(maxi(columns,rows))
 		for i in range(count):
 			var member: Dictionary = base.duplicate(true)
 			member["id"] = "%s/roam/%03d/%d" % [base.id,pack_index,i]

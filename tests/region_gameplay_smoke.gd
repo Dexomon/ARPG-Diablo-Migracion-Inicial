@@ -134,6 +134,7 @@ func _run() -> void:
 	var all_count := 0
 	var field_sizes: Array[String] = []
 	var population_count := 0
+	var largest_pack:=0
 	var canonical_count := 0
 	for meta in Bridge.Catalog.list_regions():
 		var sample := Bridge.Generator.generate(meta.zoneId,713,meta.minLevel,0)
@@ -144,6 +145,14 @@ func _run() -> void:
 			for point in sample.gates:
 				valid = valid and view.distance_tiles(start,Vector2i(point.x,point.y)) >= 0
 			var members := Bridge.Population.compose(sample)
+			var pack_sizes:Dictionary={}
+			for member in members:
+				if "/roam/" in member.id:
+					var key:String=str(member.id).get_base_dir()
+					pack_sizes[key]=int(pack_sizes.get(key,0))+1
+			for size in pack_sizes.values():
+				largest_pack=maxi(largest_pack,int(size))
+				if int(size)>30:valid=false
 			var seen := {}
 			var bosses := 0
 			for member in members:
@@ -161,7 +170,8 @@ func _run() -> void:
 			if meta.kind == "field": field_sizes.append("%s=%s" % [meta.zoneId,str(view.dimensions_m())])
 		view.free()
 	verify(all_count == 35,"all 35 layouts supported with deterministic group positions and unique bosses")
-	print("REGION_SCALE: ",field_sizes," ; members ",population_count," vs ",canonical_count)
+	verify(largest_pack>=22 and largest_pack<=30,"large roaming hordes within activation budget")
+	print("REGION_SCALE: ",field_sizes," ; members ",population_count," vs ",canonical_count," ; largest pack ",largest_pack)
 	player.global_position = scene.region_view.position_for(gate)
 	await physics_frame
 	verify(scene._travel_region("town") and scene.in_refuge and scene.region_journey == null and scene.refuge_map.visible,"return to refuge ends expedition")

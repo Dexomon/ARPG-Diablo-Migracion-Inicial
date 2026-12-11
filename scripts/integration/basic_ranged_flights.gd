@@ -2,7 +2,9 @@ extends Node3D
 ## Original fantasy basic-attack presentation + one hit on contact.
 ## The existing Player resolver owns combat statistics, damage and receipts.
 const CAP:=24
-const SPEED:=16.0
+const SPEED:=40.0
+# A finite lifetime/range protects the pool; no short-range gameplay cutoff.
+const NEAR_GUIDE_RADIUS:=10.0
 const HEIGHT:=.78
 const LOOKS={
 	"cazador":{"color":"#eed39a","length":.62,"width":.085,"orb":false},
@@ -45,8 +47,9 @@ func configure(cls:String,reach:float)->bool:
 	_trail_material.albedo_color=Color(tint.r,tint.g,tint.b,.45)
 	_range_ring=MeshInstance3D.new()
 	var ring:=TorusMesh.new()
-	ring.inner_radius=maxf(.01,reach-.045)
-	ring.outer_radius=reach
+	var guide:=minf(reach,NEAR_GUIDE_RADIUS)
+	ring.inner_radius=maxf(.01,guide-.045)
+	ring.outer_radius=guide
 	_range_ring.mesh=ring
 	_range_ring.material_override=_trail_material
 	_range_ring.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

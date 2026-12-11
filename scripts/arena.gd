@@ -107,7 +107,7 @@ var remaining: int = 0
 # Pending roaming actors are logical members of the current expedition.
 const PackActivation=preload("res://scripts/integration/region_pack_activation.gd")
 var _alerted_region_packs:Dictionary={}
-const REGION_SPAWN_RADIUS := 42.0
+const REGION_SPAWN_RADIUS := 68.0
 const REGION_SPAWN_BATCH := 32
 var _region_spawn_pending: Array[Dictionary] = []
 var _region_spawn_timer := 0.0
