@@ -1,0 +1,2 @@
+# 092B optional dungeon secret routes
+Validated 090B candidate only. Clue requires A-confirmed access and clue interaction, no coordinates. Actual route needs A-confirmed discovery and matching character/context. Uses 064B cardinal path helper, blocks all spawn cells, external protected cells and final boss room, selects interior target outside main path and returns to original entrance. No new floor or shortcut to exit, no key, reveal, reward, unlock or state; omit if inaccessible. A authenticates evidence and controls visibility. runtimeEnabled=false.
