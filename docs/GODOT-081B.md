@@ -1,0 +1,2 @@
+# GODOT-081B
+Base #290 a5d11705e95b2a2dcc2d01cc2b2c6ce82c559087. Filtered graph and reciprocal gate projection for 35 regions, 5 hubs, five legacy safe nodes; preserves frozen context and distinguishes external boundary. 17442 V8 graph assertions passed, 3625 routes, 118 directed edges (100 candidate-only, 18 touch legacy). Actual authored graph, no GDScript or actual cell projection execution. Repro node godot-prototype/tests/world_v2/cross_act_travel/oracle.mjs. Smoke all directed links written not executed. No activation, travel, save, merge or C.
