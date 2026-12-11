@@ -1,0 +1,126 @@
+{
+  "runId": 48890824034,
+  "jobId": 150356588747,
+  "aHead": "09a6ec6f9b755464ba14a3e9149f19b6b78e37ee",
+  "bHead": "f8ec4aaef3269db3f47ca3bd737c14cba8ef9097",
+  "engine": "4.7.2",
+  "importSmokeSha": "255490c07abad6fea5eddcb334373e8ffc0c3e4c",
+  "summaries": [
+    "WORLD_V2_IMPORT: 246/246",
+    "WORLD_V2_PHYSICAL: 58/58",
+    "WORLD_V2_POPULATION: 10/10",
+    "WORLD_V2_COMBAT_PREVIEW: 8/8",
+    "WORLD_V2_TITLE: 7/7"
+  ],
+  "sources": [
+    {
+      "path": "godot-prototype/scripts/world_v2/activity_mutators/mutator_data.gd",
+      "bSha": "9ecfa19f366bd2cab2b1e99e2b435b0083d3fb04",
+      "aSha": "9ecfa19f366bd2cab2b1e99e2b435b0083d3fb04",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/activity_mutators/mutators.gd",
+      "bSha": "0ff67eabada7989fef88ab578fe087d103fbe8e3",
+      "aSha": "0ff67eabada7989fef88ab578fe087d103fbe8e3",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/integration_fixtures/world_fixture.gd",
+      "bSha": "0c87c2ac756778913bf52bd55eacc963daf54fd0",
+      "aSha": "0c87c2ac756778913bf52bd55eacc963daf54fd0",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_ii_data.gd",
+      "bSha": "e1c2b189ced29ac315eb0d895626ad5d38354b30",
+      "aSha": "e1c2b189ced29ac315eb0d895626ad5d38354b30",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+      "bSha": "5d3b7e2dcab8ec8c6959d0fd5a5647756d07668f",
+      "aSha": "5d3b7e2dcab8ec8c6959d0fd5a5647756d07668f",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_iii_data.gd",
+      "bSha": "2b60dc6cfec9448434d2b8a2c01a41ff08d2f6c3",
+      "aSha": "2b60dc6cfec9448434d2b8a2c01a41ff08d2f6c3",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd",
+      "bSha": "937f40db0970cfdcc8b4bb0f22432a54cea5a646",
+      "aSha": "937f40db0970cfdcc8b4bb0f22432a54cea5a646",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_iv_data.gd",
+      "bSha": "390128773da6aa3ed6dc4bd0bbc4f1c968fc8be3",
+      "aSha": "390128773da6aa3ed6dc4bd0bbc4f1c968fc8be3",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd",
+      "bSha": "fbbeeb830e78558cd56dd75bde8fd37c49fda0a6",
+      "aSha": "fbbeeb830e78558cd56dd75bde8fd37c49fda0a6",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_v_data.gd",
+      "bSha": "47918650adac78a84ba9dd9fcd3dbbf1991f5b8c",
+      "aSha": "47918650adac78a84ba9dd9fcd3dbbf1991f5b8c",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/acts_ii_v/act_v_layout.gd",
+      "bSha": "8ea4533926b164746b80e8a1cb06e9f4e60a8da8",
+      "aSha": "8ea4533926b164746b80e8a1cb06e9f4e60a8da8",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/forest_data.gd",
+      "bSha": "e2129c859788e8ef78876ee90d076c41a164774c",
+      "aSha": "e2129c859788e8ef78876ee90d076c41a164774c",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/forest_layout.gd",
+      "bSha": "35ea92106ad2a11da9caf13e4da64ceb3df71d64",
+      "aSha": "35ea92106ad2a11da9caf13e4da64ceb3df71d64",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/hub_links/boundary.gd",
+      "bSha": "84578e67fc2f724380feb9340b229659341455a5",
+      "aSha": "84578e67fc2f724380feb9340b229659341455a5",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/layout/hub_links/hub_layout.gd",
+      "bSha": "c04b29cf3eb5e22cf5b26d70fdcf4b9a89aaa15a",
+      "aSha": "c04b29cf3eb5e22cf5b26d70fdcf4b9a89aaa15a",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+      "bSha": "cccbac72a411a6a707a6e5de502a66de2c6ac8d8",
+      "aSha": "cccbac72a411a6a707a6e5de502a66de2c6ac8d8",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/terrain_variation/terrain_data.gd",
+      "bSha": "93da8bf18a7382af15958b9f21940328e484180b",
+      "aSha": "93da8bf18a7382af15958b9f21940328e484180b",
+      "same": true
+    },
+    {
+      "path": "godot-prototype/scripts/world_v2/terrain_variation/terrain_variation.gd",
+      "bSha": "247a78b54d1d6afacc62e678a29ad7acbc0c7571",
+      "aSha": "247a78b54d1d6afacc62e678a29ad7acbc0c7571",
+      "same": true
+    }
+  ],
+  "scope": "A import smoke seed 42 minimum levels difficulty 0 all 35 regions, not B 100-seed harness; remaining A suites separate"
+}
