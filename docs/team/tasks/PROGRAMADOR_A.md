@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 078A candidato
+077A gate inicial 48715266107 failure por preparación f0 (élite no permitido); corrección #236 HEAD 3f56323259a8139560358db4762740e659daf93b, gate 48716100882 SUCCESS, play 7b83ff13db57b1aa9a953e99bde11f0f6d05ff39. #242 GODOT-078A HEAD 07f7e025273958e8ef4b0a3b50894d00b381566e: fuente curativa y cristal 30s con buff existente, POI reservado, contacto y recibo único; smoke regional ampliado. Gate 22 suites. Próximo A cofre/tesoro, mercader/jefe errantes, escudos/líderes, fases y revisión C. B/D siguen colas vigentes; no reasignar C. Ver A-20261211-016. No afirmar rendimiento/aceptación visual.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 077A candidato
 076A gate 48715058988 SUCCESS y play 41a2e5fdb26c0c2f8fa4326c365cee2d82d016c6. #236 HEAD 6f25b860eb71976d98a5d5d0cc15003209a47e72, base #232 6d6cad95e72be4f6898a1230f5003b45ad1b2cf4. Primeros eventos aleatorios: emboscada/altar maldito (élite y escoltas), 10/4 máximo adicional, semilla, contacto 12m, estado inicio/fin, recompensas de enemigos normales, sin premio extra. Gate 22 suites ampliadas. Próximos A fuente/cristal, cofre/tesoro, mercader/jefe errantes, escudos/líderes, fase jefes, recuperación legacy y revisión C. B/D colas vigentes, no reasignar C. Ver A-20261211-015. No afirmar aceptación visual/FPS.
 
