@@ -1,0 +1,213 @@
+{
+  "schema": "edran-live-baseline-1",
+  "release": "d204a1d0848d52ea08b05a66562616bf5c7d29c7",
+  "source": "27c5b727b17015ff076174b28bcbd8c0f6774c4a",
+  "defaultRenderer": "gl_compatibility",
+  "resolutions": [
+    [
+      960,
+      540
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "flags": [
+    "--pooled-feedback",
+    "--service-skin-v2",
+    "--profile-actions"
+  ],
+  "rows": [
+    {
+      "id": "ranged",
+      "path": "scripts/integration/basic_ranged_flights.gd",
+      "blob": "fc229680d111885c914fa4392f7ca8f9fb06a56a",
+      "evidence": [
+        {
+          "marker": "func ",
+          "line": 23
+        }
+      ],
+      "observation": "Disparo básico: trayectoria visible, acierto/fallo confirmado, desaparición y cambio de zona."
+    },
+    {
+      "id": "streak",
+      "path": "scripts/hud.gd",
+      "blob": "e9659dfe8537b11fb066d6ed0e7d53f61b8c9b28",
+      "evidence": [
+        {
+          "marker": "StreakView",
+          "line": 53
+        },
+        {
+          "marker": "func set_streak",
+          "line": 431
+        },
+        {
+          "marker": "func _fit_target",
+          "line": 415
+        }
+      ],
+      "observation": "Racha, objetivo y legibilidad en tres resoluciones; pausa y reinicio."
+    },
+    {
+      "id": "packs",
+      "path": "scripts/arena.gd",
+      "blob": "079d6dea580676294eb91e7a0bc2e4227d4919e9",
+      "evidence": [
+        {
+          "marker": "PackActivation",
+          "line": 108
+        },
+        {
+          "marker": "SummonLedger",
+          "line": 109
+        },
+        {
+          "marker": "func _alert_region_pack",
+          "line": 1436
+        }
+      ],
+      "observation": "Grupos, invocadores, distancia de activación y limpieza."
+    },
+    {
+      "id": "enemy",
+      "path": "scripts/enemy.gd",
+      "blob": "158ae25a5c65789679e8b5341991907437d7ba15",
+      "evidence": [
+        {
+          "marker": "func _begin_attack",
+          "line": 305
+        },
+        {
+          "marker": "func _resolve_attack",
+          "line": 315
+        }
+      ],
+      "observation": "Anticipación, élite/guardián; no asumir que fases 087A estén publicadas."
+    },
+    {
+      "id": "merchant",
+      "path": "scripts/ui/merchant_panel.gd",
+      "blob": "5f0b1d606ba5dc7bdf47461f72c6a166539df9c0",
+      "evidence": [
+        {
+          "marker": "func ",
+          "line": 14
+        }
+      ],
+      "observation": "Filtro por slot, comparación, compra rechazada y navegación."
+    },
+    {
+      "id": "inventory",
+      "path": "scripts/items/inventory_panel.gd",
+      "blob": "a15e68983508b19e078951b9de343251f6020c12",
+      "evidence": [
+        {
+          "marker": "func ",
+          "line": 54
+        }
+      ],
+      "observation": "Equipo, espacio, soltar, comparación y pausa."
+    },
+    {
+      "id": "socket",
+      "path": "scripts/ui/socket_panel.gd",
+      "blob": "a04c0860929a60b53fc3537c9fa9cb8dbf2da94c",
+      "evidence": [
+        {
+          "marker": "func ",
+          "line": 18
+        }
+      ],
+      "observation": "Equipo visible, gemas y engarces."
+    },
+    {
+      "id": "stash",
+      "path": "scripts/ui/stash_panel.gd",
+      "blob": "22f191502e9e429c8bc7555fddbd11d7631aa672",
+      "evidence": [
+        {
+          "marker": "func ",
+          "line": 17
+        }
+      ],
+      "observation": "Alijo, favoritos, estado y navegación."
+    },
+    {
+      "id": "loot",
+      "path": "scripts/arena.gd",
+      "blob": "079d6dea580676294eb91e7a0bc2e4227d4919e9",
+      "evidence": [
+        {
+          "marker": "func _tick_pickup_presentation",
+          "line": 1937
+        }
+      ],
+      "observation": "Botín, recogida, densidad y tirones."
+    },
+    {
+      "id": "travel",
+      "path": "scripts/world/region_view.gd",
+      "blob": "97611158d1e5c55b8efcbd6bf3e56bb21930c720",
+      "evidence": [
+        {
+          "marker": "func ",
+          "line": 42
+        }
+      ],
+      "observation": "Exploración, puertas, minimapa, transición y retorno."
+    },
+    {
+      "id": "configuration",
+      "path": "project.godot",
+      "blob": "d2ff5899a374cd030c275d82f89bd3962af5684a",
+      "evidence": [
+        {
+          "marker": "viewport_width=1280",
+          "line": 10
+        },
+        {
+          "marker": "viewport_height=720",
+          "line": 11
+        },
+        {
+          "marker": "gl_compatibility",
+          "line": 15
+        }
+      ],
+      "observation": "1280×720 por defecto, GL Compatibility; verificar otras resoluciones."
+    },
+    {
+      "id": "release",
+      "path": "docs/PLAYTEST_GODOT-086A.md",
+      "blob": "fd242f306107b19a4c973a822fecda6866a60f1a",
+      "evidence": [
+        {
+          "marker": "27c5b727b17015ff076174b28bcbd8c0f6774c4a",
+          "line": 3
+        },
+        {
+          "marker": "--pooled-feedback",
+          "line": 4
+        },
+        {
+          "marker": "--service-skin-v2",
+          "line": 4
+        },
+        {
+          "marker": "--profile-actions",
+          "line": 4
+        }
+      ],
+      "observation": "Flags opt-in; no confundir existencia de archivos con activación."
+    }
+  ],
+  "engineExecuted": false,
+  "staticChecks": 34
+}
