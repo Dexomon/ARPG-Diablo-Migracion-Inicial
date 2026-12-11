@@ -1,0 +1,16 @@
+extends SceneTree
+const Collector=preload("res://scripts/presentation_v2/frame_pacing_diagnostics/collector.gd")
+func _initialize()->void:
+	var c:=Collector.new()
+	assert(not c.begin(false,"empty"))
+	assert(c.report().is_empty())
+	assert(Collector.summarize([1,2,3,4,5]).p50==3)
+	assert(Collector.summarize([1,2,3,4,5]).p95==5)
+	assert(Collector.summarize([1,-2]).is_empty())
+	assert(Collector.summarize([INF]).is_empty())
+	assert(c.begin(true,"empty",0,2))
+	assert(not c.begin(true,"empty",0,2))
+	assert(c.report().sampleCount==0 and not c.report().completed)
+	c.clear()
+	assert(c.report().is_empty())
+	quit()
