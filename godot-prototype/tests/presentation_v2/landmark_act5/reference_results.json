@@ -7,25 +7,25 @@
       "reserved": 2577,
       "placements": [
         {
-          "x": 88,
-          "y": 70,
-          "sector": "sector-v2/f4/5",
-          "rank": 80249,
-          "id": "f4_0"
-        },
-        {
           "x": 97,
-          "y": 19,
+          "y": 14,
           "sector": "sector-v2/f4/4",
-          "rank": 3197254,
-          "id": "f4_1"
+          "rank": 148600,
+          "id": "landmark-v2/f4/shards-0"
         },
         {
-          "x": 88,
-          "y": 79,
-          "sector": "sector-v2/f4/5",
-          "rank": 1203828,
-          "id": "f4_2"
+          "x": 9,
+          "y": 63,
+          "sector": "sector-v2/f4/0",
+          "rank": 3441099,
+          "id": "landmark-v2/f4/monolith-1"
+        },
+        {
+          "x": 42,
+          "y": 23,
+          "sector": "sector-v2/f4/1",
+          "rank": 3329166,
+          "id": "landmark-v2/f4/arch-2"
         }
       ]
     },
@@ -35,25 +35,25 @@
       "reserved": 1962,
       "placements": [
         {
-          "x": 95,
-          "y": 19,
+          "x": 85,
+          "y": 36,
           "sector": "sector-v2/c4/6",
-          "rank": 2863421,
-          "id": "c4_0"
+          "rank": 158064,
+          "id": "landmark-v2/c4/monolith-0"
         },
         {
-          "x": 28,
-          "y": 29,
+          "x": 15,
+          "y": 38,
           "sector": "sector-v2/c4/2",
-          "rank": 3208467,
-          "id": "c4_1"
+          "rank": 3186825,
+          "id": "landmark-v2/c4/orb-1"
         },
         {
           "x": 62,
-          "y": 3,
-          "sector": "sector-v2/c4/1",
-          "rank": 1513835,
-          "id": "c4_2"
+          "y": 97,
+          "sector": "sector-v2/c4/4",
+          "rank": 1437401,
+          "id": "landmark-v2/c4/dome-2"
         }
       ]
     },
@@ -63,25 +63,25 @@
       "reserved": 1677,
       "placements": [
         {
-          "x": 79,
-          "y": 36,
-          "sector": "sector-v2/h4/3",
-          "rank": 1864721,
-          "id": "h4_0"
+          "x": 91,
+          "y": 25,
+          "sector": "sector-v2/h4/4",
+          "rank": 18949,
+          "id": "landmark-v2/h4/altar-0"
         },
         {
-          "x": 50,
-          "y": 62,
-          "sector": "sector-v2/h4/2",
-          "rank": 1016109,
-          "id": "h4_1"
+          "x": 100,
+          "y": 80,
+          "sector": "sector-v2/h4/5",
+          "rank": 1650268,
+          "id": "landmark-v2/h4/shards-1"
         },
         {
-          "x": 74,
-          "y": 54,
-          "sector": "sector-v2/h4/3",
-          "rank": 693362,
-          "id": "h4_2"
+          "x": 9,
+          "y": 38,
+          "sector": "sector-v2/h4/0",
+          "rank": 1153954,
+          "id": "landmark-v2/h4/arch-2"
         }
       ]
     },
@@ -91,25 +91,25 @@
       "reserved": 2102,
       "placements": [
         {
-          "x": 97,
-          "y": 50,
-          "sector": "sector-v2/r4/5",
-          "rank": 1159075,
-          "id": "r4_0"
-        },
-        {
-          "x": 68,
-          "y": 66,
+          "x": 66,
+          "y": 75,
           "sector": "sector-v2/r4/4",
-          "rank": 4304730,
-          "id": "r4_1"
+          "rank": 2119817,
+          "id": "landmark-v2/r4/shards-0"
         },
         {
-          "x": 93,
-          "y": 40,
-          "sector": "sector-v2/r4/5",
-          "rank": 5078044,
-          "id": "r4_2"
+          "x": 81,
+          "y": 85,
+          "sector": "sector-v2/r4/4",
+          "rank": 1496997,
+          "id": "landmark-v2/r4/monolith-1"
+        },
+        {
+          "x": 69,
+          "y": 73,
+          "sector": "sector-v2/r4/4",
+          "rank": 1529897,
+          "id": "landmark-v2/r4/aqueduct-2"
         }
       ]
     },
@@ -119,25 +119,25 @@
       "reserved": 1932,
       "placements": [
         {
-          "x": 37,
-          "y": 68,
-          "sector": "sector-v2/m4/2",
-          "rank": 206085,
-          "id": "m4_0"
+          "x": 98,
+          "y": 8,
+          "sector": "sector-v2/m4/5",
+          "rank": 1118983,
+          "id": "landmark-v2/m4/shards-0"
         },
         {
-          "x": 31,
-          "y": 27,
-          "sector": "sector-v2/m4/1",
-          "rank": 7473150,
-          "id": "m4_1"
+          "x": 88,
+          "y": 91,
+          "sector": "sector-v2/m4/7",
+          "rank": 3351201,
+          "id": "landmark-v2/m4/core-1"
         },
         {
-          "x": 82,
-          "y": 58,
-          "sector": "sector-v2/m4/6",
-          "rank": 53252,
-          "id": "m4_2"
+          "x": 72,
+          "y": 26,
+          "sector": "sector-v2/m4/3",
+          "rank": 2439501,
+          "id": "landmark-v2/m4/hoist-2"
         }
       ]
     },
@@ -147,25 +147,25 @@
       "reserved": 2037,
       "placements": [
         {
-          "x": 11,
-          "y": 38,
+          "x": 69,
+          "y": 41,
+          "sector": "sector-v2/s4/2",
+          "rank": 100396,
+          "id": "landmark-v2/s4/monolith-0"
+        },
+        {
+          "x": 34,
+          "y": 42,
           "sector": "sector-v2/s4/1",
-          "rank": 661397,
-          "id": "s4_0"
+          "rank": 1307554,
+          "id": "landmark-v2/s4/orb-1"
         },
         {
-          "x": 61,
-          "y": 94,
-          "sector": "sector-v2/s4/6",
-          "rank": 842062,
-          "id": "s4_1"
-        },
-        {
-          "x": 61,
-          "y": 24,
-          "sector": "sector-v2/s4/0",
-          "rank": 1933988,
-          "id": "s4_2"
+          "x": 15,
+          "y": 93,
+          "sector": "sector-v2/s4/4",
+          "rank": 2638469,
+          "id": "landmark-v2/s4/lectern-2"
         }
       ]
     },
@@ -175,25 +175,25 @@
       "reserved": 2403,
       "placements": [
         {
-          "x": 13,
-          "y": 58,
-          "sector": "sector-v2/l4/0",
-          "rank": 98904,
-          "id": "l4_0"
+          "x": 70,
+          "y": 63,
+          "sector": "sector-v2/l4/5",
+          "rank": 1460633,
+          "id": "landmark-v2/l4/throne-0"
         },
         {
-          "x": 73,
-          "y": 57,
-          "sector": "sector-v2/l4/5",
-          "rank": 228825,
-          "id": "l4_1"
+          "x": 47,
+          "y": 87,
+          "sector": "sector-v2/l4/2",
+          "rank": 2075635,
+          "id": "landmark-v2/l4/altar-1"
         },
         {
-          "x": 62,
-          "y": 40,
-          "sector": "sector-v2/l4/5",
-          "rank": 945208,
-          "id": "l4_2"
+          "x": 49,
+          "y": 83,
+          "sector": "sector-v2/l4/2",
+          "rank": 3764155,
+          "id": "landmark-v2/l4/steps-2"
         }
       ]
     }

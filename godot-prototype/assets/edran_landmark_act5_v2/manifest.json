@@ -11,7 +11,7 @@
   },
   "rows": [
     {
-      "id": "f4_0",
+      "id": "landmark-v2/f4/shards-0",
       "zoneId": "f4",
       "name": "Fragmento del eco",
       "footprint": [
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "id": "f4_1",
+      "id": "landmark-v2/f4/monolith-1",
       "zoneId": "f4",
       "name": "Hito de la memoria",
       "footprint": [
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "id": "f4_2",
+      "id": "landmark-v2/f4/arch-2",
       "zoneId": "f4",
       "name": "Pórtico fracturado",
       "footprint": [
@@ -316,7 +316,7 @@
       ]
     },
     {
-      "id": "c4_0",
+      "id": "landmark-v2/c4/monolith-0",
       "zoneId": "c4",
       "name": "Pilar radial",
       "footprint": [
@@ -413,7 +413,7 @@
       ]
     },
     {
-      "id": "c4_1",
+      "id": "landmark-v2/c4/orb-1",
       "zoneId": "c4",
       "name": "Espejo del silencio",
       "footprint": [
@@ -510,7 +510,7 @@
       ]
     },
     {
-      "id": "c4_2",
+      "id": "landmark-v2/c4/dome-2",
       "zoneId": "c4",
       "name": "Cámara de sombra",
       "footprint": [
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "id": "h4_0",
+      "id": "landmark-v2/h4/altar-0",
       "zoneId": "h4",
       "name": "Altar quebrado",
       "footprint": [
@@ -690,7 +690,7 @@
       ]
     },
     {
-      "id": "h4_1",
+      "id": "landmark-v2/h4/shards-1",
       "zoneId": "h4",
       "name": "Piedra del testigo",
       "footprint": [
@@ -787,7 +787,7 @@
       ]
     },
     {
-      "id": "h4_2",
+      "id": "landmark-v2/h4/arch-2",
       "zoneId": "h4",
       "name": "Pórtico de promesas",
       "footprint": [
@@ -898,7 +898,7 @@
       ]
     },
     {
-      "id": "r4_0",
+      "id": "landmark-v2/r4/shards-0",
       "zoneId": "r4",
       "name": "Astillas de obsidiana",
       "footprint": [
@@ -995,7 +995,7 @@
       ]
     },
     {
-      "id": "r4_1",
+      "id": "landmark-v2/r4/monolith-1",
       "zoneId": "r4",
       "name": "Vidrio negro",
       "footprint": [
@@ -1092,7 +1092,7 @@
       ]
     },
     {
-      "id": "r4_2",
+      "id": "landmark-v2/r4/aqueduct-2",
       "zoneId": "r4",
       "name": "Estribo del reflejo",
       "footprint": [
@@ -1203,7 +1203,7 @@
       ]
     },
     {
-      "id": "m4_0",
+      "id": "landmark-v2/m4/shards-0",
       "zoneId": "m4",
       "name": "Vena del pulso",
       "footprint": [
@@ -1300,7 +1300,7 @@
       ]
     },
     {
-      "id": "m4_1",
+      "id": "landmark-v2/m4/core-1",
       "zoneId": "m4",
       "name": "Núcleo oscuro",
       "footprint": [
@@ -1383,7 +1383,7 @@
       ]
     },
     {
-      "id": "m4_2",
+      "id": "landmark-v2/m4/hoist-2",
       "zoneId": "m4",
       "name": "Torno de la hondura",
       "footprint": [
@@ -1480,7 +1480,7 @@
       ]
     },
     {
-      "id": "s4_0",
+      "id": "landmark-v2/s4/monolith-0",
       "zoneId": "s4",
       "name": "Monolito del origen",
       "footprint": [
@@ -1577,7 +1577,7 @@
       ]
     },
     {
-      "id": "s4_1",
+      "id": "landmark-v2/s4/orb-1",
       "zoneId": "s4",
       "name": "Memoria del cielo",
       "footprint": [
@@ -1674,7 +1674,7 @@
       ]
     },
     {
-      "id": "s4_2",
+      "id": "landmark-v2/s4/lectern-2",
       "zoneId": "s4",
       "name": "Atril de los pactos",
       "footprint": [
@@ -1757,7 +1757,7 @@
       ]
     },
     {
-      "id": "l4_0",
+      "id": "landmark-v2/l4/throne-0",
       "zoneId": "l4",
       "name": "Trono de la ruptura",
       "footprint": [
@@ -1868,7 +1868,7 @@
       ]
     },
     {
-      "id": "l4_1",
+      "id": "landmark-v2/l4/altar-1",
       "zoneId": "l4",
       "name": "Sello final",
       "footprint": [
@@ -1965,7 +1965,7 @@
       ]
     },
     {
-      "id": "l4_2",
+      "id": "landmark-v2/l4/steps-2",
       "zoneId": "l4",
       "name": "Gradas de la convergencia",
       "footprint": [
