@@ -1,0 +1,327 @@
+{
+  "schema": "edran-quest-feedback-1",
+  "source": "90667ef403af1007924f9924da8ea9937e67a986",
+  "rows": [
+    {
+      "id": "regional-quest-v2/f1/survey",
+      "act": 1,
+      "zoneId": "f1",
+      "stepIds": [
+        "regional-quest-v2/f1/survey/inspect-1",
+        "regional-quest-v2/f1/survey/inspect-2",
+        "regional-quest-v2/f1/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/c1/survey",
+      "act": 1,
+      "zoneId": "c1",
+      "stepIds": [
+        "regional-quest-v2/c1/survey/inspect-1",
+        "regional-quest-v2/c1/survey/inspect-2",
+        "regional-quest-v2/c1/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/h1/survey",
+      "act": 1,
+      "zoneId": "h1",
+      "stepIds": [
+        "regional-quest-v2/h1/survey/inspect-1",
+        "regional-quest-v2/h1/survey/inspect-2",
+        "regional-quest-v2/h1/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/r1/survey",
+      "act": 1,
+      "zoneId": "r1",
+      "stepIds": [
+        "regional-quest-v2/r1/survey/inspect-1",
+        "regional-quest-v2/r1/survey/inspect-2",
+        "regional-quest-v2/r1/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/m1/survey",
+      "act": 1,
+      "zoneId": "m1",
+      "stepIds": [
+        "regional-quest-v2/m1/survey/inspect-1",
+        "regional-quest-v2/m1/survey/inspect-2",
+        "regional-quest-v2/m1/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/s1/survey",
+      "act": 1,
+      "zoneId": "s1",
+      "stepIds": [
+        "regional-quest-v2/s1/survey/inspect-1",
+        "regional-quest-v2/s1/survey/inspect-2",
+        "regional-quest-v2/s1/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/l1/survey",
+      "act": 1,
+      "zoneId": "l1",
+      "stepIds": [
+        "regional-quest-v2/l1/survey/inspect-1",
+        "regional-quest-v2/l1/survey/inspect-2",
+        "regional-quest-v2/l1/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/f2/survey",
+      "act": 2,
+      "zoneId": "f2",
+      "stepIds": [
+        "regional-quest-v2/f2/survey/inspect-1",
+        "regional-quest-v2/f2/survey/inspect-2",
+        "regional-quest-v2/f2/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/c2/survey",
+      "act": 2,
+      "zoneId": "c2",
+      "stepIds": [
+        "regional-quest-v2/c2/survey/inspect-1",
+        "regional-quest-v2/c2/survey/inspect-2",
+        "regional-quest-v2/c2/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/h2/survey",
+      "act": 2,
+      "zoneId": "h2",
+      "stepIds": [
+        "regional-quest-v2/h2/survey/inspect-1",
+        "regional-quest-v2/h2/survey/inspect-2",
+        "regional-quest-v2/h2/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/r2/survey",
+      "act": 2,
+      "zoneId": "r2",
+      "stepIds": [
+        "regional-quest-v2/r2/survey/inspect-1",
+        "regional-quest-v2/r2/survey/inspect-2",
+        "regional-quest-v2/r2/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/m2/survey",
+      "act": 2,
+      "zoneId": "m2",
+      "stepIds": [
+        "regional-quest-v2/m2/survey/inspect-1",
+        "regional-quest-v2/m2/survey/inspect-2",
+        "regional-quest-v2/m2/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/s2/survey",
+      "act": 2,
+      "zoneId": "s2",
+      "stepIds": [
+        "regional-quest-v2/s2/survey/inspect-1",
+        "regional-quest-v2/s2/survey/inspect-2",
+        "regional-quest-v2/s2/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/l2/survey",
+      "act": 2,
+      "zoneId": "l2",
+      "stepIds": [
+        "regional-quest-v2/l2/survey/inspect-1",
+        "regional-quest-v2/l2/survey/inspect-2",
+        "regional-quest-v2/l2/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/f3/survey",
+      "act": 3,
+      "zoneId": "f3",
+      "stepIds": [
+        "regional-quest-v2/f3/survey/inspect-1",
+        "regional-quest-v2/f3/survey/inspect-2",
+        "regional-quest-v2/f3/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/c3/survey",
+      "act": 3,
+      "zoneId": "c3",
+      "stepIds": [
+        "regional-quest-v2/c3/survey/inspect-1",
+        "regional-quest-v2/c3/survey/inspect-2",
+        "regional-quest-v2/c3/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/h3/survey",
+      "act": 3,
+      "zoneId": "h3",
+      "stepIds": [
+        "regional-quest-v2/h3/survey/inspect-1",
+        "regional-quest-v2/h3/survey/inspect-2",
+        "regional-quest-v2/h3/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/r3/survey",
+      "act": 3,
+      "zoneId": "r3",
+      "stepIds": [
+        "regional-quest-v2/r3/survey/inspect-1",
+        "regional-quest-v2/r3/survey/inspect-2",
+        "regional-quest-v2/r3/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/m3/survey",
+      "act": 3,
+      "zoneId": "m3",
+      "stepIds": [
+        "regional-quest-v2/m3/survey/inspect-1",
+        "regional-quest-v2/m3/survey/inspect-2",
+        "regional-quest-v2/m3/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/s3/survey",
+      "act": 3,
+      "zoneId": "s3",
+      "stepIds": [
+        "regional-quest-v2/s3/survey/inspect-1",
+        "regional-quest-v2/s3/survey/inspect-2",
+        "regional-quest-v2/s3/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/l3/survey",
+      "act": 3,
+      "zoneId": "l3",
+      "stepIds": [
+        "regional-quest-v2/l3/survey/inspect-1",
+        "regional-quest-v2/l3/survey/inspect-2",
+        "regional-quest-v2/l3/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/f4/survey",
+      "act": 4,
+      "zoneId": "f4",
+      "stepIds": [
+        "regional-quest-v2/f4/survey/inspect-1",
+        "regional-quest-v2/f4/survey/inspect-2",
+        "regional-quest-v2/f4/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/c4/survey",
+      "act": 4,
+      "zoneId": "c4",
+      "stepIds": [
+        "regional-quest-v2/c4/survey/inspect-1",
+        "regional-quest-v2/c4/survey/inspect-2",
+        "regional-quest-v2/c4/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/h4/survey",
+      "act": 4,
+      "zoneId": "h4",
+      "stepIds": [
+        "regional-quest-v2/h4/survey/inspect-1",
+        "regional-quest-v2/h4/survey/inspect-2",
+        "regional-quest-v2/h4/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/r4/survey",
+      "act": 4,
+      "zoneId": "r4",
+      "stepIds": [
+        "regional-quest-v2/r4/survey/inspect-1",
+        "regional-quest-v2/r4/survey/inspect-2",
+        "regional-quest-v2/r4/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/m4/survey",
+      "act": 4,
+      "zoneId": "m4",
+      "stepIds": [
+        "regional-quest-v2/m4/survey/inspect-1",
+        "regional-quest-v2/m4/survey/inspect-2",
+        "regional-quest-v2/m4/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/s4/survey",
+      "act": 4,
+      "zoneId": "s4",
+      "stepIds": [
+        "regional-quest-v2/s4/survey/inspect-1",
+        "regional-quest-v2/s4/survey/inspect-2",
+        "regional-quest-v2/s4/survey/report"
+      ],
+      "candidate": true
+    },
+    {
+      "id": "regional-quest-v2/l4/survey",
+      "act": 4,
+      "zoneId": "l4",
+      "stepIds": [
+        "regional-quest-v2/l4/survey/inspect-1",
+        "regional-quest-v2/l4/survey/inspect-2",
+        "regional-quest-v2/l4/survey/report"
+      ],
+      "candidate": true
+    }
+  ],
+  "states": [
+    "offered",
+    "active",
+    "completed",
+    "failed",
+    "cancelled"
+  ],
+  "kinds": [
+    "inspect",
+    "npc",
+    "event",
+    "objective"
+  ]
+}
