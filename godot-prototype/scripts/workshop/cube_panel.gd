@@ -132,6 +132,7 @@ func refresh() -> void:
 	pieces.clear()
 	for wrapper in state.shop.items:
 		var item: Dictionary = wrapper.original
+		if inventory.is_stashed(item.id):continue
 		var identity: Dictionary = authority.identity(item)
 		var suffix := ""
 		if identity.unique != null: suffix = " · " + identity.unique.name
