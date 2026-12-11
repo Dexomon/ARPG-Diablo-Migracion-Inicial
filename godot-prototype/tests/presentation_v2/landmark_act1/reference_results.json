@@ -1,0 +1,201 @@
+{
+  "checks": 573,
+  "report": [
+    {
+      "zone": "f0",
+      "placed": 3,
+      "reserved": 2304,
+      "placements": [
+        {
+          "x": 97,
+          "y": 7,
+          "sector": "sector-v2/f0/6",
+          "rank": 2507774,
+          "id": "landmark-v2/f0/root-crown"
+        },
+        {
+          "x": 13,
+          "y": 55,
+          "sector": "sector-v2/f0/2",
+          "rank": 2724216,
+          "id": "landmark-v2/f0/resin-spire"
+        },
+        {
+          "x": 64,
+          "y": 61,
+          "sector": "sector-v2/f0/5",
+          "rank": 696414,
+          "id": "landmark-v2/f0/watch-roost"
+        }
+      ]
+    },
+    {
+      "zone": "c0",
+      "placed": 3,
+      "reserved": 1087,
+      "placements": [
+        {
+          "x": 56,
+          "y": 11,
+          "sector": "sector-v2/c0/2",
+          "rank": 9506173,
+          "id": "landmark-v2/c0/ivy-tomb"
+        },
+        {
+          "x": 6,
+          "y": 18,
+          "sector": "sector-v2/c0/0",
+          "rank": 604917,
+          "id": "landmark-v2/c0/ring-column"
+        },
+        {
+          "x": 36,
+          "y": 12,
+          "sector": "sector-v2/c0/1",
+          "rank": 399947,
+          "id": "landmark-v2/c0/ossuary-door"
+        }
+      ]
+    },
+    {
+      "zone": "h0",
+      "placed": 3,
+      "reserved": 1213,
+      "placements": [
+        {
+          "x": 58,
+          "y": 17,
+          "sector": "sector-v2/h0/2",
+          "rank": 868054,
+          "id": "landmark-v2/h0/mill"
+        },
+        {
+          "x": 45,
+          "y": 8,
+          "sector": "sector-v2/h0/1",
+          "rank": 13844845,
+          "id": "landmark-v2/h0/well"
+        },
+        {
+          "x": 63,
+          "y": 5,
+          "sector": "sector-v2/h0/2",
+          "rank": 6429549,
+          "id": "landmark-v2/h0/granary"
+        }
+      ]
+    },
+    {
+      "zone": "l0",
+      "placed": 3,
+      "reserved": 955,
+      "placements": [
+        {
+          "x": 7,
+          "y": 44,
+          "sector": "sector-v2/l0/2",
+          "rank": 5022124,
+          "id": "landmark-v2/l0/crown-statue"
+        },
+        {
+          "x": 38,
+          "y": 34,
+          "sector": "sector-v2/l0/4",
+          "rank": 8456732,
+          "id": "landmark-v2/l0/procession"
+        },
+        {
+          "x": 44,
+          "y": 37,
+          "sector": "sector-v2/l0/5",
+          "rank": 1648154,
+          "id": "landmark-v2/l0/reliquary"
+        }
+      ]
+    },
+    {
+      "zone": "r0",
+      "placed": 3,
+      "reserved": 1467,
+      "placements": [
+        {
+          "x": 77,
+          "y": 8,
+          "sector": "sector-v2/r0/2",
+          "rank": 997239,
+          "id": "landmark-v2/r0/lantern-tower"
+        },
+        {
+          "x": 67,
+          "y": 58,
+          "sector": "sector-v2/r0/6",
+          "rank": 393925,
+          "id": "landmark-v2/r0/willow-isle"
+        },
+        {
+          "x": 20,
+          "y": 55,
+          "sector": "sector-v2/r0/5",
+          "rank": 437246,
+          "id": "landmark-v2/r0/reed-shrine"
+        }
+      ]
+    },
+    {
+      "zone": "m0",
+      "placed": 3,
+      "reserved": 1498,
+      "placements": [
+        {
+          "x": 31,
+          "y": 16,
+          "sector": "sector-v2/m0/1",
+          "rank": 4989310,
+          "id": "landmark-v2/m0/hoist"
+        },
+        {
+          "x": 20,
+          "y": 43,
+          "sector": "sector-v2/m0/6",
+          "rank": 507305,
+          "id": "landmark-v2/m0/ore-pile"
+        },
+        {
+          "x": 39,
+          "y": 16,
+          "sector": "sector-v2/m0/1",
+          "rank": 748311,
+          "id": "landmark-v2/m0/mine-marker"
+        }
+      ]
+    },
+    {
+      "zone": "s0",
+      "placed": 3,
+      "reserved": 1138,
+      "placements": [
+        {
+          "x": 23,
+          "y": 57,
+          "sector": "sector-v2/s0/4",
+          "rank": 4307267,
+          "id": "landmark-v2/s0/oath-altar"
+        },
+        {
+          "x": 47,
+          "y": 26,
+          "sector": "sector-v2/s0/3",
+          "rank": 558888,
+          "id": "landmark-v2/s0/seal-obelisk"
+        },
+        {
+          "x": 33,
+          "y": 25,
+          "sector": "sector-v2/s0/6",
+          "rank": 4420077,
+          "id": "landmark-v2/s0/votive-steps"
+        }
+      ]
+    }
+  ]
+}
