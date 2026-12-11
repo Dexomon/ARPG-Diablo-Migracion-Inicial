@@ -1,0 +1,2 @@
+# GODOT-084B
+Base #294 091b5f0b7f2c7cca04fa9c9264678e9c40095e1f. Weighted distribution and same-layout gap/density comparison, safe fallback to original by default. 8801 V8 checks/1100 synthetic allocations, 900 nonempty and 200 empty. Repro node godot-prototype/tests/world_v2/population_distribution/oracle.mjs. Synthetic weighting and gap cases, not actual GDScript population or geometry. Smoke written for 35 regions, not executed. No runtime or integration certificate.
