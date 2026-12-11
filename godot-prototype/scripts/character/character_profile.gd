@@ -67,7 +67,7 @@ static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expe
 	if input.schema != LEGACY_SCHEMA and (not input.get("passiveAtlas") is String or input.passiveAtlas.is_empty() or input.passiveAtlas.length() > Passive.MAX_RAW): return {}
 	if input.schema in [LEGACY_SCHEMA,ATLAS_SCHEMA] and input.has("skillLoadout"): return {}
 	if input.schema in [SKILLS_SCHEMA,SCHEMA] and not input.get("skillLoadout") is Dictionary: return {}
-	if input.schema != SCHEMA and (input.has("campaign") or input.has("favoriteIds")): return {}
+	if input.schema != SCHEMA and (input.has("campaign") or input.has("favoriteIds") or input.inventory.has("stash")): return {}
 	if input.schema == SCHEMA and (not input.get("campaign") is Dictionary or input.campaign.is_empty()): return {}
 	var waypoints:Variant=input.get("waypointZones",[])
 	if not waypoints is Array or waypoints.size()>5:return {}

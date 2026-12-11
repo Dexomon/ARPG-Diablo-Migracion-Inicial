@@ -5,12 +5,15 @@ var _shop: Dictionary
 var _equipped: Dictionary
 var _cls: String
 var _level: int
+var _stored:Dictionary={}
 var _api: Script
 
 func capture(authority, inventory, revision: int) -> Dictionary:
 	if not authority.ready() or not ResourceLoader.exists(Bridge.GemsPath): return {}
 	_shop = authority.snapshot().shop
 	_equipped = inventory.equipment()
+	_stored.clear()
+	for item in inventory.stash():_stored[item.id]=true
 	_cls = inventory.character_class
 	_level = inventory.level
 	_api = load(Bridge.GemsPath)
@@ -21,6 +24,7 @@ func targets(gem_id: String) -> Array:
 	var receipt := "preview/insert"
 	while receipt in _shop.receipts: receipt += "/x"
 	for wrapper in _shop.items:
+		if _stored.has(wrapper.original.id):continue
 		for index in wrapper.sockets.size():
 			if wrapper.sockets[index] != null: continue
 			var cmd := {"id":receipt,"type":"insert","gemId":gem_id,"itemId":wrapper.original.id,"index":index}

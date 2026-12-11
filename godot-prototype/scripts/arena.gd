@@ -44,6 +44,8 @@ var workshop_panel
 const ArtisanPanel = preload("res://scripts/ui/artisan_panel.gd")
 var artisan_panel
 const MerchantPanel = preload("res://scripts/ui/merchant_panel.gd")
+const StashPanel=preload("res://scripts/ui/stash_panel.gd")
+var stash_panel
 var merchant_panel
 var _outlined_enemy: Node3D
 # Fallback HUD focus is advisory only; cursor targeting remains immediate.
@@ -386,6 +388,11 @@ func _ready() -> void:
 			merchant_panel.character_id=Profile.campaign_id(selected_class,character_id)
 			merchant_panel.allowed=func(): return _merchant_contact()
 			add_child(merchant_panel)
+			if workshop.bind_stash_access(Profile.campaign_id(selected_class,character_id),_stash_contact):
+				stash_panel=StashPanel.new()
+				stash_panel.authority=workshop
+				stash_panel.inventory=inventory
+				add_child(stash_panel)
 	if workshop.cube_ready():
 		cube_panel = CubePanel.new()
 		cube_panel.authority = workshop
@@ -786,7 +793,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,stash_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -1522,6 +1529,7 @@ func _interaction_prompt() -> Dictionary:
 		var id: String = refuge_view.nearby(player)
 		if id in ["i0","i1","i2","i3"]: return _prompt("Entrar · "+RefugeView.NAMES[id])
 		if id == "world": return _prompt("Elegir destino")
+		if id == "stash" and stash_panel!=null:return _prompt("Abrir alijo")
 		if id == "smith" and workshop_panel != null: return _prompt("Abrir herrería")
 		if id == "cube" and cube_panel != null: return _prompt("Abrir Cubo")
 		if id in ["crypt","ruins","caverns"]:
@@ -1583,6 +1591,9 @@ func _interact() -> bool:
 		if id in ["i0","i1","i2","i3"]: return _enter_interior(id)
 		if id == "world":
 			_toggle_menu(region_panel)
+			return true
+		if id=="stash" and stash_panel!=null:
+			_toggle_menu(stash_panel)
 			return true
 		if id == "smith" and workshop_panel != null:
 			if artisan_panel != null:
@@ -1837,6 +1848,9 @@ func _campaign_snapshot() -> Dictionary:
 			services.append({"id":service.id,"available":true,"revision":_campaign_context_revision})
 		return campaign.snapshot(_campaign_dialogue,services)
 	return campaign.snapshot()
+
+func _stash_contact()->bool:
+	return calibrated and in_refuge and interior_view==null and not _transitioning and is_instance_valid(player) and player.health.alive() and is_instance_valid(refuge_view) and refuge_view.nearby(player)=="stash"
 
 func _merchant_contact() -> bool:
 	return calibrated and not _transitioning and not _changing_class and is_instance_valid(player) and player.health.alive() and interior_view!=null and interior_view.nearby(player)=="mercader"

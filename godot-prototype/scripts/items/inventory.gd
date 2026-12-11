@@ -5,6 +5,7 @@ const Item = preload("res://scripts/items/item.gd")
 const Catalog = preload("res://scripts/items/catalog.gd")
 const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
 const Inspection = preload("res://scripts/integration/item_inspection.gd")
+const StashRules=preload("res://scripts/stash_core/stash_rules.gd")
 const MODE_DEMO := "demo"
 const MODE_LOOT2 := "loot2"
 const MODE_UNAVAILABLE := "unavailable"
@@ -57,6 +58,9 @@ var character_class: String = "guerrero"
 var level: int = 1
 var _bag: Array[Dictionary] = []
 var _equipment: Dictionary = {}
+var _stash:Array[Dictionary]=[]
+var _revision:=0
+
 var _equipment_validator: Callable
 var _ownership_validator: Callable
 var _details_provider: Callable
@@ -78,7 +82,20 @@ func bag() -> Array[Dictionary]:
 func equipment() -> Dictionary:
 	return _equipment.duplicate(true)
 
+func stash() -> Array[Dictionary]:
+	return _stash.duplicate(true)
+
+func stash_count() -> int:
+	return _stash.size()
+
+func is_stashed(id:String)->bool:
+	return _stash.any(func(item):return item.id==id)
+
+func revision()->int:
+	return _revision
+
 func owns(id: String) -> bool:
+	if is_stashed(id):return true
 	for item in _bag:
 		if item.id == id:
 			return true
@@ -91,6 +108,7 @@ func add(item: Dictionary) -> bool:
 	if not _valid(item) or owns(item.id) or _bag.size() >= capacity or (_ownership_validator.is_valid() and not _ownership_validator.call(item)):
 		return false
 	_bag.append(item.duplicate(true))
+	_revision+=1
 	changed.emit()
 	return true
 
@@ -112,6 +130,7 @@ func equip(id: String) -> bool:
 		else:
 			_bag.remove_at(i)
 		_equipment[slot] = item
+		_revision+=1
 		changed.emit()
 		return true
 	return false
@@ -121,6 +140,7 @@ func unequip(slot: String) -> bool:
 		return false
 	_bag.append(_equipment[slot])
 	_equipment.erase(slot)
+	_revision+=1
 	changed.emit()
 	return true
 
@@ -132,6 +152,8 @@ func apply_workshop_owned(originals: Array, notify: bool = true) -> bool:
 	var equipped_by_id := {}
 	for item in _equipment.values():
 		equipped_by_id[item.id] = item
+	var stored_by_id:Dictionary={}
+	for item in _stash:stored_by_id[item.id]=item
 	var seen := {}
 	var next_bag: Array[Dictionary] = []
 	for item in originals:
@@ -141,27 +163,36 @@ func apply_workshop_owned(originals: Array, notify: bool = true) -> bool:
 		if equipped_by_id.has(item.id):
 			if equipped_by_id[item.id] != item:
 				return false
+		elif stored_by_id.has(item.id):
+			if stored_by_id[item.id]!=item:return false
 		else:
 			next_bag.append(item.duplicate(true))
+	for id in stored_by_id:
+		if not seen.has(id):return false
 	for id in equipped_by_id:
 		if not seen.has(id):
 			return false
 	if next_bag.size() > capacity:
 		return false
 	_bag = next_bag
+	_revision+=1
 	if notify:
 		changed.emit()
 	return true
 
 func export_state() -> Dictionary:
-	return {"bag":bag(),"equipment":equipment()}
+	var out:Dictionary={"bag":bag(),"equipment":equipment()}
+	if not _stash.is_empty():out.stash=stash()
+	return out
 
 # Restore only to a new canonical inventory. JSON numbers are normalized by
 # regenerating the verified piece; never trust affix or slot edits in a save.
 func restore_state(input: Dictionary) -> bool:
-	if _mode != MODE_LOOT2 or not _bag.is_empty() or not _equipment.is_empty(): return false
+	if _mode != MODE_LOOT2 or not _bag.is_empty() or not _equipment.is_empty() or not _stash.is_empty(): return false
 	if not input.get("bag") is Array or not input.get("equipment") is Dictionary: return false
 	if input.bag.size() > capacity or input.equipment.size() > LootBridge.SLOTS.size(): return false
+	var stored:Variant=input.get("stash",[])
+	if not stored is Array or stored.size()>StashRules.STASH_CAPACITY:return false
 	var seen := {}
 	var next_bag: Array[Dictionary] = []
 	var next_equipment := {}
@@ -178,6 +209,31 @@ func restore_state(input: Dictionary) -> bool:
 		if item.is_empty() or not _eligible(item): return false
 		seen[item.id] = true
 		next_equipment[slot] = item
+	var next_stash:Array[Dictionary]=[]
+	for original in stored:
+		if not original is Dictionary or not _valid(original) or seen.has(original.id):return false
+		var item:Dictionary=_loot.generate(original.origin,original.origin.seed,original.origin.ordinal)
+		if item.is_empty():return false
+		seen[item.id]=true
+		next_stash.append(item)
 	_bag = next_bag
 	_equipment = next_equipment
+	_stash=next_stash
+	_revision+=1
 	return true
+
+# Workshop calls after validating a fresh character/location-bound quote.
+# Move the exact original; no creation, deletion or mutation of item contents.
+func _move_stash(id:String,from:String,expected_revision:int)->bool:
+	if _mode!=MODE_LOOT2 or expected_revision!=_revision:return false
+	if from not in ["bag","stash"]:return false
+	var source:Array[Dictionary]=_bag if from=="bag" else _stash
+	var target:Array[Dictionary]=_stash if from=="bag" else _bag
+	if target.size()>=(StashRules.STASH_CAPACITY if from=="bag" else capacity):return false
+	for i in source.size():
+		if source[i].id!=id:continue
+		var item:Dictionary=source.pop_at(i)
+		target.append(item)
+		_revision+=1
+		return true
+	return false

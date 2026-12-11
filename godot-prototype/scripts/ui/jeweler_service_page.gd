@@ -53,6 +53,7 @@ func refresh()->void:
 	else:
 		for wrapper in state.shop.items:
 			var original:Dictionary=wrapper.original
+			if inventory.is_stashed(original.id):continue
 			var icon:Texture2D=_symbols.item_icon(original,authority.identity(original))
 			var title:String=inventory.label_for(original)
 			if operation=="add":

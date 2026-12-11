@@ -196,6 +196,7 @@ func refresh() -> void:
 	pieces.clear()
 	for item in state.shop.items:
 		var original: Dictionary = item.original
+		if inventory.is_stashed(original.id):continue
 		var identity:Dictionary=authority.identity(original)
 		var caption: String = _symbols.item_title(original,identity,inventory.label_for(original))
 		if identity.get("unique") is Dictionary: caption+=" · "+inventory.label_for(original)
