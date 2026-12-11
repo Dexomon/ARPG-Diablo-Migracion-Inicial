@@ -17,7 +17,8 @@ func _run()->void:
 		stable=stable and a==Affixes.select(id,{"archetype":"élite"})
 		seen[a.base]=true
 		if a.vampiric:vampires+=1
-	check(stable and seen.size()==3 and vampires>0 and vampires<1000,"deterministic selection and variety")
+	print("AFFIX_DISTRIBUTION: keys=",seen.keys()," vampires=",vampires," stable=",stable)
+	check(stable and seen.size()==3 and vampires>150 and vampires<350,"deterministic selection and variety")
 	check(Affixes.select("normal",{"archetype":"normal"}).is_empty() and Affixes.select("summon/f0/001",{"archetype":"élite"}).is_empty(),"ordinary and summons excluded")
 	for key in Affixes.BASE_IDS:
 		var actor:=Enemy.new()
