@@ -1,0 +1,2 @@
+# GODOT-093B
+Base #313 9468b6fd5f9aad9ae7cfa5a388007bbc28745266. 28 existing quests, 56 inspect references, 28 legacy report references. 2830 V8 reference checks/840 cases on actual quest/graph data; repeated graph check across seed labels, not geometry or actual seed tie-break. Repro node godot-prototype/tests/world_v2/campaign_objective_routes/oracle.mjs. Smoke 28 written not executed. NPC binding awaits candidate hub service integration; no invented i2 geometry or transition. No activation, saves, merge or C.
