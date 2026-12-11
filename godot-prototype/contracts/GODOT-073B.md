@@ -1,0 +1,2 @@
+# 073B acceptance
+Read-only checklist and inspect(zone,seed,difficulty) for 28 regions II–V. Graph comparison to legacy; exact candidate generation, audit, roster intersection, canonical sites/guardian, pacing and manifest. `valid` means candidate structural checks only. Blockers are not authorization; runtimeCertified and activationAllowed false. Target A #275 exact as documented; no runtime import. Hubs and reciprocal routes are graph references, not playable travel. No new actor or reward.
