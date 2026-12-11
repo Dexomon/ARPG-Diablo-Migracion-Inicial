@@ -781,6 +781,7 @@ func _clear_cursor_selection() -> void:
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
+	if is_instance_valid(hud):hud.clear_streak()
 	_alerted_region_packs.clear()
 	kill_streak.reset()
 	_region_spawn_pending.clear()
@@ -814,6 +815,7 @@ func _dispose_world() -> void:
 	_zone = null
 
 func _fresh_run(prefix: String) -> void:
+	if is_instance_valid(hud):hud.clear_streak()
 	_regional_shields.clear()
 	kill_streak.reset()
 	_run_id = prefix + ":" + Crypto.new().generate_random_bytes(16).hex_encode()
