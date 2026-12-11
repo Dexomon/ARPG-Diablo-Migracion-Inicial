@@ -1,0 +1,2 @@
+# GODOT-088B
+Base #303 016cfe97b57b0a9796ec447c5b28a4a2a358349d. 18 authored chains / 60 stages across five acts, reuse 063B/087B, canonical activity and graph return; pure confirmed evidence projection. 517 V8 checks/234 reference transition cases with actual variants and region graph. Oracle is JS reference, no actual placement, campaign event or Godot execution. Repro node godot-prototype/tests/world_v2/event_chains/oracle.mjs. Smoke written not run. No rewards, timers, authority, merges or saves.
