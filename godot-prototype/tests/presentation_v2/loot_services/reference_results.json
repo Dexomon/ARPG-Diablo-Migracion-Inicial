@@ -1,0 +1,28 @@
+{
+  "manifestChecks": 552,
+  "reference": {
+    "checks": 4758,
+    "summaries": {
+      "low": {
+        "active": 16,
+        "omitted": 465,
+        "collected": 31,
+        "first": "qa/001"
+      },
+      "standard": {
+        "active": 32,
+        "omitted": 449,
+        "collected": 31,
+        "first": "qa/001"
+      },
+      "high": {
+        "active": 64,
+        "omitted": 417,
+        "collected": 31,
+        "first": "qa/001"
+      }
+    },
+    "serviceCases": 125
+  },
+  "assetChecks": 36
+}
