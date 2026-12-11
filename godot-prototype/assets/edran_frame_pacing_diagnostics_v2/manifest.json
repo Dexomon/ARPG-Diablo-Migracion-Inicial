@@ -1,0 +1,31 @@
+{
+  "schema": "edran-frame-pacing-diagnostics-plan-1",
+  "sourceBlobs": {
+    "scripts/presentation_v2/asset_warmup/warmup.gd": "4a2a8e74cd1600155d2f472824bbb081f8b2eb22",
+    "scripts/presentation_v2/live_playtest_baseline/baseline.gd": "2ca81828737440d3f13035ee217885a2edc782ff",
+    "tools/feedback_qa/world_detail_qa/benchmark.gd": "556022258efb9112ff1cf5f7c6b99c8d1eec874f"
+  },
+  "scenarios": [
+    0,
+    32,
+    64,
+    128,
+    256
+  ],
+  "warmFrames": 20,
+  "defaultSamples": 30,
+  "fullSamples": 120,
+  "cap": 6000,
+  "percentile": "nearest-rank",
+  "metrics": [
+    "frameMs",
+    "nodes",
+    "resources",
+    "objects",
+    "staticMemoryBytes"
+  ],
+  "fixtureCases": 80,
+  "checks": 575,
+  "engineExecuted": false,
+  "results": null
+}

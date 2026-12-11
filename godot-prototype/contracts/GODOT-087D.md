@@ -1,0 +1,2 @@
+# 087D
+begin(opt_in,scenario,warm_frames,limit), observe() once/process_frame, active(), stop(), report(), clear(). Explicit opt-in and fixed scenario allowlist, no network/disk, count cap6000, zero samples => empty statistics; incomplete report completed=false. Real interval/monitor samples only; no GPU FPS inference. Tool requires --edran-frame-pacing and disposable checkout. No game integration or workflow.
