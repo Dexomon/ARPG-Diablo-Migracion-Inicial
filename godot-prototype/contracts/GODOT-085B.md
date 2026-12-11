@@ -1,0 +1,2 @@
+# 085B encounter role distribution
+project regenerates 083B alternative, restricts normal-slot substitutions to original 067B legal faction intersection; three descriptive composition modes. Ensures available roles appear, mono-role fallback legal, never invents cross-faction roles. Preserves elite and normal companion, slot IDs, positions, archetypes and count. No active combat, AI, summon, stat, cap or authority changes. Existing profiles and creature DTO source remain A. Runtime disabled. Internal candidate only.
