@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-075A",
-  "distributionBase": "b70fd3b614f0debaa62e8faa45850b72ce2c4eb4",
-  "sourceBase": "33de965baf032dd4f0337257cb1a52e0801a1832",
-  "sourceCommit": "951f9d6020503ae1689bc5de1fac111dc932e65d",
+  "release": "GODOT-076A",
+  "distributionBase": "624c3238eb92067e900490df8ba18cebeb7a11c7",
+  "sourceBase": "951f9d6020503ae1689bc5de1fac111dc932e65d",
+  "sourceCommit": "6d6cad95e72be4f6898a1230f5003b45ad1b2cf4",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -25,6 +25,7 @@
     "tests/kill_streak_smoke.gd",
     "tests/region_pack_activation_smoke.gd",
     "tests/telegraph_cache_smoke.gd",
-    "tests/basic_ranged_flights_smoke.gd"
+    "tests/basic_ranged_flights_smoke.gd",
+    "tests/region_summon_ledger_smoke.gd"
   ]
 }
