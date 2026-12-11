@@ -1,0 +1,4 @@
+# GODOT-028D — Frame pacing presentation
+Base #178 ac14ab257f3257b876875978ac58503613ab5738. Tres adaptadores aislados, sin modificaciones de gameplay ni de módulos anteriores. La inspección del código identifica creación por golpe de TorusMesh/StandardMaterial3D/Label3D/tween y reproductores por evento; se elimina esa creación explícita del candidato después de ready, no se atribuyen todos los tirones a ella. Smoke escrito: 600 frames, 48 pares texto/aro por frame, audio y FX, lease obsoleto, límites, pausa y clear. No ejecutado: Godot ausente. Oracle JS de política escrito; ver resultado real en PR. No afirmación de FPS, render, audio ni memoria. C reservado.
+
+Modelo de referencia ejecutado en V8: 144002 comprobaciones de límites, unicidad y lease obsoleto, 1000 frames sintéticos. No ejecución del script GDScript ni del archivo Node en disco; misma política reproducida en JS.
