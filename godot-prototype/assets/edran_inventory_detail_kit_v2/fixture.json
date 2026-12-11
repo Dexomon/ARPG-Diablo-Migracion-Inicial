@@ -1,0 +1,122 @@
+{
+  "confirmed": true,
+  "profileId": "fixture",
+  "revision": 1,
+  "id": "fixture/item",
+  "name": "Coraza de los antiguos talleres de la ciudadela — ejemplo de nombre largo",
+  "baseId": "pecho",
+  "slot": "pecho",
+  "rarity": "legendario",
+  "quality": "ancestral",
+  "equipped": false,
+  "favorite": true,
+  "eligible": true,
+  "fixture": true,
+  "requiredLevel": 20,
+  "ilvl": 25,
+  "identity": {},
+  "affixes": [
+    {
+      "label": "Atributo ilustrativo 1",
+      "value": "+1.00"
+    },
+    {
+      "label": "Atributo ilustrativo 2",
+      "value": "+2.00"
+    },
+    {
+      "label": "Atributo ilustrativo 3",
+      "value": "+3.00"
+    },
+    {
+      "label": "Atributo ilustrativo 4",
+      "value": "+4.00"
+    },
+    {
+      "label": "Atributo ilustrativo 5",
+      "value": "+5.00"
+    },
+    {
+      "label": "Atributo ilustrativo 6",
+      "value": "+6.00"
+    },
+    {
+      "label": "Atributo ilustrativo 7",
+      "value": "+7.00"
+    },
+    {
+      "label": "Atributo ilustrativo 8",
+      "value": "+8.00"
+    },
+    {
+      "label": "Atributo ilustrativo 9",
+      "value": "+9.00"
+    },
+    {
+      "label": "Atributo ilustrativo 10",
+      "value": "+10.00"
+    },
+    {
+      "label": "Atributo ilustrativo 11",
+      "value": "+11.00"
+    },
+    {
+      "label": "Atributo ilustrativo 12",
+      "value": "+12.00"
+    },
+    {
+      "label": "Atributo ilustrativo 13",
+      "value": "+13.00"
+    },
+    {
+      "label": "Atributo ilustrativo 14",
+      "value": "+14.00"
+    },
+    {
+      "label": "Atributo ilustrativo 15",
+      "value": "+15.00"
+    },
+    {
+      "label": "Atributo ilustrativo 16",
+      "value": "+16.00"
+    }
+  ],
+  "sockets": [
+    null,
+    {
+      "name": "Rubí (muestra)",
+      "rank": 1
+    }
+  ],
+  "maxSockets": 3,
+  "price": {
+    "amount": 1200,
+    "currency": "oro"
+  },
+  "comparison": {
+    "available": true,
+    "current": "Coraza ilustrativa equipada",
+    "metrics": [
+      {
+        "name": "DPS",
+        "old": 100,
+        "new": 110
+      },
+      {
+        "name": "Vida",
+        "old": 500,
+        "new": 475
+      },
+      {
+        "name": "Resistencia",
+        "old": 20,
+        "new": 20
+      },
+      {
+        "name": "Armadura",
+        "old": 30,
+        "new": 34
+      }
+    ]
+  }
+}
