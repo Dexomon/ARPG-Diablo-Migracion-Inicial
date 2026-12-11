@@ -1,0 +1,2 @@
+# GODOT-083B
+Base #292 634071453211c717f9d7ddea7a5630f2bcbff26c. Pure whole-pack placement, explicit faction and member budget, saturated fallback; compact rectangles reserve margin and DTO. 33218 V8 checks / 1500 synthetic rectangular grids, 1333 placed/1667 omitted synthetic requests. Repro node godot-prototype/tests/world_v2/pack_placement_adapter/oracle.mjs. Smoke for 35 regions written not executed; no actual placement, roster, engine or physical QA certified. No activation, merges, saves or C.
