@@ -1,0 +1,2 @@
+# 081D
+consume(confirmed,actor_id,guardian_id,revision,inspection_snapshot)->bool. Only fields name,boss,phase,shield,shieldMax,windup read. Phase 0 hides phase; 1–4 used directly, no +1. Missing/invalid values reject atomically; caller clears old actor on deselection or invalid selection; same actor revisions monotonic. Trusted IDs from A, not inferred by name. Five original emblems reused, fallback text. No clock, inferred action, geometry or authority. clear().
