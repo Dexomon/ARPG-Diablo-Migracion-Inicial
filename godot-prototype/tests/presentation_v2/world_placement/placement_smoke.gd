@@ -11,6 +11,7 @@ func check(ok:bool,msg:String)->void:
 func _initialize()->void: call_deferred("_run")
 func _run()->void:
 	var bridge:=Bridge.new()
+	var reference:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://tests/presentation_v2/world_placement/reference_results.json"))
 	for id in ["f0","c0","h0","r0","m0","s0","l0"]:
 		var layout:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(BASE+id+".json"))
 		var copy:=layout.duplicate(true)
@@ -21,6 +22,8 @@ func _run()->void:
 			check(p==bridge.plan(layout,quality),"determinism")
 			check(layout==copy,"immutable")
 			check(p.summary.instances<=512 and p.summary.triangleEstimateLod0<=60000,"caps")
+			for key in reference.expectedSummaries[id][quality]:
+				check(int(p.summary[key])==int(reference.expectedSummaries[id][quality][key]),"oracle parity "+id+"/"+quality+"/"+key)
 			var cells:Dictionary={}
 			for sector in p.sectors:
 				check(sector.placements.size()<=p.summary.sectorCap,"sector cap")

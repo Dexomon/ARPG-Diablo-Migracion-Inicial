@@ -117,5 +117,239 @@
         "triangleCap": 60000
       }
     }
-  ]
+  ],
+  "publishedOracle": {
+    "cases": 105,
+    "checks": 38050,
+    "fixtureChecks": 17829,
+    "syntheticChecks": 20214,
+    "malformedChecks": 7
+  },
+  "expectedSummaries": {
+    "f0": {
+      "low": {
+        "instances": 72,
+        "triangleEstimateLod0": 6960,
+        "triangleEstimateLod1": 3232,
+        "reservedCells": 2304,
+        "occupiedCells": 72,
+        "sectorCap": 8,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "standard": {
+        "instances": 144,
+        "triangleEstimateLod0": 14232,
+        "triangleEstimateLod1": 6528,
+        "reservedCells": 2304,
+        "occupiedCells": 144,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "high": {
+        "instances": 216,
+        "triangleEstimateLod0": 21436,
+        "triangleEstimateLod1": 9732,
+        "reservedCells": 2304,
+        "occupiedCells": 216,
+        "sectorCap": 24,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    "c0": {
+      "low": {
+        "instances": 56,
+        "triangleEstimateLod0": 5904,
+        "triangleEstimateLod1": 3024,
+        "reservedCells": 1087,
+        "occupiedCells": 56,
+        "sectorCap": 8,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "standard": {
+        "instances": 112,
+        "triangleEstimateLod0": 12028,
+        "triangleEstimateLod1": 6128,
+        "reservedCells": 1087,
+        "occupiedCells": 112,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "high": {
+        "instances": 168,
+        "triangleEstimateLod0": 18020,
+        "triangleEstimateLod1": 9140,
+        "reservedCells": 1087,
+        "occupiedCells": 168,
+        "sectorCap": 24,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    "h0": {
+      "low": {
+        "instances": 56,
+        "triangleEstimateLod0": 4408,
+        "triangleEstimateLod1": 2052,
+        "reservedCells": 1213,
+        "occupiedCells": 76,
+        "sectorCap": 8,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "standard": {
+        "instances": 112,
+        "triangleEstimateLod0": 9024,
+        "triangleEstimateLod1": 3884,
+        "reservedCells": 1213,
+        "occupiedCells": 144,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "high": {
+        "instances": 168,
+        "triangleEstimateLod0": 13460,
+        "triangleEstimateLod1": 5684,
+        "reservedCells": 1213,
+        "occupiedCells": 210,
+        "sectorCap": 24,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    "r0": {
+      "low": {
+        "instances": 56,
+        "triangleEstimateLod0": 7068,
+        "triangleEstimateLod1": 3008,
+        "reservedCells": 1467,
+        "occupiedCells": 56,
+        "sectorCap": 8,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "standard": {
+        "instances": 112,
+        "triangleEstimateLod0": 14260,
+        "triangleEstimateLod1": 6124,
+        "reservedCells": 1467,
+        "occupiedCells": 112,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "high": {
+        "instances": 168,
+        "triangleEstimateLod0": 21416,
+        "triangleEstimateLod1": 9252,
+        "reservedCells": 1467,
+        "occupiedCells": 168,
+        "sectorCap": 24,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    "m0": {
+      "low": {
+        "instances": 64,
+        "triangleEstimateLod0": 5328,
+        "triangleEstimateLod1": 2640,
+        "reservedCells": 1498,
+        "occupiedCells": 64,
+        "sectorCap": 8,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "standard": {
+        "instances": 128,
+        "triangleEstimateLod0": 10608,
+        "triangleEstimateLod1": 5344,
+        "reservedCells": 1498,
+        "occupiedCells": 128,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "high": {
+        "instances": 192,
+        "triangleEstimateLod0": 15936,
+        "triangleEstimateLod1": 8204,
+        "reservedCells": 1498,
+        "occupiedCells": 192,
+        "sectorCap": 24,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    "s0": {
+      "low": {
+        "instances": 56,
+        "triangleEstimateLod0": 5232,
+        "triangleEstimateLod1": 2556,
+        "reservedCells": 1138,
+        "occupiedCells": 56,
+        "sectorCap": 8,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "standard": {
+        "instances": 112,
+        "triangleEstimateLod0": 10732,
+        "triangleEstimateLod1": 5216,
+        "reservedCells": 1138,
+        "occupiedCells": 112,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "high": {
+        "instances": 168,
+        "triangleEstimateLod0": 16016,
+        "triangleEstimateLod1": 7672,
+        "reservedCells": 1138,
+        "occupiedCells": 168,
+        "sectorCap": 24,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    },
+    "l0": {
+      "low": {
+        "instances": 48,
+        "triangleEstimateLod0": 5180,
+        "triangleEstimateLod1": 2648,
+        "reservedCells": 955,
+        "occupiedCells": 48,
+        "sectorCap": 8,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "standard": {
+        "instances": 96,
+        "triangleEstimateLod0": 10228,
+        "triangleEstimateLod1": 5204,
+        "reservedCells": 955,
+        "occupiedCells": 96,
+        "sectorCap": 16,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      },
+      "high": {
+        "instances": 144,
+        "triangleEstimateLod0": 15408,
+        "triangleEstimateLod1": 7896,
+        "reservedCells": 955,
+        "occupiedCells": 144,
+        "sectorCap": 24,
+        "zoneCap": 512,
+        "triangleCap": 60000
+      }
+    }
+  },
+  "distinctChecks": 216040
 }
