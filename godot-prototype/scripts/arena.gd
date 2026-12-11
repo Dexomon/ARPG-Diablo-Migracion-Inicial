@@ -1261,7 +1261,7 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 	_refresh_regional_auras(aura_actors)
 	_region_population_last_batch=0
 	if not immediate:
-		_region_population_last_batch=_tick_regional_summoners(origin)
+		_region_population_last_batch=_tick_regional_boss_reinforcements(origin)+_tick_regional_summoners(origin)
 		alive_nodes+=_region_population_last_batch
 	_region_population_peak_nodes=maxi(_region_population_peak_nodes,alive_nodes)
 	if _region_spawn_pending.is_empty():
@@ -1330,6 +1330,46 @@ func _refresh_regional_auras(actors:Array[Node3D])->void:
 							nearest=leader
 		actor.set_aura_source(nearest)
 
+# At most one guardian reinforcement group per population tick. Candidate cells
+# exclude canonical anchors, reserved POIs, waypoints and live actors.
+func _tick_regional_boss_reinforcements(origin:Vector3)->int:
+	if region_journey==null or get_tree().paused or _transitioning:return 0
+	var actors:Array=get_tree().get_nodes_in_group("enemies")
+	var reserved:Dictionary={}
+	for row in region_layout.spawns+region_layout.gates+region_layout.props+[region_layout.entrance]+region_view.site_placements:
+		reserved[Vector2i(row.x,row.y)]=true
+	if not region_view.waypoint_placement.is_empty():
+		var waypoint:Dictionary=region_view.waypoint_placement.cell
+		var center:=Vector2i(waypoint.x,waypoint.y)
+		for d in [Vector2i.ZERO,Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:reserved[center+d]=true
+	for actor in actors:
+		if is_instance_valid(actor) and actor.get_parent()==_zone and actor.health.alive():reserved[region_view.cell_at(actor.global_position)]=true
+	for actor in actors:
+		if not is_instance_valid(actor) or actor.get_parent()!=_zone or not actor.health.alive() or not actor.phases_enabled or actor.phase_stage<1:continue
+		if actor.global_position.distance_squared_to(origin)>28.0*28.0:continue
+		var id:String=str(actor.get_meta("region_spawn_id",""))
+		if region_journey.boss_reinforced(id):continue
+		var center:Vector2i=region_view.cell_at(actor.global_position)
+		var cells:Array[Vector2i]=[]
+		for radius in range(1,4):
+			for dx in range(-radius,radius+1):
+				for dz in range(-radius,radius+1):
+					if maxi(absi(dx),absi(dz))!=radius:continue
+					var cell:=center+Vector2i(dx,dz)
+					if reserved.has(cell) or not region_view.walkable(cell) or region_view.distance_tiles(center,cell)<0:continue
+					cells.append(cell)
+					reserved[cell]=true
+					if cells.size()==4:break
+				if cells.size()==4:break
+			if cells.size()==4:break
+		if cells.size()!=4:continue
+		var rows:Array=region_journey.register_boss_reinforcements(id,cells,battle)
+		for row in rows:_spawn(region_view.position_for_member(row.spawn),false,row.profile,row.spawn.id,row.creature)
+		if not rows.is_empty():
+			hud.notice.text="El guardián convocó refuerzos"
+			return rows.size()
+	return 0
+
 func _tick_regional_summoners(origin:Vector3)->int:
 	if region_journey==null or get_tree().paused or _transitioning:return 0
 	var created:=0
@@ -1375,6 +1415,9 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	if calibrated:
 		var encounter_level := mini(70, inventory.level + (1 if boss else 0))
 		enemy.encounter_profile = profile.duplicate(true) if not profile.is_empty() else battle.encounter(encounter_level,difficulty,"minijefe" if boss else "normal")
+	if region_journey!=null and boss and profile.get("archetype","")=="jefe":
+		enemy.phases_enabled=true
+		enemy.boss_phase_changed.connect(func(stage:int):hud.notice.text="%s · Fase %d"%[enemy.display_name,stage+1])
 	if region_journey!=null and not boss and campaign_elite_id.is_empty() and not creature.get("wanderingBoss",false):
 		enemy.regional_leader=Enemy.leader_eligible(spawn_id,enemy.encounter_profile)
 	enemy.defeated.connect(_on_enemy_defeated)
