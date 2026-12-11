@@ -67,9 +67,10 @@ func inspection(slot: int) -> Dictionary:
 	return q
 
 func cast(slot: int) -> bool:
-	var started:int=player.action_trace.begin() if player.action_trace!=null else -1
+	var trace=player.action_trace if "action_trace" in player else null
+	var started:int=trace.begin() if trace!=null else -1
 	var result:bool=_cast_impl(slot)
-	if started>=0:player.action_trace.end("skill_cast",started)
+	if started>=0:trace.end("skill_cast",started)
 	return result
 
 func _cast_impl(slot: int) -> bool:

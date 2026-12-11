@@ -895,7 +895,7 @@ func _return_title() -> bool:
 
 func _exit_tree() -> void:
 	if action_trace.enabled:
-		var metadata:Dictionary={"renderer":RenderingServer.get_current_rendering_method(),"engine":Engine.get_version_info().get("string",""),"cache":workshop.preview_diagnostics() if workshop.ready() else {}}
+		var metadata:Dictionary={"renderer":ProjectSettings.get_setting("rendering/renderer/rendering_method","unknown"),"engine":Engine.get_version_info().get("string",""),"cache":workshop.preview_diagnostics() if workshop.ready() else {}}
 		if action_trace.export_report("user://edran-action-profile.json",metadata):print("EDRAN action profile: ",ProjectSettings.globalize_path("user://edran-action-profile.json"))
 	_exiting = true
 	if _owns_menu_pause:

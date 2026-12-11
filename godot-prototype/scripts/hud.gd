@@ -49,6 +49,7 @@ var _skill_hud_key:Array=[]
 var _skill_hud_updates:=0
 var _last_prompt:Dictionary={}
 var _last_prompt_valid:=false
+var _last_prompt_key:=""
 
 func _frame(parent: Control, preset: int, offsets: Vector4) -> VBoxContainer:
 	var panel := PanelContainer.new()
@@ -350,13 +351,12 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 
 # A prompt describes a current contact, never grants interaction permission.
 func set_interaction(info: Dictionary) -> void:
-	if _last_prompt_valid and _last_prompt==info:return
-	_last_prompt=info.duplicate(true)
-	_last_prompt_valid=true
 	var has_prompt := not info.is_empty()
 	_interaction_panel.visible=has_prompt
 	notice.visible=not has_prompt
-	if not has_prompt: return
+	if not has_prompt:
+		_last_prompt_valid=false
+		return
 	var enabled: bool=info.get("available",false)
 	var key_name:="E"
 	if InputMap.has_action("interact"):
@@ -364,6 +364,10 @@ func set_interaction(info: Dictionary) -> void:
 			if event is InputEventKey:
 				key_name=OS.get_keycode_string(event.physical_keycode if event.physical_keycode!=0 else event.keycode)
 				break
+	if _last_prompt_valid and _last_prompt==info and _last_prompt_key==key_name:return
+	_last_prompt=info.duplicate(true)
+	_last_prompt_key=key_name
+	_last_prompt_valid=true
 	_interaction_key.text=key_name if enabled else "—"
 	_interaction_text.text=str(info.get("text",""))
 	_interaction_text.tooltip_text=_interaction_text.text
