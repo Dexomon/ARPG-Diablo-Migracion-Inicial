@@ -34,5 +34,9 @@ func _initialize()->void:
 	check(Packs.select(edge,Vector3.ZERO,42.0,5).is_empty(),"never split over-budget group")
 	check(Packs.select(edge,Vector3.ZERO,40.0,32).is_empty(),"not yet in activation radius")
 	check(Packs.select(edge,Vector3.ZERO,42.0,0).is_empty(),"zero budget")
+	var event:=_pack("006",8,20.0)
+	for row in event:row.spawn["eventId"]="event/f0/00"
+	check(Packs.select(event,Vector3.ZERO,68.0,32).is_empty(),"event stays hidden before contact")
+	check(Packs.select(event,Vector3(10,0,0),68.0,32).size()==8,"event triggers as full pack near player")
 	print("REGION_PACK_ACTIVATION: ",checks-failures,"/",checks)
 	quit(1 if failures else 0)

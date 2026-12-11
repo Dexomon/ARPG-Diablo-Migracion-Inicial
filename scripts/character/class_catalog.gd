@@ -5,11 +5,11 @@ const DEFAULT := "guerrero"
 const IDS := ["guerrero","cazador","arcanista","paladín","asesino","nigromante","monje"]
 const DEFINITIONS := {
 	"guerrero":{"name":"Guerrero","attribute":"str","color":"#c29961","reach":2.4,"shape":"arc","asset":"res://assets/models/warrior_reference.glb","description":"Combate cercano y guardia."},
-	"cazador":{"name":"Cazador","attribute":"dex","color":"#81b586","reach":7.0,"shape":"single","asset":"","description":"Ataque dirigido a distancia."},
-	"arcanista":{"name":"Arcanista","attribute":"int","color":"#a39be1","reach":5.5,"shape":"single","asset":"","description":"Pulso de área y proyectil arcano."},
+	"cazador":{"name":"Cazador","attribute":"dex","color":"#81b586","reach":64.0,"shape":"single","asset":"","description":"Ataque dirigido a distancia."},
+	"arcanista":{"name":"Arcanista","attribute":"int","color":"#a39be1","reach":64.0,"shape":"single","asset":"","description":"Pulso de área y proyectil arcano."},
 	"paladín":{"name":"Paladín","attribute":"str","color":"#dfcd9d","reach":2.4,"shape":"arc","asset":"","description":"Defensa y golpes de luz."},
 	"asesino":{"name":"Asesino","attribute":"dex","color":"#8a8690","reach":2.1,"shape":"arc","asset":"","description":"Ataques cercanos y rápidos."},
-	"nigromante":{"name":"Nigromante","attribute":"int","color":"#8599b9","reach":5.0,"shape":"single","asset":"","description":"Poder umbrío a distancia; invocaciones pendientes."},
+	"nigromante":{"name":"Nigromante","attribute":"int","color":"#8599b9","reach":64.0,"shape":"single","asset":"","description":"Poder umbrío a distancia; invocaciones pendientes."},
 	"monje":{"name":"Monje","attribute":"dex","color":"#cb9578","reach":2.2,"shape":"arc","asset":"","description":"Golpes cercanos y concentración."}
 }
 

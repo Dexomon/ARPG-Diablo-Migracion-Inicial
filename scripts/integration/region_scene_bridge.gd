@@ -8,6 +8,8 @@ const Content = preload("res://scripts/encounter_core/encounter_content.gd")
 const Creatures = preload("res://scripts/encounter_core/creature_catalog.gd")
 const Travel = preload("res://scripts/world_core/world_travel.gd")
 const Population = preload("res://scripts/integration/region_population.gd")
+const Summons=preload("res://scripts/integration/region_summon_ledger.gd")
+var summons=Summons.new()
 var travel = Travel.new()
 var seed: int
 var difficulty: int
@@ -18,6 +20,8 @@ var _configured := false
 var campaign # optional, actual campaign authority owned by Arena
 var _sites_found: Dictionary = {}
 var _site_results: Dictionary = {}
+var _random_event_started:Dictionary={}
+var _random_event_finished:Dictionary={}
 const Sites = preload("res://scripts/open_world_content/catalog.gd")
 
 func configure(id: String, world_seed: int, difficulty_index: int) -> bool:
@@ -58,6 +62,9 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 		for spawn in members:
 			if spawn.id != spawn.baseId:
 				var companion := companion_content(layout,spawn,pools,cursors,creatures.get(spawn.baseId,{}))
+				if companion.is_empty() and spawn.has("eventId"):
+					spawn.archetype="normal"
+					companion=companion_content(layout,spawn,pools,cursors,creatures.get(spawn.baseId,{}))
 				if companion.is_empty(): return {}
 				creatures[spawn.id] = companion
 			var profile: Dictionary = battle.encounter(spawn.level,layout.difficultyIndex,spawn.archetype)
@@ -203,3 +210,54 @@ static func companion_content(layout: Dictionary,member: Dictionary,pools: Dicti
 	var row:Dictionary=candidates[index%candidates.size()]
 	cursors[key]=index+1
 	return {"spawnId":member.id,"creatureId":row.id,"role":row.role,"modelKey":row.modelKey,"patternId":row.patternId,"tint":row.tint,"archetype":archetype,"level":member.level}
+
+# Only Arena can supply a living owner from the current scene. Register the
+# new member in the same expedition ledger before spawning a node.
+func register_summon(owner_id:String,slot:int,cell:Vector2i,battle)->Dictionary:
+	var current:=zone()
+	var data:Dictionary=_prepared.get(current,{})
+	if data.is_empty() or defeated(owner_id) or not data.creatures.has(owner_id) or not data.profiles.has(owner_id):return {}
+	var owner:Dictionary=data.creatures[owner_id]
+	if not Summons.eligible(owner_id,str(owner.creatureId)) or owner.archetype=="jefe":return {}
+	var id:=summons.next_id(current,owner_id,slot)
+	if id.is_empty() or data.creatures.has(id) or not _inside(data.layout,cell) or data.layout.tiles[cell.y][cell.x]!=0:return {}
+	for row in data.layout.gates+data.layout.props+[data.layout.entrance]:
+		if Vector2i(row.x,row.y)==cell:return {}
+	var pool:Array[Dictionary]=[]
+	for row in Creatures.list_for_zone(current,"normal"):
+		if row.role!="support" and faction(row.id)==faction(str(owner.creatureId)):pool.append(row)
+	if pool.is_empty():return {}
+	var creature:Dictionary=pool[posmod(id.hash(),pool.size())]
+	var level:int=data.profiles[owner_id].level
+	var profile:Dictionary=battle.encounter(level,data.layout.difficultyIndex,"normal")
+	if profile.is_empty():return {}
+	var angle:=TAU*float(slot)/3.0
+	var member:Dictionary={"id":id,"baseId":id,"archetype":"normal","level":level,"x":cell.x,"y":cell.y,"offsetX":cos(angle)*1.4,"offsetZ":sin(angle)*1.4,"summonedBy":owner_id}
+	var content:Dictionary={"spawnId":id,"creatureId":creature.id,"role":creature.role,"modelKey":creature.modelKey,"patternId":creature.patternId,"tint":creature.tint,"archetype":"normal","level":level}
+	if not summons.commit(current,owner_id,slot,id):return {}
+	data.members.append(member)
+	data.profiles[id]=profile
+	data.creatures[id]=content
+	return {"spawn":member,"profile":profile,"creature":content}
+
+func start_random_event(event_id:String)->bool:
+	if _random_event_started.has(event_id) or not _prepared.has(zone()):return false
+	for row in _prepared[zone()].members:
+		if row.get("eventId","")==event_id and not defeated(row.id):
+			_random_event_started[event_id]=true
+			return true
+	return false
+
+func complete_random_event(spawn_id:String)->String:
+	if not _prepared.has(zone()) or not defeated(spawn_id):return ""
+	var members:Array=_prepared[zone()].members
+	var event_id:=""
+	for row in members:
+		if row.id==spawn_id:
+			event_id=str(row.get("eventId",""))
+			break
+	if event_id.is_empty() or not _random_event_started.has(event_id) or _random_event_finished.has(event_id):return ""
+	for row in members:
+		if row.get("eventId","")==event_id and not defeated(row.id):return ""
+	_random_event_finished[event_id]=true
+	return event_id

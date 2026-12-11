@@ -38,16 +38,22 @@ func _run()->void:
 		check(e.health.current==72 and reports==[1],"one confirmed damage on contact "+cls)
 		p.basic_flights.tick(1.0)
 		check(e.health.current==72 and reports==[1],"no replay "+cls)
-		e.global_position=Vector3(0,0,-20)
+		e.global_position=Vector3(0,0,-24)
+		await physics_frame
+		await physics_frame
+		check(p._release_basic_ranged(),"long shot launches "+cls)
+		p.basic_flights.tick(.8)
+		check(reports==[1,1] and e.health.current==44,"hit at 24m "+cls)
+		e.global_position=Vector3(0,0,-80)
 		await physics_frame
 		await physics_frame
 		check(p._release_basic_ranged(),"empty shot still launches "+cls)
-		p.basic_flights.tick(1.0)
-		check(reports==[1,0] and e.health.current==72 and p.basic_flights.inspection().allocated==1,"range miss and reused slot "+cls)
+		p.basic_flights.tick(2.0)
+		check(reports==[1,1,0] and e.health.current==44 and p.basic_flights.inspection().allocated==1,"range miss and reused slot "+cls)
 		p._release_basic_ranged()
 		p.clear_basic_flights()
 		p.basic_flights.tick(1.0)
-		check(reports==[1,0] and p.basic_flights.inspection().active==0 and not p.basic_flights.inspection().rangeVisible,"world clear cancels without fake hit "+cls)
+		check(reports==[1,1,0] and p.basic_flights.inspection().active==0 and not p.basic_flights.inspection().rangeVisible,"world clear cancels without fake hit "+cls)
 		e.free()
 		p.free()
 	var melee:=Player.new()

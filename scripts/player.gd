@@ -324,14 +324,14 @@ func _try_manual_legacy(id:String)->bool:
 func _wants_basic_attack() -> bool:
 	_attack_target_id=0
 	if Input.is_action_pressed("attack") or (not block_menu_click and Input.is_action_pressed("attack_mouse")):
-		var aimed:=cursor_aim()
+		var aimed:=cursor_aim(float(_class_spec.reach))
 		if not aimed.is_empty():
 			heading=aimed.aim
 			_attack_target_id=aimed.targetId
 		return true
 	if attack_mode != 2: return false
 	var closest: Node3D = null
-	var best := float(_class_spec.reach) * .9
+	var best := minf(float(_class_spec.reach)*.9,18.0) if _class_spec.shape=="single" else float(_class_spec.reach)*.9
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or not enemy.health.alive(): continue
 		var distance := global_position.distance_to(enemy.global_position)
@@ -479,9 +479,10 @@ func _release_basic_ranged(resolver:Callable=Callable())->bool:
 	var capture:=func(actor:Node3D)->bool:
 		chosen.append(actor)
 		return true
-	Targeting.resolve(self,_attack_heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":_class_spec.reach,"damage":28},capture,_attack_target_id)
+	Targeting.resolve(self,_attack_heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":float(_class_spec.reach) if _attack_target_id!=0 else 10.0,"damage":28},capture,_attack_target_id)
 	var forward:=_attack_heading
-	if not chosen.is_empty():
+	# Long-range cursor shots follow the aim unless an explicit or nearby assisted target is selected.
+	if not chosen.is_empty() and (_attack_target_id==0 or chosen[0].get_instance_id()==_attack_target_id):
 		forward=chosen[0].global_position-global_position
 		forward.y=0.0
 		if forward.length_squared()<.00001:forward=_attack_heading

@@ -337,9 +337,9 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	_icons[0].texture=_symbols.icon("attack")
 	_skills[0].text="F"
 	var basic_range:float=float(Classes.definition(player.character_class).get("reach",0.0))
-	_slot_tiles[0].tooltip_text="Ataque básico · alcance %.1f m"%basic_range
+	_slot_tiles[0].tooltip_text=("Ataque básico · largo alcance (hasta %.0f m) · guía cercana de 10 m"%basic_range) if basic_range>=64.0 else "Ataque básico · alcance %.1f m"%basic_range
 	_slot_tiles[0].mouse_filter=Control.MOUSE_FILTER_PASS
-	_skill_status[0].text = "%.1fs" % player.cooldown if player.cooldown > 0 else "%.1f m"%basic_range
+	_skill_status[0].text = "%.1fs" % player.cooldown if player.cooldown > 0 else ("Distancia" if basic_range>=64.0 else "%.1f m"%basic_range)
 	_skill_cooldown[0].value = 1.0-clampf(player.cooldown/maxf(.001,player._attack_duration()),0,1)
 	_icons[7].texture=_item_symbols.resource_icon("potion")
 	if _icons[7].texture==null: _icons[7].texture=_symbols.icon("potion")

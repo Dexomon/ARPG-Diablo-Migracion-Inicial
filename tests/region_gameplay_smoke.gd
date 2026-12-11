@@ -22,6 +22,8 @@ func _run() -> void:
 	var probe = Bridge.new()
 	verify(probe.configure("test-world",713,0),"isolated travel authority")
 	var prepared: Dictionary = probe.prepare("f0",1,scene.battle)
+	verify(not prepared.is_empty(),"Act I event population prepares successfully")
+	if prepared.is_empty():quit(1);return
 	var forged := prepared.duplicate(true)
 	forged.arrival.x += 1
 	verify(not probe.commit(forged,1,scene.battle) and probe.zone() == "town","mutated arrival rejected atomically")
@@ -128,12 +130,38 @@ func _run() -> void:
 		player.global_position=saved_pos
 	else: verify(false,"expected pending distant packs")
 	verify(initial.keys().all(func(c): return journey.exploration().has(c)),"exploration retained on return")
+	# Live reserved sites, not a synthetic effect callback.
+	var blessings:Dictionary=scene.blessings.inspection()
+	verify(blessings.size()==2,"healing and power POIs prepared")
+	var original_pos:Vector3=player.global_position
+	var original_hp:int=player.health.current
+	for site_id in blessings:
+		var row:Dictionary=blessings[site_id]
+		player.global_position=row.position+Vector3(.35,.1,0)
+		if row.kind=="healing":
+			player.health.current=maxi(1,player.health.maximum-10)
+			scene.blessings.advance(.2)
+			verify(player.health.current==player.health.maximum and journey.site_result(site_id)=="success","healing fountain restores life and records receipt")
+			player.health.current=maxi(1,player.health.maximum-10)
+			scene.blessings.advance(.2)
+			verify(player.health.current<player.health.maximum,"used fountain cannot heal twice")
+		else:
+			player.skill_runtime.buff_time=0.0
+			scene.blessings.advance(.2)
+			verify(player.skill_runtime.buff_time==30.0 and is_equal_approx(player.skill_runtime.damage_multiplier(),1.4) and is_equal_approx(player.skill_runtime.attack_speed_multiplier(),1.3),"power crystal applies existing timed buff")
+			player.skill_runtime.buff_time=0.0
+			scene.blessings.advance(.2)
+			verify(player.skill_runtime.buff_time==0.0,"used crystal cannot refresh")
+	player.health.current=original_hp
+	player.global_position=original_pos
 	verify(scene.inventory == inv and scene.workshop == workshop and scene.player == player,"character authorities unchanged")
 	verify(journey.travel.snapshot().discovered == ["town","f0","c0"],"discovered zones recorded without duplicates")
 	# All 35 map projections: instantiate at legal technical level and verify path field/gates.
 	var all_count := 0
 	var field_sizes: Array[String] = []
 	var population_count := 0
+	var largest_pack:=0
+	var event_total:=0
 	var canonical_count := 0
 	for meta in Bridge.Catalog.list_regions():
 		var sample := Bridge.Generator.generate(meta.zoneId,713,meta.minLevel,0)
@@ -144,6 +172,20 @@ func _run() -> void:
 			for point in sample.gates:
 				valid = valid and view.distance_tiles(start,Vector2i(point.x,point.y)) >= 0
 			var members := Bridge.Population.compose(sample)
+			var pack_sizes:Dictionary={}
+			var events:Dictionary={}
+			for member in members:
+				if member.has("eventId"):
+					events[member.eventId]=member.eventKind
+					if member.archetype not in meta.enemyArchetypes:valid=false
+				if "/roam/" in member.id:
+					var key:String=str(member.id).get_base_dir()
+					pack_sizes[key]=int(pack_sizes.get(key,0))+1
+			event_total+=events.size()
+			if events.size()>(10 if meta.kind=="field" else 4):valid=false
+			for size in pack_sizes.values():
+				largest_pack=maxi(largest_pack,int(size))
+				if int(size)>30:valid=false
 			var seen := {}
 			var bosses := 0
 			for member in members:
@@ -161,7 +203,9 @@ func _run() -> void:
 			if meta.kind == "field": field_sizes.append("%s=%s" % [meta.zoneId,str(view.dimensions_m())])
 		view.free()
 	verify(all_count == 35,"all 35 layouts supported with deterministic group positions and unique bosses")
-	print("REGION_SCALE: ",field_sizes," ; members ",population_count," vs ",canonical_count)
+	verify(largest_pack>=22 and largest_pack<=30,"large roaming hordes within activation budget")
+	verify(event_total>0,"seeded random event groups generated on free cells")
+	print("REGION_SCALE: ",field_sizes," ; members ",population_count," vs ",canonical_count," ; largest pack ",largest_pack)
 	player.global_position = scene.region_view.position_for(gate)
 	await physics_frame
 	verify(scene._travel_region("town") and scene.in_refuge and scene.region_journey == null and scene.refuge_map.visible,"return to refuge ends expedition")
