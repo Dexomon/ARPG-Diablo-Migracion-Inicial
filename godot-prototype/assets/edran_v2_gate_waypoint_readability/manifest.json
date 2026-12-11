@@ -1,0 +1,14 @@
+{
+  "reference": "24396014a8aea0ecc51e8ed81e579e1255e5e1c2",
+  "sources": [
+    "scripts/world/region_v2_view.gd",
+    "tools/world_v2/combat_preview.gd"
+  ],
+  "states": [
+    "access_confirmed",
+    "unavailable",
+    "frontier",
+    "landmark_only"
+  ],
+  "noTravel": true
+}

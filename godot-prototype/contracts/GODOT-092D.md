@@ -1,0 +1,1 @@
+Projection from A plus caller-confirmed known/allowed and near identity. No travel calls, permissions, unlocks, or checkpoint access. Unknown destinations are frontier, waypoint landmark only. Passive view.
