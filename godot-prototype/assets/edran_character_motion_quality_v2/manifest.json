@@ -1,0 +1,131 @@
+{
+  "schema": "edran-character-motion-quality-1",
+  "rows": [
+    {
+      "classId": "guerrero",
+      "weapon": "mandoble",
+      "turnSeconds": 0.18,
+      "settleSeconds": 0.32,
+      "stanceSeconds": 1.8,
+      "blend": {
+        "idle": 0.16,
+        "walk": 0.14,
+        "run": 0.12,
+        "attack": 0.06,
+        "dodge": 0.06,
+        "defeat": 0.1,
+        "turn": 0.12,
+        "recovery": 0.09,
+        "stance": 0.18
+      }
+    },
+    {
+      "classId": "cazador",
+      "weapon": "arco",
+      "turnSeconds": 0.15,
+      "settleSeconds": 0.25,
+      "stanceSeconds": 1.5,
+      "blend": {
+        "idle": 0.16,
+        "walk": 0.14,
+        "run": 0.12,
+        "attack": 0.06,
+        "dodge": 0.06,
+        "defeat": 0.1,
+        "turn": 0.12,
+        "recovery": 0.09,
+        "stance": 0.18
+      }
+    },
+    {
+      "classId": "arcanista",
+      "weapon": "baculo",
+      "turnSeconds": 0.21,
+      "settleSeconds": 0.38,
+      "stanceSeconds": 2.2,
+      "blend": {
+        "idle": 0.16,
+        "walk": 0.14,
+        "run": 0.12,
+        "attack": 0.06,
+        "dodge": 0.06,
+        "defeat": 0.1,
+        "turn": 0.12,
+        "recovery": 0.09,
+        "stance": 0.18
+      }
+    },
+    {
+      "classId": "paladín",
+      "weapon": "maza",
+      "turnSeconds": 0.22,
+      "settleSeconds": 0.36,
+      "stanceSeconds": 2,
+      "blend": {
+        "idle": 0.16,
+        "walk": 0.14,
+        "run": 0.12,
+        "attack": 0.06,
+        "dodge": 0.06,
+        "defeat": 0.1,
+        "turn": 0.12,
+        "recovery": 0.09,
+        "stance": 0.18
+      }
+    },
+    {
+      "classId": "asesino",
+      "weapon": "garras",
+      "turnSeconds": 0.12,
+      "settleSeconds": 0.22,
+      "stanceSeconds": 1.4,
+      "blend": {
+        "idle": 0.16,
+        "walk": 0.14,
+        "run": 0.12,
+        "attack": 0.06,
+        "dodge": 0.06,
+        "defeat": 0.1,
+        "turn": 0.12,
+        "recovery": 0.09,
+        "stance": 0.18
+      }
+    },
+    {
+      "classId": "nigromante",
+      "weapon": "guadana",
+      "turnSeconds": 0.22,
+      "settleSeconds": 0.39,
+      "stanceSeconds": 2.3,
+      "blend": {
+        "idle": 0.16,
+        "walk": 0.14,
+        "run": 0.12,
+        "attack": 0.06,
+        "dodge": 0.06,
+        "defeat": 0.1,
+        "turn": 0.12,
+        "recovery": 0.09,
+        "stance": 0.18
+      }
+    },
+    {
+      "classId": "monje",
+      "weapon": "nudillos",
+      "turnSeconds": 0.14,
+      "settleSeconds": 0.24,
+      "stanceSeconds": 1.6,
+      "blend": {
+        "idle": 0.16,
+        "walk": 0.14,
+        "run": 0.12,
+        "attack": 0.06,
+        "dodge": 0.06,
+        "defeat": 0.1,
+        "turn": 0.12,
+        "recovery": 0.09,
+        "stance": 0.18
+      }
+    }
+  ]
+}
