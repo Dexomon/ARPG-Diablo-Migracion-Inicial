@@ -1,0 +1,2 @@
+# GODOT-073A — Recursos compartidos de avisos de ataque
+Base #216 bfcadd189498478a57450836b879b2a1e67fbe0c. El aviso de cada enemigo conserva su MeshInstance3D y transform independiente; mallas de disco/círculo/línea/abanico se reutilizan por forma y dimensiones (cap 64). Material translúcido común y sin sombras. No cambia spec, plan, contains, windup, recovery, daño, colisión ni autoridad; sólo presentación. Smoke 27 checks, incluye 100 eventos sin nuevas mallas, poses independientes y material compartido. No ejecutar localmente ni afirmar FPS. Gate tras 072A.
