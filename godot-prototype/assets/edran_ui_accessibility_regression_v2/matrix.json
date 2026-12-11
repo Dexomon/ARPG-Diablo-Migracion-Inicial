@@ -1,0 +1,62 @@
+{
+  "schema": "edran-ui-regression-1",
+  "source": "f9bb0a1f4f17f6d8543b419658c1b52881b8e209",
+  "viewports": [
+    [
+      960,
+      540
+    ],
+    [
+      1112,
+      632
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "presets": [
+    "standard",
+    "high_contrast",
+    "large_text"
+  ],
+  "views": [
+    "merchant",
+    "streak",
+    "inventory",
+    "artisan"
+  ],
+  "findings": [
+    {
+      "id": "UI-074-01",
+      "module": "045D",
+      "severity": "P1",
+      "source": "scripts/presentation_v2/merchant_responsive/responsive_gallery.gd",
+      "evidence": "var used:int=bag.rows.size()",
+      "reason": "Sell offer count is not a confirmed inventory occupancy count.",
+      "fix": "merchant_safe.gd requires explicit bagUsed/bagCapacity; otherwise displays freeSlots only."
+    },
+    {
+      "id": "UI-074-02",
+      "module": "047D",
+      "severity": "P1",
+      "source": "scripts/presentation_v2/kill_streak_view/streak_view.gd",
+      "evidence": "_heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER",
+      "reason": "Heading and timer do not explicitly wrap; large values/large text can increase minimum width.",
+      "fix": "streak_safe.gd sets word wrap on both labels; actual geometry pending."
+    },
+    {
+      "id": "UI-074-03",
+      "module": "063D",
+      "severity": "P1",
+      "source": "scripts/presentation_v2/artisan_responsive/artisan_gallery.gd",
+      "evidence": "var enough:=true",
+      "reason": "Empty materials array cannot distinguish a free recipe from an absent quote; empty forge material list is explicitly rejected by A available().",
+      "fix": "artisan_safe.gd requires materialsKnown for empty material lists and displays unknown."
+    }
+  ]
+}
