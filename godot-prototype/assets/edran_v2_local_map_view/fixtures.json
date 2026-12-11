@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "f0",
+    "width": 12,
+    "height": 10,
+    "tileSize": 6,
+    "origin": {
+      "x": -36,
+      "z": -30
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "c0",
+    "width": 13,
+    "height": 11,
+    "tileSize": 6,
+    "origin": {
+      "x": -42,
+      "z": -24
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "h0",
+    "width": 14,
+    "height": 12,
+    "tileSize": 6,
+    "origin": {
+      "x": -48,
+      "z": -18
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "l0",
+    "width": 15,
+    "height": 13,
+    "tileSize": 6,
+    "origin": {
+      "x": -54,
+      "z": -12
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "r0",
+    "width": 16,
+    "height": 10,
+    "tileSize": 6,
+    "origin": {
+      "x": -60,
+      "z": -6
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "m0",
+    "width": 12,
+    "height": 11,
+    "tileSize": 6,
+    "origin": {
+      "x": -66,
+      "z": 0
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "s0",
+    "width": 13,
+    "height": 12,
+    "tileSize": 6,
+    "origin": {
+      "x": -72,
+      "z": 6
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "f1",
+    "width": 14,
+    "height": 13,
+    "tileSize": 6,
+    "origin": {
+      "x": -78,
+      "z": 12
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "c1",
+    "width": 15,
+    "height": 10,
+    "tileSize": 6,
+    "origin": {
+      "x": -84,
+      "z": 18
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "h1",
+    "width": 16,
+    "height": 11,
+    "tileSize": 6,
+    "origin": {
+      "x": -90,
+      "z": 24
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "l1",
+    "width": 12,
+    "height": 12,
+    "tileSize": 6,
+    "origin": {
+      "x": -96,
+      "z": 30
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "r1",
+    "width": 13,
+    "height": 13,
+    "tileSize": 6,
+    "origin": {
+      "x": -102,
+      "z": 36
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "m1",
+    "width": 14,
+    "height": 10,
+    "tileSize": 6,
+    "origin": {
+      "x": -108,
+      "z": 42
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "s1",
+    "width": 15,
+    "height": 11,
+    "tileSize": 6,
+    "origin": {
+      "x": -114,
+      "z": 48
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "f2",
+    "width": 16,
+    "height": 12,
+    "tileSize": 6,
+    "origin": {
+      "x": -120,
+      "z": 54
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "c2",
+    "width": 12,
+    "height": 13,
+    "tileSize": 6,
+    "origin": {
+      "x": -126,
+      "z": 60
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "h2",
+    "width": 13,
+    "height": 10,
+    "tileSize": 6,
+    "origin": {
+      "x": -132,
+      "z": 66
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "l2",
+    "width": 14,
+    "height": 11,
+    "tileSize": 6,
+    "origin": {
+      "x": -138,
+      "z": 72
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "r2",
+    "width": 15,
+    "height": 12,
+    "tileSize": 6,
+    "origin": {
+      "x": -144,
+      "z": 78
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "m2",
+    "width": 16,
+    "height": 13,
+    "tileSize": 6,
+    "origin": {
+      "x": -150,
+      "z": 84
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "s2",
+    "width": 12,
+    "height": 10,
+    "tileSize": 6,
+    "origin": {
+      "x": -156,
+      "z": 90
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "f3",
+    "width": 13,
+    "height": 11,
+    "tileSize": 6,
+    "origin": {
+      "x": -162,
+      "z": 96
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "c3",
+    "width": 14,
+    "height": 12,
+    "tileSize": 6,
+    "origin": {
+      "x": -168,
+      "z": 102
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "h3",
+    "width": 15,
+    "height": 13,
+    "tileSize": 6,
+    "origin": {
+      "x": -174,
+      "z": 108
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "l3",
+    "width": 16,
+    "height": 10,
+    "tileSize": 6,
+    "origin": {
+      "x": -180,
+      "z": 114
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "r3",
+    "width": 12,
+    "height": 11,
+    "tileSize": 6,
+    "origin": {
+      "x": -186,
+      "z": 120
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "m3",
+    "width": 13,
+    "height": 12,
+    "tileSize": 6,
+    "origin": {
+      "x": -192,
+      "z": 126
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "s3",
+    "width": 14,
+    "height": 13,
+    "tileSize": 6,
+    "origin": {
+      "x": -198,
+      "z": 132
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "f4",
+    "width": 15,
+    "height": 10,
+    "tileSize": 6,
+    "origin": {
+      "x": -204,
+      "z": 138
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "c4",
+    "width": 16,
+    "height": 11,
+    "tileSize": 6,
+    "origin": {
+      "x": -210,
+      "z": 144
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "h4",
+    "width": 12,
+    "height": 12,
+    "tileSize": 6,
+    "origin": {
+      "x": -216,
+      "z": 150
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "l4",
+    "width": 13,
+    "height": 13,
+    "tileSize": 6,
+    "origin": {
+      "x": -222,
+      "z": 156
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "r4",
+    "width": 14,
+    "height": 10,
+    "tileSize": 6,
+    "origin": {
+      "x": -228,
+      "z": 162
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "m4",
+    "width": 15,
+    "height": 11,
+    "tileSize": 6,
+    "origin": {
+      "x": -234,
+      "z": 168
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "s4",
+    "width": 16,
+    "height": 12,
+    "tileSize": 6,
+    "origin": {
+      "x": -240,
+      "z": 174
+    },
+    "playerCell": [
+      2,
+      3
+    ],
+    "discovered": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "gate": [
+      3,
+      3
+    ],
+    "hiddenSite": [
+      5,
+      3
+    ]
+  }
+]

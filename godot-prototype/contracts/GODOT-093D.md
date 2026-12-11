@@ -1,0 +1,1 @@
+Read-only map projection: confirmed explored dictionary, marker IDs, V2 physical projection, world position, viewport. No reveal/terrain generation. Invalid dimensions return empty. Only explored cells and confirmed visible markers enter output; caller controls update frequency.
