@@ -7,7 +7,7 @@ const Clip=preload("res://scripts/combat_feedback_view/clip_adapter.gd")
 const WARNING_CAP:=8
 const SEEN_CAP:=4096
 var _table:=Table.new()
-var _feedback: Node3D
+var _feedback: Feedback
 var _warning_slots: Array[Dictionary]=[]
 var _icons: Dictionary={}
 var _seen: Dictionary={}
