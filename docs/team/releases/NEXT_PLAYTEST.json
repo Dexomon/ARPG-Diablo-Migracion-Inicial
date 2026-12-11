@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-084A",
-  "distributionBase": "24cf2ba4d358f9c310f83c87775cfb654b43a89b",
-  "sourceBase": "f324981b49cf3f33d0efd8e6b0192f02e57a3c16",
-  "sourceCommit": "2791bf3712f774fbb5be0f26c86333f7fbb9c462",
+  "release": "GODOT-085A",
+  "distributionBase": "28933cf81fcfb8444eb446e15b523b2836324421",
+  "sourceBase": "2791bf3712f774fbb5be0f26c86333f7fbb9c462",
+  "sourceCommit": "2c1f0beb8444aad11ff9252b1545dfb2d7eb0cf2",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -30,6 +30,7 @@
     "tests/enemy_shields_smoke.gd",
     "tests/enemy_leaders_smoke.gd",
     "tests/boss_phases_smoke.gd",
-    "tests/elemental_channels_smoke.gd"
+    "tests/elemental_channels_smoke.gd",
+    "tests/elite_affixes_smoke.gd"
   ]
 }
