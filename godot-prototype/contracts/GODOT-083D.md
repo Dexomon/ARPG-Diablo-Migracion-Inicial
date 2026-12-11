@@ -1,0 +1,2 @@
+# 083D
+Matrix.fixture(), compare_fixture(), verify_core() for QA only. Run godot --headless --path godot-prototype --script tests/presentation_v2/commerce_comparison_regression/smoke.gd. UI script tools/feedback_qa/commerce_comparison_regression/ui_smoke.gd requires A 092A source and candidate files in disposable checkout; exit 2 means incompatible. Never mount in real gameplay or execute trade. No saves, no authority.
