@@ -18,7 +18,7 @@ func _run()->void:
 	root.add_child(actor)
 	actor.set_physics_process(false)
 	actor.defeated.connect(func(_enemy):receipts+=1)
-	var hp:=actor.health.maximum
+	var hp:int=actor.health.maximum
 	var capacity:=roundi(float(hp)*.5)
 	check(actor.shield_remaining==capacity and actor.inspection().shield==capacity,"half max HP shield")
 	actor.health.invulnerable=true
