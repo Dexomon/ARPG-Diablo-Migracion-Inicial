@@ -1,3 +1,8 @@
+# VIGENTE — 10/12/2026 | A: #180 alijo candidato
+Base próxima A #180 ab3b1bb757b672bd257ab1e160d333da4a5ccfb7, sobre #179. Ver A-010/011. Alijo personal 100, conserva wrappers/historial, perfil opcional. QA motor y compatibilidad guardado pendientes; no downgrade con stash. B recuperación de refs y 057B, D 028D→029D→030D, C reservado. A prioriza candidato reproducible, frame pacing, servicios y alijo, luego mundo. play/godot 049A intacta. Sin merge main.
+
+---
+
 # VIGENTE — 10/12/2026 | A: rendimiento de acciones y servicios
 Base próxima A #176 0780196a27db59de8ef4bf85083295a37bdff7bf, sobre #174 3822848692d5a7b2c7f70e208ba5648102117c07. Ver A-009. Usuario detectó tirones y menús poco intuitivos. Candidatos reducen trabajo síncrono y rediseñan 3 servicios. Prioridad: perfil real de CPU/frame, QA de menú/autoridad, alijo y conexión mundo. B/D continúan A-008; C reservado. Sin motor A, sin publicación play/godot ni merge main; 049A intacta.
 
