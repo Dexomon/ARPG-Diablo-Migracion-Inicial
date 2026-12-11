@@ -1,0 +1,449 @@
+{
+  "schema": "edran-world-v2-scenic-1",
+  "reference": {
+    "b": "634071453211c717f9d7ddea7a5630f2bcbff26c",
+    "a": "09a6ec6f9b755464ba14a3e9149f19b6b78e37ee",
+    "art": "db13d41cd0a132973edfa330be203e21fc30894b",
+    "world": "165a8d11dfcceabb6b53b7453da657a33d735242",
+    "index": "be52406dfd029073171a959640b5d04a8eb89f5d",
+    "view": "e9bd6b3447903ef129a0a6bc02861e6b4419c340"
+  },
+  "zones": {
+    "f0": "forest",
+    "c0": "forest",
+    "h0": "forest",
+    "l0": "forest",
+    "r0": "forest",
+    "m0": "forest",
+    "s0": "forest",
+    "f1": "ash",
+    "c1": "ash",
+    "h1": "ash",
+    "l1": "ash",
+    "r1": "ash",
+    "m1": "ash",
+    "s1": "ash",
+    "f2": "frost",
+    "c2": "frost",
+    "h2": "frost",
+    "l2": "frost",
+    "r2": "frost",
+    "m2": "frost",
+    "s2": "frost",
+    "f3": "citadel",
+    "c3": "citadel",
+    "h3": "citadel",
+    "l3": "citadel",
+    "r3": "citadel",
+    "m3": "citadel",
+    "s3": "citadel",
+    "f4": "abyss",
+    "c4": "abyss",
+    "h4": "abyss",
+    "l4": "abyss",
+    "r4": "abyss",
+    "m4": "abyss",
+    "s4": "abyss"
+  },
+  "arts": {
+    "art-v2/forest/vegetation": {
+      "biome": "forest",
+      "footprint": [
+        3.3658,
+        2.3636
+      ],
+      "clearance": 0.75,
+      "files": [
+        "forest_vegetation_lod0.obj",
+        "forest_vegetation_lod1.obj"
+      ]
+    },
+    "art-v2/forest/rock": {
+      "biome": "forest",
+      "footprint": [
+        2.4688,
+        1.9188
+      ],
+      "clearance": 0.75,
+      "files": [
+        "forest_rock_lod0.obj",
+        "forest_rock_lod1.obj"
+      ]
+    },
+    "art-v2/forest/building": {
+      "biome": "forest",
+      "footprint": [
+        4.75,
+        3.95
+      ],
+      "clearance": 0.75,
+      "files": [
+        "forest_building_lod0.obj",
+        "forest_building_lod1.obj"
+      ]
+    },
+    "art-v2/forest/ruin": {
+      "biome": "forest",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "files": [
+        "forest_ruin_lod0.obj",
+        "forest_ruin_lod1.obj"
+      ]
+    },
+    "art-v2/forest/landmark": {
+      "biome": "forest",
+      "footprint": [
+        2.9,
+        2.5
+      ],
+      "clearance": 0.75,
+      "files": [
+        "forest_landmark_lod0.obj",
+        "forest_landmark_lod1.obj"
+      ]
+    },
+    "art-v2/forest/fence": {
+      "biome": "forest",
+      "footprint": [
+        3.27,
+        0.3
+      ],
+      "clearance": 0.75,
+      "files": [
+        "forest_fence_lod0.obj",
+        "forest_fence_lod1.obj"
+      ]
+    },
+    "art-v2/forest/root_arch": {
+      "biome": "forest",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "files": [
+        "forest_root_arch_lod0.obj",
+        "forest_root_arch_lod1.obj"
+      ]
+    },
+    "art-v2/forest/willow": {
+      "biome": "forest",
+      "footprint": [
+        3.3658,
+        2.3636
+      ],
+      "clearance": 0.75,
+      "files": [
+        "forest_willow_lod0.obj",
+        "forest_willow_lod1.obj"
+      ]
+    },
+    "art-v2/forest/mine_beam": {
+      "biome": "forest",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "files": [
+        "forest_mine_beam_lod0.obj",
+        "forest_mine_beam_lod1.obj"
+      ]
+    },
+    "art-v2/ash/vegetation": {
+      "biome": "ash",
+      "footprint": [
+        2.0492,
+        0.5318
+      ],
+      "clearance": 0.75,
+      "files": [
+        "ash_vegetation_lod0.obj",
+        "ash_vegetation_lod1.obj"
+      ]
+    },
+    "art-v2/ash/rock": {
+      "biome": "ash",
+      "footprint": [
+        2.4688,
+        1.9188
+      ],
+      "clearance": 0.75,
+      "files": [
+        "ash_rock_lod0.obj",
+        "ash_rock_lod1.obj"
+      ]
+    },
+    "art-v2/ash/building": {
+      "biome": "ash",
+      "footprint": [
+        4.5,
+        3.7
+      ],
+      "clearance": 0.75,
+      "files": [
+        "ash_building_lod0.obj",
+        "ash_building_lod1.obj"
+      ]
+    },
+    "art-v2/ash/ruin": {
+      "biome": "ash",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "files": [
+        "ash_ruin_lod0.obj",
+        "ash_ruin_lod1.obj"
+      ]
+    },
+    "art-v2/ash/landmark": {
+      "biome": "ash",
+      "footprint": [
+        2.9,
+        2.5
+      ],
+      "clearance": 0.75,
+      "files": [
+        "ash_landmark_lod0.obj",
+        "ash_landmark_lod1.obj"
+      ]
+    },
+    "art-v2/ash/fence": {
+      "biome": "ash",
+      "footprint": [
+        3.27,
+        0.3
+      ],
+      "clearance": 0.75,
+      "files": [
+        "ash_fence_lod0.obj",
+        "ash_fence_lod1.obj"
+      ]
+    },
+    "art-v2/frost/vegetation": {
+      "biome": "frost",
+      "footprint": [
+        2.6186,
+        2.659
+      ],
+      "clearance": 0.75,
+      "files": [
+        "frost_vegetation_lod0.obj",
+        "frost_vegetation_lod1.obj"
+      ]
+    },
+    "art-v2/frost/rock": {
+      "biome": "frost",
+      "footprint": [
+        2.4688,
+        1.9188
+      ],
+      "clearance": 0.75,
+      "files": [
+        "frost_rock_lod0.obj",
+        "frost_rock_lod1.obj"
+      ]
+    },
+    "art-v2/frost/building": {
+      "biome": "frost",
+      "footprint": [
+        4.75,
+        3.95
+      ],
+      "clearance": 0.75,
+      "files": [
+        "frost_building_lod0.obj",
+        "frost_building_lod1.obj"
+      ]
+    },
+    "art-v2/frost/ruin": {
+      "biome": "frost",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "files": [
+        "frost_ruin_lod0.obj",
+        "frost_ruin_lod1.obj"
+      ]
+    },
+    "art-v2/frost/landmark": {
+      "biome": "frost",
+      "footprint": [
+        2.9,
+        2.5
+      ],
+      "clearance": 0.75,
+      "files": [
+        "frost_landmark_lod0.obj",
+        "frost_landmark_lod1.obj"
+      ]
+    },
+    "art-v2/frost/fence": {
+      "biome": "frost",
+      "footprint": [
+        3.27,
+        0.3
+      ],
+      "clearance": 0.75,
+      "files": [
+        "frost_fence_lod0.obj",
+        "frost_fence_lod1.obj"
+      ]
+    },
+    "art-v2/citadel/vegetation": {
+      "biome": "citadel",
+      "footprint": [
+        2.4,
+        0.4924
+      ],
+      "clearance": 0.75,
+      "files": [
+        "citadel_vegetation_lod0.obj",
+        "citadel_vegetation_lod1.obj"
+      ]
+    },
+    "art-v2/citadel/rock": {
+      "biome": "citadel",
+      "footprint": [
+        2.4688,
+        1.9188
+      ],
+      "clearance": 0.75,
+      "files": [
+        "citadel_rock_lod0.obj",
+        "citadel_rock_lod1.obj"
+      ]
+    },
+    "art-v2/citadel/building": {
+      "biome": "citadel",
+      "footprint": [
+        4.55,
+        3.75
+      ],
+      "clearance": 0.75,
+      "files": [
+        "citadel_building_lod0.obj",
+        "citadel_building_lod1.obj"
+      ]
+    },
+    "art-v2/citadel/ruin": {
+      "biome": "citadel",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "files": [
+        "citadel_ruin_lod0.obj",
+        "citadel_ruin_lod1.obj"
+      ]
+    },
+    "art-v2/citadel/landmark": {
+      "biome": "citadel",
+      "footprint": [
+        2.9,
+        2.5
+      ],
+      "clearance": 0.75,
+      "files": [
+        "citadel_landmark_lod0.obj",
+        "citadel_landmark_lod1.obj"
+      ]
+    },
+    "art-v2/citadel/fence": {
+      "biome": "citadel",
+      "footprint": [
+        3.27,
+        0.3
+      ],
+      "clearance": 0.75,
+      "files": [
+        "citadel_fence_lod0.obj",
+        "citadel_fence_lod1.obj"
+      ]
+    },
+    "art-v2/abyss/vegetation": {
+      "biome": "abyss",
+      "footprint": [
+        1.6646,
+        1.4272
+      ],
+      "clearance": 0.75,
+      "files": [
+        "abyss_vegetation_lod0.obj",
+        "abyss_vegetation_lod1.obj"
+      ]
+    },
+    "art-v2/abyss/rock": {
+      "biome": "abyss",
+      "footprint": [
+        2.4688,
+        1.9188
+      ],
+      "clearance": 0.75,
+      "files": [
+        "abyss_rock_lod0.obj",
+        "abyss_rock_lod1.obj"
+      ]
+    },
+    "art-v2/abyss/building": {
+      "biome": "abyss",
+      "footprint": [
+        4.6,
+        3.75
+      ],
+      "clearance": 0.75,
+      "files": [
+        "abyss_building_lod0.obj",
+        "abyss_building_lod1.obj"
+      ]
+    },
+    "art-v2/abyss/ruin": {
+      "biome": "abyss",
+      "footprint": [
+        3.84,
+        1.03
+      ],
+      "clearance": 0.75,
+      "files": [
+        "abyss_ruin_lod0.obj",
+        "abyss_ruin_lod1.obj"
+      ]
+    },
+    "art-v2/abyss/landmark": {
+      "biome": "abyss",
+      "footprint": [
+        2.9,
+        2.5
+      ],
+      "clearance": 0.75,
+      "files": [
+        "abyss_landmark_lod0.obj",
+        "abyss_landmark_lod1.obj"
+      ]
+    },
+    "art-v2/abyss/fence": {
+      "biome": "abyss",
+      "footprint": [
+        3.27,
+        0.3
+      ],
+      "clearance": 0.75,
+      "files": [
+        "abyss_fence_lod0.obj",
+        "abyss_fence_lod1.obj"
+      ]
+    }
+  },
+  "cases": 3696,
+  "checks": 14823,
+  "engineExecuted": false
+}
