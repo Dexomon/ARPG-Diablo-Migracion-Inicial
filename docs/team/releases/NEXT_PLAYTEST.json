@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-064A",
-  "distributionBase": "791d3193dd779bc5842a68d8dee00ab697ecd4d7",
-  "sourceBase": "65642e54af3779bdd4c53b2643ae027a5a6898cb",
-  "sourceCommit": "4e1929012d5071c458e54897025a260d45c46ec0",
+  "release": "GODOT-065A",
+  "distributionBase": "6aadf4b2ae0c2024d81314fdd3593e660fb754db",
+  "sourceBase": "4e1929012d5071c458e54897025a260d45c46ec0",
+  "sourceCommit": "85262da16978a2eb9c3ace2db23894266e44218a",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
