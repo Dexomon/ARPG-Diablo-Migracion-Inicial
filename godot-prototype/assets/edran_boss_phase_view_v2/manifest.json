@@ -1,0 +1,64 @@
+{
+  "schema": "edran-boss-phase-view-1",
+  "rows": [
+    {
+      "id": "forest-rey-esqueleto",
+      "name": "Rey Esqueleto",
+      "skill": "summon",
+      "shape": "support",
+      "warningMs": 600,
+      "count": 4,
+      "color": "#d6bb84",
+      "icon": "forest-rey-esqueleto.svg"
+    },
+    {
+      "id": "ash-matriarca-arana",
+      "name": "Matriarca Araña",
+      "skill": "fan",
+      "shape": "arc",
+      "warningMs": 750,
+      "count": 7,
+      "color": "#c58d6a",
+      "icon": "ash-matriarca-arana.svg"
+    },
+    {
+      "id": "frost-coloso-magma",
+      "name": "Coloso de Magma",
+      "skill": "magma",
+      "shape": "circle",
+      "warningMs": 1200,
+      "count": 4,
+      "color": "#b8cbd9",
+      "icon": "frost-coloso-magma.svg"
+    },
+    {
+      "id": "citadel-senor-vacio",
+      "name": "Señor del Vacío",
+      "skill": "nova",
+      "shape": "circle",
+      "warningMs": 800,
+      "count": 1,
+      "color": "#a99cb8",
+      "icon": "citadel-senor-vacio.svg"
+    },
+    {
+      "id": "abyss-dragon-ancestral",
+      "name": "Dragón Ancestral",
+      "skill": "breath",
+      "shape": "arc",
+      "warningMs": 750,
+      "count": 11,
+      "color": "#d7a175",
+      "icon": "abyss-dragon-ancestral.svg"
+    }
+  ],
+  "labels": {
+    "summon": "Invocación",
+    "fan": "Abanico",
+    "magma": "Magma",
+    "nova": "Nova",
+    "breath": "Aliento",
+    "phase-minions": "Invocación de fase",
+    "phase-ring": "Anillo de fase"
+  }
+}
