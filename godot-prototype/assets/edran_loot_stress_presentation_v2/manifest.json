@@ -1,0 +1,18 @@
+{
+  "schema": "edran-loot-stress-1",
+  "sourceBlobs": {
+    "pickup": "374832d8ee93c228e1867cfb91bbae8c2fa8f6d1",
+    "parity": "fb23b7b32556eb276ffc049afa2514579d159438",
+    "catalog": "749eb14bb6d719ad6a59841a4e9f30a199697d63"
+  },
+  "reference": "e5303d6fd2c83bba213353caeced3e6e5c975f08",
+  "counts": [
+    20,
+    60,
+    120
+  ],
+  "fixtureCases": 120,
+  "syntheticNearRows": 5823,
+  "checks": 6194,
+  "engineExecuted": false
+}
