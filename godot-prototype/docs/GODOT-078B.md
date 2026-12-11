@@ -1,0 +1,2 @@
+# GODOT-078B
+Base #287 ed20d109471b735f3016cdfaa8cf23829e47ba79. Reference checks 15415 passed, 700 cases, 1700 directed gates across seeds, floor 3498–4954 cells, max waypoint return 133 cells. Same deterministic JS geometry reconstruction as 077B, no GDScript/physics/roster test. 57 dependencies verified (42 reuse, 15 add, 0 conflicts at A #275); 700 actual region cases in smoke written not executed. Repro node godot-prototype/tests/world_v2/act3_adapter/oracle.mjs. No activation, travel, save, merge or C.
