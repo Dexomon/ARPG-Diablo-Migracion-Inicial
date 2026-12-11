@@ -1,0 +1,4747 @@
+{
+  "schema": "edran-skill-polish-1",
+  "rows": [
+    {
+      "skillId": "guerrero/0",
+      "runeIndex": -1,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/0",
+      "runeIndex": 0,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/0",
+      "runeIndex": 1,
+      "classId": "guerrero",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/0",
+      "runeIndex": 2,
+      "classId": "guerrero",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/0",
+      "runeIndex": 3,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/0",
+      "runeIndex": 4,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/1",
+      "runeIndex": -1,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/1",
+      "runeIndex": 0,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/1",
+      "runeIndex": 1,
+      "classId": "guerrero",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/1",
+      "runeIndex": 2,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/1",
+      "runeIndex": 3,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/1",
+      "runeIndex": 4,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/2",
+      "runeIndex": -1,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/2",
+      "runeIndex": 0,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/2",
+      "runeIndex": 1,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/2",
+      "runeIndex": 2,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "rune",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/2",
+      "runeIndex": 3,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "rune",
+          "label": "CURACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/2",
+      "runeIndex": 4,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "haste",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/6",
+      "runeIndex": -1,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/6",
+      "runeIndex": 0,
+      "classId": "guerrero",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/6",
+      "runeIndex": 1,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/6",
+      "runeIndex": 2,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/6",
+      "runeIndex": 3,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/6",
+      "runeIndex": 4,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/3",
+      "runeIndex": -1,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/3",
+      "runeIndex": 0,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/3",
+      "runeIndex": 1,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/3",
+      "runeIndex": 2,
+      "classId": "guerrero",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/3",
+      "runeIndex": 3,
+      "classId": "guerrero",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/3",
+      "runeIndex": 4,
+      "classId": "guerrero",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "pull",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/7",
+      "runeIndex": -1,
+      "classId": "guerrero",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/7",
+      "runeIndex": 0,
+      "classId": "guerrero",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/7",
+      "runeIndex": 1,
+      "classId": "guerrero",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/7",
+      "runeIndex": 2,
+      "classId": "guerrero",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/7",
+      "runeIndex": 3,
+      "classId": "guerrero",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "ring",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "guerrero/7",
+      "runeIndex": 4,
+      "classId": "guerrero",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/0",
+      "runeIndex": -1,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/0",
+      "runeIndex": 0,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/0",
+      "runeIndex": 1,
+      "classId": "cazador",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/0",
+      "runeIndex": 2,
+      "classId": "cazador",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/0",
+      "runeIndex": 3,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/0",
+      "runeIndex": 4,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/1",
+      "runeIndex": -1,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/1",
+      "runeIndex": 0,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/1",
+      "runeIndex": 1,
+      "classId": "cazador",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/1",
+      "runeIndex": 2,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/1",
+      "runeIndex": 3,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/1",
+      "runeIndex": 4,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": -1,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": 0,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": 1,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": 2,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "pull",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": 3,
+      "classId": "cazador",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": 4,
+      "classId": "cazador",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/2",
+      "runeIndex": -1,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/2",
+      "runeIndex": 0,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/2",
+      "runeIndex": 1,
+      "classId": "cazador",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/2",
+      "runeIndex": 2,
+      "classId": "cazador",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/2",
+      "runeIndex": 3,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "chain",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/2",
+      "runeIndex": 4,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "barrage",
+          "family": "projectile",
+          "trigger": "rune",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/3",
+      "runeIndex": -1,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/3",
+      "runeIndex": 0,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/3",
+      "runeIndex": 1,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/3",
+      "runeIndex": 2,
+      "classId": "cazador",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/3",
+      "runeIndex": 3,
+      "classId": "cazador",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/3",
+      "runeIndex": 4,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "pull",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/7",
+      "runeIndex": -1,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "turret",
+          "family": "summon",
+          "trigger": "cast",
+          "label": "INVOCACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/7",
+      "runeIndex": 0,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "turret",
+          "family": "summon",
+          "trigger": "cast",
+          "label": "INVOCACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/7",
+      "runeIndex": 1,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "turret",
+          "family": "summon",
+          "trigger": "cast",
+          "label": "INVOCACIÓN"
+        },
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/7",
+      "runeIndex": 2,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "turret",
+          "family": "summon",
+          "trigger": "cast",
+          "label": "INVOCACIÓN"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/7",
+      "runeIndex": 3,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "turret",
+          "family": "summon",
+          "trigger": "cast",
+          "label": "INVOCACIÓN"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "cazador/7",
+      "runeIndex": 4,
+      "classId": "cazador",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "turret",
+          "family": "summon",
+          "trigger": "cast",
+          "label": "INVOCACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/0",
+      "runeIndex": -1,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/0",
+      "runeIndex": 0,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/0",
+      "runeIndex": 1,
+      "classId": "arcanista",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/0",
+      "runeIndex": 2,
+      "classId": "arcanista",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/0",
+      "runeIndex": 3,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/0",
+      "runeIndex": 4,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": -1,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": 0,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": 1,
+      "classId": "arcanista",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": 2,
+      "classId": "arcanista",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": 3,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "chain",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": 4,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "barrage",
+          "family": "projectile",
+          "trigger": "rune",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/2",
+      "runeIndex": -1,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/2",
+      "runeIndex": 0,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/2",
+      "runeIndex": 1,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/2",
+      "runeIndex": 2,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "rune",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/2",
+      "runeIndex": 3,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "rune",
+          "label": "CURACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/2",
+      "runeIndex": 4,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        },
+        {
+          "kind": "haste",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/6",
+      "runeIndex": -1,
+      "classId": "arcanista",
+      "element": "shock",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/6",
+      "runeIndex": 0,
+      "classId": "arcanista",
+      "element": "shock",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/6",
+      "runeIndex": 1,
+      "classId": "arcanista",
+      "element": "shock",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/6",
+      "runeIndex": 2,
+      "classId": "arcanista",
+      "element": "shock",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "ring",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/6",
+      "runeIndex": 3,
+      "classId": "arcanista",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/6",
+      "runeIndex": 4,
+      "classId": "arcanista",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/3",
+      "runeIndex": -1,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/3",
+      "runeIndex": 0,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/3",
+      "runeIndex": 1,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/3",
+      "runeIndex": 2,
+      "classId": "arcanista",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/3",
+      "runeIndex": 3,
+      "classId": "arcanista",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/3",
+      "runeIndex": 4,
+      "classId": "arcanista",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "pull",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/7",
+      "runeIndex": -1,
+      "classId": "arcanista",
+      "element": "shock",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/7",
+      "runeIndex": 0,
+      "classId": "arcanista",
+      "element": "shock",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/7",
+      "runeIndex": 1,
+      "classId": "arcanista",
+      "element": "shock",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "pull",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/7",
+      "runeIndex": 2,
+      "classId": "arcanista",
+      "element": "shock",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "explosion",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/7",
+      "runeIndex": 3,
+      "classId": "arcanista",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "arcanista/7",
+      "runeIndex": 4,
+      "classId": "arcanista",
+      "element": "shock",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": -1,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": 0,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": 1,
+      "classId": "paladin",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": 2,
+      "classId": "paladin",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": 3,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "chain",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": 4,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "barrage",
+          "family": "projectile",
+          "trigger": "rune",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/1",
+      "runeIndex": -1,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/1",
+      "runeIndex": 0,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/1",
+      "runeIndex": 1,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/1",
+      "runeIndex": 2,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "rune",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/1",
+      "runeIndex": 3,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "rune",
+          "label": "CURACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/1",
+      "runeIndex": 4,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "shield",
+          "family": "guard",
+          "trigger": "cast",
+          "label": "GUARDIA"
+        },
+        {
+          "kind": "haste",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/2",
+      "runeIndex": -1,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/2",
+      "runeIndex": 0,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/2",
+      "runeIndex": 1,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/2",
+      "runeIndex": 2,
+      "classId": "paladin",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/2",
+      "runeIndex": 3,
+      "classId": "paladin",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/2",
+      "runeIndex": 4,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "pull",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/6",
+      "runeIndex": -1,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/6",
+      "runeIndex": 0,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/6",
+      "runeIndex": 1,
+      "classId": "paladin",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/6",
+      "runeIndex": 2,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/6",
+      "runeIndex": 3,
+      "classId": "paladin",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/6",
+      "runeIndex": 4,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/3",
+      "runeIndex": -1,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast_extra",
+          "label": "CURACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/3",
+      "runeIndex": 0,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast_extra",
+          "label": "CURACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/3",
+      "runeIndex": 1,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast_extra",
+          "label": "CURACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/3",
+      "runeIndex": 2,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast_extra",
+          "label": "CURACIÓN"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "rune",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/3",
+      "runeIndex": 3,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast_extra",
+          "label": "CURACIÓN"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "rune",
+          "label": "CURACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/3",
+      "runeIndex": 4,
+      "classId": "paladin",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast_extra",
+          "label": "CURACIÓN"
+        },
+        {
+          "kind": "haste",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/7",
+      "runeIndex": -1,
+      "classId": "paladin",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/7",
+      "runeIndex": 0,
+      "classId": "paladin",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "barrage",
+          "family": "projectile",
+          "trigger": "rune",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/7",
+      "runeIndex": 1,
+      "classId": "paladin",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/7",
+      "runeIndex": 2,
+      "classId": "paladin",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "ring",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/7",
+      "runeIndex": 3,
+      "classId": "paladin",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "pull",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "paladin/7",
+      "runeIndex": 4,
+      "classId": "paladin",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/0",
+      "runeIndex": -1,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/0",
+      "runeIndex": 0,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/0",
+      "runeIndex": 1,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/0",
+      "runeIndex": 2,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/0",
+      "runeIndex": 3,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/0",
+      "runeIndex": 4,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/1",
+      "runeIndex": -1,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/1",
+      "runeIndex": 0,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/1",
+      "runeIndex": 1,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/1",
+      "runeIndex": 2,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/1",
+      "runeIndex": 3,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/1",
+      "runeIndex": 4,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "dash",
+          "family": "dash",
+          "trigger": "cast",
+          "label": "DESPLAZAMIENTO"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": -1,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": 0,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": 1,
+      "classId": "asesino",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": 2,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": 3,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "chain",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": 4,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "barrage",
+          "family": "projectile",
+          "trigger": "rune",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": -1,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": 0,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": 1,
+      "classId": "asesino",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": 2,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": 3,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": 4,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "boomer",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "chain",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/3",
+      "runeIndex": -1,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/3",
+      "runeIndex": 0,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/3",
+      "runeIndex": 1,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/3",
+      "runeIndex": 2,
+      "classId": "asesino",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/3",
+      "runeIndex": 3,
+      "classId": "asesino",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/3",
+      "runeIndex": 4,
+      "classId": "asesino",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "pull",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/7",
+      "runeIndex": -1,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/7",
+      "runeIndex": 0,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "explosion",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/7",
+      "runeIndex": 1,
+      "classId": "asesino",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/7",
+      "runeIndex": 2,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/7",
+      "runeIndex": 3,
+      "classId": "asesino",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "asesino/7",
+      "runeIndex": 4,
+      "classId": "asesino",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": -1,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": 0,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": 1,
+      "classId": "nigromante",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": 2,
+      "classId": "nigromante",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": 3,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "chain",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": 4,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "barrage",
+          "family": "projectile",
+          "trigger": "rune",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/1",
+      "runeIndex": -1,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/1",
+      "runeIndex": 0,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/1",
+      "runeIndex": 1,
+      "classId": "nigromante",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/1",
+      "runeIndex": 2,
+      "classId": "nigromante",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/1",
+      "runeIndex": 3,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/1",
+      "runeIndex": 4,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/2",
+      "runeIndex": -1,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "summon",
+          "family": "summon",
+          "trigger": "cast_extra",
+          "label": "INVOCACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/2",
+      "runeIndex": 0,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "summon",
+          "family": "summon",
+          "trigger": "cast_extra",
+          "label": "INVOCACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/2",
+      "runeIndex": 1,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "summon",
+          "family": "summon",
+          "trigger": "cast_extra",
+          "label": "INVOCACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/2",
+      "runeIndex": 2,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "summon",
+          "family": "summon",
+          "trigger": "cast_extra",
+          "label": "INVOCACIÓN"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "rune",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/2",
+      "runeIndex": 3,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "summon",
+          "family": "summon",
+          "trigger": "cast_extra",
+          "label": "INVOCACIÓN"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "rune",
+          "label": "CURACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/2",
+      "runeIndex": 4,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "buff",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "summon",
+          "family": "summon",
+          "trigger": "cast_extra",
+          "label": "INVOCACIÓN"
+        },
+        {
+          "kind": "haste",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/6",
+      "runeIndex": -1,
+      "classId": "nigromante",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/6",
+      "runeIndex": 0,
+      "classId": "nigromante",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/6",
+      "runeIndex": 1,
+      "classId": "nigromante",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/6",
+      "runeIndex": 2,
+      "classId": "nigromante",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/6",
+      "runeIndex": 3,
+      "classId": "nigromante",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/6",
+      "runeIndex": 4,
+      "classId": "nigromante",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "ring",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/3",
+      "runeIndex": -1,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/3",
+      "runeIndex": 0,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/3",
+      "runeIndex": 1,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/3",
+      "runeIndex": 2,
+      "classId": "nigromante",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/3",
+      "runeIndex": 3,
+      "classId": "nigromante",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/3",
+      "runeIndex": 4,
+      "classId": "nigromante",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "zone",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "curse",
+          "family": "status",
+          "trigger": "cast_extra",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "pull",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/7",
+      "runeIndex": -1,
+      "classId": "nigromante",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/7",
+      "runeIndex": 0,
+      "classId": "nigromante",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/7",
+      "runeIndex": 1,
+      "classId": "nigromante",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/7",
+      "runeIndex": 2,
+      "classId": "nigromante",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/7",
+      "runeIndex": 3,
+      "classId": "nigromante",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "nigromante/7",
+      "runeIndex": 4,
+      "classId": "nigromante",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "chain",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": -1,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": 0,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": 1,
+      "classId": "monje",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": 2,
+      "classId": "monje",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": 3,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "chain",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": 4,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "fan",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "barrage",
+          "family": "projectile",
+          "trigger": "rune",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/1",
+      "runeIndex": -1,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "cast_extra",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/1",
+      "runeIndex": 0,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "cast_extra",
+          "label": "CUERPO A CUERPO"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "rune",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/1",
+      "runeIndex": 1,
+      "classId": "monje",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "cast_extra",
+          "label": "CUERPO A CUERPO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/1",
+      "runeIndex": 2,
+      "classId": "monje",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "cast_extra",
+          "label": "CUERPO A CUERPO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/1",
+      "runeIndex": 3,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "cast_extra",
+          "label": "CUERPO A CUERPO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/1",
+      "runeIndex": 4,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "aoe",
+          "family": "area",
+          "trigger": "cast",
+          "label": "ÁREA"
+        },
+        {
+          "kind": "knock",
+          "family": "melee",
+          "trigger": "cast_extra",
+          "label": "CUERPO A CUERPO"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": -1,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": 0,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": 1,
+      "classId": "monje",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": 2,
+      "classId": "monje",
+      "element": "poison",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": 3,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "chain",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": 4,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "proj",
+          "family": "projectile",
+          "trigger": "cast",
+          "label": "PROYECTIL"
+        },
+        {
+          "kind": "barrage",
+          "family": "projectile",
+          "trigger": "rune",
+          "label": "PROYECTIL"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/6",
+      "runeIndex": -1,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/6",
+      "runeIndex": 0,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/6",
+      "runeIndex": 1,
+      "classId": "monje",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/6",
+      "runeIndex": 2,
+      "classId": "monje",
+      "element": "fire",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/6",
+      "runeIndex": 3,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "siphon",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/6",
+      "runeIndex": 4,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "orbit",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "chain",
+          "family": "beam",
+          "trigger": "rune",
+          "label": "RAYO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/3",
+      "runeIndex": -1,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast",
+          "label": "CURACIÓN"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "cast_extra",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/3",
+      "runeIndex": 0,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast",
+          "label": "CURACIÓN"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "cast_extra",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/3",
+      "runeIndex": 1,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast",
+          "label": "CURACIÓN"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "cast_extra",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/3",
+      "runeIndex": 2,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast",
+          "label": "CURACIÓN"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "cast_extra",
+          "label": "GUARDIA"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "rune",
+          "label": "GUARDIA"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/3",
+      "runeIndex": 3,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast",
+          "label": "CURACIÓN"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "cast_extra",
+          "label": "GUARDIA"
+        },
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "rune",
+          "label": "CURACIÓN"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/3",
+      "runeIndex": 4,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "heal",
+          "family": "heal",
+          "trigger": "cast",
+          "label": "CURACIÓN"
+        },
+        {
+          "kind": "ward",
+          "family": "guard",
+          "trigger": "cast_extra",
+          "label": "GUARDIA"
+        },
+        {
+          "kind": "haste",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/7",
+      "runeIndex": -1,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/7",
+      "runeIndex": 0,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "explosion",
+          "family": "area",
+          "trigger": "rune",
+          "label": "ÁREA"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/7",
+      "runeIndex": 1,
+      "classId": "monje",
+      "element": "void",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/7",
+      "runeIndex": 2,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "echo",
+          "family": "status",
+          "trigger": "rune",
+          "label": "ESTADO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/7",
+      "runeIndex": 3,
+      "classId": "monje",
+      "element": "ice",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        },
+        {
+          "kind": "element",
+          "family": "element",
+          "trigger": "rune",
+          "label": "ELEMENTO"
+        }
+      ]
+    },
+    {
+      "skillId": "monje/7",
+      "runeIndex": 4,
+      "classId": "monje",
+      "element": "physical",
+      "operations": [
+        {
+          "kind": "mark",
+          "family": "status",
+          "trigger": "cast",
+          "label": "ESTADO"
+        }
+      ]
+    }
+  ],
+  "prioritySkills": [
+    "guerrero/0",
+    "guerrero/1",
+    "guerrero/2",
+    "guerrero/6",
+    "guerrero/3",
+    "guerrero/7",
+    "cazador/0",
+    "cazador/1",
+    "cazador/6",
+    "cazador/2",
+    "cazador/3",
+    "cazador/7",
+    "arcanista/0",
+    "arcanista/1",
+    "arcanista/2",
+    "arcanista/6",
+    "arcanista/3",
+    "arcanista/7",
+    "paladin/0",
+    "paladin/1",
+    "paladin/2",
+    "paladin/6",
+    "paladin/3",
+    "paladin/7",
+    "asesino/0",
+    "asesino/1",
+    "asesino/2",
+    "asesino/6",
+    "asesino/3",
+    "asesino/7",
+    "nigromante/0",
+    "nigromante/1",
+    "nigromante/2",
+    "nigromante/6",
+    "nigromante/3",
+    "nigromante/7",
+    "monje/0",
+    "monje/1",
+    "monje/2",
+    "monje/6",
+    "monje/3",
+    "monje/7"
+  ]
+}

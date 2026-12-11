@@ -1,0 +1,2 @@
+# GODOT-070D
+Base a48855a484e6ddb61a3d752f1af01fec32c12194. 42 selected earliest-unlock skills (six/class) and all five runes each; 252 canonical variants, family-specific text, exact supplied cosmetic scale, high-contrast/reduced presets, no extra nodes. 1406 V8 checks against real 022D table (ID/element/operations). Node oracle and smoke authored. No engine execution; actual family geometry, label clipping, reused slot state, accessibility and timing require Godot. No new assets beyond descriptors or runtime integration.
