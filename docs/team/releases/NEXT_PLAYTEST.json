@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-066A",
-  "distributionBase": "43e4ed397b07c8e8907203308691f028735049dc",
-  "sourceBase": "85262da16978a2eb9c3ace2db23894266e44218a",
-  "sourceCommit": "992b1196e32c8a9aeb2cad1c3fd351c0204ad32b",
+  "release": "GODOT-067A",
+  "distributionBase": "3cc3ecc691d9e26a3a3ab147f596998fa6a0da3e",
+  "sourceBase": "992b1196e32c8a9aeb2cad1c3fd351c0204ad32b",
+  "sourceCommit": "c8bf3a46553b3e0401568620666eb8e8e5fc0904",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -19,6 +19,7 @@
     "tests/presentation_pool_integration_smoke.gd",
     "tests/dungeon_gameplay_smoke.gd",
     "tests/ui/start_menu_smoke.gd",
-    "tests/ui/roster_runtime_smoke.gd"
+    "tests/ui/roster_runtime_smoke.gd",
+    "tests/pickup_presentation_smoke.gd"
   ]
 }
