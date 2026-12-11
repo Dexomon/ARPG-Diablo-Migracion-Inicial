@@ -67,6 +67,12 @@ func inspection(slot: int) -> Dictionary:
 	return q
 
 func cast(slot: int) -> bool:
+	var started:int=player.action_trace.begin() if player.action_trace!=null else -1
+	var result:bool=_cast_impl(slot)
+	if started>=0:player.action_trace.end("skill_cast",started)
+	return result
+
+func _cast_impl(slot: int) -> bool:
 	if slot<0 or slot>=6 or not player.active or player.inventory_open or player.attack_timer>0 or player.dodge_timer>0 or player.skill_timer>0: return false
 	var q:=inspection(slot)
 	if not q.allowed: return false

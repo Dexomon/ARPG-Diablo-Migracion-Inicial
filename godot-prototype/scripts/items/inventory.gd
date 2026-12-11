@@ -76,6 +76,9 @@ func bind_equipment_validator(validator: Callable) -> void:
 	_equipment_validator = validator
 
 
+func bag_count()->int:
+	return _bag.size()
+
 func bag() -> Array[Dictionary]:
 	return _bag.duplicate(true)
 

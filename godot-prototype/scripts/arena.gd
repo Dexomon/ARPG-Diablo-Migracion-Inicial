@@ -186,6 +186,8 @@ var passive_panel
 var _owns_menu_pause := false
 var _exiting := false
 var _last_activity := ""
+const ActionTrace=preload("res://scripts/integration/action_trace.gd")
+var action_trace=ActionTrace.new()
 const ExpeditionReport=preload("res://scripts/integration/expedition_report.gd")
 var _expedition_report=ExpeditionReport.new()
 var _last_expedition_report: Dictionary={}
@@ -207,6 +209,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Inputs.configure()
 	var args := OS.get_cmdline_user_args()
+	action_trace.enabled="--profile-actions" in args
 	_run_id = "arena:" + Crypto.new().generate_random_bytes(16).hex_encode()
 	var requested: bool = "--demo" not in args and "--training" not in args and (calibrated_requested or "--calibrated" in args or ProjectSettings.get_setting("edran/calibrated_combat",false))
 	if "--demo" not in args and (requested or loot2_requested or "--loot2" in args or ProjectSettings.get_setting("edran/loot2_enabled", false)):
@@ -270,6 +273,7 @@ func _ready() -> void:
 	player = Player.new()
 	player.attack_mode = MenuSettings.read_combat_mode() if _save_allowed else clampi(int(ProjectSettings.get_setting("edran/attack_mode",1)),0,2)
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
+	player.action_trace=action_trace
 	player.character_class = selected_class
 	if inventory.mode() == "loot2":
 		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
@@ -890,6 +894,9 @@ func _return_title() -> bool:
 	return true
 
 func _exit_tree() -> void:
+	if action_trace.enabled:
+		var metadata:Dictionary={"renderer":RenderingServer.get_current_rendering_method(),"engine":Engine.get_version_info().get("string",""),"cache":workshop.preview_diagnostics() if workshop.ready() else {}}
+		if action_trace.export_report("user://edran-action-profile.json",metadata):print("EDRAN action profile: ",ProjectSettings.globalize_path("user://edran-action-profile.json"))
 	_exiting = true
 	if _owns_menu_pause:
 		get_tree().paused = false
@@ -1199,6 +1206,11 @@ func _make_box(pos: Vector3, size: Vector3, color: Color) -> void:
 ## Materialize nearby packs in small batches, nearest first. Pending members
 ## count toward remaining before they get a node. No respawn or reward on load.
 func _tick_region_population(delta: float, immediate: bool = false) -> void:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	_tick_region_population_impl(delta,immediate)
+	if started>=0:action_trace.end("region_population",started)
+
+func _tick_region_population_impl(delta: float, immediate: bool = false) -> void:
 	if region_journey==null or not is_instance_valid(_zone) or not player.health.alive(): return
 	if not immediate:
 		if get_tree().paused or _transitioning: return
@@ -1280,6 +1292,11 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	remaining += 1
 
 func _on_enemy_defeated(enemy) -> void:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	_record_enemy_defeat(enemy)
+	if started>=0:action_trace.end("defeat_rewards",started)
+
+func _record_enemy_defeat(enemy) -> void:
 	if not is_instance_valid(enemy) or enemy.get_parent() != _zone or enemy.health.alive() or _transitioning:
 		return
 	if dungeon_run != null:
@@ -1454,6 +1471,12 @@ func _atlas_sources() -> Array:
 	return passive_authority.contributions() if calibrated and passive_authority!=null and passive_authority.ready() else []
 
 func _combat_snapshot(extra: Dictionary = {}) -> Dictionary:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	var result: Dictionary=_combat_snapshot_impl(extra)
+	if started>=0:action_trace.end("combat_snapshot",started)
+	return result
+
+func _combat_snapshot_impl(extra: Dictionary = {}) -> Dictionary:
 	if not workshop.ready(): return {}
 	var flags := extra.duplicate()
 	if workshop.cube_ready(): flags.guard = player.effects.remaining("guard") > 0
@@ -1539,11 +1562,11 @@ func _interaction_prompt() -> Dictionary:
 		return {}
 	var nearest := _nearest_interactable()
 	if nearest is Pickup:
-		if inventory.bag().size() >= inventory.capacity: return _prompt("Inventario lleno",false)
+		if inventory.bag_count() >= inventory.capacity: return _prompt("Inventario lleno",false)
 		var item_name: String = nearest.display_name if not nearest.display_name.is_empty() else inventory.label_for(nearest.payload)
 		return _prompt("Recoger · "+item_name)
 	if nearest is Chest:
-		if inventory.bag().size() >= inventory.capacity: return _prompt("Inventario lleno · Cofre",false)
+		if inventory.bag_count() >= inventory.capacity: return _prompt("Inventario lleno · Cofre",false)
 		return _prompt("Abrir cofre")
 	if nearest is TrainingNPC: return _prompt("Hablar · Instructor")
 	if region_journey != null:
@@ -1567,6 +1590,12 @@ func _interaction_prompt() -> Dictionary:
 	return {}
 
 func _interact() -> bool:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	var result: bool=_interact_impl()
+	if started>=0:action_trace.end("interact",started)
+	return result
+
+func _interact_impl() -> bool:
 	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning:
 		return false
 	if _near_waypoint() and waypoint_panel!=null:
@@ -1629,6 +1658,12 @@ func _interact() -> bool:
 	return try_dungeon_exit() if dungeon_run != null else false
 
 func save_character() -> bool:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	var result: bool=_save_character_impl()
+	if started>=0:action_trace.end("checkpoint",started)
+	return result
+
+func _save_character_impl() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
@@ -1672,6 +1707,7 @@ func _set_combat_mode(mode:int)->void:
 	hud.notice.text="Combate: "+["Clásico","Manual móvil","Automático móvil"][mode]
 
 func _process(delta: float) -> void:
+	if action_trace.enabled:action_trace.frame(Time.get_ticks_usec(),not get_tree().paused and not _transitioning and is_instance_valid(player) and player.health.alive())
 	var menu_open := _handle_menus()
 	_tick_field_return(delta)
 	_update_audiovisual(delta)
@@ -1679,7 +1715,7 @@ func _process(delta: float) -> void:
 		if is_instance_valid(discovery):
 			discovery.advance(0)
 			hud.quest_label.get_parent().get_parent().show()
-		_refresh_hud()
+		_refresh_hud(delta)
 		return
 	if calibrated:
 		if Input.is_action_just_pressed("combat_mode"):
@@ -1788,10 +1824,15 @@ func _nearby_hud_focus(delta: float) -> Node3D:
 	return _hud_focus
 
 func _refresh_hud(delta: float = -1.0) -> void:
+	var started:int=action_trace.begin() if action_trace!=null else -1
+	_refresh_hud_impl(delta)
+	if started>=0:action_trace.end("hud",started)
+
+func _refresh_hud_impl(delta: float = -1.0) -> void:
 	var wallet: int = -1
 	if calibrated and workshop.ready():
 		wallet = workshop.wallet_gold()
-	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge or region_journey != null or interior_view != null)
+	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge or region_journey != null or interior_view != null,delta)
 	hud.set_return_available(region_journey!=null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and interior_view==null, _return_time)
 	if admin_training: hud.status.text="Laboratorio · sin guardado"
 	var focus = null
