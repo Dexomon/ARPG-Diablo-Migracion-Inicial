@@ -30,6 +30,22 @@ var _cube := {}
 var _run_id: String
 var _sequence := 0
 var _busy := false
+# The evaluator depends on class/level/rank, equipped instances and their
+# wrappers/history, cube assignment, contextual flags, Paragon and Atlas.
+# Wallet-only income, XP within one level and unequipped pickup cannot change it.
+const PREVIEW_CACHE_LIMIT := 16
+var _preview_cache: Array[Dictionary]=[]
+var _preview_hits:=0
+var _preview_misses:=0
+var _preview_last_usec:=0
+var _preview_peak_usec:=0
+
+func _invalidate_preview() -> void:
+	_preview_cache.clear()
+
+func preview_diagnostics() -> Dictionary:
+	return {"hits":_preview_hits,"misses":_preview_misses,"entries":_preview_cache.size(),"lastUsec":_preview_last_usec,"peakUsec":_preview_peak_usec}
+
 const FAVORITE_BLOCKED := ["salvage","extract","ascend","transmute","reforge","sell"]
 var _favorite_ids: Dictionary={}
 
@@ -273,6 +289,7 @@ func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dic
 	_shop = next_shop
 	_economy = next_economy
 	_cube = next_cube
+	_invalidate_preview()
 	_inventory.changed.emit()
 	changed.emit()
 	_busy = false
@@ -288,7 +305,27 @@ func inspect(item_id: String) -> Dictionary:
 	return {}
 
 func preview(cls: String, state: Dictionary, conditions: Dictionary = {}, paragon: Dictionary = {}, atlas_sources: Array = []) -> Dictionary:
-	return _preview_loadout(cls,state,_inventory.equipment(),conditions,paragon,atlas_sources) if ready() else {}
+	if not ready() or not state.get("level") is int or not state.get("paragonRank") is int: return {}
+	var started:=Time.get_ticks_usec()
+	var equipment: Dictionary=_inventory.equipment()
+	var key: Dictionary={"cls":cls,"level":state.level,"rank":state.paragonRank,"equipment":equipment,"conditions":conditions,"paragon":paragon,"atlas":atlas_sources}
+	for i in range(_preview_cache.size()-1,-1,-1):
+		if _preview_cache[i].key==key:
+			var row: Dictionary=_preview_cache.pop_at(i)
+			_preview_cache.append(row)
+			_preview_hits+=1
+			var cached: Dictionary=row.value.duplicate(true)
+			_preview_last_usec=Time.get_ticks_usec()-started
+			_preview_peak_usec=maxi(_preview_peak_usec,_preview_last_usec)
+			return cached
+	_preview_misses+=1
+	var result:=_preview_loadout(cls,state,equipment,conditions,paragon,atlas_sources)
+	if not result.is_empty():
+		if _preview_cache.size()>=PREVIEW_CACHE_LIMIT: _preview_cache.pop_front()
+		_preview_cache.append({"key":key.duplicate(true),"value":result.duplicate(true)})
+	_preview_last_usec=Time.get_ticks_usec()-started
+	_preview_peak_usec=maxi(_preview_peak_usec,_preview_last_usec)
+	return result
 
 # Read-only equipment comparison. Resolve the same verified wrappers, stars, gems,
 # sets and cube as the live calculation. Never equip or transact for a preview.
@@ -384,6 +421,7 @@ func restore_state(input: Dictionary) -> bool:
 	_shop = next_shop
 	_economy = next_economy
 	_cube = next_cube
+	_invalidate_preview()
 	return true
 
 ## Merchant pilot — authority is this workshop, not the panel. Stock and
@@ -516,6 +554,7 @@ func merchant_execute(character: String, request: Dictionary, now: int) -> Dicti
 	_cube=next_cube
 	_merchant_stock=next_stock
 	_merchant_buyback=next_buyback
+	_invalidate_preview()
 	_merchant_revision+=1
 	_inventory.changed.emit()
 	changed.emit()

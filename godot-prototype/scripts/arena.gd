@@ -305,7 +305,9 @@ func _ready() -> void:
 	player.resonance_context_changed.connect(_refresh_equipped_stats)
 	if calibrated and restored.is_empty():
 		_grant_starter_weapon()
-	inventory.changed.connect(_refresh_equipped_stats)
+	# Workshop emits after validating canonical inventory changes; do not
+	# evaluate the same snapshot twice through Inventory and Workshop.
+	if not workshop.ready(): inventory.changed.connect(_refresh_equipped_stats)
 	_refresh_equipped_stats()
 	if calibrated and not player.apply_calibrated_stats(true):
 		calibrated = false
@@ -1459,6 +1461,8 @@ func _refresh_equipped_stats() -> void:
 		if next.is_empty():
 			push_error("Invalid equipped combat profile; kept last valid snapshot.")
 			return
+		# Identical effective snapshot: no HP/resource resizing or setter churn.
+		if next==player.stat_preview: return
 		var previous: Dictionary = player.stat_preview
 		player.stat_preview = next
 		if not player.apply_calibrated_stats():
@@ -1469,12 +1473,15 @@ func _refresh_equipped_stats() -> void:
 	if cube_panel != null and cube_panel.panel.visible: cube_panel.update_budget()
 
 func _on_progression_changed(result: Dictionary) -> void:
+	var changed_level: bool=inventory.level!=result.state.level
 	inventory.level = result.state.level
-	if passive_authority != null: passive_authority.sync()
-	if is_instance_valid(region_view): region_view.update_level(inventory.level)
-	if is_instance_valid(refuge_view): refuge_view.update_level(inventory.level)
-	_refresh_equipped_stats()
-	if inventory_panel.bag_list != null: inventory_panel.refresh()
+	if changed_level and passive_authority != null: passive_authority.sync()
+	if changed_level:
+		if is_instance_valid(region_view): region_view.update_level(inventory.level)
+		if is_instance_valid(refuge_view): refuge_view.update_level(inventory.level)
+	if changed_level or result.get("paragonUps",0)>0: _refresh_equipped_stats()
+	if changed_level and inventory_panel.bag_list!=null and inventory_panel.panel.visible: inventory_panel.refresh()
+	if changed_level and is_instance_valid(legacy_inventory_panel) and legacy_inventory_panel.panel.visible: legacy_inventory_panel.refresh()
 
 func _update_camera(delta: float) -> void:
 	var desired: Vector3 = player.global_position + Vector3(0, 10, 8.39)
