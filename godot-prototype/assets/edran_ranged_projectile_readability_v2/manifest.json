@@ -1,0 +1,314 @@
+{
+  "schema": "edran-ranged-readability-1",
+  "release": "d204a1d0848d52ea08b05a66562616bf5c7d29c7",
+  "classes": [
+    {
+      "id": "guerrero",
+      "reach": 2.4,
+      "shape": "arc",
+      "flight": false
+    },
+    {
+      "id": "cazador",
+      "reach": 64,
+      "shape": "single",
+      "flight": true
+    },
+    {
+      "id": "arcanista",
+      "reach": 64,
+      "shape": "single",
+      "flight": true
+    },
+    {
+      "id": "paladín",
+      "reach": 2.4,
+      "shape": "arc",
+      "flight": false
+    },
+    {
+      "id": "asesino",
+      "reach": 2.1,
+      "shape": "arc",
+      "flight": false
+    },
+    {
+      "id": "nigromante",
+      "reach": 64,
+      "shape": "single",
+      "flight": true
+    },
+    {
+      "id": "monje",
+      "reach": 2.2,
+      "shape": "arc",
+      "flight": false
+    }
+  ],
+  "skillClassAlias": {
+    "paladin": "paladín"
+  },
+  "priorityVariants": 252,
+  "projectileVariants": [
+    {
+      "skillId": "cazador/6",
+      "runeIndex": -1,
+      "classId": "cazador"
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": 0,
+      "classId": "cazador"
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": 1,
+      "classId": "cazador"
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": 2,
+      "classId": "cazador"
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": 3,
+      "classId": "cazador"
+    },
+    {
+      "skillId": "cazador/6",
+      "runeIndex": 4,
+      "classId": "cazador"
+    },
+    {
+      "skillId": "cazador/2",
+      "runeIndex": 4,
+      "classId": "cazador"
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": -1,
+      "classId": "arcanista"
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": 0,
+      "classId": "arcanista"
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": 1,
+      "classId": "arcanista"
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": 2,
+      "classId": "arcanista"
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": 3,
+      "classId": "arcanista"
+    },
+    {
+      "skillId": "arcanista/1",
+      "runeIndex": 4,
+      "classId": "arcanista"
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": -1,
+      "classId": "paladin"
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": 0,
+      "classId": "paladin"
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": 1,
+      "classId": "paladin"
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": 2,
+      "classId": "paladin"
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": 3,
+      "classId": "paladin"
+    },
+    {
+      "skillId": "paladin/0",
+      "runeIndex": 4,
+      "classId": "paladin"
+    },
+    {
+      "skillId": "paladin/7",
+      "runeIndex": 0,
+      "classId": "paladin"
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": -1,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": 0,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": 1,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": 2,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": 3,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/2",
+      "runeIndex": 4,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": -1,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": 0,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": 1,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": 2,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": 3,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "asesino/6",
+      "runeIndex": 4,
+      "classId": "asesino"
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": -1,
+      "classId": "nigromante"
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": 0,
+      "classId": "nigromante"
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": 1,
+      "classId": "nigromante"
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": 2,
+      "classId": "nigromante"
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": 3,
+      "classId": "nigromante"
+    },
+    {
+      "skillId": "nigromante/0",
+      "runeIndex": 4,
+      "classId": "nigromante"
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": -1,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": 0,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": 1,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": 2,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": 3,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/0",
+      "runeIndex": 4,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": -1,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": 0,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": 1,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": 2,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": 3,
+      "classId": "monje"
+    },
+    {
+      "skillId": "monje/2",
+      "runeIndex": 4,
+      "classId": "monje"
+    }
+  ],
+  "sourceBlobs": {
+    "classes": "2075464fb6f93776fd2f80c875262e197af4c48f",
+    "flights": "fc229680d111885c914fa4392f7ca8f9fb06a56a",
+    "player": "67a13bb01d8e51a40f8afef3f2319e1f0beaac0e",
+    "polish": "8e8ede5fd1e4c9378a1d1282e7c80480ed50d3ce"
+  },
+  "flightCap": 24,
+  "nearGuide": 10,
+  "checks": 268,
+  "engineExecuted": false
+}
