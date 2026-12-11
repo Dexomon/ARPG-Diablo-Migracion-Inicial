@@ -1750,7 +1750,7 @@ func _tick_pickup_presentation(delta:float)->void:
 	_pickup_presentation_elapsed+=delta
 	if _pickup_presentation_elapsed<PICKUP_PRESENTATION_INTERVAL:return
 	_pickup_presentation_elapsed=0.0
-	var origin:=player.global_position
+	var origin:Vector3=player.global_position
 	for node in get_tree().get_nodes_in_group("ground_pickups"):
 		if is_instance_valid(node) and node is Pickup and _zone.is_ancestor_of(node):
 			node.update_presentation(origin)
