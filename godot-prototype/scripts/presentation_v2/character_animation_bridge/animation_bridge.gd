@@ -8,6 +8,8 @@ const BLENDS={"idle":.16,"walk":.14,"run":.12,"attack":.06,"dodge":.06,"defeat":
 var _view:Rig
 var _profile:=""
 var _revision:=-1
+var _configured_snapshot:Dictionary={}
+var _configured_lod:=-1
 var _sequence:=-1
 var _reduced:=false
 var _semantic:=""
@@ -41,12 +43,15 @@ func configure(snapshot:Dictionary,lod:int=0)->bool:
 	if not profile is String or profile.is_empty() or not rev is int or rev<0 or not reduced is bool: return _reject("identity")
 	var same:=profile==_profile
 	if same and rev<_revision: return _reject("revision")
+	if same and snapshot==_configured_snapshot and lod==_configured_lod: return true
 	var old_player:=_player(_view)
 	var old_semantic:=_semantic
 	var phase:=0.0
 	if same and old_semantic in LOCOMOTION and is_instance_valid(old_player) and old_player.is_playing() and old_player.current_animation_length>0:
 		phase=clampf(old_player.current_animation_position/old_player.current_animation_length,0,1)
 	if not _view.configure(snapshot,lod): return _reject("rig_configure")
+	_configured_snapshot=snapshot.duplicate(true)
+	_configured_lod=lod
 	if not same: _sequence=-1
 	_profile=profile
 	_revision=rev
@@ -67,7 +72,7 @@ func configure(snapshot:Dictionary,lod:int=0)->bool:
 	if same and current!=null and current.is_playing() and next in LOCOMOTION:
 		current.seek(current.current_animation_length*phase,true)
 	return true
-func _play(semantic:String,blend:float)->bool:
+func _play(semantic:String,blend:float,restart:bool=false)->bool:
 	var player:=_player(_view)
 	var target:=_name(player,semantic)
 	var actual:=semantic
@@ -78,6 +83,7 @@ func _play(semantic:String,blend:float)->bool:
 		_reason="clip_unavailable:"+semantic
 		return false
 	player.play(target,blend,1.0)
+	if restart: player.seek(0.0,true)
 	_semantic=semantic
 	_actual=actual
 	_reason="" if actual==semantic else "run_fallback_walk"
@@ -98,10 +104,9 @@ func consume(event:Dictionary)->bool:
 	if semantic==_semantic and semantic in LOCOMOTION:
 		_stats.unchanged+=1
 		return true
-	if semantic==_semantic and semantic in ACTIONS:
-		# A distinct confirmed event may replay; never replay merely on a frame.
-		_stats.replayed+=1
-	if not _play(semantic,float(BLENDS[semantic])): return _reject(_reason)
+	var restart:bool=semantic==_semantic and semantic in ACTIONS
+	if not _play(semantic,float(BLENDS[semantic]),restart): return _reject(_reason)
+	if restart: _stats.replayed+=1
 	_stats.accepted+=1
 	return true
 func inspection()->Dictionary:
@@ -110,6 +115,8 @@ func clear()->void:
 	if is_instance_valid(_view): _view.clear()
 	_profile=""
 	_revision=-1
+	_configured_snapshot.clear()
+	_configured_lod=-1
 	_sequence=-1
 	_semantic=""
 	_actual=""

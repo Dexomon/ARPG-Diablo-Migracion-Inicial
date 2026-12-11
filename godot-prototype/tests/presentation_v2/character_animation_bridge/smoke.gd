@@ -18,6 +18,13 @@ func run()->void:
 			check(b.consume(event),"clip "+cls+"/"+str(event.semantic))
 			check(not b.consume(event),"duplicate")
 			await process_frame
+		var last_seq:=Bridge.ALL.size()
+		check(b.consume({"profileId":dto.profileId,"revision":0,"sequence":last_seq,"semantic":"attack","confirmed":true}),"confirmed attack")
+		var before:=b.inspection()
+		check(b.configure(dto.duplicate(true),0),"identical configure")
+		check(b.inspection().semantic=="attack" and b.inspection().sequence==before.sequence and b.inspection().stats==before.stats,"configure must not restart attack")
+		check(b.consume({"profileId":dto.profileId,"revision":0,"sequence":last_seq+1,"semantic":"attack","confirmed":true}),"distinct repeat")
+		check(b.inspection().stats.replayed==int(before.stats.replayed)+1,"explicit repeat")
 		dto.revision=1
 		check(b.configure(dto,1),"lod")
 		check(not b.consume({"profileId":dto.profileId,"revision":0,"sequence":9,"semantic":"attack","confirmed":true}),"stale revision")
