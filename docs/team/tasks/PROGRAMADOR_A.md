@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 086A candidato
+085A inicial 48785962393 26/27 fallo distribución; corrección SHA256 b2d40eac931588dccfbd955d15ec23ee95ccfb6f, gate 48789364533 SUCCESS, play d6ae51b4ad045db0559cfce020dce50abd878f78. #272 GODOT-086A HEAD 27c5b727b17015ff076174b28bcbd8c0f6774c4a, base #270 corregida. Integración selectiva D 047D #222 y acceso 035D, 10 blobs exactos, HUD único conectado a snapshot real, 5 hitos, barra/tiempo/EXP, clear y pausa; no XP ni sink nuevo. Gate 29 suites incl. tests/presentation_v2/kill_streak_view/smoke.gd y tests/streak_hud_integration_smoke.gd. B 44 bloques, D cola vigente, C reservado. Próximo A ampliar integración D (iconos y presentación de guardianes), afijos avanzados y criptas; números de bloques previos eran tentativos. Ver A-20261211-026. Sin afirmar visual/FPS.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 085A candidato
 084A gate 48785075115 SUCCESS y play 28933cf81fcfb8444eb446e15b523b2836324421. #270 GODOT-085A HEAD 2c1f0beb8444aad11ff9252b1545dfb2d7eb0cf2, base #269 2791bf3712f774fbb5be0f26c86333f7fbb9c462. Afijos clásicos de élites Veloz/Blindado/Furioso y piloto Vampírico, selección determinista, sin mutar perfil de recompensa, HUD/etiqueta. Gate 27 suites incl. elite_affixes_smoke. B mantiene 44 bloques 063B–106B; D #267 manifiesto, priorizar integración efectiva; C reservado. Próximo A revisar afijos avanzados/arte D y pruebas de integración. Ver A-20261211-025.
 
