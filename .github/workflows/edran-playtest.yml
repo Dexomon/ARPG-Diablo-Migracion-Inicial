@@ -1,0 +1,107 @@
+name: Edran gated playtest
+on:
+  push:
+    branches: [coordination/edran]
+    paths:
+      - docs/team/releases/NEXT_PLAYTEST.json
+      - docs/team/releases/prepare_playtest.py
+      - .github/workflows/edran-playtest.yml
+permissions:
+  contents: read
+concurrency:
+  group: edran-playtest-promotion
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      tree: ${{ steps.assemble.outputs.tree }}
+      commit: ${{ steps.assemble.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: assemble
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/edran-candidate"
+          python3 docs/team/releases/prepare_playtest.py docs/team/releases/NEXT_PLAYTEST.json --output "$RUNNER_TEMP/edran-candidate" | tee "$RUNNER_TEMP/edran-assembly.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("tree="+d["tree"]); print("commit="+d["commit"])' "$RUNNER_TEMP/edran-assembly.json" >> "$GITHUB_OUTPUT"
+      - name: Install verified Godot 4.7.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          name=Godot_v4.7.2-stable_linux.x86_64.zip
+          curl -fsSL https://api.github.com/repos/godotengine/godot-builds/releases/tags/4.7.2-stable -o godot-release.json
+          python3 -c 'import json,sys,re; a=next(x for x in json.load(open("godot-release.json"))["assets"] if x["name"]==sys.argv[1]); d=a.get("digest",""); assert re.fullmatch("sha256:[0-9a-f]{64}",d); print(d[7:]+"  "+sys.argv[1])' "$name" > godot.sha256
+          curl -fsSL "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/$name" -o "$name"
+          sha256sum -c godot.sha256
+          unzip -q "$name" -d godot-bin
+          chmod +x godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          echo "$RUNNER_TEMP/godot-bin" >> "$GITHUB_PATH"
+      - name: Import and critical tests in isolated user directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          engine="$RUNNER_TEMP/godot-bin/Godot_v4.7.2-stable_linux.x86_64"
+          stage="$RUNNER_TEMP/edran-candidate"
+          logs="$RUNNER_TEMP/edran-logs"
+          mkdir "$logs"
+          check() {
+            local name="$1"; shift
+            local isolated
+            isolated="$(mktemp -d)"
+            mkdir -p "$isolated/data" "$isolated/config" "$isolated/cache"
+            XDG_DATA_HOME="$isolated/data" XDG_CONFIG_HOME="$isolated/config" XDG_CACHE_HOME="$isolated/cache" timeout 240 "$engine" --headless --path "$stage" "$@" 2>&1 | tee "$logs/$name.log"
+            if grep -Eq 'SCRIPT ERROR|^ERROR:|Parse Error|Failed to load script' "$logs/$name.log"; then return 1; fi
+          }
+          check import --editor --import
+          check title --quit-after 5
+          while IFS= read -r suite; do
+            test -f "$stage/$suite"
+            check "$(echo "$suite" | tr / _)" --script "res://$suite"
+          done < <(python3 -c 'import json; print("\n".join(json.load(open("docs/team/releases/NEXT_PLAYTEST.json"))["criticalSuites"]))')
+      - name: Preserve validation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edran-playtest-validation
+          path: |
+            ${{ runner.temp }}/edran-logs
+            ${{ runner.temp }}/edran-assembly.json
+          if-no-files-found: warn
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Promote only the exact validated tree via fast-forward
+        env:
+          VALIDATED_TREE: ${{ needs.validate.outputs.tree }}
+          VALIDATED_COMMIT: ${{ needs.validate.outputs.commit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          plan=docs/team/releases/NEXT_PLAYTEST.json
+          if ! python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("promote") is True else 1)' "$plan"; then
+            echo "Validation only; promotion disabled."
+            exit 0
+          fi
+          python3 docs/team/releases/prepare_playtest.py "$plan" > "$RUNNER_TEMP/edran-promotion.json"
+          base="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["base"])' "$RUNNER_TEMP/edran-promotion.json")"
+          tree="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["tree"])' "$RUNNER_TEMP/edran-promotion.json")"
+          commit="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$RUNNER_TEMP/edran-promotion.json")"
+          test "$tree" = "$VALIDATED_TREE"
+          test "$commit" = "$VALIDATED_COMMIT"
+          current="$(git ls-remote origin refs/heads/play/godot | cut -f1)"
+          test "$current" = "$base" || { echo "Distribution changed; retain current release."; exit 1; }
+          git push origin "$commit:refs/heads/play/godot"
