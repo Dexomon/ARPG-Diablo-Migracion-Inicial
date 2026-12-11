@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 085A candidato
+084A gate 48785075115 SUCCESS y play 28933cf81fcfb8444eb446e15b523b2836324421. #270 GODOT-085A HEAD 2c1f0beb8444aad11ff9252b1545dfb2d7eb0cf2, base #269 2791bf3712f774fbb5be0f26c86333f7fbb9c462. Afijos clásicos de élites Veloz/Blindado/Furioso y piloto Vampírico, selección determinista, sin mutar perfil de recompensa, HUD/etiqueta. Gate 27 suites incl. elite_affixes_smoke. B mantiene 44 bloques 063B–106B; D #267 manifiesto, priorizar integración efectiva; C reservado. Próximo A revisar afijos avanzados/arte D y pruebas de integración. Ver A-20261211-025.
+
+---
+
 # VIGENTE — 11/12/2026 | A: 084A candidato
 083A gate 48779265660 SUCCESS y play 24cf2ba4d358f9c310f83c87775cfb654b43a89b. #269 GODOT-084A HEAD 2791bf3712f774fbb5be0f26c86333f7fbb9c462, base #268 f324981b49cf3f33d0efd8e6b0192f02e57a3c16. Canal elemental regional por especie (14 familias/guardianes), defensa canónica usa físico/elemental, HUD tipo, no cambia daño bruto ni fórmulas. Gate 26 suites incl. elemental_channels_smoke. B ampliado 063B–106B (44 bloques) A-023; D mantiene cola, #267 manifiesto D recibido para integración prioritaria; C reservado. Próximo A afijos élite y revisión integrable de candidatos D/B. Ver A-20261211-024. Sin afirmar rendimiento ni paridad completa.
 
