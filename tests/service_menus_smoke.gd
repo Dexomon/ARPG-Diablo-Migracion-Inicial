@@ -33,6 +33,13 @@ func _run()->void:
 	check(vendor.panel.visible and vendor._view._tabs.size()==3 and vendor._view.offers.item_count>0,"merchant grid and visible tabs")
 	if vendor._view.offers.item_count==0:quit(1);return
 	var all_count:int=vendor._view.offers.item_count
+	check(vendor._view._offer_counts[""]==all_count and vendor._view._slot_buttons[0].text=="Todos (%d)"%all_count,"category counters from live offers")
+	check(vendor._view._bag_summary.get("capacity")==inv.capacity and vendor._view._bag_summary.get("used")==0,"bag summary from live capacity")
+	vendor._view.search.text="__no_such_offer__"
+	vendor._view._list()
+	check(vendor._view.offers.item_count==0 and vendor._view.confirm.disabled and vendor._view.details.text.contains("No hay"),"empty search clears quote and explains result")
+	vendor._view.search.text=""
+	vendor._view._list()
 	vendor._view._set_slot(1)
 	check(vendor._view.offers.item_count>0 and vendor._view.offers.item_count<all_count and vendor._view._slot_buttons.size()==8,"visible item-type tabs filter offers")
 	vendor._view._set_slot(0)
@@ -40,11 +47,13 @@ func _run()->void:
 	vendor._view.offers.select(0)
 	vendor._view._select(0)
 	check(vendor._view.comparison.get_child_count()>=3,"buy preview displays equipment comparison")
+	check(vendor._view.comparison.get_child(2) is HBoxContainer,"live comparison uses icon and numeric row")
 	var before_gold:=authority.wallet_gold()
 	var cost:int=vendor._view.preview.get("price",0)
 	vendor._view._confirm()
 	check(cost>0 and authority.wallet_gold()==before_gold-cost and inv.bag().size()==1,"merchant authority purchase")
 	check(vendor._view.backpack.item_count==1,"backpack reflects real purchased item")
+	check(vendor._view._bag_summary.get("used")==1 and vendor._view._bag_summary.get("free")==inv.capacity-1,"capacity updates after real purchase")
 	var item:Dictionary=inv.bag()[0]
 	check(authority.set_favorite(item.id,true),"protect purchased item")
 	vendor._refresh()
