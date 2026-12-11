@@ -1,0 +1,2 @@
+# GODOT-092B
+Base #309 80503422cf809ffd66129e572a19aad4bac9a1bc. 15 layout references, clue and discovery gated optional path, return and exclusions. 4500 V8 checks / 450 reference cases using actual slot plans but synthetic rooms and all adjacent links (450 routes/0 omissions). No actual 090B generated path/engine execution. Repro node godot-prototype/tests/world_v2/dungeon_secret_routes/oracle.mjs. Smoke 150 written not run. No physical changes, keys, unlocks, rewards or activation.
