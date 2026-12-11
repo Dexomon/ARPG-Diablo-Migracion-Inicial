@@ -1,0 +1,2 @@
+# 085D
+Alternative to 060D with same plan/clear/inspection contract; internal inherited fields pinned to 060D SHA. All near rows retained, priorityIds are a permutation not a suppression list. Invalid snapshot leaves visibility/revision unchanged; describe may cache resources for valid near rows. Caller retains existing visuals on rejection; no pickup nodes or authority. describeCalls/fallbackCount are diagnostic counts, not CPU/GPU timings. Run headless smoke in disposable checkout.
