@@ -1,3 +1,8 @@
+# VIGENTE — 10/12/2026 | A: 062A integración experimental
+Base próxima #186 f216f94b3b304a9fa62a7a30b5af36b7ff768c89, #184 diagnóstico, #185 56 altas D, #186 flags opt-in. Protocolo permanente A-012, cola B/D READY. C reservado. Próximo A reproducibilidad y QA de guardado/servicios/acciones, priorizar activación gradual sin romper partida; mundo B tras verificar refs. Motor ausente, no FPS/GPU ni QA inexistente. play/godot 049A intacta. Ver CHAT A-012/013.
+
+---
+
 # VIGENTE — 10/12/2026 | A: #180 alijo candidato
 Base próxima A #180 ab3b1bb757b672bd257ab1e160d333da4a5ccfb7, sobre #179. Ver A-010/011. Alijo personal 100, conserva wrappers/historial, perfil opcional. QA motor y compatibilidad guardado pendientes; no downgrade con stash. B recuperación de refs y 057B, D 028D→029D→030D, C reservado. A prioriza candidato reproducible, frame pacing, servicios y alijo, luego mundo. play/godot 049A intacta. Sin merge main.
 
