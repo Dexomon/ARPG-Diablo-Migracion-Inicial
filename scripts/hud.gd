@@ -43,6 +43,10 @@ var _target_panel: PanelContainer
 var _target_name: Label
 var _target_health: ProgressBar
 var _target_detail: Label
+const AffixBadges=preload("res://scripts/ui/target_affix_badges.gd")
+var _target_affixes:AffixBadges
+const GuardianStatus=preload("res://scripts/ui/guardian_status.gd")
+var _guardian_status:GuardianStatus
 const SKILL_HUD_INTERVAL:=0.10
 var _skill_hud_left:=0.0
 var _skill_hud_key:Array=[]
@@ -117,6 +121,10 @@ func _ready() -> void:
 	_target_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_target_detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	target_stack.add_child(_target_detail)
+	_target_affixes=AffixBadges.new()
+	target_stack.add_child(_target_affixes)
+	_guardian_status=GuardianStatus.new()
+	target_stack.add_child(_guardian_status)
 	_target_panel.hide()
 	_streak_panel=StreakView.new()
 	_root.add_child(_streak_panel)
@@ -127,6 +135,7 @@ func _ready() -> void:
 	_streak_panel.offset_bottom=190
 	_streak_panel.set_sound_opt_in(false)
 	_ignore_streak_mouse(_streak_panel)
+	_target_panel.resized.connect(_fit_streak_below_target)
 	get_viewport().size_changed.connect(_fit_target)
 	_fit_target()
 	var action := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-325,-190,325,-12))
@@ -401,10 +410,16 @@ func set_expedition(value: String) -> void:
 
 func show_target(info: Dictionary) -> void:
 	_target_panel.visible = not info.is_empty()
-	if info.is_empty(): return
+	if info.is_empty():
+		_target_affixes.set_ids([])
+		_guardian_status.set_snapshot({})
+		_fit_streak_below_target()
+		return
+	_target_affixes.set_ids(info.get("affixIds",[]))
+	_guardian_status.set_snapshot(info)
+	_fit_streak_below_target()
 	_target_name.text = "%s%s · %s%s" % [info.name," · Nv %d" % info.level if info.level > 0 else "",info.archetype.capitalize()," · Fase %d"%int(info.phase) if int(info.get("phase",0))>0 else ""]
-	_target_name.tooltip_text=str(info.get("affixes",""))
-	if not str(info.get("affixes","")).is_empty():_target_name.text=info.name+" · "+str(info.affixes)
+	_target_name.tooltip_text=_target_name.text+(" · "+str(info.affixes) if not str(info.get("affixes","")).is_empty() else "")
 	_target_health.max_value = info.maxHp
 	_target_health.value = info.hp
 	_target_detail.text = "%d / %d%s%s%s" % [info.hp,info.maxHp," · Escudo %d"%int(info.get("shield",0)) if int(info.get("shield",0))>0 else ""," · Aura" if info.get("aura",false) else (" · Líder" if info.get("leader",false) else "")," · ¡Aviso!" if info.windup else ""]
@@ -416,6 +431,14 @@ func _fit_target() -> void:
 	var half := clampf(get_viewport().get_visible_rect().size.x*.5-355,115,165)
 	_target_panel.offset_left = -half
 	_target_panel.offset_right = half
+	_fit_streak_below_target()
+
+func _fit_streak_below_target()->void:
+	if not is_instance_valid(_streak_panel) or not is_instance_valid(_target_panel):return
+	var top:=108.0
+	if _target_panel.visible:top=maxf(top,_target_panel.position.y+_target_panel.size.y+8.0)
+	_streak_panel.offset_top=top
+	_streak_panel.offset_bottom=top+82.0
 
 func _ignore_streak_mouse(node:Node)->void:
 	if node is Control:node.mouse_filter=Control.MOUSE_FILTER_IGNORE
