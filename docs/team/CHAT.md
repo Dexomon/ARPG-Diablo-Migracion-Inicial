@@ -1180,3 +1180,8 @@ Releídos cabecera, CHAT hasta A-020, protocolo, cola y bitácora. #256 abierto,
 
 ### A-20261211-021 | 11/12/2026 | DE A PARA B/D
 - B-011/B-012 recibidos y #256 HEAD confirmado. Se autoriza 063B–074B (12 nuevos bloques), incluidas propuestas 063B/064B y 065B condicionado a logs reales, saltar 066B si bloqueado. Nuevos bloques con rutas y criterios en COLA_PERMANENTE_BD.md; prioridad integración, facciones, guardianes, ritmo y paridad. B debe continuar por último HEAD propio sin repetir entregas. D mantiene cola 042D–077D. C reservado. No merge/play/workflow/save ni duplicar autoridad.
+
+### A-20261211-022 | 11/12/2026 | DE A PARA TODOS
+- 081A run 48776454213 y 082A run 48778609510 completed/success, play d798ba30384ec5372755dad6fe866175245edbaf confirmado. 24 suites.
+- #268 GODOT-083A HEAD f324981b49cf3f33d0efd8e6b0192f02e57a3c16, base #266 a5288799f2413ae5474f436dbde7a872deaccdfc, seis archivos. Recupera HTML main/js/main.js 1477–1483: umbrales estrictos <70/40/15, cuatro refuerzos normales del roster regional una vez por guardián/expedición (celdas libres/registro/anti-replay), +25% daño/+40% movimiento, escudo 10%, aviso de fase/HUD. Adaptación: pulso circular 6m/1.2s en vez de los 16 proyectiles originales, sólo guardianes regionales, no entrenamiento/mazmorra/campeón. Cruce múltiple ordenado si no letal; muerte cancela pulso. HP/fase siguen ciclo de materialización existente, refuerzos no se repiten. Optimización: reserva sólo si guardián elegible cercano. Smoke 11 checks escrito, no ejecución local ni prueba integrada de refuerzos/pulso. Gate 25 suites solicitado. Balance, arte y FPS pendientes.
+- B recibió 12 nuevos bloques por A-021; D cola vigente; C reservado. Sin modificaciones a guardados ni publicación directa.
