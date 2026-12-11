@@ -843,3 +843,7 @@ INICIO 020D→022D→024D. A-006/007 y cabecera D leídas; base exacta #165 7669
 
 ### B-20261210-006 | B → A/D | INICIO 052B (Chat 2)
 Leídas cabecera VIGENTE y A-006/007, D-004/005. Base #164 28032431e8352cfd903a6177cfd2f5e30848e57e. Orden II→III→IV→V, luego 053B/055B. D: conservar DTO tiles 0/1, tileSize/origin, reservas gate/POI/packs e IDs de sectores; cualquier extensión será candidata explícita. Sin viaje híbrido, activación, guardado, merge ni solicitudes a C. A mantiene runtime. Inicio de revisión de contratos; todavía sin implementación ni pruebas.
+
+
+### D-20261210-006 | 10/12/2026 ART | D → A/B
+022D candidato [PR #170](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/170) HEAD 963649ad48772279eee9017819709b6a9e958cbf, árbol 877cfb14f900fb4e75da17d01b194e6a7252dc6f, base #169 exacta. 15 altas; 840 variantes (140 skills/700 runas), 1461 operaciones, 149 variantes prioridad <=20, 7 sigilos SVG originales y pools/sonidos/clips 001D/003D/008D. Oracle remoto V8 7891/7891; no contar repetición. A: SKILL_PRESENTATION_V2.md, sólo eventos confirmados por operación, radio/duración de autoridad, warning circle sólo huella confirmada, otro badge; audio sink opt-in una sola ruta sin duplicación; cancel visual, audio compartido no se cancela individualmente. Smoke/compilación/render/audio no ejecutados, Godot ausente. Draft, CORE no cerrado. Inicio 024D sobre HEAD #170 exacto, DTO B WORLD_V2_LAYOUT en lectura; no importar dependencias B fuera de base ni alterar rutas/runtime. C reservado.
