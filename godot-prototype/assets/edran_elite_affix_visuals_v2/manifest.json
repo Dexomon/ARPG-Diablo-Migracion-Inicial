@@ -1,0 +1,145 @@
+{
+  "schema": "edran-affix-art-1",
+  "rows": [
+    {
+      "id": "veloz",
+      "shape": "none",
+      "label": "Veloz",
+      "icon": "veloz.svg",
+      "symbol": "»"
+    },
+    {
+      "id": "blindado",
+      "shape": "none",
+      "label": "Blindado",
+      "icon": "blindado.svg",
+      "symbol": "◇"
+    },
+    {
+      "id": "furioso",
+      "shape": "none",
+      "label": "Furioso",
+      "icon": "furioso.svg",
+      "symbol": "!"
+    },
+    {
+      "id": "lider",
+      "shape": "support",
+      "label": "Líder",
+      "icon": "lider.svg",
+      "symbol": "+"
+    },
+    {
+      "id": "tele",
+      "shape": "circle",
+      "label": "Traslado",
+      "icon": "tele.svg",
+      "symbol": "↔"
+    },
+    {
+      "id": "vamp",
+      "shape": "support",
+      "label": "Vampírico",
+      "icon": "vamp.svg",
+      "symbol": "+"
+    },
+    {
+      "id": "refl",
+      "shape": "single",
+      "label": "Reflejo",
+      "icon": "refl.svg",
+      "symbol": "↶"
+    },
+    {
+      "id": "cong",
+      "shape": "circle",
+      "label": "Congelación",
+      "icon": "cong.svg",
+      "symbol": "✳"
+    },
+    {
+      "id": "fund",
+      "shape": "circle",
+      "label": "Fundido",
+      "icon": "fund.svg",
+      "symbol": "!"
+    },
+    {
+      "id": "prisn",
+      "shape": "circle",
+      "label": "Prisión",
+      "icon": "prisn.svg",
+      "symbol": "□"
+    },
+    {
+      "id": "orbi",
+      "shape": "circle",
+      "label": "Órbitas",
+      "icon": "orbi.svg",
+      "symbol": "○"
+    },
+    {
+      "id": "plag",
+      "shape": "circle",
+      "label": "Plaga",
+      "icon": "plag.svg",
+      "symbol": "~"
+    },
+    {
+      "id": "secret-ring",
+      "shape": "circle",
+      "label": "Anillo secreto",
+      "icon": "secret-ring.svg",
+      "symbol": "○"
+    },
+    {
+      "id": "secret-summon",
+      "shape": "support",
+      "label": "Invocación secreta",
+      "icon": "secret-summon.svg",
+      "symbol": "+"
+    },
+    {
+      "id": "secret-slam",
+      "shape": "circle",
+      "label": "Golpe secreto",
+      "icon": "secret-slam.svg",
+      "symbol": "!"
+    },
+    {
+      "id": "goblinT",
+      "shape": "none",
+      "label": "Goblin tesorero",
+      "icon": "goblinT.svg",
+      "symbol": "◇"
+    },
+    {
+      "id": "miniboss",
+      "shape": "none",
+      "label": "Minijefe",
+      "icon": "miniboss.svg",
+      "symbol": "◇"
+    },
+    {
+      "id": "summoner",
+      "shape": "support",
+      "label": "Invocador",
+      "icon": "summoner.svg",
+      "symbol": "+"
+    },
+    {
+      "id": "boss-ground",
+      "shape": "circle",
+      "label": "Área de jefe",
+      "icon": "boss-ground.svg",
+      "symbol": "!"
+    },
+    {
+      "id": "boss-minions",
+      "shape": "support",
+      "label": "Esbirros de jefe",
+      "icon": "boss-minions.svg",
+      "symbol": "+"
+    }
+  ]
+}
