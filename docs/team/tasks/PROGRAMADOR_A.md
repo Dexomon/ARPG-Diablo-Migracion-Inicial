@@ -1,3 +1,8 @@
+# VIGENTE — 11/12/2026 | A: 072A gate, 073A candidato
+071A publicada 4df8296a932d2117759834c77a0f59773ae2d80e. 072A #216 bfcadd189498478a57450836b879b2a1e67fbe0c gate 48712179725 en ejecución, no modificar plan hasta resultado. 073A #218 0941d96465e499e9498fbc3d3cc76a1cb03d8885 base #216 exacta, cache de geometrías de telegraph (cap 64), material compartido, conserva impacto y transform. Gate siguiente 20 suites con tests/telegraph_cache_smoke.gd tras 072A validada. B/D cola intacta, C reservado. Ver A-20261211-011. No afirmar FPS/visual/presión sin PC.
+
+---
+
 # VIGENTE — 11/12/2026 | A: GODOT-072A candidato
 071A gate 48711888769 SUCCESS y play 4df8296a932d2117759834c77a0f59773ae2d80e. Fuente A #216 bfcadd189498478a57450836b879b2a1e67fbe0c, base #214 fa1d93bd67a0bef7857a9c7cd145e77cf48284cf. Persecución regional histéresis 18/28m, alerta confirmada a miembros del mismo pack/visita, no cambiar daño/XP/guardado. Gate 19 suites con dormancy ampliado. B/D continúan sus colas, C reservado. Próximo A revisar variedad de comportamiento por familia y eventos legacy; integración B/D por SHA y gate. Ver A-20261211-010. No afirmar presión de combate, FPS o visual Windows sin playtest.
 
