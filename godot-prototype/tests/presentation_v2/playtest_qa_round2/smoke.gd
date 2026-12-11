@@ -22,7 +22,7 @@ func _run()->void:
 		if not row.operations.is_empty(): first=row; break
 	for key in v._table._data.get("entries",{}):
 		if v._priority_rows.has(key): continue
-		var parts:Array=key.split("|")
+		var parts:=String(key).split("|")
 		var row:=v._table.lookup(parts[0],int(parts[1]))
 		if not row.is_empty() and not row.operations.is_empty():
 			other={"skillId":parts[0],"runeIndex":int(parts[1])}

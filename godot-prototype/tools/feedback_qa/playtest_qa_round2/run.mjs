@@ -10,7 +10,7 @@ export function classify({status,signal,error,stdout="",stderr=""}) {
 }
 export function plan(manifest,own) {
  const rows=manifest.candidates.flatMap(r=>r.tests.filter(p=>p.endsWith("/oracle.mjs")||p.endsWith("/smoke.gd")||/tools\/feedback_qa\/(?:world_detail_qa\/benchmark|ui_accessibility_regression\/run|model_import_audit\/run)\.gd$/.test(p)).map(p=>({block:r.id,path:p,phase:p.endsWith(".mjs")?"reference":"headless"})));
- rows.push({block:"076D",path:"tests/presentation_v2/integration_manifest/oracle.mjs",phase:"reference"},{block:"041D",path:"tools/feedback_qa/presentation_suite_v2/run.gd",phase:"headless"},{block:"077D",path:own,phase:"headless"});
+ rows.push({block:"076D",path:"tests/presentation_v2/integration_manifest/oracle.mjs",phase:"reference"},{block:"041D",path:"tools/feedback_qa/presentation_suite_v2/run.gd",phase:"headless"},{block:"077D",path:"tests/presentation_v2/playtest_qa_round2/oracle.mjs",phase:"reference"},{block:"077D",path:own,phase:"headless"});
  return rows;
 }
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
@@ -21,11 +21,13 @@ const exe=getArg('--godot')||'godot';
 const reportPath=getArg('--report');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/edran_integration_manifest_v2/manifest.json'),'utf8'));
 const cases=plan(manifest,'tests/presentation_v2/playtest_qa_round2/smoke.gd');
-const result={schema:'edran-round2-run-1',sourceHead:manifest.sourceHead,mode:engine?'reference+headless':'reference-only',runtimeCertified:false,gpuExecuted:false,results:[],import:{status:'not_run'},engineVersion:null};
+const result={schema:'edran-round2-run-1',manifestSourceHead:manifest.sourceHead,checkoutHead:null,mode:engine?'reference+headless':'reference-only',runtimeCertified:false,gpuExecuted:false,results:[],import:{status:'not_run'},engineVersion:null};
 const run=(command,argv,opts={})=>{
  const r=spawnSync(command,argv,{cwd:repoRoot,encoding:'utf8',timeout:240000,maxBuffer:8*1024*1024,...opts});
  return {status:classify(r),exitCode:r.status,signal:r.signal,error:r.error?.message||null,stdout:r.stdout||'',stderr:r.stderr||''};
 };
+const git=run('git',['rev-parse','HEAD']);
+if(git.status==='passed')result.checkoutHead=git.stdout.trim();
 for(const c of cases.filter(c=>c.phase==='reference')){
  const p=path.join(root,c.path);
  result.results.push({...c,...run(process.execPath,[p])});

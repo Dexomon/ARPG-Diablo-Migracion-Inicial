@@ -2,7 +2,7 @@
   "schema": "edran-round2-static-1",
   "sourceHead": "ece030f5c96072d673c36b834874de93e1fe08ed",
   "targetHead": "74e02b7220154195b3a0aef1ddf30b36b8fd63b9",
-  "checks": 906,
+  "checks": 928,
   "refs": 189,
   "resources": 241,
   "treeTruncated": false,
@@ -1939,7 +1939,7 @@
     }
   ],
   "planned": {
-    "reference": 33,
+    "reference": 34,
     "headless": 35
   },
   "engineExecuted": false,
@@ -2000,5 +2000,9 @@
       "correction": "none until actual logs",
       "pending": "real #203 evidence"
     }
-  ]
+  ],
+  "runnerRevision": {
+    "mockChecks": 22,
+    "scope": "full runner control flow with process/file doubles; no child process or engine"
+  }
 }
