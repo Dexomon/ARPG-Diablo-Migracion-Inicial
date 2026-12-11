@@ -84,6 +84,7 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 	var minimum_spacing := PACK_SPACING
 	var event_index:=0
 	var event_limit:=10 if field else 4
+	var event_offset:=posmod(int(layout.seed),3)
 	# Greedy farthest-first placement fills empty sectors instead of stacking
 	# more actors at the original encounter clusters. Bounded by target.
 	while (result.size()<target or event_index<event_limit) and not candidates.is_empty():
@@ -109,8 +110,8 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 		var is_event:=result.size()>=target
 		var event_kind:=""
 		if is_event:
-			event_kind="ambush" if rng.randi_range(0,1)==0 else "cursed_altar"
-			desired=rng.randi_range(8,14) if event_kind=="ambush" else rng.randi_range(5,8)
+			event_kind=["ambush","cursed_altar","guarded_chest"][(event_index+event_offset)%3]
+			desired=5 if event_kind=="guarded_chest" else (rng.randi_range(8,14) if event_kind=="ambush" else rng.randi_range(5,8))
 		var count:=desired if is_event else mini(desired,target-result.size())
 		# Variable groups, with independent positions within the walkable tile.
 		var columns:=6 if count>20 else (5 if count>12 else (4 if count>9 else 3))
