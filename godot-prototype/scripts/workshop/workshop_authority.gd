@@ -230,6 +230,15 @@ func quote(type: String, fields: Dictionary = {}) -> Dictionary:
 		return _resonance.quote(_cube_request(),cmd) if cube_ready() else {}
 	if type in ECON_COMMANDS:
 		return _econ.economy_quote(_economy, _shop, cmd, _context())
+	if type in ["insert","remove","combine"]:
+		# The gems core is pure: validate an isolated candidate, never commit
+		# its preview receipt or generated gem into the live workshop.
+		cmd.id="preview-gem/"+Crypto.new().generate_random_bytes(12).hex_encode()
+		var preview:Dictionary=_gems.transact(_shop,cmd)
+		if preview.is_empty() or not _validate_equipment(_inventory.equipment(),preview.state):return {}
+		var checked:Dictionary=_econ.verify_economy(_economy,preview.state)
+		if checked.is_empty() or (cube_ready() and _resonance.verify(_cube,preview.state,checked).is_empty()):return {}
+		return {"cost":preview.cost.duplicate(true)}
 	if type == "add":
 		for item in _shop.items:
 			if item.original.id == cmd.get("itemId"):

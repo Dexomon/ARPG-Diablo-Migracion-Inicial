@@ -36,7 +36,15 @@ func run():
 		quit(1)
 		return
 	var target: Dictionary = choices[0]
-	var result := workshop.execute("insert",{"itemId":item.id,"gemId":id,"index":target.index})
+	var fields:Dictionary={"itemId":item.id,"gemId":id,"index":target.index}
+	var q:Dictionary=workshop.quote("insert",fields)
+	if q.get("cost")!=target.cost or workshop.snapshot()!=before:
+		push_error("quote must match insertion preview without mutation"); quit(1); return
+	var result := workshop.execute("insert",fields)
 	var ok: bool = result.get("cost")==target.cost and workshop.snapshot().shop.items[0].sockets[target.index].id==id
-	print("Paridad previsión y operación de autoridad: ",ok)
+	var occupied:Dictionary=workshop.snapshot()
+	ok=ok and workshop.quote("insert",fields).is_empty() and workshop.snapshot()==occupied
+	var removal:Dictionary={"itemId":item.id,"index":target.index}
+	ok=ok and workshop.quote("remove",removal)=={"cost":{}} and workshop.snapshot()==occupied
+	print("Paridad previsión, cotización y operación de autoridad: ",ok)
 	quit(int(not ok))

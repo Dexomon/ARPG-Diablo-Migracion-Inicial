@@ -375,7 +375,10 @@ func _ready() -> void:
 			artisan_panel = ArtisanPanel.new()
 			artisan_panel.authority = workshop
 			artisan_panel.inventory = inventory
-			artisan_panel.open_workshop = func(): _toggle_menu(legacy_workshop_panel if legacy_workshop_panel != null else workshop_panel)
+			artisan_panel.open_workshop = func():
+				var target=legacy_workshop_panel if legacy_workshop_panel!=null else workshop_panel
+				_toggle_menu(target)
+				if target.has_method("show_affixes"):target.show_affixes()
 			artisan_panel.open_gems = func(): _toggle_menu(workshop_panel)
 			add_child(artisan_panel)
 			merchant_panel=MerchantPanel.new()
