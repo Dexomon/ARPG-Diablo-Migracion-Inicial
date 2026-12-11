@@ -1,0 +1,2 @@
+# GODOT-079B — Act IV adapter
+Act-scoped facade of shared 077B; seven regions, hub, reciprocal exits, cardinal return distances, POIs, guardian. Inherits 075B/077B contract without duplicate generators or new authority. All data candidate, fresh expedition required. External cross-act endpoints are references, no travel. Manifest literal closure 57 pinned blobs including shared adapter; add this facade and manifest from PR; no auto-import. No runtime/physics certification.

@@ -9,6 +9,7 @@ const SkillCatalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const STORE = preload("res://scripts/character/profile_store.gd")
 const ADMIN_SCENE := "res://scenes/admin_training.tscn"
 const PLAY_SCENE := "res://scenes/refuge_start.tscn"
+const WORLD_V2_SCENE := "res://tools/world_v2/combat_preview.tscn"
 const CLASS_SETTING := "edran/session_class"
 const DIFFICULTIES := ["Normal","Difícil","Experto","Maestro"]
 var profile_root: String = STORE.new().directory
@@ -208,6 +209,8 @@ func _ready() -> void:
 	var admin := Style.section(setup,"Administración · desarrollo")
 	Style.label(admin,"Laboratorio de combate. Usa un personaje temporal; no lee ni guarda perfiles.",Style.MUTED,14)
 	Style.button(admin,"Abrir laboratorio de combate",func(): launch_training())
+	if ResourceLoader.exists(WORLD_V2_SCENE) and ResourceLoader.exists("res://balance/encounter.gd"):
+		Style.button(admin,"Probar World V2 (temporal)",func():launch_world_v2())
 	var help := _page("Cómo jugar")
 	Style.label(help,"PRIMEROS PASOS",Style.ACCENT,20)
 	Style.label(help,"Empezá en el Refugio. Acercate a una puerta o a un personaje y seguí el indicador de interacción.",Style.INK,15)
@@ -299,6 +302,14 @@ func launch_training() -> bool:
 	if get_tree().change_scene_to_file(ADMIN_SCENE)!=OK:
 		_launching=false
 		_status.text="No se pudo abrir el laboratorio."
+		return false
+	return true
+
+func launch_world_v2()->bool:
+	if _launching or not ResourceLoader.exists(WORLD_V2_SCENE):return false
+	_launching=true
+	if get_tree().change_scene_to_file(WORLD_V2_SCENE)!=OK:
+		_launching=false
 		return false
 	return true
 

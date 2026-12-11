@@ -141,8 +141,11 @@ var _shield_ring:MeshInstance3D
 static var _shield_mesh:TorusMesh
 static var _shield_material:StandardMaterial3D
 
+static func roaming_spawn(id:String)->bool:
+	return "/roam/" in id or id.begins_with("pack-v2/")
+
 static func regional_shield_eligible(id:String)->bool:
-	return "/roam/" in id and posmod(id.hash(),100)<7
+	return roaming_spawn(id) and posmod(id.hash(),100)<7
 
 func _setup_shield()->void:
 	if not shield_enabled or boss:return
@@ -209,8 +212,19 @@ func attack_label() -> String:
 		"circle": return "Impacto de área"
 	return "Golpe cercano"
 
+# Only present affixes actually configured on this actor, not catalog entries.
+func confirmed_affix_ids()->Array[String]:
+	var result:Array[String]=[]
+	if not health.alive():return result
+	var base_id:String={"fast":"veloz","armored":"blindado","furious":"furioso"}.get(str(elite_affixes.get("base","")),"")
+	if not base_id.is_empty():
+		result.append(base_id)
+		if elite_affixes.get("vampiric",false):result.append("vamp")
+	if regional_leader:result.append("lider")
+	return result
+
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype","jefe" if boss else "normal"),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes)}
+	return {"name":display_name,"archetype":creature_content.get("archetype",encounter_profile.get("archetype","jefe" if boss else "normal")),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes),"affixIds":confirmed_affix_ids(),"guardianId":str(creature_content.get("creatureId","")) if boss and phases_enabled and health.alive() else "","phasePulse":_phase_pulse_attack and state==State.WINDUP}
 
 
 func _ready() -> void:
@@ -264,7 +278,7 @@ func _ready() -> void:
 	# Preserve existing working models; fill missing regular-family art from D.
 		if asset.is_empty() and not boss:
 			if _presentation_registry==null: _presentation_registry=CreaturePresentation.new()
-			var lod := 1 if "/roam/" in str(get_meta("region_spawn_id","")) else 0
+			var lod := 1 if roaming_spawn(str(get_meta("region_spawn_id",""))) else 0
 			var presentation: Dictionary = _presentation_registry.resolve(str(creature_content.creatureId),lod)
 			if not presentation.is_empty():
 				asset=presentation.resourcePath

@@ -1,0 +1,165 @@
+extends Node
+## Transient V2 pilot. Real Enemy nodes, canonical Balance profiles, one
+## population provider. No account, rewards, save, campaign or travel authority.
+const Enemy=preload("res://scripts/enemy.gd")
+const View=preload("res://scripts/world/region_v2_view.gd")
+const RegionBridge=preload("res://scripts/integration/region_scene_bridge.gd")
+const RADIUS:=68.0
+const BATCH:=32
+const INTERVAL:=.20
+var _view:View
+var _target:CharacterBody3D
+var _pending:Dictionary={}
+var _live:Dictionary={}
+var _dead:Dictionary={}
+var _group_of:Dictionary={}
+var _profiles:Dictionary={}
+var _live_groups:Dictionary={}
+var _total:=0
+var _timer:=0.0
+var _last_batch:=0
+var _peak:=0
+var _configured:=false
+
+static func pack_key(id:String,zone:String)->String:
+	if id=="guardian-v2/"+zone:return id
+	var parts:=id.split("/")
+	if parts.size()!=4 or parts[0]!="pack-v2" or parts[1]!=zone or not parts[2].is_valid_int() or not parts[3].is_valid_int():return ""
+	return "pack-v2/%s/%s"%[zone,parts[2]]
+
+func configure(view:View,target:CharacterBody3D,battle)->bool:
+	if _configured or is_inside_tree() or not is_instance_valid(view) or not view.is_node_ready() or not is_instance_valid(target) or not target.is_node_ready() or not battle.ready():return false
+	var p:=view.projection_snapshot()
+	if not p.get("ok",false) or p.get("populationProvider","")!="v2_exact_members":return false
+	var by_type:Dictionary={}
+	for key in p.requiredProfiles:
+		var profile:Dictionary=battle.encounter(p.layout.level,p.layout.difficultyIndex,key)
+		if profile.is_empty() or profile.get("level")!=p.layout.level or profile.get("archetype")!=key or float(profile.get("health",0))<1 or float(profile.get("damage",0))<1:return false
+		by_type[key]=profile
+	var groups:Dictionary={}
+	var indexed:Dictionary={}
+	for row in p.members:
+		var id:String=row.id
+		var key:=pack_key(id,p.layout.zoneId)
+		if key.is_empty() or indexed.has(id) or not p.creatures.has(id) or not by_type.has(row.archetype):return false
+		if not groups.has(key):groups[key]=[]
+		groups[key].append({"spawn":row,"pos":view.position_for(row),"creature":p.creatures[id]})
+		indexed[id]=key
+	for key in groups:
+		var size:int=groups[key].size()
+		if key.begins_with("guardian-v2/"):
+			if size!=1 or groups[key][0].spawn.archetype!="jefe":return false
+		elif size<6 or size>15:return false
+	_view=view
+	_target=target
+	_pending=groups
+	_group_of=indexed
+	_profiles=by_type
+	_total=indexed.size()
+	_configured=true
+	return true
+
+func _physics_process(delta:float)->void:
+	if not _configured or get_tree().paused:return
+	_timer-=delta
+	if _timer<=0.0:tick()
+
+func tick()->int:
+	_last_batch=0
+	if not _configured or not is_inside_tree() or get_tree().paused or not is_instance_valid(_target) or not _target.health.alive():return 0
+	_timer=INTERVAL
+	var origin:=_target.global_position
+	for actor in _live.values():
+		if is_instance_valid(actor) and actor.health.alive():actor.update_region_dormancy(origin)
+	_refresh_auras()
+	var nearby:Array[Dictionary]=[]
+	for key in _pending:
+		var distance:=INF
+		for row in _pending[key]:distance=minf(distance,origin.distance_squared_to(row.pos))
+		if distance<=RADIUS*RADIUS:nearby.append({"key":key,"distance":distance})
+	nearby.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else a.key<b.key)
+	for group in nearby:
+		var rows:Array=_pending[group.key]
+		if _last_batch+rows.size()>BATCH:continue
+		# Whole pack or defer; never partial activation.
+		_pending.erase(group.key)
+		for row in rows:_spawn(row)
+		_last_batch+=rows.size()
+		if _last_batch==BATCH:break
+	_peak=maxi(_peak,_live.size())
+	return _last_batch
+
+func _spawn(row:Dictionary)->void:
+	var spawn:Dictionary=row.spawn
+	var id:String=spawn.id
+	var actor:=Enemy.new()
+	actor.boss=spawn.archetype=="jefe"
+	actor.target=_target
+	actor.position=row.pos
+	actor.creature_content=row.creature.duplicate(true)
+	actor.encounter_profile=_profiles[spawn.archetype].duplicate(true)
+	actor.path_provider=_view.next_waypoint
+	actor.set_meta("region_spawn_id",id)
+	actor.phases_enabled=actor.boss
+	if not actor.boss:
+		actor.shield_enabled=Enemy.regional_shield_eligible(id)
+		actor.regional_leader=Enemy.leader_eligible(id,actor.encounter_profile)
+		actor.elite_affixes=Enemy.EliteAffixes.select(id,actor.encounter_profile)
+	actor.defeated.connect(_on_defeat.bind(id))
+	actor.regional_hit.connect(_alert_pack)
+	var key:String=_group_of[id]
+	if not _live_groups.has(key):_live_groups[key]=[]
+	_live_groups[key].append(id)
+	_live[id]=actor
+	_view.add_child(actor)
+
+func _on_defeat(actor:Node3D,id:String)->void:
+	if _live.get(id)!=actor or _dead.has(id):return
+	_live.erase(id)
+	_dead[id]=true
+	var key:String=_group_of[id]
+	_live_groups[key].erase(id)
+	if _live_groups[key].is_empty():_live_groups.erase(key)
+
+func _alert_pack(actor:Node3D)->void:
+	if not is_instance_valid(_target):return
+	var id:String=str(actor.get_meta("region_spawn_id",""))
+	if _live.get(id)!=actor:return
+	for other in _live_groups.get(_group_of[id],[]):
+		var ally=_live.get(other)
+		if is_instance_valid(ally) and ally!=actor:ally.alert_region(_target.global_position)
+
+func _refresh_auras()->void:
+	for key in _live_groups:
+		var actors:Array=_live_groups[key]
+		for id in actors:
+			var actor=_live.get(id)
+			if not is_instance_valid(actor) or not actor.health.alive():continue
+			if actor.boss or actor.regional_leader or actor.region_dormant():
+				actor.set_aura_source(null)
+				continue
+			var family:=RegionBridge.faction(str(actor.creature_content.creatureId))
+			var best:=Enemy.AURA_RADIUS*Enemy.AURA_RADIUS
+			var nearest:Node3D=null
+			if family>=0:
+				for other in actors:
+					var leader=_live.get(other)
+					if not is_instance_valid(leader) or not leader.regional_leader or not leader.health.alive() or leader.region_dormant():continue
+					if RegionBridge.faction(str(leader.creature_content.creatureId))!=family:continue
+					var d:float=actor.global_position.distance_squared_to(leader.global_position)
+					if d<=best:
+						best=d
+						nearest=leader
+			actor.set_aura_source(nearest)
+
+func inspection()->Dictionary:
+	var pending:=0
+	for rows in _pending.values():pending+=rows.size()
+	var active:=0
+	var dormant:=0
+	var invalid:=0
+	for actor in _live.values():
+		if not is_instance_valid(actor) or not actor.health.alive():invalid+=1
+		elif actor.region_dormant():dormant+=1
+		else:active+=1
+	return {"configured":_configured,"total":_total,"pending":pending,"pendingGroups":_pending.size(),"active":active,"dormant":dormant,"dead":_dead.size(),"lastBatch":_last_batch,"peak":_peak,"balanced":invalid==0 and pending+active+dormant+_dead.size()==_total,"rewardEnabled":false}

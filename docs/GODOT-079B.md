@@ -1,0 +1,2 @@
+# GODOT-079B
+Base 11d030f431dbc292ed8e973252e4db92641e986c. Reference checks 17215 passed, 700 cases, 2300 directed gates across seeds, floor 3573–6099 cells, max waypoint return 115 cells. Same deterministic JS geometry reconstruction as 077B, no GDScript/physics/roster test. 57 pinned dependencies (42 reuse, 15 add, 0 conflicts at A #275); no changes to these blobs in preceding act facade PRs. 700 region cases in smoke written not executed. Repro node godot-prototype/tests/world_v2/act4_adapter/oracle.mjs. No activation, travel, save, merge or C.

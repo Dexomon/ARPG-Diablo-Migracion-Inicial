@@ -17,6 +17,7 @@ var volume:=HSlider.new()
 var volume_label:=Label.new()
 var fullscreen:=CheckBox.new()
 var admin:=Button.new()
+var world_v2:=Button.new()
 var apply:=Button.new()
 var defaults:=Button.new()
 var back:=Button.new()
@@ -54,6 +55,8 @@ func _ready()->void:
 	fullscreen.toggled.connect(_fullscreen_changed)
 	admin.text="Administración…"
 	admin.pressed.connect(_ask.bind("admin"))
+	world_v2.text="Probar World V2 (temporal)…"
+	world_v2.pressed.connect(_ask.bind("world_v2"))
 	_render()
 
 func _button(b:Button,text:String,fn:Callable)->void:
@@ -79,7 +82,7 @@ func refresh(v:Dictionary)->bool:
 func _valid(v:Dictionary)->bool:
 	if not v.get("revision") is int or v.revision<0 or v.get("page") not in PAGES or not v.get("options") is Dictionary or not v.get("capabilities") is Dictionary or v.get("status") not in ["ready","loading","disabled","error"]:return false
 	if v.has("errorMessage") and (not v.errorMessage is String or v.errorMessage.length()>200):return false
-	for key in ["master","fullscreen","admin"]:
+	for key in ["master","fullscreen","admin","worldV2"]:
 		if not v.capabilities.get(key,false) is bool:return false
 	if v.capabilities.get("master",false):
 		var value:Variant=v.options.get("master")
@@ -109,7 +112,7 @@ func _label(parent:Control,text:String)->void:
 	parent.add_child(label)
 
 func _render()->void:
-	for control in [volume,volume_label,fullscreen,admin]:
+	for control in [volume,volume_label,fullscreen,admin,world_v2]:
 		if control.get_parent():control.get_parent().remove_child(control)
 	for child in tabs.get_children():
 		tabs.remove_child(child)
@@ -135,9 +138,12 @@ func _render()->void:
 		_label(controls,"Reasignación de teclas y configuración del mando · No disponible")
 		var access:=_section("Accesibilidad")
 		_label(access,"Movimiento reducido y ajuste de destellos · No disponible")
-		if _cap("admin"):
+		if _cap("admin") or _cap("worldV2"):
 			var tools:=_section("Administración")
-			tools.add_child(admin)
+			if _cap("admin"):tools.add_child(admin)
+			if _cap("worldV2"):
+				_label(tools,"World V2 · prueba mapas y combate sin cargar personajes ni guardar progreso.")
+				tools.add_child(world_v2)
 	elif page=="help":
 		_label(_section("Combate"),"WASD  Moverte     Shift  Correr\nEspacio  Esquivar     F o clic izquierdo  Atacar\n1–6  Habilidades     Q  Poción")
 		_label(_section("Exploración"),"E  Interactuar o recoger botín\nG  Mapa del mundo     Tab  Mapa local\nJ  Diario de campaña")
@@ -172,6 +178,7 @@ func _footer()->void:
 			if draft[key]!=model.options[key]:apply.disabled=false
 	defaults.disabled=not _ready_for_edits() or draft.is_empty()
 	admin.disabled=not _ready_for_edits()
+	world_v2.disabled=not _ready_for_edits() or not _cap("worldV2")
 	tabs.visible=operation.is_empty()
 	back.visible=operation.is_empty()
 	confirm.visible=not operation.is_empty()
@@ -186,10 +193,15 @@ func _defaults()->void:
 
 func _ask(kind:String)->void:
 	if not _ready_for_edits() or not operation.is_empty():return
+	if kind not in ["admin","world_v2","apply_options"]:return
 	if kind=="admin" and not _cap("admin"):return
+	if kind=="world_v2" and not _cap("worldV2"):return
 	if kind=="apply_options" and apply.disabled:return
 	operation=kind
-	note.text="¿Abrir la sesión temporal de administración?" if kind=="admin" else "¿Aplicar estos ajustes? "+JSON.stringify(draft)
+	match kind:
+		"admin":note.text="¿Abrir la sesión temporal de administración?"
+		"world_v2":note.text="¿Abrir World V2? No se cargarán personajes ni se guardará el progreso."
+		_:note.text="¿Aplicar estos ajustes? "+JSON.stringify(draft)
 	_footer()
 	cancel.grab_focus()
 
@@ -199,6 +211,7 @@ func _dismiss()->void:
 	note.text=""
 	_footer()
 	if previous=="admin":admin.grab_focus()
+	elif previous=="world_v2":world_v2.grab_focus()
 	elif not apply.disabled:apply.grab_focus()
 	else:back.grab_focus()
 
@@ -226,5 +239,5 @@ func _unhandled_input(event:InputEvent)->void:
 		_back()
 
 func _exit_tree()->void:
-	for control in [volume,volume_label,fullscreen,admin]:
+	for control in [volume,volume_label,fullscreen,admin,world_v2]:
 		if not control.get_parent():control.free()
