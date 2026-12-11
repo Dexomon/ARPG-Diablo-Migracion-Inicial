@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+const inspect=(v,p)=>v.built===true&&v.runtimeEnabled===false&&p.configured===true&&p.rewardEnabled===false&&['active','dormant','pending','dead','total','lastBatch'].every(k=>Number.isInteger(p[k])&&p[k]>=0)&&p.active+p.dormant+p.pending+p.dead===p.total&&p.balanced===true&&p.lastBatch<=32&&v.candidateMembers===p.total;
+let n=0;for(let a=0;a<=15;a++)for(let d=0;d<=15-a;d++){const p={configured:true,rewardEnabled:false,active:a,dormant:d,pending:15-a-d,dead:0,total:15,lastBatch:0,balanced:true},v={built:true,runtimeEnabled:false,candidateMembers:15};assert(inspect(v,p));assert(!inspect(v,{...p,rewardEnabled:true}));assert(!inspect(v,{...p,total:16}));n+=3;}console.log('090D reference checks',n);
