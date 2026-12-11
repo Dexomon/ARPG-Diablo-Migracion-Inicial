@@ -1,0 +1,2009 @@
+{
+  "schema": "edran-landmark-kit-1",
+  "act": 1,
+  "palette": {
+    "stone": "#bfa476",
+    "dark": "#6d5141",
+    "wood": "#977754",
+    "cloth": "#607a69",
+    "accent": "#b99c5a",
+    "glint": "#ded0ab"
+  },
+  "rows": [
+    {
+      "id": "landmark-v2/f1/dial-0",
+      "zoneId": "f1",
+      "name": "Reloj de arena",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            0.65,
+            0
+          ],
+          "size": [
+            3.7,
+            0.44,
+            3.7
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            1.15,
+            0
+          ],
+          "size": [
+            2.9,
+            0.56,
+            2.9
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            0,
+            2.05,
+            0
+          ],
+          "size": [
+            1,
+            1.2,
+            1
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.3,
+            1.5,
+            0
+          ],
+          "size": [
+            0.25,
+            0.22,
+            0.25
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.5,
+            1.3
+          ],
+          "size": [
+            0.25,
+            0.22,
+            0.25
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.3,
+            1.5,
+            0
+          ],
+          "size": [
+            0.25,
+            0.22,
+            0.25
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.5,
+            -1.3
+          ],
+          "size": [
+            0.25,
+            0.22,
+            0.25
+          ],
+          "mat": "accent"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/f1/well-1",
+      "zoneId": "f1",
+      "name": "Pozo de la caravana",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 6,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            0.94,
+            0
+          ],
+          "size": [
+            3.45,
+            1,
+            3.45
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            1.5,
+            0
+          ],
+          "size": [
+            2.75,
+            0.15,
+            2.75
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.3,
+            2,
+            0
+          ],
+          "size": [
+            0.3,
+            2.8,
+            0.3
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.3,
+            2,
+            0
+          ],
+          "size": [
+            0.3,
+            2.8,
+            0.3
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            3.4,
+            0
+          ],
+          "size": [
+            3.2,
+            0.3,
+            0.8
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            -1.5,
+            0.55,
+            0.9
+          ],
+          "size": [
+            0.55,
+            0.65,
+            0.55
+          ],
+          "mat": "accent"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/f1/spire-2",
+      "zoneId": "f1",
+      "name": "Aguja del sol",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            0.63,
+            0
+          ],
+          "size": [
+            2.9,
+            0.38,
+            2.9
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.9038,
+            0
+          ],
+          "size": [
+            1.2,
+            2.9057999999999997,
+            1.2
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            0,
+            3.6072,
+            0
+          ],
+          "size": [
+            1.45,
+            0.7515000000000001,
+            1.45
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.8036,
+            0.63
+          ],
+          "size": [
+            0.55,
+            0.8,
+            0.1
+          ],
+          "mat": "accent"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/c1/arch-0",
+      "zoneId": "c1",
+      "name": "Cornisa del eco",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.4,
+            1.6752,
+            0
+          ],
+          "size": [
+            0.85,
+            2.9315999999999995,
+            1.25
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.4,
+            1.6752,
+            0
+          ],
+          "size": [
+            0.85,
+            2.9315999999999995,
+            1.25
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            3.2457,
+            0
+          ],
+          "size": [
+            4.1,
+            0.5,
+            1.5
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.4,
+            3.6121499999999997,
+            0
+          ],
+          "size": [
+            0.7,
+            0.4,
+            1.15
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.4,
+            3.6121499999999997,
+            0
+          ],
+          "size": [
+            0.7,
+            0.4,
+            1.15
+          ],
+          "mat": "accent"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/c1/stack-1",
+      "zoneId": "c1",
+      "name": "Roca laminada",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            -0.95,
+            1.45236,
+            0.1
+          ],
+          "size": [
+            1.9,
+            2.4024000000000005,
+            1.9
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            0.83,
+            1.15752,
+            -0.35
+          ],
+          "size": [
+            1.8,
+            1.8018,
+            1.8
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            0.2,
+            1.911,
+            0.35
+          ],
+          "size": [
+            1.35,
+            3.2760000000000002,
+            1.35
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            -1.4,
+            0.7,
+            1
+          ],
+          "size": [
+            0.65,
+            0.9,
+            0.65
+          ],
+          "mat": "glint"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/c1/obelisk-2",
+      "zoneId": "c1",
+      "name": "Pilar del salitre",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            0.63,
+            0
+          ],
+          "size": [
+            2.9,
+            0.38,
+            2.9
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.7328,
+            0
+          ],
+          "size": [
+            1.2,
+            2.6448,
+            1.2
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            0,
+            3.2832000000000003,
+            0
+          ],
+          "size": [
+            1.45,
+            0.684,
+            1.45
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.6416000000000002,
+            0.63
+          ],
+          "size": [
+            0.55,
+            0.8,
+            0.1
+          ],
+          "mat": "accent"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/h1/canopy-0",
+      "zoneId": "h1",
+      "name": "Tienda de las lunas",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 6,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.5,
+            1.45,
+            -1.2
+          ],
+          "size": [
+            0.24,
+            2.5,
+            0.24
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.5,
+            1.45,
+            -1.2
+          ],
+          "size": [
+            0.24,
+            2.5,
+            0.24
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            2.6795999999999998,
+            0
+          ],
+          "size": [
+            3.6,
+            0.38,
+            3
+          ],
+          "mat": "cloth"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.5,
+            1.45,
+            1.2
+          ],
+          "size": [
+            0.24,
+            2.5,
+            0.24
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.5,
+            1.45,
+            1.2
+          ],
+          "size": [
+            0.24,
+            2.5,
+            0.24
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.8,
+            0
+          ],
+          "size": [
+            2.1,
+            0.75,
+            1.2
+          ],
+          "mat": "wood"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/h1/basin-1",
+      "zoneId": "h1",
+      "name": "Fuente del patio",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            0.94,
+            0
+          ],
+          "size": [
+            3.45,
+            1,
+            3.45
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            1.5,
+            0
+          ],
+          "size": [
+            2.75,
+            0.15,
+            2.75
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            1.7,
+            0
+          ],
+          "size": [
+            0.8,
+            0.3,
+            0.8
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            -1.5,
+            0.55,
+            0.9
+          ],
+          "size": [
+            0.55,
+            0.65,
+            0.55
+          ],
+          "mat": "accent"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/h1/jars-2",
+      "zoneId": "h1",
+      "name": "Almacén de jarras",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            -1.25,
+            0.93,
+            0
+          ],
+          "size": [
+            1.3,
+            1.1,
+            1.3
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0.15,
+            1.15,
+            -0.35
+          ],
+          "size": [
+            1.6,
+            1.5,
+            1.6
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            1.3,
+            0.82,
+            0.8
+          ],
+          "size": [
+            1.1,
+            0.8,
+            1.1
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0.15,
+            1.96,
+            -0.35
+          ],
+          "size": [
+            0.8,
+            0.15,
+            0.8
+          ],
+          "mat": "dark"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/r1/tower-0",
+      "zoneId": "r1",
+      "name": "Torre del agua",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            2.0202000000000004,
+            0
+          ],
+          "size": [
+            2.1,
+            3.6036,
+            2.1
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            3.822,
+            0
+          ],
+          "size": [
+            3.15,
+            0.45,
+            3.15
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            0,
+            4.5318000000000005,
+            0
+          ],
+          "size": [
+            2.85,
+            1.1,
+            2.85
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            2.3,
+            1.08
+          ],
+          "size": [
+            0.52,
+            0.75,
+            0.08
+          ],
+          "mat": "dark"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/r1/aqueduct-1",
+      "zoneId": "r1",
+      "name": "Pilar del acueducto",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.4,
+            1.4592,
+            0
+          ],
+          "size": [
+            0.85,
+            2.5536,
+            1.25
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.4,
+            1.4592,
+            0
+          ],
+          "size": [
+            0.85,
+            2.5536,
+            1.25
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            2.8272000000000004,
+            0
+          ],
+          "size": [
+            4.1,
+            0.5,
+            1.5
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.4,
+            3.1464000000000003,
+            0
+          ],
+          "size": [
+            0.7,
+            0.4,
+            1.15
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.4,
+            3.1464000000000003,
+            0
+          ],
+          "size": [
+            0.7,
+            0.4,
+            1.15
+          ],
+          "mat": "accent"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/r1/cistern-2",
+      "zoneId": "r1",
+      "name": "Depósito seco",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            0.94,
+            0
+          ],
+          "size": [
+            3.45,
+            1,
+            3.45
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            1.5,
+            0
+          ],
+          "size": [
+            2.75,
+            0.15,
+            2.75
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            1.7,
+            0
+          ],
+          "size": [
+            1.7,
+            0.3,
+            1.7
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            -1.5,
+            0.55,
+            0.9
+          ],
+          "size": [
+            0.55,
+            0.65,
+            0.55
+          ],
+          "mat": "accent"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/m1/mine-0",
+      "zoneId": "m1",
+      "name": "Boca de sal",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 5,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.5,
+            1.6032000000000002,
+            0
+          ],
+          "size": [
+            0.45,
+            2.7054,
+            0.65
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.5,
+            1.6032000000000002,
+            0
+          ],
+          "size": [
+            0.45,
+            2.7054,
+            0.65
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            3.0060000000000002,
+            0
+          ],
+          "size": [
+            3.75,
+            0.5,
+            0.65
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.3,
+            -0.4
+          ],
+          "size": [
+            2.5,
+            2.1,
+            0.4
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.55,
+            0.9
+          ],
+          "size": [
+            1.2,
+            0.6,
+            0.9
+          ],
+          "mat": "dark"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/m1/crystal-1",
+      "zoneId": "m1",
+      "name": "Cristales rojos",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            -0.95,
+            1.39251,
+            0.1
+          ],
+          "size": [
+            1.9,
+            2.3034,
+            1.9
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            0.83,
+            1.10982,
+            -0.35
+          ],
+          "size": [
+            1.8,
+            1.7275499999999997,
+            1.8
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            0.2,
+            1.83225,
+            0.35
+          ],
+          "size": [
+            1.35,
+            3.141,
+            1.35
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            -1.4,
+            0.7,
+            1
+          ],
+          "size": [
+            0.65,
+            0.9,
+            0.65
+          ],
+          "mat": "glint"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/m1/hoist-2",
+      "zoneId": "m1",
+      "name": "Torno de cuerda",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 5,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.5,
+            1.7472000000000003,
+            0
+          ],
+          "size": [
+            0.45,
+            2.9484000000000004,
+            0.65
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.5,
+            1.7472000000000003,
+            0
+          ],
+          "size": [
+            0.45,
+            2.9484000000000004,
+            0.65
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            3.2760000000000002,
+            0
+          ],
+          "size": [
+            3.75,
+            0.5,
+            0.65
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            1.6,
+            0
+          ],
+          "size": [
+            1.2,
+            0.6,
+            1.2
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.55,
+            0.9
+          ],
+          "size": [
+            1.2,
+            0.6,
+            0.9
+          ],
+          "mat": "dark"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/s1/shelf-0",
+      "zoneId": "s1",
+      "name": "Estante de vidrio",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 5,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.65,
+            1.6,
+            0
+          ],
+          "size": [
+            0.25,
+            2.7,
+            1.2
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.65,
+            1.6,
+            0
+          ],
+          "size": [
+            0.25,
+            2.7,
+            1.2
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1,
+            0
+          ],
+          "size": [
+            3.6,
+            0.2,
+            1.3
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            2.1,
+            0
+          ],
+          "size": [
+            3.6,
+            0.2,
+            1.3
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1,
+            0.45,
+            0
+          ],
+          "size": [
+            0.4,
+            0.65,
+            0.65
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.5999999999999999,
+            0
+          ],
+          "size": [
+            0.4,
+            0.65,
+            0.65
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1,
+            0.45,
+            0
+          ],
+          "size": [
+            0.4,
+            0.65,
+            0.65
+          ],
+          "mat": "accent"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/s1/lectern-1",
+      "zoneId": "s1",
+      "name": "Atril de escribas",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1,
+            0
+          ],
+          "size": [
+            0.55,
+            1.6,
+            0.65
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.78002,
+            0
+          ],
+          "size": [
+            2.4,
+            0.28,
+            1.65
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.9905599999999999,
+            0
+          ],
+          "size": [
+            1.4,
+            0.18,
+            1.1
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            2.12454,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            1.1
+          ],
+          "mat": "dark"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/s1/dome-2",
+      "zoneId": "s1",
+      "name": "Cúpula de lectura",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            1.1222400000000001,
+            0
+          ],
+          "size": [
+            3.4,
+            1.8036,
+            3.4
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "sphere",
+          "p": [
+            0,
+            2.3547000000000002,
+            0
+          ],
+          "size": [
+            3.6,
+            1.6533,
+            3.6
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            3.12624,
+            0
+          ],
+          "size": [
+            0.6,
+            0.32,
+            0.6
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.1,
+            1.72
+          ],
+          "size": [
+            0.8,
+            1.35,
+            0.12
+          ],
+          "mat": "dark"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/l1/dial-0",
+      "zoneId": "l1",
+      "name": "Sol partido",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            0.65,
+            0
+          ],
+          "size": [
+            3.7,
+            0.44,
+            3.7
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0,
+            1.15,
+            0
+          ],
+          "size": [
+            2.9,
+            0.56,
+            2.9
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            0,
+            2.05,
+            0
+          ],
+          "size": [
+            1,
+            1.2,
+            1
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.3,
+            1.5,
+            0
+          ],
+          "size": [
+            0.25,
+            0.22,
+            0.25
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.5,
+            1.3
+          ],
+          "size": [
+            0.25,
+            0.22,
+            0.25
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.3,
+            1.5,
+            0
+          ],
+          "size": [
+            0.25,
+            0.22,
+            0.25
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.5,
+            -1.3
+          ],
+          "size": [
+            0.25,
+            0.22,
+            0.25
+          ],
+          "mat": "accent"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/l1/tomb-1",
+      "zoneId": "l1",
+      "name": "Sepulcro de arena",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.91,
+            0
+          ],
+          "size": [
+            3.4,
+            0.94,
+            2.4
+          ],
+          "mat": "dark"
+        },
+        {
+          "shape": "box",
+          "p": [
+            0,
+            1.52,
+            0
+          ],
+          "size": [
+            3.7,
+            0.28,
+            2.7
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cone",
+          "p": [
+            0,
+            2.2386,
+            0
+          ],
+          "size": [
+            1.15,
+            0.8736000000000002,
+            1.15
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "box",
+          "p": [
+            -1.35,
+            1.68,
+            0.85
+          ],
+          "size": [
+            0.3,
+            0.35,
+            0.3
+          ],
+          "mat": "glint"
+        },
+        {
+          "shape": "box",
+          "p": [
+            1.35,
+            1.68,
+            0.85
+          ],
+          "size": [
+            0.3,
+            0.35,
+            0.3
+          ],
+          "mat": "glint"
+        }
+      ]
+    },
+    {
+      "id": "landmark-v2/l1/jars-2",
+      "zoneId": "l1",
+      "name": "Calzada de las ánforas",
+      "footprint": [
+        5,
+        5
+      ],
+      "clearance": 0.35,
+      "core": 4,
+      "parts": [
+        {
+          "shape": "box",
+          "p": [
+            0,
+            0.22,
+            0
+          ],
+          "size": [
+            4.7,
+            0.44,
+            4.5
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            -1.25,
+            0.93,
+            0
+          ],
+          "size": [
+            1.3,
+            1.1,
+            1.3
+          ],
+          "mat": "wood"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0.15,
+            1.15,
+            -0.35
+          ],
+          "size": [
+            1.6,
+            1.5,
+            1.6
+          ],
+          "mat": "stone"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            1.3,
+            0.82,
+            0.8
+          ],
+          "size": [
+            1.1,
+            0.8,
+            1.1
+          ],
+          "mat": "accent"
+        },
+        {
+          "shape": "cylinder",
+          "p": [
+            0.15,
+            1.96,
+            -0.35
+          ],
+          "size": [
+            0.8,
+            0.15,
+            0.8
+          ],
+          "mat": "dark"
+        }
+      ]
+    }
+  ]
+}
