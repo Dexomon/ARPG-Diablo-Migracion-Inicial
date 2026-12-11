@@ -125,7 +125,7 @@ func _ready() -> void:
 	panel.visibility_changed.connect(_cancel)
 	Style.focus_when_open(panel, pieces)
 	panel.hide()
-	authority.changed.connect(refresh)
+	authority.changed.connect(_refresh_if_visible)
 	refresh()
 
 
@@ -162,6 +162,9 @@ func _selected_gems() -> Array:
 	for i in gems.get_selected_items():
 		ids.append(gems.get_item_metadata(i))
 	return ids
+
+func _refresh_if_visible() -> void:
+	if is_instance_valid(panel) and panel.visible: refresh()
 
 func refresh() -> void:
 	_cancel()

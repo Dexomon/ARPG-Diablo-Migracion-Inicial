@@ -17,6 +17,16 @@ func _run() -> void:
 	var w:=Workshop.new()
 	if not bridge.enable() or not equipment.enable(bridge) or not inv.configure_loot2(bridge) or not w.enable(inv,equipment,"merchant-test"):
 		push_error("canonical dependencies missing"); quit(1); return
+	var state: Dictionary={"level":1,"paragonRank":0,"xp":0.0}
+	var baseline: Dictionary=w.preview(inv.character_class,state)
+	var first: Dictionary=w.preview_diagnostics()
+	var altered:=state.duplicate(true)
+	altered.xp=12.0
+	check(not baseline.is_empty() and w.preview(inv.character_class,altered)==baseline and w.preview_diagnostics().hits==first.hits+1,"XP-only preview uses same cache")
+	var returned:=w.preview(inv.character_class,state)
+	returned.effective.health=-100
+	check(w.preview(inv.character_class,state)==baseline,"cached result defensive copy")
+	check(w.preview(inv.character_class,state,{"area":true})==w._preview_loadout(inv.character_class,state,inv.equipment(),{"area":true},{},[]),"context cache matches uncached evaluator")
 	var now:=1000
 	var model:=w.merchant_snapshot("character-test",now)
 	check(Trade.valid(model) and not model.fixture and model.balance==30000,"real snapshot")
@@ -44,6 +54,7 @@ func _run() -> void:
 	q=Trade.quote(model,sale.id,now)
 	req=Trade.intent(model,q,now,w.merchant_receipt())
 	check(inv.equip(row.itemId),"equip purchased item")
+	check(w.preview(inv.character_class,state)==w._preview_loadout(inv.character_class,state,inv.equipment(),{},{},[]) and w.preview(inv.character_class,state).equipmentCount==1,"equipment swap cache matches fresh evaluation")
 	before=w.snapshot()
 	check(w.merchant_execute("character-test",req,now).is_empty() and w.snapshot()==before,"stale sale rejected if equipped")
 	check(inv.unequip(row.slot),"unequip")

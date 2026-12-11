@@ -27,6 +27,7 @@ func _ready() -> void:
 	ambient.simulate_playback = sfx.simulate_playback
 	add_child(sfx)
 	sfx.configure({"maxVoices":13})
+	sfx.prewarm()
 	ui.simulate_playback=sfx.simulate_playback
 	add_child(ui)
 	ui.bind_combat_audio(sfx)
@@ -82,7 +83,7 @@ func collected_item(payload: Dictionary) -> void:
 	emit_event(kind,Vector3.ZERO)
 
 func clear_world() -> void:
-	sfx.clear()
+	sfx.clear(true)
 	effects.clear()
 	_scan_at = 0
 	_mode = "exploration"
