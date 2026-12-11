@@ -1,9 +1,9 @@
 {
-  "release": "GODOT-091A",
+  "release": "GODOT-092A",
   "distributionBase": "3d9b9a5b5f629f1c15dd8e9df6309332c5304ec4",
   "sourceBase": "7802c85263270b69a50d0e1c2ee6bc36dace37e8",
-  "sourceCommit": "1e56b83a562f6119f5eba36c3439dd9fb6eeeb97",
-  "promote": false,
+  "sourceCommit": "09a6ec6f9b755464ba14a3e9149f19b6b78e37ee",
+  "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
     "tests/region_gameplay_smoke.gd",
@@ -39,6 +39,7 @@
     "tests/world_v2_import_smoke.gd",
     "tests/world_v2_physical_smoke.gd",
     "tests/world_v2_population_smoke.gd",
-    "tests/world_v2_combat_preview_smoke.gd"
+    "tests/world_v2_combat_preview_smoke.gd",
+    "tests/world_v2_title_smoke.gd"
   ]
 }
