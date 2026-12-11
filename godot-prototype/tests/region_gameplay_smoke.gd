@@ -194,7 +194,7 @@ func _run() -> void:
 		var member:Dictionary=champions[0]
 		var content:Dictionary=journey._prepared["f0"].creatures[member.id]
 		var profile:Dictionary=journey._prepared["f0"].profiles[member.id]
-		var probe_enemy:=scene.Enemy.new()
+		var probe_enemy:=preload("res://scripts/enemy.gd").new()
 		probe_enemy.creature_content=content
 		probe_enemy.encounter_profile=profile
 		probe_enemy.set_meta("region_spawn_id",member.id)
