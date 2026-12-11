@@ -23,12 +23,23 @@ func _run()->void:
 	vendor.authority=authority
 	vendor.character_id="test-character"
 	vendor.allowed=func():return true
+	vendor.compare_provider=func(offer_id,revision):
+		var state:Dictionary={"level":1,"paragonRank":0}
+		var old:Dictionary=authority.preview(inv.character_class,state)
+		var next:Dictionary=authority.preview_merchant(offer_id,revision,inv.character_class,state)
+		return {"available":not next.is_empty(),"current":"Ranura vacía","metrics":[{"name":"Vida máxima","old":old.effective.health,"new":next.get("effective",{}).get("health",0)}]}
 	root.add_child(vendor)
 	vendor.toggle()
 	check(vendor.panel.visible and vendor._view._tabs.size()==3 and vendor._view.offers.item_count>0,"merchant grid and visible tabs")
 	if vendor._view.offers.item_count==0:quit(1);return
+	var all_count:int=vendor._view.offers.item_count
+	vendor._view._set_slot(1)
+	check(vendor._view.offers.item_count>0 and vendor._view.offers.item_count<all_count and vendor._view._slot_buttons.size()==8,"visible item-type tabs filter offers")
+	vendor._view._set_slot(0)
+	check(vendor._view.offers.item_count==all_count,"all categories restored")
 	vendor._view.offers.select(0)
 	vendor._view._select(0)
+	check(vendor._view.comparison.get_child_count()>=3,"buy preview displays equipment comparison")
 	var before_gold:=authority.wallet_gold()
 	var cost:int=vendor._view.preview.get("price",0)
 	vendor._view._confirm()
