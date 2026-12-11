@@ -109,6 +109,8 @@ const PackActivation=preload("res://scripts/integration/region_pack_activation.g
 const SummonLedger=preload("res://scripts/integration/region_summon_ledger.gd")
 const Blessings=preload("res://scripts/integration/regional/blessings.gd")
 var blessings:Blessings
+const RegionalTreasure=preload("res://scripts/integration/regional/treasure_chest.gd")
+var regional_treasures:Dictionary={}
 var _alerted_region_packs:Dictionary={}
 const REGION_SPAWN_RADIUS := 68.0
 const REGION_SPAWN_BATCH := 32
@@ -793,6 +795,7 @@ func _dispose_world() -> void:
 	if is_instance_valid(audiovisual): audiovisual.clear_world()
 	_clear_campaign_context()
 	interior_view = null
+	regional_treasures.clear()
 	blessings=null
 	if is_instance_valid(discovery):
 		discovery.cancel()
@@ -1147,6 +1150,7 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 	view.add_child(blessings)
 	blessings.configure(region_journey,view,player,region_layout)
 	blessings.activated.connect(func(message:String):hud.notice.text=message)
+	_build_regional_treasures(preparation.members)
 	_world_env.environment = RegionView.Presentation.make_environment(region_layout.paletteId)
 	camera.size = 18
 	_last_region_cell = view.cell_at(player.global_position)
@@ -1269,7 +1273,7 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 		if not region_journey.defeated(member.id):
 			_spawn(row.pos,false,row.profile,member.id,row.creature)
 			if member.has("eventId") and region_journey.start_random_event(member.eventId):
-				hud.notice.text="Evento: Emboscada" if member.eventKind=="ambush" else "Evento: Altar maldito · derrotá al guardián y sus escoltas"
+				hud.notice.text={"ambush":"Evento: Emboscada","cursed_altar":"Evento: Altar maldito · derrotá al guardián y sus escoltas","guarded_chest":"Evento: Cofre custodiado · derrotá a los guardianes"}.get(member.eventKind,"Evento regional")
 			_region_population_last_batch+=1
 	var waiting: Array[Dictionary] = []
 	for row in _region_spawn_pending:
@@ -1385,8 +1389,12 @@ func _record_enemy_defeat(enemy) -> void:
 		if not region_journey.record_defeat(spawn_id): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
-	if region_journey!=null and not region_journey.complete_random_event(str(enemy.get_meta("region_spawn_id",""))).is_empty():
-		hud.notice.text="Evento completado · enemigos derrotados"
+	if region_journey!=null:
+		var completed:String=region_journey.complete_random_event(str(enemy.get_meta("region_spawn_id","")))
+		if not completed.is_empty():
+			hud.notice.text="Evento completado · enemigos derrotados"
+			for chest in regional_treasures.values():
+				if is_instance_valid(chest):chest.refresh_caption()
 	var streak_multiplier:float=1.0
 	if _streak_eligible():
 		streak_multiplier=kill_streak.record_defeat()
@@ -1464,6 +1472,32 @@ func _grant_starter_weapon() -> void:
 			inventory.add(candidate)
 			inventory.equip(candidate.id)
 			return
+
+# Construct only from the current prepared encounter/validated POI projection.
+func _build_regional_treasures(members:Array)->void:
+	for spec in RegionalTreasure.plan(region_layout,members,region_view.site_placements):
+		var id:String=spec.id
+		if not region_journey.register_treasure(id,spec) or region_journey.treasure_claimed(id):continue
+		var chest:=RegionalTreasure.new()
+		chest.chest_id=id
+		chest.journey=region_journey
+		chest.spec=spec
+		chest.position=region_view.position_for(spec)
+		chest.payload_provider=_regional_treasure_payload.bind(id,int(spec.level),str(spec.kind))
+		chest.claimed.connect(_regional_treasure_claimed.bind(id,int(spec.level),str(spec.kind)))
+		_zone.add_child(chest)
+		regional_treasures[id]=chest
+
+func _regional_treasure_payload(id:String,level:int,kind:String)->Dictionary:
+	if region_journey==null or inventory.mode()!="loot2" or _transitioning or get_tree().paused:return {}
+	var source:="normal" if kind=="buried" else "alijo"
+	return region_journey.treasure_payload(id,func():return reward_issuer.issue(id,source,level,inventory.character_class,inventory.level,difficulty))
+
+func _regional_treasure_claimed(id:String,level:int,kind:String)->void:
+	if kind=="buried":
+		var gain:Dictionary=workshop.credit_encounter(_context(id,"normal",level),_run_id+"/"+id)
+		if gain.is_empty():push_error("Buried treasure income rejected: "+id)
+	hud.notice.text="Tesoro recuperado" if kind=="buried" else "Cofre custodiado abierto"
 
 func _chest_payload() -> Dictionary:
 	if inventory.mode() != "loot2":
@@ -1670,7 +1704,7 @@ func _interaction_prompt() -> Dictionary:
 		return _prompt("Recoger · "+item_name)
 	if nearest is Chest:
 		if inventory.bag_count() >= inventory.capacity: return _prompt("Inventario lleno · Cofre",false)
-		return _prompt("Abrir cofre")
+		return _prompt("Desenterrar tesoro" if nearest is RegionalTreasure and nearest.spec.kind=="buried" else "Abrir cofre")
 	if nearest is TrainingNPC: return _prompt("Hablar · Instructor")
 	if region_journey != null:
 		var destination: String = region_view.nearby(player)

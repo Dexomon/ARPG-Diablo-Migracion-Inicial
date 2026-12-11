@@ -154,6 +154,33 @@ func _run() -> void:
 			verify(player.skill_runtime.buff_time==0.0,"used crystal cannot refresh")
 	player.health.current=original_hp
 	player.global_position=original_pos
+	# Actual world treasure nodes and canonical inventory receipt.
+	var buried
+	var guarded
+	for treasure in scene.regional_treasures.values():
+		if treasure.spec.kind=="buried":buried=treasure
+		elif guarded==null:guarded=treasure
+	verify(is_instance_valid(buried),"buried treasure at reserved ruin")
+	verify(is_instance_valid(guarded) and not guarded.available(),"guarded chest initially locked")
+	if is_instance_valid(buried):
+		var before_bag:int=inv.bag_count()
+		var before_gold:int=workshop.wallet_gold()
+		var treasure_pos:Vector3=buried.global_position
+		verify(not buried.interact(inv,treasure_pos+Vector3(10,0,0)),"remote treasure rejected")
+		verify(buried.interact(inv,treasure_pos) and inv.bag_count()==before_bag+1 and workshop.wallet_gold()>before_gold,"buried treasure transfers one item and gold")
+		verify(journey.treasure_claimed(buried.chest_id) and not buried.interact(inv,treasure_pos) and inv.bag_count()==before_bag+1,"treasure claim cannot replay")
+	if is_instance_valid(guarded):
+		verify(not guarded.interact(inv,guarded.global_position),"locked chest cannot transfer")
+		var event_id:String=guarded.spec.eventId
+		# Use the existing region ledger in this isolated test to simulate completed guards.
+		journey.start_random_event(event_id)
+		for member in journey._prepared["f0"].members:
+			if member.get("eventId","")==event_id and not journey.defeated(member.id):
+				journey.record_defeat(member.id)
+				journey.complete_random_event(member.id)
+		verify(guarded.available(),"all registered guards must be defeated")
+		var guarded_before:int=inv.bag_count()
+		verify(guarded.interact(inv,guarded.global_position) and inv.bag_count()==guarded_before+1 and not guarded.available(),"guarded chest transfers once")
 	verify(scene.inventory == inv and scene.workshop == workshop and scene.player == player,"character authorities unchanged")
 	verify(journey.travel.snapshot().discovered == ["town","f0","c0"],"discovered zones recorded without duplicates")
 	# All 35 map projections: instantiate at legal technical level and verify path field/gates.
