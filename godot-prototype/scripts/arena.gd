@@ -106,6 +106,7 @@ var hud = Hud.new()
 var remaining: int = 0
 # Pending roaming actors are logical members of the current expedition.
 const PackActivation=preload("res://scripts/integration/region_pack_activation.gd")
+var _alerted_region_packs:Dictionary={}
 const REGION_SPAWN_RADIUS := 42.0
 const REGION_SPAWN_BATCH := 32
 var _region_spawn_pending: Array[Dictionary] = []
@@ -774,6 +775,7 @@ func _clear_cursor_selection() -> void:
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
+	_alerted_region_packs.clear()
 	kill_streak.reset()
 	_region_spawn_pending.clear()
 	_region_spawn_timer=0.0
@@ -1290,6 +1292,7 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 		enemy.set_meta("region_spawn_id",spawn_id)
 		enemy.set_meta("region_run_id",_run_id)
 		enemy.path_provider = region_view.next_waypoint
+		enemy.regional_hit.connect(_alert_region_pack)
 	elif not spawn_id.is_empty():
 		enemy.set_meta("dungeon_spawn_id",spawn_id)
 		enemy.set_meta("dungeon_run_id",_run_id)
@@ -1301,6 +1304,26 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
 	remaining += 1
+
+# At most one group scan per roaming pack per zone visit. No cross-pack
+# alerts, no newly spawned actors, and no change to encounter receipts.
+func _alert_region_pack(enemy)->void:
+	if region_journey==null or _transitioning or get_tree().paused or not is_instance_valid(player) or not player.health.alive():return
+	if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or enemy.get_meta("region_run_id","")!=_run_id:return
+	var id:String=str(enemy.get_meta("region_spawn_id",""))
+	if not "/roam/" in id:return
+	var key:=PackActivation.pack_key(id)
+	if _alerted_region_packs.has(key):return
+	var origin:Vector3=player.global_position
+	var offset:Vector3=enemy.global_position-origin
+	offset.y=0.0
+	if offset.length_squared()>Enemy.REGION_RETAIN_DISTANCE*Enemy.REGION_RETAIN_DISTANCE:return
+	_alerted_region_packs[key]=true
+	for member in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(member) or member==enemy or member.get_parent()!=_zone:continue
+		if member.get_meta("region_run_id","")!=_run_id:continue
+		if PackActivation.pack_key(str(member.get_meta("region_spawn_id","")))!=key:continue
+		member.alert_region(origin)
 
 func _on_enemy_defeated(enemy) -> void:
 	var started:int=action_trace.begin() if action_trace!=null else -1
