@@ -33,6 +33,7 @@ var _rift_progress:RiftProgress
 var _rift_button:Button
 var _extreme_button:Button
 var _level70:CheckButton
+var _torment_choice:OptionButton
 var _rift_stones:=0
 var _rift_serial:=0
 var _last_rift_result:Dictionary={}
@@ -75,9 +76,14 @@ func _ready()->void:
 	stack.add_child(_class_choice)
 	stack.move_child(_class_choice,2)
 	_level70=CheckButton.new()
-	_level70.text="Prueba Nv70 · Maestro (sólo Acto V)"
+	_level70.text="Prueba Nv70 · dificultad (sólo Acto V)"
 	stack.add_child(_level70)
 	stack.move_child(_level70,3)
+	_torment_choice=OptionButton.new()
+	_torment_choice.add_item("Maestro (Nv70)",3)
+	for tier in range(1,21):_torment_choice.add_item("Tormento %d · prueba"%tier,tier+3)
+	stack.add_child(_torment_choice)
+	stack.move_child(_torment_choice,4)
 	_reward_mode=CheckButton.new()
 	_reward_mode.text="Probar botín y XP (temporal; recargar región)"
 	stack.add_child(_reward_mode)
@@ -199,6 +205,8 @@ func _load_region()->void:
 	var projection:=_view.projection_snapshot()
 	var selected_context:=preview_context(_regions[_choice.selected])
 	var level:int=selected_context.level
+	var combat_index:int=int(selected_context.difficultyIndex)
+	if level==70 and is_instance_valid(_torment_choice):combat_index=_torment_choice.get_selected_id()
 	var cls:String=Classes.DEFAULT if not is_instance_valid(_class_choice) else Classes.IDS[maxi(0,_class_choice.selected)]
 	var p:=Player.new()
 	p.character_class=cls
@@ -212,7 +220,8 @@ func _load_region()->void:
 		_status.text+=" · Nivel de prueba rechazado."
 		return
 	var stats:=_balance.evaluate(cls,level,[],{},1.0)
-	if is_instance_valid(_reward_mode) and _reward_mode.button_pressed:
+	if combat_index>3 and is_instance_valid(_reward_status):_reward_status.text="Tormento de prueba · economía y guardado desactivados"
+	if combat_index<=3 and is_instance_valid(_reward_mode) and _reward_mode.button_pressed:
 		var rewards:=PilotRewards.new()
 		if rewards.configure(p.progression,_battle,cls,int(projection.layout.seed),selected_context.difficultyIndex):
 			_rewards=rewards
@@ -235,7 +244,7 @@ func _load_region()->void:
 	if is_instance_valid(_rewards):_bind_reward_mode(p)
 	if is_instance_valid(_skill_mode) and _skill_mode.button_pressed:_bind_skill_mode(p)
 	var pop:=Population.new()
-	if not pop.configure(_view,p,_battle):
+	if not pop.configure(_view,p,_battle,[],{},combat_index):
 		pop.free()
 		p.active=false
 		_status.text+=" · Población rechazada."
@@ -243,7 +252,7 @@ func _load_region()->void:
 	_population=pop
 	_view.add_child(pop)
 	_journey=Journey.new()
-	if not _journey.configure(projection.layout.zoneId,projection.layout.seed,level,selected_context.difficultyIndex):_journey=null
+	if not _journey.configure(projection.layout.zoneId,projection.layout.seed,level,selected_context.difficultyIndex,combat_index):_journey=null
 	_rift_stones=1 if level==70 and selected_context.difficultyIndex==3 else 0
 	_events=RegionalEvents.new()
 	_events.bind(_view,pop,p)
@@ -268,7 +277,7 @@ func _travel_gate()->bool:
 		return false
 	add_child(next)
 	var pop:=Population.new()
-	if not pop.configure(next,p,_battle,_journey.defeated_for(q.to),_journey.survivors_for(q.to)):
+	if not pop.configure(next,p,_battle,_journey.defeated_for(q.to),_journey.survivors_for(q.to),_journey.combat_difficulty()):
 		pop.free()
 		remove_child(next)
 		next.queue_free()
@@ -471,7 +480,7 @@ func _enter_dungeon()->bool:
 	var next:=DungeonPilot.new()
 	var seed:=int(ctx.seed)^0xD093
 	var run_id:="pilot-dungeon/"+str(site.siteId)+"/"+str(seed)
-	if not next.configure(seed,int(ctx.level),int(ctx.difficultyIndex),run_id,p,_battle):
+	if not next.configure(seed,int(ctx.level),int(ctx.difficultyIndex),run_id,p,_battle,_journey.combat_difficulty()):
 		next.free()
 		return false
 	return _begin_nested(next,site.siteId,"Expedición subterránea · temporal")
@@ -481,7 +490,7 @@ func _start_rift(extreme:bool)->bool:
 	if p==null or _busy(p) or not _hub_contracts_available():return false
 	var serial:=_rift_serial+1
 	var seed:=(int(_view.context().seed)^0xF100^serial)&0xffffffff
-	var context:Dictionary={"activityType":"extreme_rift" if extreme else "rift","cls":p.character_class,"level":int(p.progression.snapshot().level),"difficultyIndex":_journey.difficulty(),"unlockedTorment":0,"highestRift":0,"tier":1 if extreme else 0,"stones":_rift_stones,"seed":seed,"runId":"pilot-rift/"+str(serial)}
+	var context:Dictionary={"activityType":"extreme_rift" if extreme else "rift","cls":p.character_class,"level":int(p.progression.snapshot().level),"difficultyIndex":_journey.combat_difficulty(),"unlockedTorment":maxi(0,_journey.combat_difficulty()-3),"highestRift":0,"tier":1 if extreme else 0,"stones":_rift_stones,"seed":seed,"runId":"pilot-rift/"+str(serial)}
 	var quote:=ActivityCatalog.entry_quote(context)
 	if quote.is_empty():return false
 	var next:=RiftPilot.new()
@@ -544,7 +553,7 @@ func _return_dungeon()->bool:
 		return false
 	add_child(next)
 	var pop:=Population.new()
-	if not pop.configure(next,p,_battle,_return_region.defeated,_return_region.survivors) or not next.walkable(next.cell_at(_return_region.position)):
+	if not pop.configure(next,p,_battle,_return_region.defeated,_return_region.survivors,_journey.combat_difficulty()) or not next.walkable(next.cell_at(_return_region.position)):
 		pop.free()
 		remove_child(next)
 		next.queue_free()

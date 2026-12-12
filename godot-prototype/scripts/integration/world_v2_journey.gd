@@ -12,14 +12,17 @@ var _current:=""
 var _seed:=0
 var _level:=0
 var _difficulty:=0
+var _combat_difficulty:=0
 var _revision:=0
 var _contexts:Dictionary={}
 var _access:Array=[]
 var _defeated:Dictionary={}
 var _survivors:Dictionary={}
 
-func configure(start:String,seed:int,level:int,difficulty:int)->bool:
+func configure(start:String,seed:int,level:int,difficulty:int,combat_index:int=-1)->bool:
 	if not _current.is_empty() or seed<0 or seed>4294967295 or level<1 or level>70 or difficulty<0 or difficulty>3:return false
+	var combat:=difficulty if combat_index==-1 else combat_index
+	if combat<0 or combat>23 or (combat>3 and (level!=70 or difficulty!=3)):return false
 	var contexts:Dictionary={}
 	var access:Array=[]
 	for row in World.list_regions():
@@ -34,6 +37,7 @@ func configure(start:String,seed:int,level:int,difficulty:int)->bool:
 	_seed=seed
 	_level=level
 	_difficulty=difficulty
+	_combat_difficulty=combat
 	_contexts=contexts
 	_access=access
 	return true
@@ -64,6 +68,7 @@ func access_snapshot()->Dictionary:
 
 func current()->String:return _current
 func difficulty()->int:return _difficulty
+func combat_difficulty()->int:return _combat_difficulty
 func revision()->int:return _revision
 func allows(id:String)->bool:return id in _access
 func defeated_for(id:String)->Array:return _defeated.get(id,[]).duplicate()

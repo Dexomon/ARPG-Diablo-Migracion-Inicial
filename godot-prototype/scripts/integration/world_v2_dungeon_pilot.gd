@@ -11,6 +11,7 @@ var _portal:Portal
 var _run
 var _layout:Dictionary={}
 var _profiles:Dictionary={}
+var _combat_difficulty:=0
 var _player:CharacterBody3D
 var _actors:Dictionary={}
 var _entered:=false
@@ -18,8 +19,10 @@ var _entered:=false
 static func activity_for_level(level:int)->String:
 	return "" if level<1 or level>70 else ("caverns" if level>=20 else ("ruins" if level>=10 else "crypt"))
 
-func configure(seed:int,level:int,difficulty:int,run_id:String,player:CharacterBody3D,battle)->bool:
+func configure(seed:int,level:int,difficulty:int,run_id:String,player:CharacterBody3D,battle,combat_index:int=-1)->bool:
 	if is_inside_tree() or _view!=null or not is_instance_valid(player) or not player.health.alive():return false
+	var combat:=difficulty if combat_index==-1 else combat_index
+	if combat<0 or combat>23 or (combat>3 and (player.progression.snapshot().level!=70 or difficulty!=3)):return false
 	var prepared:=Bridge.prepare(activity_for_level(level),seed,level,difficulty,run_id,battle)
 	if prepared.is_empty():return false
 	var view:=View.new()
@@ -29,6 +32,15 @@ func configure(seed:int,level:int,difficulty:int,run_id:String,player:CharacterB
 	_view=view
 	_layout=prepared.layout
 	_profiles=prepared.profiles
+	_combat_difficulty=combat
+	if combat!=difficulty:
+		for spawn in _layout.spawns:
+			var profile:Dictionary=battle.encounter(spawn.level,combat,spawn.archetype)
+			if profile.is_empty() or profile.get("difficultyIndex")!=combat:
+				view.free()
+				_view=null
+				return false
+			_profiles[spawn.id]=profile
 	_run=prepared.run
 	_player=player
 	return true
@@ -65,7 +77,7 @@ func _defeat(actor:Node3D,id:String)->void:
 	var archetype:String=profile.archetype
 	var event:Dictionary={"id":str(_run.snapshot().runId)+"/"+id,"archetype":archetype,"activityId":_layout.activityId,"level":int(profile.level),"elite":archetype=="élite"}
 	defeat_recorded.emit(event.duplicate(true))
-	reward_confirmed.emit(event,profile.duplicate(true),int(_layout.difficultyIndex))
+	reward_confirmed.emit(event,profile.duplicate(true),_combat_difficulty)
 	if _run.can_exit():_portal.set_unlocked(true)
 
 func entrance()->Vector3:
