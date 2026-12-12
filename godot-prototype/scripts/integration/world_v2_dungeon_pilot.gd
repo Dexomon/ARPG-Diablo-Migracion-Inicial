@@ -1,6 +1,7 @@
 extends Node3D
 ## Disposable nested dungeon. Existing DungeonBridge/Run own canonical layout,
 ## profiles and completion. No loot, XP, persistent receipts or campaign unlocks.
+signal defeat_recorded(event:Dictionary)
 const Bridge=preload("res://scripts/integration/dungeon_scene_bridge.gd")
 const View=preload("res://scripts/world/dungeon_view.gd")
 const Portal=preload("res://scripts/world/dungeon_portal.gd")
@@ -61,6 +62,9 @@ func _ready()->void:
 func _defeat(actor:Node3D,id:String)->void:
 	if _actors.get(id)!=actor or not _run.record_defeat(id):return
 	_actors.erase(id)
+	var profile:Dictionary=actor.encounter_profile
+	var archetype:String=profile.archetype
+	defeat_recorded.emit({"id":str(_run.snapshot().runId)+"/"+id,"archetype":archetype,"activityId":_layout.activityId,"level":int(profile.level),"elite":archetype=="élite"})
 	if _run.can_exit():_portal.set_unlocked(true)
 
 func entrance()->Vector3:

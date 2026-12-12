@@ -1,0 +1,64 @@
+extends PanelContainer
+## Read-only board; button emits intent and never alters progress.
+signal accept_requested(id:String)
+signal close_requested
+var _rows:Array[Dictionary]=[]
+func _ready()->void:
+	custom_minimum_size=Vector2(480,0)
+	var stack:=VBoxContainer.new()
+	add_child(stack)
+	var header:=Label.new()
+	header.text="Tablero de contratos · Expedición temporal"
+	header.add_theme_font_size_override("font_size",20)
+	stack.add_child(header)
+	var note:=Label.new()
+	note.text="Aceptá objetivos en refugios. Sin recompensas en esta prueba."
+	note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	stack.add_child(note)
+	for i in range(5):
+		var row:=HBoxContainer.new()
+		stack.add_child(row)
+		var title:=Label.new()
+		title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		row.add_child(title)
+		var button:=Button.new()
+		button.text="Aceptar"
+		row.add_child(button)
+		_rows.append({"title":title,"button":button,"id":""})
+		button.pressed.connect(_request.bind(i))
+	var close:=Button.new()
+	close.text="Cerrar"
+	close.pressed.connect(func():close_requested.emit())
+	stack.add_child(close)
+	hide()
+
+func _request(index:int)->void:
+	if index<0 or index>=_rows.size() or not visible:return
+	var row:Dictionary=_rows[index]
+	if not row.button.disabled and not row.id.is_empty():accept_requested.emit(row.id)
+
+func refresh(snapshot:Dictionary,available:bool)->void:
+	if not is_node_ready():return
+	var offers:Array=snapshot.get("offers",[])
+	var progress:Dictionary={}
+	for entry in snapshot.get("active",[]):progress[entry.id]=entry.progress
+	for i in range(_rows.size()):
+		var row:Dictionary=_rows[i]
+		var visible_row:bool=i<offers.size()
+		row.title.get_parent().visible=visible_row
+		if not visible_row:
+			row.id=""
+			row.button.disabled=true
+			continue
+		var offer:Dictionary=offers[i]
+		row.id=offer.id
+		var target:String=offer.target
+		var description:="Derrotá enemigos: "+target
+		if offer.kind=="activity":description="Derrotá enemigos en "+str({"crypt":"Cripta","ruins":"Ruinas","caverns":"Cavernas"}.get(target,target))
+		var accepted:bool=progress.has(offer.id)
+		var amount:int=progress.get(offer.id,0)
+		row.title.text="%s · %d/%d"%[description,amount,offer.goal]
+		row.button.disabled=not available or accepted or offer.id in snapshot.get("claimed",[])
+		row.button.text="Completado" if accepted and amount==offer.goal else ("En curso" if accepted else "Aceptar")
+		_rows[i]=row

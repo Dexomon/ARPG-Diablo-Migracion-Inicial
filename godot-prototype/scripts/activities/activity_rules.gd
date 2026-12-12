@@ -4,7 +4,7 @@ const MAX_SAFE := 9007199254740991
 const MAX_SEED := 4294967295
 const CLASSES := ["guerrero", "cazador", "arcanista", "paladín", "asesino", "nigromante", "monje"]
 const ARCHETYPES := ["frágil", "normal", "resistente", "élite", "minijefe", "jefe", "jefe de acto"]
-const LOCATIONS := ["crypt", "ruins", "caverns", "arena", "rift", "extreme_rift"]
+const LOCATIONS := ["crypt", "ruins", "caverns", "arena", "rift", "extreme_rift", "region"]
 
 
 static func shape(value: Variant, keys: Array) -> bool:
