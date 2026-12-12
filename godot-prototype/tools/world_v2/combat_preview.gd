@@ -160,6 +160,7 @@ func _ready()->void:
 	_contract_panel.offset_right=240
 	_contract_panel.offset_top=-180
 	_contract_panel.accept_requested.connect(_accept_contract)
+	_contract_panel.claim_requested.connect(_claim_contract)
 	_contract_panel.close_requested.connect(_close_contracts)
 	_refresh_contracts()
 	_configure_map()
@@ -358,7 +359,7 @@ func _toggle_contracts()->void:
 	if _contract_panel.visible:
 		_close_contracts()
 	elif _hub_contracts_available() and not _journal_open() and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible) and not (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible):
-		_contract_panel.refresh(_contracts.snapshot(),true)
+		_contract_panel.refresh(_contracts.snapshot(),true,is_instance_valid(_rewards))
 		_contract_panel.show()
 		var p:=_actor as Player
 		p.inventory_open=true
@@ -375,6 +376,13 @@ func _accept_contract(id:String)->bool:
 	if not _hub_contracts_available() or not is_instance_valid(_contract_panel) or not _contract_panel.visible or not _contracts.accept(id):return false
 	_refresh_contracts()
 	return true
+
+func _claim_contract(id:String)->bool:
+	if not _hub_contracts_available() or not is_instance_valid(_contract_panel) or not _contract_panel.visible or not is_instance_valid(_rewards):return false
+	var ok:=_rewards.record_contract(_contracts,id,_journey.difficulty())
+	_refresh_contracts()
+	_refresh_reward_stats()
+	return ok
 
 func _record_contract_defeat(event:Dictionary)->void:
 	var p:=_actor as Player
@@ -399,7 +407,7 @@ func _refresh_contracts()->void:
 		_extreme_button.disabled=not available or _rift_stones<1 or _journey.difficulty()<3
 	if not available:_close_contracts()
 	var snapshot:Dictionary=_contracts.snapshot() if is_instance_valid(_contracts) else {}
-	if is_instance_valid(_contract_panel):_contract_panel.refresh(snapshot,available)
+	if is_instance_valid(_contract_panel):_contract_panel.refresh(snapshot,available,is_instance_valid(_rewards))
 	var goals:Dictionary={}
 	for offer in snapshot.get("offers",[]):goals[offer.id]=offer
 	var lines:Array[String]=[]
@@ -726,7 +734,9 @@ func _physics_process(delta:float)->void:
 			var before:=_rewards.inspection()
 			if before.queued>0 or before.pending>0:
 				_rewards.retry_pending()
-				if _rewards.inspection()!=before:_refresh_reward_stats()
+				if _rewards.inspection()!=before:
+					_refresh_reward_stats()
+					_refresh_contracts()
 	if is_instance_valid(_dungeon):
 		_tick_dungeon(delta)
 		return
