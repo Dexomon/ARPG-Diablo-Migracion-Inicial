@@ -25,6 +25,7 @@ var inventory:=Inventory.new()
 var workshop:=Workshop.new()
 var paragon:Paragon
 var skills
+var passive
 var _issuer:Issuer
 var _progress
 var _battle
@@ -55,6 +56,33 @@ func configure(progress,battle,cls:String,seed:int,difficulty:int)->bool:
 	workshop.difficulty=difficulty
 	_issuer=Issuer.new(loot,_id,seed)
 	return not preview().is_empty()
+
+func restore_character(profile:Dictionary,battle,seed:int,difficulty:int)->bool:
+	# Fresh expedition only: existing character ownership/receipts remain
+	# in their canonical authorities, but this expedition gets a new ID.
+	if not _id.is_empty() or not battle.ready() or seed<0 or seed>4294967295 or difficulty not in range(4):return false
+	if profile.get("schema")!=Profile.SCHEMA or profile.has("characterId") or profile.get("difficulty")!=difficulty:return false
+	if not loot.enable() or not stats.enable(loot):return false
+	var next_id:="v2-pilot/"+Crypto.new().generate_random_bytes(8).hex_encode()
+	var restored:=Profile.reconstruct(profile,loot,stats,next_id,str(profile.get("cls","")))
+	if restored.is_empty() or restored.difficulty!=difficulty:return false
+	_progress=restored.progression
+	_battle=battle
+	_seed=seed
+	_difficulty=difficulty
+	_id=next_id
+	inventory=restored.inventory
+	workshop=restored.workshop
+	paragon=restored.paragon
+	skills=restored.skills
+	passive=restored.passive
+	_issuer=Issuer.new(loot,_id,seed)
+	return not preview().is_empty()
+
+func checkpoint_context()->Dictionary:
+	return {"seed":_seed,"difficulty":_difficulty,"level":inventory.level,"classId":inventory.character_class} if workshop.ready() else {}
+
+func progression_authority():return _progress
 
 func preview()->Dictionary:
 	return workshop.preview(inventory.character_class,_progress.snapshot(),{},paragon.snapshot()) if workshop.ready() else {}
@@ -213,7 +241,7 @@ func capture_verified()->Dictionary:
 	if _busy or not _pending.is_empty():return {}
 	for row in _receipts.values():
 		if not _completed(row):return {}
-	var state:=Profile.capture(_progress,inventory,workshop,_difficulty,paragon,null,skills)
+	var state:=Profile.capture(_progress,inventory,workshop,_difficulty,paragon,passive,skills)
 	if state.is_empty():return {}
 	var restored:=Profile.reconstruct(state,loot,stats,_id+"/verify",inventory.character_class)
 	if restored.is_empty() or restored.inventory.export_state()!=inventory.export_state() or restored.progression.export_state()!=_progress.export_state() or restored.workshop.snapshot()!=workshop.snapshot():return {}
