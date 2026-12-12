@@ -16,6 +16,14 @@ const RiftPilot=preload("res://scripts/integration/world_v2_rift_pilot.gd")
 const RiftProgress=preload("res://scripts/presentation_v2/v2_rift_progress_view/progress.gd")
 const ActivityCatalog=preload("res://scripts/activities/activity_catalog.gd")
 const PilotRewards=preload("res://scripts/integration/world_v2_rewards.gd")
+const SkillAuthority=preload("res://scripts/integration/skill_authority.gd")
+const SkillRuntime=preload("res://scripts/integration/skill_runtime.gd")
+const SkillPanel=preload("res://scripts/ui/skill_panel.gd")
+const SkillCatalog=preload("res://scripts/skill_core/skill_catalog.gd")
+const SkillBar=preload("res://scripts/ui/world_v2_skill_bar.gd")
+var _skill_mode:CheckButton
+var _skill_panel:SkillPanel
+var _skill_bar:SkillBar
 const InventoryPanel=preload("res://scripts/items/inventory_panel.gd")
 var _reward_mode:CheckButton
 var _rewards:PilotRewards
@@ -74,6 +82,10 @@ func _ready()->void:
 	_reward_mode.text="Probar botín y XP (temporal; recargar región)"
 	stack.add_child(_reward_mode)
 	stack.move_child(_reward_mode,4)
+	_skill_mode=CheckButton.new()
+	_skill_mode.text="Probar 6 habilidades y runas (recargar región)"
+	stack.add_child(_skill_mode)
+	stack.move_child(_skill_mode,5)
 	_reward_status=Label.new()
 	stack.add_child(_reward_status)
 	_combat_status=Label.new()
@@ -114,6 +126,14 @@ func _ready()->void:
 	stack.get_parent().get_parent().add_child(_map)
 	_contract_panel=ContractPanel.new()
 	_map.get_parent().add_child(_contract_panel)
+	_skill_bar=SkillBar.new()
+	_map.get_parent().add_child(_skill_bar)
+	_skill_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_skill_bar.offset_left=-312
+	_skill_bar.offset_right=312
+	_skill_bar.offset_top=-86
+	_skill_bar.offset_bottom=-12
+	_skill_bar.hide()
 	_contract_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_contract_panel.offset_left=-240
 	_contract_panel.offset_right=240
@@ -164,6 +184,7 @@ func _load_region()->void:
 	_last_rift_result.clear()
 	_close_contracts()
 	_clear_reward_mode()
+	_clear_skill_mode()
 	var previous:=_view
 	super._load_region()
 	if not is_instance_valid(_view) or _view==previous:return
@@ -212,6 +233,7 @@ func _load_region()->void:
 		_status.text+=" · Perfil de combate rechazado."
 		return
 	if is_instance_valid(_rewards):_bind_reward_mode(p)
+	if is_instance_valid(_skill_mode) and _skill_mode.button_pressed:_bind_skill_mode(p)
 	var pop:=Population.new()
 	if not pop.configure(_view,p,_battle):
 		pop.free()
@@ -258,6 +280,7 @@ func _travel_gate()->bool:
 		return false
 	# No physics frame between prepare and swap. Same player and progression.
 	p.clear_basic_flights()
+	if p.skill_runtime!=null:p.skill_runtime.clear_flights()
 	if is_instance_valid(_events):_events.leave()
 	if is_instance_valid(_map):_explored_regions[q.from]=_map.explored()
 	remove_child(_view)
@@ -305,7 +328,7 @@ func _toggle_contracts()->void:
 	if not is_instance_valid(_contract_panel):return
 	if _contract_panel.visible:
 		_close_contracts()
-	elif _hub_contracts_available():
+	elif _hub_contracts_available() and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible) and not (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible):
 		_contract_panel.refresh(_contracts.snapshot(),true)
 		_contract_panel.show()
 		var p:=_actor as Player
@@ -384,12 +407,48 @@ func _record_reward(event:Dictionary,profile:Dictionary,difficulty:int)->void:
 func _inventory_input(p:Player)->void:
 	if not is_instance_valid(_inventory_panel):return
 	var panel:=_inventory_panel.panel
-	if Input.is_action_just_pressed("inventory") and not _contract_panel.visible:
+	if Input.is_action_just_pressed("inventory") and not _contract_panel.visible and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible):
 		if panel.visible or (p.active and p.health.alive() and p.attack_timer<=0 and p.skill_timer<=0 and p.dodge_timer<=0):
 			_inventory_panel.toggle()
 			if not panel.visible:_rewards.retry_pending()
 	if panel.visible and Input.is_action_just_pressed("close_menu"):panel.hide()
 	p.inventory_open=p.inventory_open or panel.visible
+
+func _clear_skill_mode()->void:
+	if is_instance_valid(_skill_panel):
+		remove_child(_skill_panel)
+		_skill_panel.queue_free()
+	_skill_panel=null
+	if is_instance_valid(_skill_bar):_skill_bar.hide()
+
+func _bind_skill_mode(p:Player)->void:
+	var authority:=SkillAuthority.new()
+	if not authority.configure(p.character_class,p.progression):return
+	p.skill_authority=authority
+	var runtime:=SkillRuntime.new()
+	runtime.configure(p,authority)
+	p.skill_runtime=runtime
+	p.add_child(runtime)
+	if is_instance_valid(_rewards):_rewards.skills=authority
+	_skill_panel=SkillPanel.new()
+	_skill_panel.authority=authority
+	_skill_panel.can_edit=_skill_edit_allowed
+	add_child(_skill_panel)
+	if is_instance_valid(_skill_bar):_skill_bar.refresh(p)
+
+func _skill_edit_allowed()->bool:
+	var p:=_actor as Player
+	return p!=null and p.active and p.health.alive() and is_instance_valid(_journey) and is_instance_valid(_view) and not is_instance_valid(_dungeon) and _journey.current().begins_with("hub/") and _view.context().zoneId==_journey.current()
+
+func _skill_input(p:Player)->void:
+	if not is_instance_valid(_skill_panel):return
+	var panel:=_skill_panel.panel
+	if Input.is_action_just_pressed("skills_menu") and not _contract_panel.visible and not (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible):
+		if panel.visible or (p.active and p.health.alive() and p.attack_timer<=0 and p.skill_timer<=0 and p.dodge_timer<=0):
+			_skill_panel.toggle()
+	if panel.visible and Input.is_action_just_pressed("close_menu"):panel.hide()
+	p.inventory_open=p.inventory_open or panel.visible
+	if is_instance_valid(_skill_bar):_skill_bar.refresh(p)
 
 func _busy(p:Player)->bool:
 	return not p.active or not p.health.alive() or p.inventory_open or p.attack_timer>0 or p.skill_timer>0 or p.dodge_timer>0
@@ -431,6 +490,7 @@ func _begin_nested(next:NestedActivity,site_id:String,name_text:String)->bool:
 	_return_region={"zone":ctx.zoneId,"siteId":site_id,"position":p.global_position,"defeated":_population.defeated_ids(),"survivors":_population.survivor_states()}
 	if is_instance_valid(_events):_events.leave()
 	p.clear_basic_flights()
+	if p.skill_runtime!=null:p.skill_runtime.clear_flights()
 	if is_instance_valid(_map):
 		_explored_regions[ctx.zoneId]=_map.explored()
 		_map.hide()
@@ -488,6 +548,7 @@ func _return_dungeon()->bool:
 	_dungeon_results[_return_region.siteId]="completed" if action=="complete" else "abandoned"
 	if _dungeon is RiftPilot:_last_rift_result=_dungeon.snapshot().result.duplicate(true)
 	p.clear_basic_flights()
+	if p.skill_runtime!=null:p.skill_runtime.clear_flights()
 	remove_child(_dungeon)
 	_dungeon.queue_free()
 	_dungeon=null
@@ -514,6 +575,7 @@ func _tick_dungeon(delta:float)->void:
 	if p==null:return
 	p.inventory_open=(is_instance_valid(_contract_panel) and _contract_panel.visible) or get_viewport().gui_get_focus_owner() is LineEdit
 	_inventory_input(p)
+	_skill_input(p)
 	if is_instance_valid(_contract_panel) and _contract_panel.visible and Input.is_action_just_pressed("close_menu"):_close_contracts()
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
 	if not p.inventory_open and Input.is_action_just_pressed("interact") and _return_dungeon():return
@@ -540,6 +602,7 @@ func _physics_process(delta:float)->void:
 		return
 	p.inventory_open=(is_instance_valid(_contract_panel) and _contract_panel.visible) or get_viewport().gui_get_focus_owner() is LineEdit
 	_inventory_input(p)
+	_skill_input(p)
 	if is_instance_valid(_contract_panel) and _contract_panel.visible and Input.is_action_just_pressed("close_menu"):_close_contracts()
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
 	if not p.inventory_open and Input.is_action_just_pressed("interact"):

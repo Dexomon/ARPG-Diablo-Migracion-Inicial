@@ -18,6 +18,7 @@ var stats:=Equipment.new()
 var inventory:=Inventory.new()
 var workshop:=Workshop.new()
 var paragon:Paragon
+var skills
 var _issuer:Issuer
 var _progress
 var _battle
@@ -121,7 +122,7 @@ func capture_verified()->Dictionary:
 	if _busy or not _pending.is_empty():return {}
 	for row in _receipts.values():
 		if not (row.income and row.loot and row.progress):return {}
-	var state:=Profile.capture(_progress,inventory,workshop,_difficulty,paragon)
+	var state:=Profile.capture(_progress,inventory,workshop,_difficulty,paragon,null,skills)
 	if state.is_empty():return {}
 	var restored:=Profile.reconstruct(state,loot,stats,_id+"/verify",inventory.character_class)
 	if restored.is_empty() or restored.inventory.export_state()!=inventory.export_state() or restored.progression.export_state()!=_progress.export_state() or restored.workshop.snapshot()!=workshop.snapshot():return {}
