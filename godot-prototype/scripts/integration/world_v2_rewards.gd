@@ -282,12 +282,41 @@ func retry_pending()->int:
 	return settled
 
 func compare(id:String)->Dictionary:
-	var old:=preview()
-	var next:=workshop.preview_replacement(id,inventory.character_class,_progress.snapshot(),{},paragon.snapshot())
-	if old.is_empty() or next.is_empty():return {"available":false,"reason":"No equipable"}
+	return _comparison(preview(), _replacement(id))
+
+func _replacement(id:String)->Dictionary:
+	return workshop.preview_replacement(id,inventory.character_class,_progress.snapshot(),{},paragon.snapshot())
+
+# The detailed view must use the same two evaluations for the deltas and
+# their sources, including loss of set thresholds or changes to resonance.
+func replacement_view(id: String) -> Dictionary:
+	if _busy or not workshop.ready():
+		return {}
+	for item in inventory.bag():
+		if item.id != id:
+			continue
+		var old := preview()
+		var next := _replacement(id)
+		var equipped: Dictionary = inventory.equipment().get(item.slot, {})
+		return {
+			"characterId":_id, "cls":inventory.character_class, "candidateId":id,
+			"slot":item.slot, "targetSlot":item.slot,
+			"twoHand":item.get("twoHand",false), "twoHandVerified":false,
+			"current":"Ranura vacía" if equipped.is_empty() else inventory.label_for(equipped),
+			"comparison":_comparison(old, next),
+			"before":old.get("contributions",[]), "after":next.get("contributions",[]),
+			"priorSets":old.get("resonance",{}).get("gear",{}).get("sets",[]),
+			"nextSets":next.get("resonance",{}).get("gear",{}).get("sets",[]),
+			"priorBudget":old.get("resonance",{}).get("spent"),
+			"nextBudget":next.get("resonance",{}).get("spent")
+		}
+	return {}
+
+func _comparison(old:Dictionary,next:Dictionary)->Dictionary:
+	if old.is_empty() or next.is_empty():return {"available":false,"reason":"Revisá clase, nivel y compatibilidad de gemas."}
 	var a:Dictionary=_battle.attack_profile(old.effective)
 	var b:Dictionary=_battle.attack_profile(next.effective)
-	if a.is_empty() or b.is_empty():return {"available":false}
+	if a.is_empty() or b.is_empty():return {"available":false,"reason":"Perfil de ataque no disponible."}
 	return {"available":true,"metrics":[{"name":"DPS básico","old":a.dps,"new":b.dps},{"name":"Vida máxima","old":old.effective.health,"new":next.effective.health},{"name":"Resistencia","old":old.effective.resistance,"new":next.effective.resistance},{"name":"Armadura","old":old.effective.armor,"new":next.effective.armor}]}
 
 func capture_verified()->Dictionary:
