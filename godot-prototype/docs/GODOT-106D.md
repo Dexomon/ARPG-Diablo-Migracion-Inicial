@@ -1,0 +1,2 @@
+# GODOT-106D — Endgame expedition map
+Read-only schematic routes from actual ExpeditionCatalog and mutator descriptors (source blobs d22209dcb80a2b3424356e1f6ff9231099ccfa6f, 9ecfa19f366bd2cab2b1e99e2b435b0083d3fb04). 12 proposals, 15 mutator descriptors. Mask unseen zones; return only if confirmed, no access inference, no start or travel. 156 executed JS catalogue checks (route reversals, endpoints and mutator descriptors), smoke written not executed. Candidate labels, not live map integration.
