@@ -1,0 +1,2 @@
+# GODOT-098D
+Cinco fondos de 095D, tres avisos estáticos (ataque, guardián, vuelo), contorno por contraste reutilizando 096D, texto fallback accesible y sin parpadeos. No cambia geometría de ataque ni proyectil; no crea segunda trayectoria, no deduce alcance/hit, requiere windup/visible confirmado. 30 casos JS de contraste matemático ejecutados (no equivalen a render). Smoke escrito, no ejecutado. A decide cómo adaptar material de telegraph existente; esta implementación ofrece caption pasivo, no interacción.
