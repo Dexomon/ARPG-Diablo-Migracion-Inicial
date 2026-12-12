@@ -1,7 +1,6 @@
-extends Node3D
+extends "res://scripts/integration/world_v2_nested_activity.gd"
 ## Disposable nested dungeon. Existing DungeonBridge/Run own canonical layout,
 ## profiles and completion. No loot, XP, persistent receipts or campaign unlocks.
-signal defeat_recorded(event:Dictionary)
 const Bridge=preload("res://scripts/integration/dungeon_scene_bridge.gd")
 const View=preload("res://scripts/world/dungeon_view.gd")
 const Portal=preload("res://scripts/world/dungeon_portal.gd")

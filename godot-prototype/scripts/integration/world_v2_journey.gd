@@ -39,6 +39,7 @@ func configure(start:String,seed:int,level:int,difficulty:int)->bool:
 	return true
 
 func current()->String:return _current
+func difficulty()->int:return _difficulty
 func revision()->int:return _revision
 func allows(id:String)->bool:return id in _access
 func defeated_for(id:String)->Array:return _defeated.get(id,[]).duplicate()
