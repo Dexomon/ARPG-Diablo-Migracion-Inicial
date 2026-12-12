@@ -1,0 +1,2 @@
+# GODOT-105D — Rift progress view
+Read-only projection from actual RiftRun.snapshot() source bad76db5ee2b8aa82c2832944027393a2c9b4890. Progress 0..1000, guardianReady/guardianId, confirmed state/reason and remainingMs only for extreme_rift. Never runs its own clock, awards, spawn or transitions. 144 V8 assertions on reference bounds, state, guardian and timer visibility (not engine). GDScript smoke written, not executed.
