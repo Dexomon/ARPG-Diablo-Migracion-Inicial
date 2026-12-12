@@ -1,6 +1,7 @@
 extends Node
 ## Transient V2 pilot. Real Enemy nodes, canonical Balance profiles, one
 ## population provider. No account, rewards, save, campaign or travel authority.
+signal member_defeated(id:String)
 const Enemy=preload("res://scripts/enemy.gd")
 const View=preload("res://scripts/world/region_v2_view.gd")
 const RegionBridge=preload("res://scripts/integration/region_scene_bridge.gd")
@@ -12,6 +13,7 @@ var _target:CharacterBody3D
 var _pending:Dictionary={}
 var _live:Dictionary={}
 var _dead:Dictionary={}
+var _restoring:Dictionary={}
 var _group_of:Dictionary={}
 var _profiles:Dictionary={}
 var _live_groups:Dictionary={}
@@ -27,7 +29,7 @@ static func pack_key(id:String,zone:String)->String:
 	if parts.size()!=4 or parts[0]!="pack-v2" or parts[1]!=zone or not parts[2].is_valid_int() or not parts[3].is_valid_int():return ""
 	return "pack-v2/%s/%s"%[zone,parts[2]]
 
-func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[])->bool:
+func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[],initial_survivors:Dictionary={})->bool:
 	if _configured or is_inside_tree() or not is_instance_valid(view) or not view.is_node_ready() or not is_instance_valid(target) or not target.is_node_ready() or not battle.ready():return false
 	var p:=view.projection_snapshot()
 	if not p.get("ok",false) or p.get("populationProvider","")!="v2_exact_members":return false
@@ -54,6 +56,24 @@ func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[]
 	for id in initial_defeated:
 		if not id is String or not indexed.has(id) or restored.has(id):return false
 		restored[id]=true
+	var checked:Dictionary={}
+	for key in groups:
+		for row in groups[key]:
+			var id:String=row.spawn.id
+			if not initial_survivors.has(id):continue
+			if restored.has(id) or not initial_survivors[id] is Dictionary:return false
+			var saved:Dictionary=initial_survivors[id]
+			var boss_actor:bool=row.spawn.archetype=="jefe"
+			var profile:Dictionary=by_type[row.spawn.archetype]
+			var affixes:Dictionary={} if boss_actor else Enemy.EliteAffixes.select(id,profile)
+			var hp_max:=roundi(float(roundi(profile.health))*float(Enemy.EliteAffixes.factors(affixes).health))
+			if row.creature.get("wanderingBoss",false):hp_max*=3
+			if not Enemy.validate_v2_survivor(saved,hp_max,boss_actor,Enemy.regional_shield_eligible(id)):return false
+			if not view.walkable(view.cell_at(saved.position)) or absf(saved.position.y)>2.0:return false
+			checked[id]=saved.duplicate(true)
+			row.pos=saved.position
+	if checked.size()!=initial_survivors.size():return false
+	_restoring=checked
 	for key in groups.keys():
 		var survivors:Array=[]
 		for row in groups[key]:
@@ -123,6 +143,10 @@ func _spawn(row:Dictionary)->void:
 	_live_groups[key].append(id)
 	_live[id]=actor
 	_view.add_child(actor)
+	if _restoring.has(id):
+		var saved:Dictionary=_restoring[id]
+		if not actor.restore_v2_survivor(saved):push_error("Validated survivor restore rejected: "+id)
+		_restoring.erase(id)
 
 func _on_defeat(actor:Node3D,id:String)->void:
 	if _live.get(id)!=actor or _dead.has(id):return
@@ -131,6 +155,7 @@ func _on_defeat(actor:Node3D,id:String)->void:
 	var key:String=_group_of[id]
 	_live_groups[key].erase(id)
 	if _live_groups[key].is_empty():_live_groups.erase(key)
+	member_defeated.emit(id)
 
 func _alert_pack(actor:Node3D)->void:
 	if not is_instance_valid(_target):return
@@ -162,6 +187,21 @@ func _refresh_auras()->void:
 						best=d
 						nearest=leader
 			actor.set_aura_source(nearest)
+
+func survivor_states()->Dictionary:
+	var result:=_restoring.duplicate(true)
+	for id in _live:
+		var actor=_live[id]
+		if not is_instance_valid(actor) or not actor.health.alive():continue
+		var row:Dictionary=actor.v2_survivor_state()
+		if not _view.walkable(_view.cell_at(row.position)):
+			# Collision recovery: nearest canonical spawn position, not an invalid wall cell.
+			for member in _view.projection_snapshot().members:
+				if member.id==id:
+					row.position=_view.position_for(member)
+					break
+		result[id]=row
+	return result
 
 func defeated_ids()->Array:
 	return _dead.keys().duplicate()

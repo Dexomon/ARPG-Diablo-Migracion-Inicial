@@ -16,6 +16,7 @@ var _revision:=0
 var _contexts:Dictionary={}
 var _access:Array=[]
 var _defeated:Dictionary={}
+var _survivors:Dictionary={}
 
 func configure(start:String,seed:int,level:int,difficulty:int)->bool:
 	if not _current.is_empty() or seed<0 or seed>4294967295 or level<1 or level>70 or difficulty<0 or difficulty>3:return false
@@ -41,6 +42,7 @@ func current()->String:return _current
 func revision()->int:return _revision
 func allows(id:String)->bool:return id in _access
 func defeated_for(id:String)->Array:return _defeated.get(id,[]).duplicate()
+func survivors_for(id:String)->Dictionary:return _survivors.get(id,{}).duplicate(true)
 
 func layout_for(id:String)->Dictionary:
 	if id not in _access:return {}
@@ -70,10 +72,11 @@ func commit(q:Dictionary,source:View,actor:CharacterBody3D,old_population:Popula
 	if q.is_empty() or q!=quote(source,actor) or not _matches(destination,q.to):return false
 	if not is_instance_valid(old_population) or not old_population.belongs_to(source,actor) or not old_population.inspection().balanced:return false
 	if not is_instance_valid(new_population) or not new_population.belongs_to(destination,actor) or not new_population.inspection().balanced:return false
-	if new_population.defeated_ids()!=defeated_for(q.to):return false
+	if new_population.defeated_ids()!=defeated_for(q.to) or new_population.survivor_states()!=survivors_for(q.to):return false
 	var pos:=destination.cell_at(destination.arrival_position())
 	if pos!=Vector2i(q.arrival.x,q.arrival.y):return false
 	_defeated[_current]=old_population.defeated_ids()
+	_survivors[_current]=old_population.survivor_states()
 	_current=q.to
 	_revision+=1
 	return true
