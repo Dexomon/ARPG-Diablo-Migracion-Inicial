@@ -1,0 +1,62 @@
+{
+  "sizes": [
+    [
+      960,
+      540
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "scales": [
+    1,
+    1.25,
+    1.5
+  ],
+  "palette": [
+    {
+      "role": "body",
+      "fg": "#f3e9d1",
+      "bg": "#171921",
+      "ratio": 14.52
+    },
+    {
+      "role": "muted",
+      "fg": "#bcb8aa",
+      "bg": "#171921",
+      "ratio": 8.831
+    },
+    {
+      "role": "accent",
+      "fg": "#dfba79",
+      "bg": "#171921",
+      "ratio": 9.551
+    },
+    {
+      "role": "success",
+      "fg": "#9bd1b0",
+      "bg": "#171921",
+      "ratio": 10.139
+    },
+    {
+      "role": "warning",
+      "fg": "#f0a6a0",
+      "bg": "#171921",
+      "ratio": 8.908
+    }
+  ],
+  "manual": [
+    "tab order",
+    "shift-tab",
+    "controller focus",
+    "escape",
+    "readability",
+    "reduced motion"
+  ],
+  "renderVerified": false
+}
