@@ -1,0 +1,1 @@
+Exact GitHub-pinned candidate inventory 090D–112D. Local verifier compares Git blob SHA-1 and bytes; GDScript checks manifest structure/presence. No runtime integration, import certification, saves or activation. Missing references must be addressed by A integration, not fabricated by D.
