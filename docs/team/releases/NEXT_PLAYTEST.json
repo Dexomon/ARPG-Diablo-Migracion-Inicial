@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-107A",
+  "release": "GODOT-108A",
   "distributionBase": "71742a1c4b925c33d8815504df6632caac5b1a3a",
   "sourceBase": "2dd8ebf98102ac1e3c7ec9fb022608b3c1ee4528",
-  "sourceCommit": "2082fe44300f86f8715364e41dc7f69a6a21f1c9",
+  "sourceCommit": "5bd4bc03881f03012fe13e574ba7defd08914f01",
   "promote": false,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -59,6 +59,7 @@
     "tests/presentation_v2/v2_season_journal_view/smoke.gd",
     "tests/presentation_v2/v2_rebirth_preview/smoke.gd",
     "tests/world_v2_zero_xp_smoke.gd",
-    "tests/world_v2_reward_queue_smoke.gd"
+    "tests/world_v2_reward_queue_smoke.gd",
+    "tests/world_v2_rift_reward_smoke.gd"
   ]
 }
