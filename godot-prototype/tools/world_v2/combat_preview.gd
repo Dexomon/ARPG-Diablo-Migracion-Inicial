@@ -12,6 +12,12 @@ const ExplorerMap=preload("res://scripts/ui/world_v2_explorer_map.gd")
 const RegionalEvents=preload("res://scripts/integration/world_v2_regional_events.gd")
 const DungeonPilot=preload("res://scripts/integration/world_v2_dungeon_pilot.gd")
 const DungeonMap=preload("res://scripts/world/dungeon_minimap.gd")
+const ContractBoard=preload("res://scripts/activities/contract_board.gd")
+const ContractPanel=preload("res://scripts/ui/world_v2_contract_panel.gd")
+var _contracts:ContractBoard
+var _contract_panel:ContractPanel
+var _contract_button:Button
+var _contract_status:Label
 var _dungeon:DungeonPilot
 var _dungeon_map:DungeonMap
 var _return_region:Dictionary={}
@@ -52,6 +58,12 @@ func _ready()->void:
 	stack.add_child(_event_status)
 	_dungeon_prompt=Label.new()
 	stack.add_child(_dungeon_prompt)
+	_contract_button=Button.new()
+	_contract_button.text="Tablero de contratos"
+	_contract_button.pressed.connect(_toggle_contracts)
+	stack.add_child(_contract_button)
+	_contract_status=Label.new()
+	stack.add_child(_contract_status)
 	_markers.button_pressed=false
 	if is_instance_valid(_view):_view.set_member_preview(false)
 	var hint:=Label.new()
@@ -63,6 +75,15 @@ func _ready()->void:
 	stack.add_child(back)
 	_map=ExplorerMap.new()
 	stack.get_parent().get_parent().add_child(_map)
+	_contract_panel=ContractPanel.new()
+	_map.get_parent().add_child(_contract_panel)
+	_contract_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_contract_panel.offset_left=-240
+	_contract_panel.offset_right=240
+	_contract_panel.offset_top=-180
+	_contract_panel.accept_requested.connect(_accept_contract)
+	_contract_panel.close_requested.connect(_close_contracts)
+	_refresh_contracts()
 	_configure_map()
 
 func _configure_map()->void:
@@ -97,12 +118,14 @@ func _load_region()->void:
 		_clear_dungeon_map()
 	_return_region.clear()
 	_dungeon_results.clear()
+	_close_contracts()
 	var previous:=_view
 	super._load_region()
 	if not is_instance_valid(_view) or _view==previous:return
 	_population=null
 	_journey=null
 	_events=null
+	_contracts=null
 	_explored_regions.clear()
 	if not _ready_for_combat:
 		_status.text+=" · Balance no disponible; combate desactivado."
@@ -148,6 +171,10 @@ func _load_region()->void:
 	if not _journey.configure(projection.layout.zoneId,projection.layout.seed,level,projection.layout.difficultyIndex):_journey=null
 	_events=RegionalEvents.new()
 	_events.bind(_view,pop,p)
+	_contracts=ContractBoard.new()
+	if not _contracts.configure(int(projection.layout.seed),"pilot/"+str(projection.layout.seed),level):_contracts=null
+	pop.defeat_recorded.connect(_record_contract_defeat)
+	_refresh_contracts()
 	pop.tick()
 	_view.set_member_preview(_markers.button_pressed)
 	_configure_map()
@@ -186,6 +213,8 @@ func _travel_gate()->bool:
 	p.global_position=_view.arrival_position()
 	p.velocity=Vector3.ZERO
 	if is_instance_valid(_events):_events.bind(_view,pop,p)
+	pop.defeat_recorded.connect(_record_contract_defeat)
+	_refresh_contracts()
 	pop.tick()
 	_view.set_member_preview(_markers.button_pressed)
 	for i in range(_regions.size()):
@@ -211,6 +240,51 @@ func _near_dungeon()->Dictionary:
 	var site:=_entrance_site()
 	if site.is_empty() or not is_instance_valid(_actor) or _actor.global_position.distance_squared_to(_view.position_for(site))>2.0*2.0:return {}
 	return site
+
+func _hub_contracts_available()->bool:
+	var p:=_actor as Player
+	return is_instance_valid(_contracts) and is_instance_valid(_view) and is_instance_valid(_journey) and _journey.current().begins_with("hub/") and _view.context().zoneId==_journey.current() and not is_instance_valid(_dungeon) and p!=null and p.active and p.health.alive()
+
+func _toggle_contracts()->void:
+	if not is_instance_valid(_contract_panel):return
+	if _contract_panel.visible:
+		_close_contracts()
+	elif _hub_contracts_available():
+		_contract_panel.refresh(_contracts.snapshot(),true)
+		_contract_panel.show()
+		var p:=_actor as Player
+		p.inventory_open=true
+
+func _close_contracts()->void:
+	if not is_instance_valid(_contract_panel) or not _contract_panel.visible:return
+	_contract_panel.hide()
+	var p:=_actor as Player
+	if p!=null:
+		p.inventory_open=false
+		p.block_menu_click=true
+
+func _accept_contract(id:String)->bool:
+	if not _hub_contracts_available() or not is_instance_valid(_contract_panel) or not _contract_panel.visible or not _contracts.accept(id):return false
+	_refresh_contracts()
+	return true
+
+func _record_contract_defeat(event:Dictionary)->void:
+	if is_instance_valid(_contracts) and _contracts.record_defeat(event):_refresh_contracts()
+
+func _refresh_contracts()->void:
+	if not is_instance_valid(_contract_button):return
+	var available:=_hub_contracts_available()
+	_contract_button.visible=available
+	if not available:_close_contracts()
+	var snapshot:Dictionary=_contracts.snapshot() if is_instance_valid(_contracts) else {}
+	if is_instance_valid(_contract_panel):_contract_panel.refresh(snapshot,available)
+	var goals:Dictionary={}
+	for offer in snapshot.get("offers",[]):goals[offer.id]=offer
+	var lines:Array[String]=[]
+	for entry in snapshot.get("active",[]):
+		var offer:Dictionary=goals[entry.id]
+		lines.append("%s %d/%d"%[offer.target,entry.progress,offer.goal])
+	_contract_status.text="" if lines.is_empty() else "Contratos: "+" · ".join(lines)
 
 func _busy(p:Player)->bool:
 	return not p.active or not p.health.alive() or p.inventory_open or p.attack_timer>0 or p.skill_timer>0 or p.dodge_timer>0
@@ -238,7 +312,9 @@ func _enter_dungeon()->bool:
 	_view=null
 	_population=null
 	_dungeon=next
+	_dungeon.defeat_recorded.connect(_record_contract_defeat)
 	add_child(next)
+	_refresh_contracts()
 	p.global_position=next.entrance()
 	p.velocity=Vector3.ZERO
 	_dungeon_map=DungeonMap.new()
@@ -292,6 +368,8 @@ func _return_dungeon()->bool:
 	p.velocity=Vector3.ZERO
 	_return_region.clear()
 	if is_instance_valid(_events):_events.bind(_view,pop,p)
+	pop.defeat_recorded.connect(_record_contract_defeat)
+	_refresh_contracts()
 	pop.tick()
 	_view.set_member_preview(_markers.button_pressed)
 	_clear_dungeon_map()
@@ -303,7 +381,8 @@ func _return_dungeon()->bool:
 func _tick_dungeon()->void:
 	var p:=_actor as Player
 	if p==null:return
-	p.inventory_open=get_viewport().gui_get_focus_owner() is LineEdit
+	p.inventory_open=(is_instance_valid(_contract_panel) and _contract_panel.visible) or get_viewport().gui_get_focus_owner() is LineEdit
+	if is_instance_valid(_contract_panel) and _contract_panel.visible and Input.is_action_just_pressed("close_menu"):_close_contracts()
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
 	if not p.inventory_open and Input.is_action_just_pressed("interact") and _return_dungeon():return
 	var s:=_dungeon.snapshot()
@@ -325,7 +404,8 @@ func _physics_process(delta:float)->void:
 	if p==null:
 		super._physics_process(delta)
 		return
-	p.inventory_open=get_viewport().gui_get_focus_owner() is LineEdit
+	p.inventory_open=(is_instance_valid(_contract_panel) and _contract_panel.visible) or get_viewport().gui_get_focus_owner() is LineEdit
+	if is_instance_valid(_contract_panel) and _contract_panel.visible and Input.is_action_just_pressed("close_menu"):_close_contracts()
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
 	if not p.inventory_open and Input.is_action_just_pressed("interact"):
 		if not _travel_gate():
