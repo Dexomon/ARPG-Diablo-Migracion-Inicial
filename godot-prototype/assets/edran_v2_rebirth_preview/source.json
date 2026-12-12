@@ -1,0 +1,15 @@
+{
+  "source": "1c12982f3a7830559d62ee51d8edb1447dcea018",
+  "fields": [
+    "reset",
+    "retain",
+    "benefits",
+    "requiredParagon",
+    "legendaryGemDraw",
+    "finalDamageBonus",
+    "finalHealthBonus",
+    "xpBonus",
+    "goldFindBonus",
+    "restoreFullHealth"
+  ]
+}
