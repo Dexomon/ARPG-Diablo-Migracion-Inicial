@@ -1,0 +1,1209 @@
+{
+  "reference": "24396014a8aea0ecc51e8ed81e579e1255e5e1c2",
+  "registry": "9e522638af3d7ecbdaaa71d2b14d4e0f1c087964",
+  "roster": [
+    {
+      "id": "forest-goblin",
+      "family": "goblin",
+      "boss": false,
+      "modelKey": "goblin-forest",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/goblin-forest.gltf",
+          "triangles": 1788
+        }
+      ]
+    },
+    {
+      "id": "forest-wolf",
+      "family": "wolf",
+      "boss": false,
+      "modelKey": "edran-v2-wolf",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/wolf.gltf",
+          "triangles": 1368
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/wolf-lod1.gltf",
+          "triangles": 614
+        }
+      ]
+    },
+    {
+      "id": "forest-spider",
+      "family": "spider",
+      "boss": false,
+      "modelKey": "spider-cave",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/spider-cave.gltf",
+          "triangles": 1720
+        }
+      ]
+    },
+    {
+      "id": "forest-archer",
+      "family": "archer",
+      "boss": false,
+      "modelKey": "edran-v2-archer",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/archer.gltf",
+          "triangles": 1122
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/archer-lod1.gltf",
+          "triangles": 478
+        }
+      ]
+    },
+    {
+      "id": "forest-treant",
+      "family": "treant",
+      "boss": false,
+      "modelKey": "edran-v2-treant",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/treant.gltf",
+          "triangles": 1730
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/treant-lod1.gltf",
+          "triangles": 618
+        }
+      ]
+    },
+    {
+      "id": "forest-wolfdark",
+      "family": "wolfdark",
+      "boss": false,
+      "modelKey": "edran-v2-wolfdark",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/wolfdark.gltf",
+          "triangles": 1368
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/wolfdark-lod1.gltf",
+          "triangles": 614
+        }
+      ]
+    },
+    {
+      "id": "forest-cultist",
+      "family": "cultist",
+      "boss": false,
+      "modelKey": "edran-v2-cultist",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/cultist.gltf",
+          "triangles": 1210
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/cultist-lod1.gltf",
+          "triangles": 588
+        }
+      ]
+    },
+    {
+      "id": "forest-bat",
+      "family": "bat",
+      "boss": false,
+      "modelKey": "edran-v2-bat",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/bat.gltf",
+          "triangles": 728
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/bat-lod1.gltf",
+          "triangles": 372
+        }
+      ]
+    },
+    {
+      "id": "forest-slime",
+      "family": "slime",
+      "boss": false,
+      "modelKey": "edran-v2-slime",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/slime.gltf",
+          "triangles": 640
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/slime-lod1.gltf",
+          "triangles": 220
+        }
+      ]
+    },
+    {
+      "id": "forest-skeleton",
+      "family": "skeleton",
+      "boss": false,
+      "modelKey": "skeleton-crypt",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/skeleton-crypt.gltf",
+          "triangles": 1948
+        }
+      ]
+    },
+    {
+      "id": "forest-scorp",
+      "family": "scorp",
+      "boss": false,
+      "modelKey": "edran-v2-scorp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/scorp.gltf",
+          "triangles": 1738
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/scorp-lod1.gltf",
+          "triangles": 772
+        }
+      ]
+    },
+    {
+      "id": "forest-ghoul",
+      "family": "ghoul",
+      "boss": false,
+      "modelKey": "edran-v2-ghoul",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ghoul.gltf",
+          "triangles": 1182
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ghoul-lod1.gltf",
+          "triangles": 542
+        }
+      ]
+    },
+    {
+      "id": "forest-ghost",
+      "family": "ghost",
+      "boss": false,
+      "modelKey": "edran-v2-ghost",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ghost.gltf",
+          "triangles": 748
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ghost-lod1.gltf",
+          "triangles": 340
+        }
+      ]
+    },
+    {
+      "id": "forest-imp",
+      "family": "imp",
+      "boss": false,
+      "modelKey": "edran-v2-imp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/imp.gltf",
+          "triangles": 1222
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/imp-lod1.gltf",
+          "triangles": 682
+        }
+      ]
+    },
+    {
+      "id": "forest-wraith",
+      "family": "wraith",
+      "boss": false,
+      "modelKey": "edran-v2-wraith",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/wraith.gltf",
+          "triangles": 856
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/wraith-lod1.gltf",
+          "triangles": 418
+        }
+      ]
+    },
+    {
+      "id": "forest-rey-esqueleto",
+      "family": "rey-esqueleto",
+      "boss": true,
+      "modelKey": "rey-esqueleto",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/rey-esqueleto.gltf",
+          "triangles": 2584
+        }
+      ]
+    },
+    {
+      "id": "ash-skeleton",
+      "family": "skeleton",
+      "boss": false,
+      "modelKey": "skeleton-crypt",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/skeleton-crypt.gltf",
+          "triangles": 1948
+        }
+      ]
+    },
+    {
+      "id": "ash-bat",
+      "family": "bat",
+      "boss": false,
+      "modelKey": "edran-v2-bat",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/bat.gltf",
+          "triangles": 728
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/bat-lod1.gltf",
+          "triangles": 372
+        }
+      ]
+    },
+    {
+      "id": "ash-mage",
+      "family": "mage",
+      "boss": false,
+      "modelKey": "edran-v2-mage",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/mage.gltf",
+          "triangles": 1210
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/mage-lod1.gltf",
+          "triangles": 588
+        }
+      ]
+    },
+    {
+      "id": "ash-ogre",
+      "family": "ogre",
+      "boss": false,
+      "modelKey": "edran-v2-ogre",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ogre.gltf",
+          "triangles": 1302
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ogre-lod1.gltf",
+          "triangles": 536
+        }
+      ]
+    },
+    {
+      "id": "ash-scorp",
+      "family": "scorp",
+      "boss": false,
+      "modelKey": "edran-v2-scorp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/scorp.gltf",
+          "triangles": 1738
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/scorp-lod1.gltf",
+          "triangles": 772
+        }
+      ]
+    },
+    {
+      "id": "ash-ghoul",
+      "family": "ghoul",
+      "boss": false,
+      "modelKey": "edran-v2-ghoul",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ghoul.gltf",
+          "triangles": 1182
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ghoul-lod1.gltf",
+          "triangles": 542
+        }
+      ]
+    },
+    {
+      "id": "ash-archerS",
+      "family": "archerS",
+      "boss": false,
+      "modelKey": "edran-v2-archerS",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/archerS.gltf",
+          "triangles": 1620
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/archerS-lod1.gltf",
+          "triangles": 840
+        }
+      ]
+    },
+    {
+      "id": "ash-spider",
+      "family": "spider",
+      "boss": false,
+      "modelKey": "spider-ash",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/spider-ash.gltf",
+          "triangles": 1720
+        }
+      ]
+    },
+    {
+      "id": "ash-slime",
+      "family": "slime",
+      "boss": false,
+      "modelKey": "edran-v2-slime",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/slime.gltf",
+          "triangles": 640
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/slime-lod1.gltf",
+          "triangles": 220
+        }
+      ]
+    },
+    {
+      "id": "ash-ghost",
+      "family": "ghost",
+      "boss": false,
+      "modelKey": "edran-v2-ghost",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ghost.gltf",
+          "triangles": 748
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ghost-lod1.gltf",
+          "triangles": 340
+        }
+      ]
+    },
+    {
+      "id": "ash-imp",
+      "family": "imp",
+      "boss": false,
+      "modelKey": "edran-v2-imp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/imp.gltf",
+          "triangles": 1222
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/imp-lod1.gltf",
+          "triangles": 682
+        }
+      ]
+    },
+    {
+      "id": "ash-goblin",
+      "family": "goblin",
+      "boss": false,
+      "modelKey": "goblin-ash",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/goblin-ash.gltf",
+          "triangles": 1872
+        }
+      ]
+    },
+    {
+      "id": "ash-wraith",
+      "family": "wraith",
+      "boss": false,
+      "modelKey": "edran-v2-wraith",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/wraith.gltf",
+          "triangles": 856
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/wraith-lod1.gltf",
+          "triangles": 418
+        }
+      ]
+    },
+    {
+      "id": "ash-cultist",
+      "family": "cultist",
+      "boss": false,
+      "modelKey": "edran-v2-cultist",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/cultist.gltf",
+          "triangles": 1210
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/cultist-lod1.gltf",
+          "triangles": 588
+        }
+      ]
+    },
+    {
+      "id": "ash-matriarca-arana",
+      "family": "matriarca-arana",
+      "boss": true,
+      "modelKey": "matriarca-arana",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/matriarca-arana.gltf",
+          "triangles": 1720
+        }
+      ]
+    },
+    {
+      "id": "frost-ghost",
+      "family": "ghost",
+      "boss": false,
+      "modelKey": "edran-v2-ghost",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ghost.gltf",
+          "triangles": 748
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ghost-lod1.gltf",
+          "triangles": 340
+        }
+      ]
+    },
+    {
+      "id": "frost-golem",
+      "family": "golem",
+      "boss": false,
+      "modelKey": "frost_guardian",
+      "lods": [
+        {
+          "path": "res://assets/edran_world_detail/frost_guardian.glb",
+          "triangles": 2814
+        }
+      ]
+    },
+    {
+      "id": "frost-archer",
+      "family": "archer",
+      "boss": false,
+      "modelKey": "edran-v2-archer",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/archer.gltf",
+          "triangles": 1122
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/archer-lod1.gltf",
+          "triangles": 478
+        }
+      ]
+    },
+    {
+      "id": "frost-wolf",
+      "family": "wolf",
+      "boss": false,
+      "modelKey": "edran-v2-wolf",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/wolf.gltf",
+          "triangles": 1368
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/wolf-lod1.gltf",
+          "triangles": 614
+        }
+      ]
+    },
+    {
+      "id": "frost-frostwolf",
+      "family": "frostwolf",
+      "boss": false,
+      "modelKey": "edran-v2-frostwolf",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/frostwolf.gltf",
+          "triangles": 1368
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/frostwolf-lod1.gltf",
+          "triangles": 614
+        }
+      ]
+    },
+    {
+      "id": "frost-wraith",
+      "family": "wraith",
+      "boss": false,
+      "modelKey": "edran-v2-wraith",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/wraith.gltf",
+          "triangles": 856
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/wraith-lod1.gltf",
+          "triangles": 418
+        }
+      ]
+    },
+    {
+      "id": "frost-archerS",
+      "family": "archerS",
+      "boss": false,
+      "modelKey": "edran-v2-archerS",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/archerS.gltf",
+          "triangles": 1620
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/archerS-lod1.gltf",
+          "triangles": 840
+        }
+      ]
+    },
+    {
+      "id": "frost-spider",
+      "family": "spider",
+      "boss": false,
+      "modelKey": "spider-cave",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/spider-cave.gltf",
+          "triangles": 1720
+        }
+      ]
+    },
+    {
+      "id": "frost-bat",
+      "family": "bat",
+      "boss": false,
+      "modelKey": "edran-v2-bat",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/bat.gltf",
+          "triangles": 728
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/bat-lod1.gltf",
+          "triangles": 372
+        }
+      ]
+    },
+    {
+      "id": "frost-slime",
+      "family": "slime",
+      "boss": false,
+      "modelKey": "edran-v2-slime",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/slime.gltf",
+          "triangles": 640
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/slime-lod1.gltf",
+          "triangles": 220
+        }
+      ]
+    },
+    {
+      "id": "frost-skeleton",
+      "family": "skeleton",
+      "boss": false,
+      "modelKey": "skeleton-crypt",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/skeleton-crypt.gltf",
+          "triangles": 1948
+        }
+      ]
+    },
+    {
+      "id": "frost-scorp",
+      "family": "scorp",
+      "boss": false,
+      "modelKey": "edran-v2-scorp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/scorp.gltf",
+          "triangles": 1738
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/scorp-lod1.gltf",
+          "triangles": 772
+        }
+      ]
+    },
+    {
+      "id": "frost-ghoul",
+      "family": "ghoul",
+      "boss": false,
+      "modelKey": "edran-v2-ghoul",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ghoul.gltf",
+          "triangles": 1182
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ghoul-lod1.gltf",
+          "triangles": 542
+        }
+      ]
+    },
+    {
+      "id": "frost-imp",
+      "family": "imp",
+      "boss": false,
+      "modelKey": "edran-v2-imp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/imp.gltf",
+          "triangles": 1222
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/imp-lod1.gltf",
+          "triangles": 682
+        }
+      ]
+    },
+    {
+      "id": "frost-goblin",
+      "family": "goblin",
+      "boss": false,
+      "modelKey": "goblin-forest",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/goblin-forest.gltf",
+          "triangles": 1788
+        }
+      ]
+    },
+    {
+      "id": "frost-cultist",
+      "family": "cultist",
+      "boss": false,
+      "modelKey": "edran-v2-cultist",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/cultist.gltf",
+          "triangles": 1210
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/cultist-lod1.gltf",
+          "triangles": 588
+        }
+      ]
+    },
+    {
+      "id": "frost-coloso-magma",
+      "family": "coloso-magma",
+      "boss": true,
+      "modelKey": "coloso-magma",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/coloso-magma.gltf",
+          "triangles": 1500
+        }
+      ]
+    },
+    {
+      "id": "citadel-skeleton",
+      "family": "skeleton",
+      "boss": false,
+      "modelKey": "skeleton-citadel",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/skeleton-citadel.gltf",
+          "triangles": 1992
+        }
+      ]
+    },
+    {
+      "id": "citadel-golem",
+      "family": "golem",
+      "boss": false,
+      "modelKey": "golem-abyss",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/golem-abyss.gltf",
+          "triangles": 1452
+        }
+      ]
+    },
+    {
+      "id": "citadel-mage",
+      "family": "mage",
+      "boss": false,
+      "modelKey": "edran-v2-mage",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/mage.gltf",
+          "triangles": 1210
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/mage-lod1.gltf",
+          "triangles": 588
+        }
+      ]
+    },
+    {
+      "id": "citadel-ghost",
+      "family": "ghost",
+      "boss": false,
+      "modelKey": "edran-v2-ghost",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ghost.gltf",
+          "triangles": 748
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ghost-lod1.gltf",
+          "triangles": 340
+        }
+      ]
+    },
+    {
+      "id": "citadel-knight",
+      "family": "knight",
+      "boss": false,
+      "modelKey": "edran-v2-knight",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/knight.gltf",
+          "triangles": 1508
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/knight-lod1.gltf",
+          "triangles": 688
+        }
+      ]
+    },
+    {
+      "id": "citadel-cultist",
+      "family": "cultist",
+      "boss": false,
+      "modelKey": "edran-v2-cultist",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/cultist.gltf",
+          "triangles": 1210
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/cultist-lod1.gltf",
+          "triangles": 588
+        }
+      ]
+    },
+    {
+      "id": "citadel-ghoul",
+      "family": "ghoul",
+      "boss": false,
+      "modelKey": "edran-v2-ghoul",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ghoul.gltf",
+          "triangles": 1182
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ghoul-lod1.gltf",
+          "triangles": 542
+        }
+      ]
+    },
+    {
+      "id": "citadel-spider",
+      "family": "spider",
+      "boss": false,
+      "modelKey": "spider-cave",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/spider-cave.gltf",
+          "triangles": 1720
+        }
+      ]
+    },
+    {
+      "id": "citadel-bat",
+      "family": "bat",
+      "boss": false,
+      "modelKey": "edran-v2-bat",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/bat.gltf",
+          "triangles": 728
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/bat-lod1.gltf",
+          "triangles": 372
+        }
+      ]
+    },
+    {
+      "id": "citadel-slime",
+      "family": "slime",
+      "boss": false,
+      "modelKey": "edran-v2-slime",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/slime.gltf",
+          "triangles": 640
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/slime-lod1.gltf",
+          "triangles": 220
+        }
+      ]
+    },
+    {
+      "id": "citadel-scorp",
+      "family": "scorp",
+      "boss": false,
+      "modelKey": "edran-v2-scorp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/scorp.gltf",
+          "triangles": 1738
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/scorp-lod1.gltf",
+          "triangles": 772
+        }
+      ]
+    },
+    {
+      "id": "citadel-imp",
+      "family": "imp",
+      "boss": false,
+      "modelKey": "edran-v2-imp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/imp.gltf",
+          "triangles": 1222
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/imp-lod1.gltf",
+          "triangles": 682
+        }
+      ]
+    },
+    {
+      "id": "citadel-goblin",
+      "family": "goblin",
+      "boss": false,
+      "modelKey": "goblin-forest",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/goblin-forest.gltf",
+          "triangles": 1788
+        }
+      ]
+    },
+    {
+      "id": "citadel-wraith",
+      "family": "wraith",
+      "boss": false,
+      "modelKey": "edran-v2-wraith",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/wraith.gltf",
+          "triangles": 856
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/wraith-lod1.gltf",
+          "triangles": 418
+        }
+      ]
+    },
+    {
+      "id": "citadel-senor-vacio",
+      "family": "senor-vacio",
+      "boss": true,
+      "modelKey": "senor-vacio",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/senor-vacio.gltf",
+          "triangles": 1372
+        }
+      ]
+    },
+    {
+      "id": "abyss-imp",
+      "family": "imp",
+      "boss": false,
+      "modelKey": "edran-v2-imp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/imp.gltf",
+          "triangles": 1222
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/imp-lod1.gltf",
+          "triangles": 682
+        }
+      ]
+    },
+    {
+      "id": "abyss-ogre",
+      "family": "ogre",
+      "boss": false,
+      "modelKey": "edran-v2-ogre",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ogre.gltf",
+          "triangles": 1302
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ogre-lod1.gltf",
+          "triangles": 536
+        }
+      ]
+    },
+    {
+      "id": "abyss-bat",
+      "family": "bat",
+      "boss": false,
+      "modelKey": "edran-v2-bat",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/bat.gltf",
+          "triangles": 728
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/bat-lod1.gltf",
+          "triangles": 372
+        }
+      ]
+    },
+    {
+      "id": "abyss-mage",
+      "family": "mage",
+      "boss": false,
+      "modelKey": "edran-v2-mage",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/mage.gltf",
+          "triangles": 1210
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/mage-lod1.gltf",
+          "triangles": 588
+        }
+      ]
+    },
+    {
+      "id": "abyss-lavaImp",
+      "family": "lavaImp",
+      "boss": false,
+      "modelKey": "edran-v2-lavaImp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/lavaImp.gltf",
+          "triangles": 1222
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/lavaImp-lod1.gltf",
+          "triangles": 682
+        }
+      ]
+    },
+    {
+      "id": "abyss-knight",
+      "family": "knight",
+      "boss": false,
+      "modelKey": "edran-v2-knight",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/knight.gltf",
+          "triangles": 1508
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/knight-lod1.gltf",
+          "triangles": 688
+        }
+      ]
+    },
+    {
+      "id": "abyss-wraith",
+      "family": "wraith",
+      "boss": false,
+      "modelKey": "edran-v2-wraith",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/wraith.gltf",
+          "triangles": 856
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/wraith-lod1.gltf",
+          "triangles": 418
+        }
+      ]
+    },
+    {
+      "id": "abyss-spider",
+      "family": "spider",
+      "boss": false,
+      "modelKey": "spider-cave",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/spider-cave.gltf",
+          "triangles": 1720
+        }
+      ]
+    },
+    {
+      "id": "abyss-slime",
+      "family": "slime",
+      "boss": false,
+      "modelKey": "edran-v2-slime",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/slime.gltf",
+          "triangles": 640
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/slime-lod1.gltf",
+          "triangles": 220
+        }
+      ]
+    },
+    {
+      "id": "abyss-skeleton",
+      "family": "skeleton",
+      "boss": false,
+      "modelKey": "skeleton-crypt",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/skeleton-crypt.gltf",
+          "triangles": 1948
+        }
+      ]
+    },
+    {
+      "id": "abyss-scorp",
+      "family": "scorp",
+      "boss": false,
+      "modelKey": "edran-v2-scorp",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/scorp.gltf",
+          "triangles": 1738
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/scorp-lod1.gltf",
+          "triangles": 772
+        }
+      ]
+    },
+    {
+      "id": "abyss-ghoul",
+      "family": "ghoul",
+      "boss": false,
+      "modelKey": "edran-v2-ghoul",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ghoul.gltf",
+          "triangles": 1182
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ghoul-lod1.gltf",
+          "triangles": 542
+        }
+      ]
+    },
+    {
+      "id": "abyss-ghost",
+      "family": "ghost",
+      "boss": false,
+      "modelKey": "edran-v2-ghost",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/ghost.gltf",
+          "triangles": 748
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/ghost-lod1.gltf",
+          "triangles": 340
+        }
+      ]
+    },
+    {
+      "id": "abyss-goblin",
+      "family": "goblin",
+      "boss": false,
+      "modelKey": "goblin-forest",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/goblin-forest.gltf",
+          "triangles": 1788
+        }
+      ]
+    },
+    {
+      "id": "abyss-cultist",
+      "family": "cultist",
+      "boss": false,
+      "modelKey": "edran-v2-cultist",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures_v2/cultist.gltf",
+          "triangles": 1210
+        },
+        {
+          "path": "res://assets/edran_creatures_v2/cultist-lod1.gltf",
+          "triangles": 588
+        }
+      ]
+    },
+    {
+      "id": "abyss-dragon-ancestral",
+      "family": "dragon-ancestral",
+      "boss": true,
+      "modelKey": "dragon-ancestral",
+      "lods": [
+        {
+          "path": "res://assets/edran_creatures/dragon-ancestral.gltf",
+          "triangles": 1908
+        }
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "background": "#394d36",
+      "outline": "#ffffff",
+      "ratio": 9.175151015062296
+    },
+    {
+      "background": "#78523f",
+      "outline": "#ffffff",
+      "ratio": 6.824147330399332
+    },
+    {
+      "background": "#6c8896",
+      "outline": "#000000",
+      "ratio": 5.5996944850205015
+    },
+    {
+      "background": "#4d5260",
+      "outline": "#ffffff",
+      "ratio": 7.802691288673577
+    },
+    {
+      "background": "#3d304e",
+      "outline": "#ffffff",
+      "ratio": 12.13022596251286
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Read-only audit of confirmed projection members and observed state. Candidate registry lookup is not actual rendered LOD. No spawn, role assignment, Enemy modifications or simulation. Actual path must be supplied by observer; missing stays unconfirmed.
