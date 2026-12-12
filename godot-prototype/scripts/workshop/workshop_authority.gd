@@ -21,6 +21,7 @@ var _merchant_buyback := {}
 var _merchant_pending_receipt := ""
 const ECON := "res://loot/economy_api.gd"
 const GEMS := "res://loot/gems_api.gd"
+const RiftAwards = preload("res://scripts/loot_progression_v2/rift_awards.gd")
 const GemDrops = preload("res://scripts/loot_progression_v2/gem_drops.gd")
 const RIFT_XP_PREFIX := "rift-xp/"
 const GEM_COMMANDS := ["add", "insert", "remove", "combine"]
@@ -264,7 +265,7 @@ func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dic
 	if receipt.is_empty():
 		_sequence += 1
 		receipt = "workshop/%s/%d" % [_run_id, _sequence]
-	if receipt.begins_with(RIFT_XP_PREFIX + "v2/") or receipt in _shop.receipts or receipt in _economy.receipts:
+	if receipt.begins_with(RiftAwards.PREFIX) or receipt.begins_with(RIFT_XP_PREFIX + "v2/") or receipt in _shop.receipts or receipt in _economy.receipts:
 		return {}
 	var cmd := fields.duplicate(true)
 	cmd.id = receipt
@@ -401,7 +402,9 @@ func enchant_options(item_id: String) -> Array:
 
 # Arena owns the encounter event and supplies its frozen context. No UI access
 # through execute(); transaction IDs share the existing receipt namespace.
-func credit_encounter(context: Dictionary, claim_id: String, gem_seed: int = -1) -> Dictionary:
+func credit_encounter(context: Dictionary, claim_id: String, gem_seed: int = -1, rift_tier: int = 0) -> Dictionary:
+	if rift_tier != 0 and (gem_seed < 0 or context.get("source") != "fisura-extrema" or not claim_id.begins_with("v2/")):
+		return {}
 	if gem_seed < -1 or gem_seed > 0xffffffff: return {}
 	if not ready() or _busy or claim_id.is_empty(): return {}
 	if context.get("cls") != _inventory.character_class or context.get("playerLevel") != _inventory.level: return {}
@@ -413,7 +416,9 @@ func credit_encounter(context: Dictionary, claim_id: String, gem_seed: int = -1)
 	if result.is_empty(): return {}
 	if gem_seed >= 0:
 		var drops := GemDrops.roll(result.shop, context, gem_seed, claim_id)
-		if not drops.is_empty():
+		if rift_tier != 0 and not RiftAwards.issue(result.shop, result.economy, claim_id, rift_tier):
+			return {}
+		if not drops.is_empty() or rift_tier != 0:
 			result.shop.loose.append_array(drops)
 			result.shop = _gems.workshop(result.shop)
 			if result.shop.is_empty(): return {}
@@ -425,35 +430,52 @@ func credit_encounter(context: Dictionary, claim_id: String, gem_seed: int = -1)
 	_busy = false
 	return result.gain.duplicate(true)
 
-# Internal settlement only. The normal execute/quote interface cannot grant XP.
-func _credit_rift_gem(claim: String, tier: int, gem_id: String) -> bool:
+func _earned_rifts() -> Dictionary:
+	if not ready(): return {}
+	return RiftAwards.pending(_shop, _economy).get("tiers", {})
+
+# Preview and commit use the exact same pure 007E transaction.
+func _rift_gem_candidate(claim: String, gem_id: String) -> Dictionary:
 	if _busy or not ready() or _inventory.level != 70 or gem_id.is_empty():
-		return false
-	if not claim.begins_with("v2/") or claim not in _economy.claims or "income/" + claim not in _economy.receipts:
-		return false
+		return {}
+	var tier: int = _earned_rifts().get(claim, 0)
+	if tier == 0:
+		return {}
 	for wrapper in _shop.items:
 		if _inventory.is_stashed(wrapper.original.id):
 			for gem in wrapper.sockets:
 				if gem != null and gem.id == gem_id:
-					return false
+					return {}
 	var receipt := RIFT_XP_PREFIX + claim
 	if receipt in _economy.receipts:
-		return false
+		return {}
 	var outcome: Dictionary = _gems.transact(_shop, {
 		"type":"riftXp", "id":receipt, "riftId":claim,
 		"tier":tier, "inTime":true, "gemId":gem_id
 	})
 	if outcome.is_empty():
-		return false
+		return {}
 	var candidate: Dictionary = outcome.state
 	if not _validate_equipment(_inventory.equipment(), candidate):
-		return false
+		return {}
 	if _econ.verify_economy(_economy, candidate).is_empty():
-		return false
+		return {}
 	if cube_ready() and _resonance.verify(_cube, candidate, _economy).is_empty():
+		return {}
+	var original := RiftAwards.find_gem(_shop, gem_id)
+	var improved := RiftAwards.find_gem(candidate, gem_id)
+	var quote := {"claim":claim, "tier":tier, "gemId":gem_id, "type":original.type,
+		"rank":original.rank, "xp":original.xp, "nextRank":improved.rank, "nextXp":improved.xp}
+	return {"shop":candidate, "quote":quote}
+
+func _credit_rift_gem(quote: Dictionary) -> bool:
+	if not quote.get("claim") is String or not quote.get("gemId") is String:
+		return false
+	var candidate := _rift_gem_candidate(quote.claim, quote.gemId)
+	if candidate.is_empty() or candidate.quote != quote:
 		return false
 	_busy = true
-	_shop = candidate
+	_shop = candidate.shop
 	_invalidate_preview()
 	changed.emit()
 	_busy = false

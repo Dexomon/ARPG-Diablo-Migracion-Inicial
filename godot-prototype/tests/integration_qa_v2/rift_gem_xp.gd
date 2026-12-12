@@ -92,10 +92,31 @@ func _exercise(scene) -> void:
 	if not check(scene._return_dungeon(), "return with pending piece"):
 		return
 	check(rewards.activity_receipt(receipt).pendingItem and not rewards.claim_rift_gem_xp(receipt, GEM), "wait for pickup")
+	check(rewards.pending_rift_gems().is_empty(), "pending item blocks even the selector")
 	rewards.inventory.capacity = 60
 	rewards.retry_pending()
 	var workshop := rewards.workshop
 	var before := workshop.snapshot()
+	var pending := rewards.pending_rift_gems()
+	if not check(pending.size() == 1, "extreme receipt is selectable"):
+		return
+	var claim: String = pending.keys()[0]
+	var preview := rewards.quote_rift_gem(claim, GEM)
+	if not check(preview.get("nextRank") == 1 and preview.get("nextXp") == 5, "preview uses 007E"):
+		return
+	var changed := preview.duplicate(true)
+	changed.tier = 100
+	check(not rewards.commit_rift_gem(changed) and workshop.snapshot() == before, "tampered preview rejected")
+	var copy: Checkpoint = scene._checkpoint
+	if not check(copy.save_character(rewards, HUB, scene._battle), "save unused XP"):
+		return
+	var snapshot := copy.load_latest(scene._battle)
+	if not check(not snapshot.is_empty(), "reopen before choice"):
+		return
+	var resumed: Rewards = snapshot.rewards
+	check(resumed.pending_rift_gems() == pending, "same pending choices after restart")
+	check(resumed.commit_rift_gem(preview) and resumed.pending_rift_gems().is_empty(), "redeem after restart")
+	check(not resumed.commit_rift_gem(preview) and workshop.snapshot() == before, "no replay or aliasing")
 	for invalid in ["", "unknown", "training-ruby-0", "max"]:
 		check(not rewards.claim_rift_gem_xp(receipt, invalid), "invalid gem " + invalid)
 	check(not rewards.claim_rift_gem_xp(receipt + "/foreign", GEM), "unrecognized result")
