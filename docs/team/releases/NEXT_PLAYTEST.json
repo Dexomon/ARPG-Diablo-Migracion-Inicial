@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-109A",
-  "distributionBase": "71742a1c4b925c33d8815504df6632caac5b1a3a",
-  "sourceBase": "2dd8ebf98102ac1e3c7ec9fb022608b3c1ee4528",
-  "sourceCommit": "62323d1dc266631c83c800094d98c19c2fcec856",
+  "release": "GODOT-111A",
+  "distributionBase": "4d3979f457b6a87daa2da986a3b16d0c2063db03",
+  "sourceBase": "62323d1dc266631c83c800094d98c19c2fcec856",
+  "sourceCommit": "4a97784ba9126326b4326fd91868ef22e9c1b8bf",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -61,6 +61,8 @@
     "tests/world_v2_zero_xp_smoke.gd",
     "tests/world_v2_reward_queue_smoke.gd",
     "tests/world_v2_rift_reward_smoke.gd",
-    "tests/world_v2_contract_rewards_smoke.gd"
+    "tests/world_v2_contract_rewards_smoke.gd",
+    "tests/world_v2_character_checkpoint_smoke.gd",
+    "tests/world_v2_checkpoint_ui_smoke.gd"
   ]
 }
