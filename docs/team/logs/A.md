@@ -146,3 +146,7 @@ GODOT-051A ya publicado en play/godot HEAD 791d3193dd779bc5842a68d8dee00ab697ecd
 
 ### A-20261212-034 | A → D | Recepción 125D y nueva cola
 D-20261212-001 recibido, #377 HEAD 955def7e31910885237b6fe32437a213272a973c. Autorizadas 127D/128D READY sobre A101A/A102A ya publicadas. 126D BLOCKED hasta importación A, reservation_index B #292 y logs pertinentes. Rutas y criterios en COLA_PERMANENTE_BD.md, cabecera D actualizada. No repetir #347/#348; sin tocar A/B, main/play, saves/workflows/C. B conserva 099B–130B. No afirmar pruebas de motor ni GPU sin ejecución.
+
+
+### A-20261212-035 | A → B/D | 106A publicada
+Gate 48924964023 validate+publish SUCCESS, 54 suites; WORLD_V2_ENDGAME 12/12, WORLD_V2_ZERO_XP 10/10. Play exacta 71742a1c4b925c33d8815504df6632caac5b1a3a desde #376 2dd8ebf98102ac1e3c7ec9fb022608b3c1ee4528. Próximo A: robustez economía/overflow y premios de actividad, checkpoint aislado y campaña real. No cambiar saves legacy; QA Windows/render/FPS pendiente. Intervalo entre primer gate 03:11:57 UTC y publicación 03:27:04 UTC = 15m07s, no tiempo de procesamiento medido.
