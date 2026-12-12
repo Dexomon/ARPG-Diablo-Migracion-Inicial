@@ -60,7 +60,7 @@ func record(event:Dictionary,profile:Dictionary,difficulty:int)->bool:
 		if _receipts.size()>=MAX_EVENTS:return false
 		var level:int=_progress.snapshot().level
 		var xp:float=_battle.xp(profile,level)
-		if not is_finite(xp) or xp<=0:return false
+		if not is_finite(xp) or xp<0:return false
 		_receipts[id]={"event":event.duplicate(true),"profile":profile.duplicate(true),"difficulty":difficulty,"source":source,"level":level,"xp":xp,"income":false,"loot":false,"progress":false}
 	var row:Dictionary=_receipts[id]
 	if row.event!=event or row.profile!=profile or row.difficulty!=difficulty:return false
@@ -81,7 +81,8 @@ func _settle(id:String)->bool:
 		row.loot=_issuer.has_receipt(id)
 		if not item.is_empty():_pending[id]=item
 	if row.income and row.loot and not row.progress:
-		row.progress=not _progress.grant(_id+"/"+id,row.xp).is_empty()
+		# A canonical zero-XP encounter still earns its independent income/loot.
+		row.progress=row.xp==0.0 or not _progress.grant(_id+"/"+id,row.xp).is_empty()
 		inventory.level=_progress.snapshot().level
 	_receipts[id]=row
 	_busy=false
