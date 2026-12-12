@@ -1,0 +1,1 @@
+Passive confirmed offers model uses existing activity_view DTO with explicit confirmed=true; caller supplies confirmed act mapping by runId. Filter is local only. No action requests or economic authority.

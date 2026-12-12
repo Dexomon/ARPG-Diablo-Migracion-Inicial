@@ -1,0 +1,2 @@
+# GODOT-104D — Compact adventure board
+Read-only complement to existing activity_board_view (#095A source 0a4e8a2b714eea81fde525e3307d2ba1ca670338). Existing ActivityCatalog type and entry quote, confirmed provider offer rows, filter by type/explicit act mapping; unknown act visible only in All. Status, actual progress, min level, quote if present and confirmed reward text (otherwise unknown). No start, claim, dispatch, generation, reward or currency mutation. 34 JS reference filter checks executed. GDScript smoke authored, not executed. No integration/render certification.
