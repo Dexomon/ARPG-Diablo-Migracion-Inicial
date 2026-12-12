@@ -1,0 +1,2 @@
+# GODOT-118D
+105D progress.gd and smoke.gd exact hashes matched in A source and play; no new progress view. QA observes real RiftRun fields, normal hides clock, extreme tier1 shows authority deadline, terminal and exit, temporary stone delta only when supplied. Pure canonical Run smoke and opt-in disposable pilot runner exercise entry, timeout/abandon, exact return and progress hiding. No reward or clock mutation from presentation. A gate WORLD_V2_RIFTS 15/15 is A evidence, not this test. Tests written not executed locally.
