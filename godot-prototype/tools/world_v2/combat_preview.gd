@@ -42,6 +42,9 @@ var _skill_mode:CheckButton
 var _skill_panel:SkillPanel
 var _skill_bar:SkillBar
 const InventoryPanel=preload("res://scripts/items/inventory_panel.gd")
+const HubServices=preload("res://scripts/loot_progression_v2/hub_services.gd")
+var _services:HubServices
+var _service_buttons:HBoxContainer
 var _reward_mode:CheckButton
 var _rewards:PilotRewards
 var _inventory_panel:InventoryPanel
@@ -125,6 +128,8 @@ func _ready()->void:
 	_contract_button.text="Tablero de contratos"
 	_contract_button.pressed.connect(_toggle_contracts)
 	stack.add_child(_contract_button)
+	_service_buttons=HBoxContainer.new()
+	stack.add_child(_service_buttons)
 	_journal_button=Button.new()
 	_journal_button.text="Logros y temporada (temporal)"
 	_journal_button.pressed.connect(_toggle_journal)
@@ -177,6 +182,18 @@ func _ready()->void:
 	_contract_panel=ContractPanel.new()
 	_map.get_parent().add_child(_contract_panel)
 	_build_journal()
+	# Keep the entire QA console reachable on short displays.
+	var console:=stack.get_parent() as PanelContainer
+	var scroll:=ScrollContainer.new()
+	scroll.follow_focus=true
+	console.add_child(scroll)
+	stack.reparent(scroll,false)
+	var fit_console:=func():
+		var room:=get_viewport().get_visible_rect().size
+		scroll.custom_minimum_size=Vector2(minf(540,maxf(1,room.x-40)),maxf(1,room.y-48))
+		console.reset_size()
+	get_viewport().size_changed.connect(fit_console)
+	fit_console.call()
 	_skill_bar=SkillBar.new()
 	_map.get_parent().add_child(_skill_bar)
 	_skill_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
@@ -515,7 +532,7 @@ func _hub_contracts_available()->bool:
 	return is_instance_valid(_contracts) and is_instance_valid(_view) and is_instance_valid(_journey) and _journey.current().begins_with("hub/") and _view.context().zoneId==_journey.current() and not is_instance_valid(_dungeon) and p!=null and p.active and p.health.alive()
 
 func _toggle_contracts()->void:
-	if not is_instance_valid(_contract_panel):return
+	if not is_instance_valid(_contract_panel) or _service_open():return
 	if _contract_panel.visible:
 		_close_contracts()
 	elif _hub_contracts_available() and not _journal_open() and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible) and not (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible):
@@ -559,6 +576,8 @@ func _refresh_contracts()->void:
 	if not is_instance_valid(_contract_button):return
 	var available:=_hub_contracts_available()
 	_contract_button.visible=available
+	_service_buttons.visible=available and is_instance_valid(_services)
+	if not available and _service_open():_services.close()
 	if is_instance_valid(_journal_button):_journal_button.visible=available
 	if not available:_close_journal()
 	if is_instance_valid(_rift_button):_rift_button.visible=available
@@ -577,7 +596,19 @@ func _refresh_contracts()->void:
 	_contract_status.text="" if lines.is_empty() else "Contratos: "+" · ".join(lines)
 	_refresh_checkpoint_controls()
 
+func _service_open()->bool:
+	return is_instance_valid(_services) and _services.opened()
+
+func _service_allowed()->bool:
+	var p:=_actor as Player
+	return _hub_contracts_available() and not _busy(p) and not _journal_open() and not _contract_panel.visible and not _inventory_panel.panel.visible and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible)
+
 func _clear_reward_mode()->void:
+	if is_instance_valid(_services):
+		_services.detach()
+		remove_child(_services)
+		_services.queue_free()
+		_services=null
 	if is_instance_valid(_inventory_panel):
 		remove_child(_inventory_panel)
 		_inventory_panel.queue_free()
@@ -592,6 +623,13 @@ func _bind_reward_mode(p:Player)->void:
 	_inventory_panel.compare_provider=_rewards.compare
 	_inventory_panel.identity_provider=_rewards.workshop.identity
 	add_child(_inventory_panel)
+	if _rewards.workshop.ready():
+		_services=HubServices.new()
+		_services.player=p
+		_services.rewards=_rewards
+		_services.buttons=_service_buttons
+		_services.can_open=_service_allowed
+		add_child(_services)
 	_rewards.workshop.changed.connect(_refresh_reward_stats)
 	p.progression.changed.connect(func(_result):_refresh_reward_stats())
 	_refresh_reward_stats()
@@ -888,6 +926,9 @@ func _tick_dungeon(delta:float)->void:
 	_update_camera()
 
 func _physics_process(delta:float)->void:
+	if _service_open():
+		if Input.is_action_just_pressed("close_menu"):_services.close()
+		return
 	_reward_retry_left-=delta
 	if _reward_retry_left<=0.0:
 		_reward_retry_left=.5
