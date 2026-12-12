@@ -227,6 +227,36 @@ func inspection() -> Dictionary:
 	return {"name":display_name,"archetype":creature_content.get("archetype",encounter_profile.get("archetype","jefe" if boss else "normal")),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes),"affixIds":confirmed_affix_ids(),"guardianId":str(creature_content.get("creatureId","")) if boss and phases_enabled and health.alive() else "","phasePulse":_phase_pulse_attack and state==State.WINDUP}
 
 
+# Session-only V2 snapshot: no attack plan, target, timers or status effects
+# cross scene boundaries. An interrupted pending boss pulse is re-armed.
+func v2_survivor_state()->Dictionary:
+	if not health.alive():return {}
+	return {"hp":health.current,"maxHp":health.maximum,"shield":shield_remaining,"shieldMax":shield_capacity,"phase":phase_stage,"pulse":_phase_pulse_pending or _phase_pulse_attack,"position":global_position}
+
+static func validate_v2_survivor(row:Dictionary,hp_max:int,boss_actor:bool,shield_actor:bool)->bool:
+	if row.size()!=7 or not row.get("hp") is int or not row.get("maxHp") is int or row.maxHp!=hp_max or row.hp<1 or row.hp>hp_max:return false
+	if not row.get("phase") is int or row.phase<0 or row.phase>3 or not row.get("pulse") is bool:return false
+	if boss_actor:
+		if row.phase!=phase_for_health(row.hp,hp_max) or (row.pulse and row.phase!=3):return false
+	elif row.phase!=0 or row.pulse:return false
+	var cap:=maxi(1,roundi(float(hp_max)*.1)) if boss_actor and row.phase==3 else (maxi(1,roundi(float(hp_max)*.5)) if shield_actor and not boss_actor else 0)
+	if not row.get("shield") is int or not row.get("shieldMax") is int or row.shieldMax!=cap or row.shield<0 or row.shield>cap:return false
+	return row.get("position") is Vector3 and row.position.is_finite()
+
+func restore_v2_survivor(row:Dictionary)->bool:
+	if not is_node_ready() or not health.alive() or not validate_v2_survivor(row,health.maximum,boss,shield_enabled):return false
+	health.current=row.hp
+	health.changed.emit(health.current,health.maximum)
+	phase_stage=row.phase
+	shield_capacity=row.shieldMax
+	shield_remaining=row.shield
+	if shield_remaining>0:_show_shield()
+	elif is_instance_valid(_shield_ring):_shield_ring.hide()
+	_phase_pulse_pending=row.pulse
+	_phase_pulse_attack=false
+	global_position=row.position
+	return true
+
 func _ready() -> void:
 	collision_layer = 4
 	collision_mask = 1 | 2 | 4
