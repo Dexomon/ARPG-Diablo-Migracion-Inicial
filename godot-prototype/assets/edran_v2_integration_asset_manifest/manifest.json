@@ -1,0 +1,1659 @@
+{
+  "schema": "edran-v2-d-integration-1",
+  "start": "f3320bf2b0acabb7e42e03906270c62c208be7d6",
+  "head": "ccbad3f18e2d29c8db88b45d91d32c8d8ec452a2",
+  "tree": "f77443f3f30046556148632879e591ec8cf4686e",
+  "releaseReference": "e5a7fb625db477fcba0dedaccd6854a090ff7b22",
+  "blocks": [
+    {
+      "id": "090D",
+      "pr": 330,
+      "head": "6e01ec6af9be9d95dc00fd6e9b0cceeb7735237f",
+      "base": "f3320bf2b0acabb7e42e03906270c62c208be7d6",
+      "tree": "0ea1f96a3c864ba5313c58ab9a9ba836b34df0b8",
+      "priority": "P0",
+      "dependencies": [
+        "089D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_playtest_reference/manifest.json",
+          "sha": "1969fba8865451ab98dc5648194748bfc2ce2880",
+          "size": 1732
+        },
+        {
+          "path": "contracts/GODOT-090D.md",
+          "sha": "602383a771acf8fc8261a52ad259d488bb8d556a",
+          "size": 199
+        },
+        {
+          "path": "docs/GODOT-090D.md",
+          "sha": "d033f6a95e03803cf8f077c50ac633bd932d8567",
+          "size": 917
+        },
+        {
+          "path": "scripts/presentation_v2/v2_playtest_reference/reference.gd",
+          "sha": "d7432d69d19025af80ff025f1229e152926c67f8",
+          "size": 1312
+        },
+        {
+          "path": "tests/presentation_v2/v2_playtest_reference/oracle.mjs",
+          "sha": "dbf0c1b8168165950c32027a39d4a614d7df7984",
+          "size": 746
+        },
+        {
+          "path": "tests/presentation_v2/v2_playtest_reference/smoke.gd",
+          "sha": "46c8300a5e00430ab5a6d50c74978d5983215dcb",
+          "size": 736
+        },
+        {
+          "path": "tools/feedback_qa/v2_playtest_reference/observe.gd",
+          "sha": "d1ae522cd139c0ce1055be72fdf1c3161c97bf7e",
+          "size": 787
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/v2_playtest_reference/reference.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "d7432d69d19025af80ff025f1229e152926c67f8",
+          "releaseSha": null
+        },
+        {
+          "path": "tools/world_v2/combat_preview.tscn",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa"
+        }
+      ],
+      "missingInCandidate": [
+        {
+          "path": "tools/world_v2/combat_preview.tscn",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_playtest_reference/smoke.gd",
+      "oracles": [
+        "tests/presentation_v2/v2_playtest_reference/oracle.mjs"
+      ],
+      "tools": [
+        "tools/feedback_qa/v2_playtest_reference/observe.gd"
+      ],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "091D",
+      "pr": 331,
+      "head": "7200952f366e633e986cd35098fc95666e1dc6c1",
+      "base": "6e01ec6af9be9d95dc00fd6e9b0cceeb7735237f",
+      "tree": "62411be764e77df59698d84b68ff5955bda2ed50",
+      "priority": "P1",
+      "dependencies": [
+        "090D",
+        "086D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_hub_art_five_acts/manifest.json",
+          "sha": "41826ee0fb64d13143313dc980e2b79ac1b83aad",
+          "size": 1913
+        },
+        {
+          "path": "contracts/GODOT-091D.md",
+          "sha": "c2b2c8ef00ed22e10ccf9416a6303ad8ef7bdd6b",
+          "size": 230
+        },
+        {
+          "path": "docs/GODOT-091D.md",
+          "sha": "34bad70c7f8b96621c8a5fa37105b53c42ad8e4c",
+          "size": 666
+        },
+        {
+          "path": "scripts/presentation_v2/v2_hub_art_five_acts/kit.gd",
+          "sha": "328fe4826349448fa0b2d343f4e6228f79fc2ee7",
+          "size": 2997
+        },
+        {
+          "path": "tests/presentation_v2/v2_hub_art_five_acts/smoke.gd",
+          "sha": "832f36db3848a62e2028e8157b9501e2e203fbdb",
+          "size": 715
+        },
+        {
+          "path": "tools/feedback_qa/v2_hub_art_five_acts/preview.gd",
+          "sha": "5f6d9f11668600076ec9b135407301e4d864039a",
+          "size": 961
+        },
+        {
+          "path": "tools/feedback_qa/v2_hub_art_five_acts/preview.tscn",
+          "sha": "f47ff2bd7fa5156efb8d4ba31ba78f32d14a6399",
+          "size": 204
+        }
+      ],
+      "references": [
+        {
+          "path": "assets/edran_v2_hub_art_five_acts/manifest.json",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "41826ee0fb64d13143313dc980e2b79ac1b83aad",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_hub_art_five_acts/kit.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "328fe4826349448fa0b2d343f4e6228f79fc2ee7",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_hub_art_five_acts/smoke.gd",
+      "oracles": [],
+      "tools": [
+        "tools/feedback_qa/v2_hub_art_five_acts/preview.gd",
+        "tools/feedback_qa/v2_hub_art_five_acts/preview.tscn"
+      ],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "092D",
+      "pr": 332,
+      "head": "dfa3e0c9033e8e4f2acaccb7a899b288cb549128",
+      "base": "7200952f366e633e986cd35098fc95666e1dc6c1",
+      "tree": "10c8947f53f9875745a6506d823852a1b2c0e583",
+      "priority": "P0",
+      "dependencies": [
+        "091D",
+        "037D",
+        "090D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_gate_waypoint_readability/manifest.json",
+          "sha": "471a4d0988e379967cb9447c6ad700aac36651a8",
+          "size": 278
+        },
+        {
+          "path": "contracts/GODOT-092D.md",
+          "sha": "8c671160b1f3ff8b983f032072d4a0b3c9a7e2eb",
+          "size": 207
+        },
+        {
+          "path": "docs/GODOT-092D.md",
+          "sha": "f1c0a766f0bd1f43488b8f4a892617ddf3dad742",
+          "size": 597
+        },
+        {
+          "path": "scripts/presentation_v2/v2_gate_waypoint_readability/markers.gd",
+          "sha": "e91dc230a73b73d64feadafead3e15dee5d8c21b",
+          "size": 1774
+        },
+        {
+          "path": "scripts/presentation_v2/v2_gate_waypoint_readability/view.gd",
+          "sha": "1131fdc9ea892027c7c300e91d20fd85edfd8869",
+          "size": 592
+        },
+        {
+          "path": "tests/presentation_v2/v2_gate_waypoint_readability/oracle.mjs",
+          "sha": "48b72a9c9471ab78c9411a1051cde59309b0966a",
+          "size": 436
+        },
+        {
+          "path": "tests/presentation_v2/v2_gate_waypoint_readability/smoke.gd",
+          "sha": "e63fd3b4dd60fe71364d6781cb6ff597364d9765",
+          "size": 755
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/v2_gate_waypoint_readability/markers.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "e91dc230a73b73d64feadafead3e15dee5d8c21b",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_gate_waypoint_readability/smoke.gd",
+      "oracles": [
+        "tests/presentation_v2/v2_gate_waypoint_readability/oracle.mjs"
+      ],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "093D",
+      "pr": 333,
+      "head": "012d0e6f5d7a0f5dd29d8ce763384ee0394b2918",
+      "base": "dfa3e0c9033e8e4f2acaccb7a899b288cb549128",
+      "tree": "971856487294d6021115dad02399b57b4f23c5bb",
+      "priority": "P0",
+      "dependencies": [
+        "092D",
+        "090D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_local_map_view/fixtures.json",
+          "sha": "df206b15bc68351d0b521ad6a8ae98c1519fe141",
+          "size": 13937
+        },
+        {
+          "path": "contracts/GODOT-093D.md",
+          "sha": "35e4f8d92422185a7d30b94d2b34b82036350679",
+          "size": 280
+        },
+        {
+          "path": "docs/GODOT-093D.md",
+          "sha": "6152de558a4dc1bc0ae6c0614fe1df596daf7843",
+          "size": 904
+        },
+        {
+          "path": "scripts/presentation_v2/v2_local_map_view/projection.gd",
+          "sha": "4a022675a9bedb74ec463cfb14c4d3c153ecd0c7",
+          "size": 2340
+        },
+        {
+          "path": "scripts/presentation_v2/v2_local_map_view/view.gd",
+          "sha": "4f3f6f0ad630dab177c03132cfcae769ad75f29d",
+          "size": 964
+        },
+        {
+          "path": "tests/presentation_v2/v2_local_map_view/oracle.mjs",
+          "sha": "69a13f124ef22de8e414c5a9602e1c2266c0d3b5",
+          "size": 563
+        },
+        {
+          "path": "tests/presentation_v2/v2_local_map_view/smoke.gd",
+          "sha": "ed8d500d1d0661afaaa4be54c9862b3d9c5e50e5",
+          "size": 1258
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/v2_local_map_view/projection.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "4a022675a9bedb74ec463cfb14c4d3c153ecd0c7",
+          "releaseSha": null
+        },
+        {
+          "path": "assets/edran_v2_local_map_view/fixtures.json",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "df206b15bc68351d0b521ad6a8ae98c1519fe141",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_local_map_view/smoke.gd",
+      "oracles": [
+        "tests/presentation_v2/v2_local_map_view/oracle.mjs"
+      ],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "094D",
+      "pr": 334,
+      "head": "66c7d9a6a9c25f0b793fb6e1e174da5bc3498843",
+      "base": "012d0e6f5d7a0f5dd29d8ce763384ee0394b2918",
+      "tree": "0dd8dc88a2d18f8b296fad546bcb6e503a6bd88a",
+      "priority": "P1",
+      "dependencies": [
+        "093D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_world_atlas_view/catalog.json",
+          "sha": "f8c170cbc0b441a65450a0c096f6b257201d6f24",
+          "size": 6492
+        },
+        {
+          "path": "contracts/GODOT-094D.md",
+          "sha": "8665ae4c1f0519ad328163c81a41b30f5e1b05bc",
+          "size": 236
+        },
+        {
+          "path": "docs/GODOT-094D.md",
+          "sha": "ba6f9d7c1fbcc76d1ebe73acf43b43baea9a0e01",
+          "size": 641
+        },
+        {
+          "path": "scripts/presentation_v2/v2_world_atlas_view/atlas.gd",
+          "sha": "0b5a4e82f81eebc901f166ddc651d65892473a2d",
+          "size": 1786
+        },
+        {
+          "path": "scripts/presentation_v2/v2_world_atlas_view/view.gd",
+          "sha": "a96ad19bb465f316ad701dd087393170a9b6d25d",
+          "size": 1473
+        },
+        {
+          "path": "tests/presentation_v2/v2_world_atlas_view/oracle.mjs",
+          "sha": "99f4260e43cee58e6d628fc8623c0510e0861050",
+          "size": 475
+        },
+        {
+          "path": "tests/presentation_v2/v2_world_atlas_view/smoke.gd",
+          "sha": "8c4e3483eb695801cea7034536b725510bf416ab",
+          "size": 678
+        }
+      ],
+      "references": [
+        {
+          "path": "assets/edran_v2_world_atlas_view/catalog.json",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "f8c170cbc0b441a65450a0c096f6b257201d6f24",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_world_atlas_view/atlas.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "0b5a4e82f81eebc901f166ddc651d65892473a2d",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_world_atlas_view/smoke.gd",
+      "oracles": [
+        "tests/presentation_v2/v2_world_atlas_view/oracle.mjs"
+      ],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "095D",
+      "pr": 335,
+      "head": "82b2838b34a18584803cd93a9577e7a14e63a4e2",
+      "base": "66c7d9a6a9c25f0b793fb6e1e174da5bc3498843",
+      "tree": "d81dbc54f44e051ca0d67085ac0c34919b3b2ff5",
+      "priority": "P1",
+      "dependencies": [
+        "094D",
+        "086D",
+        "091D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_exploration_detail/kits.json",
+          "sha": "5245039cebd34efbb8126347ea88d090753da115",
+          "size": 1279
+        },
+        {
+          "path": "contracts/GODOT-095D.md",
+          "sha": "d475dfb7aae0223a04b23992dc5cf1aa864af23b",
+          "size": 201
+        },
+        {
+          "path": "docs/GODOT-095D.md",
+          "sha": "ae8035fe3c8798e3ed29d1e5fb5f01a8622047a9",
+          "size": 676
+        },
+        {
+          "path": "scripts/presentation_v2/v2_exploration_detail/detail.gd",
+          "sha": "37ed90bda15b0b932eaf9bb707a136813b1c3780",
+          "size": 3863
+        },
+        {
+          "path": "tests/presentation_v2/v2_exploration_detail/smoke.gd",
+          "sha": "23b7f30a01a0bc5a0e6f18d0339e2d351307c0ac",
+          "size": 1285
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/world_v2_scenic_adapter/adapter.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "73809ef586eaacccb70454977b7e85d2674b5617",
+          "releaseSha": null
+        },
+        {
+          "path": "assets/edran_v2_exploration_detail/kits.json",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "5245039cebd34efbb8126347ea88d090753da115",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_exploration_detail/detail.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "37ed90bda15b0b932eaf9bb707a136813b1c3780",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_exploration_detail/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "096D",
+      "pr": 336,
+      "head": "51ed979f70a7819e8edd0a40caac147bcae6a0a1",
+      "base": "82b2838b34a18584803cd93a9577e7a14e63a4e2",
+      "tree": "ed67794c262c466ad77e1acf180f6bf8d568a106",
+      "priority": "P0",
+      "dependencies": [
+        "095D",
+        "082D",
+        "090D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_pack_lod_regression/manifest.json",
+          "sha": "5154a181f7cae62a3fdcc1baec614242d33b6d81",
+          "size": 27969
+        },
+        {
+          "path": "contracts/GODOT-096D.md",
+          "sha": "d29f666cd976890f6ee3fe0a7cd5979a7771a65d",
+          "size": 253
+        },
+        {
+          "path": "docs/GODOT-096D.md",
+          "sha": "06f3151f2c64e88a6ce4e115eb75b10d7501f400",
+          "size": 730
+        },
+        {
+          "path": "scripts/presentation_v2/v2_pack_lod_regression/audit.gd",
+          "sha": "70ed78604d29d0950b3bf3487ec87185aaf76ee2",
+          "size": 3048
+        },
+        {
+          "path": "tests/presentation_v2/v2_pack_lod_regression/smoke.gd",
+          "sha": "d348870c0530d759e43c7e31f6e851543825e63c",
+          "size": 1184
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/creatures/creature_presentation.gd",
+          "inCandidate": true,
+          "inRelease": true,
+          "candidateSha": "8ab362f95a2183832257b0a45f79a851659b37f0",
+          "releaseSha": "8ab362f95a2183832257b0a45f79a851659b37f0"
+        },
+        {
+          "path": "scripts/presentation_v2/regional_pack_visual_identity/projection.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "7fbb114c93d7d8066ccc7b5c2d55154360532e03",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_pack_lod_regression/audit.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "70ed78604d29d0950b3bf3487ec87185aaf76ee2",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_pack_lod_regression/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "097D",
+      "pr": 337,
+      "head": "bd126ce7b0c6fd904c5cc99150de9ba9101c70ec",
+      "base": "51ed979f70a7819e8edd0a40caac147bcae6a0a1",
+      "tree": "1b1836897311ca032fdb7a4291d5557e2cf84d29",
+      "priority": "P0",
+      "dependencies": [
+        "096D",
+        "080D",
+        "081D",
+        "090D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_combat_hud/manifest.json",
+          "sha": "6f3091d432767dff595fd08d16d5b5f39b558c30",
+          "size": 954
+        },
+        {
+          "path": "contracts/GODOT-097D.md",
+          "sha": "51b95880c99aad52967db7f16ee758b4be2cd79f",
+          "size": 176
+        },
+        {
+          "path": "docs/GODOT-097D.md",
+          "sha": "c80ddd847d85b2b677b662c45176b0f0acf29dac",
+          "size": 615
+        },
+        {
+          "path": "scripts/presentation_v2/v2_combat_hud/projection.gd",
+          "sha": "cb08bb80d89aa4a598ec8b148e7d1c045e3c47c6",
+          "size": 3536
+        },
+        {
+          "path": "scripts/presentation_v2/v2_combat_hud/view.gd",
+          "sha": "2b01e5e2e2f4a708fe72cfde46adb8b9b5fe7ee1",
+          "size": 1742
+        },
+        {
+          "path": "tests/presentation_v2/v2_combat_hud/smoke.gd",
+          "sha": "930da8de5713c6ea25fe4c92c1f867cc0e213505",
+          "size": 1030
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/abilities/catalog.gd",
+          "inCandidate": true,
+          "inRelease": true,
+          "candidateSha": "53bbedd157aa315a26cd852eb058f67e5aa67293",
+          "releaseSha": "53bbedd157aa315a26cd852eb058f67e5aa67293"
+        },
+        {
+          "path": "scripts/presentation_v2/target_hud_layout/layout.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "94ea9661ec4062f093ed09e830e8995f32237f1d",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/guardian_phase_snapshot_view/view.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "fd7276ecab11d4f7213837a944ee0a25b407ab4f",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_combat_hud/projection.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "cb08bb80d89aa4a598ec8b148e7d1c045e3c47c6",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_combat_hud/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "098D",
+      "pr": 338,
+      "head": "200f6dec090a32d1b46d61c8b20ea1e35e4bc720",
+      "base": "bd126ce7b0c6fd904c5cc99150de9ba9101c70ec",
+      "tree": "accae3be864f25619df547322fd8cc99bc430bbc",
+      "priority": "P1",
+      "dependencies": [
+        "097D",
+        "079D",
+        "096D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_target_telegraph/contrast.json",
+          "sha": "591df9b3e953519b580ebb81f9cba365ea922734",
+          "size": 5448
+        },
+        {
+          "path": "contracts/GODOT-098D.md",
+          "sha": "40a813ce3e46328cd2f41244b2c7ba6493e0346f",
+          "size": 184
+        },
+        {
+          "path": "docs/GODOT-098D.md",
+          "sha": "305d82ec3bd89ab50da320aef8458409356dd8e6",
+          "size": 522
+        },
+        {
+          "path": "scripts/presentation_v2/v2_target_telegraph/telegraph.gd",
+          "sha": "d5bb76a9f2a5580b2b5b03ca1bac35c16c61ee35",
+          "size": 1767
+        },
+        {
+          "path": "tests/presentation_v2/v2_target_telegraph/smoke.gd",
+          "sha": "387d495a91fa3116aa1274b1233a6ef16d31a3b4",
+          "size": 764
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/v2_pack_lod_regression/audit.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "70ed78604d29d0950b3bf3487ec87185aaf76ee2",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_target_telegraph/telegraph.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "d5bb76a9f2a5580b2b5b03ca1bac35c16c61ee35",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_target_telegraph/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "099D",
+      "pr": 339,
+      "head": "5184ed8afe8e1cb71b0deae88f0803017b0aba98",
+      "base": "200f6dec090a32d1b46d61c8b20ea1e35e4bc720",
+      "tree": "535b750c063e8780dfabba2e60a860de286c5f15",
+      "priority": "P1",
+      "dependencies": [
+        "098D",
+        "092D",
+        "093D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_event_markers/fixtures.json",
+          "sha": "2f064da401c50ab0405af0440424b4f723228fed",
+          "size": 2248
+        },
+        {
+          "path": "contracts/GODOT-099D.md",
+          "sha": "7084365a9ed793c2b7d49b5ae95080fa144f7bea",
+          "size": 246
+        },
+        {
+          "path": "docs/GODOT-099D.md",
+          "sha": "15e176d9a8fbb216033eba4e15949a8fa97cad7a",
+          "size": 690
+        },
+        {
+          "path": "scripts/presentation_v2/v2_event_markers/markers.gd",
+          "sha": "0873c3992866102b21a3d4c9bc6bba6c895b6aa6",
+          "size": 2287
+        },
+        {
+          "path": "scripts/presentation_v2/v2_event_markers/view.gd",
+          "sha": "830c9931cb5f9a36c177ce99b51949e47f3e5110",
+          "size": 385
+        },
+        {
+          "path": "tests/presentation_v2/v2_event_markers/smoke.gd",
+          "sha": "894d0007da45615f6d897352b53d7e095dff8d8d",
+          "size": 790
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/regional_event_core/event_catalog.gd",
+          "inCandidate": true,
+          "inRelease": true,
+          "candidateSha": "76f87c0b87454f3c733bdbc3a82bfeb5ec26d960",
+          "releaseSha": "76f87c0b87454f3c733bdbc3a82bfeb5ec26d960"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_event_markers/markers.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "0873c3992866102b21a3d4c9bc6bba6c895b6aa6",
+          "releaseSha": null
+        },
+        {
+          "path": "assets/edran_v2_event_markers/fixtures.json",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "2f064da401c50ab0405af0440424b4f723228fed",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_event_markers/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "100D",
+      "pr": 340,
+      "head": "dc9f75c486b8d19b2160842782e0283bc64086d1",
+      "base": "5184ed8afe8e1cb71b0deae88f0803017b0aba98",
+      "tree": "9ff3625632156348db422d613b25db97a77cde43",
+      "priority": "P1",
+      "dependencies": [
+        "099D",
+        "091D",
+        "092D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_dungeon_entry_art/variants.json",
+          "sha": "c8d8e229852d9a0c5f322f665dc329dcea7552b1",
+          "size": 3595
+        },
+        {
+          "path": "contracts/GODOT-100D.md",
+          "sha": "d77dc9fc05534cd63c1bbdef9adfa6a631be647f",
+          "size": 213
+        },
+        {
+          "path": "docs/GODOT-100D.md",
+          "sha": "9ffa2a3183d26f24dc02b70407babba8e67bd8bf",
+          "size": 657
+        },
+        {
+          "path": "scripts/presentation_v2/v2_dungeon_entry_art/entry.gd",
+          "sha": "1f0defd2fc2e92317415bdb8ee64af9f835c2dea",
+          "size": 2668
+        },
+        {
+          "path": "tests/presentation_v2/v2_dungeon_entry_art/smoke.gd",
+          "sha": "9b665a5794665c15c5a1bfed74f36cd9e289957e",
+          "size": 761
+        }
+      ],
+      "references": [
+        {
+          "path": "assets/edran_v2_dungeon_entry_art/variants.json",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "c8d8e229852d9a0c5f322f665dc329dcea7552b1",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_dungeon_entry_art/entry.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "1f0defd2fc2e92317415bdb8ee64af9f835c2dea",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_dungeon_entry_art/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "101D",
+      "pr": 341,
+      "head": "337e4c556f3089dd9fb39d318e2e69b348b1c303",
+      "base": "dc9f75c486b8d19b2160842782e0283bc64086d1",
+      "tree": "14b1e7530b1d747a4acf91af8970522910583a66",
+      "priority": "P1",
+      "dependencies": [
+        "100D",
+        "095D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_dungeon_interior_kits/kits.json",
+          "sha": "bc3cecb935a6f37025496bda6b34ad834106ddf3",
+          "size": 707
+        },
+        {
+          "path": "contracts/GODOT-101D.md",
+          "sha": "908b2cc678735e8e63d2452703c2bdc66aeb0e45",
+          "size": 200
+        },
+        {
+          "path": "docs/GODOT-101D.md",
+          "sha": "acf8dab715ecd4c2686f1ee5da3803d4945dc3f4",
+          "size": 590
+        },
+        {
+          "path": "scripts/presentation_v2/v2_dungeon_interior_kits/interior.gd",
+          "sha": "61be04ea71ffee165f28aebca257730cd95ee4ed",
+          "size": 2415
+        },
+        {
+          "path": "tests/presentation_v2/v2_dungeon_interior_kits/smoke.gd",
+          "sha": "c8cde24c22ea72baa14f0a25e6710c4fd48c5bbc",
+          "size": 735
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/v2_exploration_detail/detail.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "37ed90bda15b0b932eaf9bb707a136813b1c3780",
+          "releaseSha": null
+        },
+        {
+          "path": "assets/edran_v2_dungeon_interior_kits/kits.json",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "bc3cecb935a6f37025496bda6b34ad834106ddf3",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_dungeon_interior_kits/interior.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "61be04ea71ffee165f28aebca257730cd95ee4ed",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_dungeon_interior_kits/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "102D",
+      "pr": 342,
+      "head": "00bc3c253db7c5cfb9b9bef2e521e559e7d6cd47",
+      "base": "337e4c556f3089dd9fb39d318e2e69b348b1c303",
+      "tree": "5c4755a7a9698a4fd2b2d9aeecd41629f43354dc",
+      "priority": "P1",
+      "dependencies": [
+        "101D",
+        "093D",
+        "099D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_secret_poi_presentation/marker.svg",
+          "sha": "13ceb4f55a3f2b043a2965888e985cf907c66c6a",
+          "size": 202
+        },
+        {
+          "path": "contracts/GODOT-102D.md",
+          "sha": "d8c410f8be901dec36268cbe7def477fb445f671",
+          "size": 235
+        },
+        {
+          "path": "docs/GODOT-102D.md",
+          "sha": "fe347fc83b49345cbb314e2daee8518a1649f197",
+          "size": 511
+        },
+        {
+          "path": "scripts/presentation_v2/v2_secret_poi_presentation/secret.gd",
+          "sha": "ecd0fa66634364f4b455d61fb443fb187b859c1b",
+          "size": 1248
+        },
+        {
+          "path": "tests/presentation_v2/v2_secret_poi_presentation/smoke.gd",
+          "sha": "3ed1e9c9aa7947fc226cf94ce56f8a50f1d8c20d",
+          "size": 625
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/v2_secret_poi_presentation/secret.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "ecd0fa66634364f4b455d61fb443fb187b859c1b",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_secret_poi_presentation/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "103D",
+      "pr": 343,
+      "head": "3530d8975cfcb9062762512a93cb0df1ef5d9572",
+      "base": "00bc3c253db7c5cfb9b9bef2e521e559e7d6cd47",
+      "tree": "f704bc2e0e0dbb2aac4ded82d0fa37993ac68474",
+      "priority": "P2",
+      "dependencies": [
+        "102D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_goblin_realm_art/kits.json",
+          "sha": "937ca1f9ac83ce564c0430d6978f7e2590670bc1",
+          "size": 1338
+        },
+        {
+          "path": "contracts/GODOT-103D.md",
+          "sha": "d3736d4f1b090dbe656e687151def935807730cb",
+          "size": 226
+        },
+        {
+          "path": "docs/GODOT-103D.md",
+          "sha": "78d551bb3f844b292f90d5351d5193c9fbf0d8a0",
+          "size": 524
+        },
+        {
+          "path": "scripts/presentation_v2/v2_goblin_realm_art/realm_art.gd",
+          "sha": "dbc9c975a706bdaf071c66e8be0709222c1bf50b",
+          "size": 2302
+        },
+        {
+          "path": "tests/presentation_v2/v2_goblin_realm_art/smoke.gd",
+          "sha": "d1538fe7bcb8ae15f7f6130f2051bbe723ed2645",
+          "size": 553
+        }
+      ],
+      "references": [
+        {
+          "path": "assets/edran_v2_goblin_realm_art/kits.json",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "937ca1f9ac83ce564c0430d6978f7e2590670bc1",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_goblin_realm_art/realm_art.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "dbc9c975a706bdaf071c66e8be0709222c1bf50b",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_goblin_realm_art/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "104D",
+      "pr": 344,
+      "head": "94ea3d9d18e5521b6dfe8d20e51768d0c47ad110",
+      "base": "3530d8975cfcb9062762512a93cb0df1ef5d9572",
+      "tree": "5113aaa58fe38ec068979348e9ce720ca74d49b9",
+      "priority": "P1",
+      "dependencies": [
+        "103D",
+        "089D",
+        "099D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_adventure_board/filters.json",
+          "sha": "5dbc00926ef1c1f6995e94bbd279b08ffcc732ec",
+          "size": 270
+        },
+        {
+          "path": "contracts/GODOT-104D.md",
+          "sha": "97048afd3812eb8b668cbf9c7957d68be5caf7ff",
+          "size": 205
+        },
+        {
+          "path": "docs/GODOT-104D.md",
+          "sha": "371fc1e6c3e8d1440f4806ff45e9fcea76dbdff6",
+          "size": 583
+        },
+        {
+          "path": "scripts/presentation_v2/v2_adventure_board/board.gd",
+          "sha": "cc16095ee1791c24086972545127db944fff74a6",
+          "size": 3423
+        },
+        {
+          "path": "tests/presentation_v2/v2_adventure_board/smoke.gd",
+          "sha": "45147ac53ea5e82e1f571823468adcb6c6fff625",
+          "size": 429
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/activities/activity_catalog.gd",
+          "inCandidate": true,
+          "inRelease": true,
+          "candidateSha": "ae5805c83ea163e8003e57117a46882035da9c85",
+          "releaseSha": "ae5805c83ea163e8003e57117a46882035da9c85"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_adventure_board/board.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "cc16095ee1791c24086972545127db944fff74a6",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_adventure_board/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "105D",
+      "pr": 345,
+      "head": "9d737366f2a07dd366b0635a94dc270b625fff97",
+      "base": "94ea3d9d18e5521b6dfe8d20e51768d0c47ad110",
+      "tree": "52000d3eeef829f7467ce60368d53470060603eb",
+      "priority": "P0",
+      "dependencies": [
+        "104D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_rift_progress_view/display.json",
+          "sha": "7ed31e4aee55795fb57b459af1cdfd55d8fb2c24",
+          "size": 141
+        },
+        {
+          "path": "contracts/GODOT-105D.md",
+          "sha": "d480ae842c5f9b1ffc477150e555920085602b84",
+          "size": 157
+        },
+        {
+          "path": "docs/GODOT-105D.md",
+          "sha": "cc2dbccbcb0a88542f026f9f22a931f3d0fa2a8f",
+          "size": 427
+        },
+        {
+          "path": "scripts/presentation_v2/v2_rift_progress_view/progress.gd",
+          "sha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+          "size": 2050
+        },
+        {
+          "path": "tests/presentation_v2/v2_rift_progress_view/smoke.gd",
+          "sha": "53df1f77c1cd85daf1590aa46a55904c73daddf1",
+          "size": 519
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/v2_rift_progress_view/progress.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_rift_progress_view/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "106D",
+      "pr": 346,
+      "head": "e8f8171df96605c411cbf3c9bac7a9942823a9be",
+      "base": "9d737366f2a07dd366b0635a94dc270b625fff97",
+      "tree": "13476ad2d5776dfdf162c157bb81a329adf1fda9",
+      "priority": "P1",
+      "dependencies": [
+        "105D",
+        "094D",
+        "104D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_endgame_map_view/sources.json",
+          "sha": "1cbd9b239105407dd320093b2013eb81ddcb4e68",
+          "size": 1228
+        },
+        {
+          "path": "contracts/GODOT-106D.md",
+          "sha": "66d4dbf238f5e47418f5c963c9f0b89977f40769",
+          "size": 199
+        },
+        {
+          "path": "docs/GODOT-106D.md",
+          "sha": "52a9051d4e3ea41d1bf8e8ebe898acbdabc5f2a5",
+          "size": 503
+        },
+        {
+          "path": "scripts/presentation_v2/v2_endgame_map_view/map.gd",
+          "sha": "24f04982422ce82c9eb6bfa0c9e9ca8b82800584",
+          "size": 1917
+        },
+        {
+          "path": "tests/presentation_v2/v2_endgame_map_view/smoke.gd",
+          "sha": "55fe3094eea0a4cae69ff55cb4fd74f6d538d26f",
+          "size": 536
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/world_v2/expedition_content/expedition_catalog.gd",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "263ad4a66d12f18b1557d249cd1660ce6334cb7f"
+        },
+        {
+          "path": "scripts/world_v2/activity_mutators/mutator_data.gd",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "9ecfa19f366bd2cab2b1e99e2b435b0083d3fb04"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_endgame_map_view/map.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "24f04982422ce82c9eb6bfa0c9e9ca8b82800584",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [
+        {
+          "path": "scripts/world_v2/expedition_content/expedition_catalog.gd",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "263ad4a66d12f18b1557d249cd1660ce6334cb7f"
+        },
+        {
+          "path": "scripts/world_v2/activity_mutators/mutator_data.gd",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "9ecfa19f366bd2cab2b1e99e2b435b0083d3fb04"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_endgame_map_view/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "107D",
+      "pr": 347,
+      "head": "6d0d65ed4fb37046391a4cd9d0db6f3ec6c709de",
+      "base": "e8f8171df96605c411cbf3c9bac7a9942823a9be",
+      "tree": "1927f0d19bc99790006cd05876faf42e670e98cd",
+      "priority": "P1",
+      "dependencies": [
+        "106D",
+        "104D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_season_journal_view/catalog_ref.json",
+          "sha": "16a8c48a330079b7a23d637a6d18b2af1ffedbeb",
+          "size": 675
+        },
+        {
+          "path": "contracts/GODOT-107D.md",
+          "sha": "ac0d5714c19c0345b0ce33cf20b4aaa5477562d1",
+          "size": 165
+        },
+        {
+          "path": "docs/GODOT-107D.md",
+          "sha": "e809fdafd14fe785678903e74b3d4d71fbf1d5d7",
+          "size": 442
+        },
+        {
+          "path": "scripts/presentation_v2/v2_season_journal_view/journal.gd",
+          "sha": "590c3be457be45904cf770125eb5654d946cce92",
+          "size": 1821
+        },
+        {
+          "path": "tests/presentation_v2/v2_season_journal_view/smoke.gd",
+          "sha": "243f31608579e2082dabb8307689f3e1e3cd41fb",
+          "size": 530
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/endgame_core/endgame_catalog.gd",
+          "inCandidate": true,
+          "inRelease": true,
+          "candidateSha": "d69182b09dbe4ca706a16c9068e43718657dca6f",
+          "releaseSha": "d69182b09dbe4ca706a16c9068e43718657dca6f"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_season_journal_view/journal.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "590c3be457be45904cf770125eb5654d946cce92",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_season_journal_view/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "108D",
+      "pr": 348,
+      "head": "b9c1a69ab3b943e0896ec207772f10f9010c2c4e",
+      "base": "6d0d65ed4fb37046391a4cd9d0db6f3ec6c709de",
+      "tree": "414215ab69dfd1277495ff6f17c1d0db12d0f2bf",
+      "priority": "P1",
+      "dependencies": [
+        "107D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_rebirth_preview/source.json",
+          "sha": "0b35c3ecb8804e3b407030bd51366d4bcf41cf04",
+          "size": 275
+        },
+        {
+          "path": "contracts/GODOT-108D.md",
+          "sha": "cb04849339af1e150c9ee89384daaa285dbfaec5",
+          "size": 189
+        },
+        {
+          "path": "docs/GODOT-108D.md",
+          "sha": "e3eb6688cdec38d76a37d97eb331c43edaa23a9d",
+          "size": 452
+        },
+        {
+          "path": "scripts/presentation_v2/v2_rebirth_preview/preview.gd",
+          "sha": "399a676c9018e0eea2b3c7bfe4a4ae19d84a04c0",
+          "size": 2523
+        },
+        {
+          "path": "tests/presentation_v2/v2_rebirth_preview/smoke.gd",
+          "sha": "e170d62888a3c626d54ba4dbacfe009aa5b3a2d7",
+          "size": 471
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/rebirth_core/rebirth_rules.gd",
+          "inCandidate": true,
+          "inRelease": true,
+          "candidateSha": "1c12982f3a7830559d62ee51d8edb1447dcea018",
+          "releaseSha": "1c12982f3a7830559d62ee51d8edb1447dcea018"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_rebirth_preview/preview.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "399a676c9018e0eea2b3c7bfe4a4ae19d84a04c0",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_rebirth_preview/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "109D",
+      "pr": 349,
+      "head": "24f9735d17299a6d5e57b2bee6f36372a0fd5beb",
+      "base": "b9c1a69ab3b943e0896ec207772f10f9010c2c4e",
+      "tree": "909bb2b11c51a232a4bd06be2e800752218de941",
+      "priority": "P0",
+      "dependencies": [
+        "108D",
+        "083D",
+        "084D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_inventory_quality_review/evidence.json",
+          "sha": "86a440d904bfd845bf412825dc70006fdc73aff1",
+          "size": 1677
+        },
+        {
+          "path": "contracts/GODOT-109D.md",
+          "sha": "ec6bd0afc762885f7c75c92ffa6f18fcc8cb4028",
+          "size": 171
+        },
+        {
+          "path": "docs/GODOT-109D.md",
+          "sha": "e912bb3646be2a8b4994c204b65018a744a0a91a",
+          "size": 974
+        },
+        {
+          "path": "scripts/presentation_v2/v2_inventory_quality_review/review.gd",
+          "sha": "30541c37d65f5a6dedb15e329aeced18634dd31c",
+          "size": 1255
+        },
+        {
+          "path": "tests/presentation_v2/v2_inventory_quality_review/smoke.gd",
+          "sha": "5b940d27370d5a2ffb8248c9a30821b5b3df2761",
+          "size": 464
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/v2_inventory_quality_review/review.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "30541c37d65f5a6dedb15e329aeced18634dd31c",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_inventory_quality_review/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "110D",
+      "pr": 350,
+      "head": "c12d1011ad908ef3cb0071d076ddd93b0c97f507",
+      "base": "24f9735d17299a6d5e57b2bee6f36372a0fd5beb",
+      "tree": "d665ae3fb650920d92c176e26c57b7609da28bc6",
+      "priority": "P1",
+      "dependencies": [
+        "109D",
+        "088D",
+        "095D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_audio_ambience_regions/reuse.json",
+          "sha": "70dcb63071be4b2c05ac9e43ed52c8e5bb8172fe",
+          "size": 3809
+        },
+        {
+          "path": "contracts/GODOT-110D.md",
+          "sha": "7e3597dc467274b3fada3b859f85b6c19d68bb44",
+          "size": 223
+        },
+        {
+          "path": "docs/GODOT-110D.md",
+          "sha": "2efa030049a5d873b5e0efdf9fbda70043143ad9",
+          "size": 601
+        },
+        {
+          "path": "scripts/presentation_v2/v2_audio_ambience_regions/director.gd",
+          "sha": "33c1089e6c457197b8b38a1136cf09318b0011c8",
+          "size": 1317
+        },
+        {
+          "path": "tests/presentation_v2/v2_audio_ambience_regions/smoke.gd",
+          "sha": "b1c130a0f1ab2cc5296b72ae3c2527e92ace918a",
+          "size": 993
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/ambient_sound_expansion/director.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "e03330e66c376279cb86ed072a6916c2b5a7760c",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_audio_ambience_regions/director.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "33c1089e6c457197b8b38a1136cf09318b0011c8",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_audio_ambience_regions/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "111D",
+      "pr": 351,
+      "head": "0a2e3197ecc59d2ca19504c907382205eab7c6f9",
+      "base": "c12d1011ad908ef3cb0071d076ddd93b0c97f507",
+      "tree": "6b6cfb49e92d2cddbbc7bdfd59f3b789aaa3104f",
+      "priority": "P0",
+      "dependencies": [
+        "110D",
+        "087D",
+        "096D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_frame_budget_harness/scenarios.json",
+          "sha": "9f606576819cbdbc5f200c4b136cac510ffb9f59",
+          "size": 248
+        },
+        {
+          "path": "contracts/GODOT-111D.md",
+          "sha": "2fb9d3d2c30c302b4abf89638447580ea63e9283",
+          "size": 195
+        },
+        {
+          "path": "docs/GODOT-111D.md",
+          "sha": "2088f646627de5637dabdab696173802eaf0f291",
+          "size": 1089
+        },
+        {
+          "path": "scripts/presentation_v2/v2_frame_budget_harness/harness.gd",
+          "sha": "f329118fe125abcb551b600b501ecca41900acea",
+          "size": 968
+        },
+        {
+          "path": "tests/presentation_v2/v2_frame_budget_harness/smoke.gd",
+          "sha": "de4a44d8afd5da9afb47a4d6539078996ef98adf",
+          "size": 498
+        },
+        {
+          "path": "tools/feedback_qa/v2_frame_budget_harness/run.gd",
+          "sha": "f6eaa52951daed2c9fd5af0b4408db026d107f8e",
+          "size": 3688
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/frame_pacing_diagnostics/collector.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "323104bdb74ff2b0747b9c3894661df787296cf5",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_frame_budget_harness/harness.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "f329118fe125abcb551b600b501ecca41900acea",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/world/region_v2_view.gd",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "7455b4e91a55829e494f1a223ea338184ac61d47"
+        },
+        {
+          "path": "scripts/world_v2/integration_fixtures/world_fixture.gd",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "0c87c2ac756778913bf52bd55eacc963daf54fd0"
+        },
+        {
+          "path": "scripts/integration/world_v2_population.gd",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "210bf5ca7d83fb7532e21c0a984d54dd12b331da"
+        },
+        {
+          "path": "scripts/integration/combat_bridge.gd",
+          "inCandidate": true,
+          "inRelease": true,
+          "candidateSha": "3396c5356c4bba9c25b5ce08ac3ea769b7f10d3f",
+          "releaseSha": "3396c5356c4bba9c25b5ce08ac3ea769b7f10d3f"
+        },
+        {
+          "path": "scripts/player.gd",
+          "inCandidate": true,
+          "inRelease": true,
+          "candidateSha": "df7c615c9708ce13fa5feb4e425ada2796e3da13",
+          "releaseSha": "67a13bb01d8e51a40f8afef3f2319e1f0beaac0e"
+        },
+        {
+          "path": "scripts/input_actions.gd",
+          "inCandidate": true,
+          "inRelease": true,
+          "candidateSha": "082cf0a6d01fefea699aafb6b226fa347d128759",
+          "releaseSha": "082cf0a6d01fefea699aafb6b226fa347d128759"
+        }
+      ],
+      "missingInCandidate": [
+        {
+          "path": "scripts/world/region_v2_view.gd",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "7455b4e91a55829e494f1a223ea338184ac61d47"
+        },
+        {
+          "path": "scripts/world_v2/integration_fixtures/world_fixture.gd",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "0c87c2ac756778913bf52bd55eacc963daf54fd0"
+        },
+        {
+          "path": "scripts/integration/world_v2_population.gd",
+          "inCandidate": false,
+          "inRelease": true,
+          "candidateSha": null,
+          "releaseSha": "210bf5ca7d83fb7532e21c0a984d54dd12b331da"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_frame_budget_harness/smoke.gd",
+      "oracles": [],
+      "tools": [
+        "tools/feedback_qa/v2_frame_budget_harness/run.gd"
+      ],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    },
+    {
+      "id": "112D",
+      "pr": 352,
+      "head": "ccbad3f18e2d29c8db88b45d91d32c8d8ec452a2",
+      "base": "0a2e3197ecc59d2ca19504c907382205eab7c6f9",
+      "tree": "f77443f3f30046556148632879e591ec8cf4686e",
+      "priority": "P0",
+      "dependencies": [
+        "111D",
+        "097D",
+        "105D",
+        "109D"
+      ],
+      "files": [
+        {
+          "path": "assets/edran_v2_accessibility_sweep/checklist.json",
+          "sha": "dec6530acad667303b6a1a395fb3edad1ba6f3f7",
+          "size": 865
+        },
+        {
+          "path": "contracts/GODOT-112D.md",
+          "sha": "b199e92f50efc50670ff983a7368932aeca817d3",
+          "size": 186
+        },
+        {
+          "path": "docs/GODOT-112D.md",
+          "sha": "897c2779a797917c0f8fb54b839c0012184aebb2",
+          "size": 879
+        },
+        {
+          "path": "scripts/presentation_v2/v2_accessibility_sweep/sweep.gd",
+          "sha": "f0bd4029b53e1bdf1387423af6f56cfd6035369c",
+          "size": 2025
+        },
+        {
+          "path": "tests/presentation_v2/v2_accessibility_sweep/smoke.gd",
+          "sha": "2056d0f63611cd9e38bff5940d14859d7bc84b30",
+          "size": 720
+        }
+      ],
+      "references": [
+        {
+          "path": "scripts/presentation_v2/v2_inventory_quality_review/review.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "30541c37d65f5a6dedb15e329aeced18634dd31c",
+          "releaseSha": null
+        },
+        {
+          "path": "scripts/presentation_v2/v2_accessibility_sweep/sweep.gd",
+          "inCandidate": true,
+          "inRelease": false,
+          "candidateSha": "f0bd4029b53e1bdf1387423af6f56cfd6035369c",
+          "releaseSha": null
+        }
+      ],
+      "missingInCandidate": [],
+      "smoke": "tests/presentation_v2/v2_accessibility_sweep/smoke.gd",
+      "oracles": [],
+      "tools": [],
+      "engineTest": "written_not_run",
+      "activation": "none"
+    }
+  ],
+  "verifiedFiles": 128,
+  "verifiedBytes": 177933,
+  "checks": 478,
+  "scope": "Git compare + tree blob metadata + exact PR ancestry; literal res:// references only, not parser/import; D tests not executed with engine",
+  "activation": "none",
+  "importOrder": [
+    "090D",
+    "091D",
+    "092D",
+    "093D",
+    "094D",
+    "095D",
+    "096D",
+    "097D",
+    "098D",
+    "099D",
+    "100D",
+    "101D",
+    "102D",
+    "103D",
+    "104D",
+    "105D",
+    "106D",
+    "107D",
+    "108D",
+    "109D",
+    "110D",
+    "111D",
+    "112D"
+  ],
+  "priorityReview": [
+    "090D",
+    "092D",
+    "093D",
+    "096D",
+    "097D",
+    "105D",
+    "109D",
+    "111D",
+    "112D"
+  ],
+  "limitations": [
+    "Explicit external A/B dependencies must be present in integration checkout.",
+    "Literal res:// scan is not transitive or complete for dynamic resources.",
+    "Source reference checks and fixture calculations are not engine tests.",
+    "The original artwork candidates are procedural; render quality and accessibility remain unverified.",
+    "No merge, activation, player save, workflow or distribution changes."
+  ]
+}
