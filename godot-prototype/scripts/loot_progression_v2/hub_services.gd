@@ -12,6 +12,8 @@ const Advanced = preload("res://scripts/workshop/workshop_panel.gd")
 const Cube = preload("res://scripts/workshop/cube_panel.gd")
 
 const ParagonPanel = preload("res://scripts/loot_progression_v2/paragon_panel.gd")
+const Inspector = preload("res://scripts/loot_progression_v2/inspector.gd")
+var _inspector: Inspector
 var _paragon_button: Button
 var _shortcuts := {}
 var backpack: InventoryPanel
@@ -69,6 +71,25 @@ func _ready() -> void:
 	rewards.paragon.changed.connect(_point_count)
 	allocation.progression.changed.connect(func(_result): _point_count())
 	_point_count()
+	_inspector = Inspector.new()
+	_inspector.rewards = rewards
+	_register(_inspector)
+	_action("Comparar", _inspector)
+
+func inspect_piece(id: String) -> void:
+	if opened() or not backpack.panel.visible:
+		return
+	if not at_hub.call():
+		backpack.message.text = "El detalle de fuentes y conjuntos está disponible en el refugio."
+		return
+	for item in rewards.inventory.bag():
+		if item.id == id:
+			_inspector.preferred = id
+			backpack.panel.hide()
+			_show(_inspector)
+			return
+	backpack.refresh()
+	backpack.message.text = "La pieza ya no está en la mochila."
 
 func _point_count() -> void:
 	var available := rewards.paragon.available()
@@ -186,6 +207,7 @@ func detach() -> void:
 	_active = null
 	buttons.get_parent().show()
 	backpack.open_gem = Callable()
+	backpack.inspect_selected = Callable()
 	for button in buttons.get_children():
 		buttons.remove_child(button)
 		button.queue_free()

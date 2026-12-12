@@ -41,7 +41,7 @@ var _journal_notice:Label
 var _skill_mode:CheckButton
 var _skill_panel:SkillPanel
 var _skill_bar:SkillBar
-const InventoryPanel=preload("res://scripts/items/inventory_panel.gd")
+const InventoryPanel=preload("res://scripts/loot_progression_v2/backpack.gd")
 const HubServices=preload("res://scripts/loot_progression_v2/hub_services.gd")
 var _services:HubServices
 var _service_buttons:GridContainer
@@ -632,6 +632,7 @@ func _bind_reward_mode(p:Player)->void:
 		_services.backpack=_inventory_panel
 		_services.at_hub=_hub_contracts_available
 		_inventory_panel.open_gem=_services.open_loose_gem
+		_inventory_panel.inspect_selected=_services.inspect_piece
 	add_child(_inventory_panel)
 	if is_instance_valid(_services):add_child(_services)
 	_rewards.workshop.changed.connect(_refresh_reward_stats)
