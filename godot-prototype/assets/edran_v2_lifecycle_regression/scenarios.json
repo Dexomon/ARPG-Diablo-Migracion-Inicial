@@ -1,0 +1,18 @@
+{
+  "cycles": 5,
+  "transitions": 10,
+  "scope": "disposable A pilot + D view candidates",
+  "modes": [
+    "dungeon",
+    "rift"
+  ],
+  "checks": [
+    "old view/population weakref",
+    "old nested/map weakref",
+    "signal count",
+    "map/progress visibility",
+    "candidate clear",
+    "actual nodes/resources"
+  ],
+  "executed": false
+}

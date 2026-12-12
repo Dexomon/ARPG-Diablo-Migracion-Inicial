@@ -1,0 +1,1 @@
+Opt-in disposable regression after deferred cleanup. Five enter/return cycles, ten transitions, ownership and signal cardinality, candidate view clear, node/resource counts only on run. No reward/save/runtime action from candidates. No global leak certification.
