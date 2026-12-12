@@ -1,0 +1,2 @@
+# GODOT-115D
+Actual 100A event DTO; only clear family is active. HUD shows canonical progress, remaining time, confirmed site and final receipt reason. TargetIds intersect caller-confirmed visible actors only, never position or hidden IDs. Reject stale visit; terminal states remove marks even if provider retains targets until leave(). Reuse 114D shape gate; no duplicate authority. 96 executed JS privacy checks; GDScript smoke authored not run. No live mount.
