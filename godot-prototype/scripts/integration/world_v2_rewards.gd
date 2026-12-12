@@ -11,6 +11,8 @@ const Paragon=preload("res://scripts/progression/paragon_allocation.gd")
 const Profile=preload("res://scripts/character/character_profile.gd")
 const Rules=preload("res://scripts/activities/activity_rules.gd")
 const DungeonBridge=preload("res://scripts/integration/dungeon_scene_bridge.gd")
+const RiftRun=preload("res://scripts/activities/rift_run.gd")
+const ActivityCatalog=preload("res://scripts/activities/activity_catalog.gd")
 const MAX_EVENTS:=4096
 const MAX_PENDING:=128
 const RETRY_BATCH:=8
@@ -74,13 +76,42 @@ func record(event:Dictionary,profile:Dictionary,difficulty:int)->bool:
 	if source.is_empty() or _battle.encounter(int(event.level),difficulty,event.archetype)!=profile:return false
 	if not _receipts.has(id):
 		if _receipts.size()>=MAX_EVENTS:return false
-		_receipts[id]={"event":event.duplicate(true),"profile":profile.duplicate(true),"difficulty":difficulty,"source":source,"level":0,"xp":0.0,"income":false,"loot":false,"progress":false}
+		_receipts[id]={"kind":"enemy","event":event.duplicate(true),"profile":profile.duplicate(true),"encounterLevel":int(event.level),"difficulty":difficulty,"source":source,"level":0,"xp":0.0,"income":false,"loot":false,"progress":false}
 		_queue.append(id)
 	var row:Dictionary=_receipts[id]
-	if row.event!=event or row.profile!=profile or row.difficulty!=difficulty:return false
+	if row.kind!="enemy" or row.event!=event or row.profile!=profile or row.difficulty!=difficulty:return false
 	if _completed(row):return true
 	retry_pending()
 	return _completed(_receipts[id])
+
+func record_rift(run:RiftRun)->bool:
+	# The actual terminal run is supplied by the scene, never by a panel.
+	if _busy or not workshop.ready() or not is_instance_valid(run):return false
+	var state:=run.snapshot()
+	var result:=run.result()
+	if state.get("state")!="won" or result.is_empty() or state.get("result")!=result or result.get("won")!=true or result.get("reason")!="guardian":return false
+	var c:Dictionary=result.get("context",{})
+	var quote:=ActivityCatalog.entry_quote(c)
+	if quote.is_empty() or c.activityType not in ["rift","extreme_rift"] or c.cls!=inventory.character_class or c.difficultyIndex not in range(4) or c.level>inventory.level:return false
+	if result.get("activityType")!=c.activityType or result.get("runId")!=c.runId or result.get("receiptId")!="activity-result/"+c.runId or result.get("tier")!=c.tier:return false
+	if c.activityType=="extreme_rift" and not result.get("inTime",false):return false
+	var source:String=ActivityCatalog.get_type(c.activityType).source
+	if result.get("source")!=source:return false
+	var id:String=result.receiptId
+	if not _receipts.has(id):
+		if _receipts.size()>=MAX_EVENTS:return false
+		_receipts[id]={"kind":"rift","event":result.duplicate(true),"profile":{},"encounterLevel":int(c.level),"difficulty":int(c.difficultyIndex),"source":source,"level":0,"xp":0.0,"income":false,"loot":false,"progress":false}
+		_queue.append(id)
+	var row:Dictionary=_receipts[id]
+	if row.kind!="rift" or row.event!=result:return false
+	if _completed(row):return true
+	retry_pending()
+	return _completed(_receipts[id])
+
+func activity_receipt(id:String)->Dictionary:
+	var row:Dictionary=_receipts.get(id,{})
+	if row.get("kind")!="rift":return {}
+	return {"id":id,"source":row.source,"income":row.income,"loot":row.loot,"complete":_completed(row),"pendingItem":_pending.has(id)}
 
 func _settle(id:String)->bool:
 	var row:Dictionary=_receipts[id]
@@ -90,7 +121,7 @@ func _settle(id:String)->bool:
 	_busy=true
 	if row.level==0:
 		var level:int=_progress.snapshot().level
-		var xp:float=_battle.xp(row.profile,level)
+		var xp:float=_battle.xp(row.profile,level) if row.kind=="enemy" else 0.0
 		if not is_finite(xp) or xp<0:
 			_busy=false
 			return false
@@ -101,10 +132,10 @@ func _settle(id:String)->bool:
 		if inventory.level!=row.level:
 			_busy=false
 			return false
-		var gain:=workshop.credit_encounter(_context(id,row.source,int(row.event.level),row.difficulty,row.level),claim)
+		var gain:=workshop.credit_encounter(_context(id,row.source,row.encounterLevel,row.difficulty,row.level),claim)
 		row.income=not gain.is_empty()
 	if row.income and not row.loot:
-		var item:=_issuer.issue_enemy(id,row.source,int(row.event.level),inventory.character_class,row.level,row.difficulty)
+		var item:=_issuer.issue_enemy(id,row.source,row.encounterLevel,inventory.character_class,row.level,row.difficulty) if row.kind=="enemy" else _issuer.issue(id,row.source,row.encounterLevel,inventory.character_class,row.level,row.difficulty)
 		row.loot=_issuer.has_receipt(id)
 		if not item.is_empty():_pending[id]=item
 	if row.income and row.loot and not row.progress:

@@ -1,7 +1,7 @@
 extends RefCounted
 
 const Bridge = preload("res://scripts/integration/loot_bridge.gd")
-const SOURCES := ["normal", "élite", "jefe", "minijefe", "alijo"]
+const SOURCES := ["normal", "élite", "jefe", "minijefe", "alijo", "contrato", "fisura", "fisura-extrema"]
 var _bridge
 var _encounter_id: String
 var _seed: int

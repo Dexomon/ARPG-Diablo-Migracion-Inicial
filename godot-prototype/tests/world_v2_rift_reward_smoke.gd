@@ -1,0 +1,53 @@
+extends SceneTree
+const Scene=preload("res://tools/world_v2/combat_preview.tscn")
+var checks:=0
+var failures:=0
+func check(ok:bool,msg:String)->void:
+	checks+=1
+	if not ok:failures+=1;push_error(msg)
+func _initialize()->void:call_deferred("_run")
+func _select(scene,id:String)->void:
+	for i in range(scene._regions.size()):
+		if scene._regions[i].id==id:
+			scene._choice.select(i)
+			scene._load_region()
+			return
+func _run()->void:
+	var scene:=Scene.instantiate()
+	root.add_child(scene)
+	await process_frame
+	scene._reward_mode.button_pressed=true
+	_select(scene,"hub/act-0")
+	var p=scene._actor
+	var rewards=scene._rewards
+	check(is_instance_valid(rewards) and scene._start_rift(false),"actual normal rift with economy")
+	if rewards==null or not is_instance_valid(scene._dungeon):scene.free();quit(1);return
+	var r=scene._dungeon
+	check(not rewards.record_rift(r._run),"active run rejected")
+	var waves:=0
+	while r.snapshot().state=="active" and waves<50:
+		for id in r._actors.keys():
+			var actor=r._actors[id]
+			actor.receive_hit(actor.health.maximum+actor.shield_remaining+1)
+		r.advance(.1)
+		waves+=1
+	check(r.snapshot().state=="won","actual guardian defeat")
+	var before:Dictionary=rewards.inspection()
+	var xp:Dictionary=p.progression.export_state()
+	var run=r._run
+	p.global_position=r.exit_position()
+	check(scene._return_dungeon(),"return to hub")
+	var after:Dictionary=rewards.inspection()
+	var receipt:Dictionary=rewards.activity_receipt(run.result().receiptId)
+	check(receipt.complete and receipt.source=="fisura","confirmed canonical result receipt")
+	check(after.gold>before.gold and after.pieces==before.pieces+1 and after.completed==before.completed+1,"canonical activity income and piece")
+	check(p.progression.export_state()==xp,"no invented extra XP")
+	check(rewards.record_rift(run) and rewards.inspection()==after,"terminal replay inert")
+	check(scene._start_rift(false),"second run")
+	r=scene._dungeon
+	r._run.abandon(0,"abandon")
+	check(not rewards.record_rift(r._run) and rewards.inspection()==after,"failed run rejected")
+	scene.free()
+	await process_frame
+	print("WORLD_V2_RIFT_REWARD: ",checks-failures,"/",checks)
+	quit(1 if failures else 0)
