@@ -1,0 +1,37 @@
+[
+  {
+    "biome": "forest",
+    "room": "root columns",
+    "corridor": "roots",
+    "chamber": "moss altar",
+    "accent": "#a2b87d"
+  },
+  {
+    "biome": "ash",
+    "room": "cinder pillars",
+    "corridor": "ash stone",
+    "chamber": "ember altar",
+    "accent": "#d3a067"
+  },
+  {
+    "biome": "frost",
+    "room": "frost ribs",
+    "corridor": "ice stone",
+    "chamber": "frozen altar",
+    "accent": "#c2e6eb"
+  },
+  {
+    "biome": "citadel",
+    "room": "stone piers",
+    "corridor": "masonry",
+    "chamber": "memorial",
+    "accent": "#c6bdb6"
+  },
+  {
+    "biome": "abyss",
+    "room": "obsidian fins",
+    "corridor": "black crystal",
+    "chamber": "void altar",
+    "accent": "#aa8dcd"
+  }
+]
