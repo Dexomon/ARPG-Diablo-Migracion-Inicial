@@ -1,0 +1,2 @@
+# GODOT-120D
+Contextual ES control guide for title, region, hub, contracts, dungeon and rift. Intersect actual available actions with screen allowlist; keyboard/mouse/controller labels from InputMap, no invented six slots or nested map toggle. E label only if supplied by authority; buttons only when explicitly confirmed. Passive, scaled text, never steals focus. 54 JS allowlist checks executed; smoke authored not run. Keyboard traversal not verified.
