@@ -44,7 +44,7 @@ var _skill_bar:SkillBar
 const InventoryPanel=preload("res://scripts/items/inventory_panel.gd")
 const HubServices=preload("res://scripts/loot_progression_v2/hub_services.gd")
 var _services:HubServices
-var _service_buttons:HBoxContainer
+var _service_buttons:GridContainer
 var _reward_mode:CheckButton
 var _rewards:PilotRewards
 var _inventory_panel:InventoryPanel
@@ -128,7 +128,8 @@ func _ready()->void:
 	_contract_button.text="Tablero de contratos"
 	_contract_button.pressed.connect(_toggle_contracts)
 	stack.add_child(_contract_button)
-	_service_buttons=HBoxContainer.new()
+	_service_buttons=GridContainer.new()
+	_service_buttons.columns=3
 	stack.add_child(_service_buttons)
 	_journal_button=Button.new()
 	_journal_button.text="Logros y temporada (temporal)"
@@ -929,6 +930,7 @@ func _tick_dungeon(delta:float)->void:
 	_update_camera()
 
 func _physics_process(delta:float)->void:
+	if is_instance_valid(_services) and _services.shortcut():return
 	if _service_open():
 		if Input.is_action_just_pressed("close_menu"):_services.close()
 		return
