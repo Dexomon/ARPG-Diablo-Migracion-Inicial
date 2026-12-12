@@ -291,3 +291,11 @@ Próximo 092D desde #331. Sin merge/play/main/workflows/saves/autoridad ajena/C.
 - #334 094D HEAD 66c7d9a6a9c25f0b793fb6e1e174da5bc3498843 árbol 0dd8dc88a2d18f8b296fad546bcb6e503a6bd88a base #333: atlas esquemático 35 regiones/5 hubs y 50 aristas internas catálogo; sólo conexiones/ruta confirmadas; 276 checks V8 de datos reales.
 - #335 095D HEAD 82b2838b34a18584803cd93a9577e7a14e63a4e2 árbol d81dbc54f44e051ca0d67085ac0c34919b3b2ff5 base #334: cinco kits de exploración, reutilización 086D, MultiMesh, superficies decorativas en celdas confirmadas y libres, no colliders, 45 checks V8.
 Smokes escritos, no ejecutados; sin visual/FPS. 26 archivos nuevos en este tramo, 870 checks V8. A 095A fuente read-only; no integrar ni activar, no merge/play/main/workflow/saves/autoridad ajena/C. Próximo 096D desde #335.
+
+### D-20261211-020 — 096D–100D publicados (candidatos; sin merge)
+- 096D #336 HEAD 51ed979f70a7819e8edd0a40caac147bcae6a0a1 tree ed67794c262c466ad77e1acf180f6bf8d568a106: auditoría de packs/LOD, 79 entradas del registry, 163 verificaciones JS V8.
+- 097D #337 HEAD bd126ce7b0c6fd904c5cc99150de9ba9101c70ec tree 1b1836897311ca032fdb7a4291d5557e2cf84d29: HUD pasivo piloto, 14 habilidades provisionales de siete clases, 36 checks V8.
+- 098D #338 HEAD 200f6dec090a32d1b46d61c8b20ea1e35e4bc720 tree accae3be864f25619df547322fd8cc99bc430bbc: telegraph de contraste, 30 checks matemáticos V8.
+- 099D #339 HEAD 5184ed8afe8e1cb71b0deae88f0803017b0aba98 tree 535b750c063e8780dfabba2e60a860de286c5f15: marcadores de eventos confirmados, 400 checks V8; no crea estado, temporizador ni recompensa.
+- 100D #340 HEAD dc9f75c486b8d19b2160842782e0283bc64086d1 tree 9ff3625632156348db422d613b25db97a77cde43: 15 variantes de monumentos decorativos de entradas según B 089B #306, 180 checks V8. No portal funcional.
+27 archivos, 809 comprobaciones JS de referencia realmente ejecutadas; smokes GDScript escritos, no ejecutados (sin binario Godot/checkout local). No se certifica render, FPS, audio ni integración. Cadena desde #335; cada PR borrador separado. Próximo 101D desde #340. Sin merge, cambios a play/godot/main/workflows/saves ni autoridad ajena; C reservado.
