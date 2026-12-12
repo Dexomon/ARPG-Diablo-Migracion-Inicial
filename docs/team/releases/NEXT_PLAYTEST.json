@@ -1,9 +1,9 @@
 {
-  "release": "GODOT-103A",
+  "release": "GODOT-104A",
   "distributionBase": "5f065ca8919065a3cd98cb27b839cfca0ac0fac5",
   "sourceBase": "e39a59712e7d0f5c31d15922ffd36786f8a33da0",
-  "sourceCommit": "b600f269116bffb7c90349da181b7a4d25a1636b",
-  "promote": false,
+  "sourceCommit": "522af26d0a616e566a53bcceedb6ff15dee3a076",
+  "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
     "tests/region_gameplay_smoke.gd",
@@ -53,6 +53,7 @@
     "tests/world_v2_rifts_smoke.gd",
     "tests/world_v2_rewards_smoke.gd",
     "tests/world_v2_skills_smoke.gd",
-    "tests/world_v2_act_progress_smoke.gd"
+    "tests/world_v2_act_progress_smoke.gd",
+    "tests/world_v2_torment_smoke.gd"
   ]
 }
