@@ -1,0 +1,1 @@
+Build decorative monument from confirmed B entrance reference, visibility, available status and approved footprint/quarterTurn. Never activates a portal, secret or return. Null fallback preserves existing marker.
