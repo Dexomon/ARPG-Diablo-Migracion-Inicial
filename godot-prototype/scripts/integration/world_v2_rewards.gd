@@ -13,6 +13,9 @@ const Rules=preload("res://scripts/activities/activity_rules.gd")
 const DungeonBridge=preload("res://scripts/integration/dungeon_scene_bridge.gd")
 const RiftRun=preload("res://scripts/activities/rift_run.gd")
 const ActivityCatalog=preload("res://scripts/activities/activity_catalog.gd")
+const ContractBoard=preload("res://scripts/activities/contract_board.gd")
+var _contract_boards:Dictionary={}
+const CONTRACT_XP_FRACTION:=.6
 const MAX_EVENTS:=4096
 const MAX_PENDING:=128
 const RETRY_BATCH:=8
@@ -65,7 +68,7 @@ func _claim_key(id:String)->String:
 	return "v2/"+(_id+"/"+id).sha256_text()
 
 func _completed(row:Dictionary)->bool:
-	return row.income and row.loot and row.progress
+	return row.income and row.loot and row.progress and (row.kind!="contract" or row.claimed)
 
 func record(event:Dictionary,profile:Dictionary,difficulty:int)->bool:
 	if _busy or not workshop.ready() or difficulty not in range(4) or not Rules.shape(event,["id","archetype","activityId","level","elite"]):return false
@@ -108,20 +111,44 @@ func record_rift(run:RiftRun)->bool:
 	retry_pending()
 	return _completed(_receipts[id])
 
+func record_contract(board:ContractBoard,contract_id:String,difficulty:int)->bool:
+	if _busy or not workshop.ready() or not is_instance_valid(board) or difficulty not in range(4):return false
+	var id:="contract-result/"+contract_id
+	var quote:=board.quote_claim(contract_id)
+	if quote.is_empty():
+		return _contract_boards.get(id)==board and _receipts.has(id) and _completed(_receipts[id]) and contract_id in board.snapshot().get("claimed",[])
+	if quote.receiptId!=id or quote.source!="contrato" or quote.rewardKind not in ["gold","materials","item","xp"] or quote.level>inventory.level:return false
+	if not _receipts.has(id):
+		if _receipts.size()>=MAX_EVENTS:return false
+		# Gold and materials use the same existing canonical income package.
+		# Item-only claims use Loot2, XP-only claims use the legacy 60% rule
+		# applied to the current canonical progression threshold.
+		_receipts[id]={"kind":"contract","event":quote.duplicate(true),"profile":{},"encounterLevel":int(quote.level),"difficulty":difficulty,"source":"contrato","level":0,"xp":0.0,"income":quote.rewardKind not in ["gold","materials"],"loot":quote.rewardKind!="item","progress":quote.rewardKind!="xp","claimed":false}
+		_contract_boards[id]=board
+		_queue.append(id)
+	var row:Dictionary=_receipts[id]
+	if row.kind!="contract" or row.event!=quote or row.difficulty!=difficulty or _contract_boards.get(id)!=board:return false
+	if _completed(row):return true
+	retry_pending()
+	return _completed(_receipts[id])
+
 func activity_receipt(id:String)->Dictionary:
 	var row:Dictionary=_receipts.get(id,{})
-	if row.get("kind")!="rift":return {}
-	return {"id":id,"source":row.source,"income":row.income,"loot":row.loot,"complete":_completed(row),"pendingItem":_pending.has(id)}
+	if row.get("kind") not in ["rift","contract"]:return {}
+	return {"id":id,"kind":row.kind,"source":row.source,"rewardKind":row.event.get("rewardKind","bundle"),"income":row.income,"loot":row.loot,"complete":_completed(row),"pendingItem":_pending.has(id)}
 
 func _settle(id:String)->bool:
 	var row:Dictionary=_receipts[id]
 	# FIFO: a blocked item cannot make a later receipt advance the level
 	# before the earlier income/loot/XP legs have been settled.
 	if not row.loot and _pending.size()>=_pending_limit:return false
+	if row.kind=="contract":
+		var board:ContractBoard=_contract_boards.get(id)
+		if not is_instance_valid(board) or board.quote_claim(row.event.contractId)!=row.event:return false
 	_busy=true
 	if row.level==0:
 		var level:int=_progress.snapshot().level
-		var xp:float=_battle.xp(row.profile,level) if row.kind=="enemy" else 0.0
+		var xp:float=_battle.xp(row.profile,level) if row.kind=="enemy" else (float(_progress.snapshot().required)*CONTRACT_XP_FRACTION if row.kind=="contract" and row.event.rewardKind=="xp" else 0.0)
 		if not is_finite(xp) or xp<0:
 			_busy=false
 			return false
@@ -141,6 +168,8 @@ func _settle(id:String)->bool:
 	if row.income and row.loot and not row.progress:
 		row.progress=row.xp==0.0 or not _progress.grant(claim,row.xp).is_empty()
 		inventory.level=_progress.snapshot().level
+	if row.kind=="contract" and row.income and row.loot and row.progress and not row.claimed:
+		row.claimed=_contract_boards[id].mark_claimed(row.event.contractId,id)
 	_receipts[id]=row
 	_busy=false
 	return _completed(row)
@@ -183,7 +212,7 @@ func capture_verified()->Dictionary:
 	# In-memory checkpoint only. Do not export with unresolved drops/receipts.
 	if _busy or not _pending.is_empty():return {}
 	for row in _receipts.values():
-		if not (row.income and row.loot and row.progress):return {}
+		if not _completed(row):return {}
 	var state:=Profile.capture(_progress,inventory,workshop,_difficulty,paragon,null,skills)
 	if state.is_empty():return {}
 	var restored:=Profile.reconstruct(state,loot,stats,_id+"/verify",inventory.character_class)
@@ -193,5 +222,5 @@ func capture_verified()->Dictionary:
 func inspection()->Dictionary:
 	var completed:=0
 	for row in _receipts.values():
-		if row.income and row.loot and row.progress:completed+=1
+		if _completed(row):completed+=1
 	return {"events":_receipts.size(),"completed":completed,"pending":_pending.size(),"queued":_queue.size(),"pendingLimit":_pending_limit,"queueLimit":MAX_EVENTS,"pieces":_issuer.piece_count() if _issuer!=null else 0,"gold":workshop.wallet_gold(),"bag":inventory.bag_count(),"level":inventory.level}
