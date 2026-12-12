@@ -1,9 +1,9 @@
 {
-  "release": "GODOT-102A",
-  "distributionBase": "029eff249c3d2c998e22472227022689b99361cb",
-  "sourceBase": "37d482d0c7af32b38999b4bd3fbac79f9cb73b21",
-  "sourceCommit": "e39a59712e7d0f5c31d15922ffd36786f8a33da0",
-  "promote": true,
+  "release": "GODOT-103A",
+  "distributionBase": "5f065ca8919065a3cd98cb27b839cfca0ac0fac5",
+  "sourceBase": "e39a59712e7d0f5c31d15922ffd36786f8a33da0",
+  "sourceCommit": "b600f269116bffb7c90349da181b7a4d25a1636b",
+  "promote": false,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
     "tests/region_gameplay_smoke.gd",
@@ -52,6 +52,7 @@
     "tests/presentation_v2/v2_rift_progress_view/smoke.gd",
     "tests/world_v2_rifts_smoke.gd",
     "tests/world_v2_rewards_smoke.gd",
-    "tests/world_v2_skills_smoke.gd"
+    "tests/world_v2_skills_smoke.gd",
+    "tests/world_v2_act_progress_smoke.gd"
   ]
 }
