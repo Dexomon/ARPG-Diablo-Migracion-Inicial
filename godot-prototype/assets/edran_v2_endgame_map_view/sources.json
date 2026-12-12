@@ -1,0 +1,35 @@
+{
+  "expeditions": "d22209dcb80a2b3424356e1f6ff9231099ccfa6f",
+  "mutators": "9ecfa19f366bd2cab2b1e99e2b435b0083d3fb04",
+  "plans": [
+    "expedition-v2/cenizas/contract",
+    "expedition-v2/cenizas/rift",
+    "expedition-v2/cenizas/extreme_rift",
+    "expedition-v2/escarcha/contract",
+    "expedition-v2/escarcha/rift",
+    "expedition-v2/escarcha/extreme_rift",
+    "expedition-v2/ciudadela/contract",
+    "expedition-v2/ciudadela/rift",
+    "expedition-v2/ciudadela/extreme_rift",
+    "expedition-v2/abismo/contract",
+    "expedition-v2/abismo/rift",
+    "expedition-v2/abismo/extreme_rift"
+  ],
+  "mutatorIds": [
+    "mutator-v2/contract/single-survey",
+    "mutator-v2/contract/route-record",
+    "mutator-v2/contract/double-survey",
+    "mutator-v2/contract/return-report",
+    "mutator-v2/contract/complete-return",
+    "mutator-v2/rift/route-record",
+    "mutator-v2/rift/single-survey",
+    "mutator-v2/rift/guardian-observed",
+    "mutator-v2/rift/double-survey",
+    "mutator-v2/rift/complete-return",
+    "mutator-v2/extreme_rift/time-14",
+    "mutator-v2/extreme_rift/guardian-observed",
+    "mutator-v2/extreme_rift/time-13",
+    "mutator-v2/extreme_rift/route-record",
+    "mutator-v2/extreme_rift/time-12"
+  ]
+}
