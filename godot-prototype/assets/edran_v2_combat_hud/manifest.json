@@ -1,0 +1,57 @@
+{
+  "source": "53bbedd157aa315a26cd852eb058f67e5aa67293",
+  "reference": "24396014a8aea0ecc51e8ed81e579e1255e5e1c2",
+  "classes": [
+    {
+      "id": "guerrero",
+      "skills": [
+        "warrior_cleave",
+        "warrior_guard"
+      ]
+    },
+    {
+      "id": "cazador",
+      "skills": [
+        "hunter_shot",
+        "hunter_volley"
+      ]
+    },
+    {
+      "id": "arcanista",
+      "skills": [
+        "arcane_burst",
+        "arcane_lance"
+      ]
+    },
+    {
+      "id": "paladín",
+      "skills": [
+        "paladin_guard",
+        "paladin_radiance"
+      ]
+    },
+    {
+      "id": "asesino",
+      "skills": [
+        "assassin_cut",
+        "assassin_whirl"
+      ]
+    },
+    {
+      "id": "nigromante",
+      "skills": [
+        "necro_pulse",
+        "necro_bolt"
+      ]
+    },
+    {
+      "id": "monje",
+      "skills": [
+        "monk_strike",
+        "monk_focus"
+      ]
+    }
+  ],
+  "activeSlots": 2,
+  "scope": "pilot only"
+}
