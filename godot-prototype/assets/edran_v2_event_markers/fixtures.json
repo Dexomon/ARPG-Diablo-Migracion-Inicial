@@ -1,0 +1,127 @@
+[
+  {
+    "eventId": "event/forest/defend",
+    "family": "defend",
+    "fixture": true
+  },
+  {
+    "eventId": "event/forest/clear",
+    "family": "clear",
+    "fixture": true
+  },
+  {
+    "eventId": "event/forest/rescue",
+    "family": "rescue",
+    "fixture": true
+  },
+  {
+    "eventId": "event/forest/relic",
+    "family": "relic",
+    "fixture": true
+  },
+  {
+    "eventId": "event/forest/roaming",
+    "family": "roaming",
+    "fixture": true
+  },
+  {
+    "eventId": "event/ash/defend",
+    "family": "defend",
+    "fixture": true
+  },
+  {
+    "eventId": "event/ash/clear",
+    "family": "clear",
+    "fixture": true
+  },
+  {
+    "eventId": "event/ash/rescue",
+    "family": "rescue",
+    "fixture": true
+  },
+  {
+    "eventId": "event/ash/relic",
+    "family": "relic",
+    "fixture": true
+  },
+  {
+    "eventId": "event/ash/roaming",
+    "family": "roaming",
+    "fixture": true
+  },
+  {
+    "eventId": "event/frost/defend",
+    "family": "defend",
+    "fixture": true
+  },
+  {
+    "eventId": "event/frost/clear",
+    "family": "clear",
+    "fixture": true
+  },
+  {
+    "eventId": "event/frost/rescue",
+    "family": "rescue",
+    "fixture": true
+  },
+  {
+    "eventId": "event/frost/relic",
+    "family": "relic",
+    "fixture": true
+  },
+  {
+    "eventId": "event/frost/roaming",
+    "family": "roaming",
+    "fixture": true
+  },
+  {
+    "eventId": "event/citadel/defend",
+    "family": "defend",
+    "fixture": true
+  },
+  {
+    "eventId": "event/citadel/clear",
+    "family": "clear",
+    "fixture": true
+  },
+  {
+    "eventId": "event/citadel/rescue",
+    "family": "rescue",
+    "fixture": true
+  },
+  {
+    "eventId": "event/citadel/relic",
+    "family": "relic",
+    "fixture": true
+  },
+  {
+    "eventId": "event/citadel/roaming",
+    "family": "roaming",
+    "fixture": true
+  },
+  {
+    "eventId": "event/abyss/defend",
+    "family": "defend",
+    "fixture": true
+  },
+  {
+    "eventId": "event/abyss/clear",
+    "family": "clear",
+    "fixture": true
+  },
+  {
+    "eventId": "event/abyss/rescue",
+    "family": "rescue",
+    "fixture": true
+  },
+  {
+    "eventId": "event/abyss/relic",
+    "family": "relic",
+    "fixture": true
+  },
+  {
+    "eventId": "event/abyss/roaming",
+    "family": "roaming",
+    "fixture": true
+  }
+]
