@@ -1,0 +1,1 @@
+Plan only over actual A physical projection and caller-approved cells with B canonical reservation query bound to includesMembers=true; visible sites only, no runtime placement. Fixture runner is explicitly opted in and requires A/B sources, no live map mutation.
