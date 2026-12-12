@@ -140,7 +140,7 @@ func _travel_gate()->bool:
 		return false
 	add_child(next)
 	var pop:=Population.new()
-	if not pop.configure(next,p,_battle,_journey.defeated_for(q.to)):
+	if not pop.configure(next,p,_battle,_journey.defeated_for(q.to),_journey.survivors_for(q.to)):
 		pop.free()
 		remove_child(next)
 		next.queue_free()
