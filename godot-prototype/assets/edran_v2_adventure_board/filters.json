@@ -1,0 +1,21 @@
+{
+  "types": [
+    "contract",
+    "rift",
+    "extreme_rift"
+  ],
+  "acts": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "states": {
+    "offered": "Ofrecida",
+    "active": "En curso",
+    "won": "Completada",
+    "failed": "Finalizada",
+    "claimed": "Reclamada"
+  }
+}
