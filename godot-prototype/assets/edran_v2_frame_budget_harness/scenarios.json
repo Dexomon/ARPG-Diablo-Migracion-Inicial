@@ -1,0 +1,17 @@
+{
+  "targets": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "fixture": {
+    "zone": "f0",
+    "seed": 42,
+    "level": 1,
+    "difficultyIndex": 0
+  },
+  "real": "actual provider counts",
+  "synthetic": "exact dummy mesh count",
+  "measured": false
+}
