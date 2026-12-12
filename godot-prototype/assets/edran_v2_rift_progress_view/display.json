@@ -1,0 +1,10 @@
+{
+  "progressMax": 1000,
+  "source": "RiftRun.snapshot",
+  "clock": "extreme_rift",
+  "states": [
+    "active",
+    "won",
+    "failed"
+  ]
+}
