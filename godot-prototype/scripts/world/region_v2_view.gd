@@ -4,6 +4,10 @@ const Adapter=preload("res://scripts/world_v2/runtime_adapter/runtime_adapter.gd
 const HubProjection=preload("res://scripts/integration/world_v2_hub_projection.gd")
 const Styles=preload("res://scripts/world_presentation_core/biome_style.gd")
 const World=preload("res://scripts/world_v2/world_catalog.gd")
+const Scenery=preload("res://scripts/integration/world_v2_scenery.gd")
+var _scenery_raw:Dictionary={}
+var _scenery_stats:Dictionary={"props":0,"surfaces":0,"batches":0}
+var scenery_enabled:=true
 var tile_size:=6.0
 var _origin:=Vector3.ZERO
 var _projection:Dictionary={}
@@ -23,6 +27,7 @@ func configure_v2(raw:Dictionary,from_zone:String="")->bool:
 	if Styles.get_style(p.layout.paletteId).is_empty():return false
 	_projection=p
 	_layout=p.layout
+	if scenery_enabled and not p.get("safeHub",false):_scenery_raw=raw.duplicate(true)
 	tile_size=float(p.tileSize)
 	_origin=Vector3(p.origin.x,p.origin.y,p.origin.z)
 	return true
@@ -105,7 +110,21 @@ func _ready()->void:
 		for sector in _projection.sectors:
 			_marker(sector,Color("#c9c4a1"),str(sector.name))
 	_build_pack_preview()
+	_build_scenery()
 	_built=true
+
+func _build_scenery()->void:
+	if _scenery_raw.is_empty():return
+	var plan:=Scenery.plan(_scenery_raw,_projection)
+	_scenery_raw.clear()
+	if plan.is_empty():return
+	var art:=Scenery.build(plan)
+	if art==null:return
+	art.name="WorldV2Scenery"
+	add_child(art)
+	_scenery_stats={"props":plan.props.size(),"surfaces":plan.surfaces.size(),"batches":art.get_child_count()}
+
+func scenery_inspection()->Dictionary:return _scenery_stats.duplicate(true)
 
 func _marker(point:Dictionary,color:Color,caption:String)->void:
 	var ring:=TorusMesh.new()
