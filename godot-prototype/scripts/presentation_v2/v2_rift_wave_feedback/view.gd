@@ -1,5 +1,6 @@
 extends VBoxContainer
 const Feedback=preload("res://scripts/presentation_v2/v2_rift_wave_feedback/feedback.gd")
+const QA=preload("res://scripts/presentation_v2/v2_live_rift_progress_qa/qa.gd")
 var _feedback:=Feedback.new()
 var _label:=Label.new()
 var _current_run:=""
@@ -10,7 +11,7 @@ func _ready()->void:
 	add_child(_label)
 	hide()
 func refresh(s:Dictionary,confirmed:bool,visible_ids:Array)->void:
-	if not confirmed or not s.get("context") is Dictionary:
+	if not confirmed or not s.get("context") is Dictionary or QA.inspect(s,true).is_empty():
 		clear()
 		return
 	var id:=str(s.context.get("runId",""))
