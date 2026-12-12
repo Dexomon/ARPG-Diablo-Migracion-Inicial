@@ -12,14 +12,17 @@ var _current:=""
 var _seed:=0
 var _level:=0
 var _difficulty:=0
+var _combat_difficulty:=0
 var _revision:=0
 var _contexts:Dictionary={}
 var _access:Array=[]
 var _defeated:Dictionary={}
 var _survivors:Dictionary={}
 
-func configure(start:String,seed:int,level:int,difficulty:int)->bool:
+func configure(start:String,seed:int,level:int,difficulty:int,combat_index:int=-1)->bool:
 	if not _current.is_empty() or seed<0 or seed>4294967295 or level<1 or level>70 or difficulty<0 or difficulty>3:return false
+	var combat:=difficulty if combat_index==-1 else combat_index
+	if combat<0 or combat>23 or (combat>3 and (level!=70 or difficulty!=3)):return false
 	var contexts:Dictionary={}
 	var access:Array=[]
 	for row in World.list_regions():
@@ -34,12 +37,38 @@ func configure(start:String,seed:int,level:int,difficulty:int)->bool:
 	_seed=seed
 	_level=level
 	_difficulty=difficulty
+	_combat_difficulty=combat
 	_contexts=contexts
 	_access=access
 	return true
 
+# Only actual bound player progression can expand access. Contexts already
+# assigned never change, so layout/defeat/fog IDs remain stable.
+func expand_access(actor:CharacterBody3D,population:Population,view:View)->bool:
+	if _current.is_empty() or not is_instance_valid(actor) or not actor.health.alive() or not is_instance_valid(population) or not population.belongs_to(view,actor) or not _matches(view,_current):return false
+	return _expand_level(int(actor.progression.snapshot().level))
+
+# While inside a nested expedition, the owner may defer expansion until
+# it returns and the normal view/population pair is again authoritative.
+func _expand_level(level:int)->bool:
+	if level<=_level or level>70:return false
+	for row in World.list_regions():
+		var meta:=Regions.get_region(row.id)
+		if meta.is_empty() or level<meta.minLevel or _contexts.has(row.id):continue
+		_contexts[row.id]={"level":mini(level,meta.maxLevel),"difficultyIndex":_difficulty}
+		_access.append(row.id)
+	for hub in World.list_hubs():
+		if _access.has(hub.entryZone) and not _access.has(hub.id):_access.append(hub.id)
+	_level=level
+	_revision+=1
+	return true
+
+func access_snapshot()->Dictionary:
+	return {"level":_level,"regions":_contexts.duplicate(true),"accessible":_access.duplicate(),"revision":_revision}
+
 func current()->String:return _current
 func difficulty()->int:return _difficulty
+func combat_difficulty()->int:return _combat_difficulty
 func revision()->int:return _revision
 func allows(id:String)->bool:return id in _access
 func defeated_for(id:String)->Array:return _defeated.get(id,[]).duplicate()

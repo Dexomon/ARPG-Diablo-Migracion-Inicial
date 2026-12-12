@@ -26,9 +26,9 @@ var _terminal_cleaned:=false
 func configure(context:Dictionary,player:CharacterBody3D,battle)->bool:
 	if is_inside_tree() or _view!=null or not is_instance_valid(player) or not player.health.alive() or not battle.ready():return false
 	var quote:=Catalog.entry_quote(context)
-	if quote.is_empty() or context.activityType not in ["rift","extreme_rift"] or context.difficultyIndex>3 or context.tier>1:return false
+	if quote.is_empty() or context.activityType not in ["rift","extreme_rift"] or context.difficultyIndex>23 or context.tier>1:return false
 	if context.level!=player.progression.snapshot().level or context.cls!=player.character_class:return false
-	var layout:=Generator.generate(DungeonPilot.activity_for_level(context.level),context.seed,context.level,context.difficultyIndex)
+	var layout:=Generator.generate(DungeonPilot.activity_for_level(context.level),context.seed,context.level,mini(3,int(context.difficultyIndex)))
 	if layout.is_empty():return false
 	var slots:Array[Dictionary]=[]
 	var boss_slot:Dictionary={}

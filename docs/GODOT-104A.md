@@ -1,0 +1,2 @@
+# GODOT-104A — Torment combat test
+Base #365 b600f269116bffb7c90349da181b7a4d25a1636b. Separate geometry 0–3 and combat 0–23, explicit level-70 Act V selector; existing Balance profiles for regional actors, nested dungeons and rifts. No actual campaign unlock or economy at Torment, no persisted entitlement, no automatic scaling of earlier regional levels, no tier scaling beyond existing extreme T1. Runtime test entitlement only for activity entry quote. Geometry remains Maestro for all Torments; survivor restore uses frozen combat index. Smoke written, engine pending.

@@ -24,6 +24,7 @@ var _timer:=0.0
 var _last_batch:=0
 var _peak:=0
 var _configured:=false
+var _combat_difficulty:=0
 
 static func pack_key(id:String,zone:String)->String:
 	if id=="guardian-v2/"+zone:return id
@@ -31,14 +32,16 @@ static func pack_key(id:String,zone:String)->String:
 	if parts.size()!=4 or parts[0]!="pack-v2" or parts[1]!=zone or not parts[2].is_valid_int() or not parts[3].is_valid_int():return ""
 	return "pack-v2/%s/%s"%[zone,parts[2]]
 
-func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[],initial_survivors:Dictionary={})->bool:
+func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[],initial_survivors:Dictionary={},combat_index:int=-1)->bool:
 	if _configured or is_inside_tree() or not is_instance_valid(view) or not view.is_node_ready() or not is_instance_valid(target) or not target.is_node_ready() or not battle.ready():return false
 	var p:=view.projection_snapshot()
 	if not p.get("ok",false) or p.get("populationProvider","")!="v2_exact_members":return false
+	var combat:int=int(p.layout.difficultyIndex) if combat_index==-1 else combat_index
+	if combat<0 or combat>23 or (combat>3 and target.progression.snapshot().level!=70):return false
 	var by_type:Dictionary={}
 	for key in p.requiredProfiles:
-		var profile:Dictionary=battle.encounter(p.layout.level,p.layout.difficultyIndex,key)
-		if profile.is_empty() or profile.get("level")!=p.layout.level or profile.get("archetype")!=key or float(profile.get("health",0))<1 or float(profile.get("damage",0))<1:return false
+		var profile:Dictionary=battle.encounter(p.layout.level,combat,key)
+		if profile.is_empty() or profile.get("level")!=p.layout.level or profile.get("difficultyIndex")!=combat or profile.get("archetype")!=key or float(profile.get("health",0))<1 or float(profile.get("damage",0))<1:return false
 		by_type[key]=profile
 	var groups:Dictionary={}
 	var indexed:Dictionary={}
@@ -88,6 +91,7 @@ func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[]
 	_pending=groups
 	_group_of=indexed
 	_profiles=by_type
+	_combat_difficulty=combat
 	_total=indexed.size()
 	_configured=true
 	return true
@@ -162,7 +166,7 @@ func _on_defeat(actor:Node3D,id:String)->void:
 	var archetype:String=profile.archetype
 	var event:Dictionary={"id":"region/"+id,"archetype":archetype,"activityId":"region","level":int(profile.level),"elite":archetype=="élite"}
 	defeat_recorded.emit(event.duplicate(true))
-	reward_confirmed.emit(event,profile.duplicate(true),int(_view.context().difficultyIndex))
+	reward_confirmed.emit(event,profile.duplicate(true),_combat_difficulty)
 
 func _alert_pack(actor:Node3D)->void:
 	if not is_instance_valid(_target):return
@@ -226,4 +230,4 @@ func inspection()->Dictionary:
 		if not is_instance_valid(actor) or not actor.health.alive():invalid+=1
 		elif actor.region_dormant():dormant+=1
 		else:active+=1
-	return {"configured":_configured,"total":_total,"pending":pending,"pendingGroups":_pending.size(),"active":active,"dormant":dormant,"dead":_dead.size(),"lastBatch":_last_batch,"peak":_peak,"balanced":invalid==0 and pending+active+dormant+_dead.size()==_total,"rewardEnabled":false}
+	return {"configured":_configured,"total":_total,"pending":pending,"pendingGroups":_pending.size(),"active":active,"dormant":dormant,"dead":_dead.size(),"lastBatch":_last_batch,"peak":_peak,"balanced":invalid==0 and pending+active+dormant+_dead.size()==_total,"rewardEnabled":false,"combatDifficultyIndex":_combat_difficulty}
