@@ -94,10 +94,13 @@ func _ready()->void:
 	stack.add_child(hint)
 	_load_region()
 
+func preview_context(row:Dictionary)->Dictionary:return {"level":int(row.actIndex)*14+1,"difficultyIndex":0}
+
 func _load_region()->void:
 	if _choice.selected<0 or _choice.selected>=_regions.size():return
 	var row:Dictionary=_regions[_choice.selected]
-	var raw:=Hubs.generate_hub(row.id,int(_seed.value)) if row.id.begins_with("hub/") else Fixture.layout(row.id,int(_seed.value),int(row.actIndex)*14+1,0)
+	var ctx:=preview_context(row)
+	var raw:=Hubs.generate_hub(row.id,int(_seed.value)) if row.id.begins_with("hub/") else Fixture.layout(row.id,int(_seed.value),ctx.level,ctx.difficultyIndex)
 	var next:=View.new()
 	if not next.configure_v2(raw):
 		next.free()
