@@ -1,0 +1,1 @@
+Confirmed event snapshot and visible site cell supplied by authority. Reuse event catalog for stage descriptions; no own transitions or timer. Expired only with explicit confirmed timeout reason. Hidden sites produce no row. No reward or action.
