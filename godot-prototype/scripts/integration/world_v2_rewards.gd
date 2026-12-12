@@ -218,7 +218,7 @@ func _settle(id:String)->bool:
 		if inventory.level!=row.level:
 			_busy=false
 			return false
-		var gain:=workshop.credit_encounter(_context(id,row.source,row.encounterLevel,row.difficulty,row.level),claim)
+		var gain:=workshop.credit_encounter(_context(id,row.source,row.encounterLevel,row.difficulty,row.level),claim,_seed)
 		row.income=not gain.is_empty()
 	if row.income and not row.loot:
 		var item:=_issuer.issue_enemy(id,row.source,row.encounterLevel,inventory.character_class,row.level,row.difficulty) if row.kind=="enemy" else _issuer.issue(id,row.source,row.encounterLevel,inventory.character_class,row.level,row.difficulty)

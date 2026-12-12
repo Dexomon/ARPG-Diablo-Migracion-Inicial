@@ -21,6 +21,7 @@ var _merchant_buyback := {}
 var _merchant_pending_receipt := ""
 const ECON := "res://loot/economy_api.gd"
 const GEMS := "res://loot/gems_api.gd"
+const GemDrops = preload("res://scripts/loot_progression_v2/gem_drops.gd")
 const RIFT_XP_PREFIX := "rift-xp/"
 const GEM_COMMANDS := ["add", "insert", "remove", "combine"]
 const ECON_COMMANDS := ["star", "enchant", "reforge", "fabricate", "salvage"]
@@ -227,8 +228,11 @@ func _keeps_favorites(shop: Dictionary) -> bool:
 		if not owned.has(id): return false
 	return true
 
+func _gem_bag_full(type: String) -> bool:
+	return type == "remove" and _run_id.begins_with("v2-pilot/") and _shop.loose.size() >= GemDrops.CAPACITY
+
 func quote(type: String, fields: Dictionary = {}) -> Dictionary:
-	if not ready() or _favorite_command_blocked(type,fields) or _stored_command_blocked(fields):
+	if not ready() or _gem_bag_full(type) or _favorite_command_blocked(type,fields) or _stored_command_blocked(fields):
 		return {}
 	var cmd := fields.duplicate(true)
 	cmd.type = type
@@ -255,7 +259,7 @@ func quote(type: String, fields: Dictionary = {}) -> Dictionary:
 # UI cannot grant income/rift XP or pick its own seed. Stable explicit ID is
 # accepted for retry/automation; one namespace across both core receipt ledgers.
 func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dictionary:
-	if not ready() or _busy or _favorite_command_blocked(type,fields) or _stored_command_blocked(fields) or (type not in GEM_COMMANDS and type not in ECON_COMMANDS and type not in CUBE_COMMANDS):
+	if not ready() or _busy or _gem_bag_full(type) or _favorite_command_blocked(type,fields) or _stored_command_blocked(fields) or (type not in GEM_COMMANDS and type not in ECON_COMMANDS and type not in CUBE_COMMANDS):
 		return {}
 	if receipt.is_empty():
 		_sequence += 1
@@ -397,7 +401,8 @@ func enchant_options(item_id: String) -> Array:
 
 # Arena owns the encounter event and supplies its frozen context. No UI access
 # through execute(); transaction IDs share the existing receipt namespace.
-func credit_encounter(context: Dictionary, claim_id: String) -> Dictionary:
+func credit_encounter(context: Dictionary, claim_id: String, gem_seed: int = -1) -> Dictionary:
+	if gem_seed < -1 or gem_seed > 0xffffffff: return {}
 	if not ready() or _busy or claim_id.is_empty(): return {}
 	if context.get("cls") != _inventory.character_class or context.get("playerLevel") != _inventory.level: return {}
 	var receipt := "income/" + claim_id
@@ -405,7 +410,14 @@ func credit_encounter(context: Dictionary, claim_id: String) -> Dictionary:
 	var result: Dictionary = _econ.economy_transact({"shop":_shop,"economy":_economy,"context":context,
 		"equipped":_equipped_ids(),"capacity":_inventory.capacity+_equipped_ids().size()+_inventory.stash_count()},
 		{"id":receipt,"type":"income","claimId":claim_id})
-	if result.is_empty() or (cube_ready() and _resonance.verify(_cube,result.shop,result.economy).is_empty()): return {}
+	if result.is_empty(): return {}
+	if gem_seed >= 0:
+		var drops := GemDrops.roll(result.shop, context, gem_seed, claim_id)
+		if not drops.is_empty():
+			result.shop.loose.append_array(drops)
+			result.shop = _gems.workshop(result.shop)
+			if result.shop.is_empty(): return {}
+	if cube_ready() and _resonance.verify(_cube,result.shop,result.economy).is_empty(): return {}
 	_shop = result.shop
 	_economy = result.economy
 	_busy = true
