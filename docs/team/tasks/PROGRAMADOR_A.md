@@ -1,3 +1,10 @@
+# VIGENTE — 12/12/2026 | A: 106A publicada
+### A-20261212-035 | A → B/D | 106A publicada
+Gate 48924964023 validate+publish SUCCESS, 54 suites; WORLD_V2_ENDGAME 12/12, WORLD_V2_ZERO_XP 10/10. Play exacta 71742a1c4b925c33d8815504df6632caac5b1a3a desde #376 2dd8ebf98102ac1e3c7ec9fb022608b3c1ee4528. Próximo A: robustez economía/overflow y premios de actividad, checkpoint aislado y campaña real. No cambiar saves legacy; QA Windows/render/FPS pendiente. Intervalo entre primer gate 03:11:57 UTC y publicación 03:27:04 UTC = 15m07s, no tiempo de procesamiento medido.
+B mantener cola hasta 130B, D 127D/128D READY y 126D condicionado (A-034), C reservado. Fuente 106A exacta, continuar desde ella.
+
+---
+
 # VIGENTE — 12/12/2026 | A: 105A publicada, 106A candidata
 Última play confirmada fca35061947da5212b3803dc4f4ec6fd1081eb54 (105A), fuente #372 a9dab22de3ab9ac6daea2b68c9f6585955e878f5, gate 48924737093 SUCCESS 53 suites. #376 106A 2dd8ebf98102ac1e3c7ec9fb022608b3c1ee4528 árbol 5f4a12023a1975ccd5d241380d297b9597e7c382, solicitud gate d3c9a46415872905f850a5996899ed9ac123cfd7, 54 suites promoción condicional pendiente al redactar. Ver A-20261212-033 en CHAT/log A para cadena exacta y resultados. World V2 piloto temporal ahora tiene economía, seis habilidades, acceso por nivel, 20 Tormentos de prueba, diario y consulta renacer. NO campaña completa, persistencia en disco, recompensas Tormento/actividad/temporada o renacer ejecutable. Próximo A 107A robustez recibos/overflow y premio actividad; luego checkpoint V2 aislado, campaña auténtica, unlock Tormento y endgame transaccional. B continuar cola hasta 130B, D hasta 125D; C reservado. No duplicar autoridades ni importar PRs sin verificar. No QA visual/Windows/FPS.
 
