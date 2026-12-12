@@ -1,0 +1,1 @@
+Replace existing director only in approved integration. Confirmed act/zone/env/time/mode/paused; warmup_expansion explicit, hub settlement only. No duplicate voices, live activation, new authority or audio file generation.
