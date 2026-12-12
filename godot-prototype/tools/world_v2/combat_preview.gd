@@ -16,6 +16,14 @@ const RiftPilot=preload("res://scripts/integration/world_v2_rift_pilot.gd")
 const RiftProgress=preload("res://scripts/presentation_v2/v2_rift_progress_view/progress.gd")
 const ActivityCatalog=preload("res://scripts/activities/activity_catalog.gd")
 const PilotRewards=preload("res://scripts/integration/world_v2_rewards.gd")
+const Checkpoint=preload("res://scripts/integration/world_v2_character_checkpoint.gd")
+var checkpoint_directory:=Checkpoint.DIRECTORY
+var _checkpoint:Checkpoint
+var _checkpoint_allowed:=false
+var _checkpoint_save:Button
+var _checkpoint_resume:Button
+var _checkpoint_notice:Label
+var _checkpoint_confirm:ConfirmationDialog
 const SkillAuthority=preload("res://scripts/integration/skill_authority.gd")
 const SkillRuntime=preload("res://scripts/integration/skill_runtime.gd")
 const SkillPanel=preload("res://scripts/ui/skill_panel.gd")
@@ -133,6 +141,28 @@ func _ready()->void:
 	stack.add_child(_rift_progress)
 	_contract_status=Label.new()
 	stack.add_child(_contract_status)
+	_checkpoint_allowed="--no-save" not in OS.get_cmdline_args() and "--no-save" not in OS.get_cmdline_user_args()
+	_checkpoint=Checkpoint.new(checkpoint_directory)
+	var checkpoint_actions:=HBoxContainer.new()
+	stack.add_child(checkpoint_actions)
+	_checkpoint_save=Button.new()
+	_checkpoint_save.text="Guardar personaje V2"
+	_checkpoint_save.pressed.connect(_save_character)
+	checkpoint_actions.add_child(_checkpoint_save)
+	_checkpoint_resume=Button.new()
+	_checkpoint_resume.text="Cargar personaje V2"
+	_checkpoint_resume.pressed.connect(_request_resume)
+	checkpoint_actions.add_child(_checkpoint_resume)
+	_checkpoint_notice=Label.new()
+	_checkpoint_notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_checkpoint_notice.custom_minimum_size.x=320
+	_checkpoint_notice.text="Guardado V2 separado · cargar inicia una nueva expedición."
+	stack.add_child(_checkpoint_notice)
+	_checkpoint_confirm=ConfirmationDialog.new()
+	_checkpoint_confirm.title="Cargar personaje V2"
+	_checkpoint_confirm.dialog_text="Se reemplazará esta expedición temporal. Se conserva el personaje guardado, pero se reinician mapas, enemigos, contratos y actividades. No se modifican los personajes de campaña."
+	_checkpoint_confirm.confirmed.connect(_resume_character)
+	add_child(_checkpoint_confirm)
 	_markers.button_pressed=false
 	if is_instance_valid(_view):_view.set_member_preview(false)
 	var hint:=Label.new()
@@ -164,6 +194,7 @@ func _ready()->void:
 	_contract_panel.close_requested.connect(_close_contracts)
 	_refresh_contracts()
 	_configure_map()
+	_refresh_checkpoint_controls()
 
 func _configure_map()->void:
 	if not is_instance_valid(_map) or not is_instance_valid(_view) or not is_instance_valid(_actor):return
@@ -179,6 +210,135 @@ func _configure_map()->void:
 			break
 	if _map.configure(_view.projection_snapshot(),_explored_regions.get(ctx.zoneId,{}),allowed,name_text):
 		_map.update_marker(_view.cell_at(_actor.global_position))
+
+func _checkpoint_can_save()->bool:
+	var p:=_actor as Player
+	if not _checkpoint_allowed or not is_instance_valid(_checkpoint) or not is_instance_valid(_rewards) or not _hub_contracts_available() or p==null or _busy(p):return false
+	if _journey.combat_difficulty()>3:return false
+	var ctx:=_rewards.checkpoint_context()
+	return ctx.get("seed")==_view.context().seed and ctx.get("difficulty")==_journey.difficulty()
+
+func _checkpoint_can_resume()->bool:
+	if not _checkpoint_allowed or not is_instance_valid(_checkpoint) or not _checkpoint.has_files() or is_instance_valid(_dungeon):return false
+	var p:=_actor as Player
+	return is_instance_valid(_view) and (p==null or not p.health.alive() or not _busy(p))
+
+func _refresh_checkpoint_controls()->void:
+	if not is_instance_valid(_checkpoint_save):return
+	_checkpoint_save.visible=_checkpoint_allowed
+	_checkpoint_resume.visible=_checkpoint_allowed
+	_checkpoint_notice.visible=_checkpoint_allowed
+	_checkpoint_save.disabled=not _checkpoint_can_save()
+	_checkpoint_resume.disabled=not _checkpoint_can_resume()
+
+func _save_character()->bool:
+	if not _checkpoint_can_save():return false
+	_rewards.retry_pending()
+	var ok:=_checkpoint.save_character(_rewards,_journey.current(),_battle)
+	_checkpoint_notice.text="Personaje V2 guardado · nueva expedición al cargar." if ok else "Guardado rechazado: resolvé los recibos pendientes o revisá el checkpoint."
+	_refresh_checkpoint_controls()
+	return ok
+
+func _request_resume()->void:
+	if _checkpoint_can_resume():_checkpoint_confirm.popup_centered(Vector2i(520,220))
+
+func _resume_character()->bool:
+	if not _checkpoint_can_resume():return false
+	var prepared:=_checkpoint.load_latest(_battle)
+	if prepared.is_empty():
+		_checkpoint_notice.text="No hay un checkpoint V2 válido. La expedición actual se conserva."
+		return false
+	var rewards:PilotRewards=prepared.rewards
+	var level:int=rewards.inventory.level
+	var cls:String=rewards.inventory.character_class
+	var journey:=Journey.new()
+	if not journey.configure(prepared.hubId,prepared.seed,level,prepared.difficulty):return false
+	var view:=View.new()
+	if not view.configure_v2(journey.layout_for(prepared.hubId)):
+		view.free()
+		return false
+	var contracts:=ContractBoard.new()
+	if not contracts.configure(prepared.seed,"pilot/"+str(prepared.seed),level):
+		view.free()
+		return false
+	var stats:=rewards.preview()
+	if stats.is_empty():
+		view.free()
+		return false
+	var actor:=Player.new()
+	actor.character_class=cls
+	actor.calibrated=true
+	actor.combat_bridge=_battle
+	actor.progression=rewards.progression_authority()
+	actor.position=view.arrival_position()
+	add_child(view)
+	add_child(actor)
+	actor.stat_preview=stats
+	if not actor.apply_calibrated_stats(true):
+		remove_child(actor)
+		actor.queue_free()
+		remove_child(view)
+		view.queue_free()
+		return false
+	var pop:=Population.new()
+	if not pop.configure(view,actor,_battle,[],{},prepared.difficulty):
+		pop.free()
+		remove_child(actor)
+		actor.queue_free()
+		remove_child(view)
+		view.queue_free()
+		return false
+	# All new authorities validated before replacing the live expedition.
+	_close_contracts()
+	_close_journal()
+	_clear_reward_mode()
+	_clear_skill_mode()
+	if is_instance_valid(_actor):
+		remove_child(_actor)
+		_actor.queue_free()
+	if is_instance_valid(_view):
+		remove_child(_view)
+		_view.queue_free()
+	_actor=actor
+	_view=view
+	_population=pop
+	_view.add_child(pop)
+	_journey=journey
+	_rewards=rewards
+	_contracts=contracts
+	_return_region.clear()
+	_dungeon_results.clear()
+	_explored_regions.clear()
+	_last_rift_result.clear()
+	_rift_stones=0
+	_rift_serial=0
+	_events=RegionalEvents.new()
+	_events.bind(view,pop,actor)
+	_endgame=Endgame.new()
+	if not _endgame.configure():_endgame=null
+	actor.progression.changed.connect(_record_endgame_level)
+	pop.defeat_recorded.connect(_record_contract_defeat)
+	pop.reward_confirmed.connect(_record_reward)
+	for i in range(_regions.size()):
+		if _regions[i].id==prepared.hubId:
+			_choice.select(i)
+			break
+	_seed.value=prepared.seed
+	_class_choice.select(Classes.IDS.find(cls))
+	_reward_mode.button_pressed=true
+	_skill_mode.button_pressed=true
+	_level70.button_pressed=level==70 and prepared.difficulty==3
+	_torment_choice.select(0)
+	_bind_reward_mode(actor)
+	_bind_skill_mode(actor,rewards.skills)
+	_view.set_member_preview(_markers.button_pressed)
+	_refresh_contracts()
+	_configure_map()
+	_update_camera()
+	_status.text="Nueva expedición V2 · "+prepared.hubId
+	_checkpoint_notice.text="Personaje restaurado · mundo, diario, contratos y piedras reiniciados."
+	_refresh_checkpoint_controls()
+	return true
 
 func _return_to_title()->void:
 	if _returning:return
@@ -415,6 +575,7 @@ func _refresh_contracts()->void:
 		var offer:Dictionary=goals[entry.id]
 		lines.append("%s %d/%d"%[offer.target,entry.progress,offer.goal])
 	_contract_status.text="" if lines.is_empty() else "Contratos: "+" · ".join(lines)
+	_refresh_checkpoint_controls()
 
 func _clear_reward_mode()->void:
 	if is_instance_valid(_inventory_panel):
@@ -477,9 +638,9 @@ func _clear_skill_mode()->void:
 	_skill_panel=null
 	if is_instance_valid(_skill_bar):_skill_bar.hide()
 
-func _bind_skill_mode(p:Player)->void:
-	var authority:=SkillAuthority.new()
-	if not authority.configure(p.character_class,p.progression):return
+func _bind_skill_mode(p:Player,restored:SkillAuthority=null)->void:
+	var authority:=restored if restored!=null else SkillAuthority.new()
+	if restored==null and not authority.configure(p.character_class,p.progression):return
 	p.skill_authority=authority
 	var runtime:=SkillRuntime.new()
 	runtime.configure(p,authority)
@@ -730,6 +891,7 @@ func _physics_process(delta:float)->void:
 	_reward_retry_left-=delta
 	if _reward_retry_left<=0.0:
 		_reward_retry_left=.5
+		_refresh_checkpoint_controls()
 		if is_instance_valid(_rewards):
 			var before:=_rewards.inspection()
 			if before.queued>0 or before.pending>0:
