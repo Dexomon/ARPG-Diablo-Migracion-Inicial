@@ -1,9 +1,9 @@
 {
-  "release": "GODOT-100A",
-  "distributionBase": "82913a1214784f47f92273857feafa2b35a5d4ce",
-  "sourceBase": "60913a1f1bc55e54bf973480ab3a87ea74d25078",
-  "sourceCommit": "37d482d0c7af32b38999b4bd3fbac79f9cb73b21",
-  "promote": true,
+  "release": "GODOT-101A",
+  "distributionBase": "029eff249c3d2c998e22472227022689b99361cb",
+  "sourceBase": "37d482d0c7af32b38999b4bd3fbac79f9cb73b21",
+  "sourceCommit": "f64371ed42f433e9c1794a3160fd5f5731a4d81f",
+  "promote": false,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
     "tests/region_gameplay_smoke.gd",
@@ -50,6 +50,7 @@
     "tests/world_v2_dungeon_smoke.gd",
     "tests/world_v2_contracts_smoke.gd",
     "tests/presentation_v2/v2_rift_progress_view/smoke.gd",
-    "tests/world_v2_rifts_smoke.gd"
+    "tests/world_v2_rifts_smoke.gd",
+    "tests/world_v2_rewards_smoke.gd"
   ]
 }
