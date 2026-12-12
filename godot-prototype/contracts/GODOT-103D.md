@@ -1,0 +1,1 @@
+Confirmed visible discovered realm reference, id goblin-realm/0..4. Placements decorativeApproved, cell, position, kind; query certifies ok and nonwalkable. No interactive loot, entities, portals, new realm geometry or state.

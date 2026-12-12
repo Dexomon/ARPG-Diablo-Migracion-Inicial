@@ -1,0 +1,67 @@
+[
+  {
+    "id": "goblin-realm/0",
+    "act": 0,
+    "creatureId": "forest-goblin",
+    "palette": "#748c5c",
+    "art": [
+      "arch",
+      "chest_shell",
+      "faerie_mushroom"
+    ],
+    "maxProps": 24,
+    "source": "67abeb4e502f3b60327747197fd0ff0af275da29"
+  },
+  {
+    "id": "goblin-realm/1",
+    "act": 1,
+    "creatureId": "ash-goblin",
+    "palette": "#b09b72",
+    "art": [
+      "arch",
+      "chest_shell",
+      "faerie_mushroom"
+    ],
+    "maxProps": 24,
+    "source": "67abeb4e502f3b60327747197fd0ff0af275da29"
+  },
+  {
+    "id": "goblin-realm/2",
+    "act": 2,
+    "creatureId": "frost-goblin",
+    "palette": "#7796a8",
+    "art": [
+      "arch",
+      "chest_shell",
+      "faerie_mushroom"
+    ],
+    "maxProps": 24,
+    "source": "67abeb4e502f3b60327747197fd0ff0af275da29"
+  },
+  {
+    "id": "goblin-realm/3",
+    "act": 3,
+    "creatureId": "citadel-goblin",
+    "palette": "#887b68",
+    "art": [
+      "arch",
+      "chest_shell",
+      "faerie_mushroom"
+    ],
+    "maxProps": 24,
+    "source": "67abeb4e502f3b60327747197fd0ff0af275da29"
+  },
+  {
+    "id": "goblin-realm/4",
+    "act": 4,
+    "creatureId": "abyss-goblin",
+    "palette": "#766c94",
+    "art": [
+      "arch",
+      "chest_shell",
+      "faerie_mushroom"
+    ],
+    "maxProps": 24,
+    "source": "67abeb4e502f3b60327747197fd0ff0af275da29"
+  }
+]
