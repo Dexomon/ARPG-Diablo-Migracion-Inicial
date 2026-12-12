@@ -622,14 +622,17 @@ func _bind_reward_mode(p:Player)->void:
 	_inventory_panel.workshop=_rewards.workshop
 	_inventory_panel.compare_provider=_rewards.compare
 	_inventory_panel.identity_provider=_rewards.workshop.identity
-	add_child(_inventory_panel)
 	if _rewards.workshop.ready():
 		_services=HubServices.new()
 		_services.player=p
 		_services.rewards=_rewards
 		_services.buttons=_service_buttons
 		_services.can_open=_service_allowed
-		add_child(_services)
+		_services.backpack=_inventory_panel
+		_services.at_hub=_hub_contracts_available
+		_inventory_panel.open_gem=_services.open_loose_gem
+	add_child(_inventory_panel)
+	if is_instance_valid(_services):add_child(_services)
 	_rewards.workshop.changed.connect(_refresh_reward_stats)
 	p.progression.changed.connect(func(_result):_refresh_reward_stats())
 	_refresh_reward_stats()
