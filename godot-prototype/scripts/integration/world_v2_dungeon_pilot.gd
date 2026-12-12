@@ -63,7 +63,9 @@ func _defeat(actor:Node3D,id:String)->void:
 	_actors.erase(id)
 	var profile:Dictionary=actor.encounter_profile
 	var archetype:String=profile.archetype
-	defeat_recorded.emit({"id":str(_run.snapshot().runId)+"/"+id,"archetype":archetype,"activityId":_layout.activityId,"level":int(profile.level),"elite":archetype=="élite"})
+	var event:Dictionary={"id":str(_run.snapshot().runId)+"/"+id,"archetype":archetype,"activityId":_layout.activityId,"level":int(profile.level),"elite":archetype=="élite"}
+	defeat_recorded.emit(event.duplicate(true))
+	reward_confirmed.emit(event,profile.duplicate(true),int(_layout.difficultyIndex))
 	if _run.can_exit():_portal.set_unlocked(true)
 
 func entrance()->Vector3:

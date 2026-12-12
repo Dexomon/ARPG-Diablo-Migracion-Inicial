@@ -15,6 +15,12 @@ const NestedActivity=preload("res://scripts/integration/world_v2_nested_activity
 const RiftPilot=preload("res://scripts/integration/world_v2_rift_pilot.gd")
 const RiftProgress=preload("res://scripts/presentation_v2/v2_rift_progress_view/progress.gd")
 const ActivityCatalog=preload("res://scripts/activities/activity_catalog.gd")
+const PilotRewards=preload("res://scripts/integration/world_v2_rewards.gd")
+const InventoryPanel=preload("res://scripts/items/inventory_panel.gd")
+var _reward_mode:CheckButton
+var _rewards:PilotRewards
+var _inventory_panel:InventoryPanel
+var _reward_status:Label
 var _rift_progress:RiftProgress
 var _rift_button:Button
 var _extreme_button:Button
@@ -64,6 +70,12 @@ func _ready()->void:
 	_level70.text="Prueba Nv70 · Maestro (sólo Acto V)"
 	stack.add_child(_level70)
 	stack.move_child(_level70,3)
+	_reward_mode=CheckButton.new()
+	_reward_mode.text="Probar botín y XP (temporal; recargar región)"
+	stack.add_child(_reward_mode)
+	stack.move_child(_reward_mode,4)
+	_reward_status=Label.new()
+	stack.add_child(_reward_status)
 	_combat_status=Label.new()
 	_combat_status.text="Sin recompensas ni guardados."
 	stack.add_child(_combat_status)
@@ -151,6 +163,7 @@ func _load_region()->void:
 	_rift_serial=0
 	_last_rift_result.clear()
 	_close_contracts()
+	_clear_reward_mode()
 	var previous:=_view
 	super._load_region()
 	if not is_instance_valid(_view) or _view==previous:return
@@ -178,6 +191,12 @@ func _load_region()->void:
 		_status.text+=" · Nivel de prueba rechazado."
 		return
 	var stats:=_balance.evaluate(cls,level,[],{},1.0)
+	if is_instance_valid(_reward_mode) and _reward_mode.button_pressed:
+		var rewards:=PilotRewards.new()
+		if rewards.configure(p.progression,_battle,cls,int(projection.layout.seed),selected_context.difficultyIndex):
+			_rewards=rewards
+			stats=rewards.preview()
+		else:_reward_status.text="Economía no disponible; piloto sin botín."
 	if stats.is_empty():
 		p.free()
 		_status.text+=" · Stats de prueba no disponibles."
@@ -192,6 +211,7 @@ func _load_region()->void:
 		p.active=false
 		_status.text+=" · Perfil de combate rechazado."
 		return
+	if is_instance_valid(_rewards):_bind_reward_mode(p)
 	var pop:=Population.new()
 	if not pop.configure(_view,p,_battle):
 		pop.free()
@@ -208,6 +228,7 @@ func _load_region()->void:
 	_contracts=ContractBoard.new()
 	if not _contracts.configure(int(projection.layout.seed),"pilot/"+str(projection.layout.seed),level):_contracts=null
 	pop.defeat_recorded.connect(_record_contract_defeat)
+	pop.reward_confirmed.connect(_record_reward)
 	_refresh_contracts()
 	pop.tick()
 	_view.set_member_preview(_markers.button_pressed)
@@ -248,6 +269,7 @@ func _travel_gate()->bool:
 	p.velocity=Vector3.ZERO
 	if is_instance_valid(_events):_events.bind(_view,pop,p)
 	pop.defeat_recorded.connect(_record_contract_defeat)
+	pop.reward_confirmed.connect(_record_reward)
 	_refresh_contracts()
 	pop.tick()
 	_view.set_member_preview(_markers.button_pressed)
@@ -324,6 +346,51 @@ func _refresh_contracts()->void:
 		lines.append("%s %d/%d"%[offer.target,entry.progress,offer.goal])
 	_contract_status.text="" if lines.is_empty() else "Contratos: "+" · ".join(lines)
 
+func _clear_reward_mode()->void:
+	if is_instance_valid(_inventory_panel):
+		remove_child(_inventory_panel)
+		_inventory_panel.queue_free()
+	_inventory_panel=null
+	_rewards=null
+	if is_instance_valid(_reward_status):_reward_status.text=""
+
+func _bind_reward_mode(p:Player)->void:
+	_inventory_panel=InventoryPanel.new()
+	_inventory_panel.inventory=_rewards.inventory
+	_inventory_panel.workshop=_rewards.workshop
+	_inventory_panel.compare_provider=_rewards.compare
+	_inventory_panel.identity_provider=_rewards.workshop.identity
+	add_child(_inventory_panel)
+	_rewards.workshop.changed.connect(_refresh_reward_stats)
+	p.progression.changed.connect(func(_result):_refresh_reward_stats())
+	_refresh_reward_stats()
+
+func _refresh_reward_stats()->void:
+	var p:=_actor as Player
+	if p==null or not is_instance_valid(_rewards):return
+	_rewards.inventory.level=int(p.progression.snapshot().level)
+	var stats:=_rewards.preview()
+	if not stats.is_empty():
+		p.stat_preview=stats
+		p.apply_calibrated_stats(false)
+	var info:=_rewards.inspection()
+	_reward_status.text="I · Mochila %d/%d · Oro %d · Pendientes %d"%[info.bag,_rewards.inventory.capacity,info.gold,info.pending]
+
+func _record_reward(event:Dictionary,profile:Dictionary,difficulty:int)->void:
+	if not is_instance_valid(_rewards):return
+	if not _rewards.record(event,profile,difficulty):push_warning("Reward receipt pending: "+str(event.id))
+	_refresh_reward_stats()
+
+func _inventory_input(p:Player)->void:
+	if not is_instance_valid(_inventory_panel):return
+	var panel:=_inventory_panel.panel
+	if Input.is_action_just_pressed("inventory") and not _contract_panel.visible:
+		if panel.visible or (p.active and p.health.alive() and p.attack_timer<=0 and p.skill_timer<=0 and p.dodge_timer<=0):
+			_inventory_panel.toggle()
+			if not panel.visible:_rewards.retry_pending()
+	if panel.visible and Input.is_action_just_pressed("close_menu"):panel.hide()
+	p.inventory_open=p.inventory_open or panel.visible
+
 func _busy(p:Player)->bool:
 	return not p.active or not p.health.alive() or p.inventory_open or p.attack_timer>0 or p.skill_timer>0 or p.dodge_timer>0
 
@@ -373,6 +440,7 @@ func _begin_nested(next:NestedActivity,site_id:String,name_text:String)->bool:
 	_population=null
 	_dungeon=next
 	_dungeon.defeat_recorded.connect(_record_contract_defeat)
+	_dungeon.reward_confirmed.connect(_record_reward)
 	add_child(next)
 	_refresh_contracts()
 	p.global_position=next.entrance()
@@ -431,6 +499,7 @@ func _return_dungeon()->bool:
 	_return_region.clear()
 	if is_instance_valid(_events):_events.bind(_view,pop,p)
 	pop.defeat_recorded.connect(_record_contract_defeat)
+	pop.reward_confirmed.connect(_record_reward)
 	_refresh_contracts()
 	pop.tick()
 	_view.set_member_preview(_markers.button_pressed)
@@ -444,6 +513,7 @@ func _tick_dungeon(delta:float)->void:
 	var p:=_actor as Player
 	if p==null:return
 	p.inventory_open=(is_instance_valid(_contract_panel) and _contract_panel.visible) or get_viewport().gui_get_focus_owner() is LineEdit
+	_inventory_input(p)
 	if is_instance_valid(_contract_panel) and _contract_panel.visible and Input.is_action_just_pressed("close_menu"):_close_contracts()
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
 	if not p.inventory_open and Input.is_action_just_pressed("interact") and _return_dungeon():return
@@ -469,6 +539,7 @@ func _physics_process(delta:float)->void:
 		super._physics_process(delta)
 		return
 	p.inventory_open=(is_instance_valid(_contract_panel) and _contract_panel.visible) or get_viewport().gui_get_focus_owner() is LineEdit
+	_inventory_input(p)
 	if is_instance_valid(_contract_panel) and _contract_panel.visible and Input.is_action_just_pressed("close_menu"):_close_contracts()
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
 	if not p.inventory_open and Input.is_action_just_pressed("interact"):
