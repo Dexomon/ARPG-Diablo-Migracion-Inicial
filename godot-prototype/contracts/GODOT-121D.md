@@ -1,0 +1,1 @@
+Observe actual Player, regional population only for region/hub, nested authority snapshot for dungeon/rift; two legacy slots. Confirmed target optional. Reuse 097D and 116D/118D. Do not create another progress timer or infer population. No input or Player mutation.

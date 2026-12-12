@@ -1,0 +1,2 @@
+# GODOT-121D
+Adapter to real region/hub and nested activities. Region delegates to existing 097D; nested uses actual controller inspection, health/stamina/resource, two skills, 116D DungeonRun status or 118D RiftRun QA. No invented active/dormant population for nested activity, no duplicate rift timer (use imported 105D). Passive status panel, confirmed target, cleanup. Smoke authored not run. No motor, clipping or live integration claim.
