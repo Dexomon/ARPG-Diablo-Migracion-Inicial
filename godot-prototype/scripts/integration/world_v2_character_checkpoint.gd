@@ -59,4 +59,10 @@ func save_character(rewards:Rewards,hub_id:String,battle)->bool:
 	var preserve:int=prior.get("slot",-1)
 	if not _store.save(payload,preserve):return false
 	var after:=load_latest(battle)
-	return not after.is_empty() and after.sequence>prior.get("sequence",0) and after.payload==payload
+	if after.is_empty() or after.sequence<=prior.get("sequence",0) or after.hubId!=hub_id or after.seed!=context.seed or after.difficulty!=context.difficulty:return false
+	# JSON numbers normalize to floats. Compare the canonical reconstructed
+	# authorities, not the raw variant types of the serialized envelope.
+	var loaded:Rewards=after.rewards
+	var verified:=loaded.capture_verified()
+	if verified.is_empty():return false
+	return loaded.inventory.export_state()==rewards.inventory.export_state() and loaded.progression_authority().export_state()==rewards.progression_authority().export_state() and loaded.workshop.snapshot()==rewards.workshop.snapshot() and verified.skillLoadout==profile.skillLoadout and verified.paragon==profile.paragon and verified.passiveAtlas==profile.passiveAtlas
