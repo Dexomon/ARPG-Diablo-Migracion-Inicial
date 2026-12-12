@@ -1,0 +1,69 @@
+{
+  "release": "e5a7fb625db477fcba0dedaccd6854a090ff7b22",
+  "evidence": [
+    {
+      "path": "scripts/items/inventory_panel.gd",
+      "sha": "a15e68983508b19e078951b9de343251f6020c12",
+      "markers": [
+        "Filters.matches(item,_filter)",
+        "_hover_comparison",
+        "_symbols.item_icon",
+        "_socket_text",
+        "_bag_grid.columns=6"
+      ]
+    },
+    {
+      "path": "scripts/inventory_redesign/inventory_view.gd",
+      "sha": "19c4ef7b50a6291f4e6362f4b9eaf10edced56f7",
+      "markers": [
+        "comparison",
+        "sockets",
+        "item_icon"
+      ]
+    },
+    {
+      "path": "scripts/stash_core/filter_rules.gd",
+      "sha": "9f91bfe98c6f652d7bad54cba998cc6c0f45dbbd",
+      "markers": [
+        "static func matches",
+        "static func validate"
+      ]
+    },
+    {
+      "path": "scripts/ui/stash_panel.gd",
+      "sha": "22f191502e9e429c8bc7555fddbd11d7631aa672",
+      "markers": [
+        "stash_quote",
+        "stash_execute",
+        "item_icon"
+      ]
+    },
+    {
+      "path": "scripts/merchant_view_v2/merchant_view.gd",
+      "sha": "7dc2f57d7718d1e682fe41809b72d38c47328be0",
+      "markers": [
+        "compare_provider",
+        "_slot_matches",
+        "_select_bag"
+      ]
+    },
+    {
+      "path": "scripts/workshop_redesign/workshop_view.gd",
+      "sha": "08b71bcee4ae3f51f88a74501b773565010a2027",
+      "markers": [
+        "EQUIPADO",
+        "target.index+1",
+        "revision"
+      ]
+    },
+    {
+      "path": "scripts/ui/item_symbols.gd",
+      "sha": "c7b59b3f6316d18d5e55c4dc8a90bc51f886f155",
+      "markers": [
+        "_art_cache",
+        "item_title",
+        "item_icon"
+      ]
+    }
+  ]
+}
