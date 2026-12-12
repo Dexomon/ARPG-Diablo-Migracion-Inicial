@@ -101,7 +101,9 @@ func _defeat(actor:Node3D,id:String)->void:
 	if not _run.record_defeat(id,_now()):return
 	var profile:Dictionary=actor.encounter_profile
 	var archetype:String=profile.archetype
-	defeat_recorded.emit({"id":_context.runId+"/"+id,"archetype":archetype,"activityId":_context.activityType,"level":int(profile.level),"elite":archetype=="élite"})
+	var event:Dictionary={"id":_context.runId+"/"+id,"archetype":archetype,"activityId":_context.activityType,"level":int(profile.level),"elite":archetype=="élite"}
+	defeat_recorded.emit(event.duplicate(true))
+	reward_confirmed.emit(event,profile.duplicate(true),int(_context.difficultyIndex))
 	if _run.snapshot().state=="won":_portal.set_unlocked(true)
 
 func advance(delta:float)->void:
