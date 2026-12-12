@@ -66,6 +66,7 @@ func restore_character(profile:Dictionary,battle,seed:int,difficulty:int)->bool:
 	var next_id:="v2-pilot/"+Crypto.new().generate_random_bytes(8).hex_encode()
 	var restored:=Profile.reconstruct(profile,loot,stats,next_id,str(profile.get("cls","")))
 	if restored.is_empty() or restored.difficulty!=difficulty:return false
+	if not _valid_gem_claims(restored.workshop.snapshot()):return false
 	_progress=restored.progression
 	_battle=battle
 	_seed=seed
@@ -164,6 +165,36 @@ func activity_receipt(id:String)->Dictionary:
 	var row:Dictionary=_receipts.get(id,{})
 	if row.get("kind") not in ["rift","contract"]:return {}
 	return {"id":id,"kind":row.kind,"source":row.source,"rewardKind":row.event.get("rewardKind","bundle"),"income":row.income,"loot":row.loot,"complete":_completed(row),"pendingItem":_pending.has(id)}
+
+# Only V2 reserves these receipt pairs. Legacy workshop identifiers are free-form.
+static func _valid_gem_claims(state: Dictionary) -> bool:
+	var receipts := {}
+	for token in state.shop.receipts:
+		if token.begins_with(Workshop.RIFT_XP_PREFIX + "v2/"):
+			receipts[token.trim_prefix(Workshop.RIFT_XP_PREFIX)] = true
+	var claims := {}
+	for claim in state.economy.claims:
+		claims[claim] = true
+	for claim in state.shop.rifts:
+		if not claims.has(claim) or not receipts.erase(claim):
+			return false
+	return receipts.is_empty()
+
+# The caller selects a receipt and a gem, never a tier, clock or XP amount.
+# The stored event was validated by record_rift against the terminal RiftRun.
+func claim_rift_gem_xp(receipt_id: String, gem_id: String) -> bool:
+	if _busy or not workshop.ready() or _pending.has(receipt_id):
+		return false
+	var row: Dictionary = _receipts.get(receipt_id, {})
+	if row.get("kind") != "rift" or not _completed(row):
+		return false
+	var result: Dictionary = row.event
+	if result.activityType != "extreme_rift" or not result.inTime:
+		return false
+	_busy = true
+	var applied := workshop._credit_rift_gem(_claim_key(receipt_id), result.tier, gem_id)
+	_busy = false
+	return applied
 
 func _settle(id:String)->bool:
 	var row:Dictionary=_receipts[id]
