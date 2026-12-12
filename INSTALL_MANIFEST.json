@@ -1,6 +1,6 @@
 {
   "schema": "edran-assembly-1",
-  "gameplayCommit": "a9dab22de3ab9ac6daea2b68c9f6585955e878f5",
+  "gameplayCommit": "2dd8ebf98102ac1e3c7ec9fb022608b3c1ee4528",
   "coreCommit": "fe413008f29d69f64fd4de74dca5d09ed27146ec",
   "lootCoreCommit": "cd0330d55d4757230e53c990bb5510072c55538e",
   "dungeonCoreCommit": "fea99bdcb1dbdbfa32238c4bd0fdd3d7d01f231a",
@@ -877,6 +877,7 @@
     "docs/GODOT-103A.md": "e46945682f4c0cf64565f000f8b0bd6001d5a1bc12b8550fbe10866a1e2cf08f",
     "docs/GODOT-104A.md": "3d576824c15bd9845b7fdb8ccd0e2fd38dfb663467c4aa28f2f5b37765cb7435",
     "docs/GODOT-105A.md": "7dd276e945d241f2952b39cba6be5de6a1e63be921c081a974b55bd08c4169c7",
+    "docs/GODOT-106A.md": "d99eb8ed0c5a6a856d7f22b08c151cfaeacc1b66a95045a5a2e3429ea4ae9e7b",
     "docs/LEGACY_MIGRATION_MATRIX.md": "b1400075cbe1a77b98f808509ac5124ee9f24734fc4af9989eea38fd15cafced",
     "docs/PLAYTEST_051A.md": "564a001456ab055a4e7c456eb4ef8a259b94cd75516745993b4bf1b9cc8db7f3",
     "docs/PLAYTEST_GODOT-064A.md": "e7b1f603dc1b18fd8c9fa6a6ef4b6fb868094326b0e9df0460e8434d18547838",
@@ -910,6 +911,7 @@
     "docs/PLAYTEST_GODOT-102A.md": "024ee2bebf4abdfc27e587e31fab1fa379cc60116be1fc09e2e88630c9b81a23",
     "docs/PLAYTEST_GODOT-104A.md": "0f3bd79f82f116e2876ed53c6e777ed4937ea8ab338ccd1f75857a13e786714b",
     "docs/PLAYTEST_GODOT-105A.md": "0d32aa065d19f2376daff4a16baa5657792b81b3d8735e9c3429ea1cc48add29",
+    "docs/PLAYTEST_GODOT-106A.md": "8d2061871787c0713d6587e138930c405a597393675b0d4f1b0931aeef13fdfd",
     "docs/codex/GODOT-002B-CORE.md": "12ebdfc364df6e5c6b9dc63587ca05ddb3cf1456061fff1216656a4403b8fb4e",
     "docs/codex/GODOT-002C.md": "6f17b69dc8a9e63ebb751f1d191140b88cc74c8c85e9431bb73480780fdaeed1",
     "docs/codex/GODOT-002D.md": "75e8c8ffd95288391155205bbfa0e98a268639732f20d97364b2972ffa14f0d8",
@@ -1225,7 +1227,7 @@
     "scripts/integration/world_v2_nested_activity.gd": "b5d8ae8e43f3130a51dd4454988bee5208a705487306cb7bdbd727a95c0a06c7",
     "scripts/integration/world_v2_population.gd": "50197e671670eb1aac8accf59abaac2ce9a87ba30a32a1d8474c63e5b87f2071",
     "scripts/integration/world_v2_regional_events.gd": "ca2797f8c0d49d74c68b0e44f7e68d18fd92cd35c62a10274289cc45754e0130",
-    "scripts/integration/world_v2_rewards.gd": "54518e2aab99e0afe7846829f9c800ff312cd805f7e1295b799e4eec4db39d11",
+    "scripts/integration/world_v2_rewards.gd": "cd2f79b768a06cdca542db972063feb477548c788647111052b24675fda689a4",
     "scripts/integration/world_v2_rift_pilot.gd": "52b9b5e5b763741d2211100a9344990b10952d689b67f8eab285e56e339dbb53",
     "scripts/interior_core/interior_catalog.gd": "24990bda7db15efe23c27549451449806805fec6fcd5ff252e2ceeae7ccc90be",
     "scripts/interior_core/interior_catalog.gd.uid": "fdd15a1ead4404bc96f388f5f972b229a0c3710bc043f2ca11d7f03df08c09c3",
@@ -2016,6 +2018,7 @@
     "tests/world_v2_title_smoke.gd": "b87c084f410816de32c540d35dff73b62cd9620b6fa9d487ee33fba4b5a638a5",
     "tests/world_v2_torment_smoke.gd": "d0a3777f77f39ec5bcd960e3728fad349ec161af2676bd32a82e8becc75d2f3d",
     "tests/world_v2_travel_smoke.gd": "ccbf49da268bb06198a6526cef0c7f33513edf0c380296444033a919dcf0832a",
+    "tests/world_v2_zero_xp_smoke.gd": "3632c7f51311d9b077b5c1a496bbf980e1603460a08e86cabeac49ad7047a0f8",
     "tools/act_art_kits_v2/gallery.gd": "2b7183a0335a0677be294ed75d9c2c285411d19d7b6f4b1aadaeafe0f8339b6d",
     "tools/act_art_kits_v2/generate.mjs": "969516d8193a03294985bf729f64d778559cda5419ccf3afad0e5ce9d65d2673",
     "tools/ambient_audio/demo.gd": "49a4019a9d863edaa49e569591de6a6c840ac79ea9040b5a187bb417b05a3ef5",
@@ -2079,7 +2082,7 @@
     "tools/world_v2/verify_import.mjs": "f60a6daf9e1dcc6ac912b2184427e28d038fa8521d0094b524dc0f060fa58611"
   },
   "distribution": "play/godot",
-  "gameplayRelease": "GODOT-105A",
+  "gameplayRelease": "GODOT-106A",
   "skillBaseSupported": 140,
   "skillRuneSupported": 700,
   "skillCorePlayable": "all_catalog_pilot",
@@ -2161,6 +2164,6 @@
   "lastUserPlaytestedDistribution": "88bd674f1f30d0702d34b80c657306cb7ffbd62d",
   "regionPopulation": "distributed_mixed_hordes_proximity_activation_and_dormancy",
   "creatureArt": "021D_missing_family_models_LOD1_roaming",
-  "previousDistribution": "f0265208a105b52c37aeb7d69695ca3d9dc0746a",
+  "previousDistribution": "fca35061947da5212b3803dc4f4ec6fd1081eb54",
   "merchantPlayable": "transactional_common_uncommon_session_stock"
 }
