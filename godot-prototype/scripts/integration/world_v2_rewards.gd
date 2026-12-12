@@ -178,7 +178,7 @@ static func _valid_gem_claims(state: Dictionary) -> bool:
 	for claim in state.shop.rifts:
 		if not claims.has(claim) or not receipts.erase(claim):
 			return false
-	return receipts.is_empty()
+	return receipts.is_empty() and not Workshop.RiftAwards.pending(state.shop, state.economy).is_empty()
 
 # The caller selects a receipt and a gem, never a tier, clock or XP amount.
 # The stored event was validated by record_rift against the terminal RiftRun.
@@ -191,8 +191,30 @@ func claim_rift_gem_xp(receipt_id: String, gem_id: String) -> bool:
 	var result: Dictionary = row.event
 	if result.activityType != "extreme_rift" or not result.inTime:
 		return false
+	return commit_rift_gem(quote_rift_gem(_claim_key(receipt_id), gem_id))
+
+# An awarded piece still in transit blocks spending and checkpoint export.
+# A restored award belongs to a previous expedition, with a distinct claim.
+func pending_rift_gems() -> Dictionary:
+	if _busy or not workshop.ready():
+		return {}
+	var tiers := workshop._earned_rifts()
+	for id in _pending:
+		tiers.erase(_claim_key(id))
+	for id in _queue:
+		tiers.erase(_claim_key(id))
+	return tiers
+
+func quote_rift_gem(claim: String, gem_id: String) -> Dictionary:
+	if not pending_rift_gems().has(claim):
+		return {}
+	return workshop._rift_gem_candidate(claim, gem_id).get("quote", {})
+
+func commit_rift_gem(quote: Dictionary) -> bool:
+	if not pending_rift_gems().has(quote.get("claim")):
+		return false
 	_busy = true
-	var applied := workshop._credit_rift_gem(_claim_key(receipt_id), result.tier, gem_id)
+	var applied := workshop._credit_rift_gem(quote)
 	_busy = false
 	return applied
 
@@ -218,7 +240,8 @@ func _settle(id:String)->bool:
 		if inventory.level!=row.level:
 			_busy=false
 			return false
-		var gain:=workshop.credit_encounter(_context(id,row.source,row.encounterLevel,row.difficulty,row.level),claim,_seed)
+		var tier: int = row.event.tier if row.kind == "rift" else 0
+		var gain:=workshop.credit_encounter(_context(id,row.source,row.encounterLevel,row.difficulty,row.level),claim,_seed,tier)
 		row.income=not gain.is_empty()
 	if row.income and not row.loot:
 		var item:=_issuer.issue_enemy(id,row.source,row.encounterLevel,inventory.character_class,row.level,row.difficulty) if row.kind=="enemy" else _issuer.issue(id,row.source,row.encounterLevel,inventory.character_class,row.level,row.difficulty)
