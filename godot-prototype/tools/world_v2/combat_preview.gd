@@ -21,6 +21,15 @@ const SkillRuntime=preload("res://scripts/integration/skill_runtime.gd")
 const SkillPanel=preload("res://scripts/ui/skill_panel.gd")
 const SkillCatalog=preload("res://scripts/skill_core/skill_catalog.gd")
 const SkillBar=preload("res://scripts/ui/world_v2_skill_bar.gd")
+const Endgame=preload("res://scripts/integration/world_v2_endgame.gd")
+const SeasonView=preload("res://scripts/presentation_v2/v2_season_journal_view/journal.gd")
+const RebirthView=preload("res://scripts/presentation_v2/v2_rebirth_preview/preview.gd")
+var _endgame:Endgame
+var _journal_panel:PanelContainer
+var _journal_button:Button
+var _season_view:SeasonView
+var _rebirth_view:RebirthView
+var _journal_notice:Label
 var _skill_mode:CheckButton
 var _skill_panel:SkillPanel
 var _skill_bar:SkillBar
@@ -107,6 +116,10 @@ func _ready()->void:
 	_contract_button.text="Tablero de contratos"
 	_contract_button.pressed.connect(_toggle_contracts)
 	stack.add_child(_contract_button)
+	_journal_button=Button.new()
+	_journal_button.text="Logros y temporada (temporal)"
+	_journal_button.pressed.connect(_toggle_journal)
+	stack.add_child(_journal_button)
 	_rift_button=Button.new()
 	_rift_button.text="Iniciar fisura normal (temporal)"
 	_rift_button.pressed.connect(func():_start_rift(false))
@@ -132,6 +145,7 @@ func _ready()->void:
 	stack.get_parent().get_parent().add_child(_map)
 	_contract_panel=ContractPanel.new()
 	_map.get_parent().add_child(_contract_panel)
+	_build_journal()
 	_skill_bar=SkillBar.new()
 	_map.get_parent().add_child(_skill_bar)
 	_skill_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
@@ -191,6 +205,8 @@ func _load_region()->void:
 	_close_contracts()
 	_clear_reward_mode()
 	_clear_skill_mode()
+	_close_journal()
+	_endgame=null
 	var previous:=_view
 	super._load_region()
 	if not is_instance_valid(_view) or _view==previous:return
@@ -256,6 +272,9 @@ func _load_region()->void:
 	_rift_stones=1 if level==70 and selected_context.difficultyIndex==3 else 0
 	_events=RegionalEvents.new()
 	_events.bind(_view,pop,p)
+	_endgame=Endgame.new()
+	if not _endgame.configure():_endgame=null
+	p.progression.changed.connect(_record_endgame_level)
 	_contracts=ContractBoard.new()
 	if not _contracts.configure(int(projection.layout.seed),"pilot/"+str(projection.layout.seed),level):_contracts=null
 	pop.defeat_recorded.connect(_record_contract_defeat)
@@ -337,7 +356,7 @@ func _toggle_contracts()->void:
 	if not is_instance_valid(_contract_panel):return
 	if _contract_panel.visible:
 		_close_contracts()
-	elif _hub_contracts_available() and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible) and not (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible):
+	elif _hub_contracts_available() and not _journal_open() and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible) and not (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible):
 		_contract_panel.refresh(_contracts.snapshot(),true)
 		_contract_panel.show()
 		var p:=_actor as Player
@@ -357,12 +376,22 @@ func _accept_contract(id:String)->bool:
 	return true
 
 func _record_contract_defeat(event:Dictionary)->void:
-	if is_instance_valid(_contracts) and _contracts.record_defeat(event):_refresh_contracts()
+	var p:=_actor as Player
+	if is_instance_valid(_endgame) and p!=null:
+		_endgame.defeat(event,int(p.progression.snapshot().level))
+	if is_instance_valid(_contracts) and _contracts.record_defeat(event):
+		if is_instance_valid(_endgame) and p!=null:
+			for row in _contracts.snapshot().active:
+				var quote:=_contracts.quote_claim(row.id)
+				if not quote.is_empty():_endgame.contract(quote,int(p.progression.snapshot().level))
+		_refresh_contracts()
 
 func _refresh_contracts()->void:
 	if not is_instance_valid(_contract_button):return
 	var available:=_hub_contracts_available()
 	_contract_button.visible=available
+	if is_instance_valid(_journal_button):_journal_button.visible=available
+	if not available:_close_journal()
 	if is_instance_valid(_rift_button):_rift_button.visible=available
 	if is_instance_valid(_extreme_button):
 		_extreme_button.visible=available
@@ -425,7 +454,7 @@ func _record_reward(event:Dictionary,profile:Dictionary,difficulty:int)->void:
 func _inventory_input(p:Player)->void:
 	if not is_instance_valid(_inventory_panel):return
 	var panel:=_inventory_panel.panel
-	if Input.is_action_just_pressed("inventory") and not _contract_panel.visible and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible):
+	if Input.is_action_just_pressed("inventory") and not _journal_open() and not _contract_panel.visible and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible):
 		if panel.visible or (p.active and p.health.alive() and p.attack_timer<=0 and p.skill_timer<=0 and p.dodge_timer<=0):
 			_inventory_panel.toggle()
 			if not panel.visible:_rewards.retry_pending()
@@ -461,12 +490,82 @@ func _skill_edit_allowed()->bool:
 func _skill_input(p:Player)->void:
 	if not is_instance_valid(_skill_panel):return
 	var panel:=_skill_panel.panel
-	if Input.is_action_just_pressed("skills_menu") and not _contract_panel.visible and not (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible):
+	if Input.is_action_just_pressed("skills_menu") and not _journal_open() and not _contract_panel.visible and not (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible):
 		if panel.visible or (p.active and p.health.alive() and p.attack_timer<=0 and p.skill_timer<=0 and p.dodge_timer<=0):
 			_skill_panel.toggle()
 	if panel.visible and Input.is_action_just_pressed("close_menu"):panel.hide()
 	p.inventory_open=p.inventory_open or panel.visible
 	if is_instance_valid(_skill_bar):_skill_bar.refresh(p)
+
+func _record_endgame_level(result:Dictionary)->void:
+	var p:=_actor as Player
+	if is_instance_valid(_endgame) and p!=null:_endgame.level_up(result,int(p.progression.snapshot().level))
+
+func _build_journal()->void:
+	_journal_panel=PanelContainer.new()
+	_map.get_parent().add_child(_journal_panel)
+	_journal_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_journal_panel.offset_left=-340
+	_journal_panel.offset_right=340
+	_journal_panel.offset_top=-280
+	_journal_panel.offset_bottom=280
+	var stack:=VBoxContainer.new()
+	_journal_panel.add_child(stack)
+	var close:=Button.new()
+	close.text="Cerrar · Esc"
+	close.pressed.connect(_close_journal)
+	stack.add_child(close)
+	_journal_notice=Label.new()
+	_journal_notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	stack.add_child(_journal_notice)
+	var scroll:=ScrollContainer.new()
+	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	scroll.custom_minimum_size=Vector2(620,420)
+	stack.add_child(scroll)
+	var content:=VBoxContainer.new()
+	content.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	scroll.add_child(content)
+	_rebirth_view=RebirthView.new()
+	content.add_child(_rebirth_view)
+	content.add_child(HSeparator.new())
+	_season_view=SeasonView.new()
+	content.add_child(_season_view)
+	_journal_panel.hide()
+
+func _journal_open()->bool:
+	return is_instance_valid(_journal_panel) and _journal_panel.visible
+
+func _close_journal()->void:
+	if not _journal_open():return
+	_journal_panel.hide()
+	var p:=_actor as Player
+	if p!=null:
+		p.inventory_open=false
+		p.block_menu_click=true
+
+func _toggle_journal()->void:
+	if _journal_open():
+		_close_journal()
+		return
+	var p:=_actor as Player
+	if not _hub_contracts_available() or p==null or _busy(p) or not is_instance_valid(_endgame):return
+	var ok:=_endgame.flush()
+	var state:=_endgame.snapshot()
+	_season_view.refresh(state,true,[])
+	var progress:Dictionary=p.progression.snapshot()
+	var identity:Dictionary={"characterId":state.characterId,"cls":p.character_class,"revision":int(progress.receiptCount),"level":int(progress.level),"paragonRank":int(progress.paragonRank),"rebirthCount":0,"ruleset":"legacy-v43"}
+	_rebirth_view.refresh(identity,identity.duplicate(true),true)
+	var info:=_endgame.inspection()
+	_journal_notice.text="Prueba local UTC · sin premios, guardados ni ejecución de renacer."
+	if not ok or info.rejected>0:_journal_notice.text+=" · Registro limitado: "+str(info.buffered)+" pendientes."
+	if info.expired:_journal_notice.text+=" · Período cerrado."
+	_journal_panel.show()
+	p.inventory_open=true
+
+func _journal_input(p:Player)->void:
+	if not _journal_open():return
+	if Input.is_action_just_pressed("close_menu"):_close_journal()
+	p.inventory_open=p.inventory_open or _journal_open()
 
 func _busy(p:Player)->bool:
 	return not p.active or not p.health.alive() or p.inventory_open or p.attack_timer>0 or p.skill_timer>0 or p.dodge_timer>0
@@ -564,7 +663,9 @@ func _return_dungeon()->bool:
 		next.queue_free()
 		return false
 	_dungeon_results[_return_region.siteId]="completed" if action=="complete" else "abandoned"
-	if _dungeon is RiftPilot:_last_rift_result=_dungeon.snapshot().result.duplicate(true)
+	if _dungeon is RiftPilot:
+		_last_rift_result=_dungeon.snapshot().result.duplicate(true)
+		if action=="complete" and is_instance_valid(_endgame):_endgame.rift(_last_rift_result,int(p.progression.snapshot().level))
 	p.clear_basic_flights()
 	if p.skill_runtime!=null:p.skill_runtime.clear_flights()
 	remove_child(_dungeon)
@@ -595,6 +696,7 @@ func _tick_dungeon(delta:float)->void:
 	p.inventory_open=(is_instance_valid(_contract_panel) and _contract_panel.visible) or get_viewport().gui_get_focus_owner() is LineEdit
 	_inventory_input(p)
 	_skill_input(p)
+	_journal_input(p)
 	if is_instance_valid(_contract_panel) and _contract_panel.visible and Input.is_action_just_pressed("close_menu"):_close_contracts()
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
 	if not p.inventory_open and Input.is_action_just_pressed("interact") and _return_dungeon():return
@@ -622,6 +724,7 @@ func _physics_process(delta:float)->void:
 	p.inventory_open=(is_instance_valid(_contract_panel) and _contract_panel.visible) or get_viewport().gui_get_focus_owner() is LineEdit
 	_inventory_input(p)
 	_skill_input(p)
+	_journal_input(p)
 	if is_instance_valid(_contract_panel) and _contract_panel.visible and Input.is_action_just_pressed("close_menu"):_close_contracts()
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
 	if not p.inventory_open and Input.is_action_just_pressed("interact"):
