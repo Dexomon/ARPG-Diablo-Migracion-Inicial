@@ -23,7 +23,7 @@ func consume(s:Dictionary,confirmed:bool,visible_ids:Array)->Array[Dictionary]:
 		if row.get("guardian")==true:
 			if row.id==s.guardianId:_emit(out,"guardian","Guardián presente",Color("#e8a9f0"))
 			continue
-		var parts:Array=row.id.split("/")
+		var parts:PackedStringArray=row.id.split("/")
 		if parts.size()==3 and parts[0]=="wave" and parts[1].is_valid_int() and parts[2].is_valid_int() and int(parts[1])>0 and int(parts[2])>=0:
 			_emit(out,"wave/"+parts[1],"Oleada "+parts[1]+" · enemigos visibles",Color("#81d9f0"))
 	if s.guardianReady:_emit(out,"ready","Objetivo de progreso alcanzado",Color("#d8bf8d"))
