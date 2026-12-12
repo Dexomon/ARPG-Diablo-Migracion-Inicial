@@ -3,6 +3,7 @@ extends Node
 ## population provider. No account, rewards, save, campaign or travel authority.
 signal member_defeated(id:String)
 signal defeat_recorded(event:Dictionary)
+signal reward_confirmed(event:Dictionary,profile:Dictionary,difficulty:int)
 const Enemy=preload("res://scripts/enemy.gd")
 const View=preload("res://scripts/world/region_v2_view.gd")
 const RegionBridge=preload("res://scripts/integration/region_scene_bridge.gd")
@@ -159,7 +160,9 @@ func _on_defeat(actor:Node3D,id:String)->void:
 	member_defeated.emit(id)
 	var profile:Dictionary=actor.encounter_profile
 	var archetype:String=profile.archetype
-	defeat_recorded.emit({"id":"region/"+id,"archetype":archetype,"activityId":"region","level":int(profile.level),"elite":archetype=="élite"})
+	var event:Dictionary={"id":"region/"+id,"archetype":archetype,"activityId":"region","level":int(profile.level),"elite":archetype=="élite"}
+	defeat_recorded.emit(event.duplicate(true))
+	reward_confirmed.emit(event,profile.duplicate(true),int(_view.context().difficultyIndex))
 
 func _alert_pack(actor:Node3D)->void:
 	if not is_instance_valid(_target):return
