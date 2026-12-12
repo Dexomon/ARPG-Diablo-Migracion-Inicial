@@ -38,6 +38,30 @@ func configure(start:String,seed:int,level:int,difficulty:int)->bool:
 	_access=access
 	return true
 
+# Only actual bound player progression can expand access. Contexts already
+# assigned never change, so layout/defeat/fog IDs remain stable.
+func expand_access(actor:CharacterBody3D,population:Population,view:View)->bool:
+	if _current.is_empty() or not is_instance_valid(actor) or not actor.health.alive() or not is_instance_valid(population) or not population.belongs_to(view,actor) or not _matches(view,_current):return false
+	return _expand_level(int(actor.progression.snapshot().level))
+
+# While inside a nested expedition, the owner may defer expansion until
+# it returns and the normal view/population pair is again authoritative.
+func _expand_level(level:int)->bool:
+	if level<=_level or level>70:return false
+	for row in World.list_regions():
+		var meta:=Regions.get_region(row.id)
+		if meta.is_empty() or level<meta.minLevel or _contexts.has(row.id):continue
+		_contexts[row.id]={"level":mini(level,meta.maxLevel),"difficultyIndex":_difficulty}
+		_access.append(row.id)
+	for hub in World.list_hubs():
+		if _access.has(hub.entryZone) and not _access.has(hub.id):_access.append(hub.id)
+	_level=level
+	_revision+=1
+	return true
+
+func access_snapshot()->Dictionary:
+	return {"level":_level,"regions":_contexts.duplicate(true),"accessible":_access.duplicate(),"revision":_revision}
+
 func current()->String:return _current
 func difficulty()->int:return _difficulty
 func revision()->int:return _revision
