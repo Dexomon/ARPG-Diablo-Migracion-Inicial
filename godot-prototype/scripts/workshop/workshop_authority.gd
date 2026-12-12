@@ -21,6 +21,7 @@ var _merchant_buyback := {}
 var _merchant_pending_receipt := ""
 const ECON := "res://loot/economy_api.gd"
 const GEMS := "res://loot/gems_api.gd"
+const RIFT_XP_PREFIX := "rift-xp/"
 const GEM_COMMANDS := ["add", "insert", "remove", "combine"]
 const ECON_COMMANDS := ["star", "enchant", "reforge", "fabricate", "salvage"]
 var _gems: Script
@@ -259,7 +260,7 @@ func execute(type: String, fields: Dictionary = {}, receipt: String = "") -> Dic
 	if receipt.is_empty():
 		_sequence += 1
 		receipt = "workshop/%s/%d" % [_run_id, _sequence]
-	if receipt in _shop.receipts or receipt in _economy.receipts:
+	if receipt.begins_with(RIFT_XP_PREFIX + "v2/") or receipt in _shop.receipts or receipt in _economy.receipts:
 		return {}
 	var cmd := fields.duplicate(true)
 	cmd.id = receipt
@@ -411,6 +412,40 @@ func credit_encounter(context: Dictionary, claim_id: String) -> Dictionary:
 	changed.emit()
 	_busy = false
 	return result.gain.duplicate(true)
+
+# Internal settlement only. The normal execute/quote interface cannot grant XP.
+func _credit_rift_gem(claim: String, tier: int, gem_id: String) -> bool:
+	if _busy or not ready() or _inventory.level != 70 or gem_id.is_empty():
+		return false
+	if not claim.begins_with("v2/") or claim not in _economy.claims or "income/" + claim not in _economy.receipts:
+		return false
+	for wrapper in _shop.items:
+		if _inventory.is_stashed(wrapper.original.id):
+			for gem in wrapper.sockets:
+				if gem != null and gem.id == gem_id:
+					return false
+	var receipt := RIFT_XP_PREFIX + claim
+	if receipt in _economy.receipts:
+		return false
+	var outcome: Dictionary = _gems.transact(_shop, {
+		"type":"riftXp", "id":receipt, "riftId":claim,
+		"tier":tier, "inTime":true, "gemId":gem_id
+	})
+	if outcome.is_empty():
+		return false
+	var candidate: Dictionary = outcome.state
+	if not _validate_equipment(_inventory.equipment(), candidate):
+		return false
+	if _econ.verify_economy(_economy, candidate).is_empty():
+		return false
+	if cube_ready() and _resonance.verify(_cube, candidate, _economy).is_empty():
+		return false
+	_busy = true
+	_shop = candidate
+	_invalidate_preview()
+	changed.emit()
+	_busy = false
+	return true
 
 # On a fresh authority, the restored wrapper IDs must be exactly the inventory's
 # owned IDs. Both ledgers and every gem/affix history are validated together.
