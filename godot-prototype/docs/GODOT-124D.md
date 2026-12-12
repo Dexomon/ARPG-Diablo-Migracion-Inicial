@@ -1,0 +1,2 @@
+# GODOT-124D
+Ten actual nested entry/return transitions over five disposable cycles (alternating dungeon/normal rift), using 123D driver and A pilot. Checks old region/population/nested/map weakrefs after queue_free, current view ownership and signal counts, map/progress visibility, candidate HUD/event/dungeon/wave/controls cleanup and duplicate children. Records actual node/resource counts only when run. Explicit opt-in, no production mounting, no save. Engine smoke and runner written, not executed; no claim of leak-free engine or rendering.
