@@ -1,0 +1,2 @@
+# GODOT-103D — Goblin realm art
+Five palettes keyed to B 072B real references (67abeb4e502f3b60327747197fd0ff0af275da29). Decorative arches, chest shells (never interactive), faerie mushrooms; no terrain creation, portal, creature spawn or drop. Existing B roster ID retained in kit metadata, no model required. Requires A-confirmed visible discovered reference and approved nonwalkable cell. 24 props cap. 25 JS checks on source-derived kit IDs and assets. GDScript smoke authored, not executed. No visual certification.
