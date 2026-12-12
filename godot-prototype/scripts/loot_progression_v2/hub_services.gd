@@ -4,6 +4,15 @@ const GemPanel = preload("res://scripts/loot_progression_v2/gem_panel.gd")
 const Rewards = preload("res://scripts/integration/world_v2_rewards.gd")
 const Player = preload("res://scripts/player.gd")
 
+const InventoryPanel = preload("res://scripts/items/inventory_panel.gd")
+const Artisan = preload("res://scripts/ui/artisan_panel.gd")
+const Jeweler = preload("res://scripts/ui/socket_panel.gd")
+const Advanced = preload("res://scripts/workshop/workshop_panel.gd")
+
+var backpack: InventoryPanel
+var at_hub: Callable
+var _jeweler: Jeweler
+var _advanced: Advanced
 var rewards: Rewards
 var player: Player
 var can_open: Callable
@@ -23,7 +32,51 @@ func _ready() -> void:
 	var gems := GemPanel.new()
 	gems.rewards = rewards
 	_register(gems)
+	_advanced = Advanced.new()
+	_jeweler = Jeweler.new()
+	_jeweler.open_inventory = _return_to_inventory
+	_jeweler.open_legacy = _open_advanced
+	var smith := Artisan.new()
+	smith.open_gems = _show.bind(_jeweler)
+	smith.open_workshop = _open_affixes
+	for service in [_advanced, _jeweler, smith]:
+		service.inventory = rewards.inventory
+		service.authority = rewards.workshop
+		_register(service)
+	_action("Herrero", smith)
+	_action("Joyero", _jeweler)
 	_action("XP de gemas", gems)
+
+func _open_advanced() -> void:
+	_show(_advanced)
+
+func _open_affixes() -> void:
+	_show(_advanced)
+	_advanced.show_affixes()
+
+func _return_to_inventory() -> void:
+	if _active != _jeweler:
+		return
+	close()
+	backpack.toggle()
+	player.inventory_open = true
+	backpack.panel.focus_mode = Control.FOCUS_ALL
+	backpack.panel.grab_focus()
+
+func open_loose_gem(id: String) -> void:
+	if opened() or not backpack.panel.visible:
+		return
+	if not at_hub.call():
+		backpack.message.text = "Volvé al refugio para visitar al joyero."
+		return
+	for gem in rewards.workshop.snapshot().shop.loose:
+		if gem.id == id:
+			backpack.panel.hide()
+			_show(_jeweler)
+			_jeweler.focus_gem(id)
+			return
+	backpack.refresh()
+	backpack.message.text = "La gema ya no está suelta."
 
 func _register(screen) -> void:
 	add_child(screen)
@@ -44,16 +97,26 @@ func _enter(screen: CanvasLayer, button: Button) -> void:
 	_show(screen)
 
 func _show(screen) -> void:
+	if screen == _active:
+		return
+	# Set the new owner before hiding the previous panel. A handoff must
+	# not unlock movement or settle pending loot midway through a quote.
+	var previous := _active
 	_active = screen
+	if is_instance_valid(previous):
+		previous.get("panel").hide()
+	buttons.get_parent().hide()
 	player.inventory_open = true
 	player.block_menu_click = true
 	_shade.show()
 	screen.toggle()
+	screen.panel.grab_focus()
 
 func _visibility_changed(screen) -> void:
 	if screen != _active or screen.panel.visible or not is_inside_tree():
 		return
 	_active = null
+	buttons.get_parent().show()
 	_shade.hide()
 	player.inventory_open = false
 	player.block_menu_click = true
@@ -71,6 +134,8 @@ func close() -> void:
 
 func detach() -> void:
 	_active = null
+	buttons.get_parent().show()
+	backpack.open_gem = Callable()
 	for button in buttons.get_children():
 		buttons.remove_child(button)
 		button.queue_free()
