@@ -635,6 +635,7 @@ func _bind_reward_mode(p:Player)->void:
 	add_child(_inventory_panel)
 	if is_instance_valid(_services):add_child(_services)
 	_rewards.workshop.changed.connect(_refresh_reward_stats)
+	_rewards.paragon.changed.connect(_refresh_reward_stats)
 	p.progression.changed.connect(func(_result):_refresh_reward_stats())
 	_refresh_reward_stats()
 

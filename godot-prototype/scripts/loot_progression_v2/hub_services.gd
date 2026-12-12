@@ -11,6 +11,8 @@ const Advanced = preload("res://scripts/workshop/workshop_panel.gd")
 
 const Cube = preload("res://scripts/workshop/cube_panel.gd")
 
+const ParagonPanel = preload("res://scripts/loot_progression_v2/paragon_panel.gd")
+var _paragon_button: Button
 var _shortcuts := {}
 var backpack: InventoryPanel
 var at_hub: Callable
@@ -58,6 +60,20 @@ func _ready() -> void:
 		_register(cube)
 		var button := _action("Cubo · C", cube, "cube")
 		button.tooltip_text = "Poderes y conjuntos. Las recetas requieren nivel 70 y Maestro."
+
+	var allocation := ParagonPanel.new()
+	allocation.paragon = rewards.paragon
+	allocation.progression = rewards.progression_authority()
+	_register(allocation)
+	_paragon_button = _action("Paragon · P", allocation, "paragon")
+	rewards.paragon.changed.connect(_point_count)
+	allocation.progression.changed.connect(func(_result): _point_count())
+	_point_count()
+
+func _point_count() -> void:
+	var available := rewards.paragon.available()
+	_paragon_button.text = "Paragon · P" if available == 0 else "Paragon · P (%d)" % available
+	_paragon_button.tooltip_text = "Puntos libres: %d. Se desbloquean a nivel 70." % available
 
 # Reuse the configured input actions. Typing in a search or the seed field
 # must never open a service or dismiss a transaction.
