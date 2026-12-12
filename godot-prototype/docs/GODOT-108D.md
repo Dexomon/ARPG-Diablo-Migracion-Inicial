@@ -1,0 +1,2 @@
+# GODOT-108D — Rebirth quote preview
+Uses actual RebirthRules.quote, source 1c12982f3a7830559d62ee51d8edb1447dcea018; no duplicate eligibility formula or reward constants. Displays retain/reset and exact quoted benefits, level/Paragon/ruleset failure, acknowledgement resets whenever quote changes. Checkbox local only; no signal, commit, save, reroll or claim. 10 source-field checks executed in V8; smoke authored, not run. Candidate passive view.
