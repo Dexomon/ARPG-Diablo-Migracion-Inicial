@@ -666,7 +666,9 @@ func _return_dungeon()->bool:
 	_dungeon_results[_return_region.siteId]="completed" if action=="complete" else "abandoned"
 	if _dungeon is RiftPilot:
 		_last_rift_result=_dungeon.snapshot().result.duplicate(true)
-		if action=="complete" and is_instance_valid(_endgame):_endgame.rift(_last_rift_result,int(p.progression.snapshot().level))
+		if action=="complete":
+			if is_instance_valid(_endgame):_endgame.rift(_last_rift_result,int(p.progression.snapshot().level))
+			if is_instance_valid(_rewards) and not _rewards.record_rift(_dungeon._run):push_warning("Activity reward pending: "+str(_last_rift_result.receiptId))
 	p.clear_basic_flights()
 	if p.skill_runtime!=null:p.skill_runtime.clear_flights()
 	remove_child(_dungeon)
@@ -688,6 +690,9 @@ func _return_dungeon()->bool:
 	_sync_act_access()
 	_configure_map()
 	_status.text="Expedición terminada · "+str(_journey.current())
+	if not _last_rift_result.is_empty() and is_instance_valid(_rewards):
+		var receipt:=_rewards.activity_receipt(str(_last_rift_result.get("receiptId","")))
+		if not receipt.is_empty():_status.text+=" · Premio de fisura "+("registrado" if receipt.complete else "pendiente")
 	_update_camera()
 	return true
 
