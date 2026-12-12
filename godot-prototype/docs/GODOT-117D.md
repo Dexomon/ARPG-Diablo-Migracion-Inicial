@@ -1,0 +1,2 @@
+# GODOT-117D
+Audit actual five-offer board and existing panel: display state, progress, disabled flags, focusability, button bounds and no claims. Isolated QA runner generates canonical offers via disposable Board.configure, then exercises real panel at three viewport sizes. Completed-state display fixture is synthetic, never calls accept/claim; checks board unchanged. Initial focus measured only if engine runs; traversal and text clipping still manual. Both GDScript tests written, not run. No alternate live panel.

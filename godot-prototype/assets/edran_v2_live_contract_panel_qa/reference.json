@@ -1,0 +1,19 @@
+{
+  "panel": "16bbcf4ec62c57b0d240eaff1f07f44bf727c7f1",
+  "board": "79d911cb5516eb803c3214e7890d4ecc63355529",
+  "resolutions": [
+    [
+      960,
+      540
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "engine": false
+}
