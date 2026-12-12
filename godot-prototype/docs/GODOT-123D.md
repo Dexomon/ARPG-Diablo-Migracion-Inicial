@@ -1,0 +1,2 @@
+# GODOT-123D
+Extends 111D and 087D with actual A pilot transition driver. Measures eight tagged stages: region, real gate to hub, fresh ruins selector, dungeon, exact return, fresh hub selector, normal rift, exact return. Fresh loads are not misreported as canonical travel. Uses real frame intervals and memory/nodes/resources only when --edran-nested-budget executed, no metrics fabricated. Actual player survives or failure is reported. No production telemetry. Driver/smoke/runner written, not run here; no Godot or checkout. Integration requires A scene.

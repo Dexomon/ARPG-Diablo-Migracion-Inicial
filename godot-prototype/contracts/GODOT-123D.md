@@ -1,0 +1,1 @@
+Standalone disposable pilot driver and opt-in measurement only. Actual gate and nested entry/return; selector resets explicitly labeled. 087D interval collector, no GPU/FPS inference, no saves/telemetry. Missing A pilot is blocker.
