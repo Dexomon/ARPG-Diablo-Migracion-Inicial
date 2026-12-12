@@ -135,12 +135,41 @@ func _run() -> void:
 	current_scene = scene
 	await process_frame
 	check(scene.workshop.ready() and scene.workshop_panel != null and scene.player.stat_preview.mode == "balance_workshop_preview", "arena enables workshop")
-	check(scene.workshop_panel.toggle() and not scene.workshop_panel.toggle(), "UI toggle")
+	# The jeweler owns gems. Stars are a two-step operation at the smith.
+	scene._toggle_menu(scene.workshop_panel)
+	check(scene.workshop_panel.panel.visible and paused, "workshop opens and pauses the arena")
+	scene._toggle_menu(scene.workshop_panel)
+	check(not scene.workshop_panel.panel.visible and not paused, "closing workshop releases pause")
 	check(scene.inventory.add(original), "canonical ownership signal")
-	check(scene.workshop_panel.toggle() and scene.workshop_panel.pieces.item_count == 1,"opening workshop refreshes current ownership")
-	scene.workshop_panel.pieces.select(0)
-	scene.workshop_panel._inspect()
-	check(scene.workshop_panel.details.text.contains("Estrellas: 0/5"), "UI detail")
-	scene.workshop_panel._action("star")
-	check(scene.workshop.inspect(item_id).stars == 1 and scene.workshop_panel.details.text.contains("Estrellas: 1/5"), "UI action and refresh")
+	var smith = scene.artisan_panel
+	scene._toggle_menu(smith)
+	smith._tabs[2].pressed.emit()
+	var target := -1
+	for index in smith._list.item_count:
+		if smith._list.get_item_metadata(index).id == item_id:
+			target = index
+			break
+	check(target >= 0, "smith lists the owned instance alongside any starter gear")
+	if target >= 0:
+		smith._list.select(target)
+		smith._list.item_selected.emit(target)
+		check(smith._details.text.contains("Estrellas: 0/5") and not smith._confirm.disabled, "star detail and availability")
+		var preview: Dictionary = scene.workshop.snapshot()
+		var price: Dictionary = scene.workshop.quote("star", {"itemId":item_id}).cost
+		smith._confirm.pressed.emit()
+		check(not smith._cancel_button.disabled and scene.workshop.snapshot() == preview, "review does not spend resources")
+		smith._cancel_button.pressed.emit()
+		check(smith._cancel_button.disabled and scene.workshop.snapshot() == preview, "cancel keeps the full workshop state")
+		smith._confirm.pressed.emit()
+		smith._confirm.pressed.emit()
+		var paid: Dictionary = scene.workshop.snapshot()
+		check(scene.workshop.inspect(item_id).stars == 1 and smith._details.text.contains("Estrellas: 1/5"), "confirmed star refreshes the selected piece")
+		check(paid.economy.receipts.size() == preview.economy.receipts.size() + 1, "single transaction receipt")
+		for currency in price:
+			var old_balance: Dictionary = preview.shop.wallet if currency in preview.shop.wallet else preview.economy.stock
+			var new_balance: Dictionary = paid.shop.wallet if currency in paid.shop.wallet else paid.economy.stock
+			check(new_balance[currency] == old_balance[currency] - price[currency], "exact debit for " + currency)
+	scene._close_panels()
+	scene.queue_free()
+	await process_frame
 	finish()
