@@ -9,6 +9,9 @@ const Progression=preload("res://scripts/progression/progression.gd")
 const Population=preload("res://scripts/integration/world_v2_population.gd")
 const Journey=preload("res://scripts/integration/world_v2_journey.gd")
 const ExplorerMap=preload("res://scripts/ui/world_v2_explorer_map.gd")
+const RegionalEvents=preload("res://scripts/integration/world_v2_regional_events.gd")
+var _events:RegionalEvents
+var _event_status:Label
 var _map:ExplorerMap
 var _explored_regions:Dictionary={}
 var _journey:Journey
@@ -38,6 +41,8 @@ func _ready()->void:
 	stack.add_child(_combat_status)
 	_travel_prompt=Label.new()
 	stack.add_child(_travel_prompt)
+	_event_status=Label.new()
+	stack.add_child(_event_status)
 	_markers.button_pressed=false
 	if is_instance_valid(_view):_view.set_member_preview(false)
 	var hint:=Label.new()
@@ -81,6 +86,7 @@ func _load_region()->void:
 	if not is_instance_valid(_view) or _view==previous:return
 	_population=null
 	_journey=null
+	_events=null
 	_explored_regions.clear()
 	if not _ready_for_combat:
 		_status.text+=" · Balance no disponible; combate desactivado."
@@ -124,6 +130,8 @@ func _load_region()->void:
 	_view.add_child(pop)
 	_journey=Journey.new()
 	if not _journey.configure(projection.layout.zoneId,projection.layout.seed,level,projection.layout.difficultyIndex):_journey=null
+	_events=RegionalEvents.new()
+	_events.bind(_view,pop,p)
 	pop.tick()
 	_view.set_member_preview(_markers.button_pressed)
 	_configure_map()
@@ -152,6 +160,7 @@ func _travel_gate()->bool:
 		return false
 	# No physics frame between prepare and swap. Same player and progression.
 	p.clear_basic_flights()
+	if is_instance_valid(_events):_events.leave()
 	if is_instance_valid(_map):_explored_regions[q.from]=_map.explored()
 	remove_child(_view)
 	_view.queue_free()
@@ -160,6 +169,7 @@ func _travel_gate()->bool:
 	_view.add_child(pop)
 	p.global_position=_view.arrival_position()
 	p.velocity=Vector3.ZERO
+	if is_instance_valid(_events):_events.bind(_view,pop,p)
 	pop.tick()
 	_view.set_member_preview(_markers.button_pressed)
 	for i in range(_regions.size()):
@@ -179,7 +189,11 @@ func _physics_process(delta:float)->void:
 		return
 	p.inventory_open=get_viewport().gui_get_focus_owner() is LineEdit
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
-	if not p.inventory_open and Input.is_action_just_pressed("interact"):_travel_gate()
+	if not p.inventory_open and Input.is_action_just_pressed("interact"):
+		if not _travel_gate() and is_instance_valid(_events):_events.start()
+	if is_instance_valid(_events) and not get_tree().paused:
+		_events.advance(delta)
+		if is_instance_valid(_event_status):_event_status.text=_events.caption()
 	if is_instance_valid(_map):
 		_map.update_marker(_view.cell_at(p.global_position))
 		if not p.inventory_open and Input.is_action_just_pressed("local_map"):_map.toggle_overview()

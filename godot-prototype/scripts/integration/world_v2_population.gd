@@ -1,6 +1,7 @@
 extends Node
 ## Transient V2 pilot. Real Enemy nodes, canonical Balance profiles, one
 ## population provider. No account, rewards, save, campaign or travel authority.
+signal member_defeated(id:String)
 const Enemy=preload("res://scripts/enemy.gd")
 const View=preload("res://scripts/world/region_v2_view.gd")
 const RegionBridge=preload("res://scripts/integration/region_scene_bridge.gd")
@@ -154,6 +155,7 @@ func _on_defeat(actor:Node3D,id:String)->void:
 	var key:String=_group_of[id]
 	_live_groups[key].erase(id)
 	if _live_groups[key].is_empty():_live_groups.erase(key)
+	member_defeated.emit(id)
 
 func _alert_pack(actor:Node3D)->void:
 	if not is_instance_valid(_target):return
