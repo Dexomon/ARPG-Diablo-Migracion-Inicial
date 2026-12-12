@@ -1,0 +1,1 @@
+project(evidence,hint,discovery) is passive; evidence confirmed/accessConfirmed/variantId plus clueConfirmed or discoveryConfirmed+visible. Never forward route, secret identifiers or undiscovered coordinates. A authenticates evidence.

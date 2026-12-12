@@ -1,0 +1,2 @@
+# GODOT-102D — Secret POI presentation
+Consumes explicitly confirmed evidence and separate B 092B hint/project outputs (source 45333e8472ec2e85c4f1a0a38a2b17276d3000fb). Hidden clues never include a position; discovered point only with visible confirmation and matching variant ID. Raw route/return route never forwarded; no reveal, keys, teleport or state mutation. 96 executed JS reference assertions, 32 evidence combinations. GDScript smoke written, not executed. Candidate passive label, not integrated.
