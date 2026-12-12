@@ -398,6 +398,15 @@ func _refresh_reward_stats()->void:
 		p.apply_calibrated_stats(false)
 	var info:=_rewards.inspection()
 	_reward_status.text="I · Mochila %d/%d · Oro %d · Pendientes %d"%[info.bag,_rewards.inventory.capacity,info.gold,info.pending]
+	_sync_act_access()
+
+func _sync_act_access()->void:
+	var p:=_actor as Player
+	if p==null or not is_instance_valid(_journey) or not is_instance_valid(_view) or not is_instance_valid(_population):return
+	if not _journey.expand_access(p,_population,_view):return
+	if is_instance_valid(_map):_explored_regions[_journey.current()]=_map.explored()
+	_configure_map()
+	_refresh_contracts()
 
 func _record_reward(event:Dictionary,profile:Dictionary,difficulty:int)->void:
 	if not is_instance_valid(_rewards):return
@@ -565,6 +574,7 @@ func _return_dungeon()->bool:
 	pop.tick()
 	_view.set_member_preview(_markers.button_pressed)
 	_clear_dungeon_map()
+	_sync_act_access()
 	_configure_map()
 	_status.text="Expedición terminada · "+str(_journey.current())
 	_update_camera()
