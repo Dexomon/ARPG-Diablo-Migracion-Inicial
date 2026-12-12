@@ -71,6 +71,7 @@ var _class_choice:OptionButton
 var _combat_status:Label
 var _ready_for_combat:=false
 var _status_left:=0.0
+var _reward_retry_left:=0.0
 var _returning:=false
 
 func _ready()->void:
@@ -435,7 +436,7 @@ func _refresh_reward_stats()->void:
 		p.stat_preview=stats
 		p.apply_calibrated_stats(false)
 	var info:=_rewards.inspection()
-	_reward_status.text="I · Mochila %d/%d · Oro %d · Pendientes %d"%[info.bag,_rewards.inventory.capacity,info.gold,info.pending]
+	_reward_status.text="I · Mochila %d/%d · Oro %d · Objetos pendientes %d · Recibos %d"%[info.bag,_rewards.inventory.capacity,info.gold,info.pending,info.queued]
 	_sync_act_access()
 
 func _sync_act_access()->void:
@@ -713,6 +714,14 @@ func _tick_dungeon(delta:float)->void:
 	_update_camera()
 
 func _physics_process(delta:float)->void:
+	_reward_retry_left-=delta
+	if _reward_retry_left<=0.0:
+		_reward_retry_left=.5
+		if is_instance_valid(_rewards):
+			var before:=_rewards.inspection()
+			if before.queued>0 or before.pending>0:
+				_rewards.retry_pending()
+				if _rewards.inspection()!=before:_refresh_reward_stats()
 	if is_instance_valid(_dungeon):
 		_tick_dungeon(delta)
 		return

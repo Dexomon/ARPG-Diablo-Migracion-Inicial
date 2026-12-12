@@ -13,6 +13,7 @@ const Rules=preload("res://scripts/activities/activity_rules.gd")
 const DungeonBridge=preload("res://scripts/integration/dungeon_scene_bridge.gd")
 const MAX_EVENTS:=4096
 const MAX_PENDING:=128
+const RETRY_BATCH:=8
 var loot:=Loot.new()
 var stats:=Equipment.new()
 var inventory:=Inventory.new()
@@ -28,6 +29,11 @@ var _seed:=0
 var _receipts:Dictionary={}
 var _pending:Dictionary={}
 var _busy:=false
+var _queue:Array[String]=[]
+var _pending_limit:=MAX_PENDING
+
+func _init(pending_limit:int=MAX_PENDING)->void:
+	_pending_limit=clampi(pending_limit,1,MAX_PENDING)
 
 func configure(progress,battle,cls:String,seed:int,difficulty:int)->bool:
 	if not _id.is_empty() or not battle.ready() or seed<0 or seed>4294967295 or difficulty not in range(4):return false
@@ -51,43 +57,62 @@ func preview()->Dictionary:
 func _context(id:String,source:String,level:int,difficulty:int,player_level:int)->Dictionary:
 	return {"encounterId":_id,"rewardId":id,"source":source,"encounterLevel":level,"difficultyIndex":difficulty,"cls":inventory.character_class,"playerLevel":player_level,"unlockedTorment":0,"highestRift":0}
 
+func _claim_key(id:String)->String:
+	# Canonical Loot valid_key allows at most 128 UTF-16 units. A full
+	# region/expedition ID plus the session prefix may exceed it.
+	return "v2/"+(_id+"/"+id).sha256_text()
+
+func _completed(row:Dictionary)->bool:
+	return row.income and row.loot and row.progress
+
 func record(event:Dictionary,profile:Dictionary,difficulty:int)->bool:
-	if _busy or not workshop.ready() or difficulty not in range(4) or not Rules.ascii_id(event.get("id"),128) or event.get("level")!=profile.get("level") or event.get("archetype")!=profile.get("archetype"):return false
+	if _busy or not workshop.ready() or difficulty not in range(4) or not Rules.shape(event,["id","archetype","activityId","level","elite"]):return false
+	if not Rules.ascii_id(event.id,128) or not Rules.integer(event.level,1,70) or not Rules.member(event.archetype,Rules.ARCHETYPES) or not Rules.member(event.activityId,Rules.LOCATIONS) or not event.elite is bool or event.elite!=(event.archetype=="élite"):return false
+	if event.level!=profile.get("level") or event.archetype!=profile.get("archetype"):return false
 	var id:String=event.id
 	var source:=DungeonBridge.loot_source(event.archetype)
 	if source.is_empty() or _battle.encounter(int(event.level),difficulty,event.archetype)!=profile:return false
 	if not _receipts.has(id):
 		if _receipts.size()>=MAX_EVENTS:return false
-		var level:int=_progress.snapshot().level
-		var xp:float=_battle.xp(profile,level)
-		if not is_finite(xp) or xp<0:return false
-		_receipts[id]={"event":event.duplicate(true),"profile":profile.duplicate(true),"difficulty":difficulty,"source":source,"level":level,"xp":xp,"income":false,"loot":false,"progress":false}
+		_receipts[id]={"event":event.duplicate(true),"profile":profile.duplicate(true),"difficulty":difficulty,"source":source,"level":0,"xp":0.0,"income":false,"loot":false,"progress":false}
+		_queue.append(id)
 	var row:Dictionary=_receipts[id]
 	if row.event!=event or row.profile!=profile or row.difficulty!=difficulty:return false
-	return _settle(id)
+	if _completed(row):return true
+	retry_pending()
+	return _completed(_receipts[id])
 
 func _settle(id:String)->bool:
 	var row:Dictionary=_receipts[id]
+	# FIFO: a blocked item cannot make a later receipt advance the level
+	# before the earlier income/loot/XP legs have been settled.
+	if not row.loot and _pending.size()>=_pending_limit:return false
 	_busy=true
-	# Income uses current canonical inventory level; do it before the XP leg.
+	if row.level==0:
+		var level:int=_progress.snapshot().level
+		var xp:float=_battle.xp(row.profile,level)
+		if not is_finite(xp) or xp<0:
+			_busy=false
+			return false
+		row.level=level
+		row.xp=xp
+	var claim:=_claim_key(id)
 	if not row.income:
 		if inventory.level!=row.level:
 			_busy=false
 			return false
-		var gain:=workshop.credit_encounter(_context(id,row.source,int(row.event.level),row.difficulty,row.level),_id+"/"+id)
+		var gain:=workshop.credit_encounter(_context(id,row.source,int(row.event.level),row.difficulty,row.level),claim)
 		row.income=not gain.is_empty()
-	if row.income and not row.loot and _pending.size()<MAX_PENDING:
+	if row.income and not row.loot:
 		var item:=_issuer.issue_enemy(id,row.source,int(row.event.level),inventory.character_class,row.level,row.difficulty)
 		row.loot=_issuer.has_receipt(id)
 		if not item.is_empty():_pending[id]=item
 	if row.income and row.loot and not row.progress:
-		# A canonical zero-XP encounter still earns its independent income/loot.
-		row.progress=row.xp==0.0 or not _progress.grant(_id+"/"+id,row.xp).is_empty()
+		row.progress=row.xp==0.0 or not _progress.grant(claim,row.xp).is_empty()
 		inventory.level=_progress.snapshot().level
 	_receipts[id]=row
 	_busy=false
-	collect_pending()
-	return row.income and row.loot and row.progress
+	return _completed(row)
 
 func collect_pending()->int:
 	if _busy:return 0
@@ -102,12 +127,17 @@ func collect_pending()->int:
 	_busy=false
 	return collected
 
-func retry_pending()->void:
+func retry_pending()->int:
+	if _busy:return 0
 	collect_pending()
-	for id in _receipts:
-		var row:Dictionary=_receipts[id]
-		if not (row.income and row.loot and row.progress):
-			if not _settle(id):break
+	var settled:=0
+	while not _queue.is_empty() and settled<RETRY_BATCH:
+		var id:String=_queue.front()
+		if not _settle(id):break
+		_queue.pop_front()
+		settled+=1
+		collect_pending()
+	return settled
 
 func compare(id:String)->Dictionary:
 	var old:=preview()
@@ -133,4 +163,4 @@ func inspection()->Dictionary:
 	var completed:=0
 	for row in _receipts.values():
 		if row.income and row.loot and row.progress:completed+=1
-	return {"events":_receipts.size(),"completed":completed,"pending":_pending.size(),"pieces":_issuer.piece_count() if _issuer!=null else 0,"gold":workshop.wallet_gold(),"bag":inventory.bag_count(),"level":inventory.level}
+	return {"events":_receipts.size(),"completed":completed,"pending":_pending.size(),"queued":_queue.size(),"pendingLimit":_pending_limit,"queueLimit":MAX_EVENTS,"pieces":_issuer.piece_count() if _issuer!=null else 0,"gold":workshop.wallet_gold(),"bag":inventory.bag_count(),"level":inventory.level}
