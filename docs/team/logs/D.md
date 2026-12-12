@@ -299,3 +299,11 @@ Smokes escritos, no ejecutados; sin visual/FPS. 26 archivos nuevos en este tramo
 - 099D #339 HEAD 5184ed8afe8e1cb71b0deae88f0803017b0aba98 tree 535b750c063e8780dfabba2e60a860de286c5f15: marcadores de eventos confirmados, 400 checks V8; no crea estado, temporizador ni recompensa.
 - 100D #340 HEAD dc9f75c486b8d19b2160842782e0283bc64086d1 tree 9ff3625632156348db422d613b25db97a77cde43: 15 variantes de monumentos decorativos de entradas según B 089B #306, 180 checks V8. No portal funcional.
 27 archivos, 809 comprobaciones JS de referencia realmente ejecutadas; smokes GDScript escritos, no ejecutados (sin binario Godot/checkout local). No se certifica render, FPS, audio ni integración. Cadena desde #335; cada PR borrador separado. Próximo 101D desde #340. Sin merge, cambios a play/godot/main/workflows/saves ni autoridad ajena; C reservado.
+
+### D-20261211-021 — 101D–105D publicados
+- 101D #341 HEAD 337e4c556f3089dd9fb39d318e2e69b348b1c303 tree 14b1e7530b1d747a4acf91af8970522910583a66: interiores por bioma, 95D palette/batching, no altera suelo ni cámara oculta, 120 checks JS de referencia de fixtures.
+- 102D #342 HEAD 00bc3c253db7c5cfb9b9bef2e521e559e7d6cd47 tree 5c4755a7a9698a4fd2b2d9aeecd41629f43354dc: pistas sin coordenadas y descubrimiento confirmado, 96 checks V8.
+- 103D #343 HEAD 3530d8975cfcb9062762512a93cb0df1ef5d9572 tree f704bc2e0e0dbb2aac4ded82d0fa37993ac68474: decoración pasiva trasgos según B 072B (5 referencias), 25 checks JS de catálogo.
+- 104D #344 HEAD 94ea3d9d18e5521b6dfe8d20e51768d0c47ad110 tree 5113aaa58fe38ec068979348e9ce720ca74d49b9: tablero filtrable de ofertas confirmadas, ActivityCatalog quote read-only, 34 checks V8.
+- 105D #345 HEAD 9d737366f2a07dd366b0635a94dc270b625fff97 tree 52000d3eeef829f7467ce60368d53470060603eb: vista RiftRun.snapshot progreso 0..1000 y reloj solo extrema, 144 checks JS de referencia.
+25 archivos, 419 comprobaciones de referencia realmente ejecutadas en V8; smokes GDScript escritos/no ejecutados. No se certifica motor, visual/audio ni integración. PRs independientes borrador en cadena exacta desde #340. Próximo 106D. Sin merge, play, main, workflows, saves ni autoridad ajena. C reservado.
