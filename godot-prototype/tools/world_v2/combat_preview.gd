@@ -10,6 +10,13 @@ const Population=preload("res://scripts/integration/world_v2_population.gd")
 const Journey=preload("res://scripts/integration/world_v2_journey.gd")
 const ExplorerMap=preload("res://scripts/ui/world_v2_explorer_map.gd")
 const RegionalEvents=preload("res://scripts/integration/world_v2_regional_events.gd")
+const DungeonPilot=preload("res://scripts/integration/world_v2_dungeon_pilot.gd")
+const DungeonMap=preload("res://scripts/world/dungeon_minimap.gd")
+var _dungeon:DungeonPilot
+var _dungeon_map:DungeonMap
+var _return_region:Dictionary={}
+var _dungeon_results:Dictionary={}
+var _dungeon_prompt:Label
 var _events:RegionalEvents
 var _event_status:Label
 var _map:ExplorerMap
@@ -43,6 +50,8 @@ func _ready()->void:
 	stack.add_child(_travel_prompt)
 	_event_status=Label.new()
 	stack.add_child(_event_status)
+	_dungeon_prompt=Label.new()
+	stack.add_child(_dungeon_prompt)
 	_markers.button_pressed=false
 	if is_instance_valid(_view):_view.set_member_preview(false)
 	var hint:=Label.new()
@@ -81,6 +90,13 @@ func _return_to_title()->void:
 		_status.text="No se pudo regresar al menú."
 
 func _load_region()->void:
+	if is_instance_valid(_dungeon):
+		remove_child(_dungeon)
+		_dungeon.queue_free()
+		_dungeon=null
+		_clear_dungeon_map()
+	_return_region.clear()
+	_dungeon_results.clear()
 	var previous:=_view
 	super._load_region()
 	if not is_instance_valid(_view) or _view==previous:return
@@ -181,7 +197,129 @@ func _travel_gate()->bool:
 	_update_camera()
 	return true
 
+func _entrance_site()->Dictionary:
+	if not is_instance_valid(_view) or not is_instance_valid(_journey):return {}
+	# Regional caves/mines already use ordinary gates. Only the existing
+	# ornamental ruins threshold is explicitly enabled in this pilot.
+	var zone:=_journey.current()
+	if not zone.begins_with("r"):return {}
+	for site in _view.projection_snapshot().sitePlacements:
+		if site.kind=="entrance" and not _dungeon_results.has(site.siteId):return site
+	return {}
+
+func _near_dungeon()->Dictionary:
+	var site:=_entrance_site()
+	if site.is_empty() or not is_instance_valid(_actor) or _actor.global_position.distance_squared_to(_view.position_for(site))>2.0*2.0:return {}
+	return site
+
+func _busy(p:Player)->bool:
+	return not p.active or not p.health.alive() or p.inventory_open or p.attack_timer>0 or p.skill_timer>0 or p.dodge_timer>0
+
+func _enter_dungeon()->bool:
+	var p:=_actor as Player
+	if p==null or _busy(p) or is_instance_valid(_dungeon) or not is_instance_valid(_population):return false
+	var site:=_near_dungeon()
+	if site.is_empty():return false
+	var ctx:=_view.context()
+	var next:=DungeonPilot.new()
+	var seed:=int(ctx.seed)^0xD093
+	var run_id:="pilot-dungeon/"+str(site.siteId)+"/"+str(seed)
+	if not next.configure(seed,int(ctx.level),int(ctx.difficultyIndex),run_id,p,_battle):
+		next.free()
+		return false
+	_return_region={"zone":ctx.zoneId,"siteId":site.siteId,"position":p.global_position,"defeated":_population.defeated_ids(),"survivors":_population.survivor_states()}
+	if is_instance_valid(_events):_events.leave()
+	p.clear_basic_flights()
+	if is_instance_valid(_map):
+		_explored_regions[ctx.zoneId]=_map.explored()
+		_map.hide()
+	remove_child(_view)
+	_view.queue_free()
+	_view=null
+	_population=null
+	_dungeon=next
+	add_child(next)
+	p.global_position=next.entrance()
+	p.velocity=Vector3.ZERO
+	_dungeon_map=DungeonMap.new()
+	_map.get_parent().add_child(_dungeon_map)
+	_dungeon_map.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_dungeon_map.offset_left=-236
+	_dungeon_map.offset_right=-16
+	_dungeon_map.offset_top=16
+	_dungeon_map.offset_bottom=236
+	_dungeon_map.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_dungeon_map.configure(next.layout_snapshot())
+	_status.text="Expedición subterránea · temporal"
+	_update_camera()
+	return true
+
+func _clear_dungeon_map()->void:
+	if is_instance_valid(_dungeon_map):_dungeon_map.queue_free()
+	_dungeon_map=null
+	if is_instance_valid(_map):_map.show()
+
+func _return_dungeon()->bool:
+	var p:=_actor as Player
+	if p==null or _busy(p) or not is_instance_valid(_dungeon) or not is_instance_valid(_journey) or _return_region.get("zone")!=_journey.current():return false
+	var action:=_dungeon.interaction()
+	if action not in ["complete","abandon"]:return false
+	var next:=View.new()
+	if not next.configure_v2(_journey.layout_for(_return_region.zone)):
+		next.free()
+		return false
+	add_child(next)
+	var pop:=Population.new()
+	if not pop.configure(next,p,_battle,_return_region.defeated,_return_region.survivors) or not next.walkable(next.cell_at(_return_region.position)):
+		pop.free()
+		remove_child(next)
+		next.queue_free()
+		return false
+	if not _dungeon.finish(action):
+		pop.free()
+		remove_child(next)
+		next.queue_free()
+		return false
+	_dungeon_results[_return_region.siteId]="completed" if action=="complete" else "abandoned"
+	p.clear_basic_flights()
+	remove_child(_dungeon)
+	_dungeon.queue_free()
+	_dungeon=null
+	_view=next
+	_population=pop
+	_view.add_child(pop)
+	p.global_position=_return_region.position
+	p.velocity=Vector3.ZERO
+	_return_region.clear()
+	if is_instance_valid(_events):_events.bind(_view,pop,p)
+	pop.tick()
+	_view.set_member_preview(_markers.button_pressed)
+	_clear_dungeon_map()
+	_configure_map()
+	_status.text="Expedición terminada · "+str(_journey.current())
+	_update_camera()
+	return true
+
+func _tick_dungeon()->void:
+	var p:=_actor as Player
+	if p==null:return
+	p.inventory_open=get_viewport().gui_get_focus_owner() is LineEdit
+	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
+	if not p.inventory_open and Input.is_action_just_pressed("interact") and _return_dungeon():return
+	var s:=_dungeon.snapshot()
+	_combat_status.text="Vida %d/%d · Amenazas restantes %d"%[p.health.current,p.health.maximum,s.remaining]
+	_travel_prompt.text=""
+	_event_status.text=""
+	var action:=_dungeon.interaction()
+	_dungeon_prompt.text={"complete":"E · Completar y regresar","abandon":"E · Abandonar y regresar","locked":"Salida sellada · derrotá todas las amenazas"}.get(action,"Explorá la mazmorra")
+	if not p.health.alive():_dungeon_prompt.text="Derrota · cargá una región para reiniciar"
+	if is_instance_valid(_dungeon_map):_dungeon_map.update_marker(_dungeon.cell_at(p.global_position),s.exitUnlocked)
+	_update_camera()
+
 func _physics_process(delta:float)->void:
+	if is_instance_valid(_dungeon):
+		_tick_dungeon()
+		return
 	if not is_instance_valid(_view):return
 	var p:=_actor as Player
 	if p==null:
@@ -190,7 +328,10 @@ func _physics_process(delta:float)->void:
 	p.inventory_open=get_viewport().gui_get_focus_owner() is LineEdit
 	if get_viewport().gui_get_hovered_control()!=null and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):p.block_menu_click=true
 	if not p.inventory_open and Input.is_action_just_pressed("interact"):
-		if not _travel_gate() and is_instance_valid(_events):_events.start()
+		if not _travel_gate():
+			if _enter_dungeon():return
+			if is_instance_valid(_events):_events.start()
+	if is_instance_valid(_dungeon_prompt):_dungeon_prompt.text="E · Entrar en expedición subterránea" if not _near_dungeon().is_empty() else ""
 	if is_instance_valid(_events) and not get_tree().paused:
 		_events.advance(delta)
 		if is_instance_valid(_event_status):_event_status.text=_events.caption()
