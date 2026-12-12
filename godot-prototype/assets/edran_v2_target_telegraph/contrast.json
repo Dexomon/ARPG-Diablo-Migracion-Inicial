@@ -1,0 +1,256 @@
+{
+  "backgrounds": {
+    "forest": "#394d36",
+    "ash": "#78523f",
+    "frost": "#6c8896",
+    "citadel": "#4d5260",
+    "abyss": "#3d304e"
+  },
+  "accents": {
+    "warning": "#ffbc65",
+    "flight": "#81d9f0",
+    "guardian": "#e8a9f0"
+  },
+  "cases": [
+    {
+      "biome": "forest",
+      "kind": "warning",
+      "reduced": false,
+      "color": "#ffbc65",
+      "outline": "#ffffff",
+      "ratio": 9.175151015062296
+    },
+    {
+      "biome": "forest",
+      "kind": "warning",
+      "reduced": true,
+      "color": "#ffbc65",
+      "outline": "#ffffff",
+      "ratio": 9.175151015062296
+    },
+    {
+      "biome": "forest",
+      "kind": "flight",
+      "reduced": false,
+      "color": "#81d9f0",
+      "outline": "#ffffff",
+      "ratio": 9.175151015062296
+    },
+    {
+      "biome": "forest",
+      "kind": "flight",
+      "reduced": true,
+      "color": "#81d9f0",
+      "outline": "#ffffff",
+      "ratio": 9.175151015062296
+    },
+    {
+      "biome": "forest",
+      "kind": "guardian",
+      "reduced": false,
+      "color": "#e8a9f0",
+      "outline": "#ffffff",
+      "ratio": 9.175151015062296
+    },
+    {
+      "biome": "forest",
+      "kind": "guardian",
+      "reduced": true,
+      "color": "#e8a9f0",
+      "outline": "#ffffff",
+      "ratio": 9.175151015062296
+    },
+    {
+      "biome": "ash",
+      "kind": "warning",
+      "reduced": false,
+      "color": "#ffbc65",
+      "outline": "#ffffff",
+      "ratio": 6.824147330399332
+    },
+    {
+      "biome": "ash",
+      "kind": "warning",
+      "reduced": true,
+      "color": "#ffbc65",
+      "outline": "#ffffff",
+      "ratio": 6.824147330399332
+    },
+    {
+      "biome": "ash",
+      "kind": "flight",
+      "reduced": false,
+      "color": "#81d9f0",
+      "outline": "#ffffff",
+      "ratio": 6.824147330399332
+    },
+    {
+      "biome": "ash",
+      "kind": "flight",
+      "reduced": true,
+      "color": "#81d9f0",
+      "outline": "#ffffff",
+      "ratio": 6.824147330399332
+    },
+    {
+      "biome": "ash",
+      "kind": "guardian",
+      "reduced": false,
+      "color": "#e8a9f0",
+      "outline": "#ffffff",
+      "ratio": 6.824147330399332
+    },
+    {
+      "biome": "ash",
+      "kind": "guardian",
+      "reduced": true,
+      "color": "#e8a9f0",
+      "outline": "#ffffff",
+      "ratio": 6.824147330399332
+    },
+    {
+      "biome": "frost",
+      "kind": "warning",
+      "reduced": false,
+      "color": "#ffbc65",
+      "outline": "#000000",
+      "ratio": 5.5996944850205015
+    },
+    {
+      "biome": "frost",
+      "kind": "warning",
+      "reduced": true,
+      "color": "#ffbc65",
+      "outline": "#000000",
+      "ratio": 5.5996944850205015
+    },
+    {
+      "biome": "frost",
+      "kind": "flight",
+      "reduced": false,
+      "color": "#81d9f0",
+      "outline": "#000000",
+      "ratio": 5.5996944850205015
+    },
+    {
+      "biome": "frost",
+      "kind": "flight",
+      "reduced": true,
+      "color": "#81d9f0",
+      "outline": "#000000",
+      "ratio": 5.5996944850205015
+    },
+    {
+      "biome": "frost",
+      "kind": "guardian",
+      "reduced": false,
+      "color": "#e8a9f0",
+      "outline": "#000000",
+      "ratio": 5.5996944850205015
+    },
+    {
+      "biome": "frost",
+      "kind": "guardian",
+      "reduced": true,
+      "color": "#e8a9f0",
+      "outline": "#000000",
+      "ratio": 5.5996944850205015
+    },
+    {
+      "biome": "citadel",
+      "kind": "warning",
+      "reduced": false,
+      "color": "#ffbc65",
+      "outline": "#ffffff",
+      "ratio": 7.802691288673577
+    },
+    {
+      "biome": "citadel",
+      "kind": "warning",
+      "reduced": true,
+      "color": "#ffbc65",
+      "outline": "#ffffff",
+      "ratio": 7.802691288673577
+    },
+    {
+      "biome": "citadel",
+      "kind": "flight",
+      "reduced": false,
+      "color": "#81d9f0",
+      "outline": "#ffffff",
+      "ratio": 7.802691288673577
+    },
+    {
+      "biome": "citadel",
+      "kind": "flight",
+      "reduced": true,
+      "color": "#81d9f0",
+      "outline": "#ffffff",
+      "ratio": 7.802691288673577
+    },
+    {
+      "biome": "citadel",
+      "kind": "guardian",
+      "reduced": false,
+      "color": "#e8a9f0",
+      "outline": "#ffffff",
+      "ratio": 7.802691288673577
+    },
+    {
+      "biome": "citadel",
+      "kind": "guardian",
+      "reduced": true,
+      "color": "#e8a9f0",
+      "outline": "#ffffff",
+      "ratio": 7.802691288673577
+    },
+    {
+      "biome": "abyss",
+      "kind": "warning",
+      "reduced": false,
+      "color": "#ffbc65",
+      "outline": "#ffffff",
+      "ratio": 12.13022596251286
+    },
+    {
+      "biome": "abyss",
+      "kind": "warning",
+      "reduced": true,
+      "color": "#ffbc65",
+      "outline": "#ffffff",
+      "ratio": 12.13022596251286
+    },
+    {
+      "biome": "abyss",
+      "kind": "flight",
+      "reduced": false,
+      "color": "#81d9f0",
+      "outline": "#ffffff",
+      "ratio": 12.13022596251286
+    },
+    {
+      "biome": "abyss",
+      "kind": "flight",
+      "reduced": true,
+      "color": "#81d9f0",
+      "outline": "#ffffff",
+      "ratio": 12.13022596251286
+    },
+    {
+      "biome": "abyss",
+      "kind": "guardian",
+      "reduced": false,
+      "color": "#e8a9f0",
+      "outline": "#ffffff",
+      "ratio": 12.13022596251286
+    },
+    {
+      "biome": "abyss",
+      "kind": "guardian",
+      "reduced": true,
+      "color": "#e8a9f0",
+      "outline": "#ffffff",
+      "ratio": 12.13022596251286
+    }
+  ]
+}
