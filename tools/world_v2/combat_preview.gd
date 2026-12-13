@@ -41,7 +41,10 @@ var _journal_notice:Label
 var _skill_mode:CheckButton
 var _skill_panel:SkillPanel
 var _skill_bar:SkillBar
-const InventoryPanel=preload("res://scripts/items/inventory_panel.gd")
+const InventoryPanel=preload("res://scripts/loot_progression_v2/backpack.gd")
+const HubServices=preload("res://scripts/loot_progression_v2/hub_services.gd")
+var _services:HubServices
+var _service_buttons:GridContainer
 var _reward_mode:CheckButton
 var _rewards:PilotRewards
 var _inventory_panel:InventoryPanel
@@ -125,6 +128,9 @@ func _ready()->void:
 	_contract_button.text="Tablero de contratos"
 	_contract_button.pressed.connect(_toggle_contracts)
 	stack.add_child(_contract_button)
+	_service_buttons=GridContainer.new()
+	_service_buttons.columns=3
+	stack.add_child(_service_buttons)
 	_journal_button=Button.new()
 	_journal_button.text="Logros y temporada (temporal)"
 	_journal_button.pressed.connect(_toggle_journal)
@@ -177,6 +183,18 @@ func _ready()->void:
 	_contract_panel=ContractPanel.new()
 	_map.get_parent().add_child(_contract_panel)
 	_build_journal()
+	# Keep the entire QA console reachable on short displays.
+	var console:=stack.get_parent() as PanelContainer
+	var scroll:=ScrollContainer.new()
+	scroll.follow_focus=true
+	console.add_child(scroll)
+	stack.reparent(scroll,false)
+	var fit_console:=func():
+		var room:=get_viewport().get_visible_rect().size
+		scroll.custom_minimum_size=Vector2(minf(540,maxf(1,room.x-40)),maxf(1,room.y-48))
+		console.reset_size()
+	get_viewport().size_changed.connect(fit_console)
+	fit_console.call()
 	_skill_bar=SkillBar.new()
 	_map.get_parent().add_child(_skill_bar)
 	_skill_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
@@ -195,6 +213,9 @@ func _ready()->void:
 	_refresh_contracts()
 	_configure_map()
 	_refresh_checkpoint_controls()
+
+func _new_population()->Population:
+	return Population.new()
 
 func _configure_map()->void:
 	if not is_instance_valid(_map) or not is_instance_valid(_view) or not is_instance_valid(_actor):return
@@ -280,7 +301,7 @@ func _resume_character()->bool:
 		remove_child(view)
 		view.queue_free()
 		return false
-	var pop:=Population.new()
+	var pop:=_new_population()
 	if not pop.configure(view,actor,_battle,[],{},prepared.difficulty):
 		pop.free()
 		remove_child(actor)
@@ -421,7 +442,7 @@ func _load_region()->void:
 		return
 	if is_instance_valid(_rewards):_bind_reward_mode(p)
 	if is_instance_valid(_skill_mode) and _skill_mode.button_pressed:_bind_skill_mode(p)
-	var pop:=Population.new()
+	var pop:=_new_population()
 	if not pop.configure(_view,p,_battle,[],{},combat_index):
 		pop.free()
 		p.active=false
@@ -457,7 +478,7 @@ func _travel_gate()->bool:
 		next.free()
 		return false
 	add_child(next)
-	var pop:=Population.new()
+	var pop:=_new_population()
 	if not pop.configure(next,p,_battle,_journey.defeated_for(q.to),_journey.survivors_for(q.to),_journey.combat_difficulty()):
 		pop.free()
 		remove_child(next)
@@ -515,7 +536,7 @@ func _hub_contracts_available()->bool:
 	return is_instance_valid(_contracts) and is_instance_valid(_view) and is_instance_valid(_journey) and _journey.current().begins_with("hub/") and _view.context().zoneId==_journey.current() and not is_instance_valid(_dungeon) and p!=null and p.active and p.health.alive()
 
 func _toggle_contracts()->void:
-	if not is_instance_valid(_contract_panel):return
+	if not is_instance_valid(_contract_panel) or _service_open():return
 	if _contract_panel.visible:
 		_close_contracts()
 	elif _hub_contracts_available() and not _journal_open() and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible) and not (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible):
@@ -559,6 +580,8 @@ func _refresh_contracts()->void:
 	if not is_instance_valid(_contract_button):return
 	var available:=_hub_contracts_available()
 	_contract_button.visible=available
+	_service_buttons.visible=available and is_instance_valid(_services)
+	if not available and _service_open():_services.close()
 	if is_instance_valid(_journal_button):_journal_button.visible=available
 	if not available:_close_journal()
 	if is_instance_valid(_rift_button):_rift_button.visible=available
@@ -577,7 +600,19 @@ func _refresh_contracts()->void:
 	_contract_status.text="" if lines.is_empty() else "Contratos: "+" · ".join(lines)
 	_refresh_checkpoint_controls()
 
+func _service_open()->bool:
+	return is_instance_valid(_services) and _services.opened()
+
+func _service_allowed()->bool:
+	var p:=_actor as Player
+	return _hub_contracts_available() and not _busy(p) and not _journal_open() and not _contract_panel.visible and not _inventory_panel.panel.visible and not (is_instance_valid(_skill_panel) and _skill_panel.panel.visible)
+
 func _clear_reward_mode()->void:
+	if is_instance_valid(_services):
+		_services.detach()
+		remove_child(_services)
+		_services.queue_free()
+		_services=null
 	if is_instance_valid(_inventory_panel):
 		remove_child(_inventory_panel)
 		_inventory_panel.queue_free()
@@ -591,8 +626,20 @@ func _bind_reward_mode(p:Player)->void:
 	_inventory_panel.workshop=_rewards.workshop
 	_inventory_panel.compare_provider=_rewards.compare
 	_inventory_panel.identity_provider=_rewards.workshop.identity
+	if _rewards.workshop.ready():
+		_services=HubServices.new()
+		_services.player=p
+		_services.rewards=_rewards
+		_services.buttons=_service_buttons
+		_services.can_open=_service_allowed
+		_services.backpack=_inventory_panel
+		_services.at_hub=_hub_contracts_available
+		_inventory_panel.open_gem=_services.open_loose_gem
+		_inventory_panel.inspect_selected=_services.inspect_piece
 	add_child(_inventory_panel)
+	if is_instance_valid(_services):add_child(_services)
 	_rewards.workshop.changed.connect(_refresh_reward_stats)
+	_rewards.paragon.changed.connect(_refresh_reward_stats)
 	p.progression.changed.connect(func(_result):_refresh_reward_stats())
 	_refresh_reward_stats()
 
@@ -821,7 +868,7 @@ func _return_dungeon()->bool:
 		next.free()
 		return false
 	add_child(next)
-	var pop:=Population.new()
+	var pop:=_new_population()
 	if not pop.configure(next,p,_battle,_return_region.defeated,_return_region.survivors,_journey.combat_difficulty()) or not next.walkable(next.cell_at(_return_region.position)):
 		pop.free()
 		remove_child(next)
@@ -888,6 +935,10 @@ func _tick_dungeon(delta:float)->void:
 	_update_camera()
 
 func _physics_process(delta:float)->void:
+	if is_instance_valid(_services) and _services.shortcut():return
+	if _service_open():
+		if Input.is_action_just_pressed("close_menu"):_services.close()
+		return
 	_reward_retry_left-=delta
 	if _reward_retry_left<=0.0:
 		_reward_retry_left=.5

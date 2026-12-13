@@ -1,0 +1,316 @@
+extends "res://tools/world_v2/combat_preview.gd"
+## Player-facing route. The QA scene remains independently accessible.
+const Menu = preload("res://scripts/expeditions_c/expedition_menu.gd")
+const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
+const Trail = preload("res://scripts/expeditions_c/trail.gd")
+const Feedback = preload("res://scripts/integration/audiovisual_session.gd")
+const EnemyActor = preload("res://scripts/enemy.gd")
+var _feedback := Feedback.new()
+var _zone_key := "town"
+var _biome := "refuge"
+var _menu := Menu.new()
+var _display := FieldHUD.new()
+var _trail := Trail.new()
+var _started := false
+var _initializing := true
+var _stage: Node
+var _region_title := ""
+var _hud_elapsed := 0.0
+var _last_bag := 0
+var _last_gold := 0
+var _prize := ""
+var _prize_time := 0.0
+var _dead_menu := false
+
+func _ready() -> void:
+	super._ready()
+	_initializing = false
+	add_child(_feedback)
+	get_tree().node_added.connect(_attach_enemy_feedback)
+	# The hidden laboratory controls remain the parent's configuration
+	# inputs. Never enable the marker mesh, raw console or manual seed here.
+	var stack := _choice.get_parent() as VBoxContainer
+	var console := stack.get_parent().get_parent() as PanelContainer
+	console.hide()
+	_skill_bar.queue_free()
+	_skill_bar = null
+	var layer := CanvasLayer.new()
+	layer.layer = 1
+	add_child(layer)
+	layer.add_child(_display)
+	_rift_progress.reparent(_display.rift_mount,false)
+	_display.menu_requested.connect(_pause)
+	_display.hide()
+	_menu.embark.connect(_embark)
+	_menu.command.connect(_command)
+	add_child(_menu)
+	_menu.choose(_checkpoint_can_resume())
+
+func _attach_enemy_feedback(node: Node) -> void:
+	if node is EnemyActor and is_ancestor_of(node):
+		node.presentation_event.connect(_feedback.emit_event)
+		node.defeated.connect(_enemy_fell)
+
+func _enemy_fell(enemy: Node3D) -> void:
+	_feedback.emit_event("death",enemy.global_position)
+
+func _on_player_event(kind: String, pos: Vector3, direction: Vector3) -> void:
+	_feedback.emit_event(kind,pos,direction)
+	if kind in ["impact","critical"]:
+		_display.streak.record_hit()
+
+func _load_region() -> void:
+	# Skip the automatic disposable scene built by PhysicalPreview. Only
+	# construct a world after a valid class and destination are selected.
+	if not _initializing:
+		super._load_region()
+
+func _new_population() -> Population:
+	var pop := Population.new()
+	pop.tactics_enabled = true
+	pop.encounter_started.connect(_display.announce)
+	pop.defeat_recorded.connect(_display.kill)
+	return pop
+
+func _checkpoint_can_resume() -> bool:
+	if _initializing:
+		return false
+	if not _started:
+		return _checkpoint_allowed and is_instance_valid(_checkpoint) and _checkpoint.has_files()
+	return super._checkpoint_can_resume()
+
+func _embark(index: int, destination: String) -> void:
+	if _started or index < 0 or index >= Classes.IDS.size():
+		return
+	var master := destination == "master"
+	var zone := "hub/act-4" if master else destination
+	var selected := -1
+	for i in _regions.size():
+		if _regions[i].id == zone:
+			selected = i
+			break
+	if selected < 0 or not _ready_for_combat:
+		_menu.notice("Falta la región o el núcleo de combate de esta distribución.")
+		return
+	_choice.select(selected)
+	_class_choice.select(index)
+	_level70.button_pressed = master
+	_torment_choice.select(0)
+	_reward_mode.button_pressed = true
+	_skill_mode.button_pressed = true
+	_seed.value = Crypto.new().generate_random_bytes(4).decode_u32(0)
+	_load_region()
+	if not is_instance_valid(_journey) or not is_instance_valid(_population) or not is_instance_valid(_rewards) or not is_instance_valid(_skill_panel):
+		_menu.notice("No se pudo preparar la expedición. Revisá los módulos de juego. " + _status.text)
+		return
+	_start_session()
+
+func _start_session() -> void:
+	_started = true
+	var hero := _actor as Player
+	hero.presentation_event.connect(_on_player_event)
+	hero.strike.connect(func(count: int):
+		if count > 0: _display.streak.record_hit())
+	var listener := AudioListener3D.new()
+	hero.add_child(listener)
+	listener.make_current()
+	_dead_menu = false
+	_last_bag = _rewards.inventory.bag_count()
+	_last_gold = _rewards.workshop.wallet_gold()
+	_prize_time = 0
+	_stage = null
+	_stage_changed()
+	_close_menu()
+	_render_hud(0)
+
+func _stage_changed() -> void:
+	_display.reset_stage()
+	_feedback.clear_world()
+	if is_instance_valid(_dungeon):
+		_stage = _dungeon
+		_zone_key = _dungeon.layout_snapshot().activityId
+		_biome = "interior"
+		_region_title = "Fisura" if _dungeon is RiftPilot else "Mazmorra"
+		_dungeon.defeat_recorded.connect(_display.kill)
+	else:
+		_stage = _view
+		_region_title = str(_regions[_choice.selected].name)
+		_trail.bind(_view)
+		var region := World.get_region(_journey.current())
+		_zone_key = str(region.get("id","town"))
+		_biome = str(region.get("biome","refuge"))
+
+func _has_panel() -> bool:
+	return _service_open() or _journal_open() or _contract_panel.visible or (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible) or (is_instance_valid(_skill_panel) and _skill_panel.panel.visible)
+
+func _pause() -> void:
+	if not _started or _has_panel():
+		return
+	var p := _actor as Player
+	var names := []
+	for button in _service_buttons.get_children():
+		names.append(button.text)
+	_display.hide()
+	_feedback.tick(0.0,true,_zone_key,_biome,p,_stage as Node3D)
+	_menu.pause_menu({"dead":not p.health.alive(), "region":_region_title,
+		"hero":Classes.definition(p.character_class).name, "level":_rewards.inventory.level,
+		"gold":_rewards.workshop.wallet_gold(), "bag":_rewards.inventory.bag_count(),
+		"capacity":_rewards.inventory.capacity, "idle":not _busy(p), "services":names,
+		"hub":_hub_contracts_available(), "nested":is_instance_valid(_dungeon),
+		"extreme":not _extreme_button.disabled, "save":_checkpoint_can_save(),
+		"load":_checkpoint_can_resume()})
+
+func _close_menu() -> void:
+	_menu.close()
+	var p := _actor as Player
+	if p != null:
+		_feedback.tick(0.0,false,_zone_key,_biome,p,_stage as Node3D)
+		p.block_menu_click = true
+	_display.visible = _started and not _has_panel()
+
+func _command(action: String) -> void:
+	if action.begins_with("ask_"):
+		_menu.ask(action.trim_prefix("ask_"))
+		return
+	match action:
+		"title":
+			_menu.close()
+			_return_to_title()
+		"new":
+			_menu.close()
+			if get_tree().reload_current_scene() != OK:
+				_pause()
+				_menu.notice("No se pudo reiniciar la expedición.")
+		"load":
+			if _resume_character():
+				_start_session()
+			else:
+				_menu.notice("No se pudo recuperar el personaje. El estado actual se conserva.")
+		"save":
+			_menu.notice("Personaje guardado. La próxima carga iniciará otra expedición." if _save_character() else "No se guardó. Revisá el espacio para botín pendiente.")
+		"pause":
+			_pause()
+		"close":
+			_close_menu()
+		_:
+			_dispatch(action)
+
+func _dispatch(action: String) -> void:
+	var p := _actor as Player
+	if not _started or p == null or _has_panel():
+		return
+	if action != "map" and _busy(p):
+		return
+	_close_menu()
+	match action:
+		"map":
+			if not is_instance_valid(_dungeon): _map.toggle_overview()
+		"bag":
+			_inventory_panel.toggle()
+			p.inventory_open = true
+		"skills":
+			_skill_panel.toggle()
+			p.inventory_open = true
+		"journal": _toggle_journal()
+		"contracts": _toggle_contracts()
+		"rift", "extreme":
+			if not _start_rift(action == "extreme"):
+				_pause()
+				_menu.notice("No se pudo abrir la fisura. Revisá nivel, dificultad y piedra.")
+		_:
+			if _hub_contracts_available() and action.begins_with("service/"):
+				var index := action.get_slice("/",1).to_int()
+				if index >= 0 and index < _service_buttons.get_child_count():
+					var button := _service_buttons.get_child(index) as Button
+					if button != null and not button.disabled:
+						button.pressed.emit()
+	_display.visible = not _menu.visible and not _has_panel()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _started or _menu.visible or _has_panel() or _dead_menu:
+		return
+	if event.is_action_pressed("close_menu"):
+		get_viewport().set_input_as_handled()
+		_pause()
+	elif event.is_action_pressed("refuge") and not is_instance_valid(_dungeon):
+		_trail.flip()
+
+func _physics_process(delta: float) -> void:
+	if not _started or _menu.visible:
+		return
+	super._physics_process(delta)
+	var p := _actor as Player
+	if p == null:
+		return
+	if not p.health.alive() and not _dead_menu:
+		if _inventory_panel.panel.visible: _inventory_panel.panel.hide()
+		if _skill_panel.panel.visible: _skill_panel.panel.hide()
+		_dead_menu = true
+		_pause()
+		return
+	var current: Node = _dungeon if is_instance_valid(_dungeon) else _view
+	if current != _stage:
+		_stage_changed()
+	_feedback.tick(delta,false,_zone_key,_biome,p,current as Node3D)
+	_display.visible = not _has_panel()
+	_hud_elapsed += delta
+	if _hud_elapsed >= 0.10:
+		_render_hud(_hud_elapsed)
+		_hud_elapsed = 0
+
+func _render_hud(elapsed: float) -> void:
+	var p := _actor as Player
+	var nested := is_instance_valid(_dungeon)
+	var region := _region_title
+	var hint := _dungeon_prompt.text
+	var direction := "Explorá la instancia"
+	if not nested:
+		direction = _trail.guidance(p.global_position, _population, elapsed)
+		if _hub_contracts_available():
+			hint = "Esc · Oficios, contratos, fisuras y guardado"
+			if not _rewards.inventory.equipment().has("arma"):
+				hint = "Esc · Fabricá un arma en el herrero y equipala con I"
+		elif _event_status.text != "":
+			hint = _event_status.text
+		elif hint.is_empty():
+			hint = "H · Cambiar rumbo     Tab · Mapa     I · Mochila     K · Habilidades"
+		if not _travel_prompt.text.is_empty():
+			hint = _travel_prompt.text
+	else:
+		direction = "Amenazas restantes · %d" % _dungeon.snapshot().remaining
+	var gold := _rewards.workshop.wallet_gold()
+	var bag := _rewards.inventory.bag_count()
+	_prize_time = maxf(0, _prize_time - elapsed)
+	if gold > _last_gold or bag > _last_bag:
+		var changes := PackedStringArray()
+		if gold > _last_gold: changes.append("+%d oro" % (gold - _last_gold))
+		if bag > _last_bag: changes.append("+%d pieza(s)" % (bag - _last_bag))
+		_prize = "   ·   ".join(changes)
+		_prize_time = 1.9
+	_last_bag = bag
+	_last_gold = gold
+	var info := "%d oro   ·   Mochila %d/%d" % [gold, bag, _rewards.inventory.capacity]
+	if _prize_time > 0:
+		info = _prize
+	elif bag == _rewards.inventory.capacity:
+		info = "Mochila llena · I para revisar el equipo"
+	elif not _contract_status.text.is_empty():
+		info = _contract_status.text
+	_display.foe = _focus_enemy(p)
+	_display.update_state(p, region, direction, hint, info, elapsed)
+
+func _focus_enemy(p: Player) -> Dictionary:
+	var closest: EnemyActor
+	var best := 14.0 * 14.0
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not enemy is EnemyActor or not enemy.health.alive():
+			continue
+		if not _camera.is_position_in_frustum(enemy.global_position + Vector3.UP):
+			continue
+		if enemy.get_instance_id() == p.cursor_target_id:
+			return enemy.inspection()
+		var d: float = p.global_position.distance_squared_to(enemy.global_position)
+		if d < best:
+			best = d
+			closest = enemy
+	return closest.inspection() if is_instance_valid(closest) else {}

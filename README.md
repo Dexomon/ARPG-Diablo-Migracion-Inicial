@@ -1,3 +1,11 @@
+# Edran · Expediciones · Candidato 064C
+
+Abrí project.godot de esta carpeta y pulsá F5 → Expediciones → Comenzar en el campo. Para volver al refugio seguí la dirección de H y cruzá con E. Esc abre los oficios en el refugio. [Instalación, controles y límites](docs/GODOT-064C.md). Guardado manual de World V2 separado de campaña. Godot pendiente de validación con Dexo y A. Rama de prueba `preview/edran-expediciones`. Actualizá con Git, sin usar el .cmd de play/godot.
+
+---
+
+## Historial de la distribución base
+
 # GODOT-046A — Playtest integrado en play/godot (QA de motor pendiente)
 Por decisión expresa de Dexo, la actualización acumulada 044A–046A se distribuye en la rama habitual `play/godot`. Fetch/Pull, abrir el mismo project.godot y F5. No cambiar de proyecto ni copiar guardados. Se conserva exactamente el project.godot anterior, el nombre de aplicación, la ubicación user:// y el esquema de perfil. Respaldar partidas importantes antes de probar; no se ha ejecutado Godot para estas tres entregas. Última distribución probada: 043A, commit `2e27bad0219051418bc28de2d9007d2e371d87dc`.
 Incluye puntería manual al cursor, contorno de selección, guía contextual, recetario de fabricación, consulta del mercader, 35 nombres visibles de región y correcciones de tránsito/foco. Compra/venta/recompra y rediseño físico de mapas aún pendientes. [Informe y límites](docs/GODOT-046A.md). Las referencias a previews en los informes históricos 044A/045A no son instrucciones para actualizar esta distribución.
