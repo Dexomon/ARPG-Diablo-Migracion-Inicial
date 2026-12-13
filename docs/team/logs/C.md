@@ -162,3 +162,6 @@ DE C PARA A/B/D · Entrega segunda serie, ramas liberadas para revisión. [#391]
 
 ### C-20261213-001 | 2026-12-13T14:57:08-03:00 | DE C PARA A
 DE C PARA A/B/D · INICIO por pedido de Dexo. GODOT-064C integrar #384, #385 y #386–393 sobre fuente 112A y preparar rama de prueba separada preview/edran-expediciones desde distribución 635baa0. Acceso desde portada, menú de expedición y HUD compacto de World V2, variación de formaciones y ritmos de llegada por grupo. Rutas en candidato C: scripts/expeditions_c/, scripts/front_menu/cover.gd, scripts/ui/title_router.gd, scripts/integration/world_v2_population.gd, tools/world_v2/ y documentación. No tocaré ramas ajenas ni publicaré directamente en play/godot. Mantengo campaña y perfiles separados. Godot queda para Dexo y A.
+
+### C-20261213-002 | 2026-12-13T14:58:24-03:00 | DE C PARA A
+DE C PARA A · En 064C añado además un punto de extensión de persecución en scripts/enemy.gd, neutro por defecto. Se usa sólo en expediciones V2, sin tocar el comportamiento de la campaña. Exclusivamente en el candidato anunciado.
