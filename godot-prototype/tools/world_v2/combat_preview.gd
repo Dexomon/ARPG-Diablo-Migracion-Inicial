@@ -214,6 +214,9 @@ func _ready()->void:
 	_configure_map()
 	_refresh_checkpoint_controls()
 
+func _new_population()->Population:
+	return Population.new()
+
 func _configure_map()->void:
 	if not is_instance_valid(_map) or not is_instance_valid(_view) or not is_instance_valid(_actor):return
 	var ctx:=_view.context()
@@ -298,7 +301,7 @@ func _resume_character()->bool:
 		remove_child(view)
 		view.queue_free()
 		return false
-	var pop:=Population.new()
+	var pop:=_new_population()
 	if not pop.configure(view,actor,_battle,[],{},prepared.difficulty):
 		pop.free()
 		remove_child(actor)
@@ -439,7 +442,7 @@ func _load_region()->void:
 		return
 	if is_instance_valid(_rewards):_bind_reward_mode(p)
 	if is_instance_valid(_skill_mode) and _skill_mode.button_pressed:_bind_skill_mode(p)
-	var pop:=Population.new()
+	var pop:=_new_population()
 	if not pop.configure(_view,p,_battle,[],{},combat_index):
 		pop.free()
 		p.active=false
@@ -475,7 +478,7 @@ func _travel_gate()->bool:
 		next.free()
 		return false
 	add_child(next)
-	var pop:=Population.new()
+	var pop:=_new_population()
 	if not pop.configure(next,p,_battle,_journey.defeated_for(q.to),_journey.survivors_for(q.to),_journey.combat_difficulty()):
 		pop.free()
 		remove_child(next)
@@ -865,7 +868,7 @@ func _return_dungeon()->bool:
 		next.free()
 		return false
 	add_child(next)
-	var pop:=Population.new()
+	var pop:=_new_population()
 	if not pop.configure(next,p,_battle,_return_region.defeated,_return_region.survivors,_journey.combat_difficulty()) or not next.walkable(next.cell_at(_return_region.position)):
 		pop.free()
 		remove_child(next)

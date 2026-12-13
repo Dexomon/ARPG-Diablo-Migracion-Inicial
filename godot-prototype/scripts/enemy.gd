@@ -454,6 +454,13 @@ func _defeat() -> void:
 	defeated.emit(self)
 	get_tree().create_timer(1.5, false).timeout.connect(queue_free)
 
+# Optional approach for visible targets. Occluded actors keep pathfinding.
+func _idle_motion(_delta: float) -> Vector3:
+	return Vector3.ZERO
+
+func _open_approach(offset: Vector3) -> Vector3:
+	return offset
+
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD: return
 	if not is_instance_valid(target) or not target.health.alive():
@@ -488,7 +495,8 @@ func _physics_process(delta: float) -> void:
 				_begin_phase_pulse()
 			elif not regional_pursuit(distance):
 				state = State.IDLE
-				visual.play("idle")
+				desired = _idle_motion(delta)
+				visual.play("idle" if desired.is_zero_approx() else "walk")
 			elif distance <= reach and Combat.clear_path(self, target):
 				_begin_attack()
 			else:
@@ -497,6 +505,8 @@ func _physics_process(delta: float) -> void:
 				if path_provider.is_valid() and not Combat.clear_path(self,target):
 					pursuit = path_provider.call(global_position,target.global_position)-global_position
 					pursuit.y = 0
+				else:
+					pursuit = _open_approach(offset)
 				if pursuit.length_squared() > .0001: heading = pursuit.normalized()
 				desired = pursuit.normalized() * effective_move_speed() * (.4 if skill_slow>0 else 1.0)
 				visual.play("walk")
