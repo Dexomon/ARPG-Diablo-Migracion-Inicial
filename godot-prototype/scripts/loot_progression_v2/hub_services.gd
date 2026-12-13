@@ -9,6 +9,8 @@ const Artisan = preload("res://scripts/ui/artisan_panel.gd")
 const Jeweler = preload("res://scripts/ui/socket_panel.gd")
 const Advanced = preload("res://scripts/workshop/workshop_panel.gd")
 
+const Merchant = preload("res://scripts/ui/merchant_panel.gd")
+const Stash = preload("res://scripts/ui/stash_panel.gd")
 const Cube = preload("res://scripts/workshop/cube_panel.gd")
 
 const ParagonPanel = preload("res://scripts/loot_progression_v2/paragon_panel.gd")
@@ -17,6 +19,8 @@ var _inspector: Inspector
 var _paragon_button: Button
 var _shortcuts := {}
 var _posts := {}
+var _trade_owner := ""
+signal unavailable
 var backpack: InventoryPanel
 var at_hub: Callable
 var _jeweler: Jeweler
@@ -77,6 +81,38 @@ func _ready() -> void:
 	_inspector.rewards = rewards
 	_register(_inspector)
 	_action("Comparar", _inspector)
+
+# Explicit opt-in by Expediciones. Keep the original QA setup unchanged.
+func enable_trade() -> bool:
+	if not is_node_ready() or not _trade_owner.is_empty() or opened():
+		return false
+	var owner := rewards.workshop_owner()
+	if owner.is_empty():
+		return false
+	var stash := Stash.new()
+	stash.authority = rewards.workshop
+	stash.inventory = rewards.inventory
+	if not rewards.workshop.bind_stash_access(owner,_trade_allowed.bind(stash)):
+		stash.free()
+		return false
+	_trade_owner = owner
+	var merchant := Merchant.new()
+	merchant.authority = rewards.workshop
+	merchant.character_id = owner
+	merchant.allowed = _trade_allowed.bind(merchant)
+	merchant.compare_provider = rewards.compare_offer
+	_register(merchant)
+	_register(stash)
+	_posts["mercader-shop"] = _action("Mercader",merchant)
+	_posts["stash"] = _action("Alijo",stash)
+	return true
+
+func _trade_allowed(screen: CanvasLayer) -> bool:
+	# can_open includes !inventory_open. Once the panel owns input, validate
+	# the active host and live character instead, including on confirmation.
+	return is_inside_tree() and _active == screen and not _trade_owner.is_empty() \
+		and is_instance_valid(player) and player.inventory_open and at_hub.is_valid() \
+		and at_hub.call() and _trade_owner == rewards.workshop_owner()
 
 func station_ids() -> Array:
 	return _posts.keys()
@@ -193,11 +229,20 @@ func _show(screen) -> void:
 	player.block_menu_click = true
 	_shade.show()
 	screen.toggle()
+	if not screen.panel.visible:
+		# An unavailable quote must not leave an invisible input lock.
+		if _active == screen:
+			_release(false)
+		unavailable.emit()
+		return
 	screen.panel.grab_focus()
 
 func _visibility_changed(screen) -> void:
 	if screen != _active or screen.panel.visible or not is_inside_tree():
 		return
+	_release(true)
+
+func _release(retry: bool) -> void:
 	_active = null
 	buttons.get_parent().show()
 	_shade.hide()
@@ -206,7 +251,8 @@ func _visibility_changed(screen) -> void:
 	if is_instance_valid(_origin) and _origin.is_visible_in_tree():
 		_origin.grab_focus()
 	_origin = null
-	rewards.retry_pending()
+	if retry:
+		rewards.retry_pending()
 
 func opened() -> bool:
 	return is_instance_valid(_active)
@@ -216,6 +262,9 @@ func close() -> void:
 		_active.get("panel").hide()
 
 func detach() -> void:
+	_trade_owner = ""
+	_posts.clear()
+	_shortcuts.clear()
 	_active = null
 	buttons.get_parent().show()
 	backpack.open_gem = Callable()

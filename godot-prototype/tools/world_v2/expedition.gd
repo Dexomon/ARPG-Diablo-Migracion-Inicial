@@ -18,6 +18,7 @@ var _initializing := true
 var _stage: Node
 var _region_title := ""
 var _hud_elapsed := 0.0
+var _last_stash := 0
 var _last_bag := 0
 var _last_gold := 0
 var _prize := ""
@@ -107,6 +108,10 @@ func _embark(index: int, destination: String) -> void:
 		return
 	_start_session()
 
+func _service_unavailable() -> void:
+	_prize_time = 3.0
+	_prize = "Servicio no disponible · Volvé a intentarlo"
+
 func _start_session() -> void:
 	_started = true
 	var hero := _actor as Player
@@ -117,9 +122,14 @@ func _start_session() -> void:
 	hero.add_child(listener)
 	listener.make_current()
 	_dead_menu = false
+	_last_stash = _rewards.inventory.stash_count()
 	_last_bag = _rewards.inventory.bag_count()
 	_last_gold = _rewards.workshop.wallet_gold()
 	_prize_time = 0
+	if is_instance_valid(_services):
+		_services.unavailable.connect(_service_unavailable)
+		if not _services.enable_trade():
+			_service_unavailable()
 	_stage = null
 	_stage_changed()
 	_close_menu()
@@ -163,6 +173,7 @@ func _pause() -> void:
 	_feedback.tick(0.0,true,_zone_key,_biome,p,_stage as Node3D)
 	_menu.pause_menu({"dead":not p.health.alive(), "region":_region_title,
 		"hero":Classes.definition(p.character_class).name, "level":_rewards.inventory.level,
+		"stored":_rewards.inventory.stash_count(),
 		"gold":_rewards.workshop.wallet_gold(), "bag":_rewards.inventory.bag_count(),
 		"capacity":_rewards.inventory.capacity, "idle":not _busy(p), "services":names,
 		"hub":_hub_contracts_available(), "nested":is_instance_valid(_dungeon),
@@ -260,7 +271,7 @@ func _use_post() -> bool:
 		"mapa-routes": _map.toggle_overview()
 		_:
 			if not is_instance_valid(_services) or not _services.open_station(id):
-				return false
+				_service_unavailable()
 	_display.visible = not _has_panel()
 	return true
 
@@ -319,12 +330,22 @@ func _render_hud(elapsed: float) -> void:
 	var gold := _rewards.workshop.wallet_gold()
 	var bag := _rewards.inventory.bag_count()
 	_prize_time = maxf(0, _prize_time - elapsed)
-	if gold > _last_gold or bag > _last_bag:
+	var stored := _last_stash
+	if _hub_contracts_available():
+		stored = _rewards.inventory.stash_count()
+	if stored != _last_stash:
+		_prize = "Alijo  %d   ·   Mochila  %d" % [stored,bag]
+		_prize_time = 2.5
+	elif gold < _last_gold:
+		_prize = "Gasto  %d oro   ·   Saldo  %d" % [_last_gold-gold,gold]
+		_prize_time = 2.5
+	elif gold > _last_gold or bag > _last_bag:
 		var changes := PackedStringArray()
 		if gold > _last_gold: changes.append("+%d oro" % (gold - _last_gold))
 		if bag > _last_bag: changes.append("+%d pieza(s)" % (bag - _last_bag))
 		_prize = "   ·   ".join(changes)
 		_prize_time = 1.9
+	_last_stash = stored
 	_last_bag = bag
 	_last_gold = gold
 	var info := "%d oro   ·   Mochila %d/%d" % [gold, bag, _rewards.inventory.capacity]

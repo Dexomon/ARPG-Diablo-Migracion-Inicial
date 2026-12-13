@@ -160,8 +160,12 @@ func _embark(kind: String) -> void:
 
 func pause_menu(model: Dictionary) -> void:
 	var dead: bool = model.dead
+	var summary := "%s    ·    Nivel %d    ·    %d de oro    ·    Mochila %d/%d" % [
+		model.hero,model.level,model.gold,model.bag,model.capacity]
+	if model.hub:
+		summary += "    ·    Alijo %d" % model.stored
 	_begin("Expedición interrumpida" if dead else model.region,
-		"%s    ·    Nivel %d    ·    %d de oro    ·    Mochila %d/%d" % [model.hero,model.level,model.gold,model.bag,model.capacity],
+		summary,
 		"" if dead else "close")
 	if not dead:
 		var resume := _action(_frame, "Volver a la expedición    ·    Esc", "close")
