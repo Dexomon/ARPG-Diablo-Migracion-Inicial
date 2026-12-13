@@ -109,7 +109,7 @@ func shortcut() -> bool:
 			if _active == entry.screen:
 				close()
 			return true
-		if not buttons.is_visible_in_tree():
+		if not at_hub.call():
 			return false
 		_enter(entry.screen, entry.button)
 		return opened()

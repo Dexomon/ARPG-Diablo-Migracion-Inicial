@@ -15,6 +15,7 @@ const DIFFICULTIES=["Normal","Difícil","Experto","Maestro"]
 const CLASS_SETTING="edran/session_class"
 const PLAY_SCENE="res://scenes/refuge_start.tscn"
 const ADMIN_SCENE="res://scenes/admin_training.tscn"
+const EXPEDITION_SCENE="res://tools/world_v2/expedition.tscn"
 const WORLD_V2_SCENE="res://tools/world_v2/combat_preview.tscn"
 var profile_root:String
 var settings_path:String=Settings.PATH
@@ -150,11 +151,11 @@ func _launch(id:String,admin:bool=false)->bool:
 func _world_v2_available()->bool:
 	return _core and ResourceLoader.exists(WORLD_V2_SCENE) and ResourceLoader.exists("res://balance/encounter.gd") and ResourceLoader.exists("res://balance/character.gd")
 
-func _launch_world_v2()->bool:
+func _launch_world_v2(scene:String=WORLD_V2_SCENE)->bool:
 	if _launching or not _world_v2_available():return false
 	# Do not write the character/session settings used by normal campaign launch.
 	_launching=true
-	if get_tree().change_scene_to_file(WORLD_V2_SCENE)!=OK:
+	if get_tree().change_scene_to_file(scene)!=OK:
 		_launching=false
 		_show(page,"No se pudo iniciar el piloto World V2.")
 		_sound("deny")
@@ -176,6 +177,7 @@ func _handle(req:Dictionary)->void:
 				_scan()
 				if target==selected and summaries.get(target,{}).get("status")=="saved": _launch(target)
 				else: _show("cover")
+			"expedition": _launch_world_v2(EXPEDITION_SCENE)
 			"characters": _scan(); _sound("open"); _show("select")
 			"options","help","credits": _sound("open"); _show(kind)
 			"quit": get_tree().quit()

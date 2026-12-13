@@ -1,6 +1,11 @@
 extends Node
 ## Transient V2 pilot. Real Enemy nodes, canonical Balance profiles, one
 ## population provider. No account, rewards, save, campaign or travel authority.
+signal encounter_started(title: String, hint: String, count: int)
+const Formation = preload("res://scripts/expeditions_c/formation.gd")
+const Member = preload("res://scripts/expeditions_c/pack_member.gd")
+var tactics_enabled := false
+var _squads := {}
 signal member_defeated(id:String)
 signal defeat_recorded(event:Dictionary)
 signal reward_confirmed(event:Dictionary,profile:Dictionary,difficulty:int)
@@ -120,6 +125,9 @@ func tick()->int:
 		if _last_batch+rows.size()>BATCH:continue
 		# Whole pack or defer; never partial activation.
 		_pending.erase(group.key)
+		if tactics_enabled and group.key.begins_with("pack-v2/"):
+			var plan := Formation.arrange(group.key, rows, _view.context().seed, _view.tile_size, _restoring)
+			_squads[group.key] = {"awake":false, "losses":0, "plan":plan}
 		for row in rows:_spawn(row)
 		_last_batch+=rows.size()
 		if _last_batch==BATCH:break
@@ -129,7 +137,19 @@ func tick()->int:
 func _spawn(row:Dictionary)->void:
 	var spawn:Dictionary=row.spawn
 	var id:String=spawn.id
-	var actor:=Enemy.new()
+	var key:String=_group_of[id]
+	var actor: Enemy
+	if _squads.has(key):
+		var member := Member.new()
+		member.squad = _squads[key]
+		var lane: Dictionary = member.squad.plan.lanes[id]
+		member.wing = lane.side
+		member.wait_seconds = lane.wait
+		member.patrol = lane.patrol
+		member.contact.connect(_contact)
+		actor = member
+	else:
+		actor = Enemy.new()
 	actor.boss=spawn.archetype=="jefe"
 	actor.target=_target
 	actor.position=row.pos
@@ -144,7 +164,6 @@ func _spawn(row:Dictionary)->void:
 		actor.elite_affixes=Enemy.EliteAffixes.select(id,actor.encounter_profile)
 	actor.defeated.connect(_on_defeat.bind(id))
 	actor.regional_hit.connect(_alert_pack)
-	var key:String=_group_of[id]
 	if not _live_groups.has(key):_live_groups[key]=[]
 	_live_groups[key].append(id)
 	_live[id]=actor
@@ -160,7 +179,12 @@ func _on_defeat(actor:Node3D,id:String)->void:
 	_dead[id]=true
 	var key:String=_group_of[id]
 	_live_groups[key].erase(id)
-	if _live_groups[key].is_empty():_live_groups.erase(key)
+	if _squads.has(key):
+		_wake_squad(key)
+		_squads[key].losses += 1
+	if _live_groups[key].is_empty():
+		_live_groups.erase(key)
+		_squads.erase(key)
 	member_defeated.emit(id)
 	var profile:Dictionary=actor.encounter_profile
 	var archetype:String=profile.archetype
@@ -168,10 +192,25 @@ func _on_defeat(actor:Node3D,id:String)->void:
 	defeat_recorded.emit(event.duplicate(true))
 	reward_confirmed.emit(event,profile.duplicate(true),_combat_difficulty)
 
+func _contact(actor: Node3D) -> void:
+	var id: String = actor.get_meta("region_spawn_id","")
+	if _live.get(id) == actor:
+		_wake_squad(_group_of[id])
+
+func _wake_squad(key: String) -> void:
+	var squad: Dictionary = _squads[key]
+	if squad.awake:
+		return
+	squad.awake = true
+	encounter_started.emit(squad.plan.title, squad.plan.hint, _live_groups[key].size())
+
 func _alert_pack(actor:Node3D)->void:
 	if not is_instance_valid(_target):return
 	var id:String=str(actor.get_meta("region_spawn_id",""))
 	if _live.get(id)!=actor:return
+	if _squads.has(_group_of[id]):
+		_contact(actor)
+		return
 	for other in _live_groups.get(_group_of[id],[]):
 		var ally=_live.get(other)
 		if is_instance_valid(ally) and ally!=actor:ally.alert_region(_target.global_position)
@@ -231,3 +270,15 @@ func inspection()->Dictionary:
 		elif actor.region_dormant():dormant+=1
 		else:active+=1
 	return {"configured":_configured,"total":_total,"pending":pending,"pendingGroups":_pending.size(),"active":active,"dormant":dormant,"dead":_dead.size(),"lastBatch":_last_batch,"peak":_peak,"balanced":invalid==0 and pending+active+dormant+_dead.size()==_total,"rewardEnabled":false,"combatDifficultyIndex":_combat_difficulty}
+
+# A fresh list of target cells for the expedition compass. Never activate a
+# distant pack to find it. Use its reserved cell until its actors are live.
+func trail_cells() -> Dictionary:
+	var cells := {}
+	for group in _pending.values():
+		for row in group:
+			cells[_view.cell_at(row.pos)] = true
+	for actor in _live.values():
+		if is_instance_valid(actor) and actor.health.alive():
+			cells[_view.cell_at(actor.global_position)] = true
+	return cells
