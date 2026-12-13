@@ -135,7 +135,10 @@ func _stage_changed() -> void:
 	else:
 		_stage = _view
 		_region_title = str(_regions[_choice.selected].name)
-		_trail.bind(_view)
+		var enabled := ["tablon-quests", "mapa-routes"]
+		if is_instance_valid(_services):
+			enabled.append_array(_services.station_ids())
+		_trail.bind(_view, enabled)
 		var region := World.get_region(_journey.current())
 		_zone_key = str(region.get("id","town"))
 		_biome = str(region.get("biome","refuge"))
@@ -158,6 +161,7 @@ func _pause() -> void:
 		"capacity":_rewards.inventory.capacity, "idle":not _busy(p), "services":names,
 		"hub":_hub_contracts_available(), "nested":is_instance_valid(_dungeon),
 		"extreme":not _extreme_button.disabled, "save":_checkpoint_can_save(),
+		"destinations":_trail.directory.destinations,"destination":_trail.directory.current,
 		"load":_checkpoint_can_resume()})
 
 func _close_menu() -> void:
@@ -218,7 +222,9 @@ func _dispatch(action: String) -> void:
 				_pause()
 				_menu.notice("No se pudo abrir la fisura. Revisá nivel, dificultad y piedra.")
 		_:
-			if _hub_contracts_available() and action.begins_with("service/"):
+			if _hub_contracts_available() and action.begins_with("guide/"):
+				_trail.select_post(action.trim_prefix("guide/"))
+			elif _hub_contracts_available() and action.begins_with("service/"):
 				var index := action.get_slice("/",1).to_int()
 				if index >= 0 and index < _service_buttons.get_child_count():
 					var button := _service_buttons.get_child(index) as Button
@@ -235,8 +241,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("refuge") and not is_instance_valid(_dungeon):
 		_trail.flip()
 
+func _use_post() -> bool:
+	if _has_panel() or not _hub_contracts_available() or _view != _stage:
+		return false
+	var p := _actor as Player
+	if _busy(p):
+		return false
+	var id := _trail.directory.contact(_view,p.global_position)
+	match id:
+		"": return false
+		"tablon-quests": _toggle_contracts()
+		"mapa-routes": _map.toggle_overview()
+		_:
+			if not is_instance_valid(_services) or not _services.open_station(id):
+				return false
+	_display.visible = not _has_panel()
+	return true
+
 func _physics_process(delta: float) -> void:
 	if not _started or _menu.visible:
+		return
+	if Input.is_action_just_pressed("interact") and _use_post():
 		return
 	super._physics_process(delta)
 	var p := _actor as Player
@@ -267,9 +292,12 @@ func _render_hud(elapsed: float) -> void:
 	if not nested:
 		direction = _trail.guidance(p.global_position, _population, elapsed)
 		if _hub_contracts_available():
-			hint = "Esc · Oficios, contratos, fisuras y guardado"
+			hint = "H · Cambiar destino     Esc · Oficios, contratos y guardado"
 			if not _rewards.inventory.equipment().has("arma"):
-				hint = "Esc · Fabricá un arma en el herrero y equipala con I"
+				hint = "H · Cambiar destino     Esc · Herrero     I · Equipar"
+			var post := _trail.directory.contact(_view,p.global_position)
+			if not post.is_empty():
+				hint = "E · " + str(_trail.directory.destinations[post].label)
 		elif _event_status.text != "":
 			hint = _event_status.text
 		elif hint.is_empty():
