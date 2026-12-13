@@ -19,6 +19,7 @@ var _notice := ""
 var _notice_left := 0.0
 var streak := Streak.new()
 var foe := {}
+var station := {}
 var _skills: Array[Dictionary] = []
 var _progress := {}
 var _font: Font
@@ -44,6 +45,7 @@ func _ready() -> void:
 func reset_stage() -> void:
 	streak.reset()
 	foe.clear()
+	station = {}
 	_notice_left = 0
 	_hint = ""
 	_trail = ""
@@ -146,7 +148,18 @@ func _draw() -> void:
 		draw_rect(Rect2(mid-97,178,194,40),BLACK)
 		_text(Vector2(mid-97,203),194,"%d   ·   EN RACHA" % chain.count,GOLD,18)
 		_bar(mid-97,214,194,chain.remaining/Streak.WINDOW,GOLD,3)
-	if not _hint.is_empty():
+	if not station.is_empty():
+		var width := minf(448.0,size.x-24.0)
+		var x := mid-width*.5
+		draw_rect(Rect2(x,bottom-126,width,68),BLACK)
+		draw_rect(Rect2(x,bottom-126,width,68),GOLD,false,1)
+		if station.icon is Texture2D:
+			draw_texture_rect(station.icon,Rect2(x+6,bottom-120,56,56),false)
+			x += 60
+			width -= 60
+		_text(Vector2(x+8,bottom-98),width-16,"E   ·   "+str(station.title),GOLD,18)
+		_text(Vector2(x+8,bottom-73),width-16,station.detail,INK,15)
+	elif not _hint.is_empty():
 		draw_rect(Rect2(mid-285,bottom-96,570,34),BLACK)
 		_text(Vector2(mid-280,bottom-73),560,_hint,INK,16)
 	var scale_factor := minf(1.0,size.x/850.0)

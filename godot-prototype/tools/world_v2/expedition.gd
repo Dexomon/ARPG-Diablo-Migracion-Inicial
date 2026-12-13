@@ -1,10 +1,12 @@
 extends "res://tools/world_v2/combat_preview.gd"
 ## Player-facing route. The QA scene remains independently accessible.
 const Menu = preload("res://scripts/expeditions_c/expedition_menu.gd")
+const HubArt = preload("res://scripts/expeditions_c/hub_presentation.gd")
 const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
 const Trail = preload("res://scripts/expeditions_c/trail.gd")
 const Feedback = preload("res://scripts/integration/audiovisual_session.gd")
 const EnemyActor = preload("res://scripts/enemy.gd")
+var _hub_art: HubArt
 var _feedback := Feedback.new()
 var _zone_key := "town"
 var _biome := "refuge"
@@ -124,6 +126,7 @@ func _start_session() -> void:
 	_render_hud(0)
 
 func _stage_changed() -> void:
+	_hub_art = null
 	_display.reset_stage()
 	_feedback.clear_world()
 	if is_instance_valid(_dungeon):
@@ -139,6 +142,9 @@ func _stage_changed() -> void:
 		if is_instance_valid(_services):
 			enabled.append_array(_services.station_ids())
 		_trail.bind(_view, enabled)
+		if not _trail.directory.posts.is_empty():
+			_hub_art = HubArt.new()
+			_hub_art.install(_view, _trail.directory)
 		var region := World.get_region(_journey.current())
 		_zone_key = str(region.get("id","town"))
 		_biome = str(region.get("biome","refuge"))
@@ -288,6 +294,7 @@ func _render_hud(elapsed: float) -> void:
 	var nested := is_instance_valid(_dungeon)
 	var region := _region_title
 	var hint := _dungeon_prompt.text
+	_display.station = {}
 	var direction := "Explorá la instancia"
 	if not nested:
 		direction = _trail.guidance(p.global_position, _population, elapsed)
@@ -296,6 +303,9 @@ func _render_hud(elapsed: float) -> void:
 			if not _rewards.inventory.equipment().has("arma"):
 				hint = "H · Cambiar destino     Esc · Herrero     I · Equipar"
 			var post := _trail.directory.contact(_view,p.global_position)
+			if is_instance_valid(_hub_art):
+				_hub_art.select(_trail.directory.current)
+				_display.station = _hub_art.cards.get(post,{})
 			if not post.is_empty():
 				hint = "E · " + str(_trail.directory.destinations[post].label)
 		elif _event_status.text != "":
