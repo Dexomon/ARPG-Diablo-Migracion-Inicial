@@ -1,0 +1,425 @@
+{
+  "schema": "edran-hub-art-1",
+  "rows": [
+    {
+      "id": "hub-art/0/herrero-equipment",
+      "act": 0,
+      "biome": "forest",
+      "serviceId": "herrero-equipment",
+      "theme": "smith",
+      "label": "Herrería",
+      "palette": [
+        "#536747",
+        "#927353"
+      ],
+      "sign": "sign_0_0.svg",
+      "light": "#927353"
+    },
+    {
+      "id": "hub-art/0/armero-sharpen",
+      "act": 0,
+      "biome": "forest",
+      "serviceId": "armero-sharpen",
+      "theme": "smith",
+      "label": "Armería",
+      "palette": [
+        "#536747",
+        "#927353"
+      ],
+      "sign": "sign_0_1.svg",
+      "light": "#927353"
+    },
+    {
+      "id": "hub-art/0/mercader-shop",
+      "act": 0,
+      "biome": "forest",
+      "serviceId": "mercader-shop",
+      "theme": "merchant",
+      "label": "Mercader",
+      "palette": [
+        "#536747",
+        "#927353"
+      ],
+      "sign": "sign_0_2.svg",
+      "light": "#927353"
+    },
+    {
+      "id": "hub-art/0/joyero-gems",
+      "act": 0,
+      "biome": "forest",
+      "serviceId": "joyero-gems",
+      "theme": "jeweler",
+      "label": "Joyería",
+      "palette": [
+        "#536747",
+        "#927353"
+      ],
+      "sign": "sign_0_3.svg",
+      "light": "#927353"
+    },
+    {
+      "id": "hub-art/0/cocinero-stew",
+      "act": 0,
+      "biome": "forest",
+      "serviceId": "cocinero-stew",
+      "theme": "poi",
+      "label": "Cocina",
+      "palette": [
+        "#536747",
+        "#927353"
+      ],
+      "sign": "sign_0_4.svg",
+      "light": "#927353"
+    },
+    {
+      "id": "hub-art/0/posadero-quests",
+      "act": 0,
+      "biome": "forest",
+      "serviceId": "posadero-quests",
+      "theme": "poi",
+      "label": "Posada",
+      "palette": [
+        "#536747",
+        "#927353"
+      ],
+      "sign": "sign_0_5.svg",
+      "light": "#927353"
+    },
+    {
+      "id": "hub-art/1/herrero-equipment",
+      "act": 1,
+      "biome": "ash",
+      "serviceId": "herrero-equipment",
+      "theme": "smith",
+      "label": "Herrería",
+      "palette": [
+        "#b39a68",
+        "#976542"
+      ],
+      "sign": "sign_1_0.svg",
+      "light": "#976542"
+    },
+    {
+      "id": "hub-art/1/armero-sharpen",
+      "act": 1,
+      "biome": "ash",
+      "serviceId": "armero-sharpen",
+      "theme": "smith",
+      "label": "Armería",
+      "palette": [
+        "#b39a68",
+        "#976542"
+      ],
+      "sign": "sign_1_1.svg",
+      "light": "#976542"
+    },
+    {
+      "id": "hub-art/1/mercader-shop",
+      "act": 1,
+      "biome": "ash",
+      "serviceId": "mercader-shop",
+      "theme": "merchant",
+      "label": "Mercader",
+      "palette": [
+        "#b39a68",
+        "#976542"
+      ],
+      "sign": "sign_1_2.svg",
+      "light": "#976542"
+    },
+    {
+      "id": "hub-art/1/joyero-gems",
+      "act": 1,
+      "biome": "ash",
+      "serviceId": "joyero-gems",
+      "theme": "jeweler",
+      "label": "Joyería",
+      "palette": [
+        "#b39a68",
+        "#976542"
+      ],
+      "sign": "sign_1_3.svg",
+      "light": "#976542"
+    },
+    {
+      "id": "hub-art/1/cocinero-stew",
+      "act": 1,
+      "biome": "ash",
+      "serviceId": "cocinero-stew",
+      "theme": "poi",
+      "label": "Cocina",
+      "palette": [
+        "#b39a68",
+        "#976542"
+      ],
+      "sign": "sign_1_4.svg",
+      "light": "#976542"
+    },
+    {
+      "id": "hub-art/1/posadero-quests",
+      "act": 1,
+      "biome": "ash",
+      "serviceId": "posadero-quests",
+      "theme": "poi",
+      "label": "Posada",
+      "palette": [
+        "#b39a68",
+        "#976542"
+      ],
+      "sign": "sign_1_5.svg",
+      "light": "#976542"
+    },
+    {
+      "id": "hub-art/2/herrero-equipment",
+      "act": 2,
+      "biome": "frost",
+      "serviceId": "herrero-equipment",
+      "theme": "smith",
+      "label": "Herrería",
+      "palette": [
+        "#718ea8",
+        "#d1bfa2"
+      ],
+      "sign": "sign_2_0.svg",
+      "light": "#d1bfa2"
+    },
+    {
+      "id": "hub-art/2/armero-sharpen",
+      "act": 2,
+      "biome": "frost",
+      "serviceId": "armero-sharpen",
+      "theme": "smith",
+      "label": "Armería",
+      "palette": [
+        "#718ea8",
+        "#d1bfa2"
+      ],
+      "sign": "sign_2_1.svg",
+      "light": "#d1bfa2"
+    },
+    {
+      "id": "hub-art/2/mercader-shop",
+      "act": 2,
+      "biome": "frost",
+      "serviceId": "mercader-shop",
+      "theme": "merchant",
+      "label": "Mercader",
+      "palette": [
+        "#718ea8",
+        "#d1bfa2"
+      ],
+      "sign": "sign_2_2.svg",
+      "light": "#d1bfa2"
+    },
+    {
+      "id": "hub-art/2/joyero-gems",
+      "act": 2,
+      "biome": "frost",
+      "serviceId": "joyero-gems",
+      "theme": "jeweler",
+      "label": "Joyería",
+      "palette": [
+        "#718ea8",
+        "#d1bfa2"
+      ],
+      "sign": "sign_2_3.svg",
+      "light": "#d1bfa2"
+    },
+    {
+      "id": "hub-art/2/cocinero-stew",
+      "act": 2,
+      "biome": "frost",
+      "serviceId": "cocinero-stew",
+      "theme": "poi",
+      "label": "Cocina",
+      "palette": [
+        "#718ea8",
+        "#d1bfa2"
+      ],
+      "sign": "sign_2_4.svg",
+      "light": "#d1bfa2"
+    },
+    {
+      "id": "hub-art/2/posadero-quests",
+      "act": 2,
+      "biome": "frost",
+      "serviceId": "posadero-quests",
+      "theme": "poi",
+      "label": "Posada",
+      "palette": [
+        "#718ea8",
+        "#d1bfa2"
+      ],
+      "sign": "sign_2_5.svg",
+      "light": "#d1bfa2"
+    },
+    {
+      "id": "hub-art/3/herrero-equipment",
+      "act": 3,
+      "biome": "citadel",
+      "serviceId": "herrero-equipment",
+      "theme": "smith",
+      "label": "Herrería",
+      "palette": [
+        "#77747a",
+        "#b59b64"
+      ],
+      "sign": "sign_3_0.svg",
+      "light": "#b59b64"
+    },
+    {
+      "id": "hub-art/3/armero-sharpen",
+      "act": 3,
+      "biome": "citadel",
+      "serviceId": "armero-sharpen",
+      "theme": "smith",
+      "label": "Armería",
+      "palette": [
+        "#77747a",
+        "#b59b64"
+      ],
+      "sign": "sign_3_1.svg",
+      "light": "#b59b64"
+    },
+    {
+      "id": "hub-art/3/mercader-shop",
+      "act": 3,
+      "biome": "citadel",
+      "serviceId": "mercader-shop",
+      "theme": "merchant",
+      "label": "Mercader",
+      "palette": [
+        "#77747a",
+        "#b59b64"
+      ],
+      "sign": "sign_3_2.svg",
+      "light": "#b59b64"
+    },
+    {
+      "id": "hub-art/3/joyero-gems",
+      "act": 3,
+      "biome": "citadel",
+      "serviceId": "joyero-gems",
+      "theme": "jeweler",
+      "label": "Joyería",
+      "palette": [
+        "#77747a",
+        "#b59b64"
+      ],
+      "sign": "sign_3_3.svg",
+      "light": "#b59b64"
+    },
+    {
+      "id": "hub-art/3/cocinero-stew",
+      "act": 3,
+      "biome": "citadel",
+      "serviceId": "cocinero-stew",
+      "theme": "poi",
+      "label": "Cocina",
+      "palette": [
+        "#77747a",
+        "#b59b64"
+      ],
+      "sign": "sign_3_4.svg",
+      "light": "#b59b64"
+    },
+    {
+      "id": "hub-art/3/posadero-quests",
+      "act": 3,
+      "biome": "citadel",
+      "serviceId": "posadero-quests",
+      "theme": "poi",
+      "label": "Posada",
+      "palette": [
+        "#77747a",
+        "#b59b64"
+      ],
+      "sign": "sign_3_5.svg",
+      "light": "#b59b64"
+    },
+    {
+      "id": "hub-art/4/herrero-equipment",
+      "act": 4,
+      "biome": "abyss",
+      "serviceId": "herrero-equipment",
+      "theme": "smith",
+      "label": "Herrería",
+      "palette": [
+        "#48414e",
+        "#a38aa8"
+      ],
+      "sign": "sign_4_0.svg",
+      "light": "#a38aa8"
+    },
+    {
+      "id": "hub-art/4/armero-sharpen",
+      "act": 4,
+      "biome": "abyss",
+      "serviceId": "armero-sharpen",
+      "theme": "smith",
+      "label": "Armería",
+      "palette": [
+        "#48414e",
+        "#a38aa8"
+      ],
+      "sign": "sign_4_1.svg",
+      "light": "#a38aa8"
+    },
+    {
+      "id": "hub-art/4/mercader-shop",
+      "act": 4,
+      "biome": "abyss",
+      "serviceId": "mercader-shop",
+      "theme": "merchant",
+      "label": "Mercader",
+      "palette": [
+        "#48414e",
+        "#a38aa8"
+      ],
+      "sign": "sign_4_2.svg",
+      "light": "#a38aa8"
+    },
+    {
+      "id": "hub-art/4/joyero-gems",
+      "act": 4,
+      "biome": "abyss",
+      "serviceId": "joyero-gems",
+      "theme": "jeweler",
+      "label": "Joyería",
+      "palette": [
+        "#48414e",
+        "#a38aa8"
+      ],
+      "sign": "sign_4_3.svg",
+      "light": "#a38aa8"
+    },
+    {
+      "id": "hub-art/4/cocinero-stew",
+      "act": 4,
+      "biome": "abyss",
+      "serviceId": "cocinero-stew",
+      "theme": "poi",
+      "label": "Cocina",
+      "palette": [
+        "#48414e",
+        "#a38aa8"
+      ],
+      "sign": "sign_4_4.svg",
+      "light": "#a38aa8"
+    },
+    {
+      "id": "hub-art/4/posadero-quests",
+      "act": 4,
+      "biome": "abyss",
+      "serviceId": "posadero-quests",
+      "theme": "poi",
+      "label": "Posada",
+      "palette": [
+        "#48414e",
+        "#a38aa8"
+      ],
+      "sign": "sign_4_5.svg",
+      "light": "#a38aa8"
+    }
+  ]
+}
