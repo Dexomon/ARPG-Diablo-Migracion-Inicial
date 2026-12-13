@@ -172,6 +172,18 @@ func pause_menu(model: Dictionary) -> void:
 		_action(common,"Habilidades · K","skills",model.idle)
 		_action(common,"Mapa · Tab","map",not model.nested)
 		if model.hub:
+			if not model.destinations.is_empty():
+				var row := _buttons(2)
+				var options := OptionButton.new()
+				options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				row.add_child(options)
+				for id in model.destinations:
+					options.add_item(model.destinations[id].label)
+					options.set_item_metadata(options.item_count-1,id)
+					if id == model.destination:
+						options.select(options.item_count-1)
+				Style.button(row,"Marcar rumbo    ·    H",func():
+					command.emit("guide/" + str(options.get_selected_metadata()))).disabled = not model.idle
 			Style.label(_frame,"O F I C I O S    Y    P R O G R E S O",GOLD,14)
 			var services := _buttons(3)
 			for i in model.services.size():

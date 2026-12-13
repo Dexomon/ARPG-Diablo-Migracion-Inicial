@@ -16,6 +16,7 @@ const Inspector = preload("res://scripts/loot_progression_v2/inspector.gd")
 var _inspector: Inspector
 var _paragon_button: Button
 var _shortcuts := {}
+var _posts := {}
 var backpack: InventoryPanel
 var at_hub: Callable
 var _jeweler: Jeweler
@@ -50,8 +51,8 @@ func _ready() -> void:
 		service.inventory = rewards.inventory
 		service.authority = rewards.workshop
 		_register(service)
-	_action("Herrero", smith)
-	_action("Joyero · T", _jeweler, "workshop")
+	_posts["herrero-equipment"] = _action("Herrero", smith)
+	_posts["joyero-gems"] = _action("Joyero · T", _jeweler, "workshop")
 	_action("XP de gemas", gems)
 	if rewards.workshop.cube_ready():
 		var cube := Cube.new()
@@ -61,6 +62,7 @@ func _ready() -> void:
 		cube.stat_provider = rewards.preview
 		_register(cube)
 		var button := _action("Cubo · C", cube, "cube")
+		_posts["cube"] = button
 		button.tooltip_text = "Poderes y conjuntos. Las recetas requieren nivel 70 y Maestro."
 
 	var allocation := ParagonPanel.new()
@@ -75,6 +77,16 @@ func _ready() -> void:
 	_inspector.rewards = rewards
 	_register(_inspector)
 	_action("Comparar", _inspector)
+
+func station_ids() -> Array:
+	return _posts.keys()
+
+func open_station(id: String) -> bool:
+	var button := _posts.get(id) as Button
+	if not is_instance_valid(button) or button.disabled or opened() or not at_hub.call():
+		return false
+	button.pressed.emit()
+	return opened()
 
 func inspect_piece(id: String) -> void:
 	if opened() or not backpack.panel.visible:
