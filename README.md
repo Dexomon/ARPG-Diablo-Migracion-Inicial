@@ -1,6 +1,14 @@
-# Edran · Expediciones · Candidato 064C
+# Edran · Expediciones · Candidato 067C
 
-Abrí project.godot de esta carpeta y pulsá F5 → Expediciones → Comenzar en el campo. Para volver al refugio seguí la dirección de H y cruzá con E. Esc abre los oficios en el refugio. [Instalación, controles y límites](docs/GODOT-064C.md). Guardado manual de World V2 separado de campaña. Godot pendiente de validación con Dexo y A. Rama de prueba `preview/edran-expediciones`. Actualizá con Git, sin usar el .cmd de play/godot.
+Rama de prueba `preview/edran-expediciones`. Actualizá con Git y abrí el archivo `project.godot` de esta carpeta. El actualizador .cmd apunta a otra rama.
+
+1. Pulsá F5 → Expediciones → Visitar el refugio. También podés empezar en el campo y seguir el rastro al refugio con H.
+2. Cambiá de destino con H o elegilo en Esc → Marcar rumbo. Acercate al círculo y pulsá E. Esc también abre el menú de oficios.
+3. Probá el mercader y el alijo. La recompra dura la sesión. Guardá el personaje manualmente desde Esc en el refugio.
+
+[Combate y controles](docs/GODOT-064C.md) · [Rutas](docs/GODOT-065C.md) · [Puestos y retratos](docs/GODOT-066C.md) · [Taller y pruebas pendientes](docs/GODOT-067C.md)
+
+Perfil de Expediciones separado de campaña. Candidato pendiente de pruebas en Godot con A y Dexo.
 
 ---
 

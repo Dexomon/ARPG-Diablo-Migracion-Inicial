@@ -1,10 +1,12 @@
 extends "res://tools/world_v2/combat_preview.gd"
 ## Player-facing route. The QA scene remains independently accessible.
 const Menu = preload("res://scripts/expeditions_c/expedition_menu.gd")
+const HubArt = preload("res://scripts/expeditions_c/hub_presentation.gd")
 const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
 const Trail = preload("res://scripts/expeditions_c/trail.gd")
 const Feedback = preload("res://scripts/integration/audiovisual_session.gd")
 const EnemyActor = preload("res://scripts/enemy.gd")
+var _hub_art: HubArt
 var _feedback := Feedback.new()
 var _zone_key := "town"
 var _biome := "refuge"
@@ -16,6 +18,7 @@ var _initializing := true
 var _stage: Node
 var _region_title := ""
 var _hud_elapsed := 0.0
+var _last_stash := 0
 var _last_bag := 0
 var _last_gold := 0
 var _prize := ""
@@ -105,6 +108,10 @@ func _embark(index: int, destination: String) -> void:
 		return
 	_start_session()
 
+func _service_unavailable() -> void:
+	_prize_time = 3.0
+	_prize = "Servicio no disponible · Volvé a intentarlo"
+
 func _start_session() -> void:
 	_started = true
 	var hero := _actor as Player
@@ -115,15 +122,21 @@ func _start_session() -> void:
 	hero.add_child(listener)
 	listener.make_current()
 	_dead_menu = false
+	_last_stash = _rewards.inventory.stash_count()
 	_last_bag = _rewards.inventory.bag_count()
 	_last_gold = _rewards.workshop.wallet_gold()
 	_prize_time = 0
+	if is_instance_valid(_services):
+		_services.unavailable.connect(_service_unavailable)
+		if not _services.enable_trade():
+			_service_unavailable()
 	_stage = null
 	_stage_changed()
 	_close_menu()
 	_render_hud(0)
 
 func _stage_changed() -> void:
+	_hub_art = null
 	_display.reset_stage()
 	_feedback.clear_world()
 	if is_instance_valid(_dungeon):
@@ -135,7 +148,13 @@ func _stage_changed() -> void:
 	else:
 		_stage = _view
 		_region_title = str(_regions[_choice.selected].name)
-		_trail.bind(_view)
+		var enabled := ["tablon-quests", "mapa-routes"]
+		if is_instance_valid(_services):
+			enabled.append_array(_services.station_ids())
+		_trail.bind(_view, enabled)
+		if not _trail.directory.posts.is_empty():
+			_hub_art = HubArt.new()
+			_hub_art.install(_view, _trail.directory)
 		var region := World.get_region(_journey.current())
 		_zone_key = str(region.get("id","town"))
 		_biome = str(region.get("biome","refuge"))
@@ -154,10 +173,12 @@ func _pause() -> void:
 	_feedback.tick(0.0,true,_zone_key,_biome,p,_stage as Node3D)
 	_menu.pause_menu({"dead":not p.health.alive(), "region":_region_title,
 		"hero":Classes.definition(p.character_class).name, "level":_rewards.inventory.level,
+		"stored":_rewards.inventory.stash_count(),
 		"gold":_rewards.workshop.wallet_gold(), "bag":_rewards.inventory.bag_count(),
 		"capacity":_rewards.inventory.capacity, "idle":not _busy(p), "services":names,
 		"hub":_hub_contracts_available(), "nested":is_instance_valid(_dungeon),
 		"extreme":not _extreme_button.disabled, "save":_checkpoint_can_save(),
+		"destinations":_trail.directory.destinations,"destination":_trail.directory.current,
 		"load":_checkpoint_can_resume()})
 
 func _close_menu() -> void:
@@ -218,7 +239,9 @@ func _dispatch(action: String) -> void:
 				_pause()
 				_menu.notice("No se pudo abrir la fisura. Revisá nivel, dificultad y piedra.")
 		_:
-			if _hub_contracts_available() and action.begins_with("service/"):
+			if _hub_contracts_available() and action.begins_with("guide/"):
+				_trail.select_post(action.trim_prefix("guide/"))
+			elif _hub_contracts_available() and action.begins_with("service/"):
 				var index := action.get_slice("/",1).to_int()
 				if index >= 0 and index < _service_buttons.get_child_count():
 					var button := _service_buttons.get_child(index) as Button
@@ -235,8 +258,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("refuge") and not is_instance_valid(_dungeon):
 		_trail.flip()
 
+func _use_post() -> bool:
+	if _has_panel() or not _hub_contracts_available() or _view != _stage:
+		return false
+	var p := _actor as Player
+	if _busy(p):
+		return false
+	var id := _trail.directory.contact(_view,p.global_position)
+	match id:
+		"": return false
+		"tablon-quests": _toggle_contracts()
+		"mapa-routes": _map.toggle_overview()
+		_:
+			if not is_instance_valid(_services) or not _services.open_station(id):
+				_service_unavailable()
+	_display.visible = not _has_panel()
+	return true
+
 func _physics_process(delta: float) -> void:
 	if not _started or _menu.visible:
+		return
+	if Input.is_action_just_pressed("interact") and _use_post():
 		return
 	super._physics_process(delta)
 	var p := _actor as Player
@@ -263,13 +305,20 @@ func _render_hud(elapsed: float) -> void:
 	var nested := is_instance_valid(_dungeon)
 	var region := _region_title
 	var hint := _dungeon_prompt.text
+	_display.station = {}
 	var direction := "Explorá la instancia"
 	if not nested:
 		direction = _trail.guidance(p.global_position, _population, elapsed)
 		if _hub_contracts_available():
-			hint = "Esc · Oficios, contratos, fisuras y guardado"
+			hint = "H · Cambiar destino     Esc · Oficios, contratos y guardado"
 			if not _rewards.inventory.equipment().has("arma"):
-				hint = "Esc · Fabricá un arma en el herrero y equipala con I"
+				hint = "H · Cambiar destino     Esc · Herrero     I · Equipar"
+			var post := _trail.directory.contact(_view,p.global_position)
+			if is_instance_valid(_hub_art):
+				_hub_art.select(_trail.directory.current)
+				_display.station = _hub_art.cards.get(post,{})
+			if not post.is_empty():
+				hint = "E · " + str(_trail.directory.destinations[post].label)
 		elif _event_status.text != "":
 			hint = _event_status.text
 		elif hint.is_empty():
@@ -281,12 +330,22 @@ func _render_hud(elapsed: float) -> void:
 	var gold := _rewards.workshop.wallet_gold()
 	var bag := _rewards.inventory.bag_count()
 	_prize_time = maxf(0, _prize_time - elapsed)
-	if gold > _last_gold or bag > _last_bag:
+	var stored := _last_stash
+	if _hub_contracts_available():
+		stored = _rewards.inventory.stash_count()
+	if stored != _last_stash:
+		_prize = "Alijo  %d   ·   Mochila  %d" % [stored,bag]
+		_prize_time = 2.5
+	elif gold < _last_gold:
+		_prize = "Gasto  %d oro   ·   Saldo  %d" % [_last_gold-gold,gold]
+		_prize_time = 2.5
+	elif gold > _last_gold or bag > _last_bag:
 		var changes := PackedStringArray()
 		if gold > _last_gold: changes.append("+%d oro" % (gold - _last_gold))
 		if bag > _last_bag: changes.append("+%d pieza(s)" % (bag - _last_bag))
 		_prize = "   ·   ".join(changes)
 		_prize_time = 1.9
+	_last_stash = stored
 	_last_bag = bag
 	_last_gold = gold
 	var info := "%d oro   ·   Mochila %d/%d" % [gold, bag, _rewards.inventory.capacity]

@@ -281,6 +281,24 @@ func retry_pending()->int:
 		collect_pending()
 	return settled
 
+# The same run identity that enabled this workshop. It is recreated on load,
+# never serialized as a campaign ID or reused to resume an old quote.
+func workshop_owner() -> String:
+	return _id if workshop.ready() else ""
+
+func compare_offer(offer_id: String, revision: int) -> Dictionary:
+	if _busy or not workshop.ready():
+		return {"available":false,"reason":"El taller está ocupado."}
+	var piece := workshop.merchant_piece(offer_id,revision)
+	if piece.is_empty():
+		return {"available":false,"reason":"Actualizá la oferta."}
+	var candidate := workshop.preview_merchant(offer_id,revision,inventory.character_class,
+		_progress.snapshot(),paragon.snapshot())
+	var result := _comparison(preview(),candidate)
+	var equipped: Dictionary = inventory.equipment().get(piece.slot,{})
+	result.current = "Ranura vacía" if equipped.is_empty() else inventory.label_for(equipped)
+	return result
+
 func compare(id:String)->Dictionary:
 	return _comparison(preview(), _replacement(id))
 
