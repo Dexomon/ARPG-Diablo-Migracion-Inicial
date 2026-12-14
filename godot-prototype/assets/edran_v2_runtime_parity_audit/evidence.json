@@ -1,0 +1,46 @@
+{
+  "play": "029eff249c3d2c998e22472227022689b99361cb",
+  "gate": 48919128562,
+  "job": 150453569347,
+  "gateHead": "65831cd216362fd8e44a7779e41c47dff3014f67",
+  "evidence": [
+    "2026-12-12T02:27:56.6522321Z WORLD_V2_EVENTS: 10/10",
+    "2026-12-12T02:27:58.3960058Z WORLD_V2_DUNGEON: 13/13",
+    "2026-12-12T02:28:01.5299406Z WORLD_V2_CONTRACTS: 21/21",
+    "2026-12-12T02:28:03.1234181Z WORLD_V2_RIFTS: 15/15"
+  ],
+  "refs": [
+    {
+      "pr": 354,
+      "head": "cc35b4540cec072d6842ab5a3b92bb3cd81cbe9a"
+    },
+    {
+      "pr": 355,
+      "head": "a971e7ec14ac44965f8fe12505992f9dd516789a"
+    },
+    {
+      "pr": 356,
+      "head": "60913a1f1bc55e54bf973480ab3a87ea74d25078"
+    },
+    {
+      "pr": 357,
+      "head": "0ad8f2394b7be790d02d459e57e195cd9d7060c6"
+    },
+    {
+      "pr": 358,
+      "head": "37d482d0c7af32b38999b4bd3fbac79f9cb73b21"
+    }
+  ],
+  "matchedBlobs": {
+    "scripts/integration/world_v2_regional_events.gd": "927baedc8cb9b0c8b0360962ce7dcda7e386dea1",
+    "scripts/integration/world_v2_dungeon_pilot.gd": "ee7df249267c134a723f1e5e55a58e7d541bd83a",
+    "scripts/integration/world_v2_rift_pilot.gd": "9ba2e0a121ceb49a3c702a666f4ab16003a76619",
+    "scripts/ui/world_v2_contract_panel.gd": "16bbcf4ec62c57b0d240eaff1f07f44bf727c7f1",
+    "scripts/activities/contract_board.gd": "79d911cb5516eb803c3214e7890d4ecc63355529",
+    "scripts/activities/rift_run.gd": "bad76db5ee2b8aa82c2832944027393a2c9b4890",
+    "tools/world_v2/combat_preview.gd": "5a8adb93ccfd8b3d1f71f841b785685d01c7121e",
+    "scripts/presentation_v2/v2_rift_progress_view/progress.gd": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+    "tests/presentation_v2/v2_rift_progress_view/smoke.gd": "53df1f77c1cd85daf1590aa46a55904c73daddf1"
+  },
+  "engineD": false
+}

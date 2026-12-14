@@ -1,0 +1,2 @@
+# 098B elite affix compatibility
+A #310 actual source references: elite base fast/armored/furious, optional vampiric, leader, regional shield (roam/ or pack-v2/), guardian phase shield and summoner family. Confirmed flags only; no reimplementing identity hashes, damage, healing or aura. Structural conflicts are distinct from warnings (leader lacks same-family allies). 097B profile bind and 075B exact IDs; alternate pack-alt IDs do not silently qualify as roaming. Unconfirmed actors remain unconfirmed, no affix invented. No nodes, authority, rewards or runtime.

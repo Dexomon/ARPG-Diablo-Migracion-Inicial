@@ -1,0 +1,1 @@
+Read-only manifest for 114D–124D including fixup. SHA verifier for candidate bytes; presence smoke only. A must resolve literal and transitive references and run engine tests before import; 105D exact imported assets must not be duplicated. No activation.

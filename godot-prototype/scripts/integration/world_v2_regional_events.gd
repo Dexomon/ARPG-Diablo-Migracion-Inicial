@@ -61,6 +61,9 @@ func _apply(kind:String,count:int,occurrence:String)->bool:
 	_records[_zone]={"state":next,"authority":auth}
 	return true
 
+func site_cell()->Vector2i:
+	return Vector2i(-1,-1) if _site.is_empty() else Vector2i(_site.x,_site.y)
+
 func near_site()->bool:
 	if _site.is_empty() or not is_instance_valid(_actor) or not _actor.health.alive() or not is_instance_valid(_view):return false
 	return _actor.global_position.distance_squared_to(_view.position_for(_site))<=CONTACT*CONTACT

@@ -33,10 +33,18 @@ func _run() -> void:
 			finish()
 			return
 	var scene = load("res://scenes/arena.tscn").instantiate()
-	scene.loot2_requested = not ProjectSettings.get_setting("edran/loot2_enabled", false)
+	scene.loot2_requested = true
+	scene.calibrated_requested = false
+	scene.checkpoints_enabled = false
+	scene.start_in_refuge = false
+	# Fixed training XP/HP fixture; calibrated combat has separate live suites.
+	var original_calibrated = ProjectSettings.get_setting("edran/calibrated_combat",false)
+	ProjectSettings.set_setting("edran/calibrated_combat",false)
 	root.add_child(scene)
+	ProjectSettings.set_setting("edran/calibrated_combat",original_calibrated)
 	current_scene = scene
 	await physics_frame
+	verify(not scene.calibrated and not scene._save_allowed, "isolated training loot fixture")
 	for enemy in get_nodes_in_group("enemies"):
 		enemy.set_physics_process(false)
 	if not enabled:

@@ -1,0 +1,2 @@
+# GODOT-095B
+Base #320 8318c3d5d5f01d47115e3ec1f1064563fa63f185. Waypoint geometry, arrival/return and blocked-stone rejection; respects legacy destination restrictions, no unlock. 4200 V8 checks / 1050 synthetic corridor scenarios across 35 real region metadata; 350 positive. Repro node godot-prototype/tests/world_v2/waypoint_route_acceptance/oracle.mjs. Smoke 1050 written not run; does not certify actual regional success rate. No travel or authority.
