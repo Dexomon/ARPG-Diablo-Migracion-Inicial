@@ -8,6 +8,7 @@ const Fixture=preload("res://scripts/world_v2/integration_fixtures/world_fixture
 const Hubs=preload("res://scripts/world_v2/layout/hub_links/hub_layout.gd")
 const View=preload("res://scripts/world/region_v2_view.gd")
 const Population=preload("res://scripts/integration/world_v2_population.gd")
+const Codec=preload("res://scripts/integration/world_v2_journey_codec.gd")
 var _current:=""
 var _seed:=0
 var _level:=0
@@ -112,6 +113,32 @@ func world_progress(view:View, actor:CharacterBody3D, population:Population, nes
 		defeats += state.visits[zone].defeated.size()
 	return {"visitedRegions":regions,"accessibleRegions":_contexts.size(),
 		"visitedHubs":hubs,"regionalDefeats":defeats}
+
+# Capture from the bound world only. Nested activities cannot be saved using
+# this interface; their own transactional ledger is a separate dependency.
+func capture_checkpoint(view:View,actor:CharacterBody3D,population:Population,battle)->Dictionary:
+	if not is_instance_valid(actor) or not actor.health.alive() or World.get_hub(_current).is_empty():return {}
+	return Codec.encode(visit_snapshot(view,actor,population),battle)
+
+# Fresh journey only. No partially applied state if validation rejects a row.
+# Caller must also reconstruct character/receipt authorities before publishing
+# this journey into a running scene.
+func restore_checkpoint(payload:Dictionary,battle)->bool:
+	if not _current.is_empty():return false
+	var state:=Codec.decode(payload,battle)
+	if state.is_empty() or World.get_hub(state.current).is_empty():return false
+	_current=state.current
+	_seed=state.seed
+	_level=state.level
+	_difficulty=state.difficulty
+	_combat_difficulty=state.combatDifficulty
+	_revision=state.revision
+	_contexts=state.contexts
+	_access=state.accessible
+	for zone in state.visits:
+		_defeated[zone]=state.visits[zone].defeated
+		_survivors[zone]=state.visits[zone].survivors
+	return true
 
 func current()->String:return _current
 func difficulty()->int:return _difficulty
