@@ -16,6 +16,8 @@ func _run()->void:
 	await process_frame
 	var p=scene._actor
 	check(scene._journey.current()=="f0","initial journey")
+	var initial: Dictionary = scene._journey.world_progress(scene._view,p,scene._population)
+	check(initial.get("visitedRegions")==1 and initial.get("visitedHubs")==0 and initial.get("regionalDefeats")==0,"initial world progress")
 	var gate:=_gate(scene._view,"hub/act-0")
 	check(not gate.is_empty(),"hub gate")
 	p.global_position=scene._view.arrival_position()
@@ -34,6 +36,14 @@ func _run()->void:
 	check(scene._travel_gate(),"contact travel")
 	check(scene._journey.current()=="hub/act-0" and scene._actor==p and p.health.current==hp,"same player no heal")
 	check(scene._population.inspection().total==0,"safe hub")
+	var hub_progress: Dictionary = scene._journey.world_progress(scene._view,p,scene._population)
+	check(hub_progress.get("visitedRegions")==1 and hub_progress.get("visitedHubs")==1 and hub_progress.get("regionalDefeats")==1,"history at hub")
+	var state: Dictionary = scene._journey.visit_snapshot(scene._view,p,scene._population)
+	check(state.get("current")=="hub/act-0" and state.get("visits",{}).size()==2,"one snapshot per zone")
+	if not state.is_empty():
+		state.visits.f0.defeated.clear()
+		state.contexts.f0.level=70
+	check(scene._journey.defeated_for("f0").has(member.id) and scene._journey.access_snapshot().regions.f0.level==1,"snapshot isolated")
 	p.global_position=scene._view.position_for(_gate(scene._view,"town"))
 	check(not scene._travel_gate(),"legacy boundary refused")
 	p.global_position=scene._view.position_for(_gate(scene._view,"f0"))
@@ -43,6 +53,12 @@ func _run()->void:
 	p.global_position=scene._view.position_for(member)
 	scene._population.tick()
 	check(not scene._population._live.has(member.id),"no defeated respawn")
+	var returned: Dictionary = scene._journey.world_progress(scene._view,p,scene._population)
+	check(returned==hub_progress,"revisit does not double count")
+	var nested: Dictionary = {"zone":"f0","defeated":scene._population.defeated_ids(),"survivors":scene._population.survivor_states()}
+	check(scene._journey.world_progress(null,p,null,nested)==returned,"nested activity preserves regional ledger")
+	nested.zone="foreign"
+	check(scene._journey.visit_snapshot(null,p,null,nested).is_empty(),"reject foreign return region")
 	scene.free()
 	await process_frame
 	print("WORLD_V2_TRAVEL: ",checks-failures,"/",checks)
