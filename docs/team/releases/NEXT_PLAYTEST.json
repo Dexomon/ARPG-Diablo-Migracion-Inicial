@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-115A",
-  "distributionBase": "b9099eb637669990414930502ce5ba819557eff7",
-  "sourceBase": "cba74b1d43f1f62d49d2100904d3b4c561eebc7f",
-  "sourceCommit": "ce779ca6ffc5e2d75c3c25dc2b7d7babadaaafbe",
+  "release": "GODOT-116A",
+  "distributionBase": "8b0264bd9ac756e16809e9373de0760f21e96080",
+  "sourceBase": "ce779ca6ffc5e2d75c3c25dc2b7d7babadaaafbe",
+  "sourceCommit": "655bf222e2f0d482a33bae4b75acaebc2c93bde1",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -76,6 +76,7 @@
     "tests/integration_qa_v2/rift_report.gd",
     "tests/integration_qa_v2/hub_trade.gd",
     "tests/integration_qa_v2/contract_hint_panel.gd",
-    "tests/world_v2/campaign_objective_routes/smoke.gd"
+    "tests/world_v2/campaign_objective_routes/smoke.gd",
+    "tests/world_v2_journey_codec_smoke.gd"
   ]
 }
