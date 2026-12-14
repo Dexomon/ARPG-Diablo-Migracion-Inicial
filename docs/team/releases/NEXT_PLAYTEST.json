@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-123A",
+  "release": "GODOT-124A",
   "distributionBase": "715fb868ddc9a6e47e2ee5cf92871376c3699040",
   "sourceBase": "124e18efe63646848df2f1a6e9ccf992a6a2f5a7",
-  "sourceCommit": "1e627729f7925c3889d533414ceb86b93e8fd550",
+  "sourceCommit": "e54117bea175d172fa1cb0bc1c0cc87078df2fe2",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -88,6 +88,23 @@
     "tests/world_npc_core/npc_smoke.gd",
     "tests/encounter_core/encounter_smoke.gd",
     "tests/integration_qa_v2/balance_browser_parity.gd",
-    "tests/integration_qa_v2/gem_drops.gd"
+    "tests/integration_qa_v2/gem_drops.gd",
+    "tests/integration_qa_v2/hub_dialogue.gd",
+    "tests/world_v2/elite_affix_compatibility/smoke.gd",
+    "tests/world_v2/faction_packs/smoke.gd",
+    "tests/world_v2/encounter_role_distribution/smoke.gd",
+    "tests/world_v2/pack_placement_adapter/smoke.gd",
+    "tests/world_v2/regional_difficulty_projection/smoke.gd",
+    "tests/world_v2/waypoint_route_acceptance/smoke.gd",
+    "tests/presentation_v2/v2_runtime_parity_audit/smoke.gd",
+    "tests/presentation_v2/v2_confirmed_event_hud/smoke.gd",
+    "tests/presentation_v2/v2_live_contract_panel_qa/smoke.gd",
+    "tests/presentation_v2/v2_live_rift_progress_qa/smoke.gd",
+    "tests/presentation_v2/v2_nested_dungeon_ux/smoke.gd",
+    "tests/presentation_v2/v2_rift_wave_feedback/smoke.gd",
+    "tests/presentation_v2/v2_contextual_controls/smoke.gd",
+    "tests/presentation_v2/v2_nested_combat_hud_adapter/smoke.gd",
+    "tests/presentation_v2/v2_nested_frame_budget/smoke.gd",
+    "tests/presentation_v2/v2_lifecycle_regression/smoke.gd"
   ]
 }

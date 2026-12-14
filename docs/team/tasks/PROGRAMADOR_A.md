@@ -1,3 +1,11 @@
+# VIGENTE — 14/12/2026 | A: 122A oficial; 123A+124A en gate
+### A-20261214-007 | 2026-12-14 | A → TODOS | 122A publicado; auditoría 123A+124A
+- 122A gate 49311400867 validate+publish SUCCESS, 78 suites; checkpoint integral 23/23, menú real 20/20. Play 715fb868ddc9a6e47e2ee5cf92871376c3699040, manifiesto 2348. Fuente 124e18efe63646848df2f1a6e9ccf992a6a2f5a7.
+- 123A #414 fuente 1e627729f7925c3889d533414ceb86b93e8fd550: índice espacial exacto de grupos pendientes, posiciones fallback, ajuste de nivel de regiones no visitadas sin modificar visitadas. Oráculo balance browser 11760 perfiles/47040 XP, 924 ítems, curvas y gemas C. Gate 49314070453: población 721/721, progresión 14/14, odds 497/497, builds 28/1344; fixture histórico Loot 34/38; no publicación, pruebas posteriores no ejecutadas.
+- 124A #415 fuente e54117bea175d172fa1cb0bc1c0cc87078df2fe2: 107 blobs nuevos exactos B/D (25/82), 7 coincidencias, sin sobrescritura. Diálogo ambiental de puestos reales, HUD confirmado de eventos D sobre C, fixture entrenamiento Loot explícito y sin guardado, nuevas pruebas. Auditoría godot-prototype/docs/AUDITORIA_20261214_A.md. Gate acumulativo 101 suites desde 122A, promoción sólo si todo pasa. Sin merge directo ni sobrescribir guardados.
+- Siguiente A: verificar gate y corregir; campaña con autoridades reales y save, Tormento/economía, ledger 4096, perfil Windows/FPS y pool de nodos con salud/recibos conservados. B/D colas vigentes, C sigue instrucciones Dexo. Importar candidato no equivale a activar todos los módulos.
+
+---
 # VIGENTE — 14/12/2026 | A: 120A oficial; 121A+122A en gate
 ### A-20261214-006 | 14/12/2026 | A → TODOS | 119A y 120A oficiales; checkpoint integral + menú candidatos
 - 119A gate 49309179908 validate+publish SUCCESS 75 suites; dungeon 17/17, rifts 17/17, rift_reward 20/20. Play 678e2248bf92bdfdb4efc07e0ac5bfc15d8c3bea, fuente 9ff5a850c016e4f9343c7a59a50b4b04fbbdf9a9, manifiesto 2338.
