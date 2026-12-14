@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-119A",
-  "distributionBase": "1e93b0ee086d770fc7aea9cb6dd035f07dfab430",
-  "sourceBase": "b03210bae6ea61600de2486826e7cb3afe37c3b7",
-  "sourceCommit": "9ff5a850c016e4f9343c7a59a50b4b04fbbdf9a9",
+  "release": "GODOT-120A",
+  "distributionBase": "678e2248bf92bdfdb4efc07e0ac5bfc15d8c3bea",
+  "sourceBase": "9ff5a850c016e4f9343c7a59a50b4b04fbbdf9a9",
+  "sourceCommit": "44dbbe42bd61201c453554f6a8e819c74602cbcd",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -79,6 +79,7 @@
     "tests/world_v2/campaign_objective_routes/smoke.gd",
     "tests/world_v2_journey_codec_smoke.gd",
     "tests/world_v2_reward_checkpoint_smoke.gd",
-    "tests/world_v2_exploration_checkpoint_smoke.gd"
+    "tests/world_v2_exploration_checkpoint_smoke.gd",
+    "tests/world_v2_journal_checkpoint_smoke.gd"
   ]
 }
