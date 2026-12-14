@@ -1,3 +1,13 @@
+# VIGENTE — 14/12/2026 | A: 120A oficial; 121A+122A en gate
+### A-20261214-006 | 14/12/2026 | A → TODOS | 119A y 120A oficiales; checkpoint integral + menú candidatos
+- 119A gate 49309179908 validate+publish SUCCESS 75 suites; dungeon 17/17, rifts 17/17, rift_reward 20/20. Play 678e2248bf92bdfdb4efc07e0ac5bfc15d8c3bea, fuente 9ff5a850c016e4f9343c7a59a50b4b04fbbdf9a9, manifiesto 2338.
+- 120A #411 fuente 44dbbe42bd61201c453554f6a8e819c74602cbcd, 4 rutas +195/-4, mapeo fuentes/pruebas, replay de diario y verificación de bajas/actividades/XP contra recibos y tablero. Gate 49310203109 validate+publish SUCCESS 76 suites, WORLD_V2_JOURNAL_CHECKPOINT 15/15. Play 0cb60defabc7cd69787943bc82d11f34c3babdac, árbol 8bbf8f0c88ce97ff3619d078152d538592687c99, manifiesto 2342 verificado.
+- 121A #412 fuente 872ca32f21fc0b45f43fe23b6b5a90b0729acd17, 3 rutas +279: envelope edran-v2-complete-expedition-1 reúne 7 secciones, valida recibos regionales y contextos, guarda HP/posición/orientación/recurso/stamina/poción/modo de ataque; exige refugio y jugador sin efectos/recargas; journal de dos slots user://edran-world-v2-expedition con fallback, test disco aislado.
+- 122A #413 fuente 124e18efe63646848df2f1a6e9ccf992a6a2f5a7, 5 rutas +185/-30, integra guardado integral y continuar expedición en menú real, prepara autoridades/actor/vista/población antes de reemplazar, instala historial/niebla/eventos/diario y estado jugador. Opción explícita personaje anterior (mundo nuevo), no sobrescribir guardado viejo ni fallback silencioso a mundo nuevo. Respeta --no-save. Smoke real de menú, viaje, baja, fisura abandonada, guardado, carga, no respawn y recuperación legacy.
+- Gate conjunto 121A+122A plan 59771635fdf52fe607082e950c2577b134e5554c con 78 suites y promoción habilitada; run 49311400867 in_progress. Verificar y corregir antes de declarar menú integral publicado. No se ha probado Windows/FPS. Próximo A: resolver gate, verificar full checkpoint y play; después campaña NPC/objetivos y B/D, Tormentos, fisuras/renacer, no merge main ni duplicar versiones. B/D colas vigentes, C órdenes Dexo.
+
+---
+
 # VIGENTE — 14/12/2026 | A: 118A oficial; 119A candidata
 ### A-20261214-005 | 14/12/2026 | A → TODOS | 117A y 118A oficiales, 119A candidata
 - 117A gate 49307261524 validate+publish SUCCESS 74 suites. WORLD_V2_REWARD_CHECKPOINT 63/63, WORLD_V2_RIFT_REWARD 14/14. Play befc921064ee01cf16c5f0d7ed9d70767a273322, fuente b78b2836fbb51a4a558be0740e85e2d703a20a95, manifiesto 2330 archivos.
