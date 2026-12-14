@@ -19,6 +19,14 @@ const RegionBridge=preload("res://scripts/integration/region_scene_bridge.gd")
 const RADIUS:=68.0
 const BATCH:=32
 const INTERVAL:=.20
+# Index every pending member, not just a pack centroid. Restored survivors
+# can be farther apart than the original formation.
+const BUCKET_SIZE:=32.0
+var _buckets:Dictionary={}
+var _group_buckets:Dictionary={}
+var _fallback_positions:Dictionary={}
+var _last_candidates:=0
+var _last_distance_checks:=0
 var _view:View
 var _target:CharacterBody3D
 var _pending:Dictionary={}
@@ -103,6 +111,8 @@ func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[]
 	_view=view
 	_target=target
 	_pending=groups
+	_build_pending_index()
+	for member in p.members:_fallback_positions[member.id]=view.position_for(member)
 	_group_of=indexed
 	_profiles=by_type
 	_combat_difficulty=combat
@@ -117,24 +127,67 @@ func _physics_process(delta:float)->void:
 	_timer-=delta
 	if _timer<=0.0:tick()
 
+static func _bucket(pos:Vector3)->Vector2i:
+	return Vector2i(floori(pos.x/BUCKET_SIZE),floori(pos.z/BUCKET_SIZE))
+
+func _build_pending_index()->void:
+	_buckets.clear()
+	_group_buckets.clear()
+	for key in _pending:
+		var cells:Dictionary={}
+		for row in _pending[key]:
+			var cell:=_bucket(row.pos)
+			if cells.has(cell):continue
+			cells[cell]=true
+			if not _buckets.has(cell):_buckets[cell]={}
+			_buckets[cell][key]=true
+		_group_buckets[key]=cells
+
+func _remove_pending_index(key:String)->void:
+	for cell in _group_buckets.get(key,{}):
+		_buckets[cell].erase(key)
+		if _buckets[cell].is_empty():_buckets.erase(cell)
+	_group_buckets.erase(key)
+
+# Broad-phase uses XZ only, then exact 3D squared distance and the original
+# stable tie-break. Hence activation and order remain identical to full scan.
+func _nearby_pending(origin:Vector3)->Array[Dictionary]:
+	var nearby:Array[Dictionary]=[]
+	_last_candidates=0
+	_last_distance_checks=0
+	if not origin.is_finite():return nearby
+	var low:=_bucket(origin-Vector3(RADIUS,0,RADIUS))
+	var high:=_bucket(origin+Vector3(RADIUS,0,RADIUS))
+	var keys:Dictionary={}
+	for x in range(low.x,high.x+1):
+		for z in range(low.y,high.y+1):
+			for key in _buckets.get(Vector2i(x,z),{}):keys[key]=true
+	_last_candidates=keys.size()
+	for key in keys:
+		var distance:=INF
+		for row in _pending[key]:
+			_last_distance_checks+=1
+			distance=minf(distance,origin.distance_squared_to(row.pos))
+		if distance<=RADIUS*RADIUS:nearby.append({"key":key,"distance":distance})
+	nearby.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else a.key<b.key)
+	return nearby
+
 func tick()->int:
 	_last_batch=0
+	_last_candidates=0
+	_last_distance_checks=0
 	if not _configured or not is_inside_tree() or get_tree().paused or not is_instance_valid(_target) or not _target.health.alive():return 0
 	_timer=INTERVAL
 	var origin:=_target.global_position
 	for actor in _live.values():
 		if is_instance_valid(actor) and actor.health.alive():actor.update_region_dormancy(origin)
 	_refresh_auras()
-	var nearby:Array[Dictionary]=[]
-	for key in _pending:
-		var distance:=INF
-		for row in _pending[key]:distance=minf(distance,origin.distance_squared_to(row.pos))
-		if distance<=RADIUS*RADIUS:nearby.append({"key":key,"distance":distance})
-	nearby.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else a.key<b.key)
+	var nearby:=_nearby_pending(origin)
 	for group in nearby:
 		var rows:Array=_pending[group.key]
 		if _last_batch+rows.size()>BATCH:continue
 		# Whole pack or defer; never partial activation.
+		_remove_pending_index(group.key)
 		_pending.erase(group.key)
 		if tactics_enabled and group.key.begins_with("pack-v2/"):
 			var plan := Formation.arrange(group.key, rows, _view.context().seed, _view.tile_size, _restoring)
@@ -265,10 +318,7 @@ func survivor_states()->Dictionary:
 		var row:Dictionary=actor.v2_survivor_state()
 		if not _view.walkable(_view.cell_at(row.position)):
 			# Collision recovery: nearest canonical spawn position, not an invalid wall cell.
-			for member in _view.projection_snapshot().members:
-				if member.id==id:
-					row.position=_view.position_for(member)
-					break
+			row.position=_fallback_positions[id]
 		result[id]=row
 	return result
 
@@ -288,7 +338,7 @@ func inspection()->Dictionary:
 		if not is_instance_valid(actor) or not actor.health.alive():invalid+=1
 		elif actor.region_dormant():dormant+=1
 		else:active+=1
-	return {"configured":_configured,"total":_total,"pending":pending,"pendingGroups":_pending.size(),"active":active,"dormant":dormant,"dead":_dead.size(),"lastBatch":_last_batch,"peak":_peak,"balanced":invalid==0 and pending+active+dormant+_dead.size()==_total,"rewardEnabled":false,"combatDifficultyIndex":_combat_difficulty}
+	return {"configured":_configured,"total":_total,"pending":pending,"pendingGroups":_pending.size(),"active":active,"dormant":dormant,"dead":_dead.size(),"lastBatch":_last_batch,"peak":_peak,"pendingBuckets":_buckets.size(),"candidateGroups":_last_candidates,"distanceChecks":_last_distance_checks,"balanced":invalid==0 and pending+active+dormant+_dead.size()==_total,"rewardEnabled":false,"combatDifficultyIndex":_combat_difficulty}
 
 # A fresh list of target cells for the expedition compass. Never activate a
 # distant pack to find it. Use its reserved cell until its actors are live.
