@@ -2,10 +2,14 @@ extends Node
 ## Transient V2 pilot. Real Enemy nodes, canonical Balance profiles, one
 ## population provider. No account, rewards, save, campaign or travel authority.
 signal encounter_started(title: String, hint: String, count: int)
+signal encounter_cleared(title: String, count: int)
+const Rhythm = preload("res://scripts/expeditions_c/encounter_rhythm.gd")
 const Formation = preload("res://scripts/expeditions_c/formation.gd")
 const Member = preload("res://scripts/expeditions_c/pack_member.gd")
 var tactics_enabled := false
 var _squads := {}
+var _rhythm_clock := {"time":0.0}
+var _last_contact := -INF
 signal member_defeated(id:String)
 signal defeat_recorded(event:Dictionary)
 signal reward_confirmed(event:Dictionary,profile:Dictionary,difficulty:int)
@@ -103,6 +107,8 @@ func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[]
 
 func _physics_process(delta:float)->void:
 	if not _configured or get_tree().paused:return
+	if tactics_enabled:
+		_rhythm_clock.time += delta
 	_timer-=delta
 	if _timer<=0.0:tick()
 
@@ -127,7 +133,8 @@ func tick()->int:
 		_pending.erase(group.key)
 		if tactics_enabled and group.key.begins_with("pack-v2/"):
 			var plan := Formation.arrange(group.key, rows, _view.context().seed, _view.tile_size, _restoring)
-			_squads[group.key] = {"awake":false, "losses":0, "plan":plan}
+			_squads[group.key] = {"awake":false, "losses":0, "plan":plan, "sizeAtEntry":rows.size(),
+				"clock":_rhythm_clock, "contactAt":0.0, "overlap":false}
 		for row in rows:_spawn(row)
 		_last_batch+=rows.size()
 		if _last_batch==BATCH:break
@@ -144,7 +151,7 @@ func _spawn(row:Dictionary)->void:
 		member.squad = _squads[key]
 		var lane: Dictionary = member.squad.plan.lanes[id]
 		member.wing = lane.side
-		member.wait_seconds = lane.wait
+		member.delay_ms = lane.delayMs
 		member.patrol = lane.patrol
 		member.contact.connect(_contact)
 		actor = member
@@ -184,7 +191,10 @@ func _on_defeat(actor:Node3D,id:String)->void:
 		_squads[key].losses += 1
 	if _live_groups[key].is_empty():
 		_live_groups.erase(key)
-		_squads.erase(key)
+		if _squads.has(key):
+			var finished: Dictionary = _squads[key]
+			_squads.erase(key)
+			encounter_cleared.emit(finished.plan.title,finished.losses)
 	member_defeated.emit(id)
 	var profile:Dictionary=actor.encounter_profile
 	var archetype:String=profile.archetype
@@ -202,7 +212,11 @@ func _wake_squad(key: String) -> void:
 	if squad.awake:
 		return
 	squad.awake = true
-	encounter_started.emit(squad.plan.title, squad.plan.hint, _live_groups[key].size())
+	squad.contactAt = _rhythm_clock.time
+	squad.overlap = squad.contactAt - _last_contact < Rhythm.OVERLAP_WINDOW
+	_last_contact = squad.contactAt
+	var hint: String = "Otro grupo entra en combate" if squad.overlap else squad.plan.hint
+	encounter_started.emit(squad.plan.title,hint,squad.sizeAtEntry)
 
 func _alert_pack(actor:Node3D)->void:
 	if not is_instance_valid(_target):return
