@@ -134,7 +134,7 @@ func _finish() -> void:
 	_frame.add_child(_note)
 	(_frame.get_parent() as ScrollContainer).scroll_vertical = 0
 
-func choose(can_resume: bool) -> void:
+func choose(can_resume: bool, can_legacy: bool = false, full_available: bool = false) -> void:
 	_begin("E D R A N    /    Expediciones", "Elegí una clase y un punto de partida. El personaje de campaña queda separado.", "title")
 	var heroes := _buttons(7)
 	for i in Classes.IDS.size():
@@ -168,10 +168,12 @@ func choose(can_resume: bool) -> void:
 	Style.button(routes,"Visitar el refugio",_embark.bind("hub"))
 	Style.button(_frame,"Prueba de nivel 70    ·    Maestro    ·    Refugio del acto V y fisura extrema",_embark.bind("master"))
 	var footer := _buttons(2)
-	_action(footer,"Cargar personaje de expedición","load",can_resume)
+	_action(footer,"Continuar expedición" if full_available else "Cargar personaje guardado","load",can_resume)
+	if full_available and can_legacy:
+		_action(footer,"Cargar personaje anterior (mundo nuevo)","load_character")
 	_action(footer,"Volver a portada","title")
 	_finish()
-	_note.text = "Para actos avanzados visitá primero al herrero. Guardado manual en el refugio. Al cargar conservás al personaje y reiniciás el mapa."
+	_note.text = "Guardado integral en el refugio: conserva personaje, regiones, contratos y actividades. Los guardados de personaje anteriores pueden iniciar un mundo nuevo."
 	_portraits[_selected].grab_focus()
 
 func _choose_class(index: int) -> void:
@@ -312,8 +314,10 @@ func pause_menu(model: Dictionary) -> void:
 	_frame.add_child(HSeparator.new())
 	var footer := _buttons(3)
 	if model.hub and not dead:
-		_action(footer,"Guardar personaje","save",model.save)
-	_action(footer,"Cargar personaje","ask_load",model.load)
+		_action(footer,"Guardar expedición","save",model.save)
+	_action(footer,"Continuar expedición" if model.get("fullAvailable",false) else "Cargar personaje","ask_load",model.load)
+	if model.get("fullAvailable",false) and model.get("legacyLoad",false):
+		_action(footer,"Personaje anterior (mundo nuevo)","ask_load_character")
 	var fresh := _action(footer,"Nueva expedición","ask_new")
 	_action(footer,"Portada","ask_title")
 	_finish()
@@ -322,14 +326,16 @@ func pause_menu(model: Dictionary) -> void:
 		_note.text = "Caíste en combate. Iniciá otra expedición o recuperá tu último guardado."
 	elif not model.idle:
 		_note.text = "Terminá el movimiento actual antes de usar un servicio."
+	elif model.hub and not model.save:
+		_note.text = "Para guardar, cerrá los servicios y dejá que terminen las acciones, efectos y recargas."
 	else:
 		_note.text = "WASD · moverse     F o clic · ataque     1–6 · habilidades     Espacio · esquiva     Q · poción     E · interactuar"
 
 func ask(action: String) -> void:
-	_begin("Confirmar", "Se abandonará la expedición actual. Perderás los cambios sin guardar.", "pause")
+	_begin("Confirmar", "Se abandonará la expedición actual. Perderás los cambios sin guardar. El personaje anterior inicia un mundo nuevo." if action=="load_character" else "Se abandonará la expedición actual. Perderás los cambios sin guardar.", "pause")
 	var choices := _buttons(2)
 	_action(choices,"Cancelar","pause").grab_focus()
-	_action(choices,{"load":"Cargar personaje","new":"Empezar de nuevo","title":"Volver a portada"}[action],action)
+	_action(choices,{"load":"Cargar guardado","load_character":"Cargar personaje anterior","new":"Empezar de nuevo","title":"Volver a portada"}[action],action)
 	_finish()
 
 func notice(message: String) -> void:

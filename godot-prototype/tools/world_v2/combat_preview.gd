@@ -17,6 +17,7 @@ const RiftProgress=preload("res://scripts/presentation_v2/v2_rift_progress_view/
 const ActivityCatalog=preload("res://scripts/activities/activity_catalog.gd")
 const PilotRewards=preload("res://scripts/integration/world_v2_rewards.gd")
 const Checkpoint=preload("res://scripts/integration/world_v2_character_checkpoint.gd")
+const FullCheckpoint=preload("res://scripts/integration/world_v2_complete_checkpoint.gd")
 var checkpoint_directory:=Checkpoint.DIRECTORY
 var _checkpoint:Checkpoint
 var _checkpoint_allowed:=false
@@ -273,19 +274,28 @@ func _resume_character()->bool:
 	if prepared.is_empty():
 		_checkpoint_notice.text="No hay un checkpoint V2 válido. La expedición actual se conserva."
 		return false
+	return _install_prepared_checkpoint(prepared)
+
+func _install_prepared_checkpoint(prepared:Dictionary,full:bool=false)->bool:
 	var rewards:PilotRewards=prepared.rewards
 	var level:int=rewards.inventory.level
 	var cls:String=rewards.inventory.character_class
-	var journey:=Journey.new()
-	if not journey.configure(prepared.hubId,prepared.seed,level,prepared.difficulty):return false
+	var journey:Journey=prepared.journey if full else Journey.new()
+	if not full and not journey.configure(prepared.hubId,prepared.seed,level,prepared.difficulty):return false
 	var view:=View.new()
 	if not view.configure_v2(journey.layout_for(prepared.hubId)):
 		view.free()
 		return false
-	var contracts:=ContractBoard.new()
-	if not contracts.configure(prepared.seed,"pilot/"+str(prepared.seed),level):
+	var contracts:ContractBoard=prepared.board if full else ContractBoard.new()
+	if not full and not contracts.configure(prepared.seed,"pilot/"+str(prepared.seed),level):
 		view.free()
 		return false
+	var events:=RegionalEvents.new()
+	if full and not events.install_checkpoint(prepared.events):
+		view.free()
+		return false
+	var journal:Endgame=prepared.journal if full else Endgame.new()
+	if not full and not journal.configure():journal=null
 	var stats:=rewards.preview()
 	if stats.is_empty():
 		view.free()
@@ -299,14 +309,14 @@ func _resume_character()->bool:
 	add_child(view)
 	add_child(actor)
 	actor.stat_preview=stats
-	if not actor.apply_calibrated_stats(true):
+	if not actor.apply_calibrated_stats(true) or (full and not FullCheckpoint.apply_player(actor,prepared.player)):
 		remove_child(actor)
 		actor.queue_free()
 		remove_child(view)
 		view.queue_free()
 		return false
 	var pop:=_new_population()
-	if not pop.configure(view,actor,_battle,[],{},prepared.difficulty):
+	if not pop.configure(view,actor,_battle,journey.defeated_for(prepared.hubId),journey.survivors_for(prepared.hubId),journey.combat_difficulty()):
 		pop.free()
 		remove_child(actor)
 		actor.queue_free()
@@ -339,10 +349,17 @@ func _resume_character()->bool:
 	_rift_serial=0
 	_rift_initial_stones=0
 	_rift_results.clear()
-	_events=RegionalEvents.new()
+	if full:
+		_dungeon_results=prepared.activities.results.duplicate(true)
+		_explored_regions=prepared.exploration.history.duplicate(true)
+		_last_rift_result=prepared.activities.lastRift.duplicate(true)
+		_rift_stones=prepared.activities.stones
+		_rift_serial=prepared.activities.serial
+		_rift_initial_stones=prepared.activities.initialStones
+		_rift_results=prepared.activities.rifts.duplicate(true)
+	_events=events
 	_events.bind(view,pop,actor)
-	_endgame=Endgame.new()
-	if not _endgame.configure():_endgame=null
+	_endgame=journal
 	actor.progression.changed.connect(_record_endgame_level)
 	pop.defeat_recorded.connect(_record_contract_defeat)
 	pop.reward_confirmed.connect(_record_reward)
@@ -362,8 +379,8 @@ func _resume_character()->bool:
 	_refresh_contracts()
 	_configure_map()
 	_update_camera()
-	_status.text="Nueva expedición V2 · "+prepared.hubId
-	_checkpoint_notice.text="Personaje restaurado · mundo, diario, contratos y piedras reiniciados."
+	_status.text=("Expedición recuperada · " if full else "Nueva expedición V2 · ")+prepared.hubId
+	_checkpoint_notice.text="Expedición completa restaurada." if full else "Personaje restaurado · mundo, diario, contratos y piedras reiniciados."
 	_refresh_checkpoint_controls()
 	return true
 
@@ -791,7 +808,7 @@ func _toggle_journal()->void:
 	var identity:Dictionary={"characterId":state.characterId,"cls":p.character_class,"revision":int(progress.receiptCount),"level":int(progress.level),"paragonRank":int(progress.paragonRank),"rebirthCount":0,"ruleset":"legacy-v43"}
 	_rebirth_view.refresh(identity,identity.duplicate(true),true)
 	var info:=_endgame.inspection()
-	_journal_notice.text="Prueba local UTC · sin premios, guardados ni ejecución de renacer."
+	_journal_notice.text="Diario local UTC · sin premios ni ejecución de renacer."
 	if not ok or info.rejected>0:_journal_notice.text+=" · Registro limitado: "+str(info.buffered)+" pendientes."
 	if info.expired:_journal_notice.text+=" · Período cerrado."
 	_journal_panel.show()
