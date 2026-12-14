@@ -37,6 +37,8 @@ func _run()->void:
 	check(j.allows("f1") and j.allows("hub/act-1") and not j.allows("f2"),"exact next act unlocked")
 	check(j.access_snapshot().regions.f0==initial.regions.f0 and scene._view.context()==before,"old context frozen")
 	check(j.access_snapshot().regions.f1.level==15,"new context at unlock")
+	check(j.access_snapshot().regions.c0.level==14 and initial.regions.c0.level==1,"unvisited first-act region scales to its cap")
+	check(j.defeated_for("c0").is_empty() and j.survivors_for("c0").is_empty(),"scaling never introduces state")
 	p.global_position=scene._view.position_for(gate)
 	check(scene._travel_gate() and j.current()=="f1" and scene._actor==p,"physical next-act travel")
 	var back:=_gate(scene._view,"f0")
