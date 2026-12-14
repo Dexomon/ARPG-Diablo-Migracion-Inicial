@@ -43,8 +43,9 @@ func configure(start:String,seed:int,level:int,difficulty:int,combat_index:int=-
 	_access=access
 	return true
 
-# Only actual bound player progression can expand access. Contexts already
-# assigned never change, so layout/defeat/fog IDs remain stable.
+# Only actual bound player progression can expand access. Visited regions
+# keep their original context; unvisited ones track level within their act.
+# Thus old encounters/fog remain stable without freezing the entire act at 1.
 func expand_access(actor:CharacterBody3D,population:Population,view:View)->bool:
 	if _current.is_empty() or not is_instance_valid(actor) or not actor.health.alive() or not is_instance_valid(population) or not population.belongs_to(view,actor) or not _matches(view,_current):return false
 	return _expand_level(int(actor.progression.snapshot().level))
@@ -55,9 +56,12 @@ func _expand_level(level:int)->bool:
 	if level<=_level or level>70:return false
 	for row in World.list_regions():
 		var meta:=Regions.get_region(row.id)
-		if meta.is_empty() or level<meta.minLevel or _contexts.has(row.id):continue
-		_contexts[row.id]={"level":mini(level,meta.maxLevel),"difficultyIndex":_difficulty}
-		_access.append(row.id)
+		if meta.is_empty() or level<meta.minLevel:continue
+		if not _contexts.has(row.id):
+			_contexts[row.id]={"level":mini(level,meta.maxLevel),"difficultyIndex":_difficulty}
+			_access.append(row.id)
+		elif row.id!=_current and not _defeated.has(row.id):
+			_contexts[row.id].level=mini(level,meta.maxLevel)
 	for hub in World.list_hubs():
 		if _access.has(hub.entryZone) and not _access.has(hub.id):_access.append(hub.id)
 	_level=level
