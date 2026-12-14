@@ -158,6 +158,26 @@ func _embark(kind: String) -> void:
 		id = World.get_hub(id).entryZone
 	embark.emit(_selected,id)
 
+func _objectives(model: Dictionary) -> void:
+	Style.label(_frame,"C O N T R A T O S    ·    sólo esta expedición",GOLD,14)
+	var row := _buttons(2)
+	var options := OptionButton.new()
+	options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(options)
+	options.add_item("Sin seguimiento")
+	options.set_item_metadata(0,"")
+	for id in model.objectives:
+		var item: Dictionary = model.objectives[id]
+		var amount := "Cobrar" if item.ready else "%d/%d" % [item.count,item.goal]
+		options.add_item("%d. %s   ·   %s" % [item.number,item.label,amount])
+		options.set_item_metadata(options.item_count-1,id)
+		if id == model.pinned:
+			options.select(options.item_count-1)
+	var follow := Style.button(row,"Seguir objetivo",func():
+		command.emit("track/" + str(options.get_selected_metadata())))
+	follow.disabled = not model.idle
+	Style.label(_frame,"La brújula busca rutas regionales. Los contratos se cobran en el refugio.",Style.MUTED,14)
+
 func pause_menu(model: Dictionary) -> void:
 	var dead: bool = model.dead
 	var summary := "%s    ·    Nivel %d    ·    %d de oro    ·    Mochila %d/%d" % [
@@ -175,6 +195,8 @@ func pause_menu(model: Dictionary) -> void:
 		_action(common,"Mochila · I","bag",model.idle)
 		_action(common,"Habilidades · K","skills",model.idle)
 		_action(common,"Mapa · Tab","map",not model.nested)
+		if not model.objectives.is_empty():
+			_objectives(model)
 		if model.hub:
 			if not model.destinations.is_empty():
 				var row := _buttons(2)

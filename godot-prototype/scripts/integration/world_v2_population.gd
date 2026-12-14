@@ -287,12 +287,14 @@ func inspection()->Dictionary:
 
 # A fresh list of target cells for the expedition compass. Never activate a
 # distant pack to find it. Use its reserved cell until its actors are live.
-func trail_cells() -> Dictionary:
+func trail_cells(archetype: String = "") -> Dictionary:
 	var cells := {}
 	for group in _pending.values():
 		for row in group:
-			cells[_view.cell_at(row.pos)] = true
+			if archetype.is_empty() or row.spawn.archetype == archetype:
+				cells[_view.cell_at(row.pos)] = true
 	for actor in _live.values():
 		if is_instance_valid(actor) and actor.health.alive():
-			cells[_view.cell_at(actor.global_position)] = true
+			if archetype.is_empty() or actor.encounter_profile.get("archetype") == archetype:
+				cells[_view.cell_at(actor.global_position)] = true
 	return cells

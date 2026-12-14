@@ -20,6 +20,7 @@ var _notice_left := 0.0
 var streak := Streak.new()
 var foe := {}
 var station := {}
+var objective := {}
 var _skills: Array[Dictionary] = []
 var _progress := {}
 var _font: Font
@@ -46,6 +47,7 @@ func reset_stage() -> void:
 	streak.reset()
 	foe.clear()
 	station = {}
+	objective = {}
 	_notice_left = 0
 	_hint = ""
 	_trail = ""
@@ -133,6 +135,18 @@ func _draw() -> void:
 	draw_rect(Rect2(18,62,395,60),BLACK)
 	_text(Vector2(30,86),374,_trail,TEAL,17,HORIZONTAL_ALIGNMENT_LEFT)
 	_text(Vector2(30,110),374,_info,INK,14,HORIZONTAL_ALIGNMENT_LEFT)
+	if not objective.is_empty():
+		var objective_width := minf(352.0,mid-264.0)
+		var top := 132.0
+		if objective_width < 276.0:
+			top = 224.0
+			objective_width = minf(336.0,size.x-40)
+		draw_rect(Rect2(18,top,objective_width,53),BLACK)
+		var heading := "Para cobrar" if objective.ready else "Contrato"
+		_text(Vector2(28,top+18),objective_width-20,"%s   ·   %d / %d" % [
+			heading,objective.count,objective.goal],GOLD,14,HORIZONTAL_ALIGNMENT_LEFT)
+		_text(Vector2(28,top+38),objective_width-20,objective.label,INK,15,HORIZONTAL_ALIGNMENT_LEFT)
+		_bar(28,top+45,objective_width-20,float(objective.count)/objective.goal,TEAL,3)
 	if _notice_left > 0:
 		draw_rect(Rect2(mid-238,134,476,35),BLACK)
 		_text(Vector2(mid-232,157),464,_notice,GOLD,15)
