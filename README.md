@@ -1,10 +1,15 @@
-# Edran · Expediciones · Candidato 067C
+# Edran · Expediciones · Candidato 070C
 
 Rama de prueba `preview/edran-expediciones`. Actualizá con Git y abrí el archivo `project.godot` de esta carpeta. El actualizador .cmd apunta a otra rama.
 
 1. Pulsá F5 → Expediciones → Visitar el refugio. También podés empezar en el campo y seguir el rastro al refugio con H.
 2. Cambiá de destino con H o elegilo en Esc → Marcar rumbo. Acercate al círculo y pulsá E. Esc también abre el menú de oficios.
-3. Probá el mercader y el alijo. La recompra dura la sesión. Guardá el personaje manualmente desde Esc en el refugio.
+3. Aceptá un contrato en el tablón. Usá Esc para seguir otro objetivo o quitar el seguimiento. En el campo la brújula distingue los grupos buscados y orienta el regreso para cobrar.
+4. Probá un encuentro con dos grupos cercanos. El HUD identifica la formación y los supervivientes del grupo enfocado.
+5. En el refugio abrí una fisura desde Esc. Tras la victoria, seguí la flecha al portal. Esc → Última fisura muestra el estado de la entrega.
+6. Si la mochila está llena, hacé espacio en el alijo y retomá la partida. Guardá manualmente desde Esc en el refugio. La recompra, los contratos y el informe de fisura son de sesión.
+
+[Nuevos encuentros](docs/GODOT-068C.md) · [Guía de contratos](docs/GODOT-069C.md) · [Resultados de fisuras](docs/GODOT-070C.md)
 
 [Combate y controles](docs/GODOT-064C.md) · [Rutas](docs/GODOT-065C.md) · [Puestos y retratos](docs/GODOT-066C.md) · [Taller y pruebas pendientes](docs/GODOT-067C.md)
 
