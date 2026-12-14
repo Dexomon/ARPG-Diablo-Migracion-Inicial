@@ -62,6 +62,7 @@ func refresh(snapshot:Dictionary,available:bool,reward_available:bool=false)->vo
 			row.action=""
 			row.button.disabled=true
 			row.button.tooltip_text=""
+			row.title.tooltip_text=""
 			continue
 		var offer:Dictionary=offers[i]
 		row.id=offer.id
@@ -76,7 +77,8 @@ func refresh(snapshot:Dictionary,available:bool,reward_available:bool=false)->vo
 		row.title.text="%s · %d/%d · %s"%[description,offer.goal if claimed else amount,offer.goal,prize]
 		var hint: String = "" if claimed or complete else hints.get(offer.id,"")
 		if not hint.is_empty():
-			row.title.text += "\n" + hint
+			row.title.text += "\nSin ruta regional por ahora"
+		row.title.tooltip_text = hint
 		row.button.tooltip_text = hint
 		row.action="claim" if complete and reward_available else ("accept" if not accepted and not claimed else "")
 		row.button.disabled=not available or row.action.is_empty()
