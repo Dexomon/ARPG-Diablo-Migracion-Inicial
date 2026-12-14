@@ -66,6 +66,53 @@ func _expand_level(level:int)->bool:
 func access_snapshot()->Dictionary:
 	return {"level":_level,"regions":_contexts.duplicate(true),"accessible":_access.duplicate(),"revision":_revision}
 
+# Read-only world ledger: one entry per visited zone, including the current
+# live population or the captured return region while a nested activity runs.
+# No disk writes and no restoration of rewards from this projection.
+func visit_snapshot(view:View, actor:CharacterBody3D, population:Population, nested_return:Dictionary={}) -> Dictionary:
+	if _current.is_empty():
+		return {}
+	var current_dead: Array
+	var current_survivors: Dictionary
+	if not nested_return.is_empty():
+		if nested_return.get("zone") != _current or not nested_return.get("defeated") is Array or not nested_return.get("survivors") is Dictionary:
+			return {}
+		current_dead = nested_return.defeated
+		current_survivors = nested_return.survivors
+	else:
+		if not _matches(view,_current) or not is_instance_valid(population) or not population.belongs_to(view,actor) or not population.inspection().balanced:
+			return {}
+		current_dead = population.defeated_ids()
+		current_survivors = population.survivor_states()
+	var visits := {}
+	for zone in _defeated:
+		if not _access.has(zone) or not _survivors.has(zone):
+			return {}
+		visits[zone] = {"defeated":_defeated[zone].duplicate(),"survivors":_survivors[zone].duplicate(true)}
+	# Overwrite, never accumulate a second copy of a revisited zone.
+	visits[_current] = {"defeated":current_dead.duplicate(),"survivors":current_survivors.duplicate(true)}
+	return {"current":_current,"seed":_seed,"level":_level,"difficulty":_difficulty,
+		"combatDifficulty":_combat_difficulty,"revision":_revision,
+		"contexts":_contexts.duplicate(true),"accessible":_access.duplicate(),"visits":visits}
+
+# Player-facing counts derived from the live ledger. A visited region does not
+# imply that it was cleared, nor does a recorded survivor represent all enemies.
+func world_progress(view:View, actor:CharacterBody3D, population:Population, nested_return:Dictionary={}) -> Dictionary:
+	var state := visit_snapshot(view,actor,population,nested_return)
+	if state.is_empty():
+		return {}
+	var regions := 0
+	var hubs := 0
+	var defeats := 0
+	for zone in state.visits:
+		if not World.get_region(zone).is_empty():
+			regions += 1
+		elif not World.get_hub(zone).is_empty():
+			hubs += 1
+		defeats += state.visits[zone].defeated.size()
+	return {"visitedRegions":regions,"accessibleRegions":_contexts.size(),
+		"visitedHubs":hubs,"regionalDefeats":defeats}
+
 func current()->String:return _current
 func difficulty()->int:return _difficulty
 func combat_difficulty()->int:return _combat_difficulty

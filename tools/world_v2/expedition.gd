@@ -278,6 +278,7 @@ func _pause() -> void:
 		"extreme":not _extreme_button.disabled, "save":_checkpoint_can_save(),
 		"report":not _last_report().is_empty(), "loss":loss, "stones":_rift_stones,
 		"ledger":_rewards.inspection(),
+		"worldProgress":_journey.world_progress(_view,p,_population,_return_region) if is_instance_valid(_journey) else {},
 		"objectives":_trail.tracker.rows.duplicate(true), "pinned":_trail.tracker.selected,
 		"destinations":_trail.directory.destinations,"destination":_trail.directory.current,
 		"load":_checkpoint_can_resume()})
