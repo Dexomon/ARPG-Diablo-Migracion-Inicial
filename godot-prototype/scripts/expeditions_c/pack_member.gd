@@ -2,8 +2,9 @@ extends "res://scripts/enemy.gd"
 ## One shared alarm per pack. An approach has a short commitment window.
 ## Never hold a windup, reset a cooldown or displace a restored actor.
 signal contact(actor: Node3D)
+const Rhythm = preload("res://scripts/expeditions_c/encounter_rhythm.gd")
 var squad: Dictionary
-var wait_seconds := 0.0
+var delay_ms := 0
 var wing := 0.0
 var patrol := Vector3.ZERO
 var _outbound := true
@@ -17,11 +18,8 @@ func _ready() -> void:
 	_origin = global_position
 
 func _physics_process(delta: float) -> void:
-	if squad.get("awake", false):
-		if _released:
-			_approach_time += delta
-		else:
-			wait_seconds = maxf(0.0, wait_seconds - delta)
+	if _released and _approach_time < 3.2:
+		_approach_time += delta
 	super._physics_process(delta)
 
 func _idle_motion(delta: float) -> Vector3:
@@ -50,12 +48,13 @@ func regional_pursuit(distance: float) -> bool:
 		return false
 	# Reserves answer a breach early. The existing retention radius still
 	# rejects remote pulls, even after the pack has been alerted.
-	if distance <= 7.0 or wait_seconds <= 0.0 or squad.losses >= 2:
-		_released = true
-	if not _released:
+	var elapsed: float = squad.clock.time - squad.contactAt
+	if distance > REGION_RETAIN_DISTANCE:
+		return super.regional_pursuit(distance)
+	if not _released and distance > 7.0 and squad.losses < 2 and elapsed < Rhythm.delay_seconds(delay_ms,squad.overlap):
 		return false
-	if distance <= REGION_RETAIN_DISTANCE:
-		super.alert_region(target.global_position)
+	_released = true
+	super.alert_region(target.global_position)
 	return super.regional_pursuit(distance)
 
 func alert_region(observer: Vector3) -> bool:
@@ -63,6 +62,13 @@ func alert_region(observer: Vector3) -> bool:
 		return false
 	_released = true
 	return true
+
+func inspection() -> Dictionary:
+	var result := super.inspection()
+	if not squad.is_empty() and squad.awake:
+		result.pack = {"title":squad.plan.title, "remaining":squad.sizeAtEntry - squad.losses,
+			"initial":squad.sizeAtEntry}
+	return result
 
 func _open_approach(offset: Vector3) -> Vector3:
 	if wing == 0.0 or _approach_time >= 3.2:

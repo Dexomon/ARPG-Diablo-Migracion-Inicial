@@ -72,6 +72,7 @@ func _new_population() -> Population:
 	var pop := Population.new()
 	pop.tactics_enabled = true
 	pop.encounter_started.connect(_display.announce)
+	pop.encounter_cleared.connect(_display.cleared)
 	pop.defeat_recorded.connect(_display.kill)
 	return pop
 
