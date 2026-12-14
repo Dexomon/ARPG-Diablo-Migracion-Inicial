@@ -40,6 +40,7 @@ func _run()->void:
 		return
 	view.add_child(pop)
 	pop.set_physics_process(false)
+	_compare_index(pop,view)
 	var initial:=pop.inspection()
 	check(initial.pending==raw.metrics.memberCount and initial.total==initial.pending and initial.balanced,"one pending roster")
 	check(Population.pack_key("pack-v2/f0/0/1","f0")=="pack-v2/f0/0" and Population.pack_key("pack-v2/f1/0/1","f0").is_empty(),"exact pack keys")
@@ -56,9 +57,35 @@ func _run()->void:
 	var dead:=pop.inspection()
 	check(dead.dead==1 and not pop._live.has(first.id) and dead.balanced and not dead.rewardEnabled,"death counted once without reward")
 	pop.tick()
+	_compare_index(pop,view)
 	check(not pop._live.has(first.id) and pop.inspection().balanced,"no respawn")
 	check(Enemy.roaming_spawn(first.id) and Enemy.roaming_spawn("f0/roam/1/1") and not Enemy.roaming_spawn("guardian-v2/f0"),"V1 and V2 roaming LOD")
 	p.free()
 	view.free()
 	print("WORLD_V2_POPULATION: ",checks-failures,"/",checks)
 	quit(1 if failures else 0)
+
+func _compare_index(pop:Population,view:View)->void:
+	var probes:Array[Vector3]=[Vector3(-10000,0,-10000),Vector3(10000,0,10000),Vector3.ZERO,Vector3(-32,0,-32),Vector3(32,75,32)]
+	for member in view.projection_snapshot().members:
+		if probes.size()>=45:break
+		probes.append(view.position_for(member))
+	var reduced:=false
+	for origin in probes:
+		var expected:Array[Dictionary]=[]
+		var full_checks:=0
+		for key in pop._pending:
+			var distance:=INF
+			for row in pop._pending[key]:
+				full_checks+=1
+				distance=minf(distance,origin.distance_squared_to(row.pos))
+			if distance<=Population.RADIUS*Population.RADIUS:expected.append({"key":key,"distance":distance})
+		expected.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else a.key<b.key)
+		var actual:=pop._nearby_pending(origin)
+		check(actual==expected,"exact index parity at "+str(origin))
+		check(pop._last_distance_checks<=full_checks,"index cannot exceed full distance checks")
+		if pop._last_distance_checks<full_checks:reduced=true
+	check(reduced,"index eliminates distant distance checks")
+	for cell in pop._buckets:
+		for key in pop._buckets[cell]:
+			check(pop._pending.has(key) and pop._group_buckets[key].has(cell),"no stale activated pack in index")
