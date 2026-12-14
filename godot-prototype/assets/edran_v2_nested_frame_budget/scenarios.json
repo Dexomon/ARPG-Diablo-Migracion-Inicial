@@ -1,0 +1,19 @@
+{
+  "source": "5a8adb93ccfd8b3d1f71f841b785685d01c7121e",
+  "stages": [
+    "region_f0",
+    "hub_after_actual_gate",
+    "ruins_fresh_selector",
+    "nested_dungeon",
+    "returned_same_ruins",
+    "hub_fresh_selector",
+    "normal_rift",
+    "returned_same_hub"
+  ],
+  "samples": [
+    30,
+    120
+  ],
+  "warmFrames": 20,
+  "measured": false
+}

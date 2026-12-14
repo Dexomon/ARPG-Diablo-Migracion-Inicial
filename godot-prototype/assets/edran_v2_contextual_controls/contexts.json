@@ -1,0 +1,83 @@
+{
+  "bindings": {
+    "move": [
+      "move_forward",
+      "move_left",
+      "move_backward",
+      "move_right"
+    ],
+    "attack": [
+      "attack",
+      "attack_mouse"
+    ],
+    "skill1": [
+      "skill_1"
+    ],
+    "skill2": [
+      "skill_2"
+    ],
+    "heal": [
+      "heal"
+    ],
+    "dodge": [
+      "dodge"
+    ],
+    "map": [
+      "local_map"
+    ],
+    "interact": [
+      "interact"
+    ],
+    "close": [
+      "close_menu"
+    ]
+  },
+  "contexts": {
+    "title": [
+      "open_pilot"
+    ],
+    "contracts": [
+      "close",
+      "select_contract"
+    ],
+    "region": [
+      "move",
+      "attack",
+      "skill1",
+      "skill2",
+      "heal",
+      "dodge",
+      "map",
+      "interact"
+    ],
+    "hub": [
+      "move",
+      "map",
+      "interact",
+      "open_contracts",
+      "start_rift",
+      "start_extreme"
+    ],
+    "dungeon": [
+      "move",
+      "attack",
+      "skill1",
+      "skill2",
+      "heal",
+      "dodge",
+      "interact"
+    ],
+    "rift": [
+      "move",
+      "attack",
+      "skill1",
+      "skill2",
+      "heal",
+      "dodge",
+      "interact"
+    ]
+  },
+  "inputSource": "082cf0a6d01fefea699aafb6b226fa347d128759",
+  "checks": 54,
+  "engine": false
+}
