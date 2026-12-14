@@ -1,6 +1,7 @@
 extends SceneTree
 const Scene=preload("res://tools/world_v2/combat_preview.tscn")
 const Pilot=preload("res://scripts/integration/world_v2_dungeon_pilot.gd")
+const ActivityCheckpoint=preload("res://scripts/integration/world_v2_activity_checkpoint.gd")
 var checks:=0
 var failures:=0
 func check(ok:bool,msg:String)->void:
@@ -55,7 +56,50 @@ func _run()->void:
 	check(scene._journey.world_progress(scene._view,p,scene._population)==before_world,"nested defeats excluded from regional progress")
 	check(scene._dungeon_results.get(site.siteId)=="completed" and not scene._enter_dungeon(),"no repeat")
 	check(Pilot.activity_for_level(1)=="crypt" and Pilot.activity_for_level(10)=="ruins" and Pilot.activity_for_level(20)=="caverns","canonical level variants")
+	_checkpoint_history(scene,index)
 	scene.free()
 	await process_frame
 	print("WORLD_V2_DUNGEON: ",checks-failures,"/",checks)
 	quit(1 if failures else 0)
+
+func _checkpoint_history(scene,index:int)->void:
+	scene._reward_mode.button_pressed=true
+	scene._choice.select(index)
+	scene._load_region()
+	var p=scene._actor
+	var site:Dictionary=scene._entrance_site()
+	if site.is_empty() or not is_instance_valid(scene._rewards):
+		check(false,"reward-enabled dungeon fixture")
+		return
+	p.global_position=scene._view.position_for(site)
+	if not scene._enter_dungeon():
+		check(false,"enter reward-enabled dungeon")
+		return
+	var d=scene._dungeon
+	for id in d._actors.keys():
+		var enemy=d._actors[id]
+		enemy.receive_hit(enemy.health.maximum+enemy.shield_remaining+1)
+	p.global_position=d.exit_position()
+	if not scene._return_dungeon():
+		check(false,"complete reward-enabled dungeon")
+		return
+	for dest in ["f0","hub/act-0"]:
+		var gate:Dictionary={}
+		for row in scene._view.projection_snapshot().layout.gates:
+			if row.toZone==dest:
+				gate=row
+				break
+		if gate.is_empty():
+			check(false,"refuge return gate")
+			return
+		p.global_position=scene._view.position_for(gate)
+		if not scene._travel_gate():
+			check(false,"actual refuge return")
+			return
+	var state:Dictionary=scene._journey.visit_snapshot(scene._view,p,scene._population)
+	var payload:=ActivityCheckpoint.capture(scene._journey,state.visits,scene._rewards,scene._dungeon_results,scene._rift_results,scene._rift_serial,scene._rift_initial_stones,scene._rift_stones,scene._last_rift_result)
+	check(not payload.is_empty() and payload.results.get(site.siteId)=="completed","completed dungeon validated against actual receipts")
+	if not payload.is_empty():
+		var bad:=payload.duplicate(true)
+		bad.results.clear()
+		check(ActivityCheckpoint.prepare(bad,scene._journey,state.visits,scene._rewards).is_empty(),"cannot omit completed dungeon ledger")
