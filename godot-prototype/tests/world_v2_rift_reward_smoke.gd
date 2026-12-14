@@ -1,5 +1,6 @@
 extends SceneTree
 const Scene=preload("res://tools/world_v2/combat_preview.tscn")
+const RewardCheckpoint=preload("res://scripts/integration/world_v2_reward_checkpoint.gd")
 var checks:=0
 var failures:=0
 func check(ok:bool,msg:String)->void:
@@ -43,6 +44,16 @@ func _run()->void:
 	check(after.gold>before.gold and after.pieces==before.pieces+1 and after.completed==before.completed+1,"canonical activity income and piece")
 	check(p.progression.export_state()==xp,"no invented extra XP")
 	check(rewards.record_rift(run) and rewards.inspection()==after,"terminal replay inert")
+	var payload:=RewardCheckpoint.capture(rewards,scene._contracts)
+	check(not payload.is_empty(),"verified rift session capture")
+	if not payload.is_empty():
+		var decoded=JSON.parse_string(JSON.stringify(payload,"",true,true))
+		var restored:=RewardCheckpoint.prepare(decoded,scene._battle)
+		check(not restored.is_empty(),"restore actual rift receipt")
+		if not restored.is_empty():
+			check(restored.rewards.activity_receipt(run.result().receiptId)==receipt,"preserved activity receipt")
+			check(restored.rewards.record_rift(run) and restored.rewards.inspection()==after,"restored rift replay inert")
+
 	check(scene._start_rift(false),"second run")
 	r=scene._dungeon
 	r._run.abandon(0,"abandon")
