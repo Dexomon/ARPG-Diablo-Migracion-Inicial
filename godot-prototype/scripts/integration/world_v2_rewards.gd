@@ -58,12 +58,16 @@ func configure(progress,battle,cls:String,seed:int,difficulty:int)->bool:
 	return not preview().is_empty()
 
 func restore_character(profile:Dictionary,battle,seed:int,difficulty:int)->bool:
-	# Fresh expedition only: existing character ownership/receipts remain
-	# in their canonical authorities, but this expedition gets a new ID.
+	# Fresh expedition only. Existing ownership is preserved, not the old
+	# run's identity. The verified session loader uses the private path below.
+	return _restore_character_identity(profile,battle,seed,difficulty,"v2-pilot/"+Crypto.new().generate_random_bytes(8).hex_encode())
+
+func _restore_character_identity(profile:Dictionary,battle,seed:int,difficulty:int,next_id:String)->bool:
 	if not _id.is_empty() or not battle.ready() or seed<0 or seed>4294967295 or difficulty not in range(4):return false
+	var suffix:=next_id.trim_prefix("v2-pilot/")
+	if not next_id.begins_with("v2-pilot/") or suffix.length()!=16 or not suffix.is_valid_hex_number(false):return false
 	if profile.get("schema")!=Profile.SCHEMA or profile.has("characterId") or profile.get("difficulty")!=difficulty:return false
 	if not loot.enable() or not stats.enable(loot):return false
-	var next_id:="v2-pilot/"+Crypto.new().generate_random_bytes(8).hex_encode()
 	var restored:=Profile.reconstruct(profile,loot,stats,next_id,str(profile.get("cls","")))
 	if restored.is_empty() or restored.difficulty!=difficulty:return false
 	if not _valid_gem_claims(restored.workshop.snapshot()):return false
