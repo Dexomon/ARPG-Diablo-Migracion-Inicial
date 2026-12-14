@@ -72,6 +72,21 @@ jobs:
               check "$(echo "$suite" | tr / _)" --script "res://$suite" -- --no-save --legacy-title
             elif [[ "$suite" == tests/integration_qa_v2/hub_trade.gd ]]; then
               check "$(echo "$suite" | tr / _)" --script "res://$suite" -- --no-save
+            elif [[ "$suite" == tests/loot_integration_smoke.gd ]]; then
+              check "$(echo "$suite" | tr / _)" --script "res://$suite" -- --require-loot
+            elif [[ "$suite" == tests/integration_qa_v2/balance_browser_parity.gd || "$suite" == tests/integration_qa_v2/gem_drops.gd ]]; then
+              # Reference from the exact source, not the play branch or copied formulas.
+              oracle_root="$RUNNER_TEMP/edran-oracle-source"
+              if [[ ! -d "$oracle_root" ]]; then
+                mkdir "$oracle_root"
+                source_sha="$(python3 -c 'import json; print(json.load(open("docs/team/releases/NEXT_PLAYTEST.json"))["sourceCommit"])')"
+                git archive "$source_sha" js godot-prototype/tests/integration_qa_v2 | tar -xf - -C "$oracle_root"
+              fi
+              oracle=balance_browser_oracle.mjs
+              if [[ "$suite" == tests/integration_qa_v2/gem_drops.gd ]]; then oracle=gem_drop_oracle.mjs; fi
+              oracle_output="$logs/${oracle%.mjs}.jsonl"
+              node "$oracle_root/godot-prototype/tests/integration_qa_v2/$oracle" > "$oracle_output"
+              check "$(echo "$suite" | tr / _)" --script "res://$suite" -- "$oracle_output"
             else
               check "$(echo "$suite" | tr / _)" --script "res://$suite"
             fi

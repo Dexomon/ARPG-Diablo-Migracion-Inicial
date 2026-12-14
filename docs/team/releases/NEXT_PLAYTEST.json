@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-122A",
-  "distributionBase": "0cb60defabc7cd69787943bc82d11f34c3babdac",
-  "sourceBase": "44dbbe42bd61201c453554f6a8e819c74602cbcd",
-  "sourceCommit": "124e18efe63646848df2f1a6e9ccf992a6a2f5a7",
+  "release": "GODOT-123A",
+  "distributionBase": "715fb868ddc9a6e47e2ee5cf92871376c3699040",
+  "sourceBase": "124e18efe63646848df2f1a6e9ccf992a6a2f5a7",
+  "sourceCommit": "1e627729f7925c3889d533414ceb86b93e8fd550",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -82,6 +82,12 @@
     "tests/world_v2_exploration_checkpoint_smoke.gd",
     "tests/world_v2_journal_checkpoint_smoke.gd",
     "tests/world_v2_complete_checkpoint_smoke.gd",
-    "tests/world_v2_complete_save_menu_smoke.gd"
+    "tests/world_v2_complete_save_menu_smoke.gd",
+    "tests/loot_odds_smoke.gd",
+    "tests/loot_integration_smoke.gd",
+    "tests/world_npc_core/npc_smoke.gd",
+    "tests/encounter_core/encounter_smoke.gd",
+    "tests/integration_qa_v2/balance_browser_parity.gd",
+    "tests/integration_qa_v2/gem_drops.gd"
   ]
 }
