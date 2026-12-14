@@ -70,6 +70,8 @@ jobs:
             test -f "$stage/$suite"
             if [[ "$suite" == tests/ui/start_menu_smoke.gd ]]; then
               check "$(echo "$suite" | tr / _)" --script "res://$suite" -- --no-save --legacy-title
+            elif [[ "$suite" == tests/integration_qa_v2/hub_trade.gd ]]; then
+              check "$(echo "$suite" | tr / _)" --script "res://$suite" -- --no-save
             else
               check "$(echo "$suite" | tr / _)" --script "res://$suite"
             fi
