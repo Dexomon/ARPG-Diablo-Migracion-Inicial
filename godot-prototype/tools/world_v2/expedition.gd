@@ -487,16 +487,26 @@ func _render_hud(elapsed: float) -> void:
 
 func _focus_enemy(p: Player) -> Dictionary:
 	var closest: EnemyActor
+	var focused: EnemyActor
+	_display.warning = {}
 	var best := 14.0 * 14.0
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not enemy is EnemyActor or not enemy.health.alive():
 			continue
-		if not _camera.is_position_in_frustum(enemy.global_position + Vector3.UP):
+		if enemy.state == EnemyActor.State.WINDUP and (
+			_display.warning.is_empty() or enemy.timer < _display.warning.remaining):
+			var next: Dictionary = enemy.warning_at(p.global_position)
+			if not next.is_empty():
+				_display.warning = next
+		if focused != null or not _camera.is_position_in_frustum(enemy.global_position + Vector3.UP):
 			continue
 		if enemy.get_instance_id() == p.cursor_target_id:
-			return enemy.inspection()
+			focused = enemy
+			continue
 		var d: float = p.global_position.distance_squared_to(enemy.global_position)
 		if d < best:
 			best = d
 			closest = enemy
+	if focused != null:
+		return focused.inspection()
 	return closest.inspection() if is_instance_valid(closest) else {}

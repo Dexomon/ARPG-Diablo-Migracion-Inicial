@@ -101,6 +101,10 @@ func bind_equipment(inventory, outside_menu: Callable = Callable()) -> void:
 
 var heading := Vector3(0, 0, 1)
 const STAMINA_MAX := 100.0
+const DODGE_COST := 25.0
+const DODGE_BUFFER_MS := 140
+var _dodge_until := -1
+var _evade_announced := false
 const SPRINT_DRAIN := 14.0
 const STAMINA_REGEN := 18.0
 const SPRINT_RECOVERY_THRESHOLD := 35.0
@@ -175,6 +179,9 @@ func receive_elemental_hit(amount:int,fraction:float)->bool:
 func _receive_hit_impl(amount: int,fraction:float=0.0) -> bool:
 	var channels:=preload("res://scripts/integration/elemental_channels.gd").split(amount,fraction)
 	if channels.is_empty():return false
+	if health.invulnerable and dodge_timer > 0 and amount > 0 and not _evade_announced:
+		_evade_announced = true
+		feedback.combat_text("Esquiva", Color("#93ebcf"), 2.15)
 	if health.invulnerable or (skill_runtime != null and skill_runtime.inv_time>0): return false
 	var applied := amount
 	if calibrated and amount > 0 and not health.invulnerable and health.alive():
@@ -199,6 +206,7 @@ func _receive_hit_impl(amount: int,fraction:float=0.0) -> bool:
 	return true
 
 func _defeat() -> void:
+	_dodge_until = -1
 	clear_basic_flights()
 	clear_cursor_target()
 	if skill_runtime != null: skill_runtime.reset()
@@ -364,6 +372,8 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(basic_flights):
 		if active and not inventory_open and not get_tree().paused:basic_flights.tick(delta)
 		basic_flights.show_range(active and not inventory_open and attack_timer>0 and not get_tree().paused)
+	if not active or inventory_open:
+		_dodge_until = -1
 	if not active:
 		cursor_target_id = 0
 		return
@@ -373,8 +383,13 @@ func _physics_process(delta: float) -> void:
 		var aimed := cursor_aim()
 		cursor_target_id = int(aimed.get("targetId",0))
 	abilities.tick(delta)
+	var dodge_pressed := Input.is_action_just_pressed("dodge") and not inventory_open
+	var now := Time.get_ticks_msec()
+	if dodge_pressed and attack_timer > 0 and attack_timer <= DODGE_BUFFER_MS*.001 and stamina >= DODGE_COST:
+		# The basic attack timer is decremented after input evaluation.
+		_dodge_until = now + DODGE_BUFFER_MS + ceili(delta * 1000.0)
 	if skill_runtime != null:
-		if skill_runtime.channeling() and Input.is_action_just_pressed("dodge") and stamina>=25 and not inventory_open:
+		if skill_runtime.channeling() and dodge_pressed and stamina >= DODGE_COST:
 			skill_runtime.stop_channel()
 			skill_timer=0
 		skill_runtime.tick(delta)
@@ -404,8 +419,10 @@ func _physics_process(delta: float) -> void:
 			pass
 		elif skill_runtime == null and Input.is_action_just_pressed("skill_2") and _try_manual_legacy(skill_ids[1]):
 			pass
-		elif not inventory_open and Input.is_action_just_pressed("dodge") and stamina >= 25:
-			stamina -= 25
+		elif not inventory_open and (dodge_pressed or now <= _dodge_until) and stamina >= DODGE_COST:
+			_dodge_until = -1
+			_evade_announced = false
+			stamina -= DODGE_COST
 			dodge_timer = 0.28
 			visual.play("dodge", true, dodge_timer)
 			presentation_event.emit("dash", global_position, heading)
@@ -457,6 +474,7 @@ func _physics_process(delta: float) -> void:
 
 # New local expedition; preserve the character/progression authority.
 func reset_expedition(destination: Vector3) -> void:
+	_dodge_until = -1
 	clear_basic_flights()
 	if feedback is PooledFeedback:feedback.clear()
 	if skill_runtime != null: skill_runtime.reset()

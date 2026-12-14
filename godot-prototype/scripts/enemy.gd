@@ -20,6 +20,11 @@ var feedback = Feedback.new()
 enum State { IDLE, CHASE, WINDUP, RECOVERY, DEAD }
 var health = Health.new()
 var visual = Visual.new()
+const BeastArt = preload("res://scripts/expeditions_c/beast_art.gd")
+var _crest: Node3D
+var _crest_height := 0.0
+var _recoil := 0.0
+var _windup_duration := 0.0
 var target: CharacterBody3D
 var boss: bool = false
 var encounter_profile: Dictionary = {}
@@ -127,6 +132,7 @@ func _begin_phase_pulse()->void:
 	_phase_pulse_attack=true
 	state=State.WINDUP
 	timer=1.2
+	_windup_duration = timer
 	attack_plan=Attacks.plan({"shape":"disk","range":6.0,"radius":0.0},global_position,target.global_position)
 	heading=attack_plan.forward
 	Attacks.visualize(telegraph,attack_plan)
@@ -339,6 +345,9 @@ func _ready() -> void:
 	# the generic capsule only for missing regular-creature art.
 	if not boss and not creature_content.is_empty() and visual.model==null:
 		if Silhouette.build(visual,str(creature_content.creatureId),tint): visual.fallback.hide()
+	_crest = BeastArt.dress(visual, visual.model, asset, boss, regional_leader, not elite_affixes.is_empty())
+	if _crest != null:
+		_crest_height = _crest.position.y
 	telegraph = MeshInstance3D.new()
 	telegraph.material_override=Attacks.telegraph_material()
 	telegraph.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -346,9 +355,17 @@ func _ready() -> void:
 	telegraph.top_level = true
 	telegraph.hide()
 
+# A geometric warning only. Resolve damage exclusively through _resolve_attack.
+func warning_at(point: Vector3) -> Dictionary:
+	if state != State.WINDUP or timer <= 0 or not Attacks.contains(attack_plan, point):
+		return {}
+	return {"remaining": timer, "duration": _windup_duration, "shape": attack_plan.shape,
+		"pulse": _phase_pulse_attack, "source": display_name}
+
 func _begin_attack() -> void:
 	state = State.WINDUP
 	timer = attack_spec.windup
+	_windup_duration = timer
 	attack_plan = Attacks.plan(attack_spec,global_position,target.global_position)
 	heading = attack_plan.forward
 	Attacks.visualize(telegraph,attack_plan)
@@ -427,12 +444,18 @@ func receive_hit(amount: int) -> bool:
 		if not health.damage(applied):return false
 		feedback.damage_number(before-health.current,Color("#f0cd8a"),3.0 if boss else 2.0)
 		_advance_boss_phase()
+		if health.alive():
+			_recoil = .12
 	if has_meta("region_spawn_id") and not boss:
 		if is_instance_valid(target):alert_region(target.global_position)
 		regional_hit.emit(self)
 	return true
 
 func _defeat() -> void:
+	if _crest != null:
+		_crest.hide()
+	visual.rotation.x = 0
+	visual.rotation.z = 0
 	_vamp_elapsed=0.0
 	if is_instance_valid(_affix_label):_affix_label.hide()
 	_phase_pulse_pending=false
@@ -460,6 +483,25 @@ func _idle_motion(_delta: float) -> Vector3:
 
 func _open_approach(offset: Vector3) -> Vector3:
 	return offset
+
+func _recovery_motion() -> Vector3:
+	return Vector3.ZERO
+
+func _pose(delta: float) -> void:
+	# Local angles on the presentation parent preserve animation tracks,
+	# heading, the committed floor shape and the collision body.
+	_recoil = maxf(0, _recoil-delta)
+	var charge := 0.0
+	if state == State.WINDUP:
+		charge = clampf(1.0 - timer/maxf(.001, _windup_duration), 0, 1)
+	var lean := -.14*sin(charge*PI) + .095*pow(charge, 5)
+	if _recoil > 0:
+		lean -= (.048 if boss else .125)*sin(PI*_recoil/.12)
+	if skill_stun > 0:
+		lean = .185
+	visual.rotation.x = move_toward(visual.rotation.x, lean, delta*3.6)
+	if _crest != null:
+		_crest.position.y = _crest_height + .16*charge
 
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD: return
@@ -515,10 +557,18 @@ func _physics_process(delta: float) -> void:
 			if timer <= 0:
 				_resolve_attack()
 		State.RECOVERY:
+			var step := _recovery_motion()
+			if not step.is_zero_approx() and skill_stun <= 0:
+				desired = step * (.4 if skill_slow > 0 else 1.0)
+				visual.play("walk")
+			elif visual.current_clip == "walk":
+				visual.play("idle")
 			timer -= delta
 			if timer <= 0:
 				state = State.CHASE
 				visual.play("idle")
+	if state == State.WINDUP or _recoil > 0 or skill_stun > 0 or visual.rotation.x != 0 or _crest != null:
+		_pose(delta)
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(1, delta * 12))
 	if skill_stun>0: desired=Vector3.ZERO
 	velocity.x = desired.x
