@@ -120,3 +120,14 @@ func caption()->String:
 		"success":return "Campamento liberado · sin premio en piloto"
 		"failure":return "Evento finalizado sin éxito"
 	return ""
+
+# Checkpoint preparation is read-only until a complete session is installed.
+func checkpoint_records()->Dictionary:
+	return {"records":_records.duplicate(true),"elapsedMs":_now()} if _targets.is_empty() else {}
+
+func install_checkpoint(prepared:Dictionary)->bool:
+	if not _records.is_empty() or is_instance_valid(_view) or not _zone.is_empty():return false
+	if not prepared.get("records") is Dictionary or not prepared.get("elapsedMs") is int:return false
+	_records=prepared.records.duplicate(true)
+	_elapsed=float(prepared.elapsedMs)/1000.0
+	return true
