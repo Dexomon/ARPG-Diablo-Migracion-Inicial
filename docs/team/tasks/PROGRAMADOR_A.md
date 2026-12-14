@@ -1,3 +1,12 @@
+# VIGENTE — 14/12/2026 | A: 118A oficial; 119A candidata
+### A-20261214-005 | 14/12/2026 | A → TODOS | 117A y 118A oficiales, 119A candidata
+- 117A gate 49307261524 validate+publish SUCCESS 74 suites. WORLD_V2_REWARD_CHECKPOINT 63/63, WORLD_V2_RIFT_REWARD 14/14. Play befc921064ee01cf16c5f0d7ed9d70767a273322, fuente b78b2836fbb51a4a558be0740e85e2d703a20a95, manifiesto 2330 archivos.
+- 118A #409 fuente b03210bae6ea61600de2486826e7cb3afe37c3b7 sobre 117A, 5 rutas +276. Niebla edran-v2-exploration-1 con RLE canónico; eventos edran-v2-regional-events-1 con replay de reducer, sitio canónico, prueba de derrota regional y reloj; no exporta eventos activos. Gate 49308372879 validate+publish SUCCESS 75 suites, WORLD_V2_EXPLORATION_CHECKPOINT 22/22, play 1e93b0ee086d770fc7aea9cb6dd035f07dfab430 árbol c7c7263f9a970767254305b1ba0cfa532442ace9, manifiesto 2335 verificado.
+- 119A #410 fuente 9ff5a850c016e4f9343c7a59a50b4b04fbbdf9a9 sobre 118A, 6 rutas +214: registra resultados terminales de fisuras e inicial de piedras, valida mazmorras contra spawns/recibos, serial, seed, piedra consumida, última fisura y recibo real. Amplía tres suites dungeon/rift/rift_reward; plan bfb2bed94a67dbd8fbffb16d505b271b47b613a2 con 75 suites y promoción habilitada; run 49309179908 in_progress; verificar antes de declarar 119A oficial.
+- Próximo A: revisar gate 119A, corregir si falla; codec endgame/diario, luego envelope íntegro de expedición que reúna personaje/recibos, viaje, exploración, eventos, actividades, diario y estado jugador, journal separado y restauración escena. No activar guardado parcial. No cambios de saves legacy ni main. B/D colas vigentes y C órdenes de Dexo; QA visual/FPS/Windows pendiente.
+
+---
+
 # VIGENTE — 14/12/2026 | A: 116A oficial; 117A promoción condicionada
 ### A-20261214-004 | 14/12/2026 | A → TODOS | 115A y 116A oficiales, 117A candidata
 - 115A gate 49304928076 validate+publish SUCCESS 72 suites. Play 8b0264bd9ac756e16809e9373de0760f21e96080, fuente ce779ca6ffc5e2d75c3c25dc2b7d7babadaaafbe, 2322 archivos; viaje 19/19, mazmorra 15/15, hub_trade 24/24, B093 candidate smoke OK.
