@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-113A",
+  "release": "GODOT-114A",
   "distributionBase": "635baa0d319fd0cbb85170c0dfacf8eabdf40330",
   "sourceBase": "a37853a19555830fb79910d21f6fe608037ab3c6",
-  "sourceCommit": "b8d76cd5645cb626394853dbca03dafc0da4a887",
+  "sourceCommit": "dfa0ff8e595879c3f446bb690ae1946a5c402662",
   "promote": false,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -73,6 +73,8 @@
     "tests/integration_qa_v2/hub_directory.gd",
     "tests/integration_qa_v2/encounter_rhythm.gd",
     "tests/integration_qa_v2/contract_tracker.gd",
-    "tests/integration_qa_v2/rift_report.gd"
+    "tests/integration_qa_v2/rift_report.gd",
+    "tests/integration_qa_v2/hub_trade.gd",
+    "tests/integration_qa_v2/contract_hint_panel.gd"
   ]
 }
