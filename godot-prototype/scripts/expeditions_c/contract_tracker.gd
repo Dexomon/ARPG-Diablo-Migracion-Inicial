@@ -80,7 +80,31 @@ func _candidate(zone: String, row: Dictionary, regions: Dictionary) -> bool:
 		return not World.get_hub(zone).is_empty()
 	if not regions.has(zone) or _skip.get(row.target,{}).has(zone):
 		return false
-	if row.type == "activity":
+	return _matches_region(zone,row.type,row.target,regions)
+
+# Catalog-level possibility, not a promise of remaining enemies or rewards.
+# Shared with next_leg so that the board and its guide agree.
+static func _matches_region(zone: String, kind: String, target: String, regions: Dictionary) -> bool:
+	if not regions.has(zone):
+		return false
+	if kind == "activity":
 		# Only the r* ruins threshold is enabled by the current pilot.
-		return zone.begins_with("r") and Dungeon.activity_for_level(regions[zone].level) == row.target
-	return row.target in Regions.get_region(zone).get("enemyArchetypes",[])
+		return zone.begins_with("r") and Dungeon.activity_for_level(regions[zone].level) == target
+	if kind not in ["elite","archetype"]:
+		return false
+	return target in Regions.get_region(zone).get("enemyArchetypes",[])
+
+static func regional_hints(offers: Array, access: Dictionary) -> Dictionary:
+	var hints := {}
+	if not access.has_all(["accessible","regions"]):
+		return hints
+	for offer in offers:
+		var found := false
+		for zone in access.accessible:
+			if _matches_region(zone,offer.kind,offer.target,access.regions):
+				found = true
+				break
+		if not found:
+			hints[offer.id] = "Sin destino regional compatible por ahora. La guía puede cambiar al subir de nivel."
+	return hints
+
