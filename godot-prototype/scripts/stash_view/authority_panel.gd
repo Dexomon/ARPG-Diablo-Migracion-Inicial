@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Obsidian = preload("res://scripts/ui/obsidian/skin.gd")
 ## Read-only provider; all changes require explicit confirmation against a fresh snapshot.
 var panel := PanelContainer.new()
 var body := VBoxContainer.new()
@@ -19,6 +20,7 @@ var owner_id := ""
 
 func _ready() -> void:
 	add_child(panel)
+	Obsidian.mount(panel,16,true)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	panel.offset_left = 24
 	panel.offset_right = -24
@@ -26,6 +28,8 @@ func _ready() -> void:
 	panel.offset_bottom = -16
 	panel.add_child(body)
 	body.add_child(heading)
+	Obsidian.heading(heading,27)
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(controls)
 	body.add_child(scroll)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -37,6 +41,7 @@ func _ready() -> void:
 	var footer := HBoxContainer.new()
 	body.add_child(footer)
 	footer.add_child(confirm)
+	Obsidian.action(confirm)
 	footer.add_child(cancel)
 	confirm.text = "Confirmar"
 	cancel.text = "Cancelar"
@@ -45,6 +50,7 @@ func _ready() -> void:
 	var close := Button.new()
 	close.text = "Cerrar"
 	footer.add_child(close)
+	Obsidian.close(close)
 	close.pressed.connect(toggle)
 	setup()
 	panel.hide()

@@ -1,6 +1,6 @@
 extends Control
 ## Technical atlas coordinates are A's presentation proposal, not game rules.
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 signal selected(id: String)
 const CELL := Vector2(310,286)
 const KINDS := {"raíz":"R","menor":"•","notable":"N","especialización":"E","engarce":"J","maestría":"M","clave":"K"}
@@ -56,11 +56,11 @@ func update_state(state: Dictionary, target: String, route: Array) -> void:
 	for id in _buttons:
 		var node: Dictionary = _nodes[id]
 		var button: Button = _buttons[id]
-		var tint := Color("#2a343e")
-		if id == root or id in state.allocated: tint = Color("#355f50")
-		elif id in route: tint = Color("#695a38")
+		var tint := Color("#1a2d28")
+		if id == root or id in state.allocated: tint = Color("#286451")
+		elif id in route: tint = Color("#6f5832")
 		elif id in state.plan: tint = Color("#433961")
-		elif node.has("root"): tint = Color("#252929")
+		elif node.has("root"): tint = Color("#121e1b")
 		button.set_pressed_no_signal(id == target)
 		var glyph:String=KINDS.get(node.kind,"?")
 		button.text=("✓ " if id==root or id in state.allocated else ("★ " if id in state.plan else ""))+glyph
@@ -74,10 +74,10 @@ func update_state(state: Dictionary, target: String, route: Array) -> void:
 
 func _draw() -> void:
 	if _graph.is_empty(): return
-	draw_rect(Rect2(Vector2.ZERO,custom_minimum_size),Color("#10191f"))
+	draw_rect(Rect2(Vector2.ZERO,custom_minimum_size),Color("#061310da"))
 	for region in _regions:
 		var pos: Vector2 = _regions[region]
-		draw_rect(Rect2(pos+Vector2(4,4),CELL-Vector2(8,8)),Color("#253039"))
+		draw_rect(Rect2(pos+Vector2(4,4),CELL-Vector2(8,8)),Color("#122720"))
 		draw_rect(Rect2(pos+Vector2(4,4),CELL-Vector2(8,8)),Style.BORDER,false,1)
 		draw_string(ThemeDB.fallback_font,pos+Vector2(16,26),_disciplines[region],HORIZONTAL_ALIGNMENT_LEFT,-1,17,Style.ACCENT)
 	for edge in _graph.edges:
@@ -87,4 +87,4 @@ func _draw() -> void:
 		var allocated: Array = _state.get("allocated",[])
 		var active := (a == root or a in allocated) and (b == root or b in allocated)
 		var path := (a in _route or b in _route) and (a in _route or a in allocated or a == root) and (b in _route or b in allocated or b == root)
-		draw_line(_positions[a],_positions[b],Style.GOOD if active else (Style.ACCENT if path else Color("#75828b")),3 if active or path else 1.5,true)
+		draw_line(_positions[a],_positions[b],Style.GOOD if active else (Style.ACCENT if path else Color("#839b92")),3 if active or path else 1.5,true)

@@ -1,7 +1,7 @@
 extends "res://scripts/build_inspector_view/inspector.gd"
 ## The existing validator checks both lists, identity and metrics. This
 ## presentation never sends a quote, equip intent or purchase request.
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Rewards = preload("res://scripts/integration/world_v2_rewards.gd")
 const PERCENT := ["additive","critChance","critExtra","reduction","block","cooldown",
 	"resourceCost","healthPct","skillDamage","resourceGeneration","dodge"]
@@ -24,7 +24,7 @@ var preferred := ""
 
 func setup() -> void:
 	layer = 7
-	panel.theme = Style.theme()
+	Style.Jade.mount(panel,16,true)
 	panel.focus_mode = Control.FOCUS_ALL
 	heading.text = "Comparar equipo · sin efectos temporales"
 	_slot.add_item("Todas las ranuras")

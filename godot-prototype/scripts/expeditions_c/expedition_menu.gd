@@ -19,6 +19,11 @@ var _entry: OptionButton
 var _selected := 0
 var _cancel := ""
 var _was_paused := false
+const Interior = preload("res://scripts/ui/obsidian/menu.gd")
+var _card: PanelContainer
+var _entry_theme: Theme
+var _entry_box: StyleBox
+var _in_game := false
 
 func _ready() -> void:
 	layer = 22
@@ -35,6 +40,9 @@ func _ready() -> void:
 	card.theme = Style.theme()
 	card.add_theme_stylebox_override("panel", Style.box(Color("#101922"), Color("#957550"), 22, 2))
 	middle.add_child(card)
+	_card = card
+	_entry_theme = card.theme
+	_entry_box = card.get_theme_stylebox("panel")
 	var scroll := ScrollContainer.new()
 	scroll.follow_focus = true
 	card.add_child(scroll)
@@ -49,6 +57,26 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(fit)
 	fit.call()
 
+# The class chooser reuses the shell. Restore its own original resources
+# before rebuilding it, including after a paused or interrupted expedition.
+func _set_in_game(value: bool) -> void:
+	if _in_game == value:
+		return
+	_in_game = value
+	if _in_game:
+		Interior.Jade.mount(_card,22)
+		return
+	Interior.Jade.restore(_card,_entry_theme,_entry_box)
+
+func _interior_header(heading: String, subtitle: String) -> void:
+	_title = Interior.label(_frame,heading)
+	Interior.Jade.heading(_title,36)
+	Interior.label(_frame,subtitle,Interior.MUTED,16)
+	_frame.add_child(HSeparator.new())
+	_note = Label.new()
+	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_note.add_theme_color_override("font_color", Interior.GOOD)
+
 func _begin(heading: String, subtitle: String, cancel: String) -> void:
 	if not visible:
 		_was_paused = get_tree().paused
@@ -59,6 +87,10 @@ func _begin(heading: String, subtitle: String, cancel: String) -> void:
 		node.queue_free()
 	_portraits.clear()
 	show()
+	_set_in_game(cancel != "title")
+	if _in_game:
+		_interior_header(heading,subtitle)
+		return
 	var banner := TextureRect.new()
 	banner.texture = Art
 	banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -92,6 +124,9 @@ func _action(parent: Control, text: String, action: String, enabled: bool = true
 	return button
 
 func _emphasize(button: Button) -> void:
+	if _in_game:
+		Interior.Jade.action(button)
+		return
 	button.add_theme_stylebox_override("normal", Style.box(Color("#1a423e"), SEA, 10))
 	button.add_theme_color_override("font_color", Color("#dcfff2"))
 
@@ -159,7 +194,7 @@ func _embark(kind: String) -> void:
 	embark.emit(_selected,id)
 
 func _objectives(model: Dictionary) -> void:
-	Style.label(_frame,"C O N T R A T O S    ·    sólo esta expedición",GOLD,14)
+	Interior.label(_frame,"C O N T R A T O S    ·    sólo esta expedición",GOLD,14)
 	var row := _buttons(2)
 	var options := OptionButton.new()
 	options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -176,13 +211,13 @@ func _objectives(model: Dictionary) -> void:
 	var follow := Style.button(row,"Seguir objetivo",func():
 		command.emit("track/" + str(options.get_selected_metadata())))
 	follow.disabled = not model.idle
-	Style.label(_frame,"La brújula busca rutas regionales. Los contratos se cobran en el refugio.",Style.MUTED,14)
+	Interior.label(_frame,"La brújula busca rutas regionales. Los contratos se cobran en el refugio.",Interior.MUTED,14)
 
 func confirm_extreme(stones: int, limit_ms: int) -> void:
 	_begin("Fisura extrema   ·   Nivel 1","Piedras disponibles   ·   %d" % stones,"pause")
-	Style.label(_frame,"La entrada cuesta una piedra. Tenés %d minutos para derrotar al Guardián." %
-		floori(limit_ms/60000.0),Style.INK,18)
-	Style.label(_frame,"Abandonar no devuelve la piedra. El nivel de la fisura es independiente de la dificultad.",Style.MUTED)
+	Interior.label(_frame,"La entrada cuesta una piedra. Tenés %d minutos para derrotar al Guardián." %
+		floori(limit_ms/60000.0),Interior.INK,18)
+	Interior.label(_frame,"Abandonar no devuelve la piedra. El nivel de la fisura es independiente de la dificultad.",Interior.MUTED)
 	var buttons := _buttons(2)
 	_action(buttons,"Cancelar","pause").grab_focus()
 	_action(buttons,"Gastar 1 piedra y entrar","extreme",stones > 0)
@@ -190,24 +225,24 @@ func confirm_extreme(stones: int, limit_ms: int) -> void:
 
 func _pending(ledger: Dictionary) -> void:
 	if ledger.pending > 0 or ledger.queued > 0:
-		Style.label(_frame,"Entregas pendientes de la expedición   ·   %d piezas y %d recibos en cola" % [
+		Interior.label(_frame,"Entregas pendientes de la expedición   ·   %d piezas y %d recibos en cola" % [
 			ledger.pending,ledger.queued],GOLD,16)
-		Style.label(_frame,"Liberá espacio y volvé al juego para que se reintente la entrega antes de guardar.",Style.MUTED,15)
+		Interior.label(_frame,"Liberá espacio y volvé al juego para que se reintente la entrega antes de guardar.",Interior.MUTED,15)
 
 func rift_result(report: Dictionary, gems: int, ledger: Dictionary) -> void:
 	_begin("Fisura completada" if report.won else "Fisura sin completar",
 		"%s    ·    Personaje de nivel %d    ·    Tiempo %s" % [report.mode,report.level,report.duration],"close")
-	var panel := Style.section(_frame,report.reason,false)
+	var panel := Interior.section(_frame,report.reason,false)
 	if report.cost > 0:
-		Style.label(panel,"Piedras gastadas al entrar   ·   %d" % report.cost,Style.MUTED,15)
-	Style.label(panel,report.reward,SEA if report.status == "paid" else GOLD,19)
+		Interior.label(panel,"Piedras gastadas al entrar   ·   %d" % report.cost,Interior.MUTED,15)
+	Interior.label(panel,report.reward,SEA if report.status == "paid" else GOLD,19)
 	if not report.item.is_empty():
-		Style.label(panel,report.item,Style.INK,17)
+		Interior.label(panel,report.item,Interior.INK,17)
 	if report.status == "unknown":
-		Style.label(panel,"El resultado no acredita por sí solo una recompensa. Revisá la sesión con el equipo.",Style.MUTED)
+		Interior.label(panel,"El resultado no acredita por sí solo una recompensa. Revisá la sesión con el equipo.",Interior.MUTED)
 	_pending(ledger)
 	if gems > 0:
-		Style.label(_frame,"Premios de gema disponibles en total   ·   %d. Elegí una legendaria en XP de gemas." % gems,SEA,16)
+		Interior.label(_frame,"Premios de gema disponibles en total   ·   %d. Elegí una legendaria en XP de gemas." % gems,SEA,16)
 	var choices := _buttons(2)
 	var resume := _action(choices,"Volver al refugio    ·    Esc","close")
 	_emphasize(resume)
@@ -226,7 +261,7 @@ func pause_menu(model: Dictionary) -> void:
 		summary,
 		"" if dead else "close")
 	if dead and not model.loss.is_empty():
-		Style.label(_frame,"%s   ·   %s   ·   %s   ·   %s" % [model.loss.mode,model.loss.reason,
+		Interior.label(_frame,"%s   ·   %s   ·   %s   ·   %s" % [model.loss.mode,model.loss.reason,
 			model.loss.duration,model.loss.reward],GOLD,18)
 	if not dead:
 		var resume := _action(_frame, "Volver a la expedición    ·    Esc", "close")
@@ -251,11 +286,11 @@ func pause_menu(model: Dictionary) -> void:
 						options.select(options.item_count-1)
 				Style.button(row,"Marcar rumbo    ·    H",func():
 					command.emit("guide/" + str(options.get_selected_metadata()))).disabled = not model.idle
-			Style.label(_frame,"O F I C I O S    Y    P R O G R E S O",GOLD,14)
+			Interior.label(_frame,"O F I C I O S    Y    P R O G R E S O",GOLD,14)
 			var services := _buttons(3)
 			for i in model.services.size():
 				_action(services,model.services[i],"service/%d"%i,model.idle)
-			Style.label(_frame,"A C T I V I D A D E S",GOLD,14)
+			Interior.label(_frame,"A C T I V I D A D E S",GOLD,14)
 			var activities := _buttons(2)
 			_action(activities,"Contratos","contracts",model.idle)
 			_action(activities,"Logros y temporada","journal",model.idle)
@@ -266,10 +301,10 @@ func pause_menu(model: Dictionary) -> void:
 			var requirement := "Piedras disponibles   ·   %d" % model.stones
 			if not model.extreme:
 				requirement += "    ·    La extrema requiere nivel 70, Maestro o superior y una piedra."
-			Style.label(_frame,requirement,Style.MUTED,15)
+			Interior.label(_frame,requirement,Interior.MUTED,15)
 			_pending(model.ledger)
 		else:
-			Style.label(_frame,"Oficios y guardado disponibles en el refugio. H cambia el rumbo entre el rastro y el refugio.",Style.MUTED)
+			Interior.label(_frame,"Oficios y guardado disponibles en el refugio. H cambia el rumbo entre el rastro y el refugio.",Interior.MUTED)
 	_frame.add_child(HSeparator.new())
 	var footer := _buttons(3)
 	if model.hub and not dead:

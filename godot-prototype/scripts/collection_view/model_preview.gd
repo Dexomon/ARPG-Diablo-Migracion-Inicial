@@ -25,7 +25,8 @@ func _ensure() -> void:
 	var env:=WorldEnvironment.new()
 	env.environment=Environment.new()
 	env.environment.background_mode=Environment.BG_COLOR
-	env.environment.background_color=Color("#241f20")
+	env.environment.background_color=Color("#0a1915")
+	_viewport.transparent_bg = true
 	env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	env.environment.ambient_light_color=Color("#c9bca8")
 	env.environment.ambient_light_energy=0.8

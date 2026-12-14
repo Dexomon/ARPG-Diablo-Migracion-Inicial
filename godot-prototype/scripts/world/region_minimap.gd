@@ -41,7 +41,7 @@ func _map_point(c:Vector2i,source_origin:Vector2,origin:Vector2,scale:float)->Ve
 
 func _diamond(point:Vector2,color:Color,extent:float)->void:
 	var corners:=PackedVector2Array([point+Vector2(0,-extent),point+Vector2(extent,0),point+Vector2(0,extent),point+Vector2(-extent,0)])
-	draw_colored_polygon(corners,Color("#121820"))
+	draw_colored_polygon(corners,Color("#06120f"))
 	draw_polyline(PackedVector2Array([corners[0],corners[1],corners[2],corners[3],corners[0]]),color,2.,true)
 	draw_circle(point,extent*.32,color)
 
@@ -64,13 +64,13 @@ func update_exploration(explored: Dictionary) -> void:
 	if _layout.is_empty(): return
 	_explored = explored.duplicate()
 	var image := Image.create_empty(_layout.width,_layout.height,false,Image.FORMAT_RGBA8)
-	image.fill(Color("#10151b"))
+	image.fill(Color("#071510"))
 	_known_floors = 0
 	for cell in _explored:
 		if _layout.tiles[cell.y][cell.x] == 0:
 			_known_floors += 1
-			image.set_pixelv(cell,Color("#b2a083") if _roads.has(cell) else Color("#7a857b"))
-		else: image.set_pixelv(cell,Color("#424a48"))
+			image.set_pixelv(cell,Color("#d3af70") if _roads.has(cell) else Color("#507c6b"))
+		else: image.set_pixelv(cell,Color("#2c483e"))
 	_texture = ImageTexture.create_from_image(image)
 	queue_redraw()
 
@@ -95,7 +95,7 @@ func update_marker(cell: Vector2i, level: int) -> void:
 
 func _draw() -> void:
 	if _layout.is_empty() or _texture == null: return
-	draw_rect(Rect2(Vector2.ZERO,size),Color("#151c23"))
+	draw_rect(Rect2(Vector2.ZERO,size),Color("#0a1c17"))
 	var source_size := Vector2(_layout.width,_layout.height)
 	if not overview: source_size = source_size.min(Vector2(21,21))
 	var source_origin := (Vector2(_player)-source_size*.5).clamp(Vector2.ZERO,Vector2(_layout.width,_layout.height)-source_size)
@@ -114,12 +114,12 @@ func _draw() -> void:
 		var cell := Vector2i(gate.x,gate.y)
 		if not _explored.has(cell) or not Rect2(source_origin,source_size).has_point(Vector2(cell)): continue
 		var point := origin+(Vector2(cell)-source_origin+Vector2(.5,.5))*scale
-		draw_circle(point,clampf(scale*.6,3,7),Color("#73c8a1") if Bridge.eligible(gate.toZone,_level) else Color("#da8a78"))
+		draw_circle(point,clampf(scale*.6,3,7),Color("#86f5b2") if Bridge.eligible(gate.toZone,_level) else Color("#ff9986"))
 	for site in _sites:
 		var c := Vector2i(site.x,site.y)
 		if not _found.has(site.siteId) or not _explored.has(c) or not Rect2(source_origin,source_size).has_point(Vector2(c)): continue
 		var point := origin+(Vector2(c)-source_origin+Vector2(.5,.5))*scale
-		draw_circle(point,clampf(scale*.45,2.5,5),Color("#c8b38a"))
+		draw_circle(point,clampf(scale*.45,2.5,5),Color("#ffdf9a"))
 	if _waypoint.x>=0:
 		if bounds.has_point(Vector2(_waypoint)):
 			_diamond(_map_point(_waypoint,source_origin,origin,scale),waypoint_color,6.5 if not overview else 8.)
@@ -130,10 +130,10 @@ func _draw() -> void:
 				if not bounds.has_point(Vector2(c)):break
 				edge=c
 			_diamond(_map_point(edge,source_origin,origin,scale).clamp(origin+Vector2(7,7),origin+source_size*scale-Vector2(7,7)),waypoint_color,6.)
-	if _player.x >= 0: draw_circle(origin+(Vector2(_player)-source_origin+Vector2(.5,.5))*scale,4.5,Color("#f4d07d"))
+	if _player.x >= 0: draw_circle(origin+(Vector2(_player)-source_origin+Vector2(.5,.5))*scale,4.5,Color("#ffdb84"))
 	var name_text: String = Bridge.World.display_name(_layout.zoneId) if overview else "TAB · Mapa local"
-	draw_string(ThemeDB.fallback_font,Vector2(8,16),name_text,HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("#e4e4df"))
-	draw_string(ThemeDB.fallback_font,Vector2(8,size.y-18),"%d%% explorado" % percent(),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#c9aa75"))
+	draw_string(ThemeDB.fallback_font,Vector2(8,16),name_text,HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("#fffdf5"))
+	draw_string(ThemeDB.fallback_font,Vector2(8,size.y-18),"%d%% explorado" % percent(),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#ffda87"))
 	if _waypoint.x>=0:
 		var distance:=navigation.distance_m(_player,_tile_size)
 		var caption:=waypoint_caption() if overview else (("Activa" if _waypoint_unlocked else "Piedra")+(" · %dm"%distance if distance>=0 else ""))

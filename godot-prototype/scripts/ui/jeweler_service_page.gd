@@ -1,8 +1,8 @@
 extends VBoxContainer
 ## Operation-specific jeweler page; authoritative quote + synchronous commit.
-const Style=preload("res://scripts/ui/secondary_menu_style.gd")
+const Style=preload("res://scripts/ui/obsidian/menu.gd")
 const Service=preload("res://scripts/ui/service_layout.gd")
-const Symbols=preload("res://scripts/ui/item_symbols.gd")
+const Symbols=preload("res://scripts/ui/obsidian/gear_art.gd")
 var authority
 var inventory
 var operation:String
@@ -24,6 +24,7 @@ func _ready()->void:
 	detail=Style.label(right,"Elegí una opción.")
 	message=Style.label(right,"",Style.MUTED,14)
 	confirm=Style.button(right,{"combine":"Combinar gemas","remove":"Extraer gema","add":"Añadir engarce"}[operation],_commit)
+	Style.Jade.action(confirm)
 	confirm.disabled=true
 func _row(label:String,icon:Texture2D,fields:Dictionary,description:String)->void:
 	var idx:=items.add_item(label,icon)

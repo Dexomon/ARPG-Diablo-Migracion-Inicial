@@ -1,6 +1,6 @@
 extends "../activity_view/activity_view.gd"
 ## Reuse canonical contract validation, quote/intent and fresh-clock confirmation.
-const Style = preload("../ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Waymark=preload("waymark.gd")
 var request_back: Callable
 
