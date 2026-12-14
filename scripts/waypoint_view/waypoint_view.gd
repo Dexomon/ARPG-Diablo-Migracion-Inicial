@@ -6,11 +6,11 @@ const Model := preload("res://scripts/waypoint_core/destinations.gd")
 const Catalog := preload("res://scripts/waypoint_core/catalog.gd")
 const World := preload("res://scripts/world_core/world_catalog.gd")
 const Graph := preload("route_graph.gd")
-const BG := Color("#111b23")
-const PANEL := Color("#1c2933")
-const INK := Color("#f0ece0")
-const MUTED := Color("#b4c6ce")
-const GOLD := Color("#e5bf7d")
+const Obsidian = preload("res://scripts/ui/obsidian/skin.gd")
+const PANEL := Obsidian.GLASS
+const INK := Obsidian.WHITE
+const MUTED := Obsidian.SOFT
+const GOLD := Obsidian.GOLD
 var _model:Dictionary={}
 var _rows:Dictionary={}
 var _selected:="waypoint/town"
@@ -32,30 +32,6 @@ var _travel:Button
 var _return:Button
 var _cancel:Button
 
-func _style(fill:Color,border:Color,radius:int=6)->StyleBoxFlat:
-	var s:=StyleBoxFlat.new()
-	s.bg_color=fill;s.border_color=border
-	s.set_border_width_all(1);s.set_corner_radius_all(radius)
-	s.content_margin_left=8;s.content_margin_right=8;s.content_margin_top=4;s.content_margin_bottom=4
-	return s
-
-func _theme()->Theme:
-	var t:=Theme.new()
-	t.default_font_size=16
-	t.set_color("font_color","Label",INK)
-	for kind in ["Button","OptionButton"]:
-		t.set_color("font_color",kind,INK)
-		t.set_color("font_hover_color",kind,INK)
-		t.set_color("font_pressed_color",kind,INK)
-		t.set_color("font_disabled_color",kind,Color("#83909a"))
-		t.set_stylebox("normal",kind,_style(Color("#233640"),Color("#526973")))
-		t.set_stylebox("hover",kind,_style(Color("#354f59"),GOLD))
-		t.set_stylebox("pressed",kind,_style(Color("#48533e"),GOLD))
-		t.set_stylebox("disabled",kind,_style(Color("#202830"),Color("#3d4951")))
-		var f:=_style(Color.TRANSPARENT,GOLD);f.set_border_width_all(2)
-		t.set_stylebox("focus",kind,f)
-	return t
-
 func _label(parent:Node,id:String,value:String,size_px:int=16,color:Color=INK)->Label:
 	var l:=Label.new();l.name=id;l.text=value
 	l.add_theme_font_size_override("font_size",size_px);l.add_theme_color_override("font_color",color)
@@ -70,7 +46,7 @@ func _panel(parent:Node,id:String)->VBoxContainer:
 	var panel:=PanelContainer.new();panel.name=id
 	panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical=Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel",_style(PANEL,Color("#435965")))
+	panel.add_theme_stylebox_override("panel",Obsidian.box(PANEL,Obsidian.LINE,7))
 	parent.add_child(panel)
 	var box:=VBoxContainer.new();box.add_theme_constant_override("separation",6)
 	panel.add_child(box);return box
@@ -82,15 +58,16 @@ func _ready()->void:
 func _build()->void:
 	if _built:return
 	_built=true
-	theme=_theme()
-	var background:=ColorRect.new();background.color=BG;background.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	add_child(background);background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	theme=Obsidian.theme(true)
+	if not get_parent() is PanelContainer:
+		draw.connect(Obsidian.landscape.bind(self))
 	var margin:=MarginContainer.new();margin.name="Layout";add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left","right","top","bottom"]: margin.add_theme_constant_override("margin_"+side,16)
 	var main:=VBoxContainer.new();main.add_theme_constant_override("separation",8);margin.add_child(main)
 	var header:=HBoxContainer.new();main.add_child(header)
-	var heading:=_label(header,"Title","PIEDRAS DE TRÁNSITO  /  EDRAN",24,GOLD);heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var heading:=_label(header,"Title","Piedras de tránsito",24,GOLD);heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	Obsidian.heading(heading,30)
 	_button(header,"Close","Cerrar",func()->void:close_requested.emit())
 	_context=_label(main,"Context","",15,MUTED)
 	_context.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -123,6 +100,7 @@ func _build()->void:
 	_status.custom_minimum_size.y=40
 	var actions:=HBoxContainer.new();actions.add_theme_constant_override("separation",8);footer.add_child(actions)
 	_travel=_button(actions,"Travel","Viajar",_request.bind("travel"));_travel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	Obsidian.action(_travel)
 	_return=_button(actions,"Return","Regresar al Refugio",_request.bind("return"));_return.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	_cancel=_button(actions,"Cancel","Cancelar",_abort);_cancel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 

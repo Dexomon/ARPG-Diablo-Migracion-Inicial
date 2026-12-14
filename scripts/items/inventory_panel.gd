@@ -1,8 +1,8 @@
 extends CanvasLayer
-const Style = preload("res://scripts/ui/hud_theme.gd")
+const Style = preload("res://scripts/ui/obsidian/compact.gd")
 const Catalog = preload("res://scripts/items/catalog.gd")
 const Filters=preload("res://scripts/stash_core/filter_rules.gd")
-const Symbols = preload("res://scripts/ui/item_symbols.gd")
+const Symbols = preload("res://scripts/ui/obsidian/gear_art.gd")
 var _symbols = Symbols.new()
 const SLOTS := ["arma","casco","pecho","guantes","botas","anillo","amuleto"]
 const SLOT_NAMES := ["Arma","Casco","Coraza","Guantes","Botas","Anillo","Amuleto"]
@@ -22,6 +22,9 @@ var _gear_scroll:ScrollContainer
 var _bag_scroll:ScrollContainer
 var compare_provider: Callable
 var identity_provider: Callable
+const ArsenalView = preload("res://scripts/expeditions_c/arsenal.gd")
+const WeaponPreview = preload("res://scripts/expeditions_c/weapon_preview.gd")
+var _weapon_preview := WeaponPreview.new()
 var _item_art:TextureRect
 var inspect_selected: Callable
 var _comparison: VBoxContainer
@@ -62,14 +65,15 @@ func _stack(parent: Control, heading: String, width: float) -> VBoxContainer:
 func _ready() -> void:
 	layer = 5
 	panel = PanelContainer.new()
-	panel.theme = Style.theme()
+	Style.Jade.mount(panel,14,true)
 	add_child(panel)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation",8)
 	panel.add_child(stack)
 	var header := HBoxContainer.new()
 	stack.add_child(header)
-	_title = Style.label("INVENTARIO",24,Style.BRONZE)
+	_title = Style.label("Inventario",24,Style.BRONZE)
+	Style.Jade.heading(_title,30)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(_title)
 	_filter_rarity=OptionButton.new()
@@ -94,6 +98,7 @@ func _ready() -> void:
 	_filter_slot.visible=inventory.mode()=="loot2"
 	var close := Button.new()
 	close.text = "Cerrar · Esc"
+	Style.Jade.close(close)
 	close.pressed.connect(func(): panel.hide())
 	if open_alternate.is_valid():
 		_alternate_button=Button.new()
@@ -170,6 +175,7 @@ func _ready() -> void:
 	_item_art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	_item_art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_item_art.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	preview_row.add_child(_weapon_preview)
 	preview_row.add_child(_item_art)
 	_item_art.hide()
 	_item_name=Style.label("Elegí una pieza",19,Style.BRONZE)
@@ -194,6 +200,7 @@ func _ready() -> void:
 	details_stack.add_child(HSeparator.new())
 	details_stack.add_child(_detail)
 	_equip_button = Button.new()
+	Style.Jade.action(_equip_button)
 	_equip_button.text = "Equipar"
 	_equip_button.custom_minimum_size.y = 40
 	_equip_button.pressed.connect(_equip)
@@ -346,7 +353,7 @@ func _tile(text: String, item: Dictionary, kind: String, key: String, dimensions
 				tile.accept_event()
 				_quick_action.call_deferred(kind,key,str(item.id)))
 		if _selected_kind == kind and _selected_key == key:
-			tile.add_theme_stylebox_override("normal",Style.frame(Style.PANEL,Style.BRONZE,3))
+			Style.Jade.selection(tile)
 	return tile
 
 func refresh() -> void:
@@ -446,9 +453,17 @@ func _show_detail() -> void:
 	_item_name.text = "Elegí una pieza" if item.is_empty() else _symbols.item_title(item,identity,_name(item))
 	_item_name.tooltip_text=_item_name.text
 	_item_art.texture=_symbols.item_icon(item,identity)
-	_item_art.visible=_item_art.texture!=null
+	var aspect := ArsenalView.describe(item)
+	var previewed := _weapon_preview.display(aspect)
+	_item_art.visible = not previewed and _item_art.texture != null
 	_item_name.add_theme_color_override("font_color",Style.BRONZE if item.is_empty() else _rarity(item,identity))
 	_detail.text = "Seleccioná un objeto de la mochila o del equipo." if item.is_empty() else inventory.details_for(item).trim_prefix(_name(item)+"\n")
+	if previewed:
+		_detail.text = "Aspecto " + str(aspect.style) + " · Tocá el modelo para girar\n" + _detail.text
+		if _selected_kind == "bag":
+			var current := ArsenalView.describe(inventory.equipment().get("arma", {}))
+			if not current.is_empty():
+				_detail.text = "En mano · " + str(current.label) + "\n" + _detail.text
 	for child in _socket_detail.get_children():
 		_socket_detail.remove_child(child)
 		child.queue_free()
@@ -517,7 +532,16 @@ func _equip() -> void:
 	var chosen := bag_list.get_selected_items()
 	if chosen.size() > 0:
 		var id: String = bag_list.get_item_metadata(chosen[0])
-		message.text = "Equipado · estadísticas actualizadas." if inventory.equip(id) else "No compatible o nivel insuficiente."
+		if not inventory.equip(id):
+			message.text = "Revisá clase, nivel y requisitos del equipo."
+			return
+		var equipped: Dictionary = inventory.equipment()
+		for slot in equipped:
+			if equipped[slot].id == id:
+				_select("gear", slot)
+				var aspect := ArsenalView.describe(equipped[slot])
+				message.text = "Equipado · " + str(aspect.label) if not aspect.is_empty() else "Equipado · estadísticas actualizadas."
+				return
 
 func _unequip() -> void:
 	var chosen := gear_list.get_selected_items()

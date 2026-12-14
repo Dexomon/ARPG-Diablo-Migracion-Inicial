@@ -19,6 +19,36 @@ func _init(directory:String=DIRECTORY)->void:
 		_valid_directory=suffix.length()==16 and suffix.is_valid_hex_number(false)
 	if _valid_directory:_store.directory=directory
 
+# Only inspect a profile after reconstruct has validated types and uniqueness.
+# Creation defaults in 007E/F are unsafe for a persisted V2 ledger: a missing
+# balance must trigger fallback instead of silently resetting it to zero.
+static func _complete_ledger(workshop: Dictionary) -> bool:
+	var shop: Dictionary = workshop.shop
+	var economy: Dictionary = workshop.economy
+	if not shop.has_all(["receipts", "rifts"]):
+		return false
+	for currency in ["gold", "dust", "weapon", "armor", "jewelry", "universal"]:
+		if shop.wallet.get(currency) == null:
+			return false
+	for material in ["metal", "essence", "shards"]:
+		if economy.stock.get(material) == null:
+			return false
+	for gem in shop.loose:
+		if not gem.has("xp"):
+			return false
+	for item in shop.items:
+		for gem in item.sockets:
+			if gem != null and not gem.has("xp"):
+				return false
+	# credit_encounter writes both sides in the same transaction.
+	var unmatched := {}
+	for claim in economy.claims:
+		unmatched["income/" + claim] = true
+	for receipt in economy.receipts:
+		if receipt.begins_with("income/") and not unmatched.erase(receipt):
+			return false
+	return unmatched.is_empty()
+
 func _prepare(payload:Dictionary,battle)->Dictionary:
 	if not Rules.shape(payload,["schema","mode","hubId","seed","difficulty","character"]):return {}
 	if payload.schema!=FORMAT or payload.mode!="new-expedition" or not payload.hubId is String or not payload.character is Dictionary:return {}
@@ -29,6 +59,7 @@ func _prepare(payload:Dictionary,battle)->Dictionary:
 	if entry.is_empty():return {}
 	var rewards:=Rewards.new()
 	if not rewards.restore_character(payload.character,battle,int(payload.seed),int(payload.difficulty)):return {}
+	if not _complete_ledger(payload.character.workshop):return {}
 	if rewards.inventory.level<int(entry.minLevel):return {}
 	return {"payload":payload.duplicate(true),"hubId":payload.hubId,"seed":int(payload.seed),"difficulty":int(payload.difficulty),"rewards":rewards}
 
@@ -64,5 +95,5 @@ func save_character(rewards:Rewards,hub_id:String,battle)->bool:
 	# authorities, not the raw variant types of the serialized envelope.
 	var loaded:Rewards=after.rewards
 	var verified:=loaded.capture_verified()
-	if verified.is_empty():return false
+	if verified.is_empty() or verified.get("favoriteIds", []) != profile.get("favoriteIds", []):return false
 	return loaded.inventory.export_state()==rewards.inventory.export_state() and loaded.progression_authority().export_state()==rewards.progression_authority().export_state() and loaded.workshop.snapshot()==rewards.workshop.snapshot() and verified.skillLoadout==profile.skillLoadout and verified.paragon==profile.paragon and verified.passiveAtlas==profile.passiveAtlas

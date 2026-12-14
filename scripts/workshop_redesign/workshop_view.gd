@@ -1,7 +1,7 @@
 extends PanelContainer
 
 signal action_requested(request: Dictionary)
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Symbols = preload("res://scripts/ui/item_symbols.gd")
 var art := Symbols.new()
 var revision := -1
@@ -40,6 +40,7 @@ func _ready() -> void:
 	frame.add_child(message)
 	message.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	frame.add_child(confirm)
+	Style.Jade.action(confirm)
 	confirm.text = "Confirmar engarce"
 	confirm.disabled = true
 	confirm.pressed.connect(_confirm)

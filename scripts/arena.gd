@@ -26,7 +26,7 @@ var legacy_workshop_panel
 const InventoryPanel = preload("res://scripts/items/inventory_panel.gd")
 const BuildInspector = preload("res://scripts/build_inspector_view/inspector.gd")
 const ProgressionView = preload("res://scripts/progression_view/progression_view.gd")
-const MenuStyle = preload("res://scripts/ui/hud_theme.gd")
+const Obsidian = preload("res://scripts/ui/obsidian/skin.gd")
 var build_inspector
 var progression_view
 var _inspect_item_id := ""
@@ -309,6 +309,7 @@ func _ready() -> void:
 	var listener := AudioListener3D.new()
 	player.add_child(listener)
 	listener.make_current()
+	player.bind_equipment(inventory)
 	inventory.character_class = player.character_class
 	inventory.level = player.progression.snapshot().level
 	player.progression.changed.connect(_on_progression_changed)
@@ -460,13 +461,13 @@ func _ready() -> void:
 		build_inspector.layer = 23
 		build_inspector.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(build_inspector)
-		build_inspector.panel.theme = MenuStyle.theme()
+		Obsidian.mount(build_inspector.panel,16,true)
 		build_inspector.configure(_inspection_snapshot,_inspection_action)
 		progression_view = ProgressionView.new()
 		progression_view.layer = 23
 		progression_view.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(progression_view)
-		progression_view.panel.theme = MenuStyle.theme()
+		Obsidian.mount(progression_view.panel,16,true)
 		progression_view.configure(_progression_snapshot,func(_intent): return false)
 		progression_view.heading.text = "PROGRESIÓN · Renacer pendiente de integración"
 		region_panel = RegionPanel.new()
@@ -1870,6 +1871,8 @@ func _interact_impl() -> bool:
 	if nearest != null and nearest.interact(inventory,player.global_position):
 		if nearest is Pickup:
 			audiovisual.collected_item(nearest.payload)
+			if player.equipment_actor.first_pickup(nearest.payload):
+				hud.notice.text = "Arma equipada · I para ver tu equipo"
 			if dungeon_run!=null: _expedition_report.record_pickup(str(nearest.payload.get("id","")))
 		return true
 	if region_journey != null:

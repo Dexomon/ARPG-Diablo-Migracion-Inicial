@@ -1,0 +1,201 @@
+{
+  "schema": "edran-npc-portraits-2",
+  "source": "Original stylized vector portraits, appearance candidate only",
+  "rows": {
+    "herrero": {
+      "file": "herrero.svg",
+      "contrastFile": "herrero-contrast.svg",
+      "status": "legacy",
+      "symbol": "forge",
+      "width": 256,
+      "height": 256
+    },
+    "armero": {
+      "file": "armero.svg",
+      "contrastFile": "armero-contrast.svg",
+      "status": "legacy",
+      "symbol": "helm",
+      "width": 256,
+      "height": 256
+    },
+    "mercader": {
+      "file": "mercader.svg",
+      "contrastFile": "mercader-contrast.svg",
+      "status": "legacy",
+      "symbol": "cap",
+      "width": 256,
+      "height": 256
+    },
+    "joyero": {
+      "file": "joyero.svg",
+      "contrastFile": "joyero-contrast.svg",
+      "status": "legacy",
+      "symbol": "gem",
+      "width": 256,
+      "height": 256
+    },
+    "tablon": {
+      "file": "tablon.svg",
+      "contrastFile": "tablon-contrast.svg",
+      "status": "legacy",
+      "symbol": "badge",
+      "width": 256,
+      "height": 256
+    },
+    "cocinero": {
+      "file": "cocinero.svg",
+      "contrastFile": "cocinero-contrast.svg",
+      "status": "legacy",
+      "symbol": "chef",
+      "width": 256,
+      "height": 256
+    },
+    "posadero": {
+      "file": "posadero.svg",
+      "contrastFile": "posadero-contrast.svg",
+      "status": "legacy",
+      "symbol": "key",
+      "width": 256,
+      "height": 256
+    },
+    "mapa": {
+      "file": "mapa.svg",
+      "contrastFile": "mapa-contrast.svg",
+      "status": "legacy",
+      "symbol": "map",
+      "width": 256,
+      "height": 256
+    },
+    "sacerdote": {
+      "file": "sacerdote.svg",
+      "contrastFile": "sacerdote-contrast.svg",
+      "status": "legacy",
+      "symbol": "sun",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-001": {
+      "file": "npc-001.svg",
+      "contrastFile": "npc-001-contrast.svg",
+      "status": "candidate",
+      "symbol": "badge",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-002": {
+      "file": "npc-002.svg",
+      "contrastFile": "npc-002-contrast.svg",
+      "status": "candidate",
+      "symbol": "helm",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-003": {
+      "file": "npc-003.svg",
+      "contrastFile": "npc-003-contrast.svg",
+      "status": "candidate",
+      "symbol": "map",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-004": {
+      "file": "npc-004.svg",
+      "contrastFile": "npc-004-contrast.svg",
+      "status": "candidate",
+      "symbol": "book",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-005": {
+      "file": "npc-005.svg",
+      "contrastFile": "npc-005-contrast.svg",
+      "status": "candidate",
+      "symbol": "key",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-006": {
+      "file": "npc-006.svg",
+      "contrastFile": "npc-006-contrast.svg",
+      "status": "candidate",
+      "symbol": "letter",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-007": {
+      "file": "npc-007.svg",
+      "contrastFile": "npc-007-contrast.svg",
+      "status": "candidate",
+      "symbol": "helm",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-008": {
+      "file": "npc-008.svg",
+      "contrastFile": "npc-008-contrast.svg",
+      "status": "candidate",
+      "symbol": "anchor",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-020": {
+      "file": "npc-020.svg",
+      "contrastFile": "npc-020-contrast.svg",
+      "status": "candidate",
+      "symbol": "book",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-021": {
+      "file": "npc-021.svg",
+      "contrastFile": "npc-021-contrast.svg",
+      "status": "candidate",
+      "symbol": "badge",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-022": {
+      "file": "npc-022.svg",
+      "contrastFile": "npc-022-contrast.svg",
+      "status": "candidate",
+      "symbol": "forge",
+      "width": 256,
+      "height": 256
+    },
+    "NPC-023": {
+      "file": "npc-023.svg",
+      "contrastFile": "npc-023-contrast.svg",
+      "status": "candidate",
+      "symbol": "map",
+      "width": 256,
+      "height": 256
+    }
+  },
+  "variants": [
+    "standard",
+    "contrast"
+  ],
+  "sizes": [
+    64,
+    128,
+    256
+  ],
+  "services": {
+    "herrero-equipment": "herrero",
+    "armero-sharpen": "armero",
+    "armero-temper": "armero",
+    "armero-stars": "armero",
+    "armero-mastery": "armero",
+    "mercader-shop": "mercader",
+    "joyero-gems": "joyero",
+    "tablon-quests": "tablon",
+    "cocinero-stew": "cocinero",
+    "cocinero-roast": "cocinero",
+    "cocinero-tea": "cocinero",
+    "cocinero-fish": "cocinero",
+    "posadero-quests": "posadero",
+    "mapa-routes": "mapa",
+    "sacerdote-minor": "sacerdote",
+    "sacerdote-major": "sacerdote"
+  }
+}

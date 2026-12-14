@@ -1,8 +1,8 @@
 extends PanelContainer
 
 signal action_requested(request: Dictionary)
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
-const Symbols = preload("res://scripts/ui/item_symbols.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
+const Symbols = preload("res://scripts/ui/obsidian/gear_art.gd")
 const Catalog = preload("res://scripts/items/catalog.gd")
 const COLORS := {"común":"ceccc5","poco común":"84c2ac","épico":"bda2e5","legendario":"f1ab68","mítico":"ed8f94"}
 var art := Symbols.new()

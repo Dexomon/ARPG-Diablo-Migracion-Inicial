@@ -1,5 +1,5 @@
 extends CanvasLayer
-const Style=preload("res://scripts/ui/secondary_menu_style.gd")
+const Style=preload("res://scripts/ui/obsidian/menu.gd")
 const View=preload("res://scenes/waypoint_view/waypoint_view.tscn")
 var panel:PanelContainer
 var snapshot:Callable

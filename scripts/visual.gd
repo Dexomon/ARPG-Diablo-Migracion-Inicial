@@ -83,6 +83,9 @@ func play(clip: String, force: bool = false, duration: float = 0.0) -> void:
 		if parts[-1] == clip or String(name).ends_with("_" + clip):
 			resolved = name
 			break
+	if resolved.is_empty() and clip == "dodge":
+		play("run", force, duration)
+		return
 	if resolved.is_empty() and clip == "run":
 		play("walk", force)
 		return

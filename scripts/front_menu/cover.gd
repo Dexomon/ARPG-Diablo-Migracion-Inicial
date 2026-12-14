@@ -6,7 +6,7 @@ const Classes = preload("../character/class_catalog.gd")
 const BACKDROP = preload("../../assets/edran_front_menu/refugio.svg")
 const MARK = preload("../../assets/edran_front_menu/edran.svg")
 const STATES := ["ready","empty","corrupt","blocked","loading","disabled","error"]
-const ACTIONS := {"continue":"Continuar","characters":"Personajes","options":"Opciones","help":"Cómo jugar","quit":"Salir","credits":"Créditos"}
+const ACTIONS := {"continue":"Continuar","characters":"Personajes","expedition":"Expediciones   ·   Nueva aventura","options":"Opciones","help":"Cómo jugar","quit":"Salir","credits":"Créditos"}
 var model := {}
 var buttons := {}
 var summary := Label.new()
@@ -32,7 +32,7 @@ func _ready()->void:
 	column.anchor_right=0.07
 	column.offset_left=0
 	column.offset_right=358
-	column.offset_top=-215
+	column.offset_top=-245
 	column.offset_bottom=215
 	column.add_theme_constant_override("separation",6)
 	var logo:=TextureRect.new()
@@ -52,6 +52,9 @@ func _ready()->void:
 		b.text=ACTIONS[kind]
 		if kind=="continue":
 			b.add_theme_stylebox_override("normal",Style.box(Color("#61462f"),Style.ACCENT,9))
+		elif kind=="expedition":
+			b.add_theme_stylebox_override("normal",Style.box(Color("#233e3e"),Color("#80b8a5"),10))
+			b.tooltip_text="Siete clases · Botín y habilidades · Guardado separado de la campaña"
 		elif kind=="credits":
 			b.flat=true
 		b.pressed.connect(_request.bind(kind))
@@ -92,6 +95,8 @@ func _paint()->void:
 	var state:String=model.get("status","disabled")
 	var active:=state not in ["loading","disabled"]
 	for kind in buttons:buttons[kind].disabled=not active
+	buttons.expedition.visible=model.get("capabilities",{}).get("worldV2",false)==true
+	buttons.expedition.disabled=not active or not buttons.expedition.visible
 	buttons["continue"].disabled=not model.get("canContinue",false)
 	var notes:={"empty":"Todavía no hay personajes.","corrupt":"El perfil no se pudo recuperar.","blocked":"El perfil está bloqueado.","loading":"Leyendo perfiles…","disabled":"Portada no disponible.","error":"No se pudo cargar el perfil."}
 	if state=="ready" and not model.lastCharacter.is_empty():
