@@ -27,6 +27,14 @@ func _run() -> void:
 	game._embark(0,"hub/act-0")
 	await physics_frame
 	if check(game._started and not game._checkpoint_allowed, "disposable expedition"):
+		game._pause()
+		var progress_label := false
+		for child in game._menu._frame.get_children():
+			if child is Label and "Regiones visitadas 0/" in child.text and "Refugios 1" in child.text and "Bajas regionales 0" in child.text:
+				progress_label = true
+		check(game._menu.visible and paused and progress_label,"real expedition pause shows world progress")
+		game._close_menu()
+		check(not game._menu.visible and not paused,"pause closes cleanly")
 		_trade(game)
 	game.queue_free()
 	await process_frame

@@ -260,6 +260,10 @@ func pause_menu(model: Dictionary) -> void:
 	_begin("Expedición interrumpida" if dead else model.region,
 		summary,
 		"" if dead else "close")
+	var world: Dictionary = model.get("worldProgress",{})
+	if not world.is_empty():
+		Interior.label(_frame,"Exploración de esta expedición · Regiones visitadas %d/%d · Refugios %d · Bajas regionales %d" % [
+			world.visitedRegions,world.accessibleRegions,world.visitedHubs,world.regionalDefeats],Interior.MUTED,15)
 	if dead and not model.loss.is_empty():
 		Interior.label(_frame,"%s   ·   %s   ·   %s   ·   %s" % [model.loss.mode,model.loss.reason,
 			model.loss.duration,model.loss.reward],GOLD,18)
