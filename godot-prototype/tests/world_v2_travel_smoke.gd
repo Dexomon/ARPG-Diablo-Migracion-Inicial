@@ -38,12 +38,13 @@ func _run()->void:
 	check(scene._population.inspection().total==0,"safe hub")
 	var hub_progress: Dictionary = scene._journey.world_progress(scene._view,p,scene._population)
 	check(hub_progress.get("visitedRegions")==1 and hub_progress.get("visitedHubs")==1 and hub_progress.get("regionalDefeats")==1,"history at hub")
+	var frozen_level: int = scene._journey.access_snapshot().regions.f0.level
 	var state: Dictionary = scene._journey.visit_snapshot(scene._view,p,scene._population)
 	check(state.get("current")=="hub/act-0" and state.get("visits",{}).size()==2,"one snapshot per zone")
 	if not state.is_empty():
 		state.visits.f0.defeated.clear()
-		state.contexts.f0.level=70
-	check(scene._journey.defeated_for("f0").has(member.id) and scene._journey.access_snapshot().regions.f0.level==1,"snapshot isolated")
+		state.contexts.f0.level=0
+	check(scene._journey.defeated_for("f0").has(member.id) and scene._journey.access_snapshot().regions.f0.level==frozen_level,"snapshot isolated")
 	p.global_position=scene._view.position_for(_gate(scene._view,"town"))
 	check(not scene._travel_gate(),"legacy boundary refused")
 	p.global_position=scene._view.position_for(_gate(scene._view,"f0"))
