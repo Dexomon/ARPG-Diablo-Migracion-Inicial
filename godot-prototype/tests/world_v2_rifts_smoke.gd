@@ -1,6 +1,7 @@
 extends SceneTree
 const Scene=preload("res://tools/world_v2/combat_preview.tscn")
 const Rift=preload("res://scripts/integration/world_v2_rift_pilot.gd")
+const ActivitiesCheckpoint=preload("res://scripts/integration/world_v2_activity_checkpoint.gd")
 const View=preload("res://scripts/presentation_v2/v2_rift_progress_view/progress.gd")
 var checks:=0
 var failures:=0
@@ -42,6 +43,7 @@ func _run()->void:
 	check(scene._return_dungeon() and scene._actor==p and p.global_position==origin,"return same character")
 	check(scene._last_rift_result.won and scene._last_rift_result.activityType=="rift","real result")
 	scene._level70.button_pressed=true
+	scene._reward_mode.button_pressed=true
 	_select(scene,"hub/act-4")
 	p=scene._actor
 	check(p.progression.snapshot().level==70 and scene._journey.difficulty()==3 and scene._rift_stones==1,"explicit temporary high-level mode")
@@ -52,6 +54,14 @@ func _run()->void:
 	check(r.snapshot().state=="failed" and r.snapshot().result.reason=="timeout" and r._actors.is_empty(),"timeout stops combat")
 	p.global_position=r.entrance()
 	check(scene._return_dungeon() and not scene._start_rift(true),"return and no duplicate stone")
+	var journey_state:Dictionary=scene._journey.visit_snapshot(scene._view,p,scene._population)
+	var payload:=ActivitiesCheckpoint.capture(scene._journey,journey_state.visits,scene._rewards,scene._dungeon_results,scene._rift_results,scene._rift_serial,scene._rift_initial_stones,scene._rift_stones,scene._last_rift_result)
+	check(not payload.is_empty() and payload.initialStones==1 and payload.stones==0,"timed-out extreme preserves consumed stone")
+	if not payload.is_empty():
+		var bad:=payload.duplicate(true)
+		bad.stones=1
+		check(ActivitiesCheckpoint.prepare(bad,scene._journey,journey_state.visits,scene._rewards).is_empty(),"cannot recover consumed stone")
+
 	scene.free()
 	await process_frame
 	print("WORLD_V2_RIFTS: ",checks-failures,"/",checks)

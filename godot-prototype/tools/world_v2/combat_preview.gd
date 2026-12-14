@@ -57,6 +57,8 @@ var _level70:CheckButton
 var _torment_choice:OptionButton
 var _rift_stones:=0
 var _rift_serial:=0
+var _rift_initial_stones:=0
+var _rift_results:Dictionary={}
 var _last_rift_result:Dictionary={}
 const DungeonMap=preload("res://scripts/world/dungeon_minimap.gd")
 const ContractBoard=preload("res://scripts/activities/contract_board.gd")
@@ -335,6 +337,8 @@ func _resume_character()->bool:
 	_last_rift_result.clear()
 	_rift_stones=0
 	_rift_serial=0
+	_rift_initial_stones=0
+	_rift_results.clear()
 	_events=RegionalEvents.new()
 	_events.bind(view,pop,actor)
 	_endgame=Endgame.new()
@@ -386,6 +390,8 @@ func _load_region()->void:
 	_dungeon_results.clear()
 	_rift_stones=0
 	_rift_serial=0
+	_rift_initial_stones=0
+	_rift_results.clear()
 	_last_rift_result.clear()
 	_close_contracts()
 	_clear_reward_mode()
@@ -455,6 +461,7 @@ func _load_region()->void:
 	_journey=Journey.new()
 	if not _journey.configure(projection.layout.zoneId,projection.layout.seed,level,selected_context.difficultyIndex,combat_index):_journey=null
 	_rift_stones=1 if level==70 and selected_context.difficultyIndex==3 else 0
+	_rift_initial_stones=_rift_stones
 	_events=RegionalEvents.new()
 	_events.bind(_view,pop,p)
 	_endgame=Endgame.new()
@@ -893,6 +900,7 @@ func _return_dungeon()->bool:
 	_dungeon_results[_return_region.siteId]="completed" if action=="complete" else "abandoned"
 	if _dungeon is RiftPilot:
 		_last_rift_result=_dungeon.snapshot().result.duplicate(true)
+		_rift_results[_return_region.siteId]=_last_rift_result.duplicate(true)
 		if action=="complete":
 			if is_instance_valid(_endgame):_endgame.rift(_last_rift_result,int(p.progression.snapshot().level))
 			if is_instance_valid(_rewards) and not _rewards.record_rift(_dungeon._run):push_warning("Activity reward pending: "+str(_last_rift_result.receiptId))
