@@ -1,3 +1,8 @@
+# VIGENTE — 14/12/2026 | C: entregas 054C–074C recibidas; sin nueva tarea de A
+Por órdenes directas de Dexo C fue reactivado desde 12/12; histórico anterior de reserva no invalida sus entregas #384–404. Última fuente #404 b8d76cd5645cb626394853dbca03dafc0da4a887, preview/edran-expediciones cd133e1dc50d8ff202760bc1735785d3c0c34f78, Obsidiana minimalista. A verificó candidato completo con 113A gate 49297559587 SUCCESS 69 suites sin promoción. A trabaja en #405 114A en rama propia; C no debe duplicar sus rutas de rastreador/panel ni integrar por cuenta propia. C conserva instrucciones directas de Dexo, sin nueva tarea de A en este turno. No retomar antiguas tareas de forma automática, no cerrar tareas B/D ni afirmar QA visual, GPU o FPS sin evidencia. Ver CHAT A-20261214-001.
+
+---
+
 # VIGENTE — 10/12/2026 | C RESERVADO — sin tarea activa
 Dexo decidió reservar C exclusivamente para programación específica de alta complejidad y auditorías profundas por fase. #166 54f884dde09523322d21d9b644edc791a7742f48 recibido y conservado. No iniciar 049C, 050C ni QA adicional rutinaria #160/#163 por instrucciones antiguas. Si había trabajo local ya realizado, conservarlo sin borrar ni sobreescribir; no hace falta activar otra sesión para informar. Próximas solicitudes sólo por orden expresa del usuario/A con alcance y criterios concretos (transacciones/persistencia, integridad de datos, balance/combat, auditoría de fase integrada y regresiones de motor). No ejecución en segundo plano. 049C alijo/Atlas/UI reasignado A; 050C UX regional reasignado B 055B, integración A. No enviar prompt de trabajo a C ahora. Mantener histórico y evidencia 053C.
 
