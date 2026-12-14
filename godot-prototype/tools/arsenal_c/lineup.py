@@ -1,5 +1,6 @@
 """Render a static fitting sheet from a distribution that contains the D rigs."""
 import math
+import sys
 from pathlib import Path
 import bpy
 from mathutils import Matrix, Vector
@@ -18,7 +19,9 @@ scene.world.color = (.44, .46, .52)
 scene.view_settings.look = 'AgX - Medium High Contrast'
 scene.render.image_settings.file_format = 'JPEG'
 scene.render.image_settings.quality = 94
-scene.render.filepath = str(arsenal.parents[1] / 'docs/arsenal_c/clases.jpg')
+bestiary = '--bestiary' in sys.argv
+filename = 'criaturas.jpg' if bestiary else 'clases.jpg'
+scene.render.filepath = str(arsenal.parents[1] / 'docs/arsenal_c' / filename)
 bpy.ops.object.camera_add(location=(0,-20,5.2), rotation=(math.pi/2-.21,0,0))
 camera = bpy.context.object
 camera.data.type = 'ORTHO'
@@ -70,43 +73,75 @@ def place(anchor, pos, axis, angle, scale=1):
 lineup = [('guerrero','hacha_0'), ('cazador','arco_1'), ('asesino','garras_2'),
           ('paladin','maza_0'), ('nigromante','guadana_2'), ('monje','nudillos_0'),
           ('arcanista','baculo_1')]
-for i, (cls, weapon) in enumerate(lineup):
-    x = (i-3)*2.05
-    label(cls.upper().replace("PALADIN", "PALADÍN"), x, -.84, .157)
-    is_rig = cls == 'guerrero'
-    path = 'assets/models/warrior_reference.glb' if is_rig else f'assets/edran_creatures/class-{cls}.gltf'
-    actors = load(root/path)
-    stage = bpy.data.objects.new("Actor", None)
-    scene.collection.objects.link(stage)
-    stage.location.x = x
-    stage.rotation_euler.z = .42 if is_rig else -math.pi/2 + (-.91 if cls == "cazador" else .97)
-    for obj in actors:
-        if obj.name.startswith(('weapon-', 'eq_weapon_mandoble')):
-            for old in [obj, *obj.children_recursive]:
-                old.hide_render = True
-        if obj.parent is None:
-            obj.parent = stage
-    bpy.context.view_layer.update()
-    by_name = {obj.name.split('.')[0]: obj for obj in actors}
-    if is_rig:
-        trim(arsenal/(weapon+'.glb'), place(by_name["socket_hand_R"], (0,0,0), 'X', .81) @ Matrix.Rotation(1.07,4,'Z'))
-        trim(arsenal/'insignias'/f'{cls}.glb', place(by_name["socket_chest"], (0,.374,-.08), 'Z', 0))
+creatures = [
+    ("goblin-forest", "goblin", (.6, 3.82), "TRASGO"),
+    ("skeleton-citadel", "skeleton", (.2, 3.6), "ESQUELETO"),
+    ("spider-cave", "spider", (-4.2, 6.24), "ARAÑA"),
+    ("golem-abyss", "golem", (.3, 4.57), "GÓLEM"),
+    ("senor-vacio", "void", (-.3, 5.48), "SEÑOR DEL VACÍO"),
+    ("dragon-ancestral", "dragon", (2.05, 2.31), "DRAGÓN"),
+]
+if bestiary:
+    scene.camera.data.ortho_scale = 18
+    scene.camera.location.z += .25
+for i, entry in enumerate(creatures if bestiary else lineup):
+    if bestiary:
+        key, part, (dx, height), title = entry
+        x = (i-2.5)*2.83
+        label(title, x, -1.02, .19)
+        actors = load(root/f'assets/edran_creatures/{key}.gltf')
+        stage = bpy.data.objects.new("Actor", None)
+        scene.collection.objects.link(stage)
+        stage.location.x = x
+        stage.rotation_euler.z = -1.04
+        if part in ('void','dragon'):
+            stage.scale *= .73
+        for obj in actors:
+            if obj.parent is None:
+                obj.parent = stage
+        bpy.context.view_layer.update()
+        socket = 'abdomen' if part == 'spider' else 'head'
+        n = next(o for o in actors if o.name.split('.')[0] == socket)
+        matrix = n.matrix_world @ Matrix.Translation((dx,0,height)) @ Matrix.Rotation(math.pi/2,4,'Z')
+        trim(arsenal/'criaturas'/f'{part}.glb', matrix @ Matrix.Scale(16,4))
     else:
-        trim(arsenal/'insignias'/f'diadema_{cls}.glb', place(by_name['head'],
-             (-.44,0,4.66),'Z',math.pi/2))
-        for side in (1,-1):
-            trim(arsenal/'insignias'/f'hombro_{cls}.glb', place(by_name['armR' if side == 1 else 'armL'],
-                 (0,-.45*side,1.36),'Z',math.pi/2))
-        hands = ['handR']
-        tilt, scale = -.64, 1
-        if cls == 'cazador':
-            hands, tilt, scale = ['handL'], -.65, .79
-        if cls in ('monje','asesino'):
-            hands, tilt, scale = ['handR','handL'], -1.53, .84
-        for hand in hands:
-            trim(arsenal/(weapon+'.glb'), place(by_name[hand], (.72,0,-.65), 'Y', -tilt, scale))
-        trim(arsenal/'insignias'/f'{cls}.glb', place(by_name['torso'],
-             (-4.25 if 'capa' in by_name else -3.7,0,5.7), 'Z', -math.pi/2))
+        cls, weapon = entry
+        x = (i-3)*2.05
+        label(cls.upper().replace("PALADIN", "PALADÍN"), x, -.84, .157)
+        is_rig = cls == 'guerrero'
+        path = 'assets/models/warrior_reference.glb' if is_rig else f'assets/edran_creatures/class-{cls}.gltf'
+        actors = load(root/path)
+        stage = bpy.data.objects.new("Actor", None)
+        scene.collection.objects.link(stage)
+        stage.location.x = x
+        stage.rotation_euler.z = .42 if is_rig else -math.pi/2 + (-.91 if cls == "cazador" else .97)
+        for obj in actors:
+            if obj.name.startswith(('weapon-', 'eq_weapon_mandoble')):
+                for old in [obj, *obj.children_recursive]:
+                    old.hide_render = True
+            if obj.parent is None:
+                obj.parent = stage
+        bpy.context.view_layer.update()
+        by_name = {obj.name.split('.')[0]: obj for obj in actors}
+        if is_rig:
+            trim(arsenal/(weapon+'.glb'), place(by_name["socket_hand_R"], (0,0,0), 'X', .81) @ Matrix.Rotation(1.07,4,'Z'))
+            trim(arsenal/'insignias'/f'{cls}.glb', place(by_name["socket_chest"], (0,.374,-.08), 'Z', 0))
+        else:
+            trim(arsenal/'insignias'/f'diadema_{cls}.glb', place(by_name['head'],
+                 (-.44,0,4.66),'Z',math.pi/2))
+            for side in (1,-1):
+                trim(arsenal/'insignias'/f'hombro_{cls}.glb', place(by_name['armR' if side == 1 else 'armL'],
+                     (0,-.45*side,1.36),'Z',math.pi/2))
+            hands = ['handR']
+            tilt, scale = -.64, 1
+            if cls == 'cazador':
+                hands, tilt, scale = ['handL'], -.65, .79
+            if cls in ('monje','asesino'):
+                hands, tilt, scale = ['handR','handL'], -1.53, .84
+            for hand in hands:
+                trim(arsenal/(weapon+'.glb'), place(by_name[hand], (.72,0,-.65), 'Y', -tilt, scale))
+            trim(arsenal/'insignias'/f'{cls}.glb', place(by_name['torso'],
+                 (-4.25 if 'capa' in by_name else -3.7,0,5.7), 'Z', -math.pi/2))
     bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=.895, depth=.14, location=(x,0,-.088))
     base = bpy.context.object
     mat = bpy.data.materials.new("Pizarra")
@@ -115,7 +150,8 @@ for i, (cls, weapon) in enumerate(lineup):
     bevel = base.modifiers.new("Canto", 'BEVEL')
     bevel.width = .034
     bevel.segments = 3
-label("E D R A N    /    S I E T E    C L A S E S", 0, 2.525, .24)
+heading = "B E S T I A R I O" if bestiary else "S I E T E    C L A S E S"
+label("E D R A N    /    "+heading, 0, 3.28 if bestiary else 2.525, .24)
 bpy.ops.mesh.primitive_plane_add(size=200, location=(0,0,-.164))
 mat = bpy.data.materials.new("Fondo")
 mat.diffuse_color = (.012,.014,.026,1)

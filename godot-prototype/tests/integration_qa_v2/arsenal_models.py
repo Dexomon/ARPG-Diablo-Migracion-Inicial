@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "tools/arsenal_c"))
 from generate import OUT, FAMILIES, model
 
 
-def inspect(data, key):
+def inspect(data, key, check_origin=True):
     tag, version, size, n, chunk = struct.unpack_from("<4sIII4s", data)
     assert (tag, version, size, chunk) == (b"glTF", 2, len(data), b"JSON")
     doc = json.loads(data[20:20+n])
@@ -41,7 +41,8 @@ def inspect(data, key):
         for name, op in (("min", min), ("max", max)):
             assert math.dist(acc[name], [op(axis) for axis in zip(*vertices)]) < 1e-6
         points += vertices
-    assert all(min(axis) < 0 < max(axis) for axis in zip(*points))
+    if check_origin:
+        assert all(min(axis) < 0 < max(axis) for axis in zip(*points))
     return hashlib.sha256(repr(sorted(set(points))).encode()).digest(), len(points)//3
 
 
