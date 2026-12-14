@@ -292,6 +292,9 @@ func pause_menu(model: Dictionary) -> void:
 						options.select(options.item_count-1)
 				Style.button(row,"Marcar rumbo    ·    H",func():
 					command.emit("guide/" + str(options.get_selected_metadata()))).disabled = not model.idle
+			var dialogue: Dictionary = model.get("dialogue",{})
+			if not dialogue.is_empty():
+				_action(_frame,"Hablar con "+str(dialogue.speaker),"talk",model.idle)
 			Interior.label(_frame,"O F I C I O S    Y    P R O G R E S O",GOLD,14)
 			var services := _buttons(3)
 			for i in model.services.size():
@@ -330,6 +333,13 @@ func pause_menu(model: Dictionary) -> void:
 		_note.text = "Para guardar, cerrá los servicios y dejá que terminen las acciones, efectos y recargas."
 	else:
 		_note.text = "WASD · moverse     F o clic · ataque     1–6 · habilidades     Espacio · esquiva     Q · poción     E · interactuar"
+
+func ambient_dialogue(dialogue: Dictionary) -> void:
+	_begin(str(dialogue.speaker),str(dialogue.service)+" · Conversación","pause")
+	for line in dialogue.lines:
+		Interior.label(_frame,str(line),Style.INK,19)
+	_action(_frame,"Volver","pause").grab_focus()
+	_finish()
 
 func ask(action: String) -> void:
 	_begin("Confirmar", "Se abandonará la expedición actual. Perderás los cambios sin guardar. El personaje anterior inicia un mundo nuevo." if action=="load_character" else "Se abandonará la expedición actual. Perderás los cambios sin guardar.", "pause")

@@ -4,6 +4,7 @@ const RiftReport = preload("res://scripts/expeditions_c/rift_report.gd")
 const ExitGuide = preload("res://scripts/expeditions_c/exit_guide.gd")
 const Menu = preload("res://scripts/expeditions_c/expedition_menu.gd")
 const HubArt = preload("res://scripts/expeditions_c/hub_presentation.gd")
+const HubDialogue = preload("res://scripts/expeditions_c/hub_dialogue.gd")
 const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
 const Trail = preload("res://scripts/expeditions_c/trail.gd")
 const ContractTracker = preload("res://scripts/expeditions_c/contract_tracker.gd")
@@ -286,6 +287,14 @@ func _show_result() -> void:
 	_feedback.tick(0.0,true,_zone_key,_biome,_actor as Player,_stage as Node3D)
 	_menu.rift_result(report,_rewards.pending_rift_gems().size(),_rewards.inspection())
 
+func _near_dialogue() -> Dictionary:
+	if not _started or not _hub_contracts_available() or _has_panel() or _view != _stage:
+		return {}
+	var p := _actor as Player
+	if p == null or _busy(p):
+		return {}
+	return HubDialogue.project(_trail.directory,_view,p.global_position)
+
 func _pause() -> void:
 	if not _started or _has_panel():
 		return
@@ -312,6 +321,7 @@ func _pause() -> void:
 		"worldProgress":_journey.world_progress(_view,p,_population,_return_region) if is_instance_valid(_journey) else {},
 		"objectives":_trail.tracker.rows.duplicate(true), "pinned":_trail.tracker.selected,
 		"destinations":_trail.directory.destinations,"destination":_trail.directory.current,
+		"dialogue":_near_dialogue(),
 		"load":_checkpoint_can_resume(), "fullAvailable":_full_save_exists(), "legacyLoad":_legacy_load_available()})
 
 func _close_menu() -> void:
@@ -327,6 +337,10 @@ func _command(action: String) -> void:
 		_menu.ask(action.trim_prefix("ask_"))
 		return
 	match action:
+		"talk":
+			var dialogue := _near_dialogue()
+			if not dialogue.is_empty() and _menu.visible:
+				_menu.ambient_dialogue(dialogue)
 		"result":
 			_show_result()
 		"preview_extreme":
@@ -463,7 +477,9 @@ func _render_hud(elapsed: float) -> void:
 			var post := _trail.directory.contact(_view,p.global_position)
 			if is_instance_valid(_hub_art):
 				_hub_art.select(_trail.directory.current)
-				_display.station = _hub_art.cards.get(post,{})
+				_display.station = _hub_art.cards.get(post,{}).duplicate()
+				if not _display.station.is_empty() and not _near_dialogue().is_empty():
+					_display.station.detail = "E · Servicio     Esc · Conversar"
 			if not post.is_empty():
 				hint = "E · " + str(_trail.directory.destinations[post].label)
 		elif not _display.objective.is_empty() and _display.objective.ready and hint.is_empty():
