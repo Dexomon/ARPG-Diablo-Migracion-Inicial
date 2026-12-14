@@ -27,6 +27,7 @@ var _stage: Node
 var _region_title := ""
 var _hud_elapsed := 0.0
 var _last_stash := 0
+var _last_weapon_id := ""
 var _last_bag := 0
 var _last_gold := 0
 var _prize := ""
@@ -129,6 +130,8 @@ func _start_session() -> void:
 	if is_instance_valid(_contracts):
 		_trail.tracker.sync(_contracts.snapshot())
 	var hero := _actor as Player
+	hero.bind_equipment(_rewards.inventory, func() -> bool:
+		return _started and not _dead_menu and not _menu.visible and not _has_panel())
 	hero.presentation_event.connect(_on_player_event)
 	hero.strike.connect(func(count: int):
 		if count > 0: _display.streak.record_hit())
@@ -138,6 +141,7 @@ func _start_session() -> void:
 	_dead_menu = false
 	_last_stash = _rewards.inventory.stash_count()
 	_last_bag = _rewards.inventory.bag_count()
+	_last_weapon_id = hero.equipment_actor.weapon_id
 	_last_gold = _rewards.workshop.wallet_gold()
 	_prize_time = 0
 	if is_instance_valid(_services):
@@ -415,7 +419,7 @@ func _render_hud(elapsed: float) -> void:
 		direction = _trail.guidance(p.global_position, _population, elapsed)
 		if _hub_contracts_available():
 			hint = "H · Cambiar destino     Esc · Oficios, contratos y guardado"
-			if not _rewards.inventory.equipment().has("arma"):
+			if p.equipment_actor.weapon_id.is_empty():
 				hint = "H · Cambiar destino     Esc · Herrero     I · Equipar"
 			var post := _trail.directory.contact(_view,p.global_position)
 			if is_instance_valid(_hub_art):
@@ -463,6 +467,11 @@ func _render_hud(elapsed: float) -> void:
 		if bag > _last_bag: changes.append("+%d pieza(s)" % (bag - _last_bag))
 		_prize = "   ·   ".join(changes)
 		_prize_time = 1.9
+	var weapon_id := p.equipment_actor.weapon_id
+	if _last_weapon_id != weapon_id:
+		_last_weapon_id = weapon_id
+		_prize = "Sin arma · I para equipar" if weapon_id.is_empty() else "Equipado · " + p.equipment_actor.label
+		_prize_time = 2.6
 	_last_stash = stored
 	_last_bag = bag
 	_last_gold = gold
@@ -478,16 +487,26 @@ func _render_hud(elapsed: float) -> void:
 
 func _focus_enemy(p: Player) -> Dictionary:
 	var closest: EnemyActor
+	var focused: EnemyActor
+	_display.warning = {}
 	var best := 14.0 * 14.0
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not enemy is EnemyActor or not enemy.health.alive():
 			continue
-		if not _camera.is_position_in_frustum(enemy.global_position + Vector3.UP):
+		if enemy.state == EnemyActor.State.WINDUP and (
+			_display.warning.is_empty() or enemy.timer < _display.warning.remaining):
+			var next: Dictionary = enemy.warning_at(p.global_position)
+			if not next.is_empty():
+				_display.warning = next
+		if focused != null or not _camera.is_position_in_frustum(enemy.global_position + Vector3.UP):
 			continue
 		if enemy.get_instance_id() == p.cursor_target_id:
-			return enemy.inspection()
+			focused = enemy
+			continue
 		var d: float = p.global_position.distance_squared_to(enemy.global_position)
 		if d < best:
 			best = d
 			closest = enemy
+	if focused != null:
+		return focused.inspection()
 	return closest.inspection() if is_instance_valid(closest) else {}

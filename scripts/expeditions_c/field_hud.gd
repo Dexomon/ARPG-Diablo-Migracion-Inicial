@@ -19,6 +19,7 @@ var _notice := ""
 var _notice_left := 0.0
 var streak := Streak.new()
 var foe := {}
+var warning := {}
 var station := {}
 var objective := {}
 var _skills: Array[Dictionary] = []
@@ -46,6 +47,7 @@ func _ready() -> void:
 func reset_stage() -> void:
 	streak.reset()
 	foe.clear()
+	warning = {}
 	station = {}
 	objective = {}
 	_notice_left = 0
@@ -122,6 +124,31 @@ func _vial(center: Vector2, fraction: float, tint: Color, label: String, amount:
 	_text(center+Vector2(-40,5),80,amount,INK,15)
 	_text(center+Vector2(-52,61),104,label,GOLD,12)
 
+func _danger_hint(mid: float, bottom: float) -> void:
+	var title := "Alejate del círculo"
+	match warning.shape:
+		"arc": title = "Salí del abanico frontal"
+		"line": title = "Salí de la línea hacia un lado"
+		"circle": title = "Salí del área marcada"
+	if warning.pulse:
+		title = "Pulso del jefe · Alejate"
+	var evade := "Espacio · Esquivar"
+	if _actor.dodge_timer > 0:
+		evade = "Esquivando"
+	elif _actor.stamina < _actor.DODGE_COST:
+		evade = "Sin aguante"
+	elif _actor.skill_timer > 0 or _actor.attack_timer > 0:
+		evade = "En acción"
+	var width := minf(size.x-24, 528)
+	var top := bottom-112
+	var left := mid-width*.5
+	var accent := Color("#ffb785")
+	draw_rect(Rect2(left,top,width,62),BLACK)
+	draw_rect(Rect2(left,top,width,62),accent,false,1)
+	_text(Vector2(left+10,top+21),width-20,"!   " + title + "   ·   %.1f s" % (ceilf(warning.remaining*10)*.1),accent,16)
+	_text(Vector2(left+10,top+43),width-20,str(warning.source) + "    /    " + evade,INK,14)
+	_bar(left+10,top+50,width-20,1.0-warning.remaining/maxf(.001,warning.duration),accent,5)
+
 func _draw() -> void:
 	if not is_instance_valid(_actor) or _progress.is_empty():
 		return
@@ -171,7 +198,9 @@ func _draw() -> void:
 		draw_rect(Rect2(mid-97,178,194,40),BLACK)
 		_text(Vector2(mid-97,203),194,"%d   ·   EN RACHA" % chain.count,GOLD,18)
 		_bar(mid-97,214,194,chain.remaining/Streak.WINDOW,GOLD,3)
-	if not station.is_empty():
+	if not warning.is_empty():
+		_danger_hint(mid,bottom)
+	elif not station.is_empty():
 		var width := minf(448.0,size.x-24.0)
 		var x := mid-width*.5
 		draw_rect(Rect2(x,bottom-126,width,68),BLACK)
@@ -203,6 +232,9 @@ func _draw() -> void:
 		_text(Vector2(x+4,19),68,str(i+1)+" "+slot.status,tint,13)
 	_bar(-223,32,446,float(_progress.xp)/maxf(1.0,_progress.required),GOLD,4)
 	_bar(-223,39,446,_actor.stamina/_actor.STAMINA_MAX,TEAL,3)
+	for count in range(1,4):
+		var tick: float = -223.0+446.0*count*_actor.DODGE_COST/_actor.STAMINA_MAX
+		draw_line(Vector2(tick,38),Vector2(tick,44),BLACK,2)
 	_text(Vector2(-275,-6),46,"Q",GOLD,16)
 	_text(Vector2(-275,16),46,"Lista" if _actor.potion_cooldown<=0 else "%ds"%ceili(_actor.potion_cooldown),INK,12)
 	_text(Vector2(227,-6),48,"I  /  K",GOLD,14)

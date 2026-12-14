@@ -309,6 +309,7 @@ func _ready() -> void:
 	var listener := AudioListener3D.new()
 	player.add_child(listener)
 	listener.make_current()
+	player.bind_equipment(inventory)
 	inventory.character_class = player.character_class
 	inventory.level = player.progression.snapshot().level
 	player.progression.changed.connect(_on_progression_changed)
@@ -1870,6 +1871,8 @@ func _interact_impl() -> bool:
 	if nearest != null and nearest.interact(inventory,player.global_position):
 		if nearest is Pickup:
 			audiovisual.collected_item(nearest.payload)
+			if player.equipment_actor.first_pickup(nearest.payload):
+				hud.notice.text = "Arma equipada · I para ver tu equipo"
 			if dungeon_run!=null: _expedition_report.record_pickup(str(nearest.payload.get("id","")))
 		return true
 	if region_journey != null:

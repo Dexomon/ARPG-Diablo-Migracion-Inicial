@@ -3,6 +3,8 @@ extends "res://scripts/enemy.gd"
 ## Never hold a windup, reset a cooldown or displace a restored actor.
 signal contact(actor: Node3D)
 const Rhythm = preload("res://scripts/expeditions_c/encounter_rhythm.gd")
+const Footwork = preload("res://scripts/expeditions_c/footwork.gd")
+var _steps := Footwork.new()
 var squad: Dictionary
 var delay_ms := 0
 var wing := 0.0
@@ -16,10 +18,12 @@ var _approach_time := 0.0
 func _ready() -> void:
 	super._ready()
 	_origin = global_position
+	_steps.setup(str(get_meta("region_spawn_id", "")), wing)
 
 func _physics_process(delta: float) -> void:
 	if _released and _approach_time < 3.2:
 		_approach_time += delta
+	_steps.tick(delta)
 	super._physics_process(delta)
 
 func _idle_motion(delta: float) -> Vector3:
@@ -70,7 +74,21 @@ func inspection() -> Dictionary:
 			"initial":squad.sizeAtEntry}
 	return result
 
+func _resolve_attack() -> bool:
+	var hit := super._resolve_attack()
+	if not boss and Rhythm.ranged(creature_content) and is_instance_valid(target) and target.health.alive() and skill_stun <= 0:
+		var offset := target.global_position - global_position
+		offset.y = 0
+		_steps.after_shot(self, offset, effective_move_speed(), hit)
+	return hit
+
+func _recovery_motion() -> Vector3:
+	return _steps.recovery()
+
 func _open_approach(offset: Vector3) -> Vector3:
+	return _steps.approach(self, offset, _formation_path(offset))
+
+func _formation_path(offset: Vector3) -> Vector3:
 	if wing == 0.0 or _approach_time >= 3.2:
 		return offset
 	var influence := clampf((offset.length() - reach - 0.8) / 5.0, 0.0, 1.0)

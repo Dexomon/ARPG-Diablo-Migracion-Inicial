@@ -1,6 +1,16 @@
-# Edran · Expediciones · Candidato 070C
+# Edran · Expediciones · Candidato 073C
 
 Rama de prueba `preview/edran-expediciones`. Actualizá con Git y abrí el archivo `project.godot` de esta carpeta. El actualizador .cmd apunta a otra rama.
+
+## Equipo y criaturas
+
+[Abrir la galería de 33 modelos](docs/arsenal_c/galeria.jpg) · [Personajes](docs/arsenal_c/clases.jpg) · [Criaturas](docs/arsenal_c/criaturas.jpg)
+
+Si empezás sin arma, la primera compatible recogida en el campo se equipa sola. Para cambiarla, pulsá I, elegí otra arma y usá Equipar. Tocá su modelo para girarlo. El aspecto permanece vinculado a la pieza y no cambia los atributos. En Expediciones, observá el aviso sobre la barra de habilidades y pulsá Espacio para esquivar. Al finalizar un ataque básico podés anticipar la pulsación hasta 140 ms.
+
+[Arsenal](docs/GODOT-071C.md) · [Mochila y clases](docs/GODOT-072C.md) · [Maniobras, alertas y esquiva](docs/GODOT-073C.md)
+
+## Recorrido
 
 1. Pulsá F5 → Expediciones → Visitar el refugio. También podés empezar en el campo y seguir el rastro al refugio con H.
 2. Cambiá de destino con H o elegilo en Esc → Marcar rumbo. Acercate al círculo y pulsá E. Esc también abre el menú de oficios.
