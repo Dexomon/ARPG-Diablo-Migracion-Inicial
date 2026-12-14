@@ -89,6 +89,16 @@ func configure_feedback_pool(enabled:bool)->bool:
 var skill_timer: float = 0.0
 var health = Health.new()
 var visual = Visual.new()
+const EquipmentActor = preload("res://scripts/expeditions_c/equipment_actor.gd")
+var equipment_actor: EquipmentActor
+
+func bind_equipment(inventory, outside_menu: Callable = Callable()) -> void:
+	if equipment_actor != null:
+		return
+	equipment_actor = EquipmentActor.new()
+	add_child(equipment_actor)
+	equipment_actor.bind(self, inventory, outside_menu)
+
 var heading := Vector3(0, 0, 1)
 const STAMINA_MAX := 100.0
 const SPRINT_DRAIN := 14.0
@@ -397,6 +407,7 @@ func _physics_process(delta: float) -> void:
 		elif not inventory_open and Input.is_action_just_pressed("dodge") and stamina >= 25:
 			stamina -= 25
 			dodge_timer = 0.28
+			visual.play("dodge", true, dodge_timer)
 			presentation_event.emit("dash", global_position, heading)
 			health.invulnerable = true
 		elif not inventory_open and cooldown <= 0 and _wants_basic_attack():
@@ -410,13 +421,14 @@ func _physics_process(delta: float) -> void:
 				if not contextual.is_empty(): _attack_snapshot = contextual.effective
 			did_hit = false
 			visual.play("attack", true, attack_timer)
+			if equipment_actor != null:
+				equipment_actor.attack(attack_timer)
 			if _class_spec.shape == "arc": presentation_event.emit("melee", global_position, heading)
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(delta * 15, 1))
 	var desired := Vector3.ZERO
 	if dodge_timer > 0:
 		dodge_timer = maxf(0, dodge_timer - delta)
 		desired = heading * 11.0
-		visual.play("run")
 		if dodge_timer == 0:
 			health.invulnerable = false
 	elif attack_timer > 0:
