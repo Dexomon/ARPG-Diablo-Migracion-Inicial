@@ -38,7 +38,9 @@ func _run()->void:
 	p.global_position=origin
 	p.health.damage(1)
 	var hp:int=p.health.current
+	var before_world: Dictionary = scene._journey.world_progress(scene._view,p,scene._population)
 	check(scene._enter_dungeon(),"physical contact start")
+	check(not before_world.is_empty() and scene._journey.world_progress(null,p,null,scene._return_region)==before_world,"actual nested world ledger")
 	var d=scene._dungeon
 	check(is_instance_valid(d) and scene._actor==p and p.health.current==hp and not d.snapshot().rewardEnabled,"same player without rewards")
 	p.global_position=d.exit_position()
@@ -50,6 +52,7 @@ func _run()->void:
 	check(scene._return_dungeon(),"return from unlocked exit")
 	check(scene._view.context().zoneId=="r0" and p.global_position==origin and p.health.current==hp,"exact return")
 	check(scene._population.defeated_ids().has(member.id) and scene._population.inspection().balanced,"regional population preserved")
+	check(scene._journey.world_progress(scene._view,p,scene._population)==before_world,"nested defeats excluded from regional progress")
 	check(scene._dungeon_results.get(site.siteId)=="completed" and not scene._enter_dungeon(),"no repeat")
 	check(Pilot.activity_for_level(1)=="crypt" and Pilot.activity_for_level(10)=="ruins" and Pilot.activity_for_level(20)=="caverns","canonical level variants")
 	scene.free()
