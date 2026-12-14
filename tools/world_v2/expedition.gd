@@ -9,6 +9,8 @@ const Trail = preload("res://scripts/expeditions_c/trail.gd")
 const ContractTracker = preload("res://scripts/expeditions_c/contract_tracker.gd")
 const Feedback = preload("res://scripts/integration/audiovisual_session.gd")
 const EnemyActor = preload("res://scripts/enemy.gd")
+var full_checkpoint_directory := FullCheckpoint.DIRECTORY
+var _full_checkpoint: FullCheckpoint
 var _hub_art: HubArt
 var _feedback := Feedback.new()
 var _zone_key := "town"
@@ -58,7 +60,8 @@ func _ready() -> void:
 	_menu.embark.connect(_embark)
 	_menu.command.connect(_command)
 	add_child(_menu)
-	_menu.choose(_checkpoint_can_resume())
+	_full_checkpoint = FullCheckpoint.new(full_checkpoint_directory)
+	_menu.choose(_checkpoint_can_resume(),_legacy_load_available(),_full_save_exists())
 
 func _attach_enemy_feedback(node: Node) -> void:
 	if node is EnemyActor and is_ancestor_of(node):
@@ -87,12 +90,41 @@ func _new_population() -> Population:
 	pop.defeat_recorded.connect(_display.kill)
 	return pop
 
-func _checkpoint_can_resume() -> bool:
-	if _initializing:
+func _full_save_exists() -> bool:
+	return is_instance_valid(_full_checkpoint) and _full_checkpoint.has_files()
+
+func _resume_available(has_files: bool) -> bool:
+	if _initializing or not _checkpoint_allowed or not has_files or is_instance_valid(_dungeon):
 		return false
 	if not _started:
-		return _checkpoint_allowed and is_instance_valid(_checkpoint) and _checkpoint.has_files()
-	return super._checkpoint_can_resume()
+		return true
+	var p := _actor as Player
+	return is_instance_valid(_view) and (p == null or not p.health.alive() or not _busy(p))
+
+func _legacy_load_available() -> bool:
+	return _resume_available(is_instance_valid(_checkpoint) and _checkpoint.has_files())
+
+func _checkpoint_can_resume() -> bool:
+	return _resume_available(_full_save_exists()) or _legacy_load_available()
+
+func _checkpoint_can_save() -> bool:
+	return super._checkpoint_can_save() and is_instance_valid(_full_checkpoint) and FullCheckpoint.player_settled(_actor as Player)
+
+func _save_expedition() -> bool:
+	if not _checkpoint_can_save():
+		return false
+	_rewards.retry_pending()
+	_refresh_reward_stats()
+	var payload := FullCheckpoint.capture(self)
+	return not payload.is_empty() and _full_checkpoint.save(payload,_battle)
+
+func _load_expedition(legacy: bool = false) -> bool:
+	if legacy or not _full_save_exists():
+		return _legacy_load_available() and _resume_character()
+	if not _resume_available(true):
+		return false
+	var prepared := _full_checkpoint.load_latest(_battle)
+	return not prepared.is_empty() and _install_prepared_checkpoint(prepared,true)
 
 func _embark(index: int, destination: String) -> void:
 	if _started or index < 0 or index >= Classes.IDS.size():
@@ -127,7 +159,6 @@ func _service_unavailable() -> void:
 func _start_session() -> void:
 	_started = true
 	_debrief_pending = false
-	_last_rift_result.clear()
 	_trail = Trail.new()
 	if is_instance_valid(_contracts):
 		_trail.tracker.sync(_contracts.snapshot())
@@ -281,7 +312,7 @@ func _pause() -> void:
 		"worldProgress":_journey.world_progress(_view,p,_population,_return_region) if is_instance_valid(_journey) else {},
 		"objectives":_trail.tracker.rows.duplicate(true), "pinned":_trail.tracker.selected,
 		"destinations":_trail.directory.destinations,"destination":_trail.directory.current,
-		"load":_checkpoint_can_resume()})
+		"load":_checkpoint_can_resume(), "fullAvailable":_full_save_exists(), "legacyLoad":_legacy_load_available()})
 
 func _close_menu() -> void:
 	_menu.close()
@@ -309,13 +340,13 @@ func _command(action: String) -> void:
 			if get_tree().reload_current_scene() != OK:
 				_pause()
 				_menu.notice("No se pudo reiniciar la expedición.")
-		"load":
-			if _resume_character():
+		"load", "load_character":
+			if _load_expedition(action == "load_character"):
 				_start_session()
 			else:
-				_menu.notice("No se pudo recuperar el personaje. El estado actual se conserva.")
+				_menu.notice("No se pudo recuperar el guardado. El estado actual se conserva.")
 		"save":
-			_menu.notice("Personaje guardado. La próxima carga iniciará otra expedición." if _save_character() else "No se guardó. Revisá el espacio para botín pendiente.")
+			_menu.notice("Expedición completa guardada." if _save_expedition() else "No se guardó. Cerrá los servicios, dejá terminar efectos y recargas y resolvé el botín pendiente.")
 		"pause":
 			_pause()
 		"close":
