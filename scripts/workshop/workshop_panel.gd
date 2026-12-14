@@ -1,8 +1,8 @@
 extends CanvasLayer
 const Inspection = preload("res://scripts/integration/item_inspection.gd")
-const Symbols=preload("res://scripts/ui/item_symbols.gd")
+const Symbols=preload("res://scripts/ui/obsidian/gear_art.gd")
 var _symbols=Symbols.new()
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 var authority
 var inventory
 var panel: PanelContainer
@@ -117,6 +117,7 @@ func _ready() -> void:
 	message = Style.label(footer,"Elegí una operación para revisar su coste.",Style.MUTED,14)
 	message.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	confirm=Style.button(footer,"Confirmar operación",_confirm_operation)
+	Style.Jade.action(confirm)
 	confirm.size_flags_horizontal=Control.SIZE_SHRINK_END
 	confirm.disabled = true
 	for option in [socket_index, affix_index]: option.item_selected.connect(func(_value): _cancel())

@@ -1,5 +1,5 @@
 extends CanvasLayer
-const Style = preload("res://scripts/ui/hud_theme.gd")
+const Style = preload("res://scripts/ui/obsidian/compact.gd")
 const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const Runtime = preload("res://scripts/integration/skill_runtime.gd")
 const Spec=preload("res://scripts/skill_execution_core/execution_spec.gd")
@@ -26,17 +26,19 @@ func _ready()->void:
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	panel=PanelContainer.new()
 	add_child(panel)
-	panel.theme=Style.theme()
+	Style.Jade.mount(panel,14,true)
 	var body:=VBoxContainer.new()
 	body.add_theme_constant_override("separation",7)
 	panel.add_child(body)
 	var top:=HBoxContainer.new()
 	body.add_child(top)
-	var title:=Style.label("HABILIDADES",23,Style.BRONZE)
+	var title:=Style.label("Habilidades",23,Style.BRONZE)
+	Style.Jade.heading(title,30)
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	top.add_child(title)
 	var close:=Button.new()
 	close.text="Cerrar · Esc"
+	Style.Jade.close(close)
 	close.pressed.connect(panel.hide)
 	top.add_child(close)
 	body.add_child(Style.label("BARRA DE COMBATE · elegí una ranura",13,Style.MUTED))
@@ -124,6 +126,7 @@ func _ready()->void:
 	message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	bottom.add_child(message)
 	assign_button=Button.new()
+	Style.Jade.action(assign_button)
 	assign_button.custom_minimum_size=Vector2(175,36)
 	assign_button.text="Equipar"
 	assign_button.pressed.connect(_assign)

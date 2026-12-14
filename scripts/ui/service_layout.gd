@@ -1,6 +1,6 @@
 extends RefCounted
 ## Original Edran service skin; common layout vocabulary, not global theme.
-const Base=preload("res://scripts/ui/secondary_menu_style.gd")
+const Base=preload("res://scripts/ui/obsidian/menu.gd")
 const ServiceSkin=preload("res://scripts/presentation_v2/service_skin/service_skin.gd")
 static var _skin:ServiceSkin
 static func _active()->bool:
@@ -11,32 +11,13 @@ static func _service_skin()->ServiceSkin:
 		_skin.warmup()
 	return _skin
 const TAB_ICONS={"Comprar":"buy","Vender":"sell","Recomprar":"buyback","Fabricar":"craft","Reciclar":"salvage","Mejorar":"upgrade","Engarzar":"insert","Combinar":"combine","Extraer":"remove","Añadir hueco":"socket"}
-const GOLD=Color("#c7a36b")
-const DARK=Color("#14110f")
-const LEATHER=Color("#241c17")
-const EDGE=Color("#69513b")
+const GOLD = Base.ACCENT
+const DARK = Base.CARD
+const LEATHER = Base.Jade.TILE
+const EDGE = Base.BORDER
 static func theme()->Theme:
-	var t:=Base.theme()
-	t.set_stylebox("panel","PanelContainer",Base.box(DARK,EDGE,14,2))
-	t.set_stylebox("panel","ItemList",Base.box(LEATHER,EDGE,8))
-	t.set_stylebox("selected","ItemList",Base.box(Color("#473626"),GOLD,4,2))
-	t.set_stylebox("selected_focus","ItemList",Base.box(Color("#473626"),GOLD,4,2))
-	for k in ["Button","OptionButton"]:
-		t.set_stylebox("normal",k,Base.box(LEATHER,EDGE,8))
-		t.set_stylebox("hover",k,Base.box(Color("#3d2e21"),GOLD,8))
-		t.set_stylebox("pressed",k,Base.box(Color("#453729"),GOLD,8,2))
-	t.set_constant("v_separation","ItemList",8)
-	t.set_constant("h_separation","ItemList",6)
-	if _active():
-		var art:=_service_skin().theme()
-		for type in ["Button","OptionButton","CheckButton"]:
-			for state in ["normal","hover","pressed","disabled","focus"]:
-				t.set_stylebox(state,type,art.get_stylebox(state,type))
-		for type in ["PanelContainer","ItemList"]:
-			t.set_stylebox("panel",type,art.get_stylebox("panel",type))
-		for state in ["selected","selected_focus"]:
-			t.set_stylebox(state,"ItemList",art.get_stylebox(state,"ItemList"))
-	return t
+	return Base.Jade.theme(true)
+
 static func tabs(parent:Control,titles:Array,changed:Callable)->Array[Button]:
 	var row:=HBoxContainer.new()
 	parent.add_child(row)
@@ -48,6 +29,7 @@ static func tabs(parent:Control,titles:Array,changed:Callable)->Array[Button]:
 			b.icon=_service_skin().icon(TAB_ICONS.get(str(titles[i]),""))
 			b.add_theme_constant_override("icon_max_width",24)
 		b.toggle_mode=true
+		Base.Jade.tab(b)
 		b.button_group=group
 		b.set_pressed_no_signal(i==0)
 		buttons.append(b)

@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## The panel owns selection only. The receipt and both versions of a gem come
 ## from the same authority used to settle the expedition.
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Rewards = preload("res://scripts/integration/world_v2_rewards.gd")
 const LEGENDS := {
 	"coloso":["Corazón del Coloso", "Vida máxima", "", "permanente"],
@@ -41,6 +41,7 @@ func _ready() -> void:
 	_awards.item_selected.connect(func(_i): _inspect_selected())
 	_preview = Style.label(section)
 	_confirm = Style.button(section, "Aplicar XP", _apply)
+	Style.Jade.action(_confirm)
 	_feedback = Style.label(body)
 	Style.focus_when_open(panel, _list)
 

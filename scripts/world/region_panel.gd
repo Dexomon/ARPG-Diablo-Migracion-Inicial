@@ -1,5 +1,5 @@
 extends CanvasLayer
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Bridge = preload("res://scripts/integration/region_scene_bridge.gd")
 const World = preload("res://scripts/world_core/world_catalog.gd")
 const Atlas = preload("res://scripts/world/region_atlas_map.gd")
@@ -19,7 +19,7 @@ var _selected := -1
 
 func _ready() -> void:
 	panel = Style.panel(self)
-	var body := Style.stack(panel,"Mapa de Edran","G / Esc · cerrar","Mapa de campaña técnico · las zonas se conectan por accesos físicos.")
+	var body := Style.stack(panel,"Mapa de Edran","G / Esc · cerrar","Elegí un acto para ver sus rutas y accesos.")
 	_heading = Style.label(body)
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -49,7 +49,7 @@ func toggle() -> void:
 	_selected = -1
 	_heading.text = "Ubicación: "+(World.display_name(_zone) if _location_override.is_empty() else _location_override)
 	_atlas.configure(maxi(0,World.get_zone(_zone).actIndex),_zone,_discovered)
-	_nodes.text = "Puertas verdes disponibles; rojas por nivel. Descubrimientos de esta expedición: %d." % _discovered.size()
+	_nodes.text = "Puertas verdes disponibles · Rojas bloqueadas por nivel · %d descubrimientos" % _discovered.size()
 	_message.text = "Elegí un acto junto a la puerta del Refugio para entrar." if _can_enter else "Acercate a las puertas físicas para viajar. Este mapa no teletransporta."
 	for act in range(5):
 		var id := "f%d" % act

@@ -1,6 +1,12 @@
-# Edran · Expediciones · Candidato 073C
+# Edran · Expediciones · Candidato 074C
 
 Rama de prueba `preview/edran-expediciones`. Actualizá con Git y abrí el archivo `project.godot` de esta carpeta. El actualizador .cmd apunta a otra rama.
+
+## Obsidiana minimalista
+
+En Expediciones, visitá el refugio y abrí el mercader o el herrero desde Esc. Seleccioná una pieza para ver su detalle. Revisá el alijo, la mochila con I y el mapa ampliado con Tab. Los menús de campaña como el códice se revisan en su modo habitual. El menú principal y la selección de personaje conservan su aspecto.
+
+[Recorrido y verificaciones de los menús](docs/GODOT-074C.md) · [Paisaje de la ciudadela](assets/edran_obsidian_c/citadel.png)
 
 ## Equipo y criaturas
 

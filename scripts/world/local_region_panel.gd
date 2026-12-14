@@ -1,5 +1,5 @@
 extends CanvasLayer
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Map = preload("res://scripts/world/region_minimap.gd")
 var panel: PanelContainer
 var _map: Control
@@ -30,6 +30,7 @@ func _ready() -> void:
 		route_button.text="Ocultar ruta" if _guide else "Mostrar ruta a la piedra"
 		if toggle_route.is_valid():toggle_route.call(_guide))
 	return_button=Style.button(actions,"Regresar al Refugio · H",func():if request_return.is_valid():request_return.call())
+	Style.Jade.action(return_button)
 	close_button = Style.button(actions,"Cerrar · Tab / Esc",func(): panel.hide())
 	panel.hide()
 	Style.focus_when_open(panel,close_button)

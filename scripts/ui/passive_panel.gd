@@ -1,7 +1,7 @@
 extends CanvasLayer
 const NodeDetails=preload("res://scripts/atlas_tooltips/node_details.gd")
 var _node_details=NodeDetails.new()
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Graph = preload("res://scripts/ui/passive_graph_view.gd")
 var authority
 var panel: PanelContainer
@@ -96,6 +96,7 @@ func _ready() -> void:
 	_detail = Style.label(right,"",Style.INK,17)
 	_route = Style.label(right,"",Style.MUTED,14)
 	_allocate = Style.button(right,"Asignar ruta",_buy)
+	Style.Jade.action(_allocate)
 	_refund = Style.button(right,"Reembolsar nodo",_remove)
 	_plan = Style.button(right,"Marcar objetivo",_mark)
 	_masteries = VBoxContainer.new()
