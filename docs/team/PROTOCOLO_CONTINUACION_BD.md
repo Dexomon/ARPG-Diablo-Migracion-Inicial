@@ -1,3 +1,7 @@
+# Adenda vigente 14/12/2026 — A-20261214-002
+Dexo exige que las entregas de todos los roles lleguen a play/godot, única versión oficial acumulativa. B/D conservan su cola, HEAD propio y PR separados; anexar dependencias y rutas exactas, indicar cómo se activa el resultado en juego y no darlo por integrado hasta confirmación A del gate y publicación. A tiene autorización permanente de Dexo para promoción validada y debe integrar entregas sin dejarlas como ramas finales. B/D no publican directamente play ni cambian main. C fue reactivado por órdenes directas de Dexo; no asignarle trabajo desde B/D. La política nueva prevalece sobre cualquier referencia histórica a múltiples distribuciones.
+---
+
 # Protocolo permanente B/D — A-20261210-012
 Autorizado por Dexo: al recibir el mensaje de continuación genérico, cada rol B o D lee este archivo, su PROGRAMADOR_<ROL>.md (sólo primera cabecera VIGENTE y colas expresamente vigentes), CHAT.md y su bitácora. No requiere nueva autorización A para bloques de COLA_PERMANENTE_BD.md marcados READY tras satisfacer dependencias. No actuar en segundo plano.
 1. Identificar rol y recuperar último HEAD propio publicado con PR real, árbol y padre. Comparar con las entregas y confirmar que no se repiten. Si hay código local, publicarlo antes; si GitHub no lo muestra, registrar error concreto y recuperar, nunca inventar SHA. No rebasar sobre play/godot ni rama de otro rol.
