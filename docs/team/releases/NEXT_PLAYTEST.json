@@ -3,7 +3,7 @@
   "distributionBase": "635baa0d319fd0cbb85170c0dfacf8eabdf40330",
   "sourceBase": "a37853a19555830fb79910d21f6fe608037ab3c6",
   "sourceCommit": "dfa0ff8e595879c3f446bb690ae1946a5c402662",
-  "promote": false,
+  "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
     "tests/region_gameplay_smoke.gd",
