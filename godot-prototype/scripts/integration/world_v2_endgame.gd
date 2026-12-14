@@ -44,14 +44,14 @@ func _enqueue(source:String,kind:String,target:String,count:int,tier:int,level:i
 		if tail.event.kind=="defeat" and tail.event.target==target and tail.level==level and tail.event.count<1000:
 			tail.event.count+=count
 			tail.at=now
-			_seen[source]=true
+			_seen[source]=tail.event.id
 			_last=now
 			return true
-	_serial+=1
-	var e:Dictionary={"id":"pilot-event/"+str(_serial),"kind":kind,"target":target,"count":count,"tier":tier}
+	var e:Dictionary={"id":"pilot-event/"+str(_serial+1),"kind":kind,"target":target,"count":count,"tier":tier}
 	if not State._event(e):return false
+	_serial+=1
 	_queue.append({"event":e,"at":now,"level":level})
-	_seen[source]=true
+	_seen[source]=e.id
 	_last=now
 	return true
 
