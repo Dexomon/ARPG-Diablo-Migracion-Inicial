@@ -1,0 +1,6 @@
+# GODOT-124A — Auditoría / incorporación B y D
+Base lógica 123A; distribución anterior 122A. Importación de 107 blobs nuevos exactos (25 B, 82 D); siete coincidencias conservadas, ningún archivo previo sobrescrito durante importación. B: 095B/097B/098B y dependencias. D: 114D–125D y dependencias de HUD, guardián, target y métricas.
+- Diálogo ambiental de cinco puestos canónicos: proximidad, identidad, servicio y colocación validados. Cubo/alijo no son NPC. Dos líneas canónicas; sin mutación de recompensas, misiones ni lore. Esc cerca del puesto; E conserva servicio.
+- Proyección de eventos D conectada al HUD C de seis habilidades: campamentos descubiertos o en contacto, progreso, reloj y causa terminal, sin revelar posiciones ocultas. Minimap consulta O(1).
+- Gate 49314070453: population 721/721, act progress 14/14, odds 497/497; histórico Loot 34/38. Fixture verificaba XP/HP de entrenamiento sin desactivar calibrado por defecto. Se explicita modo entrenamiento con Loot 2, sin checkpoints, y se añade aserción; no se eliminan comprobaciones. La nueva validación es obligatoria.
+- Adaptador HUD D de dos habilidades no reemplaza seis de C; Dungeon UX D no se activa con texto de premios obsoleto. Misiones narrativas requieren autoridad, ubicación y persistencia. Waypoint/Tormento candidatos hasta comprobar elegibilidad y recibos.

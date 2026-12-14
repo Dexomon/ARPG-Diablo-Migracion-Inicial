@@ -5,6 +5,7 @@ const ExitGuide = preload("res://scripts/expeditions_c/exit_guide.gd")
 const Menu = preload("res://scripts/expeditions_c/expedition_menu.gd")
 const HubArt = preload("res://scripts/expeditions_c/hub_presentation.gd")
 const HubDialogue = preload("res://scripts/expeditions_c/hub_dialogue.gd")
+const EventHUD = preload("res://scripts/presentation_v2/v2_confirmed_event_hud/projection.gd")
 const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
 const Trail = preload("res://scripts/expeditions_c/trail.gd")
 const ContractTracker = preload("res://scripts/expeditions_c/contract_tracker.gd")
@@ -460,6 +461,21 @@ func _physics_process(delta: float) -> void:
 		_render_hud(_hud_elapsed)
 		_hud_elapsed = 0
 
+func _regional_event_caption() -> String:
+	if is_instance_valid(_dungeon) or not is_instance_valid(_events) or not is_instance_valid(_map):
+		return ""
+	var discovered: bool = _map.is_revealed(_events.site_cell())
+	var near: bool = _events.near_site()
+	var state: Dictionary = _events.snapshot()
+	var row := EventHUD.project(state,str(state.get("visitId","")),discovered or near,near,[])
+	if row.is_empty():
+		return ""
+	if state.status == "locked":
+		return "E · "+str(row.caption)
+	if row.clockMs != null:
+		return "%s · %d/%d · %d s" % [row.caption,row.progress,row.targetCount,ceili(float(row.clockMs)/1000.0)]
+	return str(row.caption)+" · Sin recompensa en este piloto"
+
 func _render_hud(elapsed: float) -> void:
 	var p := _actor as Player
 	var nested := is_instance_valid(_dungeon)
@@ -468,6 +484,7 @@ func _render_hud(elapsed: float) -> void:
 	_display.station = {}
 	_display.objective = {} if _dungeon is RiftPilot else _trail.tracker.current()
 	var direction := "Explorá la instancia"
+	var event_hint := _regional_event_caption()
 	if not nested:
 		direction = _trail.guidance(p.global_position, _population, elapsed)
 		if _hub_contracts_available():
@@ -484,8 +501,8 @@ func _render_hud(elapsed: float) -> void:
 				hint = "E · " + str(_trail.directory.destinations[post].label)
 		elif not _display.objective.is_empty() and _display.objective.ready and hint.is_empty():
 			hint = "Objetivo cumplido · Volvé al tablón para cobrar"
-		elif _event_status.text != "":
-			hint = _event_status.text
+		elif not event_hint.is_empty():
+			hint = event_hint
 		elif hint.is_empty():
 			hint = "H · Cambiar rumbo     Tab · Mapa     I · Mochila     K · Habilidades"
 		if not _travel_prompt.text.is_empty():

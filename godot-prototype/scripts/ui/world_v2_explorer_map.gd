@@ -105,6 +105,7 @@ func update_marker(c:Vector2i)->bool:
 	return true
 
 func explored()->Dictionary:return _seen.duplicate()
+func is_revealed(cell:Vector2i)->bool:return _seen.has(cell)
 func percent()->int:return roundi(100.0*_floor_seen/maxi(1,_floor_total))
 func inspection()->Dictionary:return {"seen":_seen.size(),"knownFloors":_floor_seen,"totalFloors":_floor_total,"percent":percent(),"updates":_updates,"cell":_cell,"overview":_overview}
 
