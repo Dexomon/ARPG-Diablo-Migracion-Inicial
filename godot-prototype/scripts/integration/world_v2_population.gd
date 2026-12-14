@@ -41,6 +41,16 @@ static func pack_key(id:String,zone:String)->String:
 	if parts.size()!=4 or parts[0]!="pack-v2" or parts[1]!=zone or not parts[2].is_valid_int() or not parts[3].is_valid_int():return ""
 	return "pack-v2/%s/%s"%[zone,parts[2]]
 
+# Shared by the live population and the world checkpoint decoder. The
+# canonical battle profile, affixes and creature record determine HP/shields.
+static func validate_survivor_profile(saved:Dictionary,id:String,archetype:String,creature:Dictionary,profile:Dictionary)->bool:
+	if profile.get("archetype")!=archetype or float(profile.get("health",0))<1:return false
+	var boss_actor:=archetype=="jefe"
+	var affixes:Dictionary={} if boss_actor else Enemy.EliteAffixes.select(id,profile)
+	var hp_max:=roundi(float(roundi(profile.health))*float(Enemy.EliteAffixes.factors(affixes).health))
+	if creature.get("wanderingBoss",false):hp_max*=3
+	return Enemy.validate_v2_survivor(saved,hp_max,boss_actor,Enemy.regional_shield_eligible(id))
+
 func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[],initial_survivors:Dictionary={},combat_index:int=-1)->bool:
 	if _configured or is_inside_tree() or not is_instance_valid(view) or not view.is_node_ready() or not is_instance_valid(target) or not target.is_node_ready() or not battle.ready():return false
 	var p:=view.projection_snapshot()
@@ -77,12 +87,7 @@ func configure(view:View,target:CharacterBody3D,battle,initial_defeated:Array=[]
 			if not initial_survivors.has(id):continue
 			if restored.has(id) or not initial_survivors[id] is Dictionary:return false
 			var saved:Dictionary=initial_survivors[id]
-			var boss_actor:bool=row.spawn.archetype=="jefe"
-			var profile:Dictionary=by_type[row.spawn.archetype]
-			var affixes:Dictionary={} if boss_actor else Enemy.EliteAffixes.select(id,profile)
-			var hp_max:=roundi(float(roundi(profile.health))*float(Enemy.EliteAffixes.factors(affixes).health))
-			if row.creature.get("wanderingBoss",false):hp_max*=3
-			if not Enemy.validate_v2_survivor(saved,hp_max,boss_actor,Enemy.regional_shield_eligible(id)):return false
+			if not validate_survivor_profile(saved,id,row.spawn.archetype,row.creature,by_type[row.spawn.archetype]):return false
 			if not view.walkable(view.cell_at(saved.position)) or absf(saved.position.y)>2.0:return false
 			checked[id]=saved.duplicate(true)
 			row.pos=saved.position
