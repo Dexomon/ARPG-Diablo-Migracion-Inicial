@@ -5,6 +5,8 @@ signal accept_requested(id:String)
 signal claim_requested(id:String)
 signal close_requested
 var _rows:Array[Dictionary]=[]
+# Optional projection; never decides acceptance, progress or payment.
+var regional_hint_provider: Callable
 func _ready()->void:
 	Obsidian.mount(self,18,true)
 	custom_minimum_size=Vector2(480,0)
@@ -48,6 +50,7 @@ func _request(index:int)->void:
 func refresh(snapshot:Dictionary,available:bool,reward_available:bool=false)->void:
 	if not is_node_ready():return
 	var offers:Array=snapshot.get("offers",[])
+	var hints: Dictionary = regional_hint_provider.call(offers) if available and regional_hint_provider.is_valid() else {}
 	var progress:Dictionary={}
 	for entry in snapshot.get("active",[]):progress[entry.id]=entry.progress
 	for i in range(_rows.size()):
@@ -58,6 +61,7 @@ func refresh(snapshot:Dictionary,available:bool,reward_available:bool=false)->vo
 			row.id=""
 			row.action=""
 			row.button.disabled=true
+			row.button.tooltip_text=""
 			continue
 		var offer:Dictionary=offers[i]
 		row.id=offer.id
@@ -70,6 +74,10 @@ func refresh(snapshot:Dictionary,available:bool,reward_available:bool=false)->vo
 		var complete:bool=accepted and amount==offer.goal
 		var prize:String={"gold":"Oro + materiales","materials":"Oro + materiales","item":"Pieza","xp":"XP (60% del umbral)"}.get(offer.rewardKind,"No disponible")
 		row.title.text="%s · %d/%d · %s"%[description,offer.goal if claimed else amount,offer.goal,prize]
+		var hint: String = "" if claimed or complete else hints.get(offer.id,"")
+		if not hint.is_empty():
+			row.title.text += "\n" + hint
+		row.button.tooltip_text = hint
 		row.action="claim" if complete and reward_available else ("accept" if not accepted and not claimed else "")
 		row.button.disabled=not available or row.action.is_empty()
 		row.button.text="Cobrado" if claimed else ("Cobrar" if row.action=="claim" else ("Completado" if complete else ("En curso" if accepted else "Aceptar")))
