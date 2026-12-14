@@ -178,6 +178,44 @@ func _objectives(model: Dictionary) -> void:
 	follow.disabled = not model.idle
 	Style.label(_frame,"La brújula busca rutas regionales. Los contratos se cobran en el refugio.",Style.MUTED,14)
 
+func confirm_extreme(stones: int, limit_ms: int) -> void:
+	_begin("Fisura extrema   ·   Nivel 1","Piedras disponibles   ·   %d" % stones,"pause")
+	Style.label(_frame,"La entrada cuesta una piedra. Tenés %d minutos para derrotar al Guardián." %
+		floori(limit_ms/60000.0),Style.INK,18)
+	Style.label(_frame,"Abandonar no devuelve la piedra. El nivel de la fisura es independiente de la dificultad.",Style.MUTED)
+	var buttons := _buttons(2)
+	_action(buttons,"Cancelar","pause").grab_focus()
+	_action(buttons,"Gastar 1 piedra y entrar","extreme",stones > 0)
+	_finish()
+
+func _pending(ledger: Dictionary) -> void:
+	if ledger.pending > 0 or ledger.queued > 0:
+		Style.label(_frame,"Entregas pendientes de la expedición   ·   %d piezas y %d recibos en cola" % [
+			ledger.pending,ledger.queued],GOLD,16)
+		Style.label(_frame,"Liberá espacio y volvé al juego para que se reintente la entrega antes de guardar.",Style.MUTED,15)
+
+func rift_result(report: Dictionary, gems: int, ledger: Dictionary) -> void:
+	_begin("Fisura completada" if report.won else "Fisura sin completar",
+		"%s    ·    Personaje de nivel %d    ·    Tiempo %s" % [report.mode,report.level,report.duration],"close")
+	var panel := Style.section(_frame,report.reason,false)
+	if report.cost > 0:
+		Style.label(panel,"Piedras gastadas al entrar   ·   %d" % report.cost,Style.MUTED,15)
+	Style.label(panel,report.reward,SEA if report.status == "paid" else GOLD,19)
+	if not report.item.is_empty():
+		Style.label(panel,report.item,Style.INK,17)
+	if report.status == "unknown":
+		Style.label(panel,"El resultado no acredita por sí solo una recompensa. Revisá la sesión con el equipo.",Style.MUTED)
+	_pending(ledger)
+	if gems > 0:
+		Style.label(_frame,"Premios de gema disponibles en total   ·   %d. Elegí una legendaria en XP de gemas." % gems,SEA,16)
+	var choices := _buttons(2)
+	var resume := _action(choices,"Volver al refugio    ·    Esc","close")
+	_emphasize(resume)
+	_action(choices,"Abrir oficios y mochila","pause")
+	_finish()
+	resume.grab_focus()
+	_note.text = "Podés revisar este resultado desde Esc en el refugio durante esta expedición."
+
 func pause_menu(model: Dictionary) -> void:
 	var dead: bool = model.dead
 	var summary := "%s    ·    Nivel %d    ·    %d de oro    ·    Mochila %d/%d" % [
@@ -187,6 +225,9 @@ func pause_menu(model: Dictionary) -> void:
 	_begin("Expedición interrumpida" if dead else model.region,
 		summary,
 		"" if dead else "close")
+	if dead and not model.loss.is_empty():
+		Style.label(_frame,"%s   ·   %s   ·   %s   ·   %s" % [model.loss.mode,model.loss.reason,
+			model.loss.duration,model.loss.reward],GOLD,18)
 	if not dead:
 		var resume := _action(_frame, "Volver a la expedición    ·    Esc", "close")
 		_emphasize(resume)
@@ -219,7 +260,14 @@ func pause_menu(model: Dictionary) -> void:
 			_action(activities,"Contratos","contracts",model.idle)
 			_action(activities,"Logros y temporada","journal",model.idle)
 			_action(activities,"Fisura normal","rift",model.idle)
-			_action(activities,"Extrema T1 · 1 piedra","extreme",model.extreme and model.idle)
+			_action(activities,"Extrema · nivel 1 · 1 piedra","preview_extreme",model.extreme and model.idle)
+			if model.report:
+				_action(activities,"Última fisura","result")
+			var requirement := "Piedras disponibles   ·   %d" % model.stones
+			if not model.extreme:
+				requirement += "    ·    La extrema requiere nivel 70, Maestro o superior y una piedra."
+			Style.label(_frame,requirement,Style.MUTED,15)
+			_pending(model.ledger)
 		else:
 			Style.label(_frame,"Oficios y guardado disponibles en el refugio. H cambia el rumbo entre el rastro y el refugio.",Style.MUTED)
 	_frame.add_child(HSeparator.new())

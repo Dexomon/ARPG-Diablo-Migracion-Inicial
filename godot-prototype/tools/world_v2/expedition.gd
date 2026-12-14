@@ -1,5 +1,7 @@
 extends "res://tools/world_v2/combat_preview.gd"
 ## Player-facing route. The QA scene remains independently accessible.
+const RiftReport = preload("res://scripts/expeditions_c/rift_report.gd")
+const ExitGuide = preload("res://scripts/expeditions_c/exit_guide.gd")
 const Menu = preload("res://scripts/expeditions_c/expedition_menu.gd")
 const HubArt = preload("res://scripts/expeditions_c/hub_presentation.gd")
 const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
@@ -17,6 +19,8 @@ var _site_view_id := 0
 var _site := {}
 var _fog_revision := -1
 var _threshold_seen := false
+var _exit_guide := ExitGuide.new()
+var _debrief_pending := false
 var _started := false
 var _initializing := true
 var _stage: Node
@@ -119,6 +123,8 @@ func _service_unavailable() -> void:
 
 func _start_session() -> void:
 	_started = true
+	_debrief_pending = false
+	_last_rift_result.clear()
 	_trail = Trail.new()
 	if is_instance_valid(_contracts):
 		_trail.tracker.sync(_contracts.snapshot())
@@ -149,12 +155,15 @@ func _stage_changed() -> void:
 	_feedback.clear_world()
 	if is_instance_valid(_dungeon):
 		_stage = _dungeon
-		_zone_key = _dungeon.layout_snapshot().activityId
+		var layout := _dungeon.layout_snapshot()
+		_zone_key = layout.activityId
+		_exit_guide.bind(layout)
 		_biome = "interior"
 		_region_title = "Fisura" if _dungeon is RiftPilot else "Mazmorra"
 		_dungeon.defeat_recorded.connect(_display.kill)
 	else:
 		_stage = _view
+		_exit_guide.bind({})
 		_region_title = str(_regions[_choice.selected].name)
 		var enabled := ["tablon-quests", "mapa-routes"]
 		if is_instance_valid(_services):
@@ -214,6 +223,27 @@ func _accept_contract(id: String) -> bool:
 func _has_panel() -> bool:
 	return _service_open() or _journal_open() or _contract_panel.visible or (is_instance_valid(_inventory_panel) and _inventory_panel.panel.visible) or (is_instance_valid(_skill_panel) and _skill_panel.panel.visible)
 
+func _return_dungeon() -> bool:
+	var was_rift := _dungeon is RiftPilot
+	if not super._return_dungeon():
+		return false
+	_debrief_pending = was_rift and not _last_rift_result.is_empty()
+	return true
+
+func _last_report() -> Dictionary:
+	if _last_rift_result.is_empty() or not is_instance_valid(_rewards):
+		return {}
+	var id: String = _last_rift_result.get("receiptId","")
+	return RiftReport.describe(_last_rift_result,_rewards.activity_receipt(id))
+
+func _show_result() -> void:
+	var report := _last_report()
+	if report.is_empty() or not _hub_contracts_available() or _has_panel():
+		return
+	_display.hide()
+	_feedback.tick(0.0,true,_zone_key,_biome,_actor as Player,_stage as Node3D)
+	_menu.rift_result(report,_rewards.pending_rift_gems().size(),_rewards.inspection())
+
 func _pause() -> void:
 	if not _started or _has_panel():
 		return
@@ -222,6 +252,11 @@ func _pause() -> void:
 	for button in _service_buttons.get_children():
 		names.append(button.text)
 	_display.hide()
+	var loss := {}
+	if not p.health.alive() and _dungeon is RiftPilot:
+		var terminal := _dungeon.snapshot()
+		if terminal.state == "failed":
+			loss = RiftReport.describe(terminal.result,{})
 	_feedback.tick(0.0,true,_zone_key,_biome,p,_stage as Node3D)
 	_menu.pause_menu({"dead":not p.health.alive(), "region":_region_title,
 		"hero":Classes.definition(p.character_class).name, "level":_rewards.inventory.level,
@@ -230,6 +265,8 @@ func _pause() -> void:
 		"capacity":_rewards.inventory.capacity, "idle":not _busy(p), "services":names,
 		"hub":_hub_contracts_available(), "nested":is_instance_valid(_dungeon),
 		"extreme":not _extreme_button.disabled, "save":_checkpoint_can_save(),
+		"report":not _last_report().is_empty(), "loss":loss, "stones":_rift_stones,
+		"ledger":_rewards.inspection(),
 		"objectives":_trail.tracker.rows.duplicate(true), "pinned":_trail.tracker.selected,
 		"destinations":_trail.directory.destinations,"destination":_trail.directory.current,
 		"load":_checkpoint_can_resume()})
@@ -247,6 +284,11 @@ func _command(action: String) -> void:
 		_menu.ask(action.trim_prefix("ask_"))
 		return
 	match action:
+		"result":
+			_show_result()
+		"preview_extreme":
+			if _hub_contracts_available() and not _extreme_button.disabled:
+				_menu.confirm_extreme(_rift_stones,ActivityCatalog.EXTREME_LIMIT_MS)
 		"title":
 			_menu.close()
 			_return_to_title()
@@ -349,6 +391,11 @@ func _physics_process(delta: float) -> void:
 	var current: Node = _dungeon if is_instance_valid(_dungeon) else _view
 	if current != _stage:
 		_stage_changed()
+	if _debrief_pending:
+		_debrief_pending = false
+		_show_result()
+		if _menu.visible:
+			return
 	_feedback.tick(delta,false,_zone_key,_biome,p,current as Node3D)
 	_display.visible = not _has_panel()
 	_hud_elapsed += delta
@@ -390,7 +437,14 @@ func _render_hud(elapsed: float) -> void:
 				var title: String = World.get_region(dest).get("name",World.get_hub(dest).get("name",dest))
 				hint = "E · Viajar a " + title
 	else:
-		direction = "Amenazas restantes · %d" % _dungeon.snapshot().remaining
+		var state := _dungeon.snapshot()
+		direction = "Amenazas restantes · %d" % state.remaining
+		if state.get("exitUnlocked",false):
+			direction = _exit_guide.caption(_dungeon.cell_at(p.global_position),p.global_position,false)
+			hint = "E · Completar y regresar" if _dungeon.interaction() == "complete" else "Salida abierta · Seguí el rumbo al portal"
+		elif _dungeon is RiftPilot and state.get("state") == "failed":
+			direction = _exit_guide.caption(_dungeon.cell_at(p.global_position),p.global_position,true)
+			hint = "E · Regresar al refugio" if _dungeon.interaction() == "abandon" else "Tiempo agotado · Volvé a la entrada"
 	var gold := _rewards.workshop.wallet_gold()
 	var bag := _rewards.inventory.bag_count()
 	_prize_time = maxf(0, _prize_time - elapsed)
