@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Mount C's existing view on A's modal router and validated workshop authority.
-const Style=preload("res://scripts/ui/secondary_menu_style.gd")
+const Style=preload("res://scripts/ui/obsidian/menu.gd")
 const MerchantView=preload("res://scripts/merchant_view_v2/merchant_view.gd")
 const Service=preload("res://scripts/ui/service_layout.gd")
 var authority
@@ -26,10 +26,12 @@ func _ready() -> void:
 	panel.add_child(body)
 	var header:=HBoxContainer.new()
 	body.add_child(header)
-	var title:=Style.label(header,"Mercader del Refugio",Service.GOLD,22)
+	var title:=Style.label(header,"Mercader",Service.GOLD,22)
+	Style.Jade.heading(title)
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	var close:=Button.new()
 	close.text="Cerrar · Esc"
+	Style.Jade.close(close)
 	close.pressed.connect(panel.hide)
 	header.add_child(close)
 	_view=MerchantView.new()

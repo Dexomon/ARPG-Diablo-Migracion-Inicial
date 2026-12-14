@@ -3,7 +3,8 @@ extends CanvasLayer
 const Campaign := preload("res://scripts/campaign_core/campaign_catalog.gd")
 const Services := preload("res://scripts/interior_core/service_catalog.gd")
 const STATUS := {"locked":"Bloqueado","active":"Activo","completed":"Completado"}
-const BRONZE := Color("#d6ab74")
+const Obsidian = preload("res://scripts/ui/obsidian/skin.gd")
+const BRONZE := Obsidian.GOLD
 var panel: PanelContainer
 var _provider := Callable()
 var _action := Callable()
@@ -60,7 +61,7 @@ func _ensure() -> void:
 	panel.offset_top=24
 	panel.offset_right=-36
 	panel.offset_bottom=-24
-	panel.theme=_theme()
+	Obsidian.mount(panel,0)
 	panel.hide()
 	var margin := MarginContainer.new()
 	for side in ["left","right","top","bottom"]:
@@ -72,13 +73,14 @@ func _ensure() -> void:
 	var head := HBoxContainer.new()
 	body.add_child(head)
 	var title := _label("Diario de campaña",24)
-	title.add_theme_color_override("font_color",BRONZE)
+	Obsidian.heading(title)
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	_close=Button.new()
 	_close.name="Close"
 	_close.text="Cerrar  ·  Esc"
 	head.add_child(_close)
+	Obsidian.close(_close)
 	_close.pressed.connect(func(): toggle())
 	_act=OptionButton.new()
 	_act.name="Acts"
@@ -224,12 +226,7 @@ func _render() -> void:
 
 func _section(title: String) -> VBoxContainer:
 	var frame := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color=Color("#302923")
-	style.content_margin_left=12
-	style.content_margin_right=12
-	style.content_margin_top=10
-	style.content_margin_bottom=10
+	var style := Obsidian.box(Obsidian.GLASS,Obsidian.LINE,12)
 	frame.add_theme_stylebox_override("panel",style)
 	_sheet.add_child(frame)
 	var box := VBoxContainer.new()
@@ -243,6 +240,7 @@ func _add_action(box: VBoxContainer,text_: String,intent: Dictionary) -> void:
 	var b := Button.new()
 	b.name="Action_"+intent.kind+"_"+intent.id
 	b.text=text_
+	if intent.kind == "dialogue": Obsidian.action(b)
 	b.disabled=not _action.is_valid() or _sent.has(_key(intent)) or _sent.size()>=512
 	box.add_child(b)
 	b.pressed.connect(_dispatch.bind(intent.duplicate(true),_generation))
@@ -319,28 +317,3 @@ static func _label(value: String,size_: int) -> Label:
 	label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_size_override("font_size",size_)
 	return label
-
-static func _theme() -> Theme:
-	var theme := Theme.new()
-	theme.default_font_size=16
-	var flat := StyleBoxFlat.new()
-	flat.bg_color=Color("#1d1b1b")
-	flat.border_color=Color("#8c6848")
-	flat.set_border_width_all(1)
-	flat.set_corner_radius_all(6)
-	theme.set_stylebox("panel","PanelContainer",flat)
-	theme.set_color("font_color","Label",Color("#eee4d6"))
-	for state in ["normal","hover","pressed","disabled","focus"]:
-		var b := StyleBoxFlat.new()
-		b.bg_color=Color("#55412e") if state in ["hover","pressed","focus"] else Color("#36302a")
-		b.border_color=BRONZE if state=="focus" else Color("#73583c")
-		b.set_border_width_all(1)
-		if state=="focus":
-			b.draw_center=false
-		b.content_margin_left=10
-		b.content_margin_right=10
-		b.content_margin_top=7
-		b.content_margin_bottom=7
-		theme.set_stylebox(state,"Button",b)
-		theme.set_stylebox(state,"OptionButton",b)
-	return theme

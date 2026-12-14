@@ -1,16 +1,18 @@
 extends PanelContainer
+const Obsidian = preload("res://scripts/ui/obsidian/skin.gd")
 ## Read-only board; button emits intent and never alters progress.
 signal accept_requested(id:String)
 signal claim_requested(id:String)
 signal close_requested
 var _rows:Array[Dictionary]=[]
 func _ready()->void:
+	Obsidian.mount(self,18,true)
 	custom_minimum_size=Vector2(480,0)
 	var stack:=VBoxContainer.new()
 	add_child(stack)
 	var header:=Label.new()
-	header.text="Tablero de contratos · Expedición temporal"
-	header.add_theme_font_size_override("font_size",20)
+	header.text="Tablón de contratos"
+	Obsidian.heading(header,30)
 	stack.add_child(header)
 	var note:=Label.new()
 	note.text="Aceptá y cobrá objetivos en refugios. Premios sólo con economía temporal."
@@ -25,11 +27,13 @@ func _ready()->void:
 		row.add_child(title)
 		var button:=Button.new()
 		button.text="Aceptar"
+		Obsidian.action(button)
 		row.add_child(button)
 		_rows.append({"title":title,"button":button,"id":"","action":""})
 		button.pressed.connect(_request.bind(i))
 	var close:=Button.new()
 	close.text="Cerrar"
+	Obsidian.close(close)
 	close.pressed.connect(func():close_requested.emit())
 	stack.add_child(close)
 	hide()

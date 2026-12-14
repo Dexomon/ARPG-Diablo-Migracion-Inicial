@@ -1,8 +1,8 @@
 extends CanvasLayer
-const Style = preload("res://scripts/ui/hud_theme.gd")
+const Style = preload("res://scripts/ui/obsidian/compact.gd")
 const Catalog = preload("res://scripts/items/catalog.gd")
 const Filters=preload("res://scripts/stash_core/filter_rules.gd")
-const Symbols = preload("res://scripts/ui/item_symbols.gd")
+const Symbols = preload("res://scripts/ui/obsidian/gear_art.gd")
 var _symbols = Symbols.new()
 const SLOTS := ["arma","casco","pecho","guantes","botas","anillo","amuleto"]
 const SLOT_NAMES := ["Arma","Casco","Coraza","Guantes","Botas","Anillo","Amuleto"]
@@ -65,14 +65,15 @@ func _stack(parent: Control, heading: String, width: float) -> VBoxContainer:
 func _ready() -> void:
 	layer = 5
 	panel = PanelContainer.new()
-	panel.theme = Style.theme()
+	Style.Jade.mount(panel,14,true)
 	add_child(panel)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation",8)
 	panel.add_child(stack)
 	var header := HBoxContainer.new()
 	stack.add_child(header)
-	_title = Style.label("INVENTARIO",24,Style.BRONZE)
+	_title = Style.label("Inventario",24,Style.BRONZE)
+	Style.Jade.heading(_title,30)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(_title)
 	_filter_rarity=OptionButton.new()
@@ -97,6 +98,7 @@ func _ready() -> void:
 	_filter_slot.visible=inventory.mode()=="loot2"
 	var close := Button.new()
 	close.text = "Cerrar · Esc"
+	Style.Jade.close(close)
 	close.pressed.connect(func(): panel.hide())
 	if open_alternate.is_valid():
 		_alternate_button=Button.new()
@@ -198,6 +200,7 @@ func _ready() -> void:
 	details_stack.add_child(HSeparator.new())
 	details_stack.add_child(_detail)
 	_equip_button = Button.new()
+	Style.Jade.action(_equip_button)
 	_equip_button.text = "Equipar"
 	_equip_button.custom_minimum_size.y = 40
 	_equip_button.pressed.connect(_equip)
@@ -350,7 +353,7 @@ func _tile(text: String, item: Dictionary, kind: String, key: String, dimensions
 				tile.accept_event()
 				_quick_action.call_deferred(kind,key,str(item.id)))
 		if _selected_kind == kind and _selected_key == key:
-			tile.add_theme_stylebox_override("normal",Style.frame(Style.PANEL,Style.BRONZE,3))
+			Style.Jade.selection(tile)
 	return tile
 
 func refresh() -> void:

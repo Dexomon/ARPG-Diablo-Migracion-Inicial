@@ -1,8 +1,8 @@
 extends PanelContainer
 signal action_requested(request: Dictionary)
 const Trade = preload("res://scripts/merchant_core/trade.gd")
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
-const Art = preload("res://scripts/ui/item_symbols.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
+const Art = preload("res://scripts/ui/obsidian/gear_art.gd")
 const Service=preload("res://scripts/ui/service_layout.gd")
 const UX=preload("res://scripts/presentation_v2/merchant_ux/ux_model.gd")
 const UX_ART="res://assets/edran_merchant_ux_v2/"
@@ -34,16 +34,20 @@ var _slot_index:=0
 var _slot_buttons:Array[Button]=[]
 var compare_provider:Callable
 var comparison:=VBoxContainer.new()
+const Showpiece = preload("res://scripts/ui/obsidian/showpiece.gd")
+var _showpiece := Showpiece.new()
 
 func _ready():
 	theme = Service.theme()
-	add_theme_stylebox_override("panel",Style.box(Service.DARK,Service.EDGE,6))
+	add_theme_stylebox_override("panel",Style.box(Color.TRANSPARENT,Color.TRANSPARENT,6,0))
 	clip_contents=true
 	var frame := VBoxContainer.new()
 	frame.add_theme_constant_override("separation",5)
 	add_child(frame)
 	frame.add_child(balance)
 	balance.add_theme_font_size_override("font_size",20)
+	balance.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	balance.add_theme_color_override("font_color",Style.ACCENT)
 	_tabs=Service.tabs(frame,TITLES,_set_mode)
 	var types:=HFlowContainer.new()
 	frame.add_child(types)
@@ -78,6 +82,10 @@ func _ready():
 	stock_label=Style.label(left,"Mercancía",Service.GOLD,18)
 	left.add_child(offers)
 	_configure_list(offers)
+	panels.add_child(_showpiece)
+	var fit := func(): _showpiece.visible = size.x >= 950
+	resized.connect(fit)
+	fit.call()
 	var right:=VBoxContainer.new()
 	right.size_flags_horizontal=SIZE_EXPAND_FILL
 	right.size_flags_stretch_ratio=1.0
@@ -108,6 +116,7 @@ func _ready():
 	footer.add_child(confirm)
 	confirm.text = "Confirmar"
 	confirm.custom_minimum_size=Vector2(180,40)
+	Style.Jade.action(confirm)
 	confirm.disabled = true
 	cancel.pressed.connect(_clear)
 	confirm.pressed.connect(_confirm)
@@ -143,6 +152,7 @@ func refresh(model: Dictionary) -> bool:
 	return true
 
 func _clear():
+	_showpiece.reset()
 	preview.clear()
 	confirm.disabled = true
 	confirm.text=TITLES[mode.selected] if mode.selected>=0 else "Confirmar"
@@ -196,7 +206,7 @@ func _list():
 		if row.action=="sell":
 			bag_used+=1
 			if _slot_matches(row):
-				var b:=backpack.add_item(("Protegido · " if row.protected else "")+row.name,art.icon(row.slot))
+				var b:=backpack.add_item(("Protegido · " if row.protected else "")+row.name,art.illustration(row.slot))
 				backpack.set_item_metadata(b,row.id)
 				backpack.set_item_tooltip(b,row.name+("\nProtegido" if row.protected else "\nSeleccioná para vender"))
 		if row.action!=action:continue
@@ -204,7 +214,7 @@ func _list():
 		if _offer_counts.has(row.slot) and row.slot!="":_offer_counts[row.slot]+=1
 		if not _slot_matches(row):continue
 		if not query.is_empty() and not query in (row.name+" "+row.slot).to_lower():continue
-		var idx:=offers.add_item("%d %s  |  %s"%[row.price,data.currency,row.name],art.icon(row.slot))
+		var idx:=offers.add_item("%d %s  |  %s"%[row.price,data.currency,row.name],art.illustration(row.slot))
 		offers.set_item_metadata(idx,row.id)
 		offers.set_item_tooltip(idx,row.name+"\n"+row.get("description","")+"\n"+str(row.price)+" "+data.currency+("\nProtegido" if row.protected else ""))
 	for i in SLOT_IDS.size():
@@ -225,6 +235,7 @@ func _select(index: int):
 	preview = Trade.quote(data,id,clock.call())
 	for row in data.offers:
 		if row.id == id:
+			_showpiece.display(row.name,offers.get_item_icon(index))
 			details.text = "%s · %s\n%s\nExistencias: %d\n%s: %d %s" % [row.name,row.slot,row.get("description",""),row.stock,TITLES[mode.selected],row.price,data.currency]
 			if row.action in ["buy","buyback"] and compare_provider.is_valid():_show_compare(compare_provider.call(row.id,data.revision))
 	if preview.has("error"): details.text += "\n"+ERRORS.get(preview.error,"Oferta no disponible")

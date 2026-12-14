@@ -34,6 +34,7 @@ const SeasonView=preload("res://scripts/presentation_v2/v2_season_journal_view/j
 const RebirthView=preload("res://scripts/presentation_v2/v2_rebirth_preview/preview.gd")
 var _endgame:Endgame
 var _journal_panel:PanelContainer
+const Obsidian = preload("res://scripts/ui/obsidian/skin.gd")
 var _journal_button:Button
 var _season_view:SeasonView
 var _rebirth_view:RebirthView
@@ -165,6 +166,7 @@ func _ready()->void:
 	_checkpoint_notice.text="Guardado V2 separado · cargar inicia una nueva expedición."
 	stack.add_child(_checkpoint_notice)
 	_checkpoint_confirm=ConfirmationDialog.new()
+	_checkpoint_confirm.theme=Obsidian.theme(true)
 	_checkpoint_confirm.title="Cargar personaje V2"
 	_checkpoint_confirm.dialog_text="Se reemplazará esta expedición temporal. Se conserva el personaje guardado, pero se reinician mapas, enemigos, contratos y actividades. No se modifican los personajes de campaña."
 	_checkpoint_confirm.confirmed.connect(_resume_character)
@@ -720,6 +722,7 @@ func _record_endgame_level(result:Dictionary)->void:
 
 func _build_journal()->void:
 	_journal_panel=PanelContainer.new()
+	Obsidian.mount(_journal_panel,14,true)
 	_map.get_parent().add_child(_journal_panel)
 	_journal_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_journal_panel.offset_left=-340
@@ -728,10 +731,18 @@ func _build_journal()->void:
 	_journal_panel.offset_bottom=280
 	var stack:=VBoxContainer.new()
 	_journal_panel.add_child(stack)
+	var header := HBoxContainer.new()
+	stack.add_child(header)
+	var title := Label.new()
+	title.text = "Logros y temporada"
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	Obsidian.heading(title,30)
+	header.add_child(title)
 	var close:=Button.new()
+	Obsidian.close(close)
 	close.text="Cerrar · Esc"
 	close.pressed.connect(_close_journal)
-	stack.add_child(close)
+	header.add_child(close)
 	_journal_notice=Label.new()
 	_journal_notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	stack.add_child(_journal_notice)
