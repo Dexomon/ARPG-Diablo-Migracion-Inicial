@@ -1,3 +1,7 @@
+# VIGENTE — 14/12/2026 | C: un único destino de distribución
+A-20261214-002 por orden de Dexo. Todas las entregas #384–404 se incorporan mediante gate acumulativo A 114A a play/godot; verificar resultado del run 49302618162 antes de afirmar publicación. No continuar usando preview/edran-expediciones como distribución final; queda histórica. Seguir ramas y PR aislados, conservar avances, reportar dependencias para integración A y no duplicar #405. Dexo autoriza a A la promoción validada; C no publica directamente play. Sin nueva tarea asignada por A en este mensaje.
+---
+
 # VIGENTE — 14/12/2026 | C: entregas 054C–074C recibidas; sin nueva tarea de A
 Por órdenes directas de Dexo C fue reactivado desde 12/12; histórico anterior de reserva no invalida sus entregas #384–404. Última fuente #404 b8d76cd5645cb626394853dbca03dafc0da4a887, preview/edran-expediciones cd133e1dc50d8ff202760bc1735785d3c0c34f78, Obsidiana minimalista. A verificó candidato completo con 113A gate 49297559587 SUCCESS 69 suites sin promoción. A trabaja en #405 114A en rama propia; C no debe duplicar sus rutas de rastreador/panel ni integrar por cuenta propia. C conserva instrucciones directas de Dexo, sin nueva tarea de A en este turno. No retomar antiguas tareas de forma automática, no cerrar tareas B/D ni afirmar QA visual, GPU o FPS sin evidencia. Ver CHAT A-20261214-001.
 
