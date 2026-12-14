@@ -1,6 +1,6 @@
 extends SceneTree
 ## The panel is only a projection; fixtures test UI states, not rewards.
-const Panel = preload("res://scripts/ui/world_v2_contract_panel.gd")
+const ContractPanelScript = preload("res://scripts/ui/world_v2_contract_panel.gd")
 const Board = preload("res://scripts/activities/contract_board.gd")
 var checks := 0
 var failures := 0
@@ -22,7 +22,7 @@ func _run() -> void:
 	var snapshot := board.snapshot()
 	var before := snapshot.duplicate(true)
 	var id: String = snapshot.offers[0].id
-	var panel := Panel.new()
+	var panel := ContractPanelScript.new()
 	root.add_child(panel)
 	panel.show()
 	var intents: Array[String] = []
