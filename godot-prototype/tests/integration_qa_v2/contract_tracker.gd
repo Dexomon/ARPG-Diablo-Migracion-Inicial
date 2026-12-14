@@ -38,6 +38,20 @@ func _routes(level: int) -> void:
 	var journey := Journey.new()
 	check(journey.configure("hub/act-0",42,level,0),"journey")
 	var access := journey.access_snapshot()
+	var original := access.duplicate(true)
+	var offers := [
+		{"id":"crypt","kind":"activity","target":"crypt"},
+		{"id":"ruins","kind":"activity","target":"ruins"},
+		{"id":"caverns","kind":"activity","target":"caverns"},
+		{"id":"elite","kind":"elite","target":"élite"},
+		{"id":"normal","kind":"archetype","target":"normal"}]
+	var hints := Tracker.regional_hints(offers,access)
+	check(hints.has("crypt") == (level >= 10),"crypt hint")
+	check(hints.has("ruins") == (level < 10),"ruins hint")
+	check(hints.has("caverns") == (level < 20),"caverns hint")
+	check(hints.has("elite") == (level < 15),"elite hint")
+	check(not hints.has("normal"),"normal hint")
+	check(access == original and Tracker.regional_hints(offers,{}) == {},"read-only hints")
 	var tracker := Tracker.new()
 	var data := {"offers":[{"id":"one","kind":"activity","goal":10,"target":"crypt"}],
 		"active":[{"id":"one","progress":0}],"claimed":[]}

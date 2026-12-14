@@ -6,6 +6,7 @@ const Menu = preload("res://scripts/expeditions_c/expedition_menu.gd")
 const HubArt = preload("res://scripts/expeditions_c/hub_presentation.gd")
 const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
 const Trail = preload("res://scripts/expeditions_c/trail.gd")
+const ContractTracker = preload("res://scripts/expeditions_c/contract_tracker.gd")
 const Feedback = preload("res://scripts/integration/audiovisual_session.gd")
 const EnemyActor = preload("res://scripts/enemy.gd")
 var _hub_art: HubArt
@@ -37,6 +38,7 @@ var _dead_menu := false
 func _ready() -> void:
 	super._ready()
 	_initializing = false
+	_contract_panel.regional_hint_provider = _contract_regional_hints
 	add_child(_feedback)
 	get_tree().node_added.connect(_attach_enemy_feedback)
 	# The hidden laboratory controls remain the parent's configuration
@@ -204,6 +206,11 @@ func _objective_context(row: Dictionary) -> Dictionary:
 				_fog_revision = revision
 				_threshold_seen = _map.explored().has(Vector2i(entrance.x,entrance.y))
 	return {"access":_journey.access_snapshot(),"entrance":entrance,"seen":_threshold_seen}
+
+func _contract_regional_hints(offers: Array) -> Dictionary:
+	if not is_instance_valid(_journey):
+		return {}
+	return ContractTracker.regional_hints(offers,_journey.access_snapshot())
 
 func _refresh_contracts() -> void:
 	super._refresh_contracts()
