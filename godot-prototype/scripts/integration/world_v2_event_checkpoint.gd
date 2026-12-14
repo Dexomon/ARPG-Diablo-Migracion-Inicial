@@ -5,6 +5,7 @@ extends RefCounted
 const Rules=preload("res://scripts/activities/activity_rules.gd")
 const Catalog=preload("res://scripts/regional_event_core/event_catalog.gd")
 const State=preload("res://scripts/regional_event_core/event_state.gd")
+const Sites=preload("res://scripts/open_world_content/catalog.gd")
 const Journey=preload("res://scripts/integration/world_v2_journey.gd")
 const FORMAT:="edran-v2-regional-events-1"
 
@@ -34,7 +35,7 @@ static func prepare(payload:Dictionary,journey:Journey,visits:Dictionary)->Dicti
 		if layout.is_empty() or state.visitId!="pilot/"+zone+"/"+str(layout.seed):return {}
 		var site_id:=""
 		for site in layout.sites:
-			if site.kind==spec.siteKind:
+			if Sites.get_site(site.siteId).get("kind")==spec.siteKind:
 				site_id=site.siteId
 				break
 		if site_id.is_empty() or state.siteId!=site_id:return {}
@@ -47,7 +48,7 @@ static func prepare(payload:Dictionary,journey:Journey,visits:Dictionary)->Dicti
 				"accept","inspect":
 					if occurrence!=event.kind+"/"+site_id:return {}
 				"defeat":
-					if not occurrence.begins_with("defeat/") or occurrence.trim_prefix("defeat/") not in visits[zone].defeated:return {}
+					if event.count!=1 or not occurrence.begins_with("defeat/") or occurrence.trim_prefix("defeat/") not in visits[zone].defeated or occurrence.begins_with("defeat/guardian-v2/"):return {}
 				"timeout","abandon":
 					if occurrence!=event.kind+"/"+str(i):return {}
 				_:return {}
