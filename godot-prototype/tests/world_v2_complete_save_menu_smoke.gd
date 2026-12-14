@@ -40,7 +40,7 @@ func _exercise(game)->void:
 	var hero=game._actor
 	# The old character checkpoint remains a separate, recoverable journal.
 	if not check(game._save_character(),"old character-only journal"):return
-	var legacy:=game._checkpoint.load_latest(game._battle)
+	var legacy:Dictionary=game._checkpoint.load_latest(game._battle)
 	hero.global_position=game._view.position_for(_gate(game,"f0"))
 	if not check(game._travel_gate(),"travel to field"):return
 	var member:Dictionary=game._view.projection_snapshot().members[0]
@@ -65,7 +65,7 @@ func _exercise(game)->void:
 	if not check(game._menu.visible and paused,"actual pause menu"):return
 	game._command("save")
 	if not check(game._full_save_exists(),"menu command writes complete journal"):return
-	var saved:=game._full_checkpoint.load_latest(game._battle)
+	var saved:Dictionary=game._full_checkpoint.load_latest(game._battle)
 	if not check(not saved.is_empty() and saved.sequence==1,"complete checkpoint readback"):return
 	check(game._legacy_load_available() and game._checkpoint.load_latest(game._battle).sequence==legacy.sequence,"legacy checkpoint untouched")
 	game._close_menu()
