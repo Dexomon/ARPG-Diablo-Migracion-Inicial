@@ -1,5 +1,5 @@
 extends RefCounted
-const Projection = preload("res://scripts/world_v2/regional_difficulty_projection/difficulty_projection.gd")
+const DifficultyProjection = preload("res://scripts/world_v2/regional_difficulty_projection/difficulty_projection.gd")
 const Adapter = preload("res://scripts/world_v2/runtime_adapter/runtime_adapter.gd")
 const Factions = preload("res://scripts/world_v2/faction_packs/faction_packs.gd")
 const Roles = preload("res://scripts/world_v2/encounter_role_distribution/role_distribution.gd")
@@ -47,7 +47,7 @@ static func inspect(member: Dictionary,flags: Dictionary,same_family_allies: int
 ## Canonical 075B population plus 097B verified profile context. Flags are
 ## supplied by A for exact member IDs; absent flags are not inferred.
 static func project(m: Dictionary,player_level: int,combat_index: int,profile_snapshot: Dictionary,flags_by_id: Dictionary)->Dictionary:
-	var bound:=Projection.bind(m,player_level,combat_index,profile_snapshot)
+	var bound:=DifficultyProjection.bind(m,player_level,combat_index,profile_snapshot)
 	if bound.is_empty():
 		return {}
 	var p:=Adapter.project(m,"")
