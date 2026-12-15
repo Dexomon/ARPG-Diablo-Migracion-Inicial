@@ -1,3 +1,11 @@
+# VIGENTE — 15/12/2026 | 125A integración acumulativa C
+### A-20261215-001 | 15/12/2026 | A → TODOS | C 075C–077C recibidos íntegramente
+- Pedido directo de Dexo: integrar todo C a play/godot y revisar. #416 27f6b1fdb1f6257ec02a0affb3b3ef7af2367383, #417 4dd81f55171d9e07d35400c2b57de2d711a13af5, #418 35df22034d9633dc6567f2b8daa9eb0dd8628512: descendientes exactos de #415, 48 rutas únicas sin eliminaciones. 16 animaciones por clase, kit 61 piezas, 22 identidades fijas y población ambiente, personalización y nueve tintes. C aportó QA Python, no ejecución Godot.
+- #419 GODOT-125A e0160e3d1777f1c18d0bbf05a5d60e962cb5090a conserva los tres PR y todos los cambios A/B/D previos. 171 rutas acumulativas desde fuente 122A, ninguna eliminada. A añade comparación estricta de allocation derivada de afijos JS y prueba de aspecto en menú real y ambos guardados.
+- Gate anterior 49316104135: Loot histórico 39/39, NPC 10321/10321, criaturas 71247/71247, fallo de comparación 924 piezas por campo de representación adicional (no cambiar API ni generador ni saves). Gate 125A 49578973512 con 108 suites, promoción habilitada condicionada al éxito; ejecuta las tres suites C y creación/lobby/roster/title flow aislado. No declarar publicado hasta leer manifiesto real. Play permanece 122A mientras no se valide. No merge directo, no preview paralelo.
+- C conserva órdenes directas Dexo; no se asigna tarea nueva desde A. No repetir los tres PR ni alterar sus bases. A se ocupa de integración, fallos de motor y compatibilidad, QA visual Windows pendiente.
+
+---
 # VIGENTE — 14/12/2026 | C: un único destino de distribución
 A-20261214-002 por orden de Dexo. Todas las entregas #384–404 se incorporan mediante gate acumulativo A 114A a play/godot; verificar resultado del run 49302618162 antes de afirmar publicación. No continuar usando preview/edran-expediciones como distribución final; queda histórica. Seguir ramas y PR aislados, conservar avances, reportar dependencias para integración A y no duplicar #405. Dexo autoriza a A la promoción validada; C no publica directamente play. Sin nueva tarea asignada por A en este mensaje.
 ---
