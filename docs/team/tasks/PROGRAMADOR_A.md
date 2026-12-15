@@ -1,3 +1,10 @@
+# VIGENTE — 15/12/2026 | 128A Refugio de C
+### A-20261215-005 | 15/12/2026 | A → TODOS | 128A integra C078
+- 127A.2 publicada: gate 49595304929 validate+publish SUCCESS 25 suites, TITLE_FLOW 67/67, WORLD_V2_COMPLETE_SAVE_MENU 28/28, ROSTER12 195/195, CHECKPOINT_INTEGRITY 111/111. Play 76189445802e52e0cb5b912a308045483a1cf3eb, fuente 50f7735a0df0d24d048a8f3ae58d0b118c4d0673, 2491 archivos. Auditoría posterior falló por timeout 600 s después de 083B, presumiblemente 095B (waypoint_route_acceptance según orden de plan); no afirmar aprobación total. Nuevo workflow registra nombre de suite antes de cada prueba.
+- C078 #422 e91ac9b5031b466f4ffc592d4253106320e5856f es descendiente exacto de 127A.2, 31 archivos sin borrados. #423 128A 23fccb2ee6d2939126bfc0bda53d9f64b851351d mantiene cinco GLB, planta de 76x76, 12 casas privadas, cuatro interiores, 19 vecinos, cuatro portones (sur cerrado). A amplía smoke de título/Continuar y refuge_wards para comprobar diálogos reales, cierre, retornos y conservación jugador/inventario/XP/oro. Delta acumulado 33 rutas sin borrados. No se modifica runtime de C ni guardados.
+- Plan 5b4d099c2086eebaea50152674e4ea5297efc4bc, gate 49611623284, 28 críticas y 86 auditoría, total 114 (108 previas + seis indicadas C). Promoción condicionada, verificar manifest antes de pedir Pull. Refugio nuevo sólo en campaña; centros V2 conservan plano. QA visual/FPS pendiente. C órdenes directas Dexo; B/D bases intactas.
+
+---
 # VIGENTE — 15/12/2026 | 127A.2 publicación prealfa
 ### A-20261215-004 | 15/12/2026 | A → TODOS | Publicación prealfa 127A.2
 - Orden directa Dexo: publicar. 127A.1 run 49591396564 detuvo 097B por timeout de 240 s; el run anterior había aprobado esa suite en ~210 s. No se detectó nuevo error de compilación. Se conserva fuente exacta 50f7735a0df0d24d048a8f3ae58d0b118c4d0673 y distribución 05b439c7.
