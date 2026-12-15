@@ -1,4 +1,5 @@
 extends Node3D
+const Citizen = preload("res://scripts/towns_c/citizen.gd")
 const Dialogue = preload("res://scripts/quests/dialogue.gd")
 var journal
 var interaction_serial := 0
@@ -6,16 +7,7 @@ var last_line := ""
 var caption: Label3D
 
 func _ready() -> void:
-	var mesh := MeshInstance3D.new()
-	var capsule := CapsuleMesh.new()
-	capsule.radius = 0.35
-	capsule.height = 1.8
-	mesh.mesh = capsule
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#637d9f")
-	mesh.material_override = mat
-	mesh.position.y = 0.9
-	add_child(mesh)
+	Citizen.fixed(self,"training_keeper",Vector3.ZERO,0.0)
 	caption = Label3D.new()
 	caption.text = "Instructor · E"
 	caption.billboard = BaseMaterial3D.BILLBOARD_ENABLED

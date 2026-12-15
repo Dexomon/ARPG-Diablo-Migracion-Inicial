@@ -1,5 +1,7 @@
 extends Node3D
 ## Original technical hub. No enemies, rewards or travel authority.
+const TownLife = preload("res://scripts/towns_c/town_life.gd")
+const Streets = preload("res://scripts/towns_c/streets.gd")
 const Catalog = preload("res://scripts/dungeons/dungeon_catalog.gd")
 const Textures=preload("res://scripts/world_texture_presentation/world_materials.gd")
 var surfaces=Textures.new()
@@ -47,6 +49,13 @@ func _ready() -> void:
 	for id in LOCATIONS:
 		if id == "training": continue
 		_gate(id,LOCATIONS[id])
+	var life := TownLife.new()
+	life.name = "StreetLife"
+	add_child(life)
+	var routes := []
+	for line in Streets.REFUGE:
+		routes.append([line[0],Streets.stops(line,Vector3.UP*.057)])
+	life.populate(routes)
 	update_level(_level)
 
 func _gate(id: String, pos: Vector3) -> void:

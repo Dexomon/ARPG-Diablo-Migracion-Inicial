@@ -1,5 +1,8 @@
 extends Node3D
 ## A single visit owns all meshes. No gameplay bodies, progress or commands.
+const TownLife = preload("res://scripts/towns_c/town_life.gd")
+const Streets = preload("res://scripts/towns_c/streets.gd")
+const Citizen = preload("res://scripts/towns_c/citizen.gd")
 const Directory = preload("res://scripts/expeditions_c/hub_directory.gd")
 const View = preload("res://scripts/world/region_v2_view.gd")
 const Kit = preload("res://scripts/presentation_v2/v2_hub_art_five_acts/kit.gd")
@@ -66,11 +69,16 @@ func _build(view: View, directory: Directory) -> void:
 		_marker(anchor, str(directory.destinations[id].label), id, trim)
 		var card := {"title":directory.destinations[id].label,"detail":DESCRIPTIONS[id],"icon":null}
 		if not post.npcId.is_empty():
+			Citizen.fixed(stall,post.npcId,Vector3(0,.08,0),PI if side>0 else 0.0)
 			var portrait := portraits.resolve(post.npcId,true)
 			if not portrait.is_empty():
 				card.icon = portrait.texture
 				card.title = portrait.name
 		cards[id] = card
+	var life := TownLife.new()
+	life.name = "StreetLife"
+	add_child(life)
+	life.populate(Streets.hub_routes(view,directory))
 	select(directory.current)
 
 func _sign(stall: Node3D, path: String) -> void:
@@ -127,24 +135,6 @@ func _counter(parent: Node3D, id: String, base: Color, accent: Color, side: int)
 		var relic := _box(parent,Vector3(0,1.62,-side*1.25),Vector3.ONE*.72,Color("#77d3ce"),true)
 		relic.rotation = Vector3(.6,.72,.35)
 		return
-	# Technical service representative. No campaign actor or dialogue is spawned.
-	var cloak := CylinderMesh.new()
-	cloak.height = 1.25
-	cloak.top_radius = .27
-	cloak.bottom_radius = .49
-	cloak.radial_segments = 10
-	_part(parent,cloak,Vector3(0,.72,0),accent)
-	_box(parent,Vector3(0,1.32,0),Vector3(.86,.24,.56),base)
-	var head := SphereMesh.new()
-	head.radius = .25
-	head.height = .54
-	head.radial_segments = 12
-	head.rings = 6
-	_part(parent,head,Vector3(0,1.63,0),Color("#c49672"))
-	_part(parent,head,Vector3(0,1.77,side*.09),base.darkened(.25))
-	for x in [-.39,.39]:
-		_box(parent,Vector3(x,1.08,-side*.22),Vector3(.19,.2,.59),accent)
-		_box(parent,Vector3(x,1.07,-side*.58),Vector3(.15,.16,.17),Color("#c49672"))
 	if id == "tablon-quests":
 		_box(parent,Vector3(1.63,1.12,.1),Vector3(1.32,2.1,.16),TIMBER)
 		for i in range(3):
