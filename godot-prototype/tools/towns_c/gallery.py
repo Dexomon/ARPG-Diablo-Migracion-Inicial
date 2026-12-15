@@ -1,5 +1,6 @@
 """Blender 4, from project root. Offline turnarounds of the actual GLB parts."""
 import bpy
+import sys
 import json
 import math
 from mathutils import Matrix
@@ -70,15 +71,22 @@ def label(x,y,z,title,scale):
     ob.data.materials.append(typeface)
 
 
-def dress(p,origin,turn):
+def dress(p,origin,turn,hero=False,geared=False):
     colors=[material(p[11+i] if isinstance(i,int) else i) for i in palette]
     if p[1]==7:colors[14]=colors[7]
+    if hero:
+        colors[10]=material(p[16])
+        colors[15]=material(''.join('%02x'%round(i*.66+255*.34) for i in bytes.fromhex(p[16])))
     base=Matrix.Translation(origin)@Matrix.Rotation(turn,4,'Z')@Matrix.Diagonal((p[10]*[1,1.14,.91][p[2]],p[10],p[10],1))
     def piece(id,index,x=0,z=0,tilt=0,spread=0):
-        name=id+str(p[index])
+        name=id+str(2 if geared and id=='wrist' else p[index])
+        paints=colors.copy()
+        if hero and id in ('shoe','calf','wrist'):
+            dye,indices={'shoe':(19,[12]),'calf':(18,[7,10,12]),'wrist':(17,[5,10])}[id]
+            for channel in indices:paints[channel]=material(p[dye])
         mesh=kit[name].copy()
         mesh.materials.clear()
-        for m in colors:mesh.materials.append(m)
+        for m in paints:mesh.materials.append(m)
         uv=mesh.uv_layers[0].data
         for face in mesh.polygons: face.material_index=int(uv[face.loop_start].uv[0]*16)
         obj=bpy.data.objects.new(name,mesh)
@@ -93,6 +101,12 @@ def dress(p,origin,turn):
         piece('leg',6,.107*side,.87)
         piece('calf',7,.107*side,.48)
         piece('shoe',8,.107*side,.12)
+    if geared:
+        bpy.ops.mesh.primitive_cone_add(vertices=8,radius1=.030,radius2=.024,depth=.014)
+        seal=bpy.context.object
+        seal.data.materials.append(material(''.join('%02x'%round(i*.68+255*.32) for i in bytes.fromhex(p[14]))))
+        seal.matrix_world=(base@Matrix.Translation((.29,0,1.063))@Matrix.Rotation(-.24,4,'X')
+                           @Matrix.Rotation(-.13,4,'Y')@Matrix.Translation((.012,-.104,-.302))@Matrix.Rotation(math.pi*.5,4,'X'))
 
 
 typeface=material('fee1ab')
@@ -107,9 +121,23 @@ rng=Random(76)
 options=[[0,1,2,3,4,5],list(range(7)),[0,1,2],[0,1,3,4],[0,1,2,4,5],[0,1,3],[0,1],[0,1,3],[0,1,3],[0,1,2,4,5,7,8,9]]
 tints=[json.loads(data.split('const '+key+' := ')[1].splitlines()[0]) for key in ['SKINS','HAIR','COATS','TRIMS','LEGGINGS']]
 locals_=[[rng.choice(s) for s in options]+[rng.uniform(.89,1.055)]+[rng.choice(s) for s in tints] for _ in range(12)]
-for tag,title,profiles,labels in [('oficios','OFICIOS DEL REFUGIO',list(fixed.values())[:10],names[:10]),
+sheets=[('oficios','OFICIOS DEL REFUGIO',list(fixed.values())[:10],names[:10]),
         ('historia','PERSONAJES DE EDRAN',list(fixed.values())[10:],names[10:]),
-        ('vecinos','VIDA EN LA PLAZA',locals_,['Vecino %02d'%(i+1) for i in range(12)])]:
+        ('vecinos','VIDA EN LA PLAZA',locals_,['Vecino %02d'%(i+1) for i in range(12)])]
+heroes='--heroes' in sys.argv
+if heroes:
+    source=(root/'scripts/character/appearance.gd').read_text()
+    literal=lambda k:json.JSONDecoder().raw_decode(source.split('const '+k+' := ')[1])[0]
+    styles,gear=literal('STYLES'),literal('EQUIPPED')
+    outfits=[]
+    for cls,p in styles.items():
+        armed=p.copy()
+        for index,value in zip([1,3,5,6,7,8,9],gear[cls]):
+            armed[index]=value
+        outfits.append(armed)
+    sheets=[('heroes','EDRAN    /    ROPA DE CLASE    +    PRUEBA DE EQUIPO',
+             list(styles.values())+outfits,[c.capitalize() for c in styles]*2)]
+for tag,title,profiles,labels in sheets:
     prior=set(bpy.data.objects)
     n=len(profiles)//2
     width=n*1.35+.24
@@ -124,7 +152,7 @@ for tag,title,profiles,labels in [('oficios','OFICIOS DEL REFUGIO',list(fixed.va
         for col in range(n):
             i=row*n+col
             x=(col-(n-1)*.5)*1.35
-            dress(profiles[i],(x,0,z),(-.23 if col%2 else .33))
+            dress(profiles[i],(x,0,z),(-.23 if col%2 else .33),heroes,heroes and row==1)
             label(x,-.9,z-.192,labels[i],.128)
     scene.render.filepath=str(root/'docs/towns_c'/(tag+'.jpg'))
     bpy.ops.render.render(write_still=True)

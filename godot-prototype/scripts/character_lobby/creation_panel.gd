@@ -2,6 +2,10 @@ extends VBoxContainer
 ## Local draft only. Does not allocate a character ID, save or start the game.
 signal class_changed(class_id:String)
 signal state_changed
+signal appearance_changed
+const Editor = preload("res://scripts/character_lobby/appearance_editor.gd")
+var _editor := Editor.new()
+var _customize: Button
 const Catalog=preload("res://scripts/class_presentation/catalog.gd")
 const SKILL_PATH="res://scripts/skill_core/skill_catalog.gd"
 var _skills_catalog:Script
@@ -59,7 +63,13 @@ func _ready() -> void:
 	_availability=Style.label(_form,"",13,Style.GOLD,true)
 	_availability.max_lines_visible=2
 	_form.add_child(HSeparator.new())
-	Style.label(_form,"2  ·  IDENTIDAD Y DIFICULTAD",14,Style.GOLD)
+	_customize = Style.button(_form,"",_toggle_customization)
+	_customize.add_theme_color_override("font_color",Style.GOLD)
+	_customize.toggle_mode = true
+	_form.add_child(_editor)
+	_editor.changed.connect(appearance_changed.emit)
+	_form.add_child(HSeparator.new())
+	Style.label(_form,"3  ·  IDENTIDAD Y DIFICULTAD",14,Style.GOLD)
 	_name_edit=LineEdit.new()
 	_name_edit.placeholder_text="Nombre del aventurero (1–32)"
 	_name_edit.max_length=NAME_LIMIT
@@ -79,11 +89,10 @@ func _ready() -> void:
 	for i in DIFFICULTIES.size(): _difficulty_pick.add_item(DIFFICULTIES[i],i)
 	difficulty_row.add_child(_difficulty_pick)
 	_difficulty_pick.item_selected.connect(_on_difficulty)
-	Style.label(_form,"Apariencia base · sin edición de cuerpo/equipo todavía.",13,Style.MUTED,true)
 	_review_box=VBoxContainer.new()
 	_review_box.add_theme_constant_override("separation",10)
 	page.add_child(_review_box)
-	Style.label(_review_box,"3  ·  REVISÁ TU JURAMENTO",19,Style.GOLD)
+	Style.label(_review_box,"4  ·  REVISÁ TU JURAMENTO",19,Style.GOLD)
 	_review_summary=Style.label(_review_box,"",17,Style.INK,true)
 	_review_notice=Style.label(_review_box,"La solicitud se envía a la autoridad. La creación no se confirma hasta su respuesta.",15,Style.MUTED,true)
 	_review_box.hide()
@@ -94,6 +103,8 @@ func configure(model:Dictionary,reset:bool) -> void:
 	_model=model.duplicate(true)
 	_pending=false
 	if reset:
+		_editor.clear_drafts()
+		_customize.set_pressed_no_signal(false)
 		_class_id=""
 		_draft_name=""
 		_difficulty=0
@@ -174,10 +185,33 @@ func choose_difficulty(index:int) -> bool:
 func can_review() -> bool:
 	return not _pending and _review.is_empty() and _status_allows_submit() and _class_available(_class_id) and Model.text_value(_draft_name.strip_edges(),NAME_LIMIT) and _difficulty in difficulty_indices()
 
+func _toggle_customization() -> void:
+	_show_customization()
+	if _editor.visible: _customize.grab_focus()
+	appearance_changed.emit()
+
+func _show_customization() -> void:
+	_customize.disabled = _class_id.is_empty() or _pending
+	_editor.visible = _customize.button_pressed and not _class_id.is_empty()
+	_customize.text = "2  ·  Listo, volver a identidad   ▴" if _editor.visible else "2  ·  Personalizar rasgos, ropa y tintes   ▾"
+	_description.visible = not _editor.visible
+	_skill_lines.visible = not _editor.visible
+
+func look() -> Dictionary:
+	return _editor.value() if not _class_id.is_empty() else {}
+
+func preview_slots() -> Array:
+	return _editor.worn() if _editor.visible and not is_reviewing() else []
+
 func start_review() -> bool:
 	if not can_review(): return false
-	_review={"name":_draft_name.strip_edges(),"classId":_class_id,"difficultyIndex":_difficulty,"appearance":{},"revision":_model.revision}
+	var draft := look()
+	if not Editor.Look.valid(_class_id,draft): return false
+	# Empty is the original creation request for a default class appearance.
+	if draft==Editor.Look.defaults(_class_id): draft = {}
+	_review={"name":_draft_name.strip_edges(),"classId":_class_id,"difficultyIndex":_difficulty,"appearance":draft,"revision":_model.revision}
 	_render()
+	appearance_changed.emit()
 	state_changed.emit()
 	return true
 
@@ -187,6 +221,7 @@ func edit_review() -> bool:
 	_render()
 	state_changed.emit()
 	_name_edit.grab_focus()
+	appearance_changed.emit()
 	return true
 
 func review_request() -> Dictionary:
@@ -206,6 +241,8 @@ func focus_initial() -> void:
 
 func _render() -> void:
 	_building=true
+	_editor.select_class(_class_id)
+	_show_customization()
 	var ids:Array=_model.get("classes",[]).map(func(row):return row.id)
 	if ids!=_choices.keys():
 		for child in _grid.get_children():
@@ -252,7 +289,7 @@ func _render() -> void:
 	_form.visible=not review
 	_review_box.visible=review
 	if review:
-		_review_summary.text="Nombre: %s\nClase: %s\nDificultad: %s\nApariencia: base"%[_review.name,Catalog.describe(_review.classId).name,DIFFICULTIES[_review.difficultyIndex]]
+		_review_summary.text="Nombre: %s\nClase: %s\nDificultad: %s\nApariencia: %s"%[_review.name,Catalog.describe(_review.classId).name,DIFFICULTIES[_review.difficultyIndex],"de clase" if _review.appearance.is_empty() else "personalizada"]
 		_review_notice.text="Solicitud pendiente de respuesta del proveedor." if _pending else "Confirmá para enviar la solicitud. No se crea ni sobrescribe una partida desde esta vista."
 	_building=false
 

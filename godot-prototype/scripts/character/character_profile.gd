@@ -1,4 +1,5 @@
 extends RefCounted
+const Look = preload("res://scripts/character/appearance.gd")
 ## Validation and reconstruction happen on new authorities before Arena attaches
 ## a single signal. No partial loading to a running character.
 const Classes = preload("res://scripts/character/class_catalog.gd")
@@ -16,7 +17,7 @@ const Skills = preload("res://scripts/integration/skill_authority.gd")
 const CORE_BASE := "loot-2.0-007D.1/gems-2.0-007E.1/economy-2.0-007F.1"
 const CORE := CORE_BASE + "/resonance-2.0-007G3.1"
 
-static func capture(progression, inventory, workshop, difficulty: int, paragon, passive = null, skills = null, campaign = null, display_name: String = "", character_id: String = "", waypoints: Array = []) -> Dictionary:
+static func capture(progression, inventory, workshop, difficulty: int, paragon, passive = null, skills = null, campaign = null, display_name: String = "", character_id: String = "", waypoints: Array = [], appearance: Dictionary = {}) -> Dictionary:
 	if not workshop.ready() or inventory.mode() != "loot2" or difficulty not in [0,1,2,3] or not Classes.valid(inventory.character_class): return {}
 	var authority = passive
 	if authority == null:
@@ -40,6 +41,8 @@ static func capture(progression, inventory, workshop, difficulty: int, paragon, 
 	if not display_name.is_empty(): result.displayName = display_name
 	if not character_id.is_empty(): result.characterId=character_id
 	if not waypoints.is_empty():result.waypointZones=waypoints.duplicate()
+	if not Look.valid(inventory.character_class,appearance): return {}
+	if not appearance.is_empty(): result.appearance=Look.normalized(inventory.character_class,appearance)
 	var favorites: Array=workshop.favorite_ids()
 	if not favorites.is_empty(): result.favoriteIds=favorites
 	return result
@@ -58,6 +61,7 @@ static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expe
 	if input.get("schema") not in [LEGACY_SCHEMA,ATLAS_SCHEMA,SKILLS_SCHEMA,SCHEMA] or input.get("core") not in [CORE_BASE,CORE] or not Classes.valid(input.get("cls")) or (not expected_cls.is_empty() and input.cls != expected_cls): return {}
 	if input.get("characterId","")!=character_id or (not character_id.is_empty() and input.schema!=SCHEMA): return {}
 	if input.has("displayName") and (input.schema != SCHEMA or not valid_display_name(input.displayName)): return {}
+	if input.has("appearance") and (input.schema!=SCHEMA or not Look.valid(input.cls,input.appearance)): return {}
 	for key in ["progression","inventory","workshop","paragon"]:
 		if not input.get(key) is Dictionary: return {}
 	if (input.core == CORE) != input.workshop.has("cube"): return {}
@@ -94,4 +98,4 @@ static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expe
 	if not passive.configure(input.cls,progress,input.get("passiveAtlas",""),character_id): return {}
 	var skills=Skills.new()
 	if not skills.configure(input.cls,progress,input.get("skillLoadout"),character_id): return {}
-	return {"waypointZones":waypoints.duplicate(),"displayName":input.get("displayName",""),"campaign":campaign,"skills":skills,"passive":passive,"progression":progress,"paragon":paragon,"inventory":inv,"workshop":workshop,"difficulty":int(difficulty)}
+	return {"appearance":Look.normalized(input.cls,input.get("appearance",{})),"waypointZones":waypoints.duplicate(),"displayName":input.get("displayName",""),"campaign":campaign,"skills":skills,"passive":passive,"progression":progress,"paragon":paragon,"inventory":inv,"workshop":workshop,"difficulty":int(difficulty)}

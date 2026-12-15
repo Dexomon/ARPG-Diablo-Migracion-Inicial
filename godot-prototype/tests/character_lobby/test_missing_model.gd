@@ -27,8 +27,9 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	var created:Dictionary=view.inspection()
-	checks.append(created.stage.slots.size()==1 and created.stage.slots[0].fallback and created.stage.models==0)
-	checks.append(not view.rotate_preview(45))
+	# Legacy monk falls back above. New characters use the independent wardrobe kit.
+	checks.append(created.stage.slots.size()==1 and not created.stage.slots[0].fallback and created.stage.models==1)
+	checks.append(created.stage.slots[0].idle=="edran_c/idle" and view.rotate_preview(45))
 	checks.append(view._creation.set_draft_name("Fixture") and view.review_creation())
 	checks.append(created.creation.classId=="monje")
 	view.queue_free()

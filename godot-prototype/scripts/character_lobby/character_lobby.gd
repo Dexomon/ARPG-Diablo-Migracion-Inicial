@@ -152,6 +152,7 @@ func _ready() -> void:
 	_creation=Creation.new()
 	_body.add_child(_creation)
 	_creation.class_changed.connect(_on_creation_class)
+	_creation.appearance_changed.connect(_update_doll)
 	_creation.state_changed.connect(_update_buttons)
 	_creation.hide()
 	_status=Style.label(frame,"Esperando datos del proveedor…",14,Style.MUTED)
@@ -487,6 +488,12 @@ func _secondary_pressed() -> void:
 	if _model.get("mode")=="create": _creation.edit_review()
 	else: request_action("open_create")
 
+func _update_doll() -> void:
+	if not is_instance_valid(_stage) or _model.get("mode")!="create": return
+	var cls: String = _creation.selected_class()
+	var entries: Array = [] if cls.is_empty() else [{"id":cls,"classId":cls,"status":"preview","appearance":_creation.look(),"worn":_creation.preview_slots()}]
+	_stage.set_roster(entries,cls,_model.capabilities.get("reducedMotion",false),true)
+
 func _render_creation() -> void:
 	_title.text="EDRAN  /  TALLER DEL JURAMENTO"
 	_subtitle.text="Elegí una clase y prepará tu aventurero. La autoridad valida la creación."
@@ -502,11 +509,10 @@ func _render_creation() -> void:
 	_preview_toggle.tooltip_text="Alternar modelo/retrato sin cambiar el borrador."
 	_fallback_portrait.texture=Catalog.visual(cls,"portrait").texture
 	_fallback_portrait.visible=not cls.is_empty()
-	_fallback_text.text=hero.get("name","Sin clase")+" · Apariencia base"
+	_fallback_text.text=hero.get("name","Sin clase")+" · Retrato de clase"
 	if _preview_available() and not _list_only and is_visible_in_tree():
 		_ensure_stage()
-		var entries:Array=[] if cls.is_empty() else [{"id":cls,"classId":cls,"status":"preview"}]
-		_stage.set_roster(entries,cls,_model.capabilities.get("reducedMotion",false),true)
+		_update_doll()
 		_stage_host.show()
 		_fallback.hide()
 		var has_model:bool=_stage.inspection().models==1
@@ -517,7 +523,7 @@ func _render_creation() -> void:
 		_release_stage()
 		_stage_host.hide()
 		_fallback.show()
-		_stage_help.text="Vista de retrato · clase y habilidades se conservan."
+		_stage_help.text="Los tintes se ven en el modelo 3D y se guardan también desde este modo."
 		_rotate_left.disabled=true
 		_rotate_right.disabled=true
 	var status:String=_model.status

@@ -14,6 +14,7 @@ const DungeonBridge=preload("res://scripts/integration/dungeon_scene_bridge.gd")
 const RiftRun=preload("res://scripts/activities/rift_run.gd")
 const ActivityCatalog=preload("res://scripts/activities/activity_catalog.gd")
 const ContractBoard=preload("res://scripts/activities/contract_board.gd")
+var appearance: Dictionary = {}
 var _contract_boards:Dictionary={}
 const CONTRACT_XP_FRACTION:=.6
 const MAX_EVENTS:=4096
@@ -72,6 +73,7 @@ func _restore_character_identity(profile:Dictionary,battle,seed:int,difficulty:i
 	if restored.is_empty() or restored.difficulty!=difficulty:return false
 	if not _valid_gem_claims(restored.workshop.snapshot()):return false
 	_progress=restored.progression
+	appearance=restored.appearance
 	_battle=battle
 	_seed=seed
 	_difficulty=difficulty
@@ -346,7 +348,7 @@ func capture_verified()->Dictionary:
 	if _busy or not _pending.is_empty():return {}
 	for row in _receipts.values():
 		if not _completed(row):return {}
-	var state:=Profile.capture(_progress,inventory,workshop,_difficulty,paragon,passive,skills)
+	var state:=Profile.capture(_progress,inventory,workshop,_difficulty,paragon,passive,skills,null,"","",[],appearance)
 	if state.is_empty():return {}
 	var restored:=Profile.reconstruct(state,loot,stats,_id+"/verify",inventory.character_class)
 	if restored.is_empty() or restored.inventory.export_state()!=inventory.export_state() or restored.progression.export_state()!=_progress.export_state() or restored.workshop.snapshot()!=workshop.snapshot():return {}

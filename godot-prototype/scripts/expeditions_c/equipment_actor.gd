@@ -12,6 +12,7 @@ var _held: Array[Node3D] = []
 var _rest: Array[float] = []
 var _path := "-"
 var _warrior := false
+var _doll: Node3D
 var _base := ""
 var _first_pickup := true
 var _bag_ids := {}
@@ -42,7 +43,9 @@ func first_pickup(item: Dictionary) -> bool:
 	return _inventory.equip(item.id)
 
 func _refresh() -> void:
-	var weapon: Dictionary = _inventory.equipment().get("arma", {})
+	var equipment := _inventory.equipment()
+	if _doll != null: _doll.call("wear",equipment.keys())
+	var weapon: Dictionary = equipment.get("arma", {})
 	if not weapon.is_empty():
 		_first_pickup = false
 	if _first_pickup and _outside_menu.is_valid():
@@ -92,6 +95,8 @@ func _refresh() -> void:
 				model.scale *= .84
 			elif _base in ["daga", "varita"]:
 				tilt = -1.12
+			# Convert the original +X rig to the town kit's +Z forward.
+			if _doll != null: model.rotation.y = -PI*.5
 			model.rotation.z = tilt
 		_rest.append(model.rotation.z if _warrior else model.rotation.x)
 		model.visible = true
@@ -113,6 +118,11 @@ func _clear_models() -> void:
 		original.hide()
 
 func _prepare(model: Node3D, cls: String) -> void:
+	if model.has_node("HeroRig"):
+		_doll = model
+		for grip_name in ["handR","handL"]:
+			_anchors[grip_name] = model.find_child(grip_name,true,false)
+		return
 	_warrior = cls == "guerrero"
 	if _warrior:
 		var socket := model.find_child("socket_hand_R", true, false) as Node3D

@@ -143,6 +143,7 @@ func _embark(index: int, destination: String) -> void:
 		return
 	_choice.select(selected)
 	_class_choice.select(index)
+	_new_appearance = _menu.appearance_for(Classes.IDS[index])
 	_level70.button_pressed = master
 	_torment_choice.select(0)
 	_reward_mode.button_pressed = true
