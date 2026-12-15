@@ -58,6 +58,7 @@ jobs:
           mkdir "$logs"
           check() {
             local name="$1"; shift
+            echo "=== SUITE $name ==="
             local isolated
             isolated="$(mktemp -d)"
             local data_dir="$isolated/data"
@@ -179,6 +180,7 @@ jobs:
           mkdir "$logs"
           check() {
             local name="$1"; shift
+            echo "=== AUDIT SUITE $name ==="
             local isolated
             isolated="$(mktemp -d)"
             local data_dir="$isolated/data"
