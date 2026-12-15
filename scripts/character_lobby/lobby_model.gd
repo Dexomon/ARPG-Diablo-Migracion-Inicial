@@ -1,4 +1,5 @@
 extends RefCounted
+const Look = preload("res://scripts/character/appearance.gd")
 ## Validate the plan's value-only view model before replacing the current snapshot.
 const Catalog = preload("res://scripts/class_presentation/catalog.gd")
 const STATES := ["saved","blocked","unavailable"]
@@ -67,7 +68,7 @@ static func validate(model:Dictionary) -> bool:
 		if not text_value(row.get("id"),128) or ids.has(row.id): return false
 		if not text_value(row.get("name"),96) or not Catalog.Classes.valid(row.get("classId")): return false
 		if not row.get("level") is int or row.level<0 or not row.get("paragon") is int or row.paragon<0: return false
-		if not text_value(row.get("difficultyLabel"),80,true) or row.get("status") not in STATES or not row.get("appearance") is Dictionary: return false
+		if not text_value(row.get("difficultyLabel"),80,true) or row.get("status") not in STATES or not Look.valid(row.classId,row.get("appearance")) or not row.get("worn",[]) is Array: return false
 		if row.status=="saved" and row.level<1: return false
 		ids[row.id]=true
 	if not model.selectedId.is_empty() and not ids.has(model.selectedId): return false

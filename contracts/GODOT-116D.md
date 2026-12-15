@@ -1,0 +1,1 @@
+Project actual DungeonPilot.snapshot and A-supplied interaction/current run/return availability. No calls to finish or return. Retain existing DungeonMinimap; no additional map or full-layout output. clear on context exit.

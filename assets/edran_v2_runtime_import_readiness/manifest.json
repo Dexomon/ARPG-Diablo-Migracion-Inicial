@@ -1,0 +1,1097 @@
+{
+  "schema": "edran-d-runtime-readiness-1",
+  "start": "b9ef22a49412ec49ac076cbdc2423876b47736e3",
+  "head": "7c5051f2c0492a3df9f05062fb814b4f66f5b8d1",
+  "tree": "fa6359838cd3be3e78a0d8d07391dc8dd58cc5df",
+  "referenceA100": "37d482d0c7af32b38999b4bd3fbac79f9cb73b21",
+  "observedPlay": "f0265208a105b52c37aeb7d69695ca3d9dc0746a",
+  "chain": [
+    {
+      "pr": 360,
+      "title": "GODOT-114D — V2 runtime parity audit",
+      "head": "bb634d573ba6044fcdc5695f4cb37ebdf534a36e",
+      "base": "b9ef22a49412ec49ac076cbdc2423876b47736e3",
+      "tree": "1c4aa7f35e485c99c4ef9794a6db57572a1cde47"
+    },
+    {
+      "pr": 362,
+      "title": "GODOT-115D — Confirmed event HUD",
+      "head": "28de96f62823eb1ca3ff07eaa25d62a59348a36f",
+      "base": "bb634d573ba6044fcdc5695f4cb37ebdf534a36e",
+      "tree": "e4077ca8876e31389942d159369ee79677157be0"
+    },
+    {
+      "pr": 363,
+      "title": "GODOT-116D — Nested dungeon UX",
+      "head": "985f0a0100f00e1d58f286bb6e4cc71ff4ae63ec",
+      "base": "28de96f62823eb1ca3ff07eaa25d62a59348a36f",
+      "tree": "368984fe95b005a25a83492ea147d5fc74b3863c"
+    },
+    {
+      "pr": 364,
+      "title": "GODOT-117D — Live contract panel QA",
+      "head": "38577721ec8ba544bcbb3cb16b205e26f59c679c",
+      "base": "985f0a0100f00e1d58f286bb6e4cc71ff4ae63ec",
+      "tree": "bb91066b159cbfd53570d154d8f432f15c9d0507"
+    },
+    {
+      "pr": 366,
+      "title": "GODOT-118D — Live rift progress QA",
+      "head": "26fe3e4650fef35119f60cf20b4c00662a627cf3",
+      "base": "38577721ec8ba544bcbb3cb16b205e26f59c679c",
+      "tree": "65c6b55b01c70bfdffc6b79d87ac379fb04685cd"
+    },
+    {
+      "pr": 367,
+      "title": "GODOT-119D — Rift wave feedback",
+      "head": "565a3e793c8a85ed68b69adca41028c108b59652",
+      "base": "26fe3e4650fef35119f60cf20b4c00662a627cf3",
+      "tree": "c72864efd0c0c8f1b0869c3edf7b53000db889ec"
+    },
+    {
+      "pr": 368,
+      "title": "GODOT-120D — Contextual controls",
+      "head": "dc03cb8ee2b394583de9b962910071e88383ff5f",
+      "base": "565a3e793c8a85ed68b69adca41028c108b59652",
+      "tree": "fe47f8e0095305aedb3e6135ebd671c52575c4cf"
+    },
+    {
+      "pr": 370,
+      "title": "GODOT-121D — Nested combat HUD adapter",
+      "head": "aad5333044f1d544098fb813aafc0d7d7382df27",
+      "base": "dc03cb8ee2b394583de9b962910071e88383ff5f",
+      "tree": "6f1c921d311bc5ace06915bb6f12bfa75f31497c"
+    },
+    {
+      "pr": 371,
+      "title": "GODOT-122D — Scenic import pilot",
+      "head": "0d1f16835645efe562eb65d2f9cb5df2bdf4b8b4",
+      "base": "aad5333044f1d544098fb813aafc0d7d7382df27",
+      "tree": "64e49bf6cb90de05945e6bdeb0da2e23fb7857eb"
+    },
+    {
+      "pr": 373,
+      "title": "GODOT-119D FIX — Rift wave state hardening",
+      "head": "d6d68dacc024d7c082e59d3f225a2126c9fb18d4",
+      "base": "0d1f16835645efe562eb65d2f9cb5df2bdf4b8b4",
+      "tree": "59d675a569e030c7c19c0546f8f096b9bf20fd20"
+    },
+    {
+      "pr": 374,
+      "title": "GODOT-123D — Nested frame budget",
+      "head": "f5173408c75fc4b9dc23e52fd25b2877ae9e8b91",
+      "base": "d6d68dacc024d7c082e59d3f225a2126c9fb18d4",
+      "tree": "fd53193e404df3363af6861ab56bf6709b263a86"
+    },
+    {
+      "pr": 375,
+      "title": "GODOT-124D — Lifecycle regression",
+      "head": "7c5051f2c0492a3df9f05062fb814b4f66f5b8d1",
+      "base": "f5173408c75fc4b9dc23e52fd25b2877ae9e8b91",
+      "tree": "fa6359838cd3be3e78a0d8d07391dc8dd58cc5df"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "114D",
+      "pr": 360,
+      "head": "bb634d573ba6044fcdc5695f4cb37ebdf534a36e",
+      "base": "b9ef22a49412ec49ac076cbdc2423876b47736e3",
+      "priority": "P0",
+      "dependencies": "113D/113D",
+      "files": [
+        {
+          "path": "assets/edran_v2_runtime_parity_audit/evidence.json",
+          "sha": "2ad236cc08f895ec3321ceca90ed9628167bee52",
+          "size": 1760
+        },
+        {
+          "path": "contracts/GODOT-114D.md",
+          "sha": "f2fbb8827b58ecb1d15aeefe896d309b64bd3ed2",
+          "size": 104
+        },
+        {
+          "path": "docs/GODOT-114D.md",
+          "sha": "266e207cf442419d27987f333dc84d1562dcfd05",
+          "size": 740
+        },
+        {
+          "path": "scripts/presentation_v2/v2_runtime_parity_audit/audit.gd",
+          "sha": "27e2a8d9499eb160bbdf28adf3bf50e0381899d4",
+          "size": 1625
+        },
+        {
+          "path": "tests/presentation_v2/v2_runtime_parity_audit/smoke.gd",
+          "sha": "36b3ccc34f3c7a3a07d950dcc709aa75134f4f6f",
+          "size": 584
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_runtime_parity_audit/audit.gd",
+          "candidateSha": "27e2a8d9499eb160bbdf28adf3bf50e0381899d4",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_runtime_parity_audit/smoke.gd",
+      "tools": [],
+      "status": "candidate_engine_pending",
+      "fixup": null
+    },
+    {
+      "id": "115D",
+      "pr": 362,
+      "head": "28de96f62823eb1ca3ff07eaa25d62a59348a36f",
+      "base": "bb634d573ba6044fcdc5695f4cb37ebdf534a36e",
+      "priority": "P0",
+      "dependencies": "114D/114D/099D",
+      "files": [
+        {
+          "path": "assets/edran_v2_confirmed_event_hud/contract.json",
+          "sha": "fe40d3277f824fd24d6765ed6353505107daa1e2",
+          "size": 168
+        },
+        {
+          "path": "contracts/GODOT-115D.md",
+          "sha": "c673d1551c30de0cd1a255ace8ed8240589e5e71",
+          "size": 195
+        },
+        {
+          "path": "docs/GODOT-115D.md",
+          "sha": "50e1446c9230253e7e72e934a744d29bfbe2ebda",
+          "size": 463
+        },
+        {
+          "path": "scripts/presentation_v2/v2_confirmed_event_hud/projection.gd",
+          "sha": "49bcedc39103e101166c6cc2fc636bce3fa9ef91",
+          "size": 2332
+        },
+        {
+          "path": "scripts/presentation_v2/v2_confirmed_event_hud/view.gd",
+          "sha": "168a30602dd358987cf7d5384b0ccc3901f0ce59",
+          "size": 1099
+        },
+        {
+          "path": "tests/presentation_v2/v2_confirmed_event_hud/smoke.gd",
+          "sha": "5ba72a114c7b0da20128e100d922c6ca08290288",
+          "size": 925
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_runtime_parity_audit/audit.gd",
+          "candidateSha": "27e2a8d9499eb160bbdf28adf3bf50e0381899d4",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/regional_event_core/event_catalog.gd",
+          "candidateSha": "76f87c0b87454f3c733bdbc3a82bfeb5ec26d960",
+          "playSha": "76f87c0b87454f3c733bdbc3a82bfeb5ec26d960",
+          "a100Sha": "76f87c0b87454f3c733bdbc3a82bfeb5ec26d960",
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_confirmed_event_hud/projection.gd",
+          "candidateSha": "49bcedc39103e101166c6cc2fc636bce3fa9ef91",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_confirmed_event_hud/smoke.gd",
+      "tools": [],
+      "status": "candidate_engine_pending",
+      "fixup": null
+    },
+    {
+      "id": "116D",
+      "pr": 363,
+      "head": "985f0a0100f00e1d58f286bb6e4cc71ff4ae63ec",
+      "base": "28de96f62823eb1ca3ff07eaa25d62a59348a36f",
+      "priority": "P0",
+      "dependencies": "115D/114D/100D/101D",
+      "files": [
+        {
+          "path": "assets/edran_v2_nested_dungeon_ux/source.json",
+          "sha": "49c84a48065833d65bb5963654d1260803319331",
+          "size": 182
+        },
+        {
+          "path": "contracts/GODOT-116D.md",
+          "sha": "bd092d9ad188b65d76fc8223479e3af7efb5fc7e",
+          "size": 223
+        },
+        {
+          "path": "docs/GODOT-116D.md",
+          "sha": "f78867ece029c0a50371c1b5880399f2c0c452af",
+          "size": 400
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_dungeon_ux/projection.gd",
+          "sha": "25fa10a321a016aaf4a3b813bb29816ae7caff65",
+          "size": 1943
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_dungeon_ux/view.gd",
+          "sha": "2f67814f388190a3a8ba1e5848378ada5e0f4a1e",
+          "size": 817
+        },
+        {
+          "path": "tests/presentation_v2/v2_nested_dungeon_ux/smoke.gd",
+          "sha": "33a73d402ba3963e49fb00917f8d74c40f0cdbfe",
+          "size": 790
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_runtime_parity_audit/audit.gd",
+          "candidateSha": "27e2a8d9499eb160bbdf28adf3bf50e0381899d4",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_dungeon_ux/projection.gd",
+          "candidateSha": "25fa10a321a016aaf4a3b813bb29816ae7caff65",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_nested_dungeon_ux/smoke.gd",
+      "tools": [],
+      "status": "candidate_engine_pending",
+      "fixup": null
+    },
+    {
+      "id": "117D",
+      "pr": 364,
+      "head": "38577721ec8ba544bcbb3cb16b205e26f59c679c",
+      "base": "985f0a0100f00e1d58f286bb6e4cc71ff4ae63ec",
+      "priority": "P0",
+      "dependencies": "116D/114D/104D/109D",
+      "files": [
+        {
+          "path": "assets/edran_v2_live_contract_panel_qa/reference.json",
+          "sha": "28c9276a06b3a97369517b3fdbdc4648449b3819",
+          "size": 259
+        },
+        {
+          "path": "contracts/GODOT-117D.md",
+          "sha": "da2ed2b16c38c7137aa73c211609662b0fe02012",
+          "size": 168
+        },
+        {
+          "path": "docs/GODOT-117D.md",
+          "sha": "80e93725453b5ed60b8ab4a6ad7e4058b9f69370",
+          "size": 521
+        },
+        {
+          "path": "scripts/presentation_v2/v2_live_contract_panel_qa/qa.gd",
+          "sha": "70bb22f8002933acf9fe0ad1fe216735f6efdf3d",
+          "size": 2614
+        },
+        {
+          "path": "tests/presentation_v2/v2_live_contract_panel_qa/smoke.gd",
+          "sha": "007bdb4881ebcb30815cd60ac8cecd53cacc1a57",
+          "size": 645
+        },
+        {
+          "path": "tools/feedback_qa/v2_live_contract_panel_qa/panel_smoke.gd",
+          "sha": "d6d3c85378202e84cedf82f1f65e2591b7f7c8f8",
+          "size": 2106
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_runtime_parity_audit/audit.gd",
+          "candidateSha": "27e2a8d9499eb160bbdf28adf3bf50e0381899d4",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_live_contract_panel_qa/qa.gd",
+          "candidateSha": "70bb22f8002933acf9fe0ad1fe216735f6efdf3d",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/ui/world_v2_contract_panel.gd",
+          "candidateSha": null,
+          "playSha": "16bbcf4ec62c57b0d240eaff1f07f44bf727c7f1",
+          "a100Sha": "16bbcf4ec62c57b0d240eaff1f07f44bf727c7f1",
+          "availability": "external_play"
+        },
+        {
+          "path": "scripts/activities/contract_board.gd",
+          "candidateSha": "79d911cb5516eb803c3214e7890d4ecc63355529",
+          "playSha": "79d911cb5516eb803c3214e7890d4ecc63355529",
+          "a100Sha": "79d911cb5516eb803c3214e7890d4ecc63355529",
+          "availability": "candidate"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_live_contract_panel_qa/smoke.gd",
+      "tools": [
+        "tools/feedback_qa/v2_live_contract_panel_qa/panel_smoke.gd"
+      ],
+      "status": "candidate_engine_pending",
+      "fixup": null
+    },
+    {
+      "id": "118D",
+      "pr": 366,
+      "head": "26fe3e4650fef35119f60cf20b4c00662a627cf3",
+      "base": "38577721ec8ba544bcbb3cb16b205e26f59c679c",
+      "priority": "P0",
+      "dependencies": "117D/114D/105D",
+      "files": [
+        {
+          "path": "assets/edran_v2_live_rift_progress_qa/parity.json",
+          "sha": "a15f9ef7df899875af7f23a7a8b61bfebab52b5b",
+          "size": 264
+        },
+        {
+          "path": "contracts/GODOT-118D.md",
+          "sha": "dd763d6b240e055049c003c3192c62ec9e901419",
+          "size": 198
+        },
+        {
+          "path": "docs/GODOT-118D.md",
+          "sha": "1f1b06b8f547df1452c63f4fafe7cf9aabce9e3c",
+          "size": 530
+        },
+        {
+          "path": "scripts/presentation_v2/v2_live_rift_progress_qa/qa.gd",
+          "sha": "d801313ee76459384b36bc7018e6dade282cdf8a",
+          "size": 1264
+        },
+        {
+          "path": "tests/presentation_v2/v2_live_rift_progress_qa/smoke.gd",
+          "sha": "059f62817127428411250b70b3b10003d0e40452",
+          "size": 1200
+        },
+        {
+          "path": "tools/feedback_qa/v2_live_rift_progress_qa/pilot_smoke.gd",
+          "sha": "fdabb381f82341509b5d4e472906e1be84663c46",
+          "size": 1384
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_runtime_parity_audit/audit.gd",
+          "candidateSha": "27e2a8d9499eb160bbdf28adf3bf50e0381899d4",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_rift_progress_view/progress.gd",
+          "candidateSha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+          "playSha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+          "a100Sha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_live_rift_progress_qa/qa.gd",
+          "candidateSha": "d801313ee76459384b36bc7018e6dade282cdf8a",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/activities/rift_run.gd",
+          "candidateSha": "bad76db5ee2b8aa82c2832944027393a2c9b4890",
+          "playSha": "bad76db5ee2b8aa82c2832944027393a2c9b4890",
+          "a100Sha": "bad76db5ee2b8aa82c2832944027393a2c9b4890",
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/activities/activity_catalog.gd",
+          "candidateSha": "ae5805c83ea163e8003e57117a46882035da9c85",
+          "playSha": "ae5805c83ea163e8003e57117a46882035da9c85",
+          "a100Sha": "ae5805c83ea163e8003e57117a46882035da9c85",
+          "availability": "candidate"
+        },
+        {
+          "path": "tools/world_v2/combat_preview.tscn",
+          "candidateSha": null,
+          "playSha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+          "a100Sha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+          "availability": "external_play"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_live_rift_progress_qa/smoke.gd",
+      "tools": [
+        "tools/feedback_qa/v2_live_rift_progress_qa/pilot_smoke.gd"
+      ],
+      "status": "candidate_engine_pending",
+      "fixup": null
+    },
+    {
+      "id": "119D",
+      "pr": 367,
+      "head": "565a3e793c8a85ed68b69adca41028c108b59652",
+      "base": "26fe3e4650fef35119f60cf20b4c00662a627cf3",
+      "priority": "P1",
+      "dependencies": "118D/118D",
+      "files": [
+        {
+          "path": "assets/edran_v2_rift_wave_feedback/source.json",
+          "sha": "4bf0b1b900bf45925d4eb964d7099cf2c3fc51c5",
+          "size": 189
+        },
+        {
+          "path": "contracts/GODOT-119D.md",
+          "sha": "7db72658d7d2f10922a00079373ca9465a37e805",
+          "size": 260
+        },
+        {
+          "path": "docs/GODOT-119D.md",
+          "sha": "49784db6fa88602bb1c10f041193d0001ecaf8f3",
+          "size": 734
+        },
+        {
+          "path": "scripts/presentation_v2/v2_rift_wave_feedback/feedback.gd",
+          "sha": "6825f02d5afe209cec3b457c957de48a7dbf04ae",
+          "size": 2101
+        },
+        {
+          "path": "scripts/presentation_v2/v2_rift_wave_feedback/view.gd",
+          "sha": "c0b355172286649dd54f03a844bef1175266b794",
+          "size": 994
+        },
+        {
+          "path": "tests/presentation_v2/v2_rift_wave_feedback/smoke.gd",
+          "sha": "42adebfa79d5c8ff38482121e9bb141cb137e49f",
+          "size": 847
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_live_rift_progress_qa/qa.gd",
+          "candidateSha": "d801313ee76459384b36bc7018e6dade282cdf8a",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_rift_wave_feedback/feedback.gd",
+          "candidateSha": "6825f02d5afe209cec3b457c957de48a7dbf04ae",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_rift_wave_feedback/smoke.gd",
+      "tools": [],
+      "status": "candidate_engine_pending",
+      "fixup": {
+        "pr": 373,
+        "title": "GODOT-119D FIX — Rift wave state hardening",
+        "head": "d6d68dacc024d7c082e59d3f225a2126c9fb18d4",
+        "base": "0d1f16835645efe562eb65d2f9cb5df2bdf4b8b4",
+        "tree": "59d675a569e030c7c19c0546f8f096b9bf20fd20"
+      }
+    },
+    {
+      "id": "120D",
+      "pr": 368,
+      "head": "dc03cb8ee2b394583de9b962910071e88383ff5f",
+      "base": "565a3e793c8a85ed68b69adca41028c108b59652",
+      "priority": "P0",
+      "dependencies": "119D/115D/116D/117D/118D",
+      "files": [
+        {
+          "path": "assets/edran_v2_contextual_controls/contexts.json",
+          "sha": "de0c312bbae5d4870d0c4a8f96cb7fcce2de15ff",
+          "size": 1213
+        },
+        {
+          "path": "contracts/GODOT-120D.md",
+          "sha": "4cce51abf7a46284b96c96f4a8bf4babe6c1627f",
+          "size": 248
+        },
+        {
+          "path": "docs/GODOT-120D.md",
+          "sha": "0311469e3a5ed63559facf4598a3f177084c9235",
+          "size": 455
+        },
+        {
+          "path": "scripts/presentation_v2/v2_contextual_controls/controls.gd",
+          "sha": "f391c809294dda01be26a9d0efe33818adcd8f31",
+          "size": 2376
+        },
+        {
+          "path": "scripts/presentation_v2/v2_contextual_controls/view.gd",
+          "sha": "03f2e6e23ab8b45cf5038a1365b972ad55bf6f44",
+          "size": 871
+        },
+        {
+          "path": "tests/presentation_v2/v2_contextual_controls/smoke.gd",
+          "sha": "81eb224abd3af3c459d4bbe3b8e5273b06e3fb01",
+          "size": 772
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_contextual_controls/controls.gd",
+          "candidateSha": "f391c809294dda01be26a9d0efe33818adcd8f31",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/input_actions.gd",
+          "candidateSha": "082cf0a6d01fefea699aafb6b226fa347d128759",
+          "playSha": "082cf0a6d01fefea699aafb6b226fa347d128759",
+          "a100Sha": "082cf0a6d01fefea699aafb6b226fa347d128759",
+          "availability": "candidate"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_contextual_controls/smoke.gd",
+      "tools": [],
+      "status": "candidate_engine_pending",
+      "fixup": null
+    },
+    {
+      "id": "121D",
+      "pr": 370,
+      "head": "aad5333044f1d544098fb813aafc0d7d7382df27",
+      "base": "dc03cb8ee2b394583de9b962910071e88383ff5f",
+      "priority": "P0",
+      "dependencies": "120D/097D/116D/118D",
+      "files": [
+        {
+          "path": "assets/edran_v2_nested_combat_hud_adapter/source.json",
+          "sha": "9325f165f8ea4fdb3ff875e83eac7f7ee2cccf88",
+          "size": 150
+        },
+        {
+          "path": "contracts/GODOT-121D.md",
+          "sha": "785732f659a385e06f5f8aca43d88403f740cdf4",
+          "size": 266
+        },
+        {
+          "path": "docs/GODOT-121D.md",
+          "sha": "7f198f2953392221f6d0ee9f2eb32b40296167d8",
+          "size": 443
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_combat_hud_adapter/adapter.gd",
+          "sha": "dfebd45ec5169d43fbba01a71b955840f49ca559",
+          "size": 3919
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_combat_hud_adapter/view.gd",
+          "sha": "c4946760c75cc44a98a9b903ecab91e03a8aa47a",
+          "size": 1407
+        },
+        {
+          "path": "tests/presentation_v2/v2_nested_combat_hud_adapter/smoke.gd",
+          "sha": "f5a2903a015ab3486d25c3802a934216405e7167",
+          "size": 727
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_combat_hud/projection.gd",
+          "candidateSha": "cb08bb80d89aa4a598ec8b148e7d1c045e3c47c6",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_dungeon_ux/projection.gd",
+          "candidateSha": "25fa10a321a016aaf4a3b813bb29816ae7caff65",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_live_rift_progress_qa/qa.gd",
+          "candidateSha": "d801313ee76459384b36bc7018e6dade282cdf8a",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/abilities/catalog.gd",
+          "candidateSha": "53bbedd157aa315a26cd852eb058f67e5aa67293",
+          "playSha": "53bbedd157aa315a26cd852eb058f67e5aa67293",
+          "a100Sha": "53bbedd157aa315a26cd852eb058f67e5aa67293",
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/guardian_phase_snapshot_view/view.gd",
+          "candidateSha": "fd7276ecab11d4f7213837a944ee0a25b407ab4f",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_combat_hud_adapter/adapter.gd",
+          "candidateSha": "dfebd45ec5169d43fbba01a71b955840f49ca559",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_nested_combat_hud_adapter/smoke.gd",
+      "tools": [],
+      "status": "candidate_engine_pending",
+      "fixup": null
+    },
+    {
+      "id": "122D",
+      "pr": 371,
+      "head": "0d1f16835645efe562eb65d2f9cb5df2bdf4b8b4",
+      "base": "aad5333044f1d544098fb813aafc0d7d7382df27",
+      "priority": "P1",
+      "dependencies": "121D/095D/114D",
+      "files": [
+        {
+          "path": "assets/edran_v2_scenic_import_pilot/source.json",
+          "sha": "ef0300d1a220521bb2c9dec4668d853ac0fad097",
+          "size": 236
+        },
+        {
+          "path": "contracts/GODOT-122D.md",
+          "sha": "3bc8c633a1c18f3b31a304263f3949ac9ee5381a",
+          "size": 264
+        },
+        {
+          "path": "docs/GODOT-122D.md",
+          "sha": "5b2e1041cc9048d142320fee6c419f86504a1566",
+          "size": 597
+        },
+        {
+          "path": "scripts/presentation_v2/v2_scenic_import_pilot/pilot.gd",
+          "sha": "d68ed35cf65af731fee2c72433dc0f457ac4db6e",
+          "size": 2511
+        },
+        {
+          "path": "tests/presentation_v2/v2_scenic_import_pilot/smoke.gd",
+          "sha": "bbdd440f032ebf454c7592597f7c833a94652eb8",
+          "size": 853
+        },
+        {
+          "path": "tools/feedback_qa/v2_scenic_import_pilot/preview.gd",
+          "sha": "936f478e2f4b3cc2e2fb67ef3fe36d0847df389d",
+          "size": 2748
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_exploration_detail/detail.gd",
+          "candidateSha": "37ed90bda15b0b932eaf9bb707a136813b1c3780",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/world_v2_scenic_adapter/adapter.gd",
+          "candidateSha": "73809ef586eaacccb70454977b7e85d2674b5617",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_scenic_import_pilot/pilot.gd",
+          "candidateSha": "d68ed35cf65af731fee2c72433dc0f457ac4db6e",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/world_v2/integration_fixtures/world_fixture.gd",
+          "candidateSha": null,
+          "playSha": "0c87c2ac756778913bf52bd55eacc963daf54fd0",
+          "a100Sha": "0c87c2ac756778913bf52bd55eacc963daf54fd0",
+          "availability": "external_play"
+        },
+        {
+          "path": "scripts/world/region_v2_view.gd",
+          "candidateSha": null,
+          "playSha": "7455b4e91a55829e494f1a223ea338184ac61d47",
+          "a100Sha": "7455b4e91a55829e494f1a223ea338184ac61d47",
+          "availability": "external_play"
+        },
+        {
+          "path": "scripts/world_v2/reservation_index/reservation_index.gd",
+          "candidateSha": null,
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "missing_both"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_scenic_import_pilot/smoke.gd",
+      "tools": [
+        "tools/feedback_qa/v2_scenic_import_pilot/preview.gd"
+      ],
+      "status": "candidate_engine_pending",
+      "fixup": null
+    },
+    {
+      "id": "123D",
+      "pr": 374,
+      "head": "f5173408c75fc4b9dc23e52fd25b2877ae9e8b91",
+      "base": "d6d68dacc024d7c082e59d3f225a2126c9fb18d4",
+      "priority": "P0",
+      "dependencies": "122D/111D/121D",
+      "files": [
+        {
+          "path": "assets/edran_v2_nested_frame_budget/scenarios.json",
+          "sha": "a50095f271db7941b7f902ba7f3faabadf307ddf",
+          "size": 346
+        },
+        {
+          "path": "contracts/GODOT-123D.md",
+          "sha": "de8708ec7c9934709ff23d17d222487b9b1da585",
+          "size": 232
+        },
+        {
+          "path": "docs/GODOT-123D.md",
+          "sha": "a858726cc58383e5be5aadeb9b34a2a42ed1078c",
+          "size": 560
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_frame_budget/driver.gd",
+          "sha": "0c541204d55204c6f84db3c73e34d2130f94362e",
+          "size": 3046
+        },
+        {
+          "path": "tests/presentation_v2/v2_nested_frame_budget/smoke.gd",
+          "sha": "5691686961d388fc520de764398390a21925ceb2",
+          "size": 474
+        },
+        {
+          "path": "tools/feedback_qa/v2_nested_frame_budget/run.gd",
+          "sha": "3a47585f8f0be01f077f3b80364f621f39de09d0",
+          "size": 1964
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_nested_frame_budget/driver.gd",
+          "candidateSha": "0c541204d55204c6f84db3c73e34d2130f94362e",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/frame_pacing_diagnostics/collector.gd",
+          "candidateSha": "323104bdb74ff2b0747b9c3894661df787296cf5",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "tools/world_v2/combat_preview.tscn",
+          "candidateSha": null,
+          "playSha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+          "a100Sha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+          "availability": "external_play"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_nested_frame_budget/smoke.gd",
+      "tools": [
+        "tools/feedback_qa/v2_nested_frame_budget/run.gd"
+      ],
+      "status": "candidate_engine_pending",
+      "fixup": null
+    },
+    {
+      "id": "124D",
+      "pr": 375,
+      "head": "7c5051f2c0492a3df9f05062fb814b4f66f5b8d1",
+      "base": "f5173408c75fc4b9dc23e52fd25b2877ae9e8b91",
+      "priority": "P0",
+      "dependencies": "123D/115D–123D",
+      "files": [
+        {
+          "path": "assets/edran_v2_lifecycle_regression/scenarios.json",
+          "sha": "6d14350215bac520c1d8fa21bb9903f239103c7f",
+          "size": 343
+        },
+        {
+          "path": "contracts/GODOT-124D.md",
+          "sha": "2c785de3ba05788f7fb4b89eb1cac38973565f91",
+          "size": 263
+        },
+        {
+          "path": "docs/GODOT-124D.md",
+          "sha": "893da1a4c85331ea562245952759c38b7531b09e",
+          "size": 549
+        },
+        {
+          "path": "scripts/presentation_v2/v2_lifecycle_regression/qa.gd",
+          "sha": "171f319cc2da021a264bfcb68b4920e1aaa3ec27",
+          "size": 1785
+        },
+        {
+          "path": "tests/presentation_v2/v2_lifecycle_regression/smoke.gd",
+          "sha": "fd1653274728ddb29c476832e61cfbb417171fd6",
+          "size": 263
+        },
+        {
+          "path": "tools/feedback_qa/v2_lifecycle_regression/run.gd",
+          "sha": "72549828f55d747a0c180e4005185c7286f354b9",
+          "size": 3977
+        }
+      ],
+      "refs": [
+        {
+          "path": "scripts/presentation_v2/v2_lifecycle_regression/qa.gd",
+          "candidateSha": "171f319cc2da021a264bfcb68b4920e1aaa3ec27",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_frame_budget/driver.gd",
+          "candidateSha": "0c541204d55204c6f84db3c73e34d2130f94362e",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_confirmed_event_hud/view.gd",
+          "candidateSha": "168a30602dd358987cf7d5384b0ccc3901f0ce59",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_dungeon_ux/view.gd",
+          "candidateSha": "2f67814f388190a3a8ba1e5848378ada5e0f4a1e",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_rift_wave_feedback/view.gd",
+          "candidateSha": "c0b355172286649dd54f03a844bef1175266b794",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_contextual_controls/view.gd",
+          "candidateSha": "03f2e6e23ab8b45cf5038a1365b972ad55bf6f44",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_combat_hud_adapter/view.gd",
+          "candidateSha": "c4946760c75cc44a98a9b903ecab91e03a8aa47a",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "scripts/presentation_v2/v2_nested_combat_hud_adapter/adapter.gd",
+          "candidateSha": "dfebd45ec5169d43fbba01a71b955840f49ca559",
+          "playSha": null,
+          "a100Sha": null,
+          "availability": "candidate"
+        },
+        {
+          "path": "tools/world_v2/combat_preview.tscn",
+          "candidateSha": null,
+          "playSha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+          "a100Sha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+          "availability": "external_play"
+        }
+      ],
+      "smoke": "tests/presentation_v2/v2_lifecycle_regression/smoke.gd",
+      "tools": [
+        "tools/feedback_qa/v2_lifecycle_regression/run.gd"
+      ],
+      "status": "candidate_engine_pending",
+      "fixup": null
+    }
+  ],
+  "files": 65,
+  "bytes": 64486,
+  "checks": 245,
+  "importedAlready": [
+    {
+      "path": "scripts/presentation_v2/v2_rift_progress_view/progress.gd",
+      "sha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+      "a100Sha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+      "playSha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+      "alreadyImportedExact": true
+    },
+    {
+      "path": "tests/presentation_v2/v2_rift_progress_view/smoke.gd",
+      "sha": "53df1f77c1cd85daf1590aa46a55904c73daddf1",
+      "a100Sha": "53df1f77c1cd85daf1590aa46a55904c73daddf1",
+      "playSha": "53df1f77c1cd85daf1590aa46a55904c73daddf1",
+      "alreadyImportedExact": true
+    }
+  ],
+  "priorDependencies": [
+    {
+      "path": "scripts/regional_event_core/event_catalog.gd",
+      "candidateSha": "76f87c0b87454f3c733bdbc3a82bfeb5ec26d960",
+      "playSha": "76f87c0b87454f3c733bdbc3a82bfeb5ec26d960",
+      "a100Sha": "76f87c0b87454f3c733bdbc3a82bfeb5ec26d960",
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/activities/contract_board.gd",
+      "candidateSha": "79d911cb5516eb803c3214e7890d4ecc63355529",
+      "playSha": "79d911cb5516eb803c3214e7890d4ecc63355529",
+      "a100Sha": "79d911cb5516eb803c3214e7890d4ecc63355529",
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/presentation_v2/v2_rift_progress_view/progress.gd",
+      "candidateSha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+      "playSha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+      "a100Sha": "a1be495072004f92923d67a29ec0cdd96cb47c70",
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/activities/rift_run.gd",
+      "candidateSha": "bad76db5ee2b8aa82c2832944027393a2c9b4890",
+      "playSha": "bad76db5ee2b8aa82c2832944027393a2c9b4890",
+      "a100Sha": "bad76db5ee2b8aa82c2832944027393a2c9b4890",
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/activities/activity_catalog.gd",
+      "candidateSha": "ae5805c83ea163e8003e57117a46882035da9c85",
+      "playSha": "ae5805c83ea163e8003e57117a46882035da9c85",
+      "a100Sha": "ae5805c83ea163e8003e57117a46882035da9c85",
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/input_actions.gd",
+      "candidateSha": "082cf0a6d01fefea699aafb6b226fa347d128759",
+      "playSha": "082cf0a6d01fefea699aafb6b226fa347d128759",
+      "a100Sha": "082cf0a6d01fefea699aafb6b226fa347d128759",
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/presentation_v2/v2_combat_hud/projection.gd",
+      "candidateSha": "cb08bb80d89aa4a598ec8b148e7d1c045e3c47c6",
+      "playSha": null,
+      "a100Sha": null,
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/abilities/catalog.gd",
+      "candidateSha": "53bbedd157aa315a26cd852eb058f67e5aa67293",
+      "playSha": "53bbedd157aa315a26cd852eb058f67e5aa67293",
+      "a100Sha": "53bbedd157aa315a26cd852eb058f67e5aa67293",
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/presentation_v2/guardian_phase_snapshot_view/view.gd",
+      "candidateSha": "fd7276ecab11d4f7213837a944ee0a25b407ab4f",
+      "playSha": null,
+      "a100Sha": null,
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/presentation_v2/v2_exploration_detail/detail.gd",
+      "candidateSha": "37ed90bda15b0b932eaf9bb707a136813b1c3780",
+      "playSha": null,
+      "a100Sha": null,
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/presentation_v2/world_v2_scenic_adapter/adapter.gd",
+      "candidateSha": "73809ef586eaacccb70454977b7e85d2674b5617",
+      "playSha": null,
+      "a100Sha": null,
+      "availability": "candidate"
+    },
+    {
+      "path": "scripts/presentation_v2/frame_pacing_diagnostics/collector.gd",
+      "candidateSha": "323104bdb74ff2b0747b9c3894661df787296cf5",
+      "playSha": null,
+      "a100Sha": null,
+      "availability": "candidate"
+    }
+  ],
+  "external": [
+    {
+      "path": "scripts/ui/world_v2_contract_panel.gd",
+      "candidateSha": null,
+      "playSha": "16bbcf4ec62c57b0d240eaff1f07f44bf727c7f1",
+      "a100Sha": "16bbcf4ec62c57b0d240eaff1f07f44bf727c7f1",
+      "availability": "external_play",
+      "block": "117D"
+    },
+    {
+      "path": "tools/world_v2/combat_preview.tscn",
+      "candidateSha": null,
+      "playSha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+      "a100Sha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+      "availability": "external_play",
+      "block": "118D"
+    },
+    {
+      "path": "scripts/world_v2/integration_fixtures/world_fixture.gd",
+      "candidateSha": null,
+      "playSha": "0c87c2ac756778913bf52bd55eacc963daf54fd0",
+      "a100Sha": "0c87c2ac756778913bf52bd55eacc963daf54fd0",
+      "availability": "external_play",
+      "block": "122D"
+    },
+    {
+      "path": "scripts/world/region_v2_view.gd",
+      "candidateSha": null,
+      "playSha": "7455b4e91a55829e494f1a223ea338184ac61d47",
+      "a100Sha": "7455b4e91a55829e494f1a223ea338184ac61d47",
+      "availability": "external_play",
+      "block": "122D"
+    },
+    {
+      "path": "tools/world_v2/combat_preview.tscn",
+      "candidateSha": null,
+      "playSha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+      "a100Sha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+      "availability": "external_play",
+      "block": "123D"
+    },
+    {
+      "path": "tools/world_v2/combat_preview.tscn",
+      "candidateSha": null,
+      "playSha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+      "a100Sha": "de7de29bf72bf7906a4529f8e436df9612e8bcfa",
+      "availability": "external_play",
+      "block": "124D"
+    }
+  ],
+  "missing": [
+    {
+      "path": "scripts/world_v2/reservation_index/reservation_index.gd",
+      "candidateSha": null,
+      "playSha": null,
+      "a100Sha": null,
+      "availability": "missing_both",
+      "block": "122D"
+    }
+  ],
+  "drift": [],
+  "engineExecuted": false,
+  "activate": false,
+  "limits": [
+    "Literal resource scan, not complete transitive dependency or dynamic-load proof.",
+    "Prior 105D imported by A; do not copy exact existing files.",
+    "All other D candidates require engine parsing, smoke and review before integration.",
+    "External A/B dependencies must be provided by A; no substitute authority.",
+    "Scenic runner requires canonical B reservation index; if absent, report blocked.",
+    "No actual frame/cleanup measurement or visual validation."
+  ]
+}

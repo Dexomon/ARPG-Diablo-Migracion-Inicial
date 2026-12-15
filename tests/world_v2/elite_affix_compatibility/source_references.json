@@ -1,0 +1,21 @@
+{
+  "aHead": "09a6ec6f9b755464ba14a3e9149f19b6b78e37ee",
+  "files": [
+    {
+      "path": "scripts/integration/elite_affixes.gd",
+      "sha": "6154f66caa171a8a591e16bd407c968b4a2e09f1"
+    },
+    {
+      "path": "scripts/enemy.gd",
+      "sha": "9fffdad687016ed90788c37de4e7a7138aae0afa"
+    },
+    {
+      "path": "scripts/integration/region_summon_ledger.gd",
+      "sha": "61760eb684953c201dc9ce62cd969e49e5474519"
+    },
+    {
+      "path": "scripts/integration/world_v2_population.gd",
+      "sha": "02da0649aa7a187ac4b29d925a12c4860296b96c"
+    }
+  ]
+}

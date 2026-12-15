@@ -71,6 +71,7 @@ func _attack_duration() -> float:
 var _stats = Stats.new()
 const CHARACTER_CLASS := "guerrero" # compatibility default
 var character_class := Classes.DEFAULT
+var appearance: Dictionary = {}
 var skill_ids: Array = []
 var skill_runtime
 var skill_authority
@@ -151,6 +152,9 @@ func _ready() -> void:
 		basic_flights=BasicFlights.new()
 		add_child(basic_flights)
 		basic_flights.configure(character_class,float(_class_spec.reach))
+	if not appearance.is_empty():
+		visual.setup_custom(appearance)
+		return
 	var asset:String=_class_spec.asset
 	var source_x:=false
 	if asset.is_empty():
@@ -159,6 +163,7 @@ func _ready() -> void:
 			asset=record.resourcePath
 			source_x=true
 	visual.setup(asset,Color(_class_spec.color),.38,1.8,source_x)
+	visual.enable_hero_motion(character_class)
 
 func _refresh_stats() -> void:
 	stat_preview = _stats.evaluate(character_class, progression.snapshot())
@@ -200,6 +205,8 @@ func _receive_hit_impl(amount: int,fraction:float=0.0) -> bool:
 	if not health.damage(final_damage):
 		return false
 	feedback.damage_number(before - health.current, Color("#f09b92"), 2.15)
+	if active and attack_timer <= 0 and skill_timer <= 0 and dodge_timer <= 0:
+		visual.react()
 	# Incoming nonlethal damage never interrupts a committed swing or skill.
 	# Death remains the only damage-driven cancellation.
 	changed.emit()
@@ -248,7 +255,7 @@ func _execute_skill_impl(skill: Dictionary, _cast_id: int) -> bool:
 		var resolver := _hit_calibrated.bind(skill.id,cast_stats) if calibrated else Callable()
 		_report_strike(Targeting.resolve(self, heading, get_tree().get_nodes_in_group("enemies"), skill,resolver))
 		feedback.flash(Color("#e6b96a"), skill.reach)
-		visual.play("attack", true, 0.35)
+	visual.cast_motion(skill.shape,.35)
 	skill_timer = 0.35
 	return true
 
@@ -437,7 +444,7 @@ func _physics_process(delta: float) -> void:
 				var contextual: Dictionary = combat_stats_provider.call({"singleTarget":true})
 				if not contextual.is_empty(): _attack_snapshot = contextual.effective
 			did_hit = false
-			visual.play("attack", true, attack_timer)
+			visual.basic(attack_timer,equipment_actor.appearance() if equipment_actor != null else "")
 			if equipment_actor != null:
 				equipment_actor.attack(attack_timer)
 			if _class_spec.shape == "arc": presentation_event.emit("melee", global_position, heading)

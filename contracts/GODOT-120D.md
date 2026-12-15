@@ -1,0 +1,1 @@
+Only confirmed semantic actions for current screen; actual InputMap key labels, no InputMap mutation or input consumption. Nested map is existing always-visible minimap, no fake TAB toggle. Caller controls availability. Passive display with scale.

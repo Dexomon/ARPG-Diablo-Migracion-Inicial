@@ -3,6 +3,7 @@ extends Node3D
 signal picked(character_id: String)
 const Catalog = preload("res://scripts/class_presentation/catalog.gd")
 const CAP := 7
+const Doll = preload("res://scripts/character/hero_doll.gd")
 const STEP := 1.76
 const HEIGHT := 2.36
 const PLINTH := 0.28
@@ -161,9 +162,11 @@ func resize_view(dims:Vector2) -> void:
 func set_roster(rows:Array, selected:String, reduced_motion:bool, creation:bool=false) -> void:
 	_reduced=reduced_motion
 	var signature:Array=[]
+	var visible_rows := {}
 	for row in rows.slice(0,CAP):
+		visible_rows[row.id] = row
 		# Only load the D catalog's own canonical paths, never profile paths.
-		signature.append([row.id,row.classId,row.status])
+		signature.append([row.id,row.classId,row.status,row.get("appearance",{}).is_empty()])
 	if signature!=_signature or creation!=_create or _slots.is_empty():
 		_clear_actors()
 		_signature=signature.duplicate(true)
@@ -178,6 +181,10 @@ func set_roster(rows:Array, selected:String, reduced_motion:bool, creation:bool=
 			_make_slot(i,total,row)
 		# Recompute projection only when layout type changes.
 		resize_view(_view_size)
+	for slot in _slots:
+		if not slot.has("doll"): continue
+		var row: Dictionary = visible_rows[slot.id]
+		slot.doll.update_look(Doll.Look.normalized(row.classId,row.appearance),row.get("worn",[]))
 	_selected=selected
 	_update_selection()
 	_update_target()
@@ -197,7 +204,21 @@ func _make_slot(i:int,total:int,row:Dictionary) -> void:
 		container.position.y=PLINTH
 		pivot.add_child(container)
 		slot.model=container
-		_load_actor(slot,container,row.classId)
+		var look := Doll.Look.normalized(row.classId,row.get("appearance",{}))
+		if look.is_empty():
+			_load_actor(slot,container,row.classId)
+		else:
+			var doll := Doll.new()
+			container.add_child(doll)
+			doll.build(look,row.get("worn",[]))
+			slot.doll = doll
+			slot.player = doll.animator
+			slot.clip = "edran_c/idle"
+			container.scale = Vector3.ONE * (HEIGHT/1.96)
+			slot.height = _bounds(doll,container).size.y*container.scale.y
+			slot.player.play(slot.clip)
+			slot.player.advance(0.0)
+			if _reduced: slot.player.pause()
 	_slots.append(slot)
 
 func _find_player(node:Node) -> AnimationPlayer:
@@ -292,7 +313,7 @@ func _update_target() -> void:
 	var width:=14.2
 	if not _selected.is_empty() and occupied>0:
 		width=13.5 if occupied>=6 else maxf(8.3,float(occupied)*STEP+3.0)
-	if _create: width=4.0
+	if _create: width=2.32 if not _slots.is_empty() and _slots[0].has("doll") else 4.0
 	_camera_size_target=maxf(3.6,width/aspect)
 
 func _snap() -> void:

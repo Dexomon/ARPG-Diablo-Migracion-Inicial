@@ -1,4 +1,5 @@
 extends Node3D
+const Look = preload("res://scripts/character/appearance.gd")
 
 const Inputs = preload("res://scripts/input_actions.gd")
 const Player = preload("res://scripts/player.gd")
@@ -244,10 +245,12 @@ func _ready() -> void:
 		_save_blocked=true
 	var restored := {}
 	var temporary: Variant = ProjectSettings.get_setting("edran/temporary_character",{})
+	var appearance := {}
 	ProjectSettings.set_setting("edran/temporary_character",{})
 	if calibrated and not admin_training and not _save_allowed and temporary is Dictionary and temporary.get("classId")==selected_class and Profile.valid_display_name(temporary.get("name")) and temporary.get("difficulty") in [0,1,2,3]:
 		display_name=temporary.name
 		difficulty=temporary.difficulty
+		appearance = Look.normalized(selected_class,temporary.get("appearance",{}))
 	if _save_allowed:
 		for entry in profile_store.candidates():
 			restored = Profile.reconstruct(entry.profile,loot_bridge,equipment_stats,_run_id,selected_class,character_id)
@@ -260,6 +263,7 @@ func _ready() -> void:
 			checkpoint_status = "Guardado incompatible/dañado; no se sobrescribirá."
 	if not restored.is_empty():
 		display_name = restored.displayName
+		appearance = restored.appearance
 		waypoint_zones=restored.waypointZones
 		inventory = restored.inventory
 		workshop = restored.workshop
@@ -288,6 +292,7 @@ func _ready() -> void:
 	player.action_trace=action_trace
 	player.configure_feedback_pool("--pooled-feedback" in args)
 	player.character_class = selected_class
+	player.appearance = Look.defaults(selected_class) if calibrated and not admin_training and appearance.is_empty() and "--legacy-ui" not in args else appearance
 	if inventory.mode() == "loot2":
 		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
 	paragon = restored.paragon if not restored.is_empty() else Paragon.new(player.progression)
@@ -354,6 +359,8 @@ func _ready() -> void:
 	camera.current = true
 	_update_camera(1.0)
 	add_child(hud)
+	if calibrated and not admin_training and "--legacy-ui" not in args:
+		hud.enable_shared_combat_bar()
 	hud.return_requested.connect(func():
 		if not player.inventory_open and region_journey!=null:
 			player.block_menu_click=true
@@ -1897,7 +1904,7 @@ func _save_character_impl() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
-	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name,character_id,waypoint_zones)
+	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name,character_id,waypoint_zones,player.appearance)
 	# Revalidate before writing, including all generated originals and histories.
 	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class,character_id).is_empty():
 		checkpoint_status = "Estado inválido: no se guardó."

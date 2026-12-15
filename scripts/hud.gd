@@ -6,6 +6,10 @@ var menu_button:Button
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const Skills = preload("res://scripts/abilities/catalog.gd")
 const Style = preload("res://scripts/ui/hud_theme.gd")
+const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
+var shared_combat_bar: FieldHUD
+var _legacy_action: Control
+var _shared_left := 0.0
 var health_bar: ProgressBar
 var stamina_bar: ProgressBar
 var xp_bar: ProgressBar
@@ -139,6 +143,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit_target)
 	_fit_target()
 	var action := _frame(_root,Control.PRESET_CENTER_BOTTOM,Vector4(-325,-190,325,-12))
+	_legacy_action=action.get_parent()
 	var bars := HBoxContainer.new()
 	bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bars.add_theme_constant_override("separation",18)
@@ -256,6 +261,13 @@ func _ready() -> void:
 	detail_stack.add_child(expedition_label)
 	_details.hide()
 
+func enable_shared_combat_bar() -> void:
+	if is_instance_valid(shared_combat_bar): return
+	shared_combat_bar=FieldHUD.new()
+	shared_combat_bar.combat_only=true
+	_root.add_child(shared_combat_bar)
+	_legacy_action.hide()
+
 func set_return_available(available:bool,time:float)->void:
 	return_button.visible=available
 	if available:return_button.text="Cancelar regreso · %.1fs"%time if time>0 else "Refugio · H"
@@ -271,6 +283,11 @@ func set_paused(value: bool) -> void:
 		set_interaction({})
 
 func refresh(player, session, remaining: int, loot_mode: String = "demo", workshop_gold: int = -1, safe_zone: bool = false,delta:float=-1.0) -> void:
+	if is_instance_valid(shared_combat_bar):
+		_shared_left-=maxf(0.0,delta)
+		if _shared_left<=0.0 or delta<0.0:
+			_shared_left=SKILL_HUD_INTERVAL
+			shared_combat_bar.update_state(player,"","","","",maxf(0.0,delta))
 	label.text = Classes.definition(player.character_class).name if player.calibrated else "EDRAN · Entrenamiento"
 	health_bar.max_value = player.health.maximum
 	health_bar.value = player.health.current

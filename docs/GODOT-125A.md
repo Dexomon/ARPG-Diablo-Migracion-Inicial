@@ -1,0 +1,8 @@
+# GODOT-125A — integración C 075C–077C
+Base exacta #418 35df22034d9633dc6567f2b8daa9eb0dd8628512, descendiente de 124A #415 e54117bea175d172fa1cb0bc1c0cc87078df2fe2. Los tres PR #416, #417 y #418 aportan 48 rutas únicas, sin eliminaciones. Conservar íntegramente las entregas y el guardado completo 122A, los cambios 123A y los 107 blobs B/D de 124A.
+- 075C: 16 clips por clase, gestos por habilidad, capas visuales, sin movimiento de autoridad.
+- 076C: 22 identidades fijas, 61 piezas del GLB, hasta 21 vecinos en refugios V2 y 9 en campaña, actor visual sin colisión, rutas comprobadas por C en Python. Verificar Godot.
+- 077C: creación y aspecto de siete clases, seis índices, nueve canales RGB, casco visible, vista 3D por ranura; campo opcional edran-look-1, sin efecto en stats o inventario. Perfiles anteriores sin aspecto conservan modelo original.
+- Regresión adicional A: editar color desde UI de expedición, lanzar, guardar y recargar completo, cargar carácter anterior; comprobar aspecto del actor y perfil verificado.
+- Gate 49316104135 anterior: Loot histórico corregido 39/39, NPC 10321/10321, criaturas 71247/71247 (79 variantes), comparación matemática sin fallas fuera de 924 piezas. Causa identificada en el comparador: GDScript incluye allocation y JS no lo serializa. Derivar mapa desde los afijos de JS, sin modificar ni omitir campos de la comparación, sin cambiar Loot ni saves. Nueva prueba aún pendiente.
+- Añadir hero_motion, living_towns, hero_wardrobe, creación, lobby, roster y title flow al gate acumulativo. No validar FPS ni Windows a partir de headless. No ejecutar test_missing_model en árbol de publicación: requiere copia descartable sin recurso.

@@ -1,0 +1,1 @@
+consume(snapshot,confirmed,visible_ids) only displays confirmed registrations intersecting visible actors; dedup per run. clear on departure. Optional existing activity-owned 028D pool; never instantiate a duplicate or clear a shared pool. No gameplay events.

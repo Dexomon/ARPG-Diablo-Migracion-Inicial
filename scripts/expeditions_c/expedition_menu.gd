@@ -14,6 +14,11 @@ var _frame: VBoxContainer
 var _title: Label
 var _note: Label
 var _hero: Label
+const Editor = preload("res://scripts/character_lobby/appearance_editor.gd")
+const Stage = preload("res://scripts/character_lobby/lobby_stage.gd")
+var _custom: HBoxContainer
+var _editor: Editor
+var _stage: Stage
 var _portraits: Array[Button] = []
 var _entry: OptionButton
 var _selected := 0
@@ -86,6 +91,9 @@ func _begin(heading: String, subtitle: String, cancel: String) -> void:
 		_frame.remove_child(node)
 		node.queue_free()
 	_portraits.clear()
+	_custom = null
+	_editor = null
+	_stage = null
 	show()
 	_set_in_game(cancel != "title")
 	if _in_game:
@@ -150,6 +158,11 @@ func choose(can_resume: bool, can_legacy: bool = false, full_available: bool = f
 		button.tooltip_text = info.description
 		_portraits.append(button)
 	_hero = Style.label(_frame, "", SEA, 17)
+	var customize := Style.button(_frame,"Personalizar personaje",_toggle_editor)
+	customize.toggle_mode = true
+	_custom = HBoxContainer.new()
+	_frame.add_child(_custom)
+	_custom.hide()
 	_choose_class(_selected)
 	_frame.add_child(HSeparator.new())
 	Style.label(_frame, "D E S T I N O", GOLD, 14)
@@ -186,6 +199,53 @@ func _choose_class(index: int) -> void:
 			button.remove_theme_stylebox_override("normal")
 	var row := Classes.definition(Classes.IDS[index])
 	_hero.text = "%s    ·    %s" % [row.name, row.description]
+	if is_instance_valid(_editor):
+		_editor.select_class(Classes.IDS[index])
+		_preview_hero()
+
+func appearance_for(cls: String) -> Dictionary:
+	if is_instance_valid(_editor) and Classes.IDS[_selected]==cls:
+		return _editor.value()
+	return Editor.Look.defaults(cls)
+
+func _toggle_editor() -> void:
+	_custom.visible = not _custom.visible
+	if is_instance_valid(_editor): return
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_custom.add_child(left)
+	var panel := SubViewportContainer.new()
+	panel.custom_minimum_size = Vector2(220,286)
+	panel.stretch = true
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(panel)
+	var viewport := SubViewport.new()
+	viewport.own_world_3d = true
+	viewport.handle_input_locally = false
+	viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	panel.add_child(viewport)
+	_stage = Stage.new()
+	viewport.add_child(_stage)
+	var stage := _stage
+	var resize := func(): stage.resize_view(Vector2(viewport.size))
+	viewport.size_changed.connect(resize)
+	resize.call()
+	var turns := HBoxContainer.new()
+	left.add_child(turns)
+	for angle in [-45,45]:
+		var turn := Style.button(turns,"‹ Girar" if angle<0 else "Girar ›",_stage.rotate_preview.bind(angle))
+		turn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_editor = Editor.new()
+	_editor.custom_minimum_size.x = 372
+	_editor.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_custom.add_child(_editor)
+	_editor.select_class(Classes.IDS[_selected])
+	_editor.changed.connect(_preview_hero)
+	_preview_hero()
+
+func _preview_hero() -> void:
+	var cls: String = Classes.IDS[_selected]
+	_stage.set_roster([{"id":cls,"classId":cls,"status":"preview","appearance":_editor.value(),"worn":_editor.worn()}],cls,false,true)
 
 func _embark(kind: String) -> void:
 	var id: String = _entry.get_item_metadata(_entry.selected)
@@ -292,6 +352,9 @@ func pause_menu(model: Dictionary) -> void:
 						options.select(options.item_count-1)
 				Style.button(row,"Marcar rumbo    ·    H",func():
 					command.emit("guide/" + str(options.get_selected_metadata()))).disabled = not model.idle
+			var dialogue: Dictionary = model.get("dialogue",{})
+			if not dialogue.is_empty():
+				_action(_frame,"Hablar con "+str(dialogue.speaker),"talk",model.idle)
 			Interior.label(_frame,"O F I C I O S    Y    P R O G R E S O",GOLD,14)
 			var services := _buttons(3)
 			for i in model.services.size():
@@ -331,6 +394,13 @@ func pause_menu(model: Dictionary) -> void:
 	else:
 		_note.text = "WASD · moverse     F o clic · ataque     1–6 · habilidades     Espacio · esquiva     Q · poción     E · interactuar"
 
+func ambient_dialogue(dialogue: Dictionary) -> void:
+	_begin(str(dialogue.speaker),str(dialogue.service)+" · Conversación","pause")
+	for line in dialogue.lines:
+		Interior.label(_frame,str(line),Style.INK,19)
+	_action(_frame,"Volver","pause").grab_focus()
+	_finish()
+
 func ask(action: String) -> void:
 	_begin("Confirmar", "Se abandonará la expedición actual. Perderás los cambios sin guardar. El personaje anterior inicia un mundo nuevo." if action=="load_character" else "Se abandonará la expedición actual. Perderás los cambios sin guardar.", "pause")
 	var choices := _buttons(2)
@@ -346,6 +416,11 @@ func close() -> void:
 		return
 	hide()
 	get_tree().paused = _was_paused
+	if is_instance_valid(_custom):
+		_custom.queue_free()
+		_custom = null
+		_editor = null
+		_stage = null
 
 func _input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):

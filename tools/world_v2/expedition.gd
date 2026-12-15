@@ -4,6 +4,8 @@ const RiftReport = preload("res://scripts/expeditions_c/rift_report.gd")
 const ExitGuide = preload("res://scripts/expeditions_c/exit_guide.gd")
 const Menu = preload("res://scripts/expeditions_c/expedition_menu.gd")
 const HubArt = preload("res://scripts/expeditions_c/hub_presentation.gd")
+const HubDialogue = preload("res://scripts/expeditions_c/hub_dialogue.gd")
+const EventHUD = preload("res://scripts/presentation_v2/v2_confirmed_event_hud/projection.gd")
 const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
 const Trail = preload("res://scripts/expeditions_c/trail.gd")
 const ContractTracker = preload("res://scripts/expeditions_c/contract_tracker.gd")
@@ -90,6 +92,9 @@ func _new_population() -> Population:
 	pop.defeat_recorded.connect(_display.kill)
 	return pop
 
+func _restored_appearance(cls:String,saved:Dictionary)->Dictionary:
+	return Menu.Editor.Look.defaults(cls) if saved.is_empty() else saved.duplicate(true)
+
 func _full_save_exists() -> bool:
 	return is_instance_valid(_full_checkpoint) and _full_checkpoint.has_files()
 
@@ -141,6 +146,7 @@ func _embark(index: int, destination: String) -> void:
 		return
 	_choice.select(selected)
 	_class_choice.select(index)
+	_new_appearance = _menu.appearance_for(Classes.IDS[index])
 	_level70.button_pressed = master
 	_torment_choice.select(0)
 	_reward_mode.button_pressed = true
@@ -286,6 +292,14 @@ func _show_result() -> void:
 	_feedback.tick(0.0,true,_zone_key,_biome,_actor as Player,_stage as Node3D)
 	_menu.rift_result(report,_rewards.pending_rift_gems().size(),_rewards.inspection())
 
+func _near_dialogue() -> Dictionary:
+	if not _started or not _hub_contracts_available() or _has_panel() or _view != _stage:
+		return {}
+	var p := _actor as Player
+	if p == null or _busy(p):
+		return {}
+	return HubDialogue.project(_trail.directory,_view,p.global_position)
+
 func _pause() -> void:
 	if not _started or _has_panel():
 		return
@@ -312,6 +326,7 @@ func _pause() -> void:
 		"worldProgress":_journey.world_progress(_view,p,_population,_return_region) if is_instance_valid(_journey) else {},
 		"objectives":_trail.tracker.rows.duplicate(true), "pinned":_trail.tracker.selected,
 		"destinations":_trail.directory.destinations,"destination":_trail.directory.current,
+		"dialogue":_near_dialogue(),
 		"load":_checkpoint_can_resume(), "fullAvailable":_full_save_exists(), "legacyLoad":_legacy_load_available()})
 
 func _close_menu() -> void:
@@ -327,6 +342,10 @@ func _command(action: String) -> void:
 		_menu.ask(action.trim_prefix("ask_"))
 		return
 	match action:
+		"talk":
+			var dialogue := _near_dialogue()
+			if not dialogue.is_empty() and _menu.visible:
+				_menu.ambient_dialogue(dialogue)
 		"result":
 			_show_result()
 		"preview_extreme":
@@ -446,6 +465,21 @@ func _physics_process(delta: float) -> void:
 		_render_hud(_hud_elapsed)
 		_hud_elapsed = 0
 
+func _regional_event_caption() -> String:
+	if is_instance_valid(_dungeon) or not is_instance_valid(_events) or not is_instance_valid(_map):
+		return ""
+	var discovered: bool = _map.is_revealed(_events.site_cell())
+	var near: bool = _events.near_site()
+	var state: Dictionary = _events.snapshot()
+	var row := EventHUD.project(state,str(state.get("visitId","")),discovered or near,near,[])
+	if row.is_empty():
+		return ""
+	if state.status == "locked":
+		return "E · "+str(row.caption)
+	if row.clockMs != null:
+		return "%s · %d/%d · %d s" % [row.caption,row.progress,row.targetCount,ceili(float(row.clockMs)/1000.0)]
+	return str(row.caption)+" · Sin recompensa en este piloto"
+
 func _render_hud(elapsed: float) -> void:
 	var p := _actor as Player
 	var nested := is_instance_valid(_dungeon)
@@ -454,6 +488,7 @@ func _render_hud(elapsed: float) -> void:
 	_display.station = {}
 	_display.objective = {} if _dungeon is RiftPilot else _trail.tracker.current()
 	var direction := "Explorá la instancia"
+	var event_hint := _regional_event_caption()
 	if not nested:
 		direction = _trail.guidance(p.global_position, _population, elapsed)
 		if _hub_contracts_available():
@@ -463,13 +498,15 @@ func _render_hud(elapsed: float) -> void:
 			var post := _trail.directory.contact(_view,p.global_position)
 			if is_instance_valid(_hub_art):
 				_hub_art.select(_trail.directory.current)
-				_display.station = _hub_art.cards.get(post,{})
+				_display.station = _hub_art.cards.get(post,{}).duplicate()
+				if not _display.station.is_empty() and not _near_dialogue().is_empty():
+					_display.station.detail = "E · Servicio     Esc · Conversar"
 			if not post.is_empty():
 				hint = "E · " + str(_trail.directory.destinations[post].label)
 		elif not _display.objective.is_empty() and _display.objective.ready and hint.is_empty():
 			hint = "Objetivo cumplido · Volvé al tablón para cobrar"
-		elif _event_status.text != "":
-			hint = _event_status.text
+		elif not event_hint.is_empty():
+			hint = event_hint
 		elif hint.is_empty():
 			hint = "H · Cambiar rumbo     Tab · Mapa     I · Mochila     K · Habilidades"
 		if not _travel_prompt.text.is_empty():
