@@ -73,7 +73,7 @@ func _run() -> void:
 			paths+=roads.size()
 	var hub := Refuge.new()
 	root.add_child(hub)
-	verify(hub.detailed_objects==12,"four detailed houses and eight oaks in refuge")
+	verify(hub.detailed_objects==24,"four services, twelve homes and eight oaks in refuge")
 	verify(hub._rings.size()==Refuge.LOCATIONS.size()-1 and not hub._rings.has("training") and Refuge.LOCATIONS.keys().all(func(id):return id=="training" or hub._rings.has(id)),"hub entrances retained")
 	hub.free()
 	print("WORLD_DETAIL: ",checks-failures,"/",checks,"; meshes=11; triangles=",triangles,"; layouts=",regions,"; road cells=",paths,"; placements=",placements)

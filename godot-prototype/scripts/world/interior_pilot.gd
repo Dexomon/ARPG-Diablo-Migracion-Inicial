@@ -1,12 +1,20 @@
 extends Node3D
-## Safe service rooms from the immutable B layout. No economic authority.
+## Authored rooms. The original validator and service catalog remain authoritative.
 const Citizen = preload("res://scripts/towns_c/citizen.gd")
 const Catalog = preload("res://scripts/interior_core/interior_catalog.gd")
 const Generator = preload("res://scripts/interior_core/interior_generator.gd")
 const Validator = preload("res://scripts/interior_core/interior_validator.gd")
 const Campaign = preload("res://scripts/campaign_core/campaign_catalog.gd")
 const Combat = preload("res://scripts/combat.gd")
-const TILE := 2.4
+const District = preload("res://scripts/towns_c/district_art.gd")
+const Plan = preload("res://scripts/towns_c/quarter_plan.gd")
+const ROOMS := {
+	"i0":preload("res://assets/edran_refuge_c/i0.glb"),
+	"i1":preload("res://assets/edran_refuge_c/i1.glb"),
+	"i2":preload("res://assets/edran_refuge_c/i2.glb"),
+	"i3":preload("res://assets/edran_refuge_c/i3.glb")
+}
+const TILE := Plan.TILE
 const CONTACT := 1.75
 var layout: Dictionary = {}
 var markers: Dictionary = {}
@@ -14,7 +22,8 @@ var exit_marker: Node3D
 
 func configure(id: String, seed: int) -> bool:
 	if not layout.is_empty(): return false
-	var candidate := Generator.generate(id,seed)
+	if not ROOMS.has(id): return false
+	var candidate := Generator.generate(id,seed,Plan.ROOMS[id])
 	if not Validator.validate(candidate): return false
 	layout = candidate
 	return true
@@ -26,24 +35,24 @@ func _ready() -> void:
 	if layout.is_empty(): return
 	var w: float = layout.width*TILE
 	var h: float = layout.height*TILE
-	_box(self,Vector3(0,-.2,0),Vector3(w,.4,h),Color("#484039"),true)
+	var room := District.new()
+	room.name = "FurnishedRoom"
+	add_child(room)
+	room.install(ROOMS[layout.id],Plan.ROOMS[layout.id],w,h)
 	for y in range(layout.height):
 		for x in range(layout.width):
 			if layout.tiles[y][x] == 1:
-				_box(self,position_for({"x":x,"y":y})+Vector3(0,1.35,0),Vector3(TILE,2.7,TILE),Color("#62584d"),true)
+				var center := position_for({"x":x,"y":y})
+				room.block(center+Vector3.UP*1.25,Vector3(TILE,2.7,TILE))
 	# A gate behind the exit tile prevents falling off the physical floor.
 	var exit_pos := position_for(layout.exit)
-	_box(self,exit_pos+Vector3(0,1.35,TILE*.48),Vector3(TILE,2.7,.25),Color("#62584d"),true)
+	room.block(exit_pos+Vector3(0,1.25,TILE*.48),Vector3(TILE,2.7,.22))
 	exit_marker = _marker(exit_pos,"Regresar al Refugio",Color("#9adebe"))
 	for s in layout.services:
 		var marker := _marker(position_for(s),Campaign.npc(s.id).name,Color("#dcb478"))
 		markers[s.id] = marker
 		var toward := exit_pos-marker.position
 		Citizen.fixed(marker,s.id,Vector3.DOWN*.1,atan2(toward.x,toward.z))
-	for p in layout.props:
-		var color := Color("#836b50") if p.kind in ["table","bench","shelf","rack","crate","counter","board"] else Color("#72665f")
-		var height := .15 if p.kind == "rug" else .65
-		_box(self,position_for(p)+Vector3(0,height*.5,0),Vector3(.95,height,.95),color,false)
 
 func _marker(pos: Vector3, caption: String, color: Color) -> Node3D:
 	var node := Node3D.new()
@@ -87,21 +96,3 @@ func _mesh(parent: Node3D, mesh: Mesh, pos: Vector3, color: Color) -> MeshInstan
 	visual.material_override=material
 	parent.add_child(visual)
 	return visual
-
-func _box(parent: Node3D,pos: Vector3,size: Vector3,color: Color,solid: bool) -> void:
-	var mesh := BoxMesh.new()
-	mesh.size=size
-	if not solid:
-		_mesh(parent,mesh,pos,color)
-		return
-	var body := StaticBody3D.new()
-	body.position=pos
-	body.collision_layer=1
-	body.collision_mask=0
-	parent.add_child(body)
-	var collider := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size=size
-	collider.shape=shape
-	body.add_child(collider)
-	_mesh(body,mesh,Vector3.ZERO,color)
