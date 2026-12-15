@@ -44,6 +44,10 @@ func _exercise(game)->void:
 	if not check(game._started and game._checkpoint_allowed and game._checkpoint_can_save(),"actual expedition ready"):return
 	var hero=game._actor
 	check(hero.appearance==look and game._rewards.appearance==look,"appearance bound to actor and reward profile")
+	check(hero.visual.model.has_node("HeroRig") and hero.visual.animation_player.has_animation_library(&"edran_c"),"custom hero and motion in real expedition")
+	var life:Node=game._hub_art.get_node_or_null("StreetLife")
+	check(is_instance_valid(life) and life.get_child_count()==21,"21 walking residents instantiated in actual expedition refuge")
+	check(game._hub_art.find_children("Resident_*","Node3D",true,false).size()==5,"five real service NPC actors")
 	# The old character checkpoint remains a separate, recoverable journal.
 	if not check(game._save_character(),"old character-only journal"):return
 	var legacy:Dictionary=game._checkpoint.load_latest(game._battle)
@@ -77,10 +81,12 @@ func _exercise(game)->void:
 	game._close_menu()
 	hero.stamina=20.0
 	hero.health.heal(1)
+	var retired=hero.equipment_actor
 	game._pause()
 	game._command("ask_load")
 	game._command("load")
 	if not check(game._started and game._actor!=hero and not game._menu.visible and not paused,"menu installs fresh scene and closes pause"):return
+	check(not retired.is_inside_tree() and not retired.first_pickup({}),"retired equipment ignores deferred pickup")
 	hero=game._actor
 	check(hero.appearance==look and game._rewards.appearance==look,"appearance survives complete save/menu restore")
 	check(game._rewards.workshop_owner()==owner and hero.health.current==hp and hero.stamina==64.0 and hero.potion_cooldown==9.0,"character and session restored")
