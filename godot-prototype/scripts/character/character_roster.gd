@@ -47,13 +47,13 @@ static func inspect(root:String,saving:bool,core_enabled:bool)->Dictionary:
 			var r=Profile.reconstruct(e.profile,loot,stats,"roster-inspection",cls,actual_id)
 			if r.is_empty():continue
 			var progress:Dictionary=r.progression.snapshot()
-			row={"id":id,"classId":cls,"status":"saved","name":r.displayName if not r.displayName.is_empty() else Classes.definition(cls).name,"level":progress.level,"paragon":progress.paragonRank,"difficulty":r.difficulty,"modified":FileAccess.get_modified_time(path.path_join("profile_%d.json"%e.slot))}
+			row={"id":id,"classId":cls,"status":"saved","appearance":r.appearance,"worn":r.inventory.equipment().keys(),"name":r.displayName if not r.displayName.is_empty() else Classes.definition(cls).name,"level":progress.level,"paragon":progress.paragonRank,"difficulty":r.difficulty,"modified":FileAccess.get_modified_time(path.path_join("profile_%d.json"%e.slot))}
 			break
 		# Unknown class in a corrupt opaque profile still occupies a slot.
 		if not Classes.valid(row.classId): row.classId=Classes.DEFAULT
 		result[id]=row
 	return result
-static func create(root:String,cls:String,name:String,difficulty:int)->String:
+static func create(root:String,cls:String,name:String,difficulty:int,appearance:Dictionary={})->String:
 	if root.is_empty() or not Classes.valid(cls):return ""
 	var roster=inspect(root,true,true)
 	if roster.size()>=MAX_CHARACTERS or roster.values().any(func(r):return r.name.to_lower()==name.to_lower()):return ""
@@ -61,11 +61,11 @@ static func create(root:String,cls:String,name:String,difficulty:int)->String:
 	var store=Store.new()
 	store.directory=old
 	if not store.has_files() and not archived(old):
-		return cls if Factory.create(root,cls,name,difficulty) else ""
+		return cls if Factory.create(root,cls,name,difficulty,"","",appearance) else ""
 	var id="hero-"+Crypto.new().generate_random_bytes(16).hex_encode()
 	var path=directory(root,id)
 	if DirAccess.dir_exists_absolute(path):return ""
-	return id if Factory.create(root,cls,name,difficulty,id,path) else ""
+	return id if Factory.create(root,cls,name,difficulty,id,path,appearance) else ""
 ## Archive by durable marker, not by deleting or overwriting either journal slot.
 ## Old files remain byte-identical and can be recovered offline by removing marker.
 static func archive(root:String,id:String,name:String)->bool:

@@ -1,6 +1,7 @@
 extends Node3D
 
 const Motion = preload("res://scripts/hero_motion_c/rig.gd")
+const HeroDoll = preload("res://scripts/character/hero_doll.gd")
 var _motion: Motion
 var animation_player: AnimationPlayer
 var model: Node3D
@@ -73,6 +74,15 @@ func _find_animation(root: Node) -> AnimationPlayer:
 		if found != null:
 			return found
 	return null
+
+func setup_custom(look: Dictionary) -> void:
+	var doll := HeroDoll.new()
+	add_child(doll)
+	doll.build(look)
+	model = doll
+	animation_player = doll.animator
+	_motion = doll.motion
+	play("idle",true)
 
 func enable_hero_motion(cls: String) -> void:
 	var candidate := Motion.new()

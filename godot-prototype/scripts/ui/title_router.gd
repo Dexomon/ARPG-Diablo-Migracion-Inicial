@@ -1,4 +1,5 @@
 extends Control
+const Look = preload("res://scripts/character/appearance.gd")
 ## Owns actual navigation, settings and creation. Views never write files.
 const Cover=preload("res://scenes/front_menu/cover.tscn")
 const Options=preload("res://scenes/front_menu/options.tscn")
@@ -80,7 +81,7 @@ func _rows()->Array:
 	var rows:Array=[]
 	for id in summaries:
 		var row:Dictionary=summaries[id]
-		rows.append({"id":id,"classId":row.classId,"name":row.name,"level":row.level,"paragon":row.paragon,"difficultyLabel":DIFFICULTIES[row.difficulty] if row.status=="saved" else "Guardado bloqueado","status":row.status,"appearance":{}})
+		rows.append({"id":id,"classId":row.classId,"name":row.name,"level":row.level,"paragon":row.paragon,"difficultyLabel":DIFFICULTIES[row.difficulty] if row.status=="saved" else "Guardado bloqueado","status":row.status,"appearance":row.get("appearance",{}),"worn":row.get("worn",[])})
 	return rows
 
 func _creatable()->Array:
@@ -231,15 +232,17 @@ func _handle(req:Dictionary)->void:
 		var cls:Variant=req.get("classId")
 		var character_name:Variant=req.get("name")
 		var difficulty:Variant=req.get("difficultyIndex")
-		if not Classes.valid(cls) or cls not in _creatable() or not Profile.valid_display_name(character_name) or not difficulty is int or difficulty not in [0,1,2,3] or req.get("appearance")!={}:
+		if not Classes.valid(cls) or cls not in _creatable() or not Profile.valid_display_name(character_name) or not difficulty is int or difficulty not in [0,1,2,3] or not Look.valid(cls,req.get("appearance")):
 			_sound("deny"); _show(page,"Clase, nombre, dificultad o apariencia no válidos."); return
 		if _rows().any(func(r):return r.name.to_lower()==character_name.to_lower()):
 			_sound("deny"); _show(page,"Ya existe un personaje con ese nombre."); return
+		var appearance:=Look.normalized(cls,req.appearance)
+		if appearance.is_empty(): appearance=Look.defaults(cls)
 		if not _saving:
-			ProjectSettings.set_setting("edran/temporary_character",{"classId":cls,"name":character_name,"difficulty":difficulty})
+			ProjectSettings.set_setting("edran/temporary_character",{"classId":cls,"name":character_name,"difficulty":difficulty,"appearance":appearance})
 			_launch(cls)
 			return
-		var created_id:=Roster.create(profile_root,cls,character_name,difficulty)
+		var created_id:=Roster.create(profile_root,cls,character_name,difficulty,appearance)
 		if created_id.is_empty():
 			_scan(); _sound("deny"); _show(page,"No se pudo crear el perfil; no se sobrescribió ningún guardado."); return
 		_scan()

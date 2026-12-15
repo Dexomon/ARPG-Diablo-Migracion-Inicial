@@ -25,7 +25,7 @@ func install(model: Node3D, player: AnimationPlayer, cls: String) -> bool:
 	if root == null or player.has_animation_library(BANK):
 		return false
 	_actor = cls
-	_warrior = cls == "guerrero"
+	_warrior = cls == "guerrero" and not model.has_node("HeroRig")
 	if not (_skeleton(root,model) if _warrior else _links(root,model)):
 		return false
 	var library := AnimationLibrary.new()
@@ -34,18 +34,23 @@ func install(model: Node3D, player: AnimationPlayer, cls: String) -> bool:
 	return player.add_animation_library(BANK,library) == OK
 
 func _links(root: Node, model: Node3D) -> bool:
-	var frame := model.find_child("rig-"+_actor.replace("í","i"),true,false) as Node3D
+	var modular := model.has_node("HeroRig")
+	var key := "HeroRig" if modular else "rig-"+_actor.replace("í","i")
+	var frame := model.find_child(key,true,false) as Node3D
 	if frame == null:
 		return false
 	_rise = root.get_path_to(frame)
 	_origin = frame.position
-	_scale = 16.0 # 1/16 metre in the original rigid class models.
+	if modular:
+		_reach = .75
+	else:
+		_scale = 16.0 # 1/16 metre in the original rigid class models.
 	for joint in JOINTS:
 		var part := frame.find_child(joint,true,false) as Node3D
 		if part == null:
 			return false
 		_paths.append(root.get_path_to(part))
-		_axes.append(Quaternion.IDENTITY)
+		_axes.append(Quaternion(Vector3.UP,-PI*.5) if modular else Quaternion.IDENTITY)
 		_rest.append(Quaternion.IDENTITY)
 	return true
 

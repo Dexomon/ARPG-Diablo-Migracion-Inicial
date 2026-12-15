@@ -18,6 +18,7 @@ const ActivityCatalog=preload("res://scripts/activities/activity_catalog.gd")
 const PilotRewards=preload("res://scripts/integration/world_v2_rewards.gd")
 const Checkpoint=preload("res://scripts/integration/world_v2_character_checkpoint.gd")
 const FullCheckpoint=preload("res://scripts/integration/world_v2_complete_checkpoint.gd")
+var _new_appearance: Dictionary = {}
 var checkpoint_directory:=Checkpoint.DIRECTORY
 var _checkpoint:Checkpoint
 var _checkpoint_allowed:=false
@@ -302,6 +303,7 @@ func _install_prepared_checkpoint(prepared:Dictionary,full:bool=false)->bool:
 		return false
 	var actor:=Player.new()
 	actor.character_class=cls
+	actor.appearance = rewards.appearance.duplicate(true)
 	actor.calibrated=true
 	actor.combat_bridge=_battle
 	actor.progression=rewards.progression_authority()
@@ -434,6 +436,7 @@ func _load_region()->void:
 	var cls:String=Classes.DEFAULT if not is_instance_valid(_class_choice) else Classes.IDS[maxi(0,_class_choice.selected)]
 	var p:=Player.new()
 	p.character_class=cls
+	if _new_appearance.get("cls")==cls: p.appearance = _new_appearance.duplicate(true)
 	p.calibrated=true
 	p.combat_bridge=_battle
 	p.progression=Progression.new(_balance.required)
@@ -449,6 +452,7 @@ func _load_region()->void:
 		var rewards:=PilotRewards.new()
 		if rewards.configure(p.progression,_battle,cls,int(projection.layout.seed),selected_context.difficultyIndex):
 			_rewards=rewards
+			rewards.appearance=p.appearance.duplicate(true)
 			stats=rewards.preview()
 		else:_reward_status.text="Economía no disponible; piloto sin botín."
 	if stats.is_empty():

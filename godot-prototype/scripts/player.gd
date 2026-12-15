@@ -71,6 +71,7 @@ func _attack_duration() -> float:
 var _stats = Stats.new()
 const CHARACTER_CLASS := "guerrero" # compatibility default
 var character_class := Classes.DEFAULT
+var appearance: Dictionary = {}
 var skill_ids: Array = []
 var skill_runtime
 var skill_authority
@@ -151,6 +152,9 @@ func _ready() -> void:
 		basic_flights=BasicFlights.new()
 		add_child(basic_flights)
 		basic_flights.configure(character_class,float(_class_spec.reach))
+	if not appearance.is_empty():
+		visual.setup_custom(appearance)
+		return
 	var asset:String=_class_spec.asset
 	var source_x:=false
 	if asset.is_empty():
