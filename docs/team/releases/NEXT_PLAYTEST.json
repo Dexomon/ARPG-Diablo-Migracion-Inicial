@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-127A",
+  "release": "GODOT-127A.1",
   "distributionBase": "05b439c754dfaa47a67ee7c4ed50b73b12e1c0e1",
   "sourceBase": "124e18efe63646848df2f1a6e9ccf992a6a2f5a7",
-  "sourceCommit": "704a286e9a5d4964eb539ee3db0399beb648cb68",
+  "sourceCommit": "50f7735a0df0d24d048a8f3ae58d0b118c4d0673",
   "promote": true,
   "criticalSuites": [
     "tests/world_v2/elite_affix_compatibility/smoke.gd",
