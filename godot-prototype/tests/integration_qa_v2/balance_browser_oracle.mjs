@@ -32,6 +32,10 @@ for(const cls of classes)for(const seed of [0,42,0xffffffff]){
   for(let index=0;index<24;index++)for(const level of index<4?[1,19,20,44,45,70]:[70]){
     const c={encounterId:'balance-audit',rewardId:`audit/${cls}/${seed}/${index}/${level}`,source:index>=4?'fisura-extrema':'normal',
       encounterLevel:level,playerLevel:level,difficultyIndex:index,cls,unlockedTorment:Math.max(0,index-3),highestRift:index>=8?25:0};
-    write('loot',{context:c,seed,expected:generateLoot(c,seed),probabilities:rarityProbabilities(c),ancestral:ancestralProbability(c)});
+    // Godot's wire format also stores the allocation map. Derive it from the
+    // independently generated JS affixes; compare every field, not a subset.
+    const item=generateLoot(c,seed);
+    const expected={...item,allocation:Object.fromEntries(item.affixes.map(a=>[a.stat,a.points]))};
+    write('loot',{context:c,seed,expected,probabilities:rarityProbabilities(c),ancestral:ancestralProbability(c)});
   }
 }

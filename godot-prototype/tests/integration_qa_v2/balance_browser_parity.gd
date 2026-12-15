@@ -6,19 +6,28 @@ const Loot=preload("res://loot/api.gd")
 const Odds=preload("res://scripts/items/loot_odds.gd")
 var counts:Dictionary={}
 var failures:=0
-func _same(a:Variant,b:Variant)->bool:
+var _difference:=""
+func _same(a:Variant,b:Variant,path:String="$")->bool:
+	if not _difference.is_empty():return false
 	if typeof(a) in [TYPE_INT,TYPE_FLOAT]:
 		return typeof(b) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(a)) and is_finite(float(b)) and absf(float(a)-float(b))<=maxf(1e-9,absf(float(b))*1e-10)
 	if typeof(a)!=typeof(b):return false
 	if a is Dictionary:
-		if a.size()!=b.size():return false
+		if a.size()!=b.size():
+			_difference=path+" keys: "+str(a.keys())+" vs "+str(b.keys())
+			return false
 		for key in a:
-			if not b.has(key) or not _same(a[key],b[key]):return false
+			if not b.has(key):
+				_difference=path+" missing "+str(key)
+				return false
+			if not _same(a[key],b[key],path+"."+str(key)):
+				if _difference.is_empty():_difference=path+"."+str(key)+" "+str(a[key])+" vs "+str(b[key])
+				return false
 		return true
 	if a is Array:
 		if a.size()!=b.size():return false
 		for i in a.size():
-			if not _same(a[i],b[i]):return false
+			if not _same(a[i],b[i],path+"["+str(i)+"]"):return false
 		return true
 	return a==b
 
@@ -38,9 +47,10 @@ func _initialize()->void:
 			continue
 		var kind:String=row.kind
 		counts[kind]=int(counts.get(kind,0))+1
+		_difference=""
 		if not _compare(row):
 			failures+=1
-			if failures<=15:push_error("BALANCE PARITY "+kind+" row "+str(counts[kind])+" context "+str(row.get("context",row.get("level",""))))
+			if failures<=15:push_error("BALANCE PARITY "+kind+" row "+str(counts[kind])+" context "+str(row.get("context",row.get("level","")))+" difference "+_difference)
 	var expected:Dictionary={"catalog":1,"power":70,"levelXp":69,"enemy":11760,"defense":210,"attack":210,"difficulty":24,"budget":130,"paragonXp":7,"bonus":28,"loot":924}
 	print("BALANCE_BROWSER_PARITY counts=",counts," failures=",failures)
 	quit(0 if failures==0 and counts==expected else 1)
