@@ -1,5 +1,5 @@
 extends CanvasLayer
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Catalog = preload("res://scripts/dungeons/dungeon_catalog.gd")
 var panel: PanelContainer
 var options: ItemList
@@ -27,6 +27,7 @@ func _ready() -> void:
 	detail.custom_minimum_size.x = 360
 	info = Style.label(detail, "", Style.INK, 18)
 	button = Style.button(detail, "Entrar en mazmorra", confirm)
+	Style.Jade.action(button)
 	report_label = Style.label(stack,"",Style.MUTED,16)
 	report_label.hide()
 	panel.visibility_changed.connect(func():

@@ -1,0 +1,2 @@
+# GODOT-106A — zero-XP reward regression
+Base #372 a9dab22de3ab9ac6daea2b68c9f6585955e878f5. Balance encounter reward can be exactly zero on old regional contexts. Reject negative/non-finite XP, settle canonical zero without inventing a progression receipt; preserve independent income and loot and replay protection. Real enemy smoke with actual level increase, capture reconstruction. No changes to reward formulas, campaign saves, Torment economy or pending ledger capacity. Engine validation pending.

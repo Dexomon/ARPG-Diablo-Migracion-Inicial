@@ -1,7 +1,7 @@
 extends CanvasLayer
-const Style=preload("res://scripts/ui/secondary_menu_style.gd")
+const Style=preload("res://scripts/ui/obsidian/menu.gd")
 const Service=preload("res://scripts/ui/service_layout.gd")
-const Symbols=preload("res://scripts/ui/item_symbols.gd")
+const Symbols=preload("res://scripts/ui/obsidian/gear_art.gd")
 var authority
 var inventory
 var panel:PanelContainer
@@ -36,6 +36,7 @@ func _ready()->void:
 	message=Style.label(footer,"",Style.MUTED,14)
 	message.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	action=Style.button(footer,"Trasladar",_commit)
+	Style.Jade.action(action)
 	action.disabled=true
 	authority.changed.connect(_on_changed)
 	Style.focus_when_open(panel,stored_list)

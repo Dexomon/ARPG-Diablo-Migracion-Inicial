@@ -1,5 +1,5 @@
 extends CanvasLayer
-const Style=preload("res://scripts/ui/secondary_menu_style.gd")
+const Style=preload("res://scripts/ui/obsidian/menu.gd")
 const View=preload("res://scenes/inventory_redesign/inventory_view.tscn")
 var inventory
 var workshop

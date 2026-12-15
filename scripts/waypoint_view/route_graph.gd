@@ -62,11 +62,11 @@ func render(act:int, rows:Dictionary, selection:String)->void:
 func _draw()->void:
 	# Original compass-like route diagram; edges are gate topology, not available travel.
 	var center:=size*.5
-	draw_circle(center,minf(size.x,size.y)*.44,Color("#14242b"),true)
-	draw_arc(center,minf(size.x,size.y)*.44,0,TAU,72,Color("#49616b"),1.4,true)
+	draw_circle(center,minf(size.x,size.y)*.44,Color("#061612d0"),true)
+	draw_arc(center,minf(size.x,size.y)*.44,0,TAU,72,Color("#826e48"),1.4,true)
 	for edge in EDGES:
 		var a:Vector2=POINTS[edge[0]]*size;var b:Vector2=POINTS[edge[1]]*size
-		draw_line(a,b,Color("#50727a"),2.0,true)
+		draw_line(a,b,Color("#b19c6a"),2.0,true)
 	for x in range(1,4):
 		var a:=Vector2(size.x*x/4.0,0);var b:=Vector2(a.x,size.y)
-		draw_dashed_line(a,b,Color("#283641"),1.0,5.0)
+		draw_dashed_line(a,b,Color("#394c43"),1.0,5.0)

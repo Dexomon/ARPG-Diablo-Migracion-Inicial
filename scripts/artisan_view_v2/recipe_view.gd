@@ -2,7 +2,7 @@ extends PanelContainer
 signal recipe_requested(request: Dictionary)
 signal service_requested(service: String)
 const Catalog = preload("recipe_catalog.gd")
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Art = preload("res://scripts/ui/item_symbols.gd")
 var art := Art.new()
 var revision := -1

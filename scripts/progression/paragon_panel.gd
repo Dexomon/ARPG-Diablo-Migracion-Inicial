@@ -1,5 +1,5 @@
 extends CanvasLayer
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 var paragon
 var progression
 var panel: PanelContainer

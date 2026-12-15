@@ -1,0 +1,2 @@
+# GODOT-099A — temporary contracts
+Base #356 60913a1f1bc55e54bf973480ab3a87ea74d25078. Extends canonical activity location enum with explicit region (not an arena alias). Reuses ContractBoard, five deterministic offers, one board per disposable expedition, acceptance only in physical V2 hubs, UI emits intent. Regional and nested dungeon actual defeat signals supply unique canonical IDs and archetypes; no duplicate progress or retroactive kills, no rewards/claims/persistence. Activity-specific contracts still target canonical dungeon types. Smoke authored, engine pending.

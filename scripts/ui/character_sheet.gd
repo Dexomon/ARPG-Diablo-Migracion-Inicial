@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Read-only modal of actual effective values. No stat rules or writes here.
-const Style = preload("res://scripts/ui/hud_theme.gd")
+const Style = preload("res://scripts/ui/obsidian/compact.gd")
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const GROUPS := [
 	["ATRIBUTOS",[["str","Fuerza",false],["dex","Destreza",false],["int","Inteligencia",false],["vit","Vitalidad",false]]],
@@ -28,17 +28,18 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	panel = PanelContainer.new()
 	add_child(panel)
-	panel.theme = Style.theme()
-	panel.add_theme_stylebox_override("panel",Style.frame(Color("#17202a"),Style.BRONZE,14))
+	Style.Jade.mount(panel,14,true)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation",8)
 	panel.add_child(stack)
 	var top := HBoxContainer.new()
 	stack.add_child(top)
 	heading = Style.label("FICHA DEL PERSONAJE",21,Style.BRONZE)
+	Style.Jade.heading(heading,30)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(heading)
 	close_button = Button.new()
+	Style.Jade.close(close_button)
 	close_button.text = "Cerrar · Esc"
 	close_button.pressed.connect(panel.hide)
 	top.add_child(close_button)
@@ -50,7 +51,7 @@ func _ready() -> void:
 	stack.add_child(summary)
 	for row in [["dps","DAÑO / S EST."],["hp","VIDA ACTUAL"],["armor","ARMADURA"],["resistance","RESISTENCIA"]]:
 		var card := PanelContainer.new()
-		card.add_theme_stylebox_override("panel",Style.frame(Style.INK,Color("#665b46"),8))
+		card.add_theme_stylebox_override("panel",Style.frame(Style.INK,Style.Jade.LINE,8))
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		summary.add_child(card)
 		var body := VBoxContainer.new()
@@ -84,7 +85,7 @@ func _ready() -> void:
 	for group in GROUPS:
 		var section := PanelContainer.new()
 		section.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		section.add_theme_stylebox_override("panel",Style.frame(Style.INK,Color("#4b5660"),8))
+		section.add_theme_stylebox_override("panel",Style.frame(Style.INK,Style.Jade.LINE,8))
 		if group[0]=="ATRIBUTOS":
 			grid.add_child(section)
 		else:

@@ -1,8 +1,13 @@
 extends "res://scripts/world/dungeon_view.gd"
 ## Canonical World V2 physical projection. Never passes V2 through the V1 validator.
 const Adapter=preload("res://scripts/world_v2/runtime_adapter/runtime_adapter.gd")
+const HubProjection=preload("res://scripts/integration/world_v2_hub_projection.gd")
 const Styles=preload("res://scripts/world_presentation_core/biome_style.gd")
 const World=preload("res://scripts/world_v2/world_catalog.gd")
+const Scenery=preload("res://scripts/integration/world_v2_scenery.gd")
+var _scenery_raw:Dictionary={}
+var _scenery_stats:Dictionary={"props":0,"surfaces":0,"batches":0}
+var scenery_enabled:=true
 var tile_size:=6.0
 var _origin:=Vector3.ZERO
 var _projection:Dictionary={}
@@ -17,11 +22,12 @@ func configure(_old:Dictionary)->bool:
 
 func configure_v2(raw:Dictionary,from_zone:String="")->bool:
 	if is_inside_tree() or not _layout.is_empty():return false
-	var p:=Adapter.project(raw,from_zone)
+	var p:=HubProjection.project(raw,from_zone) if not World.get_hub(str(raw.get("zoneId",""))).is_empty() else Adapter.project(raw,from_zone)
 	if not p.get("ok",false) or p.get("runtimeEnabled",true):return false
 	if Styles.get_style(p.layout.paletteId).is_empty():return false
 	_projection=p
 	_layout=p.layout
+	if scenery_enabled and not p.get("safeHub",false):_scenery_raw=raw.duplicate(true)
 	tile_size=float(p.tileSize)
 	_origin=Vector3(p.origin.x,p.origin.y,p.origin.z)
 	return true
@@ -95,12 +101,30 @@ func _ready()->void:
 		var region:=World.get_region(gate.toZone)
 		var hub:=World.get_hub(gate.toZone)
 		var name_text:=str(region.get("name",hub.get("name",gate.toZone)))
-		_marker(gate,Color("#83c4b0"),"Puerta · "+name_text)
+		var external:=region.is_empty() and hub.is_empty()
+		_marker(gate,Color("#777b85") if external else Color("#83c4b0"),"Frontera no disponible · "+name_text if external else "Puerta · "+name_text)
 	_marker(_projection.waypoint,Color("#77b9ec"),"Piedra de tránsito")
 	for site in _projection.sitePlacements:
 		_marker(site,Color("#d5b07a"),str(site.kind))
+	if _projection.get("safeHub",false):
+		for sector in _projection.sectors:
+			_marker(sector,Color("#c9c4a1"),str(sector.name))
 	_build_pack_preview()
+	_build_scenery()
 	_built=true
+
+func _build_scenery()->void:
+	if _scenery_raw.is_empty():return
+	var plan:=Scenery.plan(_scenery_raw,_projection)
+	_scenery_raw.clear()
+	if plan.is_empty():return
+	var art:=Scenery.build(plan)
+	if art==null:return
+	art.name="WorldV2Scenery"
+	add_child(art)
+	_scenery_stats={"props":plan.props.size(),"surfaces":plan.surfaces.size(),"batches":art.get_child_count()}
+
+func scenery_inspection()->Dictionary:return _scenery_stats.duplicate(true)
 
 func _marker(point:Dictionary,color:Color,caption:String)->void:
 	var ring:=TorusMesh.new()
@@ -126,6 +150,7 @@ func _marker(point:Dictionary,color:Color,caption:String)->void:
 
 # Diagnostics only. One batched mesh with candidate positions, not live enemies.
 func _build_pack_preview()->void:
+	if _projection.members.is_empty():return
 	var dot:=CylinderMesh.new()
 	dot.top_radius=.38
 	dot.bottom_radius=.38
@@ -168,6 +193,24 @@ func arrival_position()->Vector3:
 
 func projection_snapshot()->Dictionary:
 	return _projection.duplicate(true)
+
+func context()->Dictionary:
+	if _layout.is_empty():return {}
+	return {"zoneId":_layout.zoneId,"seed":_layout.seed,"level":_layout.level,"difficultyIndex":_layout.difficultyIndex}
+
+func gate_near(position:Vector3)->Dictionary:
+	if not _built or not position.is_finite():return {}
+	var nearest:Dictionary={}
+	var distance:=1.8*1.8
+	for gate in _layout.gates:
+		var delta:=position-position_for(gate)
+		if absf(delta.y)>2.0:continue
+		delta.y=0.0
+		var d:=delta.length_squared()
+		if d<=distance:
+			distance=d
+			nearest=gate
+	return nearest.duplicate(true)
 
 func inspection()->Dictionary:
 	return {"built":_built,"wallRects":wall_bodies,"wallTiles":_wall_tiles,"candidateMembers":_projection.get("members",[]).size(),"gates":_layout.get("gates",[]).size(),"sites":_projection.get("sitePlacements",[]).size(),"runtimeEnabled":false}

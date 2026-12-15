@@ -1,6 +1,6 @@
 extends PanelContainer
 const Details = preload("res://scripts/atlas_tooltips/node_details.gd")
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 var details := Details.new()
 var heading := Label.new()
 var body := Label.new()

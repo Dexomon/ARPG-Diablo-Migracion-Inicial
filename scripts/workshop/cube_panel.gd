@@ -1,7 +1,7 @@
 extends CanvasLayer
-const Symbols=preload("res://scripts/ui/item_symbols.gd")
+const Symbols=preload("res://scripts/ui/obsidian/gear_art.gd")
 var _symbols=Symbols.new()
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 ## Presentation only: all six operations use WorkshopAuthority.execute.
 var authority
 var inventory
@@ -81,6 +81,7 @@ func _ready() -> void:
 	status=Style.label(footer,"Elegí una acción para consultar el coste.",Style.MUTED,14)
 	status.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	_confirm=Style.button(footer,"Confirmar operación",_confirm_pending)
+	Style.Jade.action(_confirm)
 	_confirm.size_flags_horizontal=Control.SIZE_SHRINK_END
 	_confirm.disabled=true
 	_tabs.tab_changed.connect(func(_i): _clear_pending())

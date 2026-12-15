@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## A owns pause and save; this panel requests actions, never writes profiles.
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 var panel: PanelContainer
 var resume: Callable
 var save: Callable
@@ -41,6 +41,7 @@ func _ready() -> void:
 	contents.custom_minimum_size.x=220
 	_resume=Style.button(contents,"Continuar jugando",func():
 		if resume.is_valid(): resume.call())
+	Style.Jade.action(_resume)
 	_save=Style.button(contents,"Guardar personaje",func():
 		_pending=false
 		_return.text="Volver al menú principal"
