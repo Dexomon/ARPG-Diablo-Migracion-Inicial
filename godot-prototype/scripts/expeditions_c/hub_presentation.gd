@@ -1,4 +1,5 @@
 extends Node3D
+const TradeSign = preload("res://scripts/ui/obsidian/trade_sign.gd")
 ## A single visit owns all meshes. No gameplay bodies, progress or commands.
 const TownLife = preload("res://scripts/towns_c/town_life.gd")
 const Streets = preload("res://scripts/towns_c/streets.gd")
@@ -109,6 +110,7 @@ func _marker(anchor: Vector3, caption: String, id: String, trim: Color) -> void:
 	label.outline_size = 9
 	label.visibility_range_end = 35.0
 	add_child(label)
+	TradeSign.attach(self,id,label.position,1.48)
 	_rings[id] = {"target":target, "label":label, "caption":caption, "trim":trim}
 
 func select(id: String) -> void:

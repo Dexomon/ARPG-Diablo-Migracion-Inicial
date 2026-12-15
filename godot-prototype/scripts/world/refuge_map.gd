@@ -1,4 +1,5 @@
 extends Control
+const TradeSign = preload("res://scripts/ui/obsidian/trade_sign.gd")
 const View = preload("res://scripts/world/refuge_view.gd")
 var _position := Vector3.ZERO
 var _level := 1
@@ -27,6 +28,10 @@ func _draw() -> void:
 		var box := Rect2(corner,Vector2(home[3],home[4])*unit)
 		draw_rect(box,Color("#977354") if home[0] in View.Plan.ROOMS else Color("#425850"))
 		draw_rect(box,Color("#c49d6e"),false,1)
+		if home[0] in TradeSign.MOTIFS:
+			var badge := TradeSign.Art.tile(TradeSign.MOTIFS[home[0]])
+			draw_rect(box.grow(-1),Color("#102120"))
+			draw_texture_rect(badge,Rect2(box.get_center()-Vector2.ONE*7,Vector2(14,14)),false)
 	for id in View.LOCATIONS:
 		if id == "training": continue
 		var entry := View.Catalog.get_activity(id)
@@ -34,7 +39,9 @@ func _draw() -> void:
 		draw_circle(_point(View.LOCATIONS[id]),5,Color("#e29080") if locked else Color("#9ae6c1"))
 		var names := {"crypt":"C","ruins":"R","caverns":"V","world":"W","training":"E","smith":"T","cube":"U","stash":"A","i0":"1","i1":"2","i2":"3","i3":"4"}
 		var shift := Vector2(-3,17) if id=="ruins" else Vector2(-3,-8)
-		draw_string(ThemeDB.fallback_font,_point(View.LOCATIONS[id])+shift,names[id],HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#fffdf5"))
+		if id in TradeSign.MOTIFS: shift = Vector2(-3,4)
+		var ink := Color("#0b211e") if id in TradeSign.MOTIFS else Color("#fffdf5")
+		draw_string(ThemeDB.fallback_font,_point(View.LOCATIONS[id])+shift,names[id],HORIZONTAL_ALIGNMENT_LEFT,-1,11,ink)
 	if not _objective.is_empty():
 		var objective_point := _point(View.LOCATIONS[_objective])
 		draw_arc(objective_point,10.0,0.0,TAU,32,Color("#f5cf75"),2.0,true)

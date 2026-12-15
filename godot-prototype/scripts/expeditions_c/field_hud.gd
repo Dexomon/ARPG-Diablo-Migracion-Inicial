@@ -4,6 +4,16 @@ signal menu_requested
 const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 const Symbols = preload("res://scripts/ui/skill_symbols.gd")
 const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
+const Readout = preload("res://scripts/expeditions_c/hud_readout.gd")
+const FRAME = preload("res://assets/edran_obsidian_c/hud/spine.svg")
+const BEZEL = preload("res://assets/edran_obsidian_c/hud/bezel.svg")
+const GLASS = preload("res://assets/edran_obsidian_c/hud/glass.svg")
+const SLOT = preload("res://assets/edran_obsidian_c/hud/socket.svg")
+const POTION = preload("res://assets/edran_obsidian_c/hud/elixir.svg")
+const ATTACK = preload("res://assets/edran_obsidian_c/hud/strike.svg")
+const LETTER = preload("res://assets/edran_obsidian_c/LiberationSans-Bold.ttf")
+const DIM := Color("#c0c9cb")
+const JADE := Color("#93e9c2")
 const INK := Color("#f9ecd4")
 const GOLD := Color("#d5ae70")
 const TEAL := Color("#87ddc8")
@@ -87,21 +97,9 @@ func update_state(actor, region: String, trail: String, hint: String, info: Stri
 			for id in state.slots:
 				var skill := Catalog.get_skill(id)
 				_skills.append({"glyph":_symbols.skill_icon(id), "unlock":skill.unlockLevel,"name":skill.name})
+		var busy: bool = actor.attack_timer>0 or actor.dodge_timer>0 or actor.skill_timer>0 or not actor.active or actor.inventory_open
 		for i in _skills.size():
-			var status: Dictionary = actor.skill_runtime.inspection(i)
-			var busy: bool = actor.attack_timer>0 or actor.dodge_timer>0 or actor.skill_timer>0 or not actor.active or actor.inventory_open
-			_skills[i].ready = status.allowed and not busy
-			var caption := ""
-			match status.reason:
-				"locked": caption = "Nv %d" % _skills[i].unlock
-				"resource": caption = "Sin recurso"
-				"pending": caption = "Pendiente"
-				"return": caption = "Volver"
-				"channel": caption = "Canal"
-				_: caption = "%.1f" % status.remaining if status.remaining > 0 else ("Espera" if busy else "")
-			if status.get("charges",-1)>=0 and status.reason not in ["locked","pending","return","channel"]:
-				caption = "%d/2" % status.charges + (" · "+caption if not caption.is_empty() else "")
-			_skills[i].status = caption
+			Readout.skill(_skills[i],actor.skill_runtime.inspection(i),busy)
 	else:
 		_skill_key = ""
 		_skills.clear()
@@ -114,30 +112,37 @@ func _bar(x: float, y: float, width: float, value: float, tint: Color, height: f
 	draw_rect(Rect2(x,y,width,height),Color("#293342"))
 	draw_rect(Rect2(x,y,width * clampf(value,0,1),height),tint)
 
-func _vial(center: Vector2, fraction: float, tint: Color, label: String, amount: String) -> void:
-	# Faceted crystal with a clipped waterline and a halo at its rim.
-	var frame := PackedVector2Array()
-	for i in range(8):
-		var angle: float = TAU * (i + 0.5) / 8.0
-		frame.append(center + Vector2(cos(angle),sin(angle)) * 45)
-	draw_colored_polygon(frame, BLACK)
-	frame.append(frame[0])
-	draw_polyline(frame,GOLD,1.6,true)
-	draw_arc(center,37,0,TAU,48,Color("#705c46"),2,true)
-	var ratio := clampf(fraction,0,1)
-	if ratio >= 0.99999:
+func _engrave(pos: Vector2, width: float, value: String, color: Color, px: int) -> void:
+	# Preserve full counts and timer text when values grow late in the game.
+	var measured := LETTER.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+	if measured > width:
+		px = maxi(8,floori(px*width/measured))
+	draw_string(LETTER,pos+Vector2.DOWN,value,HORIZONTAL_ALIGNMENT_CENTER,width,px,Color.BLACK)
+	draw_string(LETTER,pos,value,HORIZONTAL_ALIGNMENT_CENTER,width,px,color)
+
+func _vial(x: float, current: float, maximum: float, tint: Color, caption: String, shield: int = 0) -> void:
+	var center := Vector2(x,0)
+	var fraction := Readout.ratio(current,maximum)
+	if fraction >= .99999:
 		draw_circle(center,34,tint)
-	elif ratio > 0.00001:
-		var arc := acos(1.0-2.0*ratio)
+	elif fraction > .00001:
+		var arc := acos(1.0-2.0*fraction)
 		var pool := PackedVector2Array()
 		for i in range(41):
-			var a: float = PI/2 - arc + (2.0*arc*i/40.0)
-			pool.append(center + Vector2(cos(a),sin(a)) * 34)
+			var a := PI*.5-arc+2.0*arc*i/40.0
+			pool.append(center+Vector2(cos(a),sin(a))*34)
 		draw_colored_polygon(pool,tint)
-		draw_line(pool[0],pool[40],tint.lightened(0.48),1.5,true)
-	draw_rect(Rect2(center.x-36,center.y-13,72,26),Color("#090e18a8"))
-	_text(center+Vector2(-40,5),80,amount,INK,15)
-	_text(center+Vector2(-52,61),104,label,GOLD,12)
+		draw_line(pool[0],pool[40],tint.lightened(.52),1.5,true)
+	draw_texture_rect(GLASS,Rect2(x-36,-36,72,72),false)
+	draw_rect(Rect2(x-33,-13,66,27),Color("#090e18b5"))
+	_engrave(Vector2(x-32,2),64,str(int(current)),Color.WHITE,17)
+	_engrave(Vector2(x-30,13),60,"/ %d" % int(maximum),INK,11)
+	draw_rect(Rect2(x-43,48,86,18),BLACK)
+	_engrave(Vector2(x-42,61),84,caption,GOLD,12)
+	if shield>0:
+		draw_arc(center,38,PI*1.15,PI*1.85,28,TEAL,2.8,true)
+		draw_rect(Rect2(x-32,-36,64,15),Color("#092624f5"))
+		_engrave(Vector2(x-31,-24),62,"+%d" % shield,JADE,12)
 
 func _danger_hint(mid: float, bottom: float) -> void:
 	var title := "Alejate del círculo"
@@ -155,7 +160,7 @@ func _danger_hint(mid: float, bottom: float) -> void:
 	elif _actor.skill_timer > 0 or _actor.attack_timer > 0:
 		evade = "En acción"
 	var width := minf(size.x-24, 528)
-	var top := bottom-112
+	var top := bottom-120
 	var left := mid-width*.5
 	var accent := Color("#ffb785")
 	draw_rect(Rect2(left,top,width,62),BLACK)
@@ -234,29 +239,101 @@ func _draw() -> void:
 		_text(Vector2(mid-280,bottom-73),560,_hint,INK,16)
 	_draw_combat_bar(mid,bottom)
 
-func _draw_combat_bar(mid: float,bottom: float) -> void:
-	var scale_factor := minf(1.0,size.x/850.0)
-	draw_set_transform(Vector2(mid,bottom),0,Vector2.ONE*scale_factor)
-	draw_rect(Rect2(-293,-40,586,87),BLACK)
-	draw_line(Vector2(-280,-40),Vector2(280,-40),GOLD,1)
-	var hp: float = _actor.health.current
-	_vial(Vector2(-307,0),hp/_actor.health.maximum,Color("#ac3346"),"VIDA",str(int(hp)))
-	_vial(Vector2(307,0),_actor.abilities.resource/_actor.abilities.maximum,Color("#196f93"),"RECURSO",str(int(_actor.abilities.resource)))
+func _draw_combat_bar(mid: float, bottom: float) -> void:
+	var factor := Readout.bar_scale(size.x,combat_only)
+	if factor <= 0: return
+	var origin := Vector2(mid,bottom)
+	draw_set_transform(origin,0,Vector2.ONE*factor)
+	draw_texture_rect(FRAME,Rect2(-324,-54,648,108),false)
+	var rim := Rect2(-396,-54,124,108)
+	draw_texture_rect(BEZEL,rim,false)
+	draw_set_transform(origin,0,Vector2(-factor,factor))
+	draw_texture_rect(BEZEL,rim,false)
+	draw_set_transform(origin,0,Vector2.ONE*factor)
+	var shield: int = _actor.skill_runtime.shield if _actor.skill_runtime!=null else 0
+	_vial(-320,_actor.health.current,_actor.health.maximum,Color("#c83244"),"VIDA",shield)
+	var cls: String = _actor.character_class
+	var hue := Color(Readout.RESOURCE_COLORS.get(cls,"#196f93"))
+	var title: String = Readout.RESOURCE_NAMES.get(cls,"Recurso")
+	_vial(320,_actor.abilities.resource,_actor.abilities.maximum,hue,title.to_upper())
 	for i in _skills.size():
-		var slot: Dictionary = _skills[i]
-		var x: float = -228.0+i*76.0
-		var tint := GOLD if slot.ready else Color("#686a75")
-		draw_rect(Rect2(x+4,-34,68,59),Color("#192530"))
-		draw_rect(Rect2(x+4,-34,68,59),tint,1.0)
-		if slot.glyph:
-			draw_texture_rect(slot.glyph,Rect2(x+20,-32,36,36),false,Color.WHITE if slot.ready else Color("#656973"))
-		_text(Vector2(x+4,19),68,str(i+1)+" "+slot.status,tint,13)
-	_bar(-223,32,446,float(_progress.xp)/maxf(1.0,_progress.required),GOLD,4)
-	_bar(-223,39,446,_actor.stamina/_actor.STAMINA_MAX,TEAL,3)
-	for count in range(1,4):
-		var tick: float = -223.0+446.0*count*_actor.DODGE_COST/_actor.STAMINA_MAX
-		draw_line(Vector2(tick,38),Vector2(tick,44),BLACK,2)
-	_text(Vector2(-275,-6),46,"Q",GOLD,16)
-	_text(Vector2(-275,16),46,"Lista" if _actor.potion_cooldown<=0 else "%ds"%ceili(_actor.potion_cooldown),INK,12)
-	_text(Vector2(227,-6),48,"F",GOLD,14)
-	_text(Vector2(227,16),48,"%.1fs"%_actor.cooldown if _actor.cooldown>0 else "Ataque",INK,12)
+		_draw_socket(-190.0+i*76.0,i+1,_skills[i])
+	_draw_action(-251,POTION,"Q","Lista" if _actor.potion_cooldown<=0 else "%ds"%ceili(_actor.potion_cooldown),_actor.potion_cooldown<=0)
+	_draw_action(251,ATTACK,"F","Ataque" if _actor.cooldown<=0 else Readout.seconds(_actor.cooldown),_actor.cooldown<=0)
+	_draw_tracks()
+	_draw_inspection(origin,factor,title)
+	draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
+
+func _draw_socket(x: float, number: int, slot: Dictionary) -> void:
+	var rim := Color.WHITE if slot.ready else Color("#909eac")
+	draw_texture_rect(SLOT,Rect2(x-34,-36,68,62),false,rim)
+	var light := JADE if slot.ready else DIM
+	_engrave(Vector2(x-32,-21),14,str(number),INK,14)
+	if slot.glyph:
+		draw_texture_rect(slot.glyph,Rect2(x-16,-32,38,38),false,Color.WHITE if slot.ready else Color("#92979e"))
+	if slot.charges >= 0:
+		for i in 2:
+			var point := Vector2(x+27,-22+i*10)
+			draw_circle(point,3.2,Color("#18342e"),true,-1,true)
+			draw_circle(point,3.2,GOLD,false,1,true)
+			if i<slot.charges: draw_circle(point,2.4,JADE,true,-1,true)
+	if slot.refill >= 0:
+		_bar(x-28,5,56,slot.refill,TEAL if slot.charges>0 else GOLD,2)
+	if slot.status.is_empty():
+		draw_line(Vector2(x-15,15),Vector2(x+15,15),Color("#477961"),1)
+		draw_circle(Vector2(x,15),3,JADE,true,-1,true)
+	else:
+		if slot.reason=="resource": light = Color("#ffb5a1")
+		_engrave(Vector2(x-31,19),62,slot.status,light,12)
+
+func _draw_action(x: float, symbol: Texture2D, key: String, caption: String, available: bool) -> void:
+	draw_texture_rect(symbol,Rect2(x-12,-32,24,24),false,Color.WHITE if available else Color("#b6afb4"))
+	if symbol==POTION and not available:
+		var remaining := Readout.ratio(_actor.potion_cooldown,_actor.POTION_RECHARGE_SECONDS)
+		draw_arc(Vector2(x,-20),14,-PI*.5,TAU*remaining-PI*.5,32,GOLD,1.6,true)
+	_engrave(Vector2(x-18,5),36,key,GOLD,15)
+	_engrave(Vector2(x-21,20),42,caption,INK if available else DIM,12)
+
+func _draw_tracks() -> void:
+	var xp := Readout.ratio(_progress.xp,_progress.required)
+	_bar(-226,30,452,xp,GOLD,4)
+	_bar(-226,36,452,Readout.ratio(_actor.stamina,_actor.STAMINA_MAX),TEAL,4)
+	for tick in range(1,10):
+		var pos := -226+45.2*tick
+		draw_line(Vector2(pos,30),Vector2(pos,34),BLACK,1)
+	var step := Readout.ratio(_actor.DODGE_COST,_actor.STAMINA_MAX)
+	if step>0:
+		for count in range(1,ceili(1.0/step)):
+			var cut := -226+452.0*count*step
+			draw_line(Vector2(cut,35),Vector2(cut,41),BLACK,2)
+	var kind := "P" if _progress.phase=="paragon" else "XP"
+	_engrave(Vector2(-277,39),49,"%s %d%%"%[kind,floori(xp*100)],INK,11)
+	var reserves := floori(_actor.stamina/_actor.DODGE_COST)
+	# One chevron per side of the movement glyph. Count measures energy only.
+	var accent := TEAL if reserves>0 else DIM
+	for x in [239,244]:
+		draw_line(Vector2(x,31),Vector2(x+3,35),accent,1.6,true)
+		draw_line(Vector2(x+3,35),Vector2(x,39),accent,1.6,true)
+	_engrave(Vector2(248,39),22,"×%d"%reserves,accent,12)
+
+func _draw_inspection(origin: Vector2, factor: float, resource: String) -> void:
+	# This canvas ignores mouse input, so aiming and clicks still reach the world.
+	if _actor.inventory_open or get_tree().paused or not _actor.active: return
+	if not warning.is_empty() or not station.is_empty() or not _hint.is_empty(): return
+	var point := (get_local_mouse_position()-origin)/factor
+	var lines := PackedStringArray()
+	var index := Readout.hover_index(point,_skills.size())
+	if index>=0:
+		lines = Readout.description(_skills[index],resource)
+	elif Rect2(-276,28,552,16).has_point(point):
+		var label := "Paragon" if _progress.phase=="paragon" else "Experiencia"
+		lines.append("%s   ·   %d / %d" % [label,_progress.xp,_progress.required])
+		lines.append("Aguante %d / %d   ·   %d por esquiva" % [_actor.stamina,_actor.STAMINA_MAX,_actor.DODGE_COST])
+	else:
+		return
+	var x := clampf(point.x,-104,104)-188
+	var panel := Rect2(x,-112,376,51)
+	draw_rect(panel,BLACK)
+	draw_rect(panel,GOLD,false,1)
+	_engrave(Vector2(x+6,-92),364,lines[0],GOLD,15)
+	_engrave(Vector2(x+6,-73),364,lines[1],INK,14)
