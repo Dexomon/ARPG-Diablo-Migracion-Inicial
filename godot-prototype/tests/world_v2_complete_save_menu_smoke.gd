@@ -35,9 +35,15 @@ func _gate(game,to:String)->Dictionary:
 	return {}
 
 func _exercise(game)->void:
+	game._menu._toggle_editor()
+	game._menu._editor._select_channel("cloth")
+	game._menu._editor._color(Color("#3768c5"))
+	var look:Dictionary=game._menu.appearance_for("guerrero")
+	if not check(look.get("colors",{}).get("cloth")=="3768c5","actual expedition appearance editor"):return
 	game._embark(0,"hub/act-0")
 	if not check(game._started and game._checkpoint_allowed and game._checkpoint_can_save(),"actual expedition ready"):return
 	var hero=game._actor
+	check(hero.appearance==look and game._rewards.appearance==look,"appearance bound to actor and reward profile")
 	# The old character checkpoint remains a separate, recoverable journal.
 	if not check(game._save_character(),"old character-only journal"):return
 	var legacy:Dictionary=game._checkpoint.load_latest(game._battle)
@@ -76,6 +82,7 @@ func _exercise(game)->void:
 	game._command("load")
 	if not check(game._started and game._actor!=hero and not game._menu.visible and not paused,"menu installs fresh scene and closes pause"):return
 	hero=game._actor
+	check(hero.appearance==look and game._rewards.appearance==look,"appearance survives complete save/menu restore")
 	check(game._rewards.workshop_owner()==owner and hero.health.current==hp and hero.stamina==64.0 and hero.potion_cooldown==9.0,"character and session restored")
 	check(game._last_rift_result==terminal and game._rift_serial==1,"last rift preserved through start session")
 	check(game._journey.defeated_for("f0").has(member.id),"regional defeat preserved")
@@ -89,4 +96,5 @@ func _exercise(game)->void:
 	game._command("ask_load_character")
 	game._command("load_character")
 	check(game._journey.current()=="hub/act-0" and game._rewards.workshop_owner()!=owner and game._journey.defeated_for("f0").is_empty(),"explicit old character starts new expedition")
+	check(game._actor.appearance==look,"appearance survives character-only restore")
 	check(game._full_checkpoint.load_latest(game._battle).sequence==1,"loading legacy does not overwrite full checkpoint")
