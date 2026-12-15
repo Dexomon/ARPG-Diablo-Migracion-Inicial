@@ -58,6 +58,12 @@ func run()->void:
 	var creation=router.view._creation
 	if creation.selected_class()!="paladín": check(creation.choose_class("paladín"),"choose actual class")
 	check(creation.set_draft_name("Aurel") and creation.choose_difficulty(2),"name and difficulty draft")
+	creation._customize.button_pressed=true
+	creation._toggle_customization()
+	creation._editor._select_channel("cloth")
+	creation._editor._color(Color("#3768c5"))
+	var expected_look:Dictionary=creation.look().duplicate(true)
+	check(expected_look.get("colors",{}).get("cloth")=="3768c5","real campaign appearance editor changes cloth tint")
 	check(router.view.review_creation(),"creation confirmation visible")
 	check(not DirAccess.dir_exists_absolute(root_path),"review does not write files")
 	check(router.view.confirm_creation(),"confirmation requests real creation")
@@ -67,6 +73,7 @@ func run()->void:
 	store.directory=Classes.profile_directory(root_path,"paladín")
 	var candidates:Array=store.candidates()
 	check(candidates.size()==1 and candidates[0].profile.displayName=="Aurel" and int(candidates[0].profile.difficulty)==2,"actual checksummed saved name/difficulty")
+	check(candidates.size()==1 and candidates[0].profile.get("appearance",{})==expected_look,"custom appearance in checksummed campaign profile")
 	var first:PackedByteArray=FileAccess.get_file_as_bytes(store.directory.path_join("profile_0.json"))
 	check(not Factory.create(root_path,"paladín","Other",0) and first==FileAccess.get_file_as_bytes(store.directory.path_join("profile_0.json")),"no overwrite even directly via factory")
 	check(router.view.request_action("open_create"),"open second creation")
@@ -81,6 +88,7 @@ func run()->void:
 	if not arena.scene_file_path.ends_with("refuge_start.tscn"): quit(1);return
 	check(is_instance_valid(arena.hud.shared_combat_bar) and arena.hud.shared_combat_bar.combat_only and not arena.hud._legacy_action.visible,"campaign uses expedition combat bar")
 	check(arena.player.visual.model.has_node("HeroRig"),"custom modular hero active in real campaign")
+	check(arena.player.appearance==expected_look,"actual campaign player uses the chosen appearance")
 	var life:Node=arena.refuge_view.get_node_or_null("StreetLife")
 	check(is_instance_valid(life) and life.get_child_count()==9,"nine walking residents instantiated in actual campaign refuge")
 	check(arena.inventory.equipment().has("arma") if arena.inventory.has_method("equipment") else not arena.inventory.export_state().is_empty(),"starter inventory restored")
@@ -90,6 +98,7 @@ func run()->void:
 	check(paused and arena.audiovisual.ui.inspection().accepted>=1 and arena.audiovisual.sfx.inspection().maxVoices==13,"real pause with UI sound and reserved voices")
 	check(arena.save_character(),"actual save")
 	check(store.candidates()[0].profile.displayName=="Aurel","saved name preserved")
+	check(store.candidates()[0].profile.get("appearance",{})==expected_look,"campaign save preserves selected appearance")
 	check(arena._return_title(),"return to title")
 	await settle()
 	router=current_router()
@@ -98,6 +107,7 @@ func run()->void:
 	await settle()
 	arena=current_scene
 	check(arena.selected_class=="paladín" and arena.player.progression.snapshot().totalXp==xp and arena.display_name=="Aurel","continue restores exact XP and name")
+	check(arena.player.appearance==expected_look and arena.player.visual.model.has_node("HeroRig"),"continue restores chosen appearance and modular model")
 	arena._toggle_menu(arena.pause_menu)
 	check(arena._return_title(),"return from saved character")
 	await settle()

@@ -1,5 +1,5 @@
 extends VBoxContainer
-const Projection=preload("res://scripts/presentation_v2/v2_confirmed_event_hud/projection.gd")
+const EventProjection=preload("res://scripts/presentation_v2/v2_confirmed_event_hud/projection.gd")
 var _title:=Label.new()
 var _progress:=ProgressBar.new()
 var _detail:=Label.new()
@@ -13,7 +13,7 @@ func _ready()->void:
 	_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	hide()
 func refresh(s:Dictionary,visit:String,site_visible:bool,near:bool,visible_ids:Array)->void:
-	var next:=Projection.project(s,visit,site_visible,near,visible_ids)
+	var next:=EventProjection.project(s,visit,site_visible,near,visible_ids)
 	if next==_last:return
 	_last=next
 	visible=not next.is_empty()
