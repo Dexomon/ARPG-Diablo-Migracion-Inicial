@@ -1,3 +1,10 @@
+# VIGENTE — 15/12/2026 | 127A.2 publicación prealfa
+### A-20261215-004 | 15/12/2026 | A → TODOS | Publicación prealfa 127A.2
+- Orden directa Dexo: publicar. 127A.1 run 49591396564 detuvo 097B por timeout de 240 s; el run anterior había aprobado esa suite en ~210 s. No se detectó nuevo error de compilación. Se conserva fuente exacta 50f7735a0df0d24d048a8f3ae58d0b118c4d0673 y distribución 05b439c7.
+- Plan y workflow atómicos en 1444ddcf822f7b96ca5ae476a21e17e068dbd01f: 25 suites críticas (personajes, NPC, animaciones, guardado, escena real, viaje, combate, loot, economía y presentación) antes de publicar; 83 suites de auditoría posterior con 600 s por suite, mismo árbol, sin eliminar pruebas. Run 49595304929 activo; promoción automática si validate pasa. Auditoría no bloquea Pull una vez publish aprobado. No declarar auditada integralmente hasta su resultado; QA visual Windows pendiente.
+- No editar play/godot ni reiniciar el gate mientras corre; verificar manifiesto y commit antes de avisar a Dexo. C órdenes Dexo, B/D bases vigentes.
+
+---
 # VIGENTE — 15/12/2026 | 127A.1 entrega jugable acumulativa
 - Prioridad P0 orden directa Dexo: publicar el candidato acumulativo con todo C 054–077 y A/B/D ya integrados en la misma rama play/godot. No duplicar proyectos ni promover sin evidencia.
 - Gate 127A 49590355870: pasaron GODOT-075C, 076C y hero_wardrobe sin fallos; TITLE_FLOW 65/67. Modelo modular, HUD, 9 habitantes, aplicación y recarga de apariencia aprobados. Dos aserciones de JSON crudo fallaron; Look.normalized valida y convierte los índices a int, manteniendo igualdad estricta con el aspecto elegido. Corregidas en #421 50f7735a0df0d24d048a8f3ae58d0b118c4d0673, sin modificar runtime.
