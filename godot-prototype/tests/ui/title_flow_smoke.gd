@@ -79,6 +79,10 @@ func run()->void:
 	var arena=current_scene
 	check(arena.scene_file_path.ends_with("refuge_start.tscn") and arena.selected_class=="paladín" and arena.display_name=="Aurel" and arena.difficulty==2 and arena.in_refuge and arena.calibrated,"load real character in refuge")
 	if not arena.scene_file_path.ends_with("refuge_start.tscn"): quit(1);return
+	check(is_instance_valid(arena.hud.shared_combat_bar) and arena.hud.shared_combat_bar.combat_only and not arena.hud._legacy_action.visible,"campaign uses expedition combat bar")
+	check(arena.player.visual.model.has_node("HeroRig"),"custom modular hero active in real campaign")
+	var life:Node=arena.refuge_view.get_node_or_null("StreetLife")
+	check(is_instance_valid(life) and life.get_child_count()==9,"nine walking residents instantiated in actual campaign refuge")
 	check(arena.inventory.equipment().has("arma") if arena.inventory.has_method("equipment") else not arena.inventory.export_state().is_empty(),"starter inventory restored")
 	arena.player.progression.grant("title-flow-xp",500)
 	var xp:int=arena.player.progression.snapshot().totalXp

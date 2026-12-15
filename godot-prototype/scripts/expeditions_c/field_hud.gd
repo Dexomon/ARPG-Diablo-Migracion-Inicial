@@ -26,6 +26,8 @@ var _skills: Array[Dictionary] = []
 var _progress := {}
 var _font: Font
 var _skill_key := ""
+## Campaign uses this exact combat bar; its own quest/return panels remain.
+var combat_only := false
 var _button := Button.new()
 var rift_mount := VBoxContainer.new()
 
@@ -39,7 +41,9 @@ func _ready() -> void:
 	_button.position = Vector2(18,16)
 	_button.pressed.connect(func(): menu_requested.emit())
 	add_child(_button)
+	_button.visible = not combat_only
 	add_child(rift_mount)
+	rift_mount.visible = not combat_only
 	rift_mount.position = Vector2(20,135)
 	rift_mount.custom_minimum_size.x = 320
 	rift_mount.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -85,8 +89,19 @@ func update_state(actor, region: String, trail: String, hint: String, info: Stri
 				_skills.append({"glyph":_symbols.skill_icon(id), "unlock":skill.unlockLevel,"name":skill.name})
 		for i in _skills.size():
 			var status: Dictionary = actor.skill_runtime.inspection(i)
-			_skills[i].ready = status.allowed
-			_skills[i].status = "Nv %d" % _skills[i].unlock if status.reason == "locked" else ("%.1f" % status.remaining if status.remaining > 0 else "")
+			var busy: bool = actor.attack_timer>0 or actor.dodge_timer>0 or actor.skill_timer>0 or not actor.active or actor.inventory_open
+			_skills[i].ready = status.allowed and not busy
+			var caption := ""
+			match status.reason:
+				"locked": caption = "Nv %d" % _skills[i].unlock
+				"resource": caption = "Sin recurso"
+				"pending": caption = "Pendiente"
+				"return": caption = "Volver"
+				"channel": caption = "Canal"
+				_: caption = "%.1f" % status.remaining if status.remaining > 0 else ("Espera" if busy else "")
+			if status.get("charges",-1)>=0 and status.reason not in ["locked","pending","return","channel"]:
+				caption = "%d/2" % status.charges + (" · "+caption if not caption.is_empty() else "")
+			_skills[i].status = caption
 	else:
 		_skill_key = ""
 		_skills.clear()
@@ -154,6 +169,9 @@ func _draw() -> void:
 		return
 	var mid := size.x/2
 	var bottom := size.y-72
+	if combat_only:
+		_draw_combat_bar(mid,bottom)
+		return
 	var stats := "Nv %d" % _progress.level
 	if _progress.level == 70:
 		stats += " · P%d" % _progress.paragonRank
@@ -214,6 +232,9 @@ func _draw() -> void:
 	elif not _hint.is_empty():
 		draw_rect(Rect2(mid-285,bottom-96,570,34),BLACK)
 		_text(Vector2(mid-280,bottom-73),560,_hint,INK,16)
+	_draw_combat_bar(mid,bottom)
+
+func _draw_combat_bar(mid: float,bottom: float) -> void:
 	var scale_factor := minf(1.0,size.x/850.0)
 	draw_set_transform(Vector2(mid,bottom),0,Vector2.ONE*scale_factor)
 	draw_rect(Rect2(-293,-40,586,87),BLACK)
@@ -237,5 +258,5 @@ func _draw() -> void:
 		draw_line(Vector2(tick,38),Vector2(tick,44),BLACK,2)
 	_text(Vector2(-275,-6),46,"Q",GOLD,16)
 	_text(Vector2(-275,16),46,"Lista" if _actor.potion_cooldown<=0 else "%ds"%ceili(_actor.potion_cooldown),INK,12)
-	_text(Vector2(227,-6),48,"I  /  K",GOLD,14)
-	_text(Vector2(227,16),48,"Tab",INK,12)
+	_text(Vector2(227,-6),48,"F",GOLD,14)
+	_text(Vector2(227,16),48,"%.1fs"%_actor.cooldown if _actor.cooldown>0 else "Ataque",INK,12)

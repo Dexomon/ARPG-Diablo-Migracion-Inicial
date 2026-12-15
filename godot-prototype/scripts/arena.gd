@@ -292,7 +292,7 @@ func _ready() -> void:
 	player.action_trace=action_trace
 	player.configure_feedback_pool("--pooled-feedback" in args)
 	player.character_class = selected_class
-	player.appearance = appearance
+	player.appearance = Look.defaults(selected_class) if calibrated and not admin_training and appearance.is_empty() and "--legacy-ui" not in args else appearance
 	if inventory.mode() == "loot2":
 		player.progression = restored.progression if not restored.is_empty() else Progression.new(equipment_stats.required)
 	paragon = restored.paragon if not restored.is_empty() else Paragon.new(player.progression)
@@ -359,6 +359,8 @@ func _ready() -> void:
 	camera.current = true
 	_update_camera(1.0)
 	add_child(hud)
+	if calibrated and not admin_training and "--legacy-ui" not in args:
+		hud.enable_shared_combat_bar()
 	hud.return_requested.connect(func():
 		if not player.inventory_open and region_journey!=null:
 			player.block_menu_click=true

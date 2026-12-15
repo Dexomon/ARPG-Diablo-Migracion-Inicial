@@ -277,6 +277,9 @@ func _resume_character()->bool:
 		return false
 	return _install_prepared_checkpoint(prepared)
 
+func _restored_appearance(cls:String, saved:Dictionary)->Dictionary:
+	return saved.duplicate(true)
+
 func _install_prepared_checkpoint(prepared:Dictionary,full:bool=false)->bool:
 	var rewards:PilotRewards=prepared.rewards
 	var level:int=rewards.inventory.level
@@ -303,7 +306,7 @@ func _install_prepared_checkpoint(prepared:Dictionary,full:bool=false)->bool:
 		return false
 	var actor:=Player.new()
 	actor.character_class=cls
-	actor.appearance = rewards.appearance.duplicate(true)
+	actor.appearance = _restored_appearance(cls,rewards.appearance)
 	actor.calibrated=true
 	actor.combat_bridge=_battle
 	actor.progression=rewards.progression_authority()
@@ -342,6 +345,7 @@ func _install_prepared_checkpoint(prepared:Dictionary,full:bool=false)->bool:
 	_view.add_child(pop)
 	_journey=journey
 	_rewards=rewards
+	_rewards.appearance=actor.appearance.duplicate(true)
 	_contracts=contracts
 	_return_region.clear()
 	_dungeon_results.clear()
