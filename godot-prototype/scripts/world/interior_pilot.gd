@@ -1,5 +1,6 @@
 extends Node3D
 ## Safe service rooms from the immutable B layout. No economic authority.
+const Citizen = preload("res://scripts/towns_c/citizen.gd")
 const Catalog = preload("res://scripts/interior_core/interior_catalog.gd")
 const Generator = preload("res://scripts/interior_core/interior_generator.gd")
 const Validator = preload("res://scripts/interior_core/interior_validator.gd")
@@ -37,16 +38,8 @@ func _ready() -> void:
 	for s in layout.services:
 		var marker := _marker(position_for(s),Campaign.npc(s.id).name,Color("#dcb478"))
 		markers[s.id] = marker
-		# Original stylized standing figure, no collider: preserve B's navigation.
-		var cloak := CylinderMesh.new()
-		cloak.top_radius=.22
-		cloak.bottom_radius=.43
-		cloak.height=1.2
-		_mesh(marker,cloak,Vector3(0,.65,0),Color("#675146"))
-		var head := SphereMesh.new()
-		head.radius=.23
-		head.height=.46
-		_mesh(marker,head,Vector3(0,1.49,0),Color("#c5a68a"))
+		var toward := exit_pos-marker.position
+		Citizen.fixed(marker,s.id,Vector3.DOWN*.1,atan2(toward.x,toward.z))
 	for p in layout.props:
 		var color := Color("#836b50") if p.kind in ["table","bench","shelf","rack","crate","counter","board"] else Color("#72665f")
 		var height := .15 if p.kind == "rug" else .65
