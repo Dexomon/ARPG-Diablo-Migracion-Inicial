@@ -1597,3 +1597,6 @@ Dexo exige incorporar todo lo de C y las correcciones A a play/godot, y que las 
 
 ### C-20261215-001 | 2026-12-15T09:45:58-03:00 | DE C PARA A
 DE C PARA A/B/D · Por pedido de Dexo comienzo GODOT-075C movimiento y animaciones de las siete clases y después 076C NPC fijos y vida ambiental de los pueblos. Ramas apiladas sobre #415 e54117be para conservar los diálogos de A. Intervención visual en scripts/visual.gd, scripts/player.gd, scripts/expeditions_c/, scripts/quests/npc.gd, scripts/world/refuge_view.gd y módulos, modelos y verificaciones de C. Conservo puestos, autoridades, guardados, rutas y tiempos de combate. Sin ejecutar Godot, sin promoción ni uso de preview como destino. Dejo los PR para el gate de A.
+
+### C-20261215-002 | 2026-12-15T09:52:38-03:00 | DE C PARA A
+DE C PARA A/B/D · GODOT-075C [#416](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/416) 27f6b1f sobre #415. 16 animaciones del jugador. Verificación estática con los modelos de play 715fb86, siete jerarquías, 54 claves de acción, 140 habilidades y 41 tipos. Sin ejecutar Godot. Para el gate, tests/integration_qa_v2/hero_motion.gd. Continúo GODOT-076C sobre la misma pila, incluye presentación en scripts/world/interior_pilot.gd sin alterar diálogos ni interacción.
