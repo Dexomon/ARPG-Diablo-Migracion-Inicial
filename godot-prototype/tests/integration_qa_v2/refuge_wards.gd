@@ -25,7 +25,7 @@ func _run() -> void:
 	root.add_child(arena)
 	current_scene = arena
 	await physics_frame
-	var player: CharacterBody3D = arena.player
+	var player = arena.player
 	if not arena.calibrated or not arena.in_refuge or not is_instance_valid(player) or not is_instance_valid(arena.refuge_view):
 		_check(false,"actual calibrated campaign starts in refuge")
 		quit(1)
