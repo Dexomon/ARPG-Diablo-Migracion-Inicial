@@ -92,6 +92,9 @@ func _new_population() -> Population:
 	pop.defeat_recorded.connect(_display.kill)
 	return pop
 
+func _restored_appearance(cls:String,saved:Dictionary)->Dictionary:
+	return Menu.Editor.Look.defaults(cls) if saved.is_empty() else saved.duplicate(true)
+
 func _full_save_exists() -> bool:
 	return is_instance_valid(_full_checkpoint) and _full_checkpoint.has_files()
 

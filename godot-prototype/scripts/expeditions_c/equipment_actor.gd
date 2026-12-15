@@ -38,11 +38,17 @@ func _remember_bag() -> void:
 # Campaign calls this only after a ground pickup. Expedition receipts are
 # asynchronous so use a deferred call outside the workshop's transaction.
 func first_pickup(item: Dictionary) -> bool:
+	# Deferred auto-equip may run after loading another expedition. Never
+	# mutate a retired inventory or access a detached anchor transform.
+	if not is_inside_tree() or _inventory == null or is_queued_for_deletion():
+		return false
 	if not _first_pickup or _inventory.equipment().has("arma") or Arsenal.describe(item).is_empty():
 		return false
 	return _inventory.equip(item.id)
 
 func _refresh() -> void:
+	if not is_inside_tree() or _inventory == null or is_queued_for_deletion():
+		return
 	var equipment := _inventory.equipment()
 	if _doll != null: _doll.call("wear",equipment.keys())
 	var weapon: Dictionary = equipment.get("arma", {})
@@ -70,7 +76,7 @@ func _refresh() -> void:
 		return
 	_base = spec.base
 	for hand in spec.hands:
-		if not _anchors.has(hand):
+		if not _anchors.has(hand) or not is_instance_valid(_anchors[hand]) or not _anchors[hand].is_inside_tree():
 			continue
 		var model := scene.instantiate() as Node3D
 		if model == null:
