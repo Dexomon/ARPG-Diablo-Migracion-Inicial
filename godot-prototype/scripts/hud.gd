@@ -40,8 +40,8 @@ var _expanded:=false
 var _details: PanelContainer
 var _pause: Label
 var _root: Control
-const RESOURCE_NAMES := {"guerrero":"Furia","cazador":"Energía","arcanista":"Maná","paladín":"Fe","asesino":"Combo","nigromante":"Esencia","monje":"Ki"}
-const RESOURCE_COLORS := {"guerrero":"#c47b43","cazador":"#d9b858","arcanista":"#579bda","paladín":"#d3b85f","asesino":"#a285cb","nigromante":"#69b887","monje":"#69b2d0"}
+const RESOURCE_NAMES := FieldHUD.Readout.RESOURCE_NAMES
+const RESOURCE_COLORS := FieldHUD.Readout.RESOURCE_COLORS
 var _resource_cls := ""
 var _target_panel: PanelContainer
 var _target_name: Label

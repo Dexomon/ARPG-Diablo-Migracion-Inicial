@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="216" viewBox="0 0 124 108">
+ <defs>
+  <linearGradient id="rim" x1=".18" y1=".05" x2=".67" y2="1">
+   <stop stop-color="#fff3c6"/><stop offset=".19" stop-color="#bb8746"/><stop offset=".34" stop-color="#765038"/><stop offset=".56" stop-color="#ffdfa1"/><stop offset=".77" stop-color="#966633"/><stop offset=".97" stop-color="#f7d695"/>
+  </linearGradient>
+  <linearGradient id="fern" x2="1" y2="1">
+   <stop stop-color="#47655a"/><stop offset=".42" stop-color="#112620"/><stop offset="1" stop-color="#0a120f"/>
+  </linearGradient>
+ </defs>
+ <!-- Optical centre (76,54); mirrored on the resource side. -->
+ <path d="M40 87Q34 83 18 80L27 78L9 63L20 65Q11 50 3 26Q20 39 32 37Q28 30 13 13Q46 19 59 12L76 3L90 12Q102 10 114 9L110 25L122 54L110 83L113 94L92 92L76 102L62 96L29 96Z" fill="#09120f" stroke="#050b0c" stroke-width="4"/>
+ <path d="M44 84Q31 78 20 80L31 77L11 63L24 67Q11 53 3 26Q18 38 35 38L15 14Q38 22 62 13L42 92L28 94Z" fill="url(#fern)" stroke="url(#rim)" stroke-width="1.5"/>
+ <path d="M38 71Q16 54 8 34L31 44L43 64L31 57L21 46L28 57ZM45 36L22 19L51 25L33 24Z" fill="url(#rim)"/>
+ <path d="M42 40L29 31L29 27L44 30M42 74L29 68L38 80L31 78M40 82L32 89L47 84" fill="none" stroke="#ca9d5c"/>
+ <circle cx="76" cy="54" r="43" fill="url(#fern)" stroke="url(#rim)" stroke-width="2"/>
+ <circle cx="76" cy="54" r="39.5" stroke="#674b32" stroke-width="2" fill="none"/>
+ <circle cx="76" cy="54" r="37.5" stroke="#e6ba6f" stroke-width=".8" fill="none"/>
+ <circle cx="76" cy="54" r="35" stroke="url(#rim)" stroke-width="2" fill="#091112"/>
+ <path d="M46 33Q49 17 68 13L76 4L85 13L107 11L99 19L89 16L95 21L84 18L76 24L68 18L59 21L65 16ZM54 82L69 90L76 86L83 90L99 82L92 93L76 100L60 93Z" fill="url(#rim)" stroke="#44321d"/>
+ <path d="M76 7L82 14L76 21L70 14ZM76 89L81 93L76 98L71 93Z" fill="#0e493b" stroke="#161a14"/>
+ <path d="M76 8L80 14L76 18L74 14ZM76 90L79 93L75 95Z" fill="#89efc6"/>
+ <path d="M44 34L40 47L45 54L40 61L44 73L36 64L28 54L36 44ZM111 39L114 48L109 54L114 60L111 69L122 54Z" fill="url(#rim)" stroke="#312416"/>
+ <path d="M37 48L41 54L37 60L32 54ZM116 51L118 54L116 57L113 54Z" fill="#14382f"/>
+</svg>
