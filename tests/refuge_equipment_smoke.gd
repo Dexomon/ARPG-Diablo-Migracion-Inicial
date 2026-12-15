@@ -24,7 +24,7 @@ func _run() -> void:
 		return
 	var player = scene.player
 	verify(scene.in_refuge and scene.refuge_map.visible and scene.remaining == 0 and get_nodes_in_group("enemies").is_empty(),"main scene starts in safe physical refuge")
-	verify(scene.refuge_view.get_child_count() > 40 and player.global_position.distance_to(scene.RefugeView.SPAWN) < 0.3,"original scenery and spawn")
+	verify(scene.refuge_view.get_node("FortifiedRefuge").find_children("*","MeshInstance3D",true,false).size() > 40 and player.global_position.distance_to(scene.RefugeView.SPAWN) < 0.3,"original scenery and spawn")
 	verify(not scene._interact() and scene.dungeon_run == null,"no remote entrance from spawn")
 	var inventory = scene.inventory
 	var old_hp: int = player.health.current

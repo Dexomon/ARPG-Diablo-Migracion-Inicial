@@ -46,11 +46,18 @@ for sector,lines in enumerate([outer,market,outer]):
                 assert -9<=cell[0]<9 and -13<=cell[1]<13 and cell not in blocked,(sector,line,cell)
 assert len(hubs)==5 and visitors==21
 print(f'{samples} samples across 11 routes for {visitors} visitors in the shared 5-hub layout, all stalls reserved.')
-trees=list(product((-10,10),(-21,-8,13,20)))
-lights=list(product((-5,5),(-7,7)))
-for line in old:
+# Include the extra residential loops, the half-width of each group and
+# the largest sidestep (.42 m) plus the personal radius (.38 m).
+plan=(root/'scripts/towns_c/quarter_plan.gd').read_text()
+solids=json.JSONDecoder().raw_decode(plan.split('const TOWN := ')[1])[0]['solids']
+quarters=json.JSONDecoder().raw_decode(streets.split('const QUARTERS := ')[1])[0]
+assert len(old)==5 and sum(r[0] for r in old)==9 and sum(r[0] for r in quarters)==10
+count=0
+for n,line in enumerate(old+quarters):
+    space=(0,.74,.93)[line[0]-1]+.80
     for x,z in points(line):
-        assert math.dist((x,z),(-4,0))>2.3
-        assert all(math.dist((x,z),p)>1.5 for p in lights+trees)
-        assert abs(x)<14.25 and -13.5<z<13
-print(f'{len(old)} refuge routes, {sum(r[0] for r in old)} visitors, clearance around well, trees, houses and lamps.')
+        count+=1
+        for cx,cz,w,d,h in solids:
+            dist=math.hypot(max(0,abs(x-cx)-w/2),max(0,abs(z-cz)-d/2))
+            assert dist>space,(n,x,z,space,dist,(cx,cz))
+print(f'{count} samples across {len(old)+len(quarters)} refuge routes, 19 residents clear of physical obstacles.')

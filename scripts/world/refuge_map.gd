@@ -15,20 +15,26 @@ func update_marker(position: Vector3, level: int) -> void:
 	_level = level
 	queue_redraw()
 func _point(p: Vector3) -> Vector2:
-	return Vector2((p.x+View.EXTENT)/(2*View.EXTENT),(p.z+View.EXTENT)/(2*View.EXTENT))*size
+	return Vector2.ONE*7 + Vector2((p.x+View.EXTENT)/(2*View.EXTENT),(p.z+View.EXTENT)/(2*View.EXTENT))*(size-Vector2.ONE*14)
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color("#081814"))
 	draw_rect(Rect2(Vector2(4,4),size-Vector2(8,8)),Color("#987845"),false,1)
-	draw_line(_point(Vector3(0,0,-23)),_point(Vector3(0,0,23)),Color("#967746"),7)
-	draw_line(_point(Vector3(-18,0,-15)),_point(Vector3(18,0,-15)),Color("#967746"),5)
-	draw_line(_point(Vector3(-18,0,4)),_point(Vector3(18,0,4)),Color("#967746"),5)
+	var unit := (size.x-14)/(2*View.EXTENT)
+	for lane in View.Plan.TOWN.roads:
+		draw_line(_point(Vector3(lane[0],0,lane[1])),_point(Vector3(lane[2],0,lane[3])),Color("#796246"),unit*lane[4],true)
+	for home in View.Plan.TOWN.buildings:
+		var corner := _point(Vector3(home[1]-home[3]*.5,0,home[2]-home[4]))
+		var box := Rect2(corner,Vector2(home[3],home[4])*unit)
+		draw_rect(box,Color("#977354") if home[0] in View.Plan.ROOMS else Color("#425850"))
+		draw_rect(box,Color("#c49d6e"),false,1)
 	for id in View.LOCATIONS:
 		if id == "training": continue
 		var entry := View.Catalog.get_activity(id)
 		var locked: bool = not entry.is_empty() and _level < entry.minLevel
 		draw_circle(_point(View.LOCATIONS[id]),5,Color("#e29080") if locked else Color("#9ae6c1"))
 		var names := {"crypt":"C","ruins":"R","caverns":"V","world":"W","training":"E","smith":"T","cube":"U","stash":"A","i0":"1","i1":"2","i2":"3","i3":"4"}
-		draw_string(ThemeDB.fallback_font,_point(View.LOCATIONS[id])+Vector2(-3,-8),names[id],HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#fffdf5"))
+		var shift := Vector2(-3,17) if id=="ruins" else Vector2(-3,-8)
+		draw_string(ThemeDB.fallback_font,_point(View.LOCATIONS[id])+shift,names[id],HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#fffdf5"))
 	if not _objective.is_empty():
 		var objective_point := _point(View.LOCATIONS[_objective])
 		draw_arc(objective_point,10.0,0.0,TAU,32,Color("#f5cf75"),2.0,true)
