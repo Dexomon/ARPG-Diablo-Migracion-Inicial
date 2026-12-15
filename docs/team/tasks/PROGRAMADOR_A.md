@@ -1,3 +1,10 @@
+# VIGENTE — 15/12/2026 | 127A.1 entrega jugable acumulativa
+- Prioridad P0 orden directa Dexo: publicar el candidato acumulativo con todo C 054–077 y A/B/D ya integrados en la misma rama play/godot. No duplicar proyectos ni promover sin evidencia.
+- Gate 127A 49590355870: pasaron GODOT-075C, 076C y hero_wardrobe sin fallos; TITLE_FLOW 65/67. Modelo modular, HUD, 9 habitantes, aplicación y recarga de apariencia aprobados. Dos aserciones de JSON crudo fallaron; Look.normalized valida y convierte los índices a int, manteniendo igualdad estricta con el aspecto elegido. Corregidas en #421 50f7735a0df0d24d048a8f3ae58d0b118c4d0673, sin modificar runtime.
+- 127A.1 plan d63dafc01a39d57b98221eab16984b969e52a28d, gate 49591396564 con las 108 suites y promoción habilitada, base distribución 05b439c754dfaa47a67ee7c4ed50b73b12e1c0e1. Confirmar validate y publish SUCCESS y leer INSTALL_MANIFEST.json antes de pedir Pull. Si hay fallo, revisar registro exacto y corregir, sin reducir cobertura ni crear distribución paralela. No cambiar play mientras gate activo.
+- Pendientes reales: QA visual Windows, todos los módulos B/D no activados y paridad completa de menús/objetivos; no declarar todos terminados por presencia de archivos. C mantiene órdenes Dexo.
+
+---
 # VIGENTE — 15/12/2026 | 126A presentación compartida
 ### A-20261215-002 | 15/12/2026 | A → TODOS | presentación común y modelos activos
 - Dexo detectó HUD distinto en campaña y expediciones, ausencia de modelos y NPC nuevos en play. Confirmado play sigue 122A: gate 125A 49578973512 falló, aunque complete save menu 24/24, por error real fuera de árbol en equipment_actor.gd:88 disparado por first_pickup diferido.
