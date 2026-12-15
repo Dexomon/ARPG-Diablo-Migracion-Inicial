@@ -96,6 +96,9 @@ func _refresh() -> void:
 		_rest.append(model.rotation.z if _warrior else model.rotation.x)
 		model.visible = true
 
+func appearance() -> String:
+	return _base
+
 func _clear_models() -> void:
 	if _swing != null:
 		_swing.kill()

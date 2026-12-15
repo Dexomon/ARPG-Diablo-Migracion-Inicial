@@ -1,5 +1,7 @@
 extends Node3D
 
+const Motion = preload("res://scripts/hero_motion_c/rig.gd")
+var _motion: Motion
 var animation_player: AnimationPlayer
 var model: Node3D
 var fallback: MeshInstance3D
@@ -72,11 +74,38 @@ func _find_animation(root: Node) -> AnimationPlayer:
 			return found
 	return null
 
-func play(clip: String, force: bool = false, duration: float = 0.0) -> void:
+func enable_hero_motion(cls: String) -> void:
+	var candidate := Motion.new()
+	if candidate.install(model,animation_player,cls):
+		_motion = candidate
+		play("idle",true)
+
+func basic(duration: float, gear: String) -> void:
+	play("attack",true,duration,_motion.basic(gear,duration) if _motion != null else "")
+
+func cast_motion(kind: String, duration: float, held: bool = false) -> void:
+	play("attack",true,duration,_motion.spell(kind,held) if _motion != null else "")
+
+func react() -> void:
+	if _motion != null and current_clip == "idle":
+		play("hit",true,.24)
+
+func play(clip: String, force: bool = false, duration: float = 0.0, gesture: String = "") -> void:
 	if animation_player == null:
 		return
 	if not force and current_clip == clip:
 		return
+	if _motion != null:
+		if not force and current_clip == "hit" and clip == "idle" and animation_player.is_playing():
+			return
+		var local := _motion.resolve(clip,gesture)
+		if not local.is_empty() and animation_player.has_animation(local):
+			current_clip = clip
+			var length := animation_player.get_animation(local).length
+			var rate := length / duration if duration > 0 else 1.0
+			var blend := minf(.085,duration*.14) if duration > 0 else .11
+			animation_player.play(local,blend,rate)
+			return
 	var resolved := ""
 	for name in animation_player.get_animation_list():
 		var parts := String(name).split("/")
