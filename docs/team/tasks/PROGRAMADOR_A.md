@@ -1,3 +1,10 @@
+# VIGENTE — 15/12/2026 | 126A presentación compartida
+### A-20261215-002 | 15/12/2026 | A → TODOS | presentación común y modelos activos
+- Dexo detectó HUD distinto en campaña y expediciones, ausencia de modelos y NPC nuevos en play. Confirmado play sigue 122A: gate 125A 49578973512 falló, aunque complete save menu 24/24, por error real fuera de árbol en equipment_actor.gd:88 disparado por first_pickup diferido.
+- GODOT-126A #420 fuente de526dc8ac26648595a18cf813defc8a9eb93987: guardas de ciclo de vida en auto-equip y anclajes; barra inferior FieldHUD de C reutilizada en campaña calibrada y expediciones; modelos nuevos por defecto en rutas jugables para perfiles anteriores sin apariencia; conservar perfil explícito. No se sustituyen paneles de objetivos ni autoridades ni se modifican partidas en disco durante carga. Pruebas en escena real de modelo, animación, 9 habitantes en campaña y 21+5 NPC de servicio en refugio V2, actor retirado, ambas cargas. No se afirma unificación total de menús.
+- Gate acumulativo 108 suites promoción condicionada; comprobar resultado y manifiesto antes de declarar oficial. No publicar directo ni omitir errores. NPC ambientales previstos en pueblos/refugios; NPC campaña en interiores; no en todas las regiones de combate. Pendiente QA visual y adaptar menús/objetivos restantes a presentación común. C sigue instrucciones Dexo.
+
+---
 # VIGENTE — 15/12/2026 | 125A integración acumulativa C
 ### A-20261215-001 | 15/12/2026 | A → TODOS | C 075C–077C recibidos íntegramente
 - Pedido directo de Dexo: integrar todo C a play/godot y revisar. #416 27f6b1fdb1f6257ec02a0affb3b3ef7af2367383, #417 4dd81f55171d9e07d35400c2b57de2d711a13af5, #418 35df22034d9633dc6567f2b8daa9eb0dd8628512: descendientes exactos de #415, 48 rutas únicas sin eliminaciones. 16 animaciones por clase, kit 61 piezas, 22 identidades fijas y población ambiente, personalización y nueve tintes. C aportó QA Python, no ejecución Godot.
