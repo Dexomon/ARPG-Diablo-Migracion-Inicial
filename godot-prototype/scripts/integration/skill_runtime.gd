@@ -82,7 +82,7 @@ func _cast_impl(slot: int) -> bool:
 			player.last_combat_event="Retorno bloqueado"
 			return false
 		player.skill_timer=.35
-		player.visual.play("attack",true,.35)
+		player.visual.cast_motion("recall",.35)
 		return true
 	var plan:=Specs.compose(q.skillId,q.runeIndex)
 	if not _has_capacity(): return false
@@ -102,7 +102,7 @@ func _cast_impl(slot: int) -> bool:
 	_execute(plan,false,aimed)
 	if plan.legacyParams.get("ch",0) and Input.is_action_pressed("skill_%d"%(slot+1)):
 		_channel={"slot":slot,"id":q.skillId,"rune":q.runeIndex,"plan":plan,"cost":q.cost/3.0,"cooldown":q.cooldownSeconds,"next":_clock+.3}
-	player.visual.play("attack",true,.35)
+	player.visual.cast_motion(plan.kind,.35,not _channel.is_empty())
 	return true
 
 func _has_capacity()->bool:
@@ -139,7 +139,7 @@ func _tick_channel()->void:
 			for mob in _targets(c.target,110.0/PIXELS_PER_METER): _element(mob,plan.element,c.stats)
 		_channel.next+=.3
 		player.skill_timer=maxf(player.skill_timer,.31)
-		player.visual.play("attack",true,.31)
+		player.visual.cast_motion(plan.kind,.31,true)
 
 
 func _context(kind:String,aimed:Dictionary={})->Dictionary:
