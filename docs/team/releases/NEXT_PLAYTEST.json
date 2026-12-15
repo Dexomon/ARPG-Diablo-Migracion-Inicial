@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-124A",
+  "release": "GODOT-125A",
   "distributionBase": "715fb868ddc9a6e47e2ee5cf92871376c3699040",
   "sourceBase": "124e18efe63646848df2f1a6e9ccf992a6a2f5a7",
-  "sourceCommit": "e54117bea175d172fa1cb0bc1c0cc87078df2fe2",
+  "sourceCommit": "e0160e3d1777f1c18d0bbf05a5d60e962cb5090a",
   "promote": true,
   "criticalSuites": [
     "tests/region_dormancy_smoke.gd",
@@ -105,6 +105,13 @@
     "tests/presentation_v2/v2_contextual_controls/smoke.gd",
     "tests/presentation_v2/v2_nested_combat_hud_adapter/smoke.gd",
     "tests/presentation_v2/v2_nested_frame_budget/smoke.gd",
-    "tests/presentation_v2/v2_lifecycle_regression/smoke.gd"
+    "tests/presentation_v2/v2_lifecycle_regression/smoke.gd",
+    "tests/integration_qa_v2/hero_motion.gd",
+    "tests/integration_qa_v2/living_towns.gd",
+    "tests/integration_qa_v2/hero_wardrobe.gd",
+    "tests/character_lobby/test_creation.gd",
+    "tests/character_lobby/test_lobby.gd",
+    "tests/character_lobby/test_roster12.gd",
+    "tests/ui/title_flow_smoke.gd"
   ]
 }
