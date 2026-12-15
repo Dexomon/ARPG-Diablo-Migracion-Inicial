@@ -91,7 +91,10 @@ func run()->void:
 	check(arena.player.visual.model.has_node("HeroRig"),"custom modular hero active in real campaign")
 	check(arena.player.appearance==expected_look,"actual campaign player uses the chosen appearance")
 	var life:Node=arena.refuge_view.get_node_or_null("StreetLife")
-	check(is_instance_valid(life) and life.get_child_count()==9,"nine walking residents instantiated in actual campaign refuge")
+	check(is_instance_valid(life) and life.get_child_count()==9,"nine plaza residents instantiated in actual campaign refuge")
+	var quarters:Node=arena.refuge_view.get_node_or_null("QuarterLife")
+	check(is_instance_valid(quarters) and quarters.get_child_count()==10,"ten additional quarter residents in real campaign")
+	check(is_instance_valid(arena.refuge_view.get_node_or_null("FortifiedRefuge")) and arena.refuge_view.EXTENT==38.0 and arena.refuge_view.detailed_objects==24,"actual 76m fortified refuge and twelve houses")
 	check(arena.inventory.equipment().has("arma") if arena.inventory.has_method("equipment") else not arena.inventory.export_state().is_empty(),"starter inventory restored")
 	arena.player.progression.grant("title-flow-xp",500)
 	var xp:int=arena.player.progression.snapshot().totalXp
@@ -109,6 +112,7 @@ func run()->void:
 	arena=current_scene
 	check(arena.selected_class=="paladín" and arena.player.progression.snapshot().totalXp==xp and arena.display_name=="Aurel","continue restores exact XP and name")
 	check(arena.player.appearance==expected_look and arena.player.visual.model.has_node("HeroRig"),"continue restores chosen appearance and modular model")
+	check(is_instance_valid(arena.refuge_view.get_node_or_null("QuarterLife")) and arena.refuge_view.get_node("QuarterLife").get_child_count()==10,"continuing also restores the expanded refuge")
 	arena._toggle_menu(arena.pause_menu)
 	check(arena._return_title(),"return from saved character")
 	await settle()
