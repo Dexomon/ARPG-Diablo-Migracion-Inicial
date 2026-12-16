@@ -8,6 +8,7 @@ const Posts = preload("res://scripts/expeditions_c/hub_presentation.gd")
 const Paths = preload("res://scripts/landscapes_c/paths.gd")
 const Profiles = preload("res://scripts/landscapes_c/profiles.gd")
 const Landscape = preload("res://scripts/landscapes_c/landscape.gd")
+const Vistas = preload("res://scripts/landscapes_c/vistas.gd")
 const World = preload("res://scripts/world_v2/world_catalog.gd")
 var failures := 0
 var checks := 0
@@ -49,6 +50,27 @@ func _roads(projection: Dictionary, plan: Dictionary, services: Dictionary, pads
 			return false
 	return visited.size() == plan.size()
 
+func _shelves(zone: String, layout: Dictionary, report: Dictionary) -> void:
+	var chosen: Dictionary = report.shelves
+	if not Vistas.MODELS.has(zone):
+		_check(chosen.is_empty(),zone+" no extra structures")
+		return
+	var key: String = Vistas.MODELS[zone]
+	_check(chosen.size()>0 and chosen.size()<=Vistas.LIMIT,zone+" regional landmark")
+	_check(report.meshes.get(key,0)==chosen.size(),zone+" landmark instances")
+	if Vistas.MOTION.has(key):
+		_check(report.meshes.get(key+"_moving",0)==chosen.size(),zone+" moving parts")
+	for p in chosen:
+		_check(not Paths.open(layout,p) and Paths.open(layout,p+chosen[p]),zone+" solid shelf")
+		for q in chosen:
+			if p!=q:
+				_check(p.distance_squared_to(q)>=Vistas.MIN_GAP*Vistas.MIN_GAP,zone+" spacing")
+	var occupied := chosen.duplicate()
+	var alternate := Vistas.plan(layout,report.roads,occupied)
+	_check(alternate==Vistas.plan(layout,report.roads,occupied),zone+" deterministic shelves")
+	for p in occupied:
+		_check(not alternate.has(p),zone+" reservations")
+
 func _visit(zone: String, raw: Dictionary) -> void:
 	var view := View.new()
 	var configured := view.configure_v2(raw)
@@ -72,6 +94,7 @@ func _visit(zone: String, raw: Dictionary) -> void:
 		_check(art != null,zone+" landscape")
 	if art != null:
 		var report := art.inspection()
+		_shelves(zone,before.layout,report)
 		var expected: Array = Profiles.DISTRICTS[zone]
 		_check(report.meshes.has(expected[1]) and report.meshes.has(expected[2]),zone+" landmarks")
 		_check(art.ground != null and art.walls != null and art.has_node("Air"),zone+" materials")
