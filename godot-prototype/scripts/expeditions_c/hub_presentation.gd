@@ -6,6 +6,7 @@ const Streets = preload("res://scripts/towns_c/streets.gd")
 const Citizen = preload("res://scripts/towns_c/citizen.gd")
 const Directory = preload("res://scripts/expeditions_c/hub_directory.gd")
 const View = preload("res://scripts/world/region_v2_view.gd")
+const Landscape = preload("res://scripts/landscapes_c/landscape.gd")
 const Kit = preload("res://scripts/presentation_v2/v2_hub_art_five_acts/kit.gd")
 const Portraits = preload("res://scripts/presentation_v2/npc_portraits/portrait_catalog.gd")
 const SIGNS := "res://assets/edran_hub_identity_v2/"
@@ -36,6 +37,7 @@ func install(view: View, directory: Directory) -> void:
 
 func _build(view: View, directory: Directory) -> void:
 	var zone: String = view.context().zoneId
+	view.paint_service_paths(directory.destinations,directory.reserved)
 	var kit := Kit.kit(zone)
 	var trim := Color(kit.get("accent","#dcba8d"))
 	var base := Color(kit.get("base","#526762"))
@@ -67,6 +69,8 @@ func _build(view: View, directory: Directory) -> void:
 			if landmark != null:
 				stall.add_child(landmark)
 		_counter(stall,id,base,accent,side)
+		if view.scenery_enabled:
+			Landscape.dress_post(stall,zone,side,rect,view.tile_size)
 		_marker(anchor, str(directory.destinations[id].label), id, trim)
 		var card := {"title":directory.destinations[id].label,"detail":DESCRIPTIONS[id],"icon":null}
 		if not post.npcId.is_empty():

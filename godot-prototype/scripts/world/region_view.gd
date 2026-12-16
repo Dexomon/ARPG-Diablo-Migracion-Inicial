@@ -17,6 +17,7 @@ const Population = preload("res://scripts/integration/region_population.gd")
 const Presentation = preload("res://scripts/world_presentation_view/view.gd")
 const Styles = preload("res://scripts/world_presentation_core/biome_style.gd")
 const Detail = preload("res://scripts/world_detail/detail.gd")
+const Landscape = preload("res://scripts/landscapes_c/landscape.gd")
 const Sites = preload("res://scripts/open_world_content/catalog.gd")
 const SitePlanner = preload("res://scripts/open_world_content/planner.gd")
 const SiteView = preload("res://scripts/discovery_view/view.gd")
@@ -60,9 +61,17 @@ func _ready() -> void:
 		waypoint_placement=WaypointPlacement.project_region(_layout,site_placements)
 		if not waypoint_placement.is_empty():road_targets.append(waypoint_placement.cell)
 	road_plan = Detail.road_plan(_layout,road_targets)
-	var accent := Color(Detail.KIT[_layout.paletteId][2])
-	_ground_material = Detail.material(_layout,tile_size,Color(palette[0]),accent,road_plan,false)
-	_wall_material = Detail.material(_layout,tile_size,Color(palette[1]).darkened(.3),accent,{},true)
+	var landscape: Landscape
+	if Landscape.supports(_layout.zoneId):
+		landscape = Landscape.new()
+		landscape.prepare(_layout,tile_size,road_plan,[_layout.entrance])
+		_ground_material = landscape.ground
+		_wall_material = landscape.walls
+		add_child(landscape)
+	else:
+		var accent := Color(Detail.KIT[_layout.paletteId][2])
+		_ground_material = Detail.material(_layout,tile_size,Color(palette[0]),accent,road_plan,false)
+		_wall_material = Detail.material(_layout,tile_size,Color(palette[1]).darkened(.3),accent,{},true)
 	_box(Vector3(0,-.25,0),Vector3(_layout.width*tile_size,.5,_layout.height*tile_size),Color(palette[0]))
 	for y in range(_layout.height):
 		var x := 0
@@ -118,6 +127,8 @@ func _ready() -> void:
 	else:
 		scenery_count = detail_report.groundCount
 		border_count = detail_report.borderCount
+		if landscape != null:
+			landscape.populate_region(_layout,tile_size,preserved,detail_report.positions)
 	for gate in _layout.gates:
 		_gate(gate)
 	update_level(_level)
