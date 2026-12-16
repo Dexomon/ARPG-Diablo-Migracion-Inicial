@@ -1,4 +1,5 @@
 extends Node3D
+const TradeSign = preload("res://scripts/ui/obsidian/trade_sign.gd")
 ## Campaign plaza. Every entrance uses the same threshold for drawing, return and interaction.
 const TownLife = preload("res://scripts/towns_c/town_life.gd")
 const Streets = preload("res://scripts/towns_c/streets.gd")
@@ -73,6 +74,7 @@ func _gate(id: String, pos: Vector3) -> void:
 	label.position = pos+Vector3(0,3.5 if is_dungeon or id in ["training","world"] else 2.1,0)
 	add_child(label)
 	_labels[id] = label
+	TradeSign.attach(self,id,label.position,1.17)
 
 func update_level(level: int) -> void:
 	_level = level

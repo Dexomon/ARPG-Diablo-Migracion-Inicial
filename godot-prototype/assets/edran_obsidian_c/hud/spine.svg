@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1296" height="216" viewBox="0 0 648 108">
+ <defs>
+  <linearGradient id="jade" x2="0" y2="1">
+   <stop stop-color="#253f39"/><stop offset=".15" stop-color="#0e221e"/><stop offset=".76" stop-color="#071411"/><stop offset="1" stop-color="#192b26"/>
+  </linearGradient>
+  <linearGradient id="metal">
+   <stop stop-color="#865832"/><stop offset=".1" stop-color="#ebc388"/><stop offset=".21" stop-color="#8e603c"/><stop offset=".48" stop-color="#eaca91"/><stop offset=".5" stop-color="#fff2c9"/><stop offset=".52" stop-color="#eaca91"/><stop offset=".79" stop-color="#8e603c"/><stop offset=".9" stop-color="#ebc388"/><stop offset="1" stop-color="#865832"/>
+  </linearGradient>
+ </defs>
+ <path d="M9 14H70L79 9H282L313 6L324 2L335 6L366 9H569L578 14H639V94H594L586 102H62L54 94H9Z" fill="#030807" stroke="#080e0d" stroke-width="4"/>
+ <path d="M9 12H70L79 8H282L313 5L324 1L335 5L366 8H569L578 12H639V93H594L586 101H62L54 93H9Z" stroke="url(#metal)" stroke-width="1.5" fill="url(#jade)"/>
+ <path d="M24 16H73L81 12H308L324 15L340 12H567L575 16H624M24 90H58L65 97H583L590 90H624" stroke="#746145" fill="none"/>
+ <path d="M58 12L95 8L88 14L76 16L66 29L80 20L91 18L82 14L68 44L49 64L69 67L78 92L88 94L96 99L62 99L53 90L45 50Z M590 12L553 8L560 14L572 16L582 29L568 20L557 18L566 14L580 44L599 64L579 67L570 92L560 94L552 99L586 99L595 90L603 50Z" fill="#413728"/>
+ <path d="M59 21L88 12L79 20L73 21L77 18L62 25M589 21L560 12L569 20L575 21L571 18L586 25M48 79L68 91L87 95L82 91L77 91L70 84L81 88L93 99L73 96L61 94M600 79L580 91L561 95L566 91L571 91L578 84L567 88L555 99L575 96L587 94" fill="url(#metal)"/>
+ <path d="M235 9L300 7L319 3L324 0L329 3L348 7L413 9L347 10L335 8L342 11L331 11L324 17L317 11L306 11L313 8L301 10Z" fill="url(#metal)" stroke="#322617" stroke-width=".7"/>
+ <path d="M290 8L311 6L322 9L313 9ZM358 8L337 6L326 9L335 9Z" fill="#604729"/>
+ <path d="M324 2L331 8L324 15L317 8Z" fill="#084334" stroke="#30210f"/>
+ <path d="M324 3L330 8H318Z" fill="#73dbc4"/><path d="M324 3L326 7L324 12L322 7Z" fill="#e1ffe7"/>
+ <path d="M92 22V72M556 22V72M96 82H552M96 95H552" stroke="#806544" stroke-width=".8"/>
+ <path d="M94 83H554V94H94Z" fill="#050b0a"/>
+ <path d="M324 106L316 101L274 100H374L332 101Z" fill="url(#metal)"/>
+ <path d="M324 104L320 101H328Z" fill="#246555"/>
+ <path d="M46 84H94V96H51L46 91ZM602 84H554V96H597L602 91Z" fill="#081410" stroke="#745439" stroke-width=".8"/>
+</svg>

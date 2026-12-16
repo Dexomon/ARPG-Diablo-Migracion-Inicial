@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+ <defs>
+  <radialGradient id="liquid" cx=".62" cy=".64">
+   <stop stop-color="#ff896c"/><stop offset=".68" stop-color="#c21e39"/><stop offset="1" stop-color="#720d25"/>
+  </radialGradient>
+ </defs>
+ <path d="M13 2H19V7H13Z" fill="#b67436" stroke="#f3bf76"/><path d="M10 6H22V9H20V12Q30 16 24 26L20 30H12L8 26Q2 16 12 12V9H10Z" fill="#322532" stroke="#ffdc99" stroke-width="1.6"/>
+ <path d="M8 17Q13 14 16 17Q20 19 24 17Q26 24 19 28H13Q6 24 8 17Z" fill="url(#liquid)"/>
+ <path d="M12 9H20M11 14L9 18M10 23L12 25" fill="none" stroke="#fff2d9" stroke-width="1.6" stroke-linecap="round"/>
+ <path d="M16 15L19 20L16 25L13 20Z" fill="#ffe4a2"/>
+</svg>
