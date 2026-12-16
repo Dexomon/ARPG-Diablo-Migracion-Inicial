@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-129A",
+  "release": "GODOT-130A",
   "distributionBase": "3f6f79ebcffacacbe1c62754ce2b21e7c9d085f8",
   "sourceBase": "23fccb2ee6d2939126bfc0bda53d9f64b851351d",
-  "sourceCommit": "4e9c1a3a144d213e3b6a999fe0a57133c2850252",
+  "sourceCommit": "dbe62b3d511a37dfa149e56ab739861ca69e5bbb",
   "promote": true,
   "criticalSuites": [
     "tests/integration_qa_v2/merchant_heraldry.gd",
