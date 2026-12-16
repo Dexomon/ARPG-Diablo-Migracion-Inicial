@@ -21,6 +21,12 @@ enum State { IDLE, CHASE, WINDUP, RECOVERY, DEAD }
 var health = Health.new()
 var visual = Visual.new()
 const BeastArt = preload("res://scripts/expeditions_c/beast_art.gd")
+const EnemyMotion = preload("res://scripts/expeditions_c/enemy_motion.gd")
+const EnemyFX = preload("res://scripts/expeditions_c/enemy_fx.gd")
+var _attack_art: EnemyFX
+var _family := ""
+var _gesture := ""
+var _follow_through := 0.0
 var _crest: Node3D
 var _crest_height := 0.0
 var _recoil := 0.0
@@ -137,7 +143,7 @@ func _begin_phase_pulse()->void:
 	heading=attack_plan.forward
 	Attacks.visualize(telegraph,attack_plan)
 	presentation_event.emit("boss_warning",global_position,heading)
-	visual.play("attack",true,timer)
+	_prepare_strike(true)
 
 var shield_enabled:=false
 var initial_shield:=-1
@@ -338,6 +344,7 @@ func _ready() -> void:
 		_affix_label.modulate=Color("#f4ce79")
 		add_child(_affix_label)
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
+	_family=EnemyMotion.family(str(creature_content.get("creatureId","")),boss)
 	reach = attack_spec.range
 	visual.setup(asset,tint,r,h,source_front_x)
 	if is_instance_valid(visual.model): visual.model.scale*=model_scale
@@ -362,6 +369,30 @@ func warning_at(point: Vector3) -> Dictionary:
 	return {"remaining": timer, "duration": _windup_duration, "shape": attack_plan.shape,
 		"pulse": _phase_pulse_attack, "source": display_name}
 
+func _prepare_strike(pulse: bool) -> void:
+	var style: Array = EnemyMotion.PULSE if pulse else EnemyMotion.STYLES[_family]
+	_gesture=style[0]
+	_follow_through=0.0
+	EnemyMotion.play(visual,_gesture,timer)
+	var zone := get_parent()
+	if zone==null or not is_inside_tree(): return
+	if not is_instance_valid(_attack_art):
+		if zone.has_meta(EnemyFX.ACTIVE):
+			_attack_art=zone.get_meta(EnemyFX.ACTIVE) as EnemyFX
+		if not is_instance_valid(_attack_art):
+			_attack_art=EnemyFX.new()
+			zone.add_child(_attack_art)
+			zone.set_meta(EnemyFX.ACTIVE,_attack_art)
+	_attack_art.arm(self,attack_plan,timer,style)
+
+func _reset_strike() -> void:
+	if is_instance_valid(_attack_art): _attack_art.cancel(self)
+	_follow_through=0.0
+	_gesture=""
+	visual.position=Vector3.ZERO
+	visual.rotation.x=0
+	visual.rotation.z=0
+
 func _begin_attack() -> void:
 	state = State.WINDUP
 	timer = attack_spec.windup
@@ -371,7 +402,7 @@ func _begin_attack() -> void:
 	Attacks.visualize(telegraph,attack_plan)
 	if boss or encounter_profile.get("archetype","") == "élite":
 		presentation_event.emit("boss_warning" if boss else "elite_warning",global_position,heading)
-	visual.play("attack", true,timer)
+	_prepare_strike(false)
 
 func _resolve_attack() -> bool:
 	telegraph.hide()
@@ -381,6 +412,10 @@ func _resolve_attack() -> bool:
 			hit=target.receive_elemental_hit(effective_damage(),float(damage_channel.fraction))
 		else:
 			hit = target.receive_hit(effective_damage())
+	if not attack_plan.is_empty():
+		_follow_through=.32*_windup_duration
+		if is_instance_valid(_attack_art):
+			_attack_art.release(self,hit,target.global_position if hit and is_instance_valid(target) else Vector3.ZERO)
 	attack_plan = {}
 	state = State.RECOVERY
 	timer = 1.2 if _phase_pulse_attack else attack_spec.recovery
@@ -405,6 +440,7 @@ func update_region_dormancy(observer: Vector3) -> bool:
 	if boss or busy or not is_physics_processing() or distance_squared<=REGION_SLEEP_DISTANCE*REGION_SLEEP_DISTANCE:
 		return false
 	_region_dormant=true
+	_reset_strike()
 	_vamp_elapsed=0.0
 	if is_instance_valid(_affix_label):_affix_label.hide()
 	_regional_engaged=false
@@ -454,8 +490,7 @@ func receive_hit(amount: int) -> bool:
 func _defeat() -> void:
 	if _crest != null:
 		_crest.hide()
-	visual.rotation.x = 0
-	visual.rotation.z = 0
+	_reset_strike()
 	_vamp_elapsed=0.0
 	if is_instance_valid(_affix_label):_affix_label.hide()
 	_phase_pulse_pending=false
@@ -492,20 +527,28 @@ func _pose(delta: float) -> void:
 	# heading, the committed floor shape and the collision body.
 	_recoil = maxf(0, _recoil-delta)
 	var charge := 0.0
-	if state == State.WINDUP:
-		charge = clampf(1.0 - timer/maxf(.001, _windup_duration), 0, 1)
-	var lean := -.14*sin(charge*PI) + .095*pow(charge, 5)
-	if _recoil > 0:
-		lean -= (.048 if boss else .125)*sin(PI*_recoil/.12)
-	if skill_stun > 0:
-		lean = .185
-	visual.rotation.x = move_toward(visual.rotation.x, lean, delta*3.6)
+	var pose := Vector3.ZERO
+	var rise := 0.0
+	if state==State.WINDUP or _follow_through>0:
+		var duration := maxf(.001,_windup_duration)
+		charge=clampf(1.0-timer/duration,0,1) if state==State.WINDUP else 1.32-_follow_through/duration
+		pose=EnemyMotion.gesture(_gesture,charge)
+		rise=EnemyMotion.rise(_gesture,charge)
+		_follow_through=maxf(0,_follow_through-delta)
+	if _recoil>0: pose.x-=(.048 if boss else .125)*sin(PI*_recoil/.12)
+	if skill_stun>0: pose=Vector3(.185,0,0)
+	visual.rotation.x=move_toward(visual.rotation.x,pose.x,delta*6.4)
+	visual.rotation.z=move_toward(visual.rotation.z,pose.y,delta*6.4)
+	visual.position=heading*pose.z+Vector3.UP*rise
 	if _crest != null:
-		_crest.position.y = _crest_height + .16*charge
+		_crest.position.y = _crest_height + .16*sin(PI*minf(1.0,charge))
 
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD: return
 	if not is_instance_valid(target) or not target.health.alive():
+		if not _gesture.is_empty():
+			_reset_strike()
+			visual.play("idle")
 		_vamp_elapsed=0.0
 		_phase_pulse_attack=false
 		telegraph.hide()
@@ -567,7 +610,7 @@ func _physics_process(delta: float) -> void:
 			if timer <= 0:
 				state = State.CHASE
 				visual.play("idle")
-	if state == State.WINDUP or _recoil > 0 or skill_stun > 0 or visual.rotation.x != 0 or _crest != null:
+	if state == State.WINDUP or _follow_through>0 or _recoil>0 or skill_stun>0 or visual.rotation.x!=0 or visual.rotation.z!=0 or visual.position!=Vector3.ZERO or _crest!=null:
 		_pose(delta)
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(1, delta * 12))
 	if skill_stun>0: desired=Vector3.ZERO

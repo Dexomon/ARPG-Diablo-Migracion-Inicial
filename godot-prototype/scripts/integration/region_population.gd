@@ -10,6 +10,7 @@ const FIELD_CAP := 1834
 const OTHER_TARGET := 420
 const OTHER_CAP := 612
 const PACK_SPACING := 2
+const Scatter = preload("res://scripts/expeditions_c/pack_scatter.gd")
 
 static func tile_size(zone_id: String) -> float:
 	return 9.0 if Catalog.get_region(zone_id).get("kind","") == "field" else 6.0
@@ -24,11 +25,15 @@ static func compose(layout: Dictionary) -> Array[Dictionary]:
 		member.merge({"baseId":spawn.id,"offsetX":0.0,"offsetZ":0.0})
 		result.append(member)
 		if spawn.archetype == "jefe": continue
+		var scatter := Scatter.new(layout.seed,spawn.id)
+		var bearing := scatter.unit()*TAU
 		for i in range(wings):
 			var companion := member.duplicate(true)
 			companion.id = "%s/wing/%d" % [spawn.id,i+1]
-			companion.offsetX = spacing if i == 0 else -spacing
-			companion.offsetZ = spacing if i == 0 else -spacing
+			var offset := Vector2.from_angle(bearing)*spacing*(.77+scatter.unit()*.44)
+			bearing+=1.54+scatter.unit()*2.98
+			companion.offsetX = offset.x
+			companion.offsetZ = offset.y
 			result.append(companion)
 	_add_roaming_packs(layout,result)
 	return result
@@ -85,6 +90,7 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 	var event_index:=0
 	var event_limit:=10 if field else 4
 	var event_offset:=posmod(int(layout.seed),4)
+	var packs: Array[Dictionary] = []
 	# Greedy farthest-first placement fills empty sectors instead of stacking
 	# more actors at the original encounter clusters. Bounded by target.
 	while (result.size()<target or event_index<event_limit) and not candidates.is_empty():
@@ -113,10 +119,7 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 			event_kind=["ambush","cursed_altar","guarded_chest","wandering_boss"][(event_index+event_offset)%4]
 			desired=1 if event_kind=="wandering_boss" else (5 if event_kind=="guarded_chest" else (rng.randi_range(8,14) if event_kind=="ambush" else rng.randi_range(5,8)))
 		var count:=desired if is_event else mini(desired,target-result.size())
-		# Variable groups, with independent positions within the walkable tile.
-		var columns:=6 if count>20 else (5 if count>12 else (4 if count>9 else 3))
-		var rows:=ceili(float(count)/float(columns))
-		var step:=tile_size(layout.zoneId)*.86/float(maxi(columns,rows))
+		packs.append({"point":point,"start":result.size(),"count":count,"event":is_event})
 		for i in range(count):
 			var member: Dictionary = base.duplicate(true)
 			member["id"] = "%s/roam/%03d/%d" % [base.id,pack_index,i]
@@ -133,9 +136,35 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 					member["archetype"]="élite" if "élite" in permitted else base.archetype
 			member["x"] = point.x
 			member["y"] = point.y
-			member["offsetX"] = (float(i%columns)-float(columns-1)*.5)*step
-			member["offsetZ"] = (float(floori(float(i)/float(columns)))-float(rows-1)*.5)*step
-			if count==1:member["offsetX"]=0.0
+			member["offsetX"] = 0.0
+			member["offsetZ"] = 0.0
 			result.append(member)
 		pack_index+=1
 		if is_event:event_index+=1
+	# All original centres have already been chosen. Lend only unused, legal
+	# neighbours to a single pack. Event ambushes stay in their trigger tile.
+	var unused := {}
+	for candidate in candidates: unused[candidate]=true
+	var tile := tile_size(layout.zoneId)
+	for pack in packs:
+		var point: Vector2i = pack.point
+		var floor_cells := {Vector2i.ZERO:true}
+		if not pack.event:
+			for direction in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+				if unused.erase(point+direction): floor_cells[direction]=true
+		var first: Dictionary = result[pack.start]
+		var scatter := Scatter.new(layout.seed,first.id)
+		var offsets := scatter.scatter(pack.count,tile,floor_cells)
+		if pack.count<2: continue
+		if offsets.size()!=pack.count:
+			push_error("Insufficient pack floor: "+first.id)
+			continue
+		for i in range(pack.count):
+			var member: Dictionary = result[pack.start+i]
+			var offset := offsets[i]
+			var delta := Scatter.cell(offset,tile)
+			var within := offset-Vector2(delta)*tile
+			member.x = point.x+delta.x
+			member.y = point.y+delta.y
+			member.offsetX = within.x
+			member.offsetZ = within.y
