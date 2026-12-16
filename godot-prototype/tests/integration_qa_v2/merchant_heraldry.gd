@@ -117,8 +117,8 @@ func _check_readout() -> void:
 		_check(Readout.RESOURCE_NAMES[cls]==Skills.resource(cls).name,cls)
 	for width in [800,960,1112,1280,1920,3440]:
 		var factor := Readout.bar_scale(width,true)
-		var free := width*.5-factor*Readout.HALF_WIDTH
-		_check(free>=clampf((width-650.0)*.5-20.0,80,200)+8,"clear map")
+		var clearance: float = float(width)*.5-factor*Readout.HALF_WIDTH
+		_check(clearance>=clampf((width-650.0)*.5-20.0,80,200)+8,"clear map")
 		for i in 6:
 			var center: int = -190+i*76
 			_check(Readout.hover_index(Vector2(center,0),6)==i,"key %d" % i)
