@@ -5,6 +5,8 @@ const HubProjection=preload("res://scripts/integration/world_v2_hub_projection.g
 const Styles=preload("res://scripts/world_presentation_core/biome_style.gd")
 const World=preload("res://scripts/world_v2/world_catalog.gd")
 const Scenery=preload("res://scripts/integration/world_v2_scenery.gd")
+const Landscape = preload("res://scripts/landscapes_c/landscape.gd")
+var _landscape: Landscape
 var _scenery_raw:Dictionary={}
 var _scenery_stats:Dictionary={"props":0,"surfaces":0,"batches":0}
 var scenery_enabled:=true
@@ -63,6 +65,12 @@ func _ready()->void:
 	var height:int=_layout.height
 	var center:=_origin+Vector3(width*tile_size*.5,-.25,height*tile_size*.5)
 	_box(center,Vector3(width*tile_size,.5,height*tile_size),Color(style.groundColor))
+	if scenery_enabled and Landscape.supports(_layout.zoneId):
+		_landscape = Landscape.new()
+		_landscape.prepare_expedition(_projection)
+		var floor_mesh := get_child(get_child_count()-1).get_child(1) as MeshInstance3D
+		floor_mesh.material_override = _landscape.ground
+		add_child(_landscape)
 	_walls=wall_rectangles(_layout.tiles,width,height)
 	var wall_mesh:=BoxMesh.new()
 	wall_mesh.size=Vector3.ONE
@@ -92,7 +100,7 @@ func _ready()->void:
 	var material:=StandardMaterial3D.new()
 	material.albedo_color=Color(style.wallColor)
 	material.roughness=.9
-	walls.material_override=material
+	walls.material_override = _landscape.walls if _landscape != null else material
 	add_child(walls)
 	_markers=Node3D.new()
 	_markers.name="WorldV2Markers"
@@ -113,10 +121,17 @@ func _ready()->void:
 	_build_scenery()
 	_built=true
 
+func paint_service_paths(destinations: Dictionary, reserved: Dictionary) -> void:
+	if _landscape != null:
+		_landscape.service_paths(_projection,destinations,reserved)
+
 func _build_scenery()->void:
-	if _scenery_raw.is_empty():return
-	var plan:=Scenery.plan(_scenery_raw,_projection)
-	_scenery_raw.clear()
+	var plan := {}
+	if not _scenery_raw.is_empty():
+		plan = Scenery.plan(_scenery_raw,_projection)
+		_scenery_raw.clear()
+	if _landscape != null:
+		_landscape.populate_expedition(_projection,plan)
 	if plan.is_empty():return
 	var art:=Scenery.build(plan)
 	if art==null:return
