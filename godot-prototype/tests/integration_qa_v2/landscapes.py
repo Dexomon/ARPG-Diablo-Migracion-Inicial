@@ -15,9 +15,9 @@ def literal(path, key):
     return json.JSONDecoder().raw_decode((ROOT/path).read_text().split('const '+key+' := ', 1)[1])[0]
 
 
-def geometry():
-    glb = (OUT/'landscapes.glb').read_bytes()
-    assert asset() == glb
+def geometry(filename='landscapes.glb', builder=asset, inspect=None):
+    glb = (OUT/filename).read_bytes()
+    assert builder() == glb
     magic, version, size, n, chunk = struct.unpack_from('<4sIII4s', glb)
     assert (magic, version, size, chunk) == (b'glTF', 2, len(glb), b'JSON')
     meta = json.loads(glb[20:20+n])
@@ -49,6 +49,8 @@ def geometry():
         assert all(0 <= c <= 1 for rgb in colors for c in rgb)
         triangles += len(indices)//3
         bounds[name] = tuple(max(abs(c) for c in row) for row in zip(*xyz))
+        if inspect is not None:
+            inspect(name, xyz)
     print(f'GLB reproducible, {len(bounds)} modelos, {triangles} triángulos en la biblioteca')
     return bounds
 
@@ -61,6 +63,7 @@ def corridors(regions):
         plans.update(literal(f'scripts/world_v2/layout/acts_ii_v/act_{act}_data.gd','DATA'))
     assert set(plans) == set(regions)
     seeds = [0, 42, 4294967295]
+    shelf_checks = []
     for zone, plan in plans.items():
         width, height = plan['size']
         for seed in seeds:
@@ -71,9 +74,11 @@ def corridors(regions):
                 return rank%3-1
 
             centers = []
+            floor = set()
             for x,y,w,h in plan['rooms']:
                 a,b = x+displacement(x,y), y+displacement(y,x)
                 centers.append((a,b))
+                floor.update(product(range(a-w//2,a-w//2+w),range(b-h//2,b-h//2+h)))
                 # The public gate offset (+3,+3) is inside a room.
                 assert w-w//2>3 and h-h//2>3
             # Each route digs horizontal then vertical. A one-cell shoulder
@@ -94,7 +99,29 @@ def corridors(regions):
                 visited.add((x,y))
                 pending.extend(((x-1,y),(x+1,y),(x,y-1),(x,y+1)))
             assert visited == paint and set(centers) <= visited, (zone,seed)
+            if regions[zone]['actIndex'] > 0:
+                # Necessary geometry, before live site/member reservations.
+                # Require a lateral or north wall within four cells of a route.
+                for x,y in paint:
+                    floor.update(product(range(x-1,x+2),range(y-1,y+2)))
+                gates = [(centers[i][0]+3,centers[i][1]+3) for i in plan['gateRooms'].values()]
+                excluded = set()
+                for x,y in gates+[centers[0]]:
+                    excluded.update(product(range(x-3,x+4),range(y-3,y+4)))
+                available = set()
+                for x,y in paint:
+                    for dx,dy in [(1,0),(-1,0),(0,-1)]:
+                        for n in range(1,5):
+                            cell = a,b = x+dx*n,y+dy*n
+                            if cell in floor:
+                                continue
+                            if 0<a<width-1 and 0<b<height-1 and cell not in excluded:
+                                available.add(cell)
+                            break
+                assert available, (zone,seed)
+                shelf_checks.append(len(available))
     print(f'{len(plans)*len(seeds)} redes de sectores conectadas, semillas {seeds}')
+    print(f'{len(shelf_checks)} trazados II–V con margen junto al camino antes de reservas locales')
 
 
 def streets(plans):

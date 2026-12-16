@@ -1,8 +1,24 @@
 shader_type spatial;
 render_mode cull_back;
 varying vec3 point;
+uniform int motion;
+uniform vec2 hinge;
+uniform float rate;
+uniform float amplitude;
 
 void vertex() {
+	if (motion != 0) {
+		float phase = dot(MODEL_MATRIX[3].xz,vec2(0.43,0.29));
+		float cycle = TIME*rate+phase;
+		if (motion == 3) {
+			VERTEX.y += amplitude*sin(cycle);
+		} else {
+			float angle = motion == 1 ? cycle : amplitude*sin(cycle);
+			mat2 turn = mat2(vec2(cos(angle),sin(angle)),vec2(-sin(angle),cos(angle)));
+			VERTEX.xy = hinge+turn*(VERTEX.xy-hinge);
+			NORMAL.xy = turn*NORMAL.xy;
+		}
+	}
 	point = (MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 }
 

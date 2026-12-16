@@ -1,10 +1,12 @@
 extends Node3D
 ## One cosmetic layer per visit. Only source meshes and textures are cached.
 const Profiles = preload("res://scripts/landscapes_c/profiles.gd")
+const Vistas = preload("res://scripts/landscapes_c/vistas.gd")
 const Paths = preload("res://scripts/landscapes_c/paths.gd")
 const Surfaces = preload("res://scripts/world_texture_presentation/world_materials.gd")
 const Terrain = preload("res://scripts/landscapes_c/terrain.gdshader")
 const Scenic = preload("res://scripts/landscapes_c/scenic.gdshader")
+const Strata = preload("res://assets/edran_landscapes_c/strata.png")
 const Weather = preload("res://scripts/landscapes_c/weather.gdshader")
 const Library = preload("res://assets/edran_landscapes_c/landscapes.glb")
 const SECTOR := 9
@@ -12,6 +14,7 @@ const RIMS := {"forest":"mossbank","ash":"badlands","frost":"snowbank","citadel"
 static var _textures := Surfaces.new()
 static var _meshes := {}
 static var _paint: ShaderMaterial
+static var _motion_materials := {}
 var ground: ShaderMaterial
 var walls: ShaderMaterial
 var _atlas: ImageTexture
@@ -20,6 +23,7 @@ var _court := 0
 var _roads := {}
 var _rng := RandomNumberGenerator.new()
 var _counts := {}
+var _shelves := {}
 
 static func supports(zone: String) -> bool:
 	return Profiles.DISTRICTS.has(zone)
@@ -46,6 +50,11 @@ func _surface(layout: Dictionary, size: float, wall: bool) -> ShaderMaterial:
 	mat.set_shader_parameter("grid_size",Vector2(layout.width,layout.height))
 	mat.set_shader_parameter("tile_size",size)
 	mat.set_shader_parameter("atlas",_atlas)
+	mat.set_shader_parameter("strata",Strata)
+	mat.set_shader_parameter("province",Surfaces.BIOMES.find(layout.paletteId))
+	mat.set_shader_parameter("foundry",layout.zoneId in ["m2","f3","m3"])
+	mat.set_shader_parameter("canyon",layout.zoneId=="c1")
+	mat.set_shader_parameter("undercroft",layout.zoneId in ["c0","s0","l0"])
 	mat.set_shader_parameter("base_tone",Color(tones[3] if wall else tones[0]))
 	mat.set_shader_parameter("patch_tone",Color(tones[1]))
 	mat.set_shader_parameter("paving",Color(tones[2]))
@@ -144,6 +153,38 @@ func populate_region(layout: Dictionary, size: float, preserved: Array, existing
 		taken[piece.cell] = true
 	_populate(layout,size,1.7,taken)
 
+func _landmarks(layout: Dictionary, size: float, top: float, taken: Dictionary, lots: Dictionary, occupied: Dictionary) -> void:
+	_shelves = Vistas.plan(layout,_roads,taken)
+	if _shelves.is_empty():
+		return
+	var model: String = Vistas.MODELS[layout.zoneId]
+	if not _meshes.has(model):
+		Vistas.cache_meshes(_meshes)
+	var moving := model+"_moving"
+	if not _meshes.has(model) or (Vistas.MOTION.has(model) and not _meshes.has(moving)):
+		push_warning("Falta el hito regional "+model)
+		_shelves.clear()
+		return
+	if Vistas.MOTION.has(model) and not _motion_materials.has(moving):
+		var settings: Array = Vistas.MOTION[model]
+		var surface := ShaderMaterial.new()
+		surface.shader = Scenic
+		surface.set_shader_parameter("motion",settings[0])
+		surface.set_shader_parameter("hinge",Vector2(settings[1],settings[2]))
+		surface.set_shader_parameter("rate",settings[3])
+		surface.set_shader_parameter("amplitude",settings[4])
+		_motion_materials[moving] = surface
+	for shelf in _shelves:
+		var face: Vector2i = _shelves[shelf]
+		var center := Vector3((shelf.x+0.5-layout.width*0.5)*size,top-0.025,(shelf.y+0.5-layout.height*0.5)*size)
+		center += Vector3(face.x,0,face.y)*maxf(0.0,size*0.5-2.65)
+		var angle := atan2(float(face.x),float(face.y))
+		var factor := minf(1.0,size/6.0)
+		_record(lots,model,shelf,center,angle,factor)
+		if _meshes.has(moving):
+			_record(lots,moving,shelf,center,angle,factor)
+		_reserve(occupied,shelf,2)
+
 func _populate(layout: Dictionary, size: float, top: float, taken: Dictionary) -> void:
 	for point in layout.gates+[layout.entrance]:
 		_reserve(taken,Paths.cell(point),3)
@@ -152,10 +193,11 @@ func _populate(layout: Dictionary, size: float, top: float, taken: Dictionary) -
 	var lots := {}
 	var rim: String = "coping" if _profile[0] in [1,3,5] else RIMS[layout.paletteId]
 	var occupied := {}
+	_landmarks(layout,size,top,taken,lots,occupied)
 	for y in range(1,layout.height-1):
 		for x in range(1,layout.width-1):
 			var p := Vector2i(x,y)
-			if taken.has(p):
+			if taken.has(p) or _shelves.has(p):
 				continue
 			var pos := Vector3((x+0.5-layout.width*0.5)*size,0,(y+0.5-layout.height*0.5)*size)
 			if Paths.open(layout,p):
@@ -222,7 +264,10 @@ func _batch(key: String, transforms: Array) -> void:
 		multi.set_instance_transform(i,transforms[i])
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = multi
-	node.material_override = _paint
+	node.material_override = _motion_materials.get(key,_paint)
+	if _motion_materials.has(key):
+		# The sundial hand can sweep more than two metres beyond its rest pose.
+		node.extra_cull_margin = 3.0
 	node.visibility_range_end = 120.0
 	if key == _profile[3]:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -256,4 +301,5 @@ func _air(layout: Dictionary, size: float, banks: bool) -> void:
 	add_child(veil)
 
 func inspection() -> Dictionary:
-	return {"court":_court,"meshes":_counts.duplicate(),"roads":_roads.duplicate()}
+	return {"court":_court,"meshes":_counts.duplicate(),"roads":_roads.duplicate(),
+		"shelves":_shelves.duplicate()}
