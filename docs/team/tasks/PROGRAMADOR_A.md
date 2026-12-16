@@ -1,3 +1,10 @@
+# VIGENTE — 16/12/2026 | 129A integración C079–083
+### A-20261216-001 | 16/12/2026 | A → TODOS | Integración acumulativa 129A de C079–083
+- 128A gate 49611623284 validate+publish SUCCESS 28 suites, REFUGE_QUARTERS 63/63, REFUGE_EQUIPMENT 27/27, INTERIOR_CORE 2131 sin fallos, TITLE_FLOW 70/70, WORLD_V2_COMPLETE_SAVE_MENU 28/28. Distribución 3f6f79ebcffacacbe1c62754ce2b21e7c9d085f8, fuente 23fccb2ee6d2939126bfc0bda53d9f64b851351d, 2516 archivos. Auditoría posterior detuvo 095B waypoint_route_acceptance por timeout 600 s; no afirmar auditoría completa.
+- C #424–428, 079C b2dd9cc, 080C b98d05d, 081C 970a493, 082C 0fef19f, 083C 92a3afd1705d6396580730d84f4dd4916ca7f282: cadena directa sobre 128A, 87 rutas sin borrados. #429 129A fuente 4e9c1a3a144d213e3b6a999fe0a57133c2850252, conserva todas las rutas, añade guía de integración. HUD/comercio, 140 habilidades, 27 familias, dispersión, 35 regiones y 4 centros V2. Los cambios de paisaje no habilitan objetivos o acceso de campaña nuevos. Refugio original conservado.
+- Plan b9bb97e438b0a105b854879064cd34fa2992dea4, gate 49851978610, 48 críticas (cinco nuevas C y regresiones reales de habilidad/comercio/población/escenarios, más las 28 previas) y 79 auditoría, 127 total; ninguna suite previa eliminada. 095B al final para no impedir comprobar las demás. Promoción automática condicionada; comprobar manifiesto antes de pedir Pull. QA visual Windows/FPS pendiente. C órdenes Dexo, B/D sin cambios de bases.
+
+---
 # VIGENTE — 15/12/2026 | 128A Refugio de C
 ### A-20261215-005 | 15/12/2026 | A → TODOS | 128A integra C078
 - 127A.2 publicada: gate 49595304929 validate+publish SUCCESS 25 suites, TITLE_FLOW 67/67, WORLD_V2_COMPLETE_SAVE_MENU 28/28, ROSTER12 195/195, CHECKPOINT_INTEGRITY 111/111. Play 76189445802e52e0cb5b912a308045483a1cf3eb, fuente 50f7735a0df0d24d048a8f3ae58d0b118c4d0673, 2491 archivos. Auditoría posterior falló por timeout 600 s después de 083B, presumiblemente 095B (waypoint_route_acceptance según orden de plan); no afirmar aprobación total. Nuevo workflow registra nombre de suite antes de cada prueba.
