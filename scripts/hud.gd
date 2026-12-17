@@ -5,6 +5,7 @@ var return_button:Button
 var menu_button:Button
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const Skills = preload("res://scripts/abilities/catalog.gd")
+const GroundLootLabel = preload("res://scripts/presentation_v2/loot_pickup_readability/ground_label.gd")
 const Style = preload("res://scripts/ui/hud_theme.gd")
 const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
 var shared_combat_bar: FieldHUD
@@ -22,6 +23,7 @@ var notice: Label
 var _interaction_panel:PanelContainer
 var _interaction_key:Label
 var _interaction_text:Label
+var _ground_loot:GroundLootLabel
 var label: Label
 var expedition_label: Label
 var _life: Label
@@ -238,6 +240,22 @@ func _ready() -> void:
 	_interaction_text.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	prompt_line.add_child(_interaction_text)
 	_interaction_panel.hide()
+	_ground_loot=GroundLootLabel.new()
+	_ground_loot.add_theme_font_size_override("font_size",13)
+	_ground_loot.add_theme_color_override("font_color",Style.BRONZE)
+	_ground_loot.add_theme_color_override("font_outline_color",Color("#111619"))
+	_ground_loot.add_theme_constant_override("outline_size",5)
+	_ground_loot.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	_ground_loot.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	_root.add_child(_ground_loot)
+	_ground_loot.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_ground_loot.offset_left=-300
+	_ground_loot.offset_right=300
+	_ground_loot.offset_top=-276
+	_ground_loot.offset_bottom=-250
+	_ground_loot.autowrap_mode=TextServer.AUTOWRAP_OFF
+	_ground_loot.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	_ground_loot.clear()
 
 	_pause = Style.label("PAUSA · Escape para cerrar",20,Style.BRONZE)
 	_pause.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -281,6 +299,13 @@ func set_paused(value: bool) -> void:
 	if value:
 		_details.hide()
 		set_interaction({})
+		clear_ground_loot()
+
+func set_ground_loot(readout:Dictionary)->void:
+	if is_instance_valid(_ground_loot):_ground_loot.refresh_compact(readout)
+
+func clear_ground_loot()->void:
+	if is_instance_valid(_ground_loot):_ground_loot.clear()
 
 func refresh(player, session, remaining: int, loot_mode: String = "demo", workshop_gold: int = -1, safe_zone: bool = false,delta:float=-1.0) -> void:
 	if is_instance_valid(shared_combat_bar):

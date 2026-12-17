@@ -8,6 +8,7 @@ const CombatPath = preload("res://scripts/combat.gd")
 const Session = preload("res://scripts/session.gd")
 const Streak=preload("res://scripts/integration/kill_streak.gd")
 var kill_streak=Streak.new()
+const GroundLootReadout = preload("res://scripts/presentation_v2/loot_pickup_readability/ground_readout.gd")
 const Hud = preload("res://scripts/hud.gd")
 const Audiovisual = preload("res://scripts/integration/audiovisual_session.gd")
 var audiovisual
@@ -175,6 +176,9 @@ var refuge_view
 var refuge_map
 var _zone: Node3D
 var _pickup_presentation_elapsed:=0.0
+var _ground_selected:Node3D
+var _ground_view_cache:Dictionary={}
+var _ground_view_next:Dictionary={}
 const PICKUP_PRESENTATION_INTERVAL:=0.20
 var dungeon_run
 var dungeon_view
@@ -789,7 +793,13 @@ func _clear_cursor_selection() -> void:
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
-	if is_instance_valid(hud):hud.clear_streak()
+	_ground_selected=null
+	_ground_view_cache.clear()
+	_ground_view_next.clear()
+	_pickup_presentation_elapsed=0.0
+	if is_instance_valid(hud):
+		hud.clear_streak()
+		hud.clear_ground_loot()
 	_alerted_region_packs.clear()
 	kill_streak.reset()
 	_region_spawn_pending.clear()
@@ -941,6 +951,7 @@ func _exit_tree() -> void:
 
 func _handle_menus() -> bool:
 	if Input.is_action_just_pressed("close_menu"):
+		if is_instance_valid(pause_menu) and pause_menu.back_to_pause(): return true
 		if player.inventory_open: _close_panels()
 		else: _toggle_menu(pause_menu)
 		return true
@@ -1771,6 +1782,7 @@ func _prompt(text: String, enabled: bool = true) -> Dictionary:
 	return {"text":text,"available":enabled}
 
 func _interaction_prompt() -> Dictionary:
+	_ground_selected=null
 	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning: return {}
 	if _near_waypoint():
 		if region_journey!=null and not _return_safe():return _prompt("Despejá la zona para usar la piedra",false)
@@ -1795,6 +1807,7 @@ func _interaction_prompt() -> Dictionary:
 		return {}
 	var nearest := _nearest_interactable()
 	if nearest is Pickup:
+		_ground_selected=nearest
 		if inventory.bag_count() >= inventory.capacity: return _prompt("Inventario lleno",false)
 		var item_name: String = nearest.display_name if not nearest.display_name.is_empty() else inventory.label_for(nearest.payload)
 		return _prompt("Recoger · "+item_name)
@@ -1943,16 +1956,40 @@ func _set_combat_mode(mode:int)->void:
 	if _save_allowed:MenuSettings.write_combat_mode(mode)
 	hud.notice.text="Combate: "+["Clásico","Manual móvil","Automático móvil"][mode]
 
+# Read-only verified loot views are cached for pickups visible in successive
+# ticks. A changed payload or a new ID must go back through LootBridge.view.
+# No cache participates in item granting, inventory or claims.
+func _ground_verified_view(payload:Dictionary)->Dictionary:
+	if inventory.mode()!="loot2" or not loot_bridge.ready():return {}
+	var id:String=str(payload.get("id",""))
+	if id.is_empty():return {}
+	var cached:Dictionary=_ground_view_next.get(id,_ground_view_cache.get(id,{}))
+	if not cached.is_empty() and cached.payload==payload:
+		_ground_view_next[id]=cached
+		return cached.view
+	var view:Dictionary=loot_bridge.view(payload)
+	_ground_view_next[id]={"payload":payload.duplicate(true),"view":view}
+	return view
+
 # One scene-level update rather than one _process callback per pickup.
 func _tick_pickup_presentation(delta:float)->void:
-	if not is_instance_valid(player) or not is_instance_valid(_zone) or _transitioning or get_tree().paused:return
+	if not is_instance_valid(player) or not is_instance_valid(_zone) or _transitioning or get_tree().paused or not player.health.alive():
+		if is_instance_valid(hud):hud.clear_ground_loot()
+		return
 	_pickup_presentation_elapsed+=delta
 	if _pickup_presentation_elapsed<PICKUP_PRESENTATION_INTERVAL:return
 	_pickup_presentation_elapsed=0.0
 	var origin:Vector3=player.global_position
+	var visible_pickups:Array=[]
 	for node in get_tree().get_nodes_in_group("ground_pickups"):
 		if is_instance_valid(node) and node is Pickup and _zone.is_ancestor_of(node):
 			node.update_presentation(origin)
+			if node.visuals_active():visible_pickups.append(node)
+	_ground_view_next={}
+	var readout:=GroundLootReadout.inspect(_zone,visible_pickups,_ground_selected,inventory,_ground_verified_view)
+	_ground_view_cache=_ground_view_next
+	_ground_view_next={}
+	if is_instance_valid(hud):hud.set_ground_loot(readout)
 
 func _streak_eligible()->bool:
 	return calibrated and not in_refuge and (region_journey!=null or dungeon_run!=null) and not _transitioning and not get_tree().paused and is_instance_valid(player) and player.health.alive()
@@ -2013,11 +2050,11 @@ func _process(delta: float) -> void:
 			get_tree().reload_current_scene()
 		return
 	_tick_region_population(delta)
-	_tick_pickup_presentation(delta)
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
 	_update_camera(delta)
 	_refresh_hud(delta)
+	_tick_pickup_presentation(delta)
 	if dungeon_run != null:
 		_expedition_report.advance(delta)
 		dungeon_minimap.update_marker(dungeon_view.cell_at(player.global_position),dungeon_run.can_exit())

@@ -15,6 +15,7 @@ func _ready()->void:
 	var header:=Label.new()
 	header.text="Tablón de contratos"
 	Obsidian.heading(header,30)
+	Obsidian.illustrate(header,"journal")
 	stack.add_child(header)
 	var note:=Label.new()
 	note.text="Aceptá y cobrá objetivos en refugios. Premios sólo con economía temporal."

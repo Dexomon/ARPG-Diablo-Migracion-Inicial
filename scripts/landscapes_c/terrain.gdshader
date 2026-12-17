@@ -12,6 +12,8 @@ uniform bool masonry;
 uniform bool wall_surface;
 uniform bool has_grain;
 uniform sampler2D strata : repeat_enable, filter_linear_mipmap;
+uniform sampler2D relief : repeat_enable, filter_linear_mipmap;
+uniform sampler2D patina : repeat_enable, filter_linear_mipmap;
 uniform int province;
 uniform bool foundry;
 uniform bool undercroft;
@@ -129,6 +131,14 @@ void fragment() {
 	// world-scale fields to break repetition between adjacent pieces of ground.
 	vec3 soil = texture(strata,(q+(moss-0.5)*0.18+cloud*0.57)/12.8).rgb;
 	float fracture = soil.g*smoothstep(0.2,0.56,moss);
+	// Shale, grit, wind-combed grasses and branching frost. Read in world
+	// metres so the texture crosses cell seams without resetting at corners.
+	vec3 rock = texture(relief,(q+vec2(cloud,moss)*0.26)/9.2).rgb;
+	vec3 flora = texture(patina,(spin*q+0.39*cloud)/10.8).rgb;
+	float facets = dot(rock.rg-vec2(0.502),vec2(-0.73,-0.81));
+	float strata_light = clamp(1.0+facets,0.42,1.59);
+	float rough = smoothstep(0.29,0.56,regions+rock.b*0.13);
+	float relief_amount = 0.73;
 	vec3 shine = vec3(0.0);
 	if (wall_surface) {
 		if (masonry) {
@@ -139,6 +149,24 @@ void fragment() {
 		}
 		if (upright) {
 			albedo *= 1.0-0.31*fracture;
+			// Runoff and exposed veins on the vertical face, fading off at the cap.
+			vec2 seams = vec2(q.x*0.057+(moss-0.5)*0.022,q.y*0.09);
+			float runnel = texture(patina,seams+cloud*0.19).b;
+			runnel = mix(grit,runnel,smoothstep(0.32,0.72,regions)*0.74);
+			float ledge = smoothstep(0.34,0.74,cloud*0.65+runnel*0.49);
+			albedo *= 0.81+0.33*runnel+0.15*rock.b;
+			if (province==0 && !undercroft) {
+				albedo = mix(albedo,vec3(0.067,0.132,0.048),ledge*0.67);
+			} else if (province==1 && canyon) {
+				albedo = mix(albedo,paving.rgb,0.25*rough*ledge);
+			} else if (province==2 && !foundry) {
+				albedo = mix(albedo,vec3(0.53,0.75,0.78),ledge*(0.26+0.68*flora.g));
+			} else {
+				albedo = mix(albedo,inlay.rgb,ledge*fracture*0.44);
+				if (province==4 || foundry) {
+					shine = inlay.rgb*fracture*rough*(0.31+0.17*sin(1.3*TIME+moss*5.0));
+				}
+			}
 			albedo *= 0.55+0.49*smoothstep(0.0,1.85,world_pos.y);
 		}
 	} else {
@@ -182,9 +210,20 @@ void fragment() {
 		float wild = 1.0-path;
 		float rim = 1.0-smoothstep(0.05,0.91,abs(d-half_width));
 		rim *= step(0.5,data.r);
+		// Keep polished routes readable. Gravel catches the light beyond the steps.
+		float bank = (0.38+0.47*rim+0.36*rough)*wild*(1.0-wet*0.78);
+		relief_amount = (0.28+0.62*bank)*(1.0-0.76*wet);
+		vec3 chip = mix(albedo*0.43,paving.rgb*1.37,grit);
+		albedo = mix(albedo,chip,rock.b*bank*0.87);
 		if (province==0) {
 			// Fallen leaves collect along the shoulders and in the lee of walls.
 			float litter = soil.r*clamp(0.29+0.48*rim+0.48*moss,0.0,1.0);
+			if (!undercroft && trail!=4) {
+				float fringe = clamp(0.64*rough+rim,0.0,1.0)*wild;
+				vec3 grass = mix(vec3(0.052,0.109,0.016),vec3(0.39,0.43,0.094),grit);
+				albedo = mix(albedo,grass,flora.r*fringe*(1.0-0.7*wet));
+				albedo += vec3(0.16,0.12,0.028)*flora.g*bank;
+			}
 			if (trail==0 || trail==2 || !masonry) {
 				vec3 leaf = mix(vec3(0.14,0.19,0.052),vec3(0.54,0.27,0.052),grit);
 				if (trail==4) {
@@ -211,20 +250,30 @@ void fragment() {
 				ripple = (0.86+ledge*0.28)*(1.0-fracture*0.78);
 			}
 			albedo *= mix(1.0,ripple,wild*(masonry ? 0.35 : 0.97));
+			albedo += vec3(0.28,0.19,0.096)*flora.g*bank;
+			albedo *= 1.0-0.59*flora.r*rim*wild;
 			float gust = field(q*vec2(0.12,0.68)-vec2(TIME*0.34,0.0));
 			albedo += vec3(0.087,0.056,0.018)*smoothstep(0.59,0.97,gust)*wild;
 		} else if (province==2) {
 			float drift = smoothstep(0.39,0.68,regions+0.081*soil.b-0.18*rim);
 			vec3 ice = mix(albedo,vec3(0.56,0.71,0.79),(foundry ? 0.092 : 0.7)*drift);
 			albedo = mix(ice,vec3(0.07,0.19,0.28),fracture*(0.87-drift*0.66));
+			if (!foundry) {
+				albedo = mix(albedo,vec3(0.72,0.89,0.98),flora.g*wild*(1.0-drift*0.67));
+				relief_amount *= 1.0-0.55*drift;
+			}
 			shine = vec3(0.13,0.32,0.44)*fracture*wet*wild;
 		} else if (province==3) {
 			albedo *= 1.0-0.62*fracture;
+			albedo = mix(albedo,vec3(0.15,0.128,0.067),flora.r*bank*(1.0-stone*0.32));
+			albedo = mix(albedo,inlay.rgb,flora.g*wild*fracture);
 			albedo = mix(albedo,vec3(0.051,0.044,0.041),soil.r*wild*0.54);
 		} else {
 			float pulse = 0.52+0.26*sin(1.31*TIME+cloud*7.0);
 			vec3 vein = mix(vec3(0.38,0.064,0.028),vec3(0.36,0.12,0.61),step(0.5,inlay.b));
 			shine = vein*pulse*fracture*wild;
+			shine += vein*pulse*flora.g*rough*wild;
+			albedo *= 1.0-0.57*rock.b*wild;
 			albedo = mix(albedo,vein,fracture*wild*0.69);
 		}
 		if (foundry) {
@@ -250,10 +299,13 @@ void fragment() {
 				float boards = cobble(track+vec2(0.0,2.0),vec2(0.46,4.0),0.0);
 				float rivet = line_at(abs(track.y),1.12,0.035)*line_at(fract(track.x/0.46),0.5,0.058);
 				if (trail==2) {
-					road *= boards*(0.93+0.07*sin(track.x*61.0+grit));
+					float grain_line = texture(patina,track/vec2(7.36,4.5)).b;
+					road *= boards*(0.58+0.81*grain_line);
+					relief_amount *= 1.0-path*0.82;
 					road = mix(road,inlay.rgb,rivet*0.74);
 				} else {
-					road *= mix(0.58,0.94,grit);
+					float sleeper = texture(patina,track/vec2(13.76,3.28)).b;
+					road *= mix(0.41,1.1,sleeper);
 					road *= 1.0-0.43*step(0.62,fract(track.x/0.86));
 					road = mix(road,vec3(0.095,0.088,0.078),line_at(abs(track.y),0.84,0.068));
 				}
@@ -281,14 +333,16 @@ void fragment() {
 		}
 		if (data.b>0.0 && (court>0 || trail==3 || trail==5)) {
 			albedo = plaza(albedo,(data.ba-vec2(8.0)+local)*tile_size,stone);
+			relief_amount *= 0.24;
 			shine *= smoothstep(4.8,6.1,length((data.ba-vec2(8.0)+local)*tile_size));
 		}
 		albedo *= 0.56+0.44*smoothstep(0.0,1.48,edge);
 	}
 	// Dappled shade, slow and independent of the gameplay clock.
 	float shade = field(q*0.14+TIME*vec2(0.027,0.019));
+	albedo *= mix(1.0,strata_light,relief_amount);
 	ALBEDO = albedo*fleck*(0.82+0.21*shade+0.14*grit);
-	ROUGHNESS = 0.92-0.59*wet;
+	ROUGHNESS = 0.92-0.59*wet-0.14*rock.b;
 	EMISSION = shine;
 	SPECULAR = 0.24+0.38*wet;
 }

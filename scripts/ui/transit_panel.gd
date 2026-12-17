@@ -8,6 +8,12 @@ var view
 func _ready()->void:
 	layer=5
 	panel=Style.panel(self)
+	# The embedded view already has a full frame. Keep the atlas usable at 960x540.
+	Style.Jade.mount(panel,0,true)
+	panel.offset_left = 10
+	panel.offset_right = -10
+	panel.offset_top = 8
+	panel.offset_bottom = -8
 	view=View.instantiate()
 	panel.add_child(view)
 	view.close_requested.connect(panel.hide)

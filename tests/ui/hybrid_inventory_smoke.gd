@@ -38,7 +38,7 @@ func run()->void:
 		check(bounds.encloses(inv.panel.get_global_rect()),"hybrid panel fits "+str(dims))
 		check(inv.panel.get_global_rect().encloses(inv._bag_scroll.get_global_rect()),"bag scroll stays in frame")
 		check(inv.panel.get_global_rect().encloses(inv._gear_scroll.get_global_rect()),"gear scroll stays in frame")
-		check(inv._bag_grid.get_child_count()==24 and inv._gear_grid.get_child_count()==7,"fixed physical grid")
+		check(inv._bag_grid.get_child_count()==arena.inventory.capacity and arena.inventory.capacity>0 and inv._gear_grid.get_child_count()==7,"fixed physical grid")
 		check(inv._gem_count.text.contains("4") and inv._gem_grid.get_child_count()==4,"four real gem icons")
 		var gem=inv._gem_grid.get_child(0)
 		check(bounds.encloses(gem.get_global_rect()) and gem.icon!=null,"gem visible and art")
