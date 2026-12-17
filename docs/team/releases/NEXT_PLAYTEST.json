@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-130A.2",
+  "release": "GODOT-130A.3",
   "distributionBase": "3f6f79ebcffacacbe1c62754ce2b21e7c9d085f8",
   "sourceBase": "23fccb2ee6d2939126bfc0bda53d9f64b851351d",
-  "sourceCommit": "a508399456b1ca4d8b79f66226947baaf51391f3",
+  "sourceCommit": "913d237b4f663676725cac58d3edd5de1deb1e54",
   "promote": true,
   "criticalSuites": [
     "tests/encounter_gameplay_smoke.gd",
