@@ -233,7 +233,7 @@ func _run() -> void:
 			if events.size()>(10 if meta.kind=="field" else 4):valid=false
 			for size in pack_sizes.values():
 				largest_pack=maxi(largest_pack,int(size))
-				if int(size)>30:valid=false
+				if int(size)>scene.REGION_SPAWN_BATCH:valid=false
 			var seen := {}
 			var bosses := 0
 			for member in members:
@@ -251,7 +251,7 @@ func _run() -> void:
 			if meta.kind == "field": field_sizes.append("%s=%s" % [meta.zoneId,str(view.dimensions_m())])
 		view.free()
 	verify(all_count == 35,"all 35 layouts supported with deterministic group positions and unique bosses")
-	verify(largest_pack>=22 and largest_pack<=30,"large roaming hordes within activation budget")
+	verify(largest_pack>=22 and largest_pack<=scene.REGION_SPAWN_BATCH,"large roaming hordes within activation budget")
 	verify(event_total>0,"seeded random event groups generated on free cells")
 	print("REGION_SCALE: ",field_sizes," ; members ",population_count," vs ",canonical_count," ; largest pack ",largest_pack)
 	player.global_position = scene.region_view.position_for(gate)

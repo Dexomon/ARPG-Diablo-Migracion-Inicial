@@ -6,16 +6,18 @@ const Sites = preload("res://scripts/open_world_content/catalog.gd")
 const SitePlanner = preload("res://scripts/open_world_content/planner.gd")
 const Waypoints = preload("res://scripts/waypoint_core/projection.gd")
 const FIELD_TARGET := 1450
-const FIELD_CAP := 1834
+const BASE_FIELD_CAP := 1834
+const FIELD_CAP := 2700
 const OTHER_TARGET := 420
-const OTHER_CAP := 612
+const BASE_OTHER_CAP := 612
+const OTHER_CAP := 950
 const PACK_SPACING := 2
 const Scatter = preload("res://scripts/expeditions_c/pack_scatter.gd")
 
 static func tile_size(zone_id: String) -> float:
 	return 9.0 if Catalog.get_region(zone_id).get("kind","") == "field" else 6.0
 
-static func compose(layout: Dictionary) -> Array[Dictionary]:
+static func compose(layout: Dictionary, expanded: bool = true) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if not Validator.validate(layout): return result
 	var spacing := tile_size(layout.zoneId)*.27
@@ -35,7 +37,7 @@ static func compose(layout: Dictionary) -> Array[Dictionary]:
 			companion.offsetX = offset.x
 			companion.offsetZ = offset.y
 			result.append(companion)
-	_add_roaming_packs(layout,result)
+	_add_roaming_packs(layout,result,expanded)
 	return result
 
 ## Additional packs use only the projection layer. Canonical IDs and boss
@@ -51,9 +53,9 @@ static func _reserve(blocked: Dictionary,point: Vector2i,radius: int) -> void:
 		for dx in range(-radius,radius+1):
 			if absi(dx)+absi(dy)<=radius: blocked[point+Vector2i(dx,dy)]=true
 
-static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> void:
+static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary],expanded: bool) -> void:
 	var field := tile_size(layout.zoneId)==9.0
-	var target := mini(FIELD_CAP,FIELD_TARGET+128*int(layout.difficultyIndex)) if field else mini(OTHER_CAP,OTHER_TARGET+64*int(layout.difficultyIndex))
+	var target := mini(BASE_FIELD_CAP,FIELD_TARGET+128*int(layout.difficultyIndex)) if field else mini(BASE_OTHER_CAP,OTHER_TARGET+64*int(layout.difficultyIndex))
 	var bases: Array[Dictionary] = []
 	var centers: Array[Vector2i] = []
 	var blocked := {}
@@ -152,6 +154,7 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 		if not pack.event:
 			for direction in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
 				if unused.erase(point+direction): floor_cells[direction]=true
+		pack["floor"] = floor_cells
 		var first: Dictionary = result[pack.start]
 		var scatter := Scatter.new(layout.seed,first.id)
 		var offsets := scatter.scatter(pack.count,tile,floor_cells)
@@ -168,3 +171,93 @@ static func _add_roaming_packs(layout: Dictionary,result: Array[Dictionary]) -> 
 			member.y = point.y+delta.y
 			member.offsetX = within.x
 			member.offsetZ = within.y
+
+	if expanded:
+		_expand_roaming(layout,result,packs,candidates,distances,unused,bases,pack_index,field,rng)
+
+# Only append after the original roster, so the existing IDs, positions,
+# event identities and species-selection order remain unchanged.
+static func _expand_roaming(layout: Dictionary,result: Array[Dictionary],packs: Array[Dictionary],candidates: Array[Vector2i],distances: Array[int],unused: Dictionary,bases: Array[Dictionary],next_index: int,field: bool,rng: RandomNumberGenerator) -> void:
+	var regular_count := result.size()
+	var regular_packs := 0
+	for pack in packs:
+		if pack.event: regular_count-=pack.count
+		else: regular_packs+=1
+	var budget := mini(ceili(float(regular_count)*.55),(FIELD_CAP if field else OTHER_CAP)-regular_count)
+	if budget<=0 or regular_packs==0: return
+	var tile := tile_size(layout.zoneId)
+	# Reinforce only ordinary roaming packs. Event leaders, event triggers
+	# and the 32-actor activation budget are unchanged.
+	for pack in packs:
+		if pack.event or budget<=0: continue
+		var first: Dictionary = result[pack.start]
+		var point: Vector2i = pack.point
+		var prefix: String = first.id.substr(0,first.id.rfind("/"))
+		var occupied: Array[Vector2] = []
+		for i in range(pack.count):
+			var old: Dictionary = result[pack.start+i]
+			occupied.append(Vector2(_cell(old)-point)*tile+Vector2(old.offsetX,old.offsetZ))
+		var desired := mini(mini(4 if field else 3,32-int(pack.count)),budget)
+		var offsets: Array[Vector2] = []
+		while desired>0:
+			var stream := Scatter.new(layout.seed,prefix+"/reinforcement")
+			offsets=stream.scatter(desired,tile,pack.floor,occupied)
+			if offsets.size()==desired: break
+			desired-=1
+		if offsets.is_empty(): continue
+		for i in offsets.size():
+			var slot: int = int(pack.count)+i
+			var member: Dictionary = first.duplicate(true)
+			member.id = prefix+"/"+str(slot)
+			if slot%3!=0: member.archetype="normal"
+			_place_extra(member,point,offsets[i],tile)
+			result.append(member)
+			budget-=1
+	# Use the remaining legal, unborrowed cells for additional roaming
+	# groups in the emptier sections; reserve every floor cell exclusively.
+	var ranked: Array[Dictionary] = []
+	for i in candidates.size():
+		if unused.has(candidates[i]): ranked.append({"point":candidates[i],"distance":distances[i],"order":i})
+	ranked.sort_custom(func(a,b):return a.distance>b.distance if a.distance!=b.distance else a.order<b.order)
+	var new_centres: Array[Vector2i] = []
+	var desired_groups := maxi(1,ceili(float(regular_packs)*.25))
+	for row in ranked:
+		if budget<6 or new_centres.size()>=desired_groups: break
+		var point: Vector2i = row.point
+		if not unused.has(point): continue
+		var clear := true
+		for other in new_centres:
+			if _distance(other,point)<2: clear=false; break
+		if not clear: continue
+		var floor_cells := {Vector2i.ZERO:true}
+		for direction in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+			if unused.has(point+direction): floor_cells[direction]=true
+		var base: Dictionary = bases[rng.randi_range(0,bases.size()-1)]
+		var prefix := "%s/roam/%03d" % [base.id,next_index]
+		var count := mini(budget,rng.randi_range(14,22) if field else rng.randi_range(9,13))
+		var offsets: Array[Vector2] = []
+		while count>=6:
+			var stream := Scatter.new(layout.seed,prefix+"/extra")
+			offsets=stream.scatter(count,tile,floor_cells)
+			if offsets.size()==count: break
+			count-=1
+		if offsets.is_empty(): continue
+		for offset_cell in floor_cells: unused.erase(point+offset_cell)
+		for i in offsets.size():
+			var member: Dictionary = base.duplicate(true)
+			member.id=prefix+"/"+str(i)
+			member.baseId=base.id
+			if i%3!=0:member.archetype="normal"
+			_place_extra(member,point,offsets[i],tile)
+			result.append(member)
+		budget-=offsets.size()
+		next_index+=1
+		new_centres.append(point)
+
+static func _place_extra(row: Dictionary,point: Vector2i,offset: Vector2,tile: float) -> void:
+	var delta := Scatter.cell(offset,tile)
+	var within := offset-Vector2(delta)*tile
+	row.x=point.x+delta.x
+	row.y=point.y+delta.y
+	row.offsetX=within.x
+	row.offsetZ=within.y
