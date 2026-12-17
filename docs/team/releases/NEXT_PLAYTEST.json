@@ -1,10 +1,11 @@
 {
-  "release": "GODOT-132A",
+  "release": "GODOT-132A.1",
   "distributionBase": "42a2ce9574756ac52db9ba5d189333705569f336",
   "sourceBase": "716de1c2bedfd67e6c4650d1113085bbf50950d9",
-  "sourceCommit": "114ed9c7bf7b928775250d7a63d3254762498748",
+  "sourceCommit": "0afd0b3ac3f1a2a9fbb5b302dbce39f2ae117315",
   "promote": true,
   "criticalSuites": [
+    "tests/region_gameplay_smoke.gd",
     "tests/world_v2_density_smoke.gd",
     "tests/world_v2_journey_codec_smoke.gd",
     "tests/world_v2_import_smoke.gd",
@@ -45,7 +46,6 @@
     "tests/world_v2_title_smoke.gd",
     "tests/world_v2_hubs_smoke.gd",
     "tests/world_v2_travel_smoke.gd",
-    "tests/region_gameplay_smoke.gd",
     "tests/dungeon_gameplay_smoke.gd",
     "tests/loot_integration_smoke.gd",
     "tests/merchant_authority_smoke.gd",
