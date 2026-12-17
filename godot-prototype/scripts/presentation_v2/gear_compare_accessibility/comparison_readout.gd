@@ -42,9 +42,9 @@ static func project(dto: Variant) -> Dictionary:
 			# Preserve enough detail when rounding hides the change.
 			before = "%.6f" % float(m.old)
 			after = "%.6f" % float(m.new)
-		var relative := "%+.1f%%" % (delta/float(m.old)*100.0) if absf(float(m.old))>EPS else ""
-		var summary := "%s %s · %s" % [name,mark,word]
-		if not relative.is_empty(): summary += " "+relative
+		var relative := delta/float(m.old)*100.0 if absf(float(m.old))>EPS else NAN
+		var change := "%+.1f%%" % relative if is_finite(relative) else "%+.2f" % delta
+		var summary := "%s %s · %s %s" % [name,mark,word,change]
 		result.rows.append({"name":name,"old":m.old,"new":m.new,"direction":direction,"symbol":mark,"word":word,
 			"summary":summary,"caption":"%s\n%s → %s" % [summary,before,after]})
 	if result.rows.is_empty():
