@@ -13,8 +13,13 @@ const ForestData = preload("res://scripts/quest_content_v2/forest_content_data.g
 const Content = preload("res://scripts/quest_content_v2/acts_ii_v/act_content.gd")
 const Sites = preload("res://scripts/open_world_content/catalog.gd")
 const Ecology = preload("res://scripts/encounter_ecology_v2/ecology.gd")
+const Density = preload("res://scripts/integration/world_v2_density.gd")
 
 static func layout(zone: String,seed: int,level: int,difficulty: int)->Dictionary:
+	return Density.expand(base_layout(zone,seed,level,difficulty))
+
+# Keep the previous generator available for migration/regression tests.
+static func base_layout(zone: String,seed: int,level: int,difficulty: int)->Dictionary:
 	match int(World.get_region(zone).get("actIndex",-1)):
 		0: return Forest.generate(zone,seed,level,difficulty)
 		1: return Ash.generate_act_ii(zone,seed,level,difficulty)
