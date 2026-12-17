@@ -187,12 +187,18 @@ func tick()->int:
 		var rows:Array=_pending[group.key]
 		if _last_batch+rows.size()>BATCH:continue
 		# Whole pack or defer; never partial activation.
+		if group.key.begins_with("pack-v2/"):
+			var occupied: Array[Vector3] = [origin]
+			for saved in _restoring.values(): occupied.append(saved.position)
+			for actor in _live.values():
+				if is_instance_valid(actor): occupied.append(actor.global_position)
+			var plan := Formation.arrange(group.key, rows, _view.context().seed, _view.tile_size, _restoring, occupied)
+			if plan.is_empty(): continue
+			if tactics_enabled:
+				_squads[group.key] = {"awake":false, "losses":0, "plan":plan, "sizeAtEntry":rows.size(),
+					"clock":_rhythm_clock, "contactAt":0.0, "overlap":false}
 		_remove_pending_index(group.key)
 		_pending.erase(group.key)
-		if tactics_enabled and group.key.begins_with("pack-v2/"):
-			var plan := Formation.arrange(group.key, rows, _view.context().seed, _view.tile_size, _restoring)
-			_squads[group.key] = {"awake":false, "losses":0, "plan":plan, "sizeAtEntry":rows.size(),
-				"clock":_rhythm_clock, "contactAt":0.0, "overlap":false}
 		for row in rows:_spawn(row)
 		_last_batch+=rows.size()
 		if _last_batch==BATCH:break

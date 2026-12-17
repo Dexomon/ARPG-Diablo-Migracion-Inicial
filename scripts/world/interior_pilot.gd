@@ -1,4 +1,5 @@
 extends Node3D
+const TradeSign = preload("res://scripts/ui/obsidian/trade_sign.gd")
 ## Authored rooms. The original validator and service catalog remain authoritative.
 const Citizen = preload("res://scripts/towns_c/citizen.gd")
 const Catalog = preload("res://scripts/interior_core/interior_catalog.gd")
@@ -51,6 +52,7 @@ func _ready() -> void:
 	for s in layout.services:
 		var marker := _marker(position_for(s),Campaign.npc(s.id).name,Color("#dcb478"))
 		markers[s.id] = marker
+		TradeSign.attach(marker,s.id,Vector3.UP*2.1,.98)
 		var toward := exit_pos-marker.position
 		Citizen.fixed(marker,s.id,Vector3.DOWN*.1,atan2(toward.x,toward.z))
 

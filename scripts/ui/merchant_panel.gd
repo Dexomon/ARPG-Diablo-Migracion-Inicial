@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Mount C's existing view on A's modal router and validated workshop authority.
 const Style=preload("res://scripts/ui/obsidian/menu.gd")
 const MerchantView=preload("res://scripts/merchant_view_v2/merchant_view.gd")
+const Gear=preload("res://scripts/ui/obsidian/gear_art.gd")
 const Service=preload("res://scripts/ui/service_layout.gd")
 var authority
 var character_id: String
@@ -26,6 +27,13 @@ func _ready() -> void:
 	panel.add_child(body)
 	var header:=HBoxContainer.new()
 	body.add_child(header)
+	var badge:=TextureRect.new()
+	badge.texture=Gear.tile("arma")
+	badge.custom_minimum_size=Vector2(36,36)
+	badge.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	badge.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	badge.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	header.add_child(badge)
 	var title:=Style.label(header,"Mercader",Service.GOLD,22)
 	Style.Jade.heading(title)
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -35,6 +43,7 @@ func _ready() -> void:
 	close.pressed.connect(panel.hide)
 	header.add_child(close)
 	_view=MerchantView.new()
+	_view.stock_source=authority
 	_view.compare_provider=compare_provider
 	_view.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	body.add_child(_view)

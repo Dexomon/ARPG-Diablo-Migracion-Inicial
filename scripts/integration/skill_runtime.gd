@@ -3,6 +3,7 @@ extends Node
 const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const Specs=preload("res://scripts/skill_execution_core/execution_spec.gd")
 const Combat = preload("res://scripts/combat.gd")
+const Stage = preload("res://scripts/expeditions_c/skills/stage.gd")
 const PIXELS_PER_METER := 32.0
 const MAX_FLIGHTS := 64
 var player
@@ -33,6 +34,14 @@ var _ultimate:Dictionary={}
 var _channel:Dictionary={}
 var _charges:Dictionary={}
 var _charge_recharge:Dictionary={}
+
+var _ink := Stage.new()
+
+func _init() -> void:
+	add_child(_ink)
+
+func _paint() -> void:
+	_ink.paint(player.global_position,shield>0,inv_time>0,buff_time>0,not _ultimate.is_empty())
 
 static func supported(skill:Dictionary,rune:Dictionary={}) -> bool:
 	return Specs.supports(skill,rune)
@@ -70,6 +79,7 @@ func cast(slot: int) -> bool:
 	var trace=player.action_trace if "action_trace" in player else null
 	var started:int=trace.begin() if trace!=null else -1
 	var result:bool=_cast_impl(slot)
+	if result: _paint()
 	if started>=0:trace.end("skill_cast",started)
 	return result
 
@@ -101,7 +111,7 @@ func _cast_impl(slot: int) -> bool:
 	if not aimed.is_empty():player.heading=aimed.aim
 	_execute(plan,false,aimed)
 	if plan.legacyParams.get("ch",0) and Input.is_action_pressed("skill_%d"%(slot+1)):
-		_channel={"slot":slot,"id":q.skillId,"rune":q.runeIndex,"plan":plan,"cost":q.cost/3.0,"cooldown":q.cooldownSeconds,"next":_clock+.3}
+		_channel={"look":_ink.style,"slot":slot,"id":q.skillId,"rune":q.runeIndex,"plan":plan,"cost":q.cost/3.0,"cooldown":q.cooldownSeconds,"next":_clock+.3}
 	player.visual.cast_motion(plan.kind,.35,not _channel.is_empty())
 	return true
 
@@ -132,6 +142,7 @@ func _tick_channel()->void:
 		var aimed:Dictionary=player.cursor_aim() if player.has_method("cursor_aim") else {}
 		if not aimed.is_empty():player.heading=aimed.aim
 		var c:=_context(plan.kind,aimed)
+		_ink.style = _channel.look
 		# A continuing whirlwind is one pulse; no stacked full-duration zones.
 		if plan.kind=="zone": _burst(player.global_position,p.r/PIXELS_PER_METER,p.m,c.stats,str(plan.element),bool(p.get("slow",0)))
 		else: _fan(c.origin,c.aim,int(p.get("k",1)),.18,p.m,plan.operations[0].params.legacyDistance/PIXELS_PER_METER,bool(p.get("pierce",0)),c.stats)
@@ -166,10 +177,12 @@ func _execute(plan:Dictionary,echo:bool=false,aimed:Dictionary={})->void:
 	var p:Dictionary=plan.legacyParams
 	var c:=_context(plan.kind,aimed)
 	var coeff:float=p.get("m",0.0)
+	_ink.begin(plan,c,echo)
 	var radius:float=plan.operations[0].params.get("legacyDistance",p.get("r",0.0))/PIXELS_PER_METER
 	var origin:Vector3=c.origin
 	if plan.skill.type=="buff" and not p.has("mx"):
 		buff_time=maxf(buff_time,float(p.get("dur",0)))
+		_ink.aura("buff")
 	if p.has("mx"):
 		if plan.kind=="recall":
 			_set_beacon(plan,c,c.power*plan.powerScale)
@@ -181,7 +194,9 @@ func _execute(plan:Dictionary,echo:bool=false,aimed:Dictionary={})->void:
 				_burst(center,radius,coeff,c.stats,"",bool(p.get("slow",0)))
 			"dash":
 				player.move_and_collide(c.aim*float(p.dist)/PIXELS_PER_METER)
+				_ink.link("path",origin,player.global_position,.38)
 				inv_time=maxf(inv_time,float(p.get("inv",0)))
+				if p.get("inv",0)>0: _ink.aura("ward")
 				if coeff>0: _burst(player.global_position,radius,coeff,c.stats)
 			"proj","fan":
 				_fan(origin,c.aim,int(p.get("k",1)),.18,coeff,radius,bool(p.get("pierce",0)),c.stats)
@@ -212,16 +227,19 @@ func defense_multiplier()->float: return 1.0-float(_ultimate.get("reduction",0))
 func crit_bonus()->float: return float(_ultimate.get("crit",0))
 func _ult_buff(duration:float,damage:float=0,speed:float=0,crit:float=0,move:float=0,reduction:float=0)->void:
 	_ultimate={"left":duration,"damage":damage,"speed":speed,"crit":crit,"move":move,"reduction":reduction}
+	_ink.aura("ultimate")
 func _effective_stats(stats:Dictionary)->Dictionary:
 	if crit_bonus()<=0: return stats
 	var result:=stats.duplicate(true)
 	result.critExtra=minf(2.0,float(result.get("critExtra",0))+crit_bonus())
 	return result
 func _heal(fraction:float)->void:
-	player.health.heal(maxi(1,roundi(player.health.maximum*fraction)))
+	if player.health.heal(maxi(1,roundi(player.health.maximum*fraction))):
+		_ink.pulse("restore",player.global_position+Vector3.UP*.65,.44,.45)
 func _set_shield(fraction:float,duration:float)->void:
 	shield=roundi(player.health.maximum*fraction)
 	shield_time=duration
+	_ink.aura("shield")
 
 func _targets(center:Vector3,radius:float)->Array:
 	var result:Array=[]
@@ -232,14 +250,16 @@ func _targets(center:Vector3,radius:float)->Array:
 		if offset.length()<=radius and _clear_area_path(center,mob.global_position): result.append(mob)
 	result.sort_custom(func(a,b): return a.global_position.distance_squared_to(center)<b.global_position.distance_squared_to(center))
 	return result
-func _burst(center:Vector3,radius:float,coeff:float,stats:Dictionary,element:String="",slow:bool=false,report:bool=true)->void:
+func _burst(center:Vector3,radius:float,coeff:float,stats:Dictionary,element:String="",slow:bool=false,report:bool=true,art:String="burst")->void:
 	var count:=0
 	for mob in _targets(center,radius):
 		if _hit(mob,coeff,stats,element):
 			count+=1
-			if slow: mob.skill_slow=maxf(mob.skill_slow,2.5)
+			if slow:
+				mob.skill_slow=maxf(mob.skill_slow,2.5)
+				_ink.track_status(mob)
 	if report: player._report_strike(count)
-	_flash(center,radius)
+	_ink.pulse(art,center,radius,.49)
 func _fan(origin:Vector3,aim:Vector3,count:int,step:float,coeff:float,radius:float,pierce:bool,stats:Dictionary)->void:
 	for i in count:
 		if _flights.size()>=MAX_FLIGHTS: break
@@ -250,24 +270,37 @@ func _ring(c:Dictionary,coeff:float)->void:
 		_launch(player.global_position,Vector3.FORWARD.rotated(Vector3.UP,i*TAU/8),coeff,0,false,c.stats)
 func _move_mob(mob,delta:Vector3)->void:
 	# Collision-aware displacement; never move a boss or dead actor through geometry.
-	if mob.health.alive() and not mob.boss: mob.move_and_collide(delta)
+	if mob.health.alive() and not mob.boss:
+		var before: Vector3 = mob.global_position
+		mob.move_and_collide(delta)
+		_ink.link("displace",before,mob.global_position,.29)
 func _schedule(delay:float,kind:String,data:Dictionary)->void:
-	if _jobs.size()<MAX_JOBS: _jobs.append({"due":_clock+delay,"kind":kind,"data":data})
+	if _jobs.size()<MAX_JOBS: _jobs.append({"due":_clock+delay,"kind":kind,"data":data,"look":_ink.style})
 func _effect(kind:String,c:Dictionary,power:float)->void:
 	var s:Dictionary=c.stats
 	var origin:Vector3=player.global_position
 	var center:Vector3=c.target
+	if kind in ["heal","haste","ward","knock","pull"]:
+		var reach := 200.0/PIXELS_PER_METER if kind=="pull" else (130.0/PIXELS_PER_METER if kind=="knock" else 1.04)
+		_ink.pulse(kind,origin,reach,.42)
+		if kind=="ward": _ink.aura("ward")
+		if kind=="haste": _ink.aura("buff")
 	match kind:
 		"heal": _heal(.12*minf(power,2))
 		"ward": inv_time=maxf(inv_time,1+minf(power,2))
 		"haste": buff_time=maxf(buff_time,4+power)
 		"summon": _ally(origin,.7*power,12,150.0/PIXELS_PER_METER,1,false,s)
 		"curse":
-			for mob in _targets(center,120.0/PIXELS_PER_METER): mob.skill_mark=6
+			_ink.pulse("curse",center,120.0/PIXELS_PER_METER,.54)
+			for mob in _targets(center,120.0/PIXELS_PER_METER):
+				mob.skill_mark=6
+				_ink.track_status(mob)
 		"siphon":
 			var hits:=0
 			for mob in _targets(center,100.0/PIXELS_PER_METER):
-				if _hit(mob,.9*power,s): hits+=1
+				if _hit(mob,.9*power,s):
+					hits+=1
+					_ink.link("drain",mob.global_position,origin,.44)
 			if hits>0: _heal(.025*hits)
 		"knock":
 			for mob in _targets(origin,130.0/PIXELS_PER_METER):
@@ -283,6 +316,7 @@ func _effect(kind:String,c:Dictionary,power:float)->void:
 		"zone": _zone(center,80.0/PIXELS_PER_METER,.9*power,4,.4,false,s)
 		"chain":
 			var seen:Array=[]
+			var source := origin
 			for i in 4:
 				var targets:=_targets(center,140.0/PIXELS_PER_METER)
 				var selected=null
@@ -292,18 +326,22 @@ func _effect(kind:String,c:Dictionary,power:float)->void:
 				seen.append(selected)
 				center=selected.global_position
 				_hit(selected,1.3*power,s)
-				_flash(center,.45)
+				_ink.link("chain",source,center,.26+i*.055)
+				source = center
 		"barrage": _fan(origin,c.aim,7,.12,power,0,false,s)
 		"ring": _ring(c,1.4*power)
-		"explosion": _burst(center,80.0/PIXELS_PER_METER,2.5*power,s)
+		"explosion": _burst(center,80.0/PIXELS_PER_METER,2.5*power,s,"",false,true,"explosion")
 		"meteor":
-			_flash(center,70.0/PIXELS_PER_METER)
+			_ink.pulse("meteor",center,70.0/PIXELS_PER_METER,1.0)
 			_schedule(1,"burst",{"center":center,"radius":70.0/PIXELS_PER_METER,"coeff":4*power,"stats":s,"element":""})
-		"blackhole": _schedule(1,"blackhole",{"center":center,"power":power,"stats":s})
+		"blackhole":
+			_ink.pulse("well",center,150.0/PIXELS_PER_METER,1.0)
+			_schedule(1,"blackhole",{"center":center,"power":power,"stats":s})
 		"blink":
 			var delta:Vector3=center-origin
 			delta.y=0
 			if delta.length()>20.0/PIXELS_PER_METER: player.move_and_collide(delta.normalized()*(delta.length()-20.0/PIXELS_PER_METER))
+			_ink.link("blink",origin,player.global_position,.46)
 			_burst(player.global_position,70.0/PIXELS_PER_METER,2*power,s)
 
 func _special(kind:String,c:Dictionary,power:float,p:Dictionary)->void:
@@ -326,7 +364,7 @@ func _special(kind:String,c:Dictionary,power:float,p:Dictionary)->void:
 			if is_instance_valid(mob): _add_mark(mob,6*power,s,element)
 		"boomer":
 			if _boomerangs.size()<MAX_MOVING_EFFECTS:
-				_boomerangs.append({"mesh":_marker(origin,.16,Color("#f6dca1"),false),"center":origin,"aim":c.aim,"elapsed":0.0,"out":{},"back":{},"coeff":2*power,"stats":s,"element":element})
+				_boomerangs.append({"mesh":_marker(origin,"boomer",.16,.6,c.aim),"center":origin,"aim":c.aim,"elapsed":0.0,"out":{},"back":{},"coeff":2*power,"stats":s,"element":element})
 		"charge":
 			for i in 8: _schedule((i+1)*.04,"charge_step",{"aim":c.aim,"power":power,"stats":s})
 		"contagio":
@@ -357,13 +395,19 @@ func _special(kind:String,c:Dictionary,power:float,p:Dictionary)->void:
 			_special("blades",c,power*2.5,{})
 		"turret": _ally(origin,.9*power,12,260.0/PIXELS_PER_METER,.7,true,s)
 		"beam":
+			# Clip the visual line against world geometry only. Damage still
+			# uses the original per-enemy tests below, including beam width.
+			var beam_end: Vector3 = origin+c.aim*(320.0/PIXELS_PER_METER)
+			var ray := PhysicsRayQueryParameters3D.create(origin+Vector3.UP*.77,beam_end+Vector3.UP*.77,1)
+			var wall: Dictionary = player.get_world_3d().direct_space_state.intersect_ray(ray)
+			if not wall.is_empty(): beam_end=wall.position-Vector3.UP*.77
+			_ink.link("beam",origin,beam_end,.38)
 			for mob in _targets(origin,320.0/PIXELS_PER_METER+1):
 				var v:Vector3=mob.global_position-origin
 				v.y=0
 				var along:float=v.dot(c.aim)
 				if along>0 and along<320.0/PIXELS_PER_METER and (v-c.aim*along).length()<.9:
 					_hit(mob,3.5*power,s,element)
-					_flash(mob.global_position,.35)
 		"overload":
 			var res:float=player.abilities.resource
 			player.abilities.resource=0
@@ -391,15 +435,20 @@ func _special(kind:String,c:Dictionary,power:float,p:Dictionary)->void:
 		"drain":
 			for mob in _targets(origin,190.0/PIXELS_PER_METER).slice(0,5):
 				_hit(mob,power,s,element)
+				_ink.link("drain",mob.global_position,origin,.52)
 				_heal(.04)
 		"frostnova": _burst(origin,170.0/PIXELS_PER_METER,power,s,"ice")
 
 func _job(job:Dictionary)->void:
 	var d:Dictionary=job.data
 	match job.kind:
-		"heal_tick": player.health.heal(d.amount)
+		"heal_tick":
+			if player.health.heal(d.amount):
+				_ink.pulse("restore",player.global_position+Vector3.UP*.65,.44,.37)
 		"charge_step":
+			var previous: Vector3 = player.global_position
 			player.move_and_collide(d.aim*24.0/PIXELS_PER_METER)
+			_ink.link("path",previous,player.global_position,.24)
 			for mob in _targets(player.global_position,40.0/PIXELS_PER_METER):
 				_hit(mob,1.1*d.power,d.stats)
 				_move_mob(mob,d.aim*14.0/PIXELS_PER_METER)
@@ -408,9 +457,11 @@ func _job(job:Dictionary)->void:
 			var center:Vector3=mob.global_position if is_instance_valid(mob) else player.global_position
 			var scatter:float=150.0 if job.kind=="deadly" else 110.0
 			center+=Vector3(player.rng.randf_range(-scatter,scatter),0,player.rng.randf_range(-scatter,scatter))/PIXELS_PER_METER
-			if job.kind=="deadly": _burst(center,46.0/PIXELS_PER_METER,1.2*d.power,d.stats,"",false,false)
+			if job.kind=="deadly":
+				_ink.pulse("strike",center,.5,.21)
+				_burst(center,46.0/PIXELS_PER_METER,1.2*d.power,d.stats,"",false,false)
 			else:
-				_flash(center,70.0/PIXELS_PER_METER)
+				_ink.pulse("meteor",center,70.0/PIXELS_PER_METER,1.0)
 				_schedule(1,"burst",{"center":center,"radius":70.0/PIXELS_PER_METER,"coeff":3.6*d.power,"stats":d.stats,"element":"fire"})
 		"echo":
 			var aimed:Dictionary=d.get("aimed",{})
@@ -421,10 +472,16 @@ func _job(job:Dictionary)->void:
 				if not _clear_area_path(player.global_position,center):center=player.global_position
 				aimed={"aim":aimed.aim,"target":center}
 			_execute(d.plan,true,aimed)
-		"burst": _burst(d.get("center",player.global_position),d.radius,d.coeff,d.stats,d.element,false,false)
+		"burst":
+			if _ink.style.get("kind")=="rain":
+				_ink.pulse("strike",d.center,.45,.24)
+			_burst(d.get("center",player.global_position),d.radius,d.coeff,d.stats,d.element,false,false)
 		"projectile":
 			if _flights.size()<MAX_FLIGHTS: _launch(player.global_position,d.aim,d.coeff,0,false,d.stats)
-		"move": player.move_and_collide(d.delta)
+		"move":
+			var previous: Vector3 = player.global_position
+			player.move_and_collide(d.delta)
+			_ink.link("jump",previous,player.global_position,.29)
 		"leap_impact":
 			var center:Vector3=player.global_position
 			_burst(center,100.0/PIXELS_PER_METER,1.8*d.power,d.stats)
@@ -436,6 +493,7 @@ func _job(job:Dictionary)->void:
 			var candidates:=_targets(player.global_position,300.0/PIXELS_PER_METER)
 			if not candidates.is_empty():
 				var mob=candidates[player.rng.randi_range(0,candidates.size()-1)]
+				_ink.pulse("lightning",mob.global_position,.4,.24)
 				_burst(mob.global_position,45.0/PIXELS_PER_METER,2.2*d.power,d.stats,d.element)
 		"blackhole":
 			for mob in _targets(d.center,150.0/PIXELS_PER_METER):
@@ -451,44 +509,36 @@ func _element(mob,kind:String,stats:Dictionary)->void:
 		"shock":
 			if mob.skill_stun<=0: mob.skill_stun=.9
 		"void": mob.skill_mark=5
-		"blood": _heal(.01)
+		"blood":
+			_heal(.01)
+			_ink.link("drain",mob.global_position,player.global_position,.23)
 		"fire","poison":
 			var amount:Dictionary=player.combat_bridge.outgoing_coefficient(stats,.25 if kind=="fire" else .15,0.999999)
-			if not amount.is_empty(): _dots[mob.get_instance_id()]={"actor":weakref(mob),"damage":amount.damage,"remaining":8 if kind=="fire" else 12,"next":_clock}
+			if not amount.is_empty(): _dots[mob.get_instance_id()]={"look":_ink.style,"element":kind,"actor":weakref(mob),"damage":amount.damage,"remaining":8 if kind=="fire" else 12,"next":_clock}
+	if kind in ["ice","shock","void"]: _ink.track_status(mob)
 
-func _marker(center:Vector3,radius:float,color:Color,flat:bool=true)->MeshInstance3D:
-	var mesh:=MeshInstance3D.new()
-	if flat:
-		var cylinder:=CylinderMesh.new()
-		cylinder.top_radius=radius
-		cylinder.bottom_radius=radius
-		cylinder.height=.04
-		mesh.mesh=cylinder
-	else:
-		var ball:=SphereMesh.new()
-		ball.radius=radius
-		ball.height=2*radius
-		mesh.mesh=ball
-	var material:=StandardMaterial3D.new()
-	material.albedo_color=color
-	material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-	mesh.material_override=material
-	add_child(mesh)
-	mesh.top_level=true
-	mesh.global_position=center+Vector3(0,.08 if flat else .6,0)
-	return mesh
+# Logical anchors keep the old simulation positions. Only the presentation
+# stage owns geometry. No transforms from a trail feed back into ray tests.
+func _marker(center: Vector3, role: String, radius: float, height: float, direction: Vector3 = Vector3.FORWARD, duration: float = 0.0) -> Node3D:
+	var anchor:=Node3D.new()
+	add_child(anchor)
+	anchor.top_level=true
+	anchor.global_position=center+Vector3.UP*height
+	_ink.bind_anchor(anchor,role,radius,direction,duration)
+	return anchor
+
 func _zone(center:Vector3,radius:float,coeff:float,duration:float,interval:float,follow:bool,stats:Dictionary,element:String="",slow:bool=false,heal:float=0.0)->void:
 	if _zones.size()>=MAX_ZONES: return
-	var mesh:=_marker(center,radius,Color(0.35,0.65,0.84,.23))
+	var mesh:=_marker(center,"zone",radius,.08)
 	_zones.append({"mesh":mesh,"center":center,"radius":radius,"coeff":coeff,"expires":_clock+duration,"next":_clock,"interval":interval,"follow":follow,"stats":stats,"element":element,"slow":slow,"heal":heal})
 func _ally(center:Vector3,coeff:float,duration:float,radius:float,interval:float,fixed:bool,stats:Dictionary)->void:
 	if _allies.size()>=MAX_ALLIES: return
-	var mesh:=_marker(center,.28,Color(0.68,0.87,0.98,.85),false)
+	var mesh:=_marker(center,"turret" if fixed else "ally",.28,.6)
 	_allies.append({"mesh":mesh,"center":center,"coeff":coeff,"expires":_clock+duration,"next":_clock,"radius":radius,"interval":interval,"fixed":fixed,"stats":stats})
 
 func _tick_effects(delta:float)->void:
 	_clock+=delta
+	_ink.time=_clock
 	buff_time=maxf(0,buff_time-delta)
 	if not _ultimate.is_empty():
 		_ultimate.left-=delta
@@ -501,14 +551,19 @@ func _tick_effects(delta:float)->void:
 		if job.due<=_clock: due.append(job)
 		else: pending.append(job)
 	_jobs=pending
-	for job in due: _job(job)
+	for job in due:
+		_ink.style=job.look
+		_job(job)
 	for i in range(_zones.size()-1,-1,-1):
 		var z:Dictionary=_zones[i]
+		_ink.resume_anchor(z.mesh)
 		if z.follow: z.center=player.global_position
 		z.mesh.global_position=z.center+Vector3(0,.08,0)
 		while z.next<=_clock and z.next<z.expires:
 			for mob in _targets(z.center,z.radius):
-				if _hit(mob,z.coeff,z.stats,z.element) and z.slow: mob.skill_slow=maxf(mob.skill_slow,1)
+				if _hit(mob,z.coeff,z.stats,z.element) and z.slow:
+					mob.skill_slow=maxf(mob.skill_slow,1)
+					_ink.track_status(mob)
 			if z.heal>0 and player.global_position.distance_to(z.center)<z.radius: _heal(z.heal)
 			z.next+=z.interval
 		if _clock>=z.expires:
@@ -516,6 +571,7 @@ func _tick_effects(delta:float)->void:
 			_zones.remove_at(i)
 	for i in range(_allies.size()-1,-1,-1):
 		var a:Dictionary=_allies[i]
+		_ink.resume_anchor(a.mesh)
 		if not a.fixed:
 			var offset:Vector3=player.global_position-a.center
 			offset.y=0
@@ -527,7 +583,7 @@ func _tick_effects(delta:float)->void:
 			var candidates:=_targets(a.center,a.radius)
 			if not candidates.is_empty():
 				_hit(candidates[0],a.coeff,a.stats)
-				_flash(candidates[0].global_position,.3)
+				_ink.link("bolt",a.center+a.mesh.get_meta(&"cast_offset",Vector3.ZERO),candidates[0].global_position,.23)
 			a.next+=a.interval
 		if _clock>=a.expires:
 			a.mesh.queue_free()
@@ -537,7 +593,9 @@ func _tick_effects(delta:float)->void:
 		var mob=d.actor.get_ref()
 		if is_instance_valid(mob):
 			while mob.health.alive() and d.remaining>0 and d.next<=_clock:
-				mob.receive_hit(d.damage)
+				if mob.receive_hit(d.damage):
+					_ink.style=d.look
+					_ink.pulse(d.element,mob.global_position+Vector3.UP,.36,.24)
 				d.remaining-=1
 				d.next+=.5
 		if not is_instance_valid(mob) or not mob.health.alive() or d.remaining<=0: _dots.erase(key)
@@ -562,6 +620,7 @@ func _hit(mob,coefficient: float,stats: Dictionary,element:String="") -> bool:
 	if ok:
 		player.last_combat_event="Escudo absorbió el impacto" if before==mob.health.current else ("Crítico · %d"%(before-mob.health.current) if q.critical else "Habilidad · %d"%(before-mob.health.current))
 		player.presentation_event.emit("critical" if q.critical else "impact",mob.global_position,player.heading)
+		_ink.pulse("blocked" if before==mob.health.current else ("critical" if q.critical else "hit"),mob.global_position+Vector3.UP*.68,.89 if q.critical else .55,.26)
 		if not element.is_empty(): _element(mob,element,stats)
 	return ok
 func _area(center: Vector3, radius: float, coeff: float,stats: Dictionary,slow: bool) -> int:
@@ -572,7 +631,9 @@ func _area(center: Vector3, radius: float, coeff: float,stats: Dictionary,slow: 
 		offset.y=0
 		if offset.length()<=radius and _clear_area_path(center,mob.global_position) and _hit(mob,coeff,stats):
 			count+=1
-			if slow: mob.skill_slow=maxf(mob.skill_slow,2.5)
+			if slow:
+				mob.skill_slow=maxf(mob.skill_slow,2.5)
+				_ink.track_status(mob)
 	return count
 func _clear_area_path(origin:Vector3,target:Vector3)->bool:
 	origin.y=.5
@@ -580,26 +641,8 @@ func _clear_area_path(origin:Vector3,target:Vector3)->bool:
 	if origin.distance_squared_to(target)<.00001: return true
 	var query:=PhysicsRayQueryParameters3D.create(origin,target,1)
 	return player.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
-func _flash(center: Vector3,radius: float) -> void:
-	var fx=preload("res://scripts/abilities/feedback.gd").new()
-	add_child(fx)
-	fx.top_level=true
-	fx.global_position=center
-	fx.flash(Color("#b8daef"),maxf(.15,radius))
-	get_tree().create_timer(.35,false).timeout.connect(fx.queue_free)
 func _launch(origin:Vector3,direction:Vector3,coeff:float,radius:float,pierce:bool,stats:Dictionary) -> void:
-	var mesh:=MeshInstance3D.new()
-	var ball:=SphereMesh.new()
-	ball.radius=.11
-	ball.height=.22
-	mesh.mesh=ball
-	var mat:=StandardMaterial3D.new()
-	mat.albedo_color=Color("#f0c989")
-	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-	mesh.material_override=mat
-	add_child(mesh)
-	mesh.top_level=true
-	mesh.global_position=origin+Vector3(0,.6,0)
+	var mesh:=_marker(origin,"flight",.11,.6,direction)
 	_flights.append({"mesh":mesh,"direction":direction,"coeff":coeff,"radius":radius,"pierce":pierce,"stats":stats,"life":1.2,"excluded":Array([],TYPE_RID,"",null)})
 	player.presentation_event.emit("projectile",origin,direction)
 func tick(delta:float) -> void:
@@ -611,6 +654,7 @@ func tick(delta:float) -> void:
 		var step:=minf(left,.1)
 		_tick_slice(step)
 		left-=step
+	_paint()
 
 func _tick_slice(delta:float)->void:
 	for id in _charge_recharge.keys():
@@ -629,6 +673,7 @@ func _tick_slice(delta:float)->void:
 	inv_time=maxf(0,inv_time-delta)
 	for i in range(_flights.size()-1,-1,-1):
 		var f:Dictionary=_flights[i]
+		_ink.resume_anchor(f.mesh)
 		var from:Vector3=f.mesh.global_position
 		var to:Vector3=from+f.direction*(360.0/PIXELS_PER_METER)*minf(delta,f.life)
 		var query:=PhysicsRayQueryParameters3D.create(from,to,5)
@@ -644,10 +689,12 @@ func _tick_slice(delta:float)->void:
 				else:
 					if f.radius>0:
 						_area(impact.position,f.radius,f.coeff,f.stats,false)
-						_flash(impact.position,f.radius)
+						_ink.pulse("burst",impact.position-Vector3.UP*.6,f.radius,.43)
 					else: _hit(mob,f.coeff,f.stats)
 					expired=true
-			else: expired=true
+			else:
+				_ink.pulse("wall",impact.position,.34,.17)
+				expired=true
 		f.mesh.global_position=to
 		f.life-=delta
 		if expired or f.life<=0:
@@ -656,8 +703,10 @@ func _tick_slice(delta:float)->void:
 func absorb(amount:int)->int:
 	var absorbed:=mini(shield,maxi(0,amount))
 	shield-=absorbed
+	if absorbed>0: _ink.shield_contact(player.global_position,shield==0)
 	return amount-absorbed
 func clear_flights() -> void:
+	_ink.clear()
 	stop_channel()
 	_clear_advanced()
 	shield=0
@@ -688,24 +737,24 @@ func reset() -> void:
 # a removed scene can never be resurrected by a pending damage operation.
 func _add_orbit(origin:Vector3,count:int,coeff:float,stats:Dictionary,element:String)->void:
 	if _orbitals.size()>=MAX_MOVING_EFFECTS: return
-	var meshes:Array[MeshInstance3D]=[]
-	for i in clampi(count,1,8): meshes.append(_marker(origin,.18,Color("#efbd76"),false))
+	var meshes:Array[Node3D]=[]
+	for i in clampi(count,1,8): meshes.append(_marker(origin,"orbit",.18,.6))
 	_orbitals.append({"meshes":meshes,"age":0.0,"coeff":coeff,"stats":stats,"element":element,"hits":{}})
 
 func _add_mark(mob,coeff:float,stats:Dictionary,element:String)->void:
 	var key:int=mob.get_instance_id()
 	if not _marks.has(key) and _marks.size()>=MAX_SPECIAL_ACTORS: return
 	if _marks.has(key): _marks[key].mesh.queue_free()
-	_marks[key]={"actor":weakref(mob),"mesh":_marker(mob.global_position,.36,Color("#db77a5"),false),"expires":_clock+3.0,"coeff":coeff,"stats":stats,"element":element}
+	_marks[key]={"actor":weakref(mob),"mesh":_marker(mob.global_position,"mark",.36,1.9,Vector3.FORWARD,3.0),"expires":_clock+3.0,"coeff":coeff,"stats":stats,"element":element}
 
 func _infect(mob,stats:Dictionary)->void:
 	var key:int=mob.get_instance_id()
 	if _infections.has(key) or _infections.size()>=MAX_SPECIAL_ACTORS: return
-	_infections[key]={"actor":weakref(mob),"mesh":_marker(mob.global_position,.22,Color("#8fb96b"),false),"stats":stats}
+	_infections[key]={"actor":weakref(mob),"mesh":_marker(mob.global_position,"infection",.22,1.45),"stats":stats}
 
 func _set_beacon(plan:Dictionary,c:Dictionary,power:float)->void:
 	if _beacons.has(plan.id): _beacons[plan.id].mesh.queue_free()
-	_beacons[plan.id]={"point":c.origin,"mesh":_marker(c.origin,.55,Color(0.58,.36,.9,.6)),"expires":_clock+8,"power":power,"stats":c.stats,"rune":int(plan.rune.get("index",-1))}
+	_beacons[plan.id]={"point":c.origin,"mesh":_marker(c.origin,"beacon",.55,.08),"expires":_clock+8,"power":power,"stats":c.stats,"rune":int(plan.rune.get("index",-1))}
 
 func _return_beacon(id:String)->bool:
 	var b:Dictionary=_beacons.get(id,{})
@@ -715,9 +764,11 @@ func _return_beacon(id:String)->bool:
 	# Test the actor's collision volume, not just a ray. No crossing a wall.
 	if not _clear_area_path(origin,b.point) or player.test_move(player.global_transform,delta): return false
 	_beacons.erase(id)
+	_ink.resume_anchor(b.mesh)
 	b.mesh.queue_free()
 	player.move_and_collide(delta)
 	_burst(origin,70.0/PIXELS_PER_METER,2*b.power,b.stats)
+	_ink.link("blink",origin,player.global_position,.39)
 	_burst(player.global_position,70.0/PIXELS_PER_METER,2*b.power,b.stats)
 	return true
 
@@ -728,6 +779,7 @@ func _tick_advanced(delta:float)->void:
 			_beacons.erase(key)
 	for key in _marks.keys():
 		var m:Dictionary=_marks[key]
+		_ink.resume_anchor(m.mesh)
 		var mob=m.actor.get_ref()
 		if not is_instance_valid(mob):
 			m.mesh.queue_free()
@@ -741,6 +793,7 @@ func _tick_advanced(delta:float)->void:
 			_burst(mob.global_position,90.0/PIXELS_PER_METER,m.coeff,m.stats,m.element)
 	for key in _infections.keys():
 		var infection:Dictionary=_infections[key]
+		_ink.resume_anchor(infection.mesh)
 		var mob=infection.actor.get_ref()
 		if not is_instance_valid(mob):
 			infection.mesh.queue_free()
@@ -753,10 +806,12 @@ func _tick_advanced(delta:float)->void:
 			for other in _targets(mob.global_position,150.0/PIXELS_PER_METER):
 				if not _infections.has(other.get_instance_id()):
 					_infect(other,infection.stats)
+					_ink.link("spread",mob.global_position,other.global_position,.35)
 					_element(other,"poison",infection.stats)
 	# Substep moving effects to avoid skipping contact on a long simulation frame.
 	for index in range(_orbitals.size()-1,-1,-1):
 		var orbit:Dictionary=_orbitals[index]
+		_ink.resume_anchor(orbit.meshes[0])
 		var remaining:float=minf(delta,6.0-orbit.age)
 		while remaining>0.00001:
 			var step:=minf(.05,remaining)
@@ -777,6 +832,7 @@ func _tick_advanced(delta:float)->void:
 			_orbitals.remove_at(index)
 	for index in range(_boomerangs.size()-1,-1,-1):
 		var b:Dictionary=_boomerangs[index]
+		_ink.resume_anchor(b.mesh)
 		var remaining:float=minf(delta,.9-b.elapsed)
 		var blocked:=false
 		while remaining>0.00001:

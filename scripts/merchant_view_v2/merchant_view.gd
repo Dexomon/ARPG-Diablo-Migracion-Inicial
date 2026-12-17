@@ -3,12 +3,17 @@ signal action_requested(request: Dictionary)
 const Trade = preload("res://scripts/merchant_core/trade.gd")
 const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Art = preload("res://scripts/ui/obsidian/gear_art.gd")
+const MerchantArt = preload("res://scripts/ui/obsidian/merchant_art.gd")
 const Service=preload("res://scripts/ui/service_layout.gd")
 const UX=preload("res://scripts/presentation_v2/merchant_ux/ux_model.gd")
 const UX_ART="res://assets/edran_merchant_ux_v2/"
 const TITLES := ["Comprar","Vender","Recomprar"]
 const ERRORS := {"expired":"Oferta vencida","empty":"Sin existencias","protected":"Pieza protegida","capacity":"Mochila llena","funds":"Saldo insuficiente","overflow":"Saldo fuera de rango"}
 var art := Art.new()
+var stock_source
+var _illustrations := {}
+var _model_button := Button.new()
+var _selected_id := ""
 var data := {}
 var clock: Callable
 var receipt_provider: Callable
@@ -58,7 +63,7 @@ func _ready():
 		b.toggle_mode=true
 		b.button_group=group
 		b.set_pressed_no_signal(i==0)
-		b.icon=_ux_icon("all") if i==0 else art.icon(SLOT_IDS[i])
+		b.icon=_ux_icon("all") if i==0 else art.illustration(SLOT_IDS[i])
 		b.add_theme_constant_override("icon_max_width",20)
 		b.pressed.connect(_set_slot.bind(i))
 		types.add_child(b)
@@ -79,11 +84,22 @@ func _ready():
 	left.size_flags_horizontal=SIZE_EXPAND_FILL
 	left.size_flags_stretch_ratio=1.7
 	panels.add_child(left)
-	stock_label=Style.label(left,"Mercancía",Service.GOLD,18)
+	var heading:=HBoxContainer.new()
+	left.add_child(heading)
+	stock_label=Style.label(heading,"Mercancía",Service.GOLD,18)
+	stock_label.size_flags_horizontal=SIZE_EXPAND_FILL
+	stock_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	_model_button.text="Ver en 3D"
+	_model_button.toggle_mode=true
+	_model_button.hide()
+	_model_button.toggled.connect(_change_preview)
+	heading.add_child(_model_button)
 	left.add_child(offers)
 	_configure_list(offers)
 	panels.add_child(_showpiece)
-	var fit := func(): _showpiece.visible = size.x >= 950
+	var fit := func():
+		_showpiece.visible = size.x >= 950
+		_model_button.visible = _showpiece.visible and _illustrations.has(_selected_id)
 	resized.connect(fit)
 	fit.call()
 	var right:=VBoxContainer.new()
@@ -127,7 +143,8 @@ func _ready():
 # Full-width rows, readable item and price; scroll only within each list.
 func _configure_list(items:ItemList)->void:
 	items.max_columns=1
-	items.fixed_icon_size=Vector2i(32,32)
+	items.fixed_icon_size=Vector2i(40,40)
+	items.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	items.icon_mode=ItemList.ICON_MODE_LEFT
 	items.max_text_lines=1
 	items.custom_minimum_size=Vector2(0,64)
@@ -146,12 +163,17 @@ func refresh(model: Dictionary) -> bool:
 	if not clock.is_valid() or not Trade.valid(model): return false
 	if not data.is_empty() and (model.characterId != data.characterId or model.merchantId != data.merchantId or model.revision <= data.revision): return false
 	data = model.duplicate(true)
+	_illustrations = MerchantArt.project(data,stock_source)
 	sent = false
 	balance.text = "Mercader%s   ·   Saldo: %d %s" % [" (simulación)" if data.fixture else "",data.balance,data.currency]
 	_list()
 	return true
 
 func _clear():
+	_selected_id = ""
+	_model_button.hide()
+	_model_button.set_pressed_no_signal(false)
+	_model_button.text = "Ver en 3D"
 	_showpiece.reset()
 	preview.clear()
 	confirm.disabled = true
@@ -193,6 +215,23 @@ func _ux_icon(key:String)->Texture2D:
 		_ux_icons[key]=load(path) as Texture2D if ResourceLoader.exists(path,"Texture2D") else null
 	return _ux_icons[key]
 
+func _offer_icon(row: Dictionary) -> Texture2D:
+	var entry: Dictionary = _illustrations.get(row.id,{})
+	if entry.is_empty():
+		return art.illustration(row.slot)
+	return art.item_icon(entry.piece,entry.identity)
+
+func _change_preview(use_model: bool) -> void:
+	if not _illustrations.has(_selected_id):
+		return
+	for row in data.offers:
+		if row.id != _selected_id:
+			continue
+		var piece: Dictionary = _illustrations[row.id].piece if use_model else {}
+		_showpiece.display(row.name,_offer_icon(row),piece)
+		_model_button.text = "Ver icono" if use_model else "Ver en 3D"
+		return
+
 func _list():
 	_clear()
 	offers.clear()
@@ -206,7 +245,7 @@ func _list():
 		if row.action=="sell":
 			bag_used+=1
 			if _slot_matches(row):
-				var b:=backpack.add_item(("Protegido · " if row.protected else "")+row.name,art.illustration(row.slot))
+				var b:=backpack.add_item(("Protegido · " if row.protected else "")+row.name,_offer_icon(row))
 				backpack.set_item_metadata(b,row.id)
 				backpack.set_item_tooltip(b,row.name+("\nProtegido" if row.protected else "\nSeleccioná para vender"))
 		if row.action!=action:continue
@@ -214,7 +253,7 @@ func _list():
 		if _offer_counts.has(row.slot) and row.slot!="":_offer_counts[row.slot]+=1
 		if not _slot_matches(row):continue
 		if not query.is_empty() and not query in (row.name+" "+row.slot).to_lower():continue
-		var idx:=offers.add_item("%d %s  |  %s"%[row.price,data.currency,row.name],art.illustration(row.slot))
+		var idx:=offers.add_item("%d %s  |  %s"%[row.price,data.currency,row.name],_offer_icon(row))
 		offers.set_item_metadata(idx,row.id)
 		offers.set_item_tooltip(idx,row.name+"\n"+row.get("description","")+"\n"+str(row.price)+" "+data.currency+("\nProtegido" if row.protected else ""))
 	for i in SLOT_IDS.size():
@@ -235,6 +274,10 @@ func _select(index: int):
 	preview = Trade.quote(data,id,clock.call())
 	for row in data.offers:
 		if row.id == id:
+			_selected_id = id
+			_model_button.set_pressed_no_signal(false)
+			_model_button.text = "Ver en 3D"
+			_model_button.visible = _showpiece.visible and _illustrations.has(id)
 			_showpiece.display(row.name,offers.get_item_icon(index))
 			details.text = "%s · %s\n%s\nExistencias: %d\n%s: %d %s" % [row.name,row.slot,row.get("description",""),row.stock,TITLES[mode.selected],row.price,data.currency]
 			if row.action in ["buy","buyback"] and compare_provider.is_valid():_show_compare(compare_provider.call(row.id,data.revision))
