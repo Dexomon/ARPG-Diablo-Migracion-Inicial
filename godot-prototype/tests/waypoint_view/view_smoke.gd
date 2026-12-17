@@ -87,7 +87,7 @@ func run_size(size:Vector2i)->void:
 	check(scroll.scroll_vertical>0,"mouse wheel scroll")
 	var row:=find(view,"Row_f1") as Button
 	await accept(vp,row)
-	check(detail.text.contains("Desierto") and not travel.disabled,"keyboard selects row")
+	check(detail.text.contains("Mar de Cenizas") and not travel.disabled,"keyboard selects row")
 	check((find(view,"Act") as OptionButton).selected==1,"act follows list")
 	await accept(vp,travel)
 	check(_intents.is_empty(),"keyboard confirm arm")
