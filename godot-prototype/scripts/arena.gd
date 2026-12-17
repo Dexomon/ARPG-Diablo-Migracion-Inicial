@@ -941,6 +941,7 @@ func _exit_tree() -> void:
 
 func _handle_menus() -> bool:
 	if Input.is_action_just_pressed("close_menu"):
+		if is_instance_valid(pause_menu) and pause_menu.back_to_pause(): return true
 		if player.inventory_open: _close_panels()
 		else: _toggle_menu(pause_menu)
 		return true

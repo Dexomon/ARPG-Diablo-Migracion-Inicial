@@ -1,7 +1,7 @@
 extends Control
 ## Presentation only. The streak is local and never issues rewards.
 signal menu_requested
-const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Symbols = preload("res://scripts/ui/skill_symbols.gd")
 const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const Readout = preload("res://scripts/expeditions_c/hud_readout.gd")
@@ -47,6 +47,7 @@ func _ready() -> void:
 	_font = ThemeDB.fallback_font
 	_button.text = "Menú   ·   Esc"
 	_button.theme = Style.theme()
+	Style.Jade.Signs.mark(_button,"resume",20)
 	_button.custom_minimum_size = Vector2(138,40)
 	_button.position = Vector2(18,16)
 	_button.pressed.connect(func(): menu_requested.emit())
