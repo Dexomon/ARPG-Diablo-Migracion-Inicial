@@ -1,0 +1,7 @@
+# GODOT-129D — UI audit
+Base #433 4796c660d3383ef2aa61c1a68160151fdb9f65ca. Fuente 106A #376 2dd8ebf98102ac1e3c7ec9fb022608b3c1ee4528, play 71742a1c4b925c33d8815504df6632caac5b1a3a. Comparada con 130A.4 616c5af62b8cb1fd9f5dddc46f3b634c47845ae6.
+- combat_preview._refresh_reward_stats histórico mostraba Pendientes (info.pending), no info.queued. 130A.4 expone ambas cifras: regresión con textos exactos.
+- _skill_input refresca barra V2 de seis slots; world_v2_skill_bar.gd pinta q.allowed y no el gate inventory_open/active/timers. El HUD compartido C usa gates propios; no cambiarlo. Hallazgo limitado a piloto bar antiguo.
+- _inventory_input / _skill_input / _journal_input usan gate inventory_open. Auditor de visibilidad simultánea, gate y límites, sin mutar. 106A inventario scripts/items/inventory_panel.gd; 130A.4 combat_preview usa scripts/loot_progression_v2/backpack.gd, no reemplazarlo.
+- _toggle_journal usa endgame.snapshot, journal.project, RebirthView.project con quote read-only; notice explícito sin ejecución; no inventar reclamo ni renacer confirmado.
+Prueba Godot 4.8 headless en proyecto mínimo, fuentes canónicas de #433 y fixture de controles: `godot --headless --path . --script tests/presentation_v2/actual_106a_ui_audit/smoke.gd` 9/9, exit 0. No ejecutado combat_preview completo; hallazgos de fuente y reproducción aislada, no afirmar bug de versión jugable. A debe llamar inspect_host después de refrescar UI del piloto real y probar hub/campo/mazmorra.
