@@ -122,8 +122,8 @@ func _run() -> void:
 	verify(scene._start_region("f0",713),"real regional entry")
 	await physics_frame
 	var all_ok:=true
-	var prepared: Dictionary=scene.region_journey._prepared[scene.region_layout.zoneId]
-	var members: Array=prepared.members
+	var regional_prepared: Dictionary=scene.region_journey._prepared[scene.region_layout.zoneId]
+	var members: Array=regional_prepared.members
 	var seen: Dictionary={}
 	var canonical: Dictionary={}
 	for row in Content.compose(scene.region_layout): canonical[row.spawnId]=row
@@ -131,11 +131,11 @@ func _run() -> void:
 		mob.set_physics_process(false)
 		var id: String = mob.get_meta("region_spawn_id","")
 		var member := members.filter(func(x): return x.id == id)
-		if member.size()!=1 or seen.has(id) or not prepared.creatures.has(id):
+		if member.size()!=1 or seen.has(id) or not regional_prepared.creatures.has(id):
 			all_ok=false
 			continue
 		seen[id]=true
-		var expected: Dictionary=prepared.creatures[id]
+		var expected: Dictionary=regional_prepared.creatures[id]
 		var original: Dictionary=canonical.get(id,{})
 		if not original.is_empty() and not member[0].has("campaignEliteId") and expected!=original: all_ok=false
 		var species:=Bridge.Creatures.get_creature(expected.creatureId)
@@ -143,7 +143,7 @@ func _run() -> void:
 		if mob.creature_content!=expected or mob.encounter_profile!=scene.battle.encounter(expected.level,scene.region_layout.difficultyIndex,expected.archetype): all_ok=false
 	for row in scene._region_spawn_pending:
 		var id: String=row.spawn.id
-		if seen.has(id) or not prepared.creatures.has(id) or row.creature!=prepared.creatures[id] or row.profile!=prepared.profiles[id]: all_ok=false
+		if seen.has(id) or not regional_prepared.creatures.has(id) or row.creature!=regional_prepared.creatures[id] or row.profile!=regional_prepared.profiles[id]: all_ok=false
 		seen[id]=true
 	verify(all_ok and seen.size()==members.size() and members.size()==scene.remaining,"live plus pending actors use frozen content, unique IDs and unchanged mathematics")
 	var near = get_nodes_in_group("enemies")[0]
