@@ -18,7 +18,7 @@ func run()->void:
 	await settle()
 	check(arena.inventory_panel is Arsenal and arena.workshop_panel is Socket and arena.in_refuge,"new default live menus")
 	arena._toggle_menu(arena.inventory_panel)
-	check(arena.inventory_panel.panel.visible and paused and arena.inventory_panel._gear_grid.get_child_count()==7 and arena.inventory_panel._bag_grid.get_child_count()==24 and arena.inventory_panel._gem_grid.get_child_count()>0,"hybrid fixed gear slots, bag and real gems")
+	check(arena.inventory_panel.panel.visible and paused and arena.inventory_panel._gear_grid.get_child_count()==7 and arena.inventory_panel._bag_grid.get_child_count()==arena.inventory.capacity and arena.inventory_panel._gem_grid.get_child_count()>0,"hybrid fixed gear slots, bag and real gems")
 	arena._toggle_menu(arena.legacy_inventory_panel)
 	check(arena.legacy_inventory_panel.panel.visible and not arena.inventory_panel.panel.visible,"preserved legacy")
 	arena._close_panels()

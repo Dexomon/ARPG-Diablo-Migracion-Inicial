@@ -48,12 +48,22 @@ func _run() -> void:
 	verify(not scene._compare_item("invalid").available,"unknown item rejected")
 	scene.inventory_panel.toggle()
 	scene.inventory_panel._bag_grid.get_child(0).pressed.emit()
-	verify(paused and scene.inventory_panel._comparison.get_child_count() == 5,"selected item displays four metrics in paused inventory")
-	verify(scene.inventory_panel._comparison.get_child(1).text.contains("DPS básico"),"DPS row visible")
+	var rows = scene.inventory_panel._comparison_rows
+	var dps_row: Control = rows.metric_control("DPS básico")
+	verify(paused and scene.inventory_panel._comparison.visible and rows.get_child_count()==5,"selected item displays four metrics in paused inventory")
+	verify(dps_row != null and (dps_row.get_node("MetricText") as Label).text.contains("DPS básico"),"DPS row visible")
+	if dps_row != null:
+		dps_row.grab_focus()
+		scene.inventory_panel._show_comparison(bag_item)
+		verify(rows.metric_control("DPS básico")==dps_row and root.gui_get_focus_owner()==dps_row,"comparison row remains keyboard focusable across refresh")
 	verify(scene.inventory_panel._bag_grid.get_child(0).icon != null,"weapon symbol rendered")
 	if planned.get("available",false):
-		var expected_sign := "↑" if planned.metrics[0].new-planned.metrics[0].old > .00001 else ("↓" if planned.metrics[0].new-planned.metrics[0].old < -.00001 else "=")
-		verify(scene.inventory_panel._comparison.get_child(1).text.contains(expected_sign),"signed visual DPS indicator")
+		var expected_sign := "+" if planned.metrics[0].new-planned.metrics[0].old > .00001 else ("−" if planned.metrics[0].new-planned.metrics[0].old < -.00001 else "=")
+		var expected_word := "Aumenta" if expected_sign=="+" else ("Disminuye" if expected_sign=="−" else "Sin cambio")
+		var label: Label = dps_row.get_node("MetricText") if dps_row!=null else null
+		verify(label!=null and label.text.contains(expected_sign) and label.text.contains(expected_word) and label.text.contains("→"),"explicit signed DPS direction and before/after")
+		verify(label!=null and (absf(planned.metrics[0].old)<=.00001 or label.text.contains("%")),"relative change remains readable")
+		verify(scene.inventory_panel._hover_comparison(bag_item.id).contains(expected_word),"hover uses identical direction")
 	var actual: Dictionary = {}
 	if planned.get("available",false):
 		scene.inventory_panel._equip_button.pressed.emit()
@@ -74,6 +84,12 @@ func _run() -> void:
 			high = candidate
 			break
 	verify(not high.is_empty() and inventory.add(high) and not scene._compare_item(high.id).available,"level-locked piece gives no misleading preview")
+	if not high.is_empty():
+		scene.inventory_panel.toggle()
+		scene.inventory_panel._selected_kind="bag"
+		scene.inventory_panel._show_comparison(high)
+		verify(rows.metric_control("DPS básico")==null and rows.get_child(0).visible,"unavailable comparison clears stale metrics")
+		scene.inventory_panel.toggle()
 	player.global_position = scene.RefugeView.LOCATIONS.ruins+Vector3(0,.1,0)
 	await physics_frame
 	verify(not scene._interact() and scene.in_refuge and scene.dungeon_run == null,"locked ruins rejects level one")

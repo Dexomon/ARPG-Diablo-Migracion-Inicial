@@ -1,4 +1,5 @@
 extends RefCounted
+const Signs = preload("res://scripts/ui/obsidian/insignia.gd")
 ## Local to in-game menus. No project theme, tree traversal or global CanvasLayer.
 const LANDSCAPE = preload("res://assets/edran_obsidian_c/citadel.png")
 const DISPLAY = preload("res://assets/edran_obsidian_c/LiberationSerif-Bold.ttf")
@@ -94,6 +95,17 @@ static func theme(compact: bool = false) -> Theme:
 	t.default_font_size = 15 if compact else 16
 	var pad := 6 if compact else 9
 	_buttons(t,pad)
+	for kind in ["HScrollBar","VScrollBar"]:
+		t.set_stylebox("scroll",kind,box(INK,LINE,5))
+		t.set_stylebox("scroll_focus",kind,box(INK,GOLD,5))
+		t.set_stylebox("grabber",kind,box(Color("#437564"),SOFT,5))
+		t.set_stylebox("grabber_highlight",kind,box(SELECTED,GOLD,5))
+		t.set_stylebox("grabber_pressed",kind,box(GOLD,WHITE,5))
+	t.set_stylebox("slider","HSlider",box(INK,LINE,4))
+	t.set_stylebox("grabber_area","HSlider",box(Color("#449573"),JADE,3))
+	t.set_stylebox("grabber_area_highlight","HSlider",box(Color("#b7965b"),GOLD,3))
+	for key in ["grabber","grabber_highlight"]:
+		t.set_icon(key,"HSlider",preload("res://assets/edran_obsidian_c/slider.svg"))
 	t.set_stylebox("panel","PanelContainer",box(GLASS,LINE,pad))
 	t.set_color("font_color","Label",Color("#e4e4df"))
 	t.set_color("font_shadow_color","Label",Color("#020b09e6"))
@@ -201,6 +213,15 @@ static func heading(title: Label, pixels: int = 36) -> void:
 	title.add_theme_color_override("font_color",WHITE)
 	title.add_theme_color_override("font_shadow_color",Color("#000000dc"))
 	title.add_theme_constant_override("shadow_offset_y",2)
+
+# Keep the label and the close button at their public child indices.
+static func illustrate(title: Label, key: String) -> TextureRect:
+	var padding := StyleBoxEmpty.new()
+	padding.content_margin_left = 46
+	title.add_theme_stylebox_override("normal",padding)
+	var art := Signs.emblem(title,key,36)
+	art.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT,Control.PRESET_MODE_MINSIZE)
+	return art
 
 static func action(button: Button) -> void:
 	button.theme_type_variation = &"ObsidianAction"
