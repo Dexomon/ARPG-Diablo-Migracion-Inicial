@@ -20,6 +20,7 @@ func _run()->void:
 		check(v.available and v.rows.size()==4 and v.rows[0].name=="DPS básico","canonical order "+Classes[i])
 		check(v.rows[0].symbol=="+" and v.rows[0].word=="Aumenta" and v.rows[1].symbol=="=" and v.rows[3].symbol=="−","sign not color")
 		check(v.rows[2].old==0 and v.rows[2].new==5 and not v.rows[2].caption.contains("%"),"zero baseline no percentage")
+		check(v.rows[0].summary.contains("+20.0%") and v.rows[2].summary.contains("+5.00"),"percentage and zero-baseline absolute change retained")
 		check(dto==original,"read-only DTO")
 		panel.refresh(dto)
 		var focus:=panel.metric_control("DPS básico")
