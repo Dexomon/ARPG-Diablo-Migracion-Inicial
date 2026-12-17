@@ -20,11 +20,26 @@ func _initialize() -> void:
 				var species := {}
 				var pools := {}
 				var cursors := {}
+				var events := {}
+				var regular_count := 0
 				for row in members:
 					if ids.has(row.id) or not bases.has(row.baseId) or layout.tiles[row.y][row.x]!=0: failures+=1
 					ids[row.id]=true
 					if row.id==row.baseId: original+=1
-					if "/roam/" in row.id and row.archetype in ["jefe","élite"]: failures+=1
+					if row.has("eventId"):
+						var event_id: String = row.eventId
+						var kind: String = row.get("eventKind","")
+						if not event_id.begins_with("event/%s/" % region.zoneId) or kind not in ["ambush","cursed_altar","guarded_chest","wandering_boss"] or "/roam/" not in row.id: failures+=1
+						if not events.has(event_id): events[event_id] = {"kind":kind,"count":0,"leaders":0}
+						var event: Dictionary = events[event_id]
+						if event.kind != kind: failures+=1
+						event.count += 1
+						if row.archetype in ["jefe","élite"]:
+							event.leaders += 1
+							if row.archetype != "élite" or kind not in ["cursed_altar","wandering_boss"] or not row.id.ends_with("/0"): failures+=1
+					else:
+						regular_count += 1
+						if "/roam/" in row.id and row.archetype in ["jefe","élite"]: failures+=1
 					if row.id!=row.baseId:
 						var content:=Bridge.companion_content(layout,row,pools,cursors)
 						if content.is_empty(): failures+=1; continue
@@ -33,7 +48,13 @@ func _initialize() -> void:
 						species[content.creatureId]=true
 				if original!=layout.spawns.size() or members!=P.compose(layout): failures+=1
 				if region.kind=="field" and (members.size()<320 or species.size()<7): failures+=1
-				if members.size()>maxi(P.FIELD_CAP,layout.spawns.size()*3): failures+=1
+				var cap := P.FIELD_CAP if region.kind=="field" else P.OTHER_CAP
+				if regular_count>maxi(cap,layout.spawns.size()*3): failures+=1
+				if events.size()>(10 if region.kind=="field" else 4): failures+=1
+				var sizes := {"ambush":Vector2i(8,14),"cursed_altar":Vector2i(5,8),"guarded_chest":Vector2i(5,5),"wandering_boss":Vector2i(1,1)}
+				for event in events.values():
+					var bounds: Vector2i = sizes.get(event.kind,Vector2i.ZERO)
+					if event.count<bounds.x or event.count>bounds.y or event.leaders>1: failures+=1
 				count+=1
 	print("GODOT-048A population and species cases: ",count," failures: ",failures)
 	quit(0 if failures==0 else 1)
