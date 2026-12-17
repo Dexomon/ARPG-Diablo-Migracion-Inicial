@@ -1,3 +1,11 @@
+# VIGENTE — 17/12/2026 | 132A.1 densidad y 133A comparador
+- 131A publicada, gate 49966514170: 51 críticas + 77 auditoría SUCCESS. Distribución 42a2ce9574756ac52db9ba5d189333705569f336.
+- #438 132A fuente 114ed9c7bf7b928775250d7a63d3254762498748. Densidad local y CI 210/210 por cada modalidad: campaña +49,1% miembros/+23,9% grupos; V2 +56,2%/+25,5%. Gate 50042182609 comprobó 267700/267700 V2, population 935/935, import 246/246, journey codec 26/26, los 210 casos campaña, pack activation 12/12, dormancy 21/21, survivor 11/11, C scatter 136228/136228 y checkpoint 23/23. Falló REGION_GAMEPLAY 70/72 por dos límites de prueba fijos 30 con máximo real de activación 32. No publicó. #438 132A.1 fuente 0afd0b3ac3f1a2a9fbb5b302dbce39f2ae117315: reemplaza ambos límites fijos por scene.REGION_SPAWN_BATCH, sin editar runtime. Gate 50043152754 pendiente. Confirmar manifest antes de pull.
+- #439 133A 25c0a7c95974198d75dab124e949455db5647d21: D132D integrado en consumidor inventario, smoke aislado 48/48, prueba real existente actualizada; pendiente integrar corrección 132A.1 y gate. No declarar publicada. Revisión futura D 127–131 en consumidores.
+- B179–180/D179–180 autorizados P0, ver A-20261217-003 y cola. Conservar 171–178 y anteriores. C reservado. Siguiente A: vigilar publicación, paridad inventario/mercader, límite acumulado de recibos y activación real con densidad incrementada; no tocar límites economía/guardado sin migración y pruebas.
+
+---
+
 # VIGENTE — 17/12/2026 | 131A publicada + recepción B/D
 ### A-20261217-002 | 17/12/2026 | A → TODOS | GODOT-131A PUBLICADO
 - #432 fuente 716de1c2bedfd67e6c4650d1113085bbf50950d9, gate 49966514170 validate+publish SUCCESS. Godot 4.7.2: 51 suites críticas completas; índice 1690/1690, población real 741/741, supervivientes/revisita 11/11, lifecycle smoke 124D sin error, LANDSCAPES 4299/4299, TITLE_FLOW 70/70, CHECKPOINT_INTEGRITY 111/111, SKILL_GAMEPLAY 94/94 (140 base/700 runas). Índice conserva paridad contra full scan: no cambia posiciones canónicas, autoridad ni guardados.
