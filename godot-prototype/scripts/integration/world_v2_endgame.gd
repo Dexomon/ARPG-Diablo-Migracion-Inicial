@@ -34,7 +34,7 @@ func _now()->int:return maxi(_last,int(Time.get_unix_time_from_system()))
 func _enqueue(source:String,kind:String,target:String,count:int,tier:int,level:int)->bool:
 	var now:=_now()
 	if _state.is_empty() or source.is_empty() or _seen.has(source) or level not in range(1,71) or now<_opens or now>=_closes:return false
-	if _seen.size()>=MAX_SOURCES or _queue.size()>=MAX_BUFFER:
+	if _seen.size()>=MAX_SOURCES:
 		_rejected+=1
 		return false
 	# Coalesce adjacent identical defeats; all unique source IDs remain in
@@ -47,6 +47,11 @@ func _enqueue(source:String,kind:String,target:String,count:int,tier:int,level:i
 			_seen[source]=tail.event.id
 			_last=now
 			return true
+	# Reserve a canonical receipt before admitting a new proof. A coalesced
+	# defeat above needs no extra slot, even when the proof budget is full.
+	if _queue.size()>=MAX_BUFFER or _serial>=State.MAX_RECEIPTS:
+		_rejected+=1
+		return false
 	var e:Dictionary={"id":"pilot-event/"+str(_serial+1),"kind":kind,"target":target,"count":count,"tier":tier}
 	if not State._event(e):return false
 	_serial+=1
@@ -74,20 +79,34 @@ func contract(quote:Dictionary,level:int)->bool:
 	if quote.get("source")!="contrato" or not State._ascii(quote.get("contractId"),64) or quote.get("receiptId")!="contract-result/"+str(quote.contractId):return false
 	return _enqueue("activity/"+str(quote.contractId),"activity","contract",1,0,level)
 
+# Replay the existing prefix once, validate each queued proof in order, and
+# publish the entire batch atomically. No re-awards and no changes to State's
+# canonical objective reducer, public schema, proof IDs or timestamps.
 func flush()->bool:
-	# Keep the period of the actual events even if the journal is opened after
-	# expiry. The reducer receives each recorded event's timestamp.
-	while not _queue.is_empty():
-		var proof:Dictionary=_queue.front()
-		var event:Dictionary=proof.event
-		var next_proofs:=_proofs.duplicate()
-		next_proofs[event.id]=proof
-		var auth:Dictionary={"characterId":_id,"activeCharacterId":_id,"periodId":_period,"level":proof.level,"opensAt":_opens,"closesAt":_closes,"now":proof.at,"events":next_proofs,"claims":{}}
-		var next:=State.apply(_state,event,auth)
-		if next.is_empty():return false
-		_state=next
-		_proofs=next_proofs
-		_queue.pop_front()
+	if _queue.is_empty():return true
+	if _state.is_empty() or _proofs.size()!=_state.revision or _state.revision+_queue.size()!=_serial or _serial>State.MAX_RECEIPTS:return false
+	var next_proofs:=_proofs.duplicate()
+	for i in range(_queue.size()):
+		var proof:Dictionary=_queue[i]
+		if not State._event(proof.get("event")):return false
+		var id:String=proof.event.id
+		if id!="pilot-event/"+str(_state.revision+i+1) or next_proofs.has(id):return false
+		next_proofs[id]=proof
+	var last:Dictionary=_queue.back()
+	var auth:Dictionary={"characterId":_id,"activeCharacterId":_id,"periodId":_period,
+		"level":last.get("level"),"opensAt":_opens,"closesAt":_closes,"now":last.get("at"),
+		"events":next_proofs,"claims":{}}
+	var replay:=State._replay(_state,auth)
+	if replay.is_empty() or not State._open(auth):return false
+	var candidate:Dictionary=replay.state
+	var objectives:=Catalog.list_objectives()
+	for proof in _queue:
+		if not State._event_proof(proof,candidate,auth) or not State._advance(candidate,proof,objectives,replay.targets):return false
+	# The local serial and sources must still refer to the same batch.
+	if candidate.revision!=_serial or candidate.lastAt!=_last:return false
+	_state=candidate
+	_proofs=next_proofs
+	_queue.clear()
 	return true
 
 func snapshot()->Dictionary:return _state.duplicate(true)
