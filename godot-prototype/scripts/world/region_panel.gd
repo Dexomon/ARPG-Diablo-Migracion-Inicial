@@ -27,6 +27,8 @@ func _ready() -> void:
 	for act in range(5):
 		var button := Style.button(grid,"",func(): _choose(act))
 		button.custom_minimum_size = Vector2(250,62)
+		Style.Jade.Signs.mark(button,"world",32)
+		button.toggle_mode = true
 		_cards.append(button)
 	_atlas = Atlas.new()
 	body.add_child(_atlas)
@@ -56,9 +58,12 @@ func toggle() -> void:
 		var meta := Bridge.Catalog.get_region(id)
 		_cards[act].text = "ACTO %d · %s\nNv. %d–%d%s" % [act+1,World.ACTS[act],meta.minLevel,meta.maxLevel," · Descubierto" if id in _discovered else ""]
 		_cards[act].disabled = false
+		_cards[act].set_pressed_no_signal(act == maxi(0,World.get_zone(_zone).actIndex))
 	panel.show()
 
 func _choose(act: int) -> void:
+	for i in _cards.size():
+		_cards[i].set_pressed_no_signal(i == act)
 	var id := "f%d" % act
 	_atlas.configure(act,_zone,_discovered)
 	var lines: Array[String] = []

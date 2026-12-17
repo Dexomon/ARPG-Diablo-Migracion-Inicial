@@ -20,84 +20,144 @@ var _message: Label
 var _description: Label
 var _pending := false
 
+const Options = preload("res://scripts/ui/obsidian/adventure_options.gd")
+const Signs = preload("res://scripts/ui/obsidian/insignia.gd")
+var _home: VBoxContainer
+var _options: Options
+var _settings_button: Button
+var _heading: Label
+var _dismiss: Button
+var _guide: VBoxContainer
+var _guide_button: Button
+
+func _links(parent: Control, heading: String, links: Array) -> VBoxContainer:
+	var content := Style.section(parent,heading)
+	for entry in links:
+		var id: String = entry[0]
+		var button := Style.button(content,entry[1],_navigate.bind(id))
+		Signs.mark(button,id)
+		_nav[id] = button
+	return content
+
+func _navigate(id: String) -> void:
+	if navigate.is_valid():
+		navigate.call(id)
+
 func _ready() -> void:
 	layer = 12
+	Settings.restore_display(get_tree())
 	panel = Style.panel(self)
 	var body := Style.stack(panel,"Menú de aventura","Esc · continuar","")
-	_description=Style.label(body,"",Style.MUTED)
-	var sections:=HBoxContainer.new()
-	body.add_child(sections)
-	var navigation:=Style.section(sections,"PERSONAJE Y MUNDO")
-	var grid:=GridContainer.new()
-	grid.columns=4
-	navigation.add_child(grid)
-	for entry in [["inventory","Inventario · I"],["skills","Habilidades · K"],["sheet","Ficha · F1"],["atlas","Disciplinas · L"],["paragon","Paragon · P"],["progression","Progreso · F2"],["world","Mapa · G"],["local","Mapa local · Tab"],["journal","Diario · J"],["activities","Expediciones · M"],["codex","Códice · B"],["workshop","Taller · T"],["cube","Cubo · C"]]:
-		var id:String=entry[0]
-		var button:=Style.button(grid,entry[1],func():
-			if navigate.is_valid(): navigate.call(id))
-		button.custom_minimum_size=Vector2(126,47)
-		_nav[id]=button
-	var contents:=Style.section(sections,"PARTIDA",false)
-	contents.custom_minimum_size.x=220
-	_resume=Style.button(contents,"Continuar jugando",func():
+	_heading = panel.find_child("MenuTitle",true,false) as Label
+	_dismiss = _heading.get_parent().get_node("Dismiss") as Button
+	_dismiss.pressed.disconnect(panel.hide)
+	_dismiss.pressed.connect(func():
+		if not back_to_pause(): panel.hide())
+	_home = VBoxContainer.new()
+	body.add_child(_home)
+	_description = Style.label(_home,"",Style.ACCENT,17)
+	var columns := GridContainer.new()
+	_home.add_child(columns)
+	columns.resized.connect(func(): columns.columns = 3 if columns.size.x >= 766 else 1)
+	var session := Style.section(columns,"Partida")
+	_resume = Style.button(session,"Continuar jugando",func():
 		if resume.is_valid(): resume.call())
 	Style.Jade.action(_resume)
-	_save=Style.button(contents,"Guardar personaje",func():
-		_pending=false
-		_return.text="Volver al menú principal"
-		var ok:bool=save.is_valid() and save.call()
-		_message.text="Personaje guardado." if ok else "No se pudo guardar. El checkpoint anterior se conserva.")
-	_return=Style.button(contents,"Volver al menú principal",_request_return)
-	_message=Style.label(contents,"",Style.MUTED,14)
-	var config:=Settings.read()
-	var options:=Style.section(body,"OPCIONES")
-	var volume_text:=Style.label(options,"Volumen: %d%%"%config.volume,Style.MUTED)
-	var slider:=HSlider.new()
-	slider.max_value=100
-	slider.step=1
-	slider.value=config.volume
-	options.add_child(slider)
-	slider.value_changed.connect(func(v): volume_text.text="Volumen: %d%%"%int(v))
-	var fullscreen:=CheckButton.new()
-	fullscreen.text="Pantalla completa"
-	fullscreen.button_pressed=config.fullscreen
-	var control_row:=HBoxContainer.new()
-	options.add_child(control_row)
-	control_row.add_child(fullscreen)
+	_save = Signs.mark(Style.button(session,"Guardar personaje",_save_now),"save")
+	_settings_button = Signs.mark(Style.button(session,"Opciones",_open_settings),"options")
+	_guide_button = Signs.mark(Style.button(session,"Guía de controles",_toggle_guide),"help")
+	_guide_button.toggle_mode = true
+	_return = Signs.mark(Style.button(session,"Volver al menú principal",_request_return),"back")
+	_message = Style.label(session,"",Style.ACCENT,15)
+	_links(columns,"Personaje",[
+		["inventory","Inventario · I"],["skills","Habilidades · K"],["sheet","Ficha · F1"],
+		["atlas","Disciplinas · L"],["paragon","Paragon · P"],["progression","Progreso · F2"]])
+	_links(columns,"Mundo y oficios",[
+		["world","Mapa · G"],["local","Mapa local · Tab"],["journal","Diario · J"],
+		["activities","Expediciones · M"],["codex","Códice · B"],["workshop","Taller · T"],["cube","Cubo · C"]])
 	if combat_mode.is_valid():
-		_combat_option=OptionButton.new()
-		_combat_option.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		for mode in ["Combate clásico","Combate manual móvil","Combate automático móvil"]:_combat_option.add_item(mode)
-		_combat_option.tooltip_text="F3 alterna estos modos. Manual: mantené F o clic izquierdo para atacar."
-		_combat_option.select(int(combat_mode.call()))
-		_combat_option.item_selected.connect(func(i:int):
-			if set_combat_mode.is_valid():set_combat_mode.call(i))
-		control_row.add_child(_combat_option)
-	Style.button(options,"Aplicar opciones",func():
-		var values:Dictionary={"volume":int(slider.value),"fullscreen":fullscreen.button_pressed}
-		Settings.apply(values)
-		_message.text="Opciones guardadas." if Settings.write(values) else "Opciones aplicadas; no pudieron guardarse.")
-	var help := Style.section(body,"GUÍA RÁPIDA")
-	Style.label(help,"WASD · mover | Shift · correr | Espacio · esquivar | F/clic · atacar al cursor | 1–6 · habilidades al cursor | Q · poción",Style.MUTED,14)
-	Style.label(help,"E · hablar, recoger y entrar | I · equipo y gemas | K · cambiar habilidades en el Refugio | J · objetivo actual | Tab · mapa local | G · tránsito | H · regreso desde campos",Style.MUTED,14)
-	Style.label(help,"En el Refugio, el círculo dorado del minimapa indica el siguiente edificio de campaña. Las piedras se activan acercándote y pulsando E; consultá Tab para seguir su ruta.",Style.MUTED,14)
+		var controls := HBoxContainer.new()
+		_home.add_child(controls)
+		var caption := Style.label(controls,"Modo de combate · F3",Style.ACCENT,16)
+		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_combat_option = OptionButton.new()
+		_combat_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_combat_option.custom_minimum_size.y = 44
+		for mode in ["Combate clásico","Combate manual móvil","Combate automático móvil"]:
+			_combat_option.add_item(mode)
+		_combat_option.tooltip_text = "F3 alterna estos modos. En manual, mantené F o clic izquierdo para atacar."
+		_combat_option.item_selected.connect(func(i: int):
+			if set_combat_mode.is_valid(): set_combat_mode.call(i))
+		controls.add_child(_combat_option)
+	_guide = Style.section(_home,"Guía de controles")
+	(_guide.get_parent() as Control).hide()
+	Style.label(_guide,"WASD · mover     Shift · correr     Espacio · esquivar     F o clic · atacar     1–6 · habilidades     Q · poción",Style.INK,15)
+	Style.label(_guide,"E · hablar, recoger y entrar     I · equipo y gemas     K · cambiar habilidades en el Refugio     H · regreso desde campos",Style.INK,15)
+	Style.label(_guide,"El círculo dorado del minimapa marca el siguiente edificio de campaña. Acercate a las piedras y pulsá E para activarlas. Seguí la ruta con Tab.",Style.MUTED,15)
+	_options = Options.new()
+	body.add_child(_options)
+	_options.build(back_to_pause)
+	_options.hide()
 	panel.hide()
 	Style.focus_when_open(panel,_resume)
 
-func toggle() -> void:
-	if panel.visible:
-		panel.hide()
-		return
+func _toggle_guide() -> void:
+	var card := _guide.get_parent() as Control
+	card.visible = not card.visible
+	if card.visible:
+		var scroll := _home.get_parent().get_parent() as ScrollContainer
+		scroll.ensure_control_visible.call_deferred(card)
+
+func _open_settings() -> void:
+	_reset_return()
+	_home.hide()
+	_heading.text = "Opciones"
+	_heading.tooltip_text = _heading.text
+	(_heading.get_child(0) as TextureRect).texture = Signs.tile("options")
+	_dismiss.tooltip_text = "Volver sin aplicar los cambios pendientes"
+	_dismiss.text = "Volver · Esc"
+	_options.reload()
+	_options.show()
+	_options.focus_first()
+
+func back_to_pause() -> bool:
+	if not panel.visible or not _options.visible:
+		return false
+	_home.show()
+	_options.hide()
+	_heading.text = "Menú de aventura"
+	_heading.tooltip_text = _heading.text
+	(_heading.get_child(0) as TextureRect).texture = Signs.tile("resume")
+	_dismiss.tooltip_text = "Esc · continuar"
+	_dismiss.text = "Cerrar · Esc"
+	_settings_button.grab_focus()
+	return true
+
+func _reset_return() -> void:
 	_pending = false
 	_return.text = "Volver al menú principal"
 	_message.text = ""
-	if _combat_option!=null:_combat_option.select(int(combat_mode.call()))
+
+func _save_now() -> void:
+	_reset_return()
+	var ok: bool = save.is_valid() and save.call()
+	_message.text = "Personaje guardado." if ok else "No se pudo guardar. El checkpoint anterior se conserva."
+
+func toggle() -> void:
+	if panel.visible:
+		if not back_to_pause(): panel.hide()
+		return
+	_reset_return()
+	if _combat_option != null: _combat_option.select(int(combat_mode.call()))
+	_guide_button.set_pressed_no_signal(false)
+	(_guide.get_parent() as Control).hide()
 	var data: Dictionary = context.call() if context.is_valid() else {}
 	_description.text = data.get("description","Expedición")
 	_save.disabled = not data.get("canSave",false)
-	var available:Dictionary=destinations.call() if destinations.is_valid() else {}
-	for id in _nav: _nav[id].disabled=not available.get(id,false)
+	var available: Dictionary = destinations.call() if destinations.is_valid() else {}
+	for id in _nav: _nav[id].disabled = not available.get(id,false)
 	panel.show()
+	back_to_pause()
 
 func _request_return() -> void:
 	if not _pending:

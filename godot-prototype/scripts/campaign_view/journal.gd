@@ -1,4 +1,10 @@
 extends CanvasLayer
+const Conversation = preload("res://scripts/ui/obsidian/conversation.gd")
+var _heading: Label
+var _emblem: TextureRect
+var _journal := Button.new()
+var _tabs: HBoxContainer
+var _shortcuts: HBoxContainer
 ## Diario sólo de lectura; botones envían intenciones al controlador.
 const Campaign := preload("res://scripts/campaign_core/campaign_catalog.gd")
 const Services := preload("res://scripts/interior_core/service_catalog.gd")
@@ -39,6 +45,7 @@ func toggle() -> bool:
 	_ensure()
 	panel.visible=not panel.visible
 	if panel.visible:
+		_journal.set_pressed_no_signal(false)
 		refresh()
 		_close.grab_focus()
 	return panel.visible
@@ -72,13 +79,20 @@ func _ensure() -> void:
 	margin.add_child(body)
 	var head := HBoxContainer.new()
 	body.add_child(head)
+	_emblem = Obsidian.Signs.emblem(head,"journal",38)
 	var title := _label("Diario de campaña",24)
+	_heading = title
 	Obsidian.heading(title)
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	_close=Button.new()
 	_close.name="Close"
 	_close.text="Cerrar  ·  Esc"
+	_journal.toggle_mode = true
+	_journal.toggled.connect(func(_state: bool):
+		_generation += 1
+		_render())
+	head.add_child(_journal)
 	head.add_child(_close)
 	Obsidian.close(_close)
 	_close.pressed.connect(func(): toggle())
@@ -87,6 +101,7 @@ func _ensure() -> void:
 	for act in Campaign.list_acts():
 		_act.add_item("Acto %d  ·  %s"%[act.id+1,act.name],act.id)
 	var tabs:=HBoxContainer.new()
+	_tabs = tabs
 	body.add_child(tabs)
 	_act.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	tabs.add_child(_act)
@@ -98,6 +113,7 @@ func _ensure() -> void:
 	tabs.add_child(_history)
 	_act.item_selected.connect(_select_act)
 	var shortcuts := HBoxContainer.new()
+	_shortcuts = shortcuts
 	body.add_child(shortcuts)
 	_jump_dialogue=Button.new()
 	_jump_dialogue.text="Ir al diálogo"
@@ -116,6 +132,7 @@ func _ensure() -> void:
 	body.add_child(_progress_summary)
 	_scroll=ScrollContainer.new()
 	_scroll.name="Scroll"
+	_scroll.follow_focus = true
 	_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	body.add_child(_scroll)
@@ -162,6 +179,16 @@ func _render() -> void:
 	_jump_dialogue.visible=not _jump_dialogue.disabled
 	_jump_services.disabled=_snapshot.is_empty() or _snapshot.get("services",[]).is_empty()
 	_jump_services.visible=not _jump_services.disabled
+	var talking := _jump_services.visible or _jump_dialogue.visible
+	var show_tasks := not talking or _journal.button_pressed
+	_heading.text = "Diario de campaña" if show_tasks else "Conversación"
+	_emblem.texture = Obsidian.Signs.tile("journal" if show_tasks else "talk")
+	_journal.visible = talking
+	_journal.text = "Volver a la charla" if show_tasks else "Ver diario"
+	_tabs.visible = show_tasks
+	_shortcuts.visible = show_tasks and talking
+	_progress_summary.visible = show_tasks
+	_notice.visible = show_tasks
 	if _snapshot.is_empty():
 		_notice.text="Datos no disponibles o inválidos"
 		_progress_summary.value=0
@@ -183,7 +210,7 @@ func _render() -> void:
 			done+=1
 		var box := _section(("✓ " if q.status=="completed" else ("▶ " if q.status=="active" else "· "))+obj.title+"   ·   "+STATUS[q.status])
 		if q.status=="active": active+=1
-		box.get_parent().visible=q.status=="active" or _history.button_pressed
+		box.get_parent().visible = show_tasks and (q.status=="active" or _history.button_pressed)
 		box.name="Quest_"+obj.id
 		box.add_child(_label(obj.description,15))
 		var progress := ProgressBar.new()
@@ -199,29 +226,39 @@ func _render() -> void:
 	_notice.text+="   |   %d/%d completados · %d activos"%[done,total,active]
 	_progress_summary.max_value=maxi(1,total)
 	_progress_summary.value=done
-	if active==0 and not _history.button_pressed:
+	if show_tasks and active==0 and not _history.button_pressed:
 		_sheet.add_child(_label("No hay objetivos activos en este acto. Marcá «Ver todos los objetivos» para consultar el resto.",16))
 	if not _snapshot.dialogue.is_empty():
 		var d: Dictionary=_snapshot.dialogue
 		var record := Campaign.dialogue(d.id)
-		var box := _section("Conversación · "+Campaign.npc(record.npcId).name)
+		var box := _section("Aviso de campaña")
 		box.name="Dialogue"
 		_sheet.move_child(box.get_parent(),0)
+		var talk := Conversation.speaker(box,record.npcId,"Mensaje de campaña",Campaign.npc(record.npcId).name)
 		for line in record.lines:
-			box.add_child(_label(line.speaker+": "+line.text,16))
+			talk.add_child(_label(line.speaker+" · "+line.text,17))
 		var choice := "close" if record.nextId.is_empty() else "next"
 		_add_action(box,"Cerrar diálogo" if choice=="close" else "Continuar",{"kind":"dialogue","id":d.id,"choice":choice,"revision":d.revision})
 	if not _snapshot.services.is_empty():
 		var box := _section("Servicios disponibles")
 		box.name="Services"
 		_sheet.move_child(box.get_parent(),1 if not _snapshot.dialogue.is_empty() else 0)
+		var groups := {}
 		for s in _snapshot.services:
 			var record := Services.get_service(s.id)
-			box.add_child(_label(record.name+" · "+record.description,16))
+			var npc: String = record.npcId
+			if not groups.has(npc):
+				if npc == "tablon" and not _snapshot.dialogue.is_empty():
+					groups[npc] = box
+				else:
+					groups[npc] = Conversation.speaker(box,npc,Conversation.greeting(npc),Campaign.npc(npc).get("name",npc))
+			var card := Conversation.entry(groups[npc],record)
 			if s.available:
-				_add_action(box,"Consultar "+record.name,{"kind":"service","id":s.id,"revision":s.revision})
+				var label: String = {"merchant":"Ver mercancías","workshop":"Abrir taller"}.get(record.kind,"Consultar")
+				if npc == "joyero": label = "Abrir joyería"
+				_add_action(card,label,{"kind":"service","id":s.id,"revision":s.revision})
 			else:
-				box.add_child(_label("No disponible en este contexto",14))
+				card.add_child(_label("No disponible en este contexto",14))
 	_scroll.scroll_vertical=0
 
 func _section(title: String) -> VBoxContainer:
@@ -240,7 +277,9 @@ func _add_action(box: VBoxContainer,text_: String,intent: Dictionary) -> void:
 	var b := Button.new()
 	b.name="Action_"+intent.kind+"_"+intent.id
 	b.text=text_
-	if intent.kind == "dialogue": Obsidian.action(b)
+	b.custom_minimum_size.y = 42
+	if intent.kind == "dialogue" or (intent.kind == "service" and Services.get_service(intent.id).kind in ["merchant","workshop"]):
+		Obsidian.action(b)
 	b.disabled=not _action.is_valid() or _sent.has(_key(intent)) or _sent.size()>=512
 	box.add_child(b)
 	b.pressed.connect(_dispatch.bind(intent.duplicate(true),_generation))
@@ -260,7 +299,8 @@ func _dispatch(intent: Dictionary, generation: int) -> void:
 		if panel.visible:
 			_close.grab_focus()
 	else:
-		_notice.text="Intención rechazada por el controlador; no se modificó el diario."
+		_notice.visible = true
+		_notice.text="Esta acción ya no está disponible. El diario se conserva."
 		# A puede pedir refresh cuando cambie su estado. Reintento explícito permitido.
 
 static func _key(i: Dictionary) -> String:

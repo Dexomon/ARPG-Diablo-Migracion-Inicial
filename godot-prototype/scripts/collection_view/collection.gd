@@ -78,6 +78,7 @@ func _ensure() -> void:
 	body.add_child(head)
 	var heading:=_label("Códice y bestiario",24)
 	Obsidian.heading(heading)
+	Obsidian.illustrate(heading,"codex")
 	heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	head.add_child(heading)
 	_close=Button.new()
@@ -104,6 +105,7 @@ func _ensure() -> void:
 	_search.name="Search"
 	_search.placeholder_text="Buscar descubiertos..."
 	_search.max_length=80
+	_search.clear_button_enabled=true
 	_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	controls.add_child(_search)
 	_search.text_changed.connect(func(_s:String):_render())

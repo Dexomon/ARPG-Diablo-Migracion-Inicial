@@ -15,7 +15,8 @@ func _ready() -> void:
 	panel = Style.panel(self)
 	var frame := VBoxContainer.new()
 	panel.add_child(frame)
-	Style.label(frame,"Cartografía de la región",Style.ACCENT,24)
+	var title := Style.label(frame,"Cartografía de la región",Style.ACCENT,24)
+	Style.Jade.illustrate(title,"local")
 	_info = Style.label(frame,"",Style.MUTED)
 	_map = Map.new()
 	_map.overview = true
@@ -31,6 +32,7 @@ func _ready() -> void:
 		if toggle_route.is_valid():toggle_route.call(_guide))
 	return_button=Style.button(actions,"Regresar al Refugio · H",func():if request_return.is_valid():request_return.call())
 	Style.Jade.action(return_button)
+	Style.Jade.Signs.mark(route_button,"travel")
 	close_button = Style.button(actions,"Cerrar · Tab / Esc",func(): panel.hide())
 	panel.hide()
 	Style.focus_when_open(panel,close_button)

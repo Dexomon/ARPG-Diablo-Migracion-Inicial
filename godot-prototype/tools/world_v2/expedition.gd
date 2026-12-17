@@ -338,6 +338,14 @@ func _close_menu() -> void:
 	_display.visible = _started and not _has_panel()
 
 func _command(action: String) -> void:
+	if action.begins_with("contact/"):
+		# Recheck the original post and use the same authority as E.
+		var speaker := _near_dialogue()
+		if _menu.visible and not speaker.is_empty() and action == "contact/"+str(speaker.post):
+			_close_menu()
+			if not _use_post():
+				_pause()
+		return
 	if action.begins_with("ask_"):
 		_menu.ask(action.trim_prefix("ask_"))
 		return

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="192" viewBox="0 0 512 192">
+ <g fill="#1c3d32" stroke="#f5d493" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Satchel, spell, shield, constellation, ascension, progress, scroll, compass -->
+  <g transform="translate(0 0)">
+   <path d="M22 20v-5q10-11 20 0v5M13 18h38l3 34H10z"/><path d="m12 19 4 13 16 6 16-6 4-13zM19 40v6m26-6v6"/><path fill="#9ee6c9" d="m32 29 5 6-5 7-5-7Z"/>
+  </g>
+  <g transform="translate(64 0)"><path d="M33 7 12 36h14l-4 21 30-34H37L43 7Z"/><path stroke="#8fdbb6" d="M11 26 22 12M46 50l8-14"/></g>
+  <g transform="translate(128 0)"><path d="M32 7Q23 16 12 14v16q0 13 20 26 20-13 20-26V14Q41 16 32 7Z"/><path d="m32 18 7 12-7 14-7-14Z" fill="#9ee6c9"/></g>
+  <g transform="translate(192 0)"><path d="M12 42 32 12l19 30-19 10Zm0 0 39 0M32 12v40" fill="none"/><g fill="#92dfc4"><circle cx="32" cy="12" r="5"/><circle cx="12" cy="42" r="5"/><circle cx="52" cy="42" r="5"/><circle cx="32" cy="52" r="4"/></g></g>
+  <g transform="translate(256 0)"><path d="M32 6 14 38l18-11 18 11Zm0 30L14 47l18-3 18 3Z"/><path stroke="#a2e0be" d="M32 53v3"/></g>
+  <g transform="translate(320 0)"><path d="m9 38 9-23 14 14 14-14 9 23-23 13Z"/><path stroke="#b0efcb" d="m14 37 18 5 18-5M32 9v7"/></g>
+  <g transform="translate(384 0)"><path d="M17 10q-12 0-8 13h8v23q0 8 8 8h26V17q0-7-7-7Zm11 32h29q1 12-7 12H25q6 0 3-12Z"/><path d="M25 22h17m-17 9h11"/></g>
+  <g transform="translate(448 0)"><circle cx="32" cy="32" r="20"/><path d="M32 7v6m0 38v6M7 32h6m38 0h6M44 16 36 36 20 48 28 28Z"/><path fill="#b1f2d3" d="m44 16-8 20-8-8Z"/></g>
+  <!-- Map, book, pass, hammer, cube, settings, save, return -->
+  <g transform="translate(0 64)"><path d="M8 15 24 9l16 7 16-6v39l-16 6-16-7-16 6Zm16-6v39m16-32v39"/><path stroke="#aae3cc" d="m14 40 4-5m11-5 5-2m11-7 6 7m-6 0 6-7"/></g>
+  <g transform="translate(64 64)"><path d="M8 15q15-2 24 7 9-9 24-7v34q-14-3-24 5-10-8-24-5Zm24 7v32M15 26l9 2m-9 8 9 2m16-10 9-2"/></g>
+  <g transform="translate(128 64)"><path d="M6 49 20 23 26 31 38 10 58 49Zm11 0 9-18m6-10 6 7 6-7"/><path stroke="#8edcbc" d="M29 44q10 0 8-10"/></g>
+  <g transform="translate(192 64)"><path d="m10 50 25-29 7 7-25 29Zm8-34 9-9 28 24-9 10-11-11-4 1-5-5 1-3Z"/></g>
+  <g transform="translate(256 64)"><path d="m32 7 21 12v25L32 57 11 44V19Zm0 50V32L11 19m21 13 21-13M21 13l21 13v12"/></g>
+  <g transform="translate(320 64)"><path d="M10 17h44M10 32h44M10 47h44"/><g fill="#81d8af"><circle cx="23" cy="17" r="5"/><circle cx="42" cy="32" r="5"/><circle cx="26" cy="47" r="5"/></g></g>
+  <g transform="translate(384 64)"><path d="M15 9h34v46L32 43 15 55Z"/><path fill="#9ee6c9" d="m32 16 6 10-6 10-6-10Z"/></g>
+  <g transform="translate(448 64)"><path d="m25 20-14 12 14 12M11 32h37M34 11h19v42H34" fill="none"/></g>
+  <!-- Sound, monitor, weather, waypoint, speech, help, scroll thumb and play -->
+  <g transform="translate(0 128)"><path d="M8 25h10l15-13v40L18 39H8Z"/><path fill="none" stroke="#ade3cb" d="M41 23q9 9 0 18M48 15q16 17 0 34"/></g>
+  <g transform="translate(64 128)"><path d="M8 12h48v32H8Zm24 32v9m-11 0h22"/><path stroke="#ade3cb" d="m16 32 11-12m-1 13 5-6"/></g>
+  <g transform="translate(128 128)"><path d="M11 22h25q12 0 8-10-3-7-11-1M6 32h42q12 0 6-10M14 42h22q12 0 8 10-3 7-11 1" fill="none"/></g>
+  <g transform="translate(192 128)"><path d="M32 6 20 26l12 22 12-22Z"/><path fill="none" stroke="#91ebbc" d="M17 37q-22 15 15 18 37-3 15-18M32 20v11"/></g>
+  <g transform="translate(256 128)"><path d="M10 12h44v31H32L19 54V43h-9Z"/><path stroke="#9ee6c9" d="M19 24h26M19 33h17"/></g>
+  <g transform="translate(320 128)"><circle cx="32" cy="32" r="23"/><path d="M24 24q1-8 10-7 12 4 2 14l-4 4v3m0 7v1" fill="none"/></g>
+  <g transform="translate(384 128)"><path d="M32 3 61 32 32 61 3 32Z" fill="#ffd787" stroke="#142b21"/><path d="M32 18 46 32 32 46 18 32Z" fill="#25654f"/></g>
+  <g transform="translate(448 128)"><path d="M17 10 52 32 17 54Z" fill="none"/></g>
+ </g>
+</svg>

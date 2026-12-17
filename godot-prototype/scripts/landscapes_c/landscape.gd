@@ -1,4 +1,5 @@
 extends Node3D
+const Settings = preload("res://scripts/ui/menu_settings.gd")
 ## One cosmetic layer per visit. Only source meshes and textures are cached.
 const Profiles = preload("res://scripts/landscapes_c/profiles.gd")
 const Vistas = preload("res://scripts/landscapes_c/vistas.gd")
@@ -7,9 +8,12 @@ const Surfaces = preload("res://scripts/world_texture_presentation/world_materia
 const Terrain = preload("res://scripts/landscapes_c/terrain.gdshader")
 const Scenic = preload("res://scripts/landscapes_c/scenic.gdshader")
 const Strata = preload("res://assets/edran_landscapes_c/strata.png")
+const Relief = preload("res://assets/edran_landscapes_c/relief.png")
+const Patina = preload("res://assets/edran_landscapes_c/patina.png")
 const Weather = preload("res://scripts/landscapes_c/weather.gdshader")
 const Library = preload("res://assets/edran_landscapes_c/landscapes.glb")
 const SECTOR := 9
+const SKY := ["dust","pollen","ember","wisp","mist","sand","snow"]
 const RIMS := {"forest":"mossbank","ash":"badlands","frost":"snowbank","citadel":"coping","abyss":"basalt"}
 static var _textures := Surfaces.new()
 static var _meshes := {}
@@ -24,6 +28,19 @@ var _roads := {}
 var _rng := RandomNumberGenerator.new()
 var _counts := {}
 var _shelves := {}
+
+var _veils: Array[MultiMesh] = []
+var _density := 100
+
+func _enter_tree() -> void:
+	if not is_in_group(Settings.WEATHER_GROUP):
+		add_to_group(Settings.WEATHER_GROUP)
+	set_ambient_density(Settings.read_display().density)
+
+func set_ambient_density(percent: int) -> void:
+	_density = clampi(percent,0,100)
+	for layer in _veils:
+		layer.visible_instance_count = roundi(layer.instance_count * _density * .01)
 
 static func supports(zone: String) -> bool:
 	return Profiles.DISTRICTS.has(zone)
@@ -51,6 +68,8 @@ func _surface(layout: Dictionary, size: float, wall: bool) -> ShaderMaterial:
 	mat.set_shader_parameter("tile_size",size)
 	mat.set_shader_parameter("atlas",_atlas)
 	mat.set_shader_parameter("strata",Strata)
+	mat.set_shader_parameter("relief",Relief)
+	mat.set_shader_parameter("patina",Patina)
 	mat.set_shader_parameter("province",Surfaces.BIOMES.find(layout.paletteId))
 	mat.set_shader_parameter("foundry",layout.zoneId in ["m2","f3","m3"])
 	mat.set_shader_parameter("canyon",layout.zoneId=="c1")
@@ -281,6 +300,7 @@ func _air(layout: Dictionary, size: float, banks: bool) -> void:
 	mat.set_shader_parameter("drift",Vector2(row[1],row[2]))
 	mat.set_shader_parameter("diameter",row[3])
 	mat.set_shader_parameter("banks",banks)
+	mat.set_shader_parameter("sky",SKY.find(_profile[5]))
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_custom_data = true
@@ -299,6 +319,8 @@ func _air(layout: Dictionary, size: float, banks: bool) -> void:
 	var extent := Vector3(layout.width*size,12,layout.height*size)
 	veil.custom_aabb = AABB(-extent*0.5,extent)
 	add_child(veil)
+	_veils.append(multi)
+	set_ambient_density(_density)
 
 func inspection() -> Dictionary:
 	return {"court":_court,"meshes":_counts.duplicate(),"roads":_roads.duplicate(),
