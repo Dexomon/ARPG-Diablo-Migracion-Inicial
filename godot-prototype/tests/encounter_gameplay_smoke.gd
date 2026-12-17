@@ -136,8 +136,8 @@ func _run() -> void:
 			continue
 		seen[id]=true
 		var expected: Dictionary=regional_prepared.creatures[id]
-		var original: Dictionary=canonical.get(id,{})
-		if not original.is_empty() and not member[0].has("campaignEliteId") and expected!=original: all_ok=false
+		var canonical_content: Dictionary=canonical.get(id,{})
+		if not canonical_content.is_empty() and not member[0].has("campaignEliteId") and expected!=canonical_content: all_ok=false
 		var species:=Bridge.Creatures.get_creature(expected.creatureId)
 		if species.is_empty() or expected.archetype!=member[0].archetype or expected.level!=member[0].level: all_ok=false
 		if mob.creature_content!=expected or mob.encounter_profile!=scene.battle.encounter(expected.level,scene.region_layout.difficultyIndex,expected.archetype): all_ok=false
