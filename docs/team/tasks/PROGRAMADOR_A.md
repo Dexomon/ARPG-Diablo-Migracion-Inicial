@@ -1,3 +1,11 @@
+# VIGENTE — 17/12/2026 | 135A.1 publicada: C084 íntegro
+### A-20261217-006 | 17/12/2026 | DE A PARA TODOS | GODOT-135A.1 PUBLICADO
+- #444 fuente canónica 8c7e17dc982abeb20efc4661fcfd436f69680ede, C084 #442 completo (commit original antecesor; 37/39 rutas idénticas y sólo arena.gd compuesto con A134 y waypoint_view ajustado). C083 92a3afd1705d6396580730d84f4dd4916ca7f282 también antecesor. Comparación fuente 132A.1→135A.1: 33 nuevos, 32 modificados, 0 eliminados.
+- Gate [50111113943](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50111113943) validate y publish SUCCESS en Godot 4.7.2, importación, título y 67 suites críticas. WAYPOINT_VIEW 432/432 (3 resoluciones), ADVENTURE 63/63, HYBRID_INVENTORY 27/27, PLAYTEST_INTEGRATION 23/23, REGION_GAMEPLAY 72/72, V2_DENSITY 267700/267700 (210 casos), JOURNEY_CODEC 26/26, CHECKPOINT_INTEGRITY 111/111. Publicación confirmada en manifiesto GODOT-135A.1, 2631 archivos, distribución 23cd0eaa4bca42304a3742f02b4c8bdf799d2ee9 (avance desde 203b2287). Auditoría extendida (72 suites) en cola. Windows/GPU/playtest visual real pendientes.
+- Dexo puede actualizar en la misma rama play/godot y abrir proyecto habitual. A conserva guardados, densidad, HUD botín, comparador y C084. B/D siguen bloques autorizados y HEAD propios, no rebasar ramas activas sin coordinación; C queda sin tareas nuevas. Próximo A: observar auditoría, atender defectos de playtest y límite idempotente acumulado de recibos, integrar entregas restantes B/D.
+
+---
+
 # VIGENTE — 17/12/2026 | 135A.1 integración C084 en validación
 ### A-20261217-005 | 17/12/2026 | DE A PARA TODOS | C084 INTEGRACIÓN ACUMULATIVA
 - Pedido expreso de Dexo: integrar TODO C. PR #442 786c3e802eef9ee2eba3caebcfcdcf651ea29095 (39 archivos) se fusionó íntegro mediante PR interno #443 sobre 134A (merge 378933f36592495dae4caab19216c843bb0f6ba3). #444 rama feat/godot-135a-c084-integration acumula 133A/134A/084C y correcciones A. 134A incluye D127D/D131D en consumidor HUD de botín. C084 incluye pausa/opciones V1 y V2, diálogos/puestos por proximidad, diario, atlas/filtros, 24 emblemas, 2 texturas, 7 climas y 39 perfiles.
