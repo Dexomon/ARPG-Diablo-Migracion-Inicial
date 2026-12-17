@@ -83,7 +83,7 @@ func bloom(look: Dictionary, at: Vector3, radius: float, t: float, motion: Strin
 				var old := point
 				for j in range(1,7):
 					var u := j/6.0
-					var curl := spin*u*(.25 if motion=="collapse" else 1)
+					var curl: float = spin*u*(.25 if motion=="collapse" else 1)
 					var tip := at+radial(a+curl)*r*(1-u)+UP*height*(u if motion=="siphon" else .33*u)
 					stroke(old,tip,w*(.5+u),ink.lerp(light,u))
 					old=tip
