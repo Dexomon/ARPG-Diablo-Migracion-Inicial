@@ -1,0 +1,138 @@
+{
+  "scope": "isolated headless fixture, not game FPS",
+  "result": {
+    "baseline": {
+      "case": {
+        "classId": "fixture",
+        "difficulty": 0,
+        "mapId": "fixture-room",
+        "mode": "expedition",
+        "routeId": "camera-fixed-120-pulses",
+        "seed": 42,
+        "source": "fixture-12"
+      },
+      "environment": {
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "display": "headless",
+        "engine": "4.8-stable (official)",
+        "headless": true,
+        "os": "Linux"
+      },
+      "frameWall": {
+        "count": 120,
+        "maxUsec": 8766,
+        "minUsec": 1113,
+        "p50Usec": 6885,
+        "p95Usec": 7285,
+        "p99Usec": 8611
+      },
+      "gpuMeasured": false,
+      "peakCounters": {
+        "active": 12,
+        "dormant": 0,
+        "fx_activeRings": 1,
+        "fx_activeTexts": 60,
+        "fx_ringNodes": 1,
+        "fx_textNodes": 60,
+        "lastBatch": 12,
+        "nodes": 87,
+        "pending": 0,
+        "resources": 3
+      },
+      "phaseCPUWall": {
+        "activation": {
+          "count": 1,
+          "maxUsec": 107,
+          "minUsec": 107,
+          "p50Usec": 107,
+          "p95Usec": 107,
+          "p99Usec": 107
+        },
+        "first_action": {
+          "count": 1,
+          "maxUsec": 1128,
+          "minUsec": 1128,
+          "p50Usec": 1128,
+          "p95Usec": 1128,
+          "p99Usec": 1128
+        },
+        "fx": {
+          "count": 121,
+          "maxUsec": 663,
+          "minUsec": 140,
+          "p50Usec": 192,
+          "p95Usec": 413,
+          "p99Usec": 617
+        }
+      },
+      "truncated": false
+    },
+    "comparable": true,
+    "expanded": {
+      "case": {
+        "classId": "fixture",
+        "difficulty": 0,
+        "mapId": "fixture-room",
+        "mode": "expedition",
+        "routeId": "camera-fixed-120-pulses",
+        "seed": 42,
+        "source": "fixture-32"
+      },
+      "environment": {
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "display": "headless",
+        "engine": "4.8-stable (official)",
+        "headless": true,
+        "os": "Linux"
+      },
+      "frameWall": {
+        "count": 120,
+        "maxUsec": 11588,
+        "minUsec": 1992,
+        "p50Usec": 6876,
+        "p95Usec": 8830,
+        "p99Usec": 10864
+      },
+      "gpuMeasured": false,
+      "peakCounters": {
+        "active": 32,
+        "dormant": 0,
+        "fx_activeRings": 1,
+        "fx_activeTexts": 160,
+        "fx_ringNodes": 1,
+        "fx_textNodes": 160,
+        "lastBatch": 32,
+        "nodes": 227,
+        "pending": 0,
+        "resources": 3
+      },
+      "phaseCPUWall": {
+        "activation": {
+          "count": 1,
+          "maxUsec": 140,
+          "minUsec": 140,
+          "p50Usec": 140,
+          "p95Usec": 140,
+          "p99Usec": 140
+        },
+        "first_action": {
+          "count": 1,
+          "maxUsec": 877,
+          "minUsec": 877,
+          "p50Usec": 877,
+          "p95Usec": 877,
+          "p99Usec": 877
+        },
+        "fx": {
+          "count": 121,
+          "maxUsec": 2060,
+          "minUsec": 264,
+          "p50Usec": 432,
+          "p95Usec": 695,
+          "p99Usec": 1840
+        }
+      },
+      "truncated": false
+    }
+  }
+}
