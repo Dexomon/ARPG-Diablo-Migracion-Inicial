@@ -1,14 +1,14 @@
 {
-  "release": "GODOT-135A",
+  "release": "GODOT-135A.1",
   "distributionBase": "203b22873dda611e6dd1ccb366dffff02031c33b",
   "sourceBase": "0afd0b3ac3f1a2a9fbb5b302dbce39f2ae117315",
-  "sourceCommit": "960a8c4f8d925ee1355874a161915b0ef218e0eb",
+  "sourceCommit": "8c7e17dc982abeb20efc4661fcfd436f69680ede",
   "promote": true,
   "criticalSuites": [
+    "tests/waypoint_view/view_smoke.gd",
     "tests/integration_qa_v2/adventure.gd",
     "tests/ui/hybrid_inventory_smoke.gd",
     "tests/ui/playtest_integration_smoke.gd",
-    "tests/waypoint_view/view_smoke.gd",
     "tests/ui/start_menu_smoke.gd",
     "tests/ui/combat_preferences_smoke.gd",
     "tests/campaign_view/journal_smoke.gd",
