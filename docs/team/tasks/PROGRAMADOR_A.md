@@ -1,3 +1,11 @@
+# VIGENTE — 17/12/2026 | 131A índice de brújula y cola B/D
+- Base jugable GODOT-130A.4: distribución 92d04d59334175554eed7973d7ea54b43cc45c48, fuente 616c5af62b8cb1fd9f5dddc46f3b634c47845ae6. Gate 49945837730, 48 críticas y publish aprobadas. Auditoría 74 scripts aprobados + import y título (76 pruebas), parse de weakref en lifecycle 124D, cuatro suites restantes no alcanzadas; antes 095B sufrió timeout. No afirmar auditoría completa.
+- A-20261217-001: 16 nuevos bloques 171–178 B/D priorizados, conservar anteriores. B último #328 098B, D #377 125D. 171B corrige coste 095B con equivalencia, 171D QA real de lifecycle. C órdenes directas Dexo.
+- 131A #432 fuente 716de1c2bedfd67e6c4650d1113085bbf50950d9 sobre 130A.4 exacta, 7 rutas sin borrados. Índice de celdas pendientes para brújula por arquetipo/grupo, remoción por snapshot pre-formación, live por posición actual; no alterar autoridad/guardados. Pruebas de paridad índice/escena/revisita y WeakRef explícito. Local Godot 4.8 1690/1690 y smoke lifecycle sin errores, sin medición FPS.
+- Plan 81beba03ed147e37bec5ff15af92e22f6b9ca32b, gate 49966514170: 51 críticas + 77 auditoría, promoción condicionada; confirmar publicación/manifiesto exactos antes de pedir actualización. Prioridad siguiente: resolver fallos de auditoría, recibir bloques P0 B/D y conectarlos, unificar UI restante y mejorar rendimiento medido; no crear proyecto paralelo.
+
+---
+
 # VIGENTE — 16/12/2026 | 129A integración C079–083
 ### A-20261216-001 | 16/12/2026 | A → TODOS | Integración acumulativa 129A de C079–083
 - 128A gate 49611623284 validate+publish SUCCESS 28 suites, REFUGE_QUARTERS 63/63, REFUGE_EQUIPMENT 27/27, INTERIOR_CORE 2131 sin fallos, TITLE_FLOW 70/70, WORLD_V2_COMPLETE_SAVE_MENU 28/28. Distribución 3f6f79ebcffacacbe1c62754ce2b21e7c9d085f8, fuente 23fccb2ee6d2939126bfc0bda53d9f64b851351d, 2516 archivos. Auditoría posterior detuvo 095B waypoint_route_acceptance por timeout 600 s; no afirmar auditoría completa.
