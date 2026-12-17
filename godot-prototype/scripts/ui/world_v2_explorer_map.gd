@@ -162,8 +162,11 @@ func _draw()->void:
 	if bounds.has_point(Vector2(_cell)):
 		_mark(_point(_cell,source,origin,scale),0,4.5)
 	if _overview:
-		draw_string(Jade.DISPLAY,Vector2(15,32),_title,HORIZONTAL_ALIGNMENT_LEFT,size.x-30,25,Jade.WHITE)
-		draw_string(Jade.BOLD,Vector2(16,52),"%d%% explorado   ·   Tab para reducir"%percent(),HORIZONTAL_ALIGNMENT_LEFT,size.x-32,14,Jade.GOLD)
+		draw_texture_rect(Jade.Signs.tile("local"),Rect2(12,5,31,31),false)
+		draw_string(Jade.DISPLAY,Vector2(51,30),_title,HORIZONTAL_ALIGNMENT_LEFT,size.x-64,24,Jade.WHITE)
+		draw_rect(Rect2(16,54,size.x-32,3),Jade.LINE)
+		draw_rect(Rect2(16,54,(size.x-32)*percent()*.01,3),Jade.JADE)
+		draw_string(Jade.BOLD,Vector2(16,49),"%d%% explorado   ·   Tab para reducir"%percent(),HORIZONTAL_ALIGNMENT_LEFT,size.x-32,14,Jade.GOLD)
 		var names := ["Vos","Paso","Cerrado","Sitio","Piedra"]
 		var spacing := (size.x-16.0)/names.size()
 		for i in names.size():

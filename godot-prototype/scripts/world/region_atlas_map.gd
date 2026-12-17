@@ -1,4 +1,6 @@
 extends Control
+const Chart = preload("res://scripts/ui/obsidian/cartography.gd")
+const Jade = preload("res://scripts/ui/obsidian/skin.gd")
 ## A's read-only diagram; edges from WorldCatalog, never an alternate graph.
 const World = preload("res://scripts/world_core/world_catalog.gd")
 const POS := {"town":Vector2(.5,.86),"f":Vector2(.5,.49),"c":Vector2(.23,.28),"m":Vector2(.12,.08),"h":Vector2(.77,.28),"s":Vector2(.88,.08),"l":Vector2(.34,.08),"r":Vector2(.66,.08)}
@@ -14,6 +16,7 @@ func configure(act: int, current: String, discovered: Array) -> void:
 	queue_redraw()
 
 func _ready() -> void:
+	clip_contents = true
 	custom_minimum_size = Vector2(360,235)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -21,7 +24,7 @@ func _position(key: String) -> Vector2:
 	return Vector2(16,12)+POS[key]*(size-Vector2(32,30))
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO,size),Color("#091813cd"))
+	Chart.engrave(self,_act)
 	for key in POS:
 		var source: String = "town" if key == "town" else key+str(_act)
 		for other in World.list_neighbors(source):
@@ -42,7 +45,7 @@ func _draw() -> void:
 			draw_arc(point,5,0,TAU,24,color,1.5,true)
 		draw_arc(point,12,0,TAU,24,color,1.4,true)
 		var caption: String = LABELS[key]
-		draw_string(ThemeDB.fallback_font,point+Vector2(-45,24),caption,HORIZONTAL_ALIGNMENT_CENTER,90,13,Color("#fffdf5"))
+		draw_string(Jade.BOLD,point+Vector2(-45,24),caption,HORIZONTAL_ALIGNMENT_CENTER,90,13,Color("#fffdf5"))
 	# Field-to-field routes continue to neighboring acts (not teleport buttons).
 	var field := _position("f")
 	if _act > 0:

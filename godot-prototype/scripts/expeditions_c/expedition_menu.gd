@@ -25,6 +25,9 @@ var _selected := 0
 var _cancel := ""
 var _was_paused := false
 const Interior = preload("res://scripts/ui/obsidian/menu.gd")
+const Signs = preload("res://scripts/ui/obsidian/insignia.gd")
+const Conversation = preload("res://scripts/ui/obsidian/conversation.gd")
+const Options = preload("res://scripts/ui/obsidian/adventure_options.gd")
 var _card: PanelContainer
 var _entry_theme: Theme
 var _entry_box: StyleBox
@@ -32,6 +35,7 @@ var _in_game := false
 
 func _ready() -> void:
 	layer = 22
+	Options.Settings.restore_display(get_tree())
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 	var shade := ColorRect.new()
@@ -330,13 +334,15 @@ func pause_menu(model: Dictionary) -> void:
 		Interior.label(_frame,"%s   ·   %s   ·   %s   ·   %s" % [model.loss.mode,model.loss.reason,
 			model.loss.duration,model.loss.reward],GOLD,18)
 	if not dead:
-		var resume := _action(_frame, "Volver a la expedición    ·    Esc", "close")
+		var session := _buttons(2)
+		var resume := _action(session, "Continuar    ·    Esc", "close")
+		Signs.mark(Interior.button(session,"Opciones",_open_options),"options")
 		_emphasize(resume)
 		resume.grab_focus()
 		var common := _buttons(3)
-		_action(common,"Mochila · I","bag",model.idle)
-		_action(common,"Habilidades · K","skills",model.idle)
-		_action(common,"Mapa · Tab","map",not model.nested)
+		Signs.mark(_action(common,"Mochila · I","bag",model.idle),"inventory")
+		Signs.mark(_action(common,"Habilidades · K","skills",model.idle),"skills")
+		Signs.mark(_action(common,"Mapa · Tab","map",not model.nested),"world")
 		if not model.objectives.is_empty():
 			_objectives(model)
 		if model.hub:
@@ -354,12 +360,12 @@ func pause_menu(model: Dictionary) -> void:
 					command.emit("guide/" + str(options.get_selected_metadata()))).disabled = not model.idle
 			var dialogue: Dictionary = model.get("dialogue",{})
 			if not dialogue.is_empty():
-				_action(_frame,"Hablar con "+str(dialogue.speaker),"talk",model.idle)
-			Interior.label(_frame,"O F I C I O S    Y    P R O G R E S O",GOLD,14)
+				Signs.mark(_action(_frame,"Hablar con "+str(dialogue.speaker),"talk",model.idle),"talk")
+			Interior.label(_frame,"Oficios y progreso",Interior.ACCENT,18)
 			var services := _buttons(3)
 			for i in model.services.size():
 				_action(services,model.services[i],"service/%d"%i,model.idle)
-			Interior.label(_frame,"A C T I V I D A D E S",GOLD,14)
+			Interior.label(_frame,"Actividades",Interior.ACCENT,18)
 			var activities := _buttons(2)
 			_action(activities,"Contratos","contracts",model.idle)
 			_action(activities,"Logros y temporada","journal",model.idle)
@@ -394,11 +400,24 @@ func pause_menu(model: Dictionary) -> void:
 	else:
 		_note.text = "WASD · moverse     F o clic · ataque     1–6 · habilidades     Espacio · esquiva     Q · poción     E · interactuar"
 
+func _open_options() -> void:
+	_begin("Opciones","Sonido, pantalla y ambiente · Esc para volver","pause")
+	var page := Options.new()
+	_frame.add_child(page)
+	page.build(func(): command.emit("pause"))
+	_finish()
+	page.focus_first()
+
 func ambient_dialogue(dialogue: Dictionary) -> void:
-	_begin(str(dialogue.speaker),str(dialogue.service)+" · Conversación","pause")
+	_begin(str(dialogue.speaker),"Conversación en el refugio","pause")
+	var card := Interior.section(_frame,str(dialogue.service))
+	var words := Conversation.speaker(card,dialogue.npcId,"En el puesto",dialogue.speaker)
 	for line in dialogue.lines:
-		Interior.label(_frame,str(line),Style.INK,19)
-	_action(_frame,"Volver","pause").grab_focus()
+		Interior.label(words,str(line),Interior.INK,18)
+	var choices := _buttons(2)
+	Signs.mark(_action(choices,"Volver a la pausa","pause"),"back").grab_focus()
+	var direct := _action(choices,"Abrir puesto","contact/"+str(dialogue.post))
+	_emphasize(direct)
 	_finish()
 
 func ask(action: String) -> void:
