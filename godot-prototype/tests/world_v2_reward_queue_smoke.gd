@@ -16,6 +16,14 @@ func _initialize()->void:
 	var p:=Progress.new(balance.required)
 	var rewards:=Rewards.new(1)
 	if not rewards.configure(p,battle,"guerrero",42,0):quit(1);return
+	var observed: Array[bool]=[]
+	var observe:=func():
+		var actual:=0
+		for row in rewards._receipts.values():
+			if rewards._completed(row):actual+=1
+		observed.append(rewards.inspection().completed==actual)
+	rewards.workshop.changed.connect(observe)
+	p.changed.connect(func(_result):observe.call())
 	rewards.inventory.capacity=1
 	var profile:=battle.encounter(1,0,"jefe")
 	check(rewards.record(event("boss/1"),profile,0),"first canonical drop")
@@ -41,5 +49,6 @@ func _initialize()->void:
 	var long_id:="region/"+"x".repeat(121)
 	check(long_id.length()==128 and rewards.record(event(long_id),profile,0),"maximum canonical event ID")
 	check(rewards.inspection().completed==5 and not rewards.capture_verified().is_empty(),"verified reconstruction after overflow")
+	check(not observed.is_empty() and not observed.has(false),"constant-time inspection matches scan during synchronous authority signals")
 	print("WORLD_V2_REWARD_QUEUE: ",checks-failures,"/",checks)
 	quit(1 if failures else 0)

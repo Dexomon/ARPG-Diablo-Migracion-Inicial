@@ -76,6 +76,12 @@ func _run()->void:
 	bad.receipts[0].xp+=1000
 	check(Checkpoint.prepare(bad,battle).is_empty(),"incorrect XP proof rejected")
 	bad=parsed.duplicate(true)
+	var missing_claim:=restored._claim_key(bad.receipts[0].id)
+	bad.character.workshop.economy.claims.erase(missing_claim)
+	bad.character.workshop.economy.receipts.erase("income/"+missing_claim)
+	bad.character.workshop.shop.receipts.erase("income/"+missing_claim)
+	check(Checkpoint.prepare(bad,battle).is_empty(),"missing indexed income evidence rejected")
+	bad=parsed.duplicate(true)
 	bad.sessionId="v2-pilot/0000000000000000"
 	check(Checkpoint.prepare(bad,battle).is_empty(),"foreign identity cannot bind receipts")
 	bad=parsed.duplicate(true)

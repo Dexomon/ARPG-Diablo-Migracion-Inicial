@@ -51,6 +51,12 @@ static func prepare(payload:Dictionary,battle)->Dictionary:
 	var ledger:Dictionary={}
 	var last_level:int=state.level
 	var economy:Dictionary=rewards.workshop.snapshot().economy
+	# Build read-only membership indexes once. The profile reconstructor has
+	# already validated both ledgers, including uniqueness and matching income.
+	var economy_claims:Dictionary={}
+	var economy_receipts:Dictionary={}
+	for claim in economy.claims:economy_claims[claim]=true
+	for receipt in economy.receipts:economy_receipts[receipt]=true
 	for raw in payload.receipts:
 		if not Rules.shape(raw,ROW_KEYS) or not Rules.ascii_id(raw.id,128) or ledger.has(raw.id) or not raw.event is Dictionary or not raw.source is String:return {}
 		if not Rules.integer(raw.encounterLevel,1,70,true) or not Rules.integer(raw.difficulty,0,3,true) or not Rules.integer(raw.level,last_level,rewards.inventory.level,true):return {}
@@ -84,7 +90,7 @@ static func prepare(payload:Dictionary,battle)->Dictionary:
 				row.event=event
 			_:return {}
 		var claim:=rewards._claim_key(raw.id)
-		if (claim in economy.claims)!=needs_income or (("income/"+claim) in economy.receipts)!=needs_income:return {}
+		if economy_claims.has(claim)!=needs_income or economy_receipts.has("income/"+claim)!=needs_income:return {}
 		if rewards.progression_authority().has_receipt(claim)!=(row.xp>0.0):return {}
 		if needs_loot:
 			if row.kind=="enemy":
