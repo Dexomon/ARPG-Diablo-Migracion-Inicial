@@ -1,4 +1,6 @@
 extends CanvasLayer
+const CompareReadout = preload("res://scripts/presentation_v2/gear_compare_accessibility/comparison_readout.gd")
+const CompareRows = preload("res://scripts/presentation_v2/gear_compare_accessibility/comparison_rows.gd")
 const Style = preload("res://scripts/ui/obsidian/compact.gd")
 const Catalog = preload("res://scripts/items/catalog.gd")
 const Filters=preload("res://scripts/stash_core/filter_rules.gd")
@@ -28,6 +30,7 @@ var _weapon_preview := WeaponPreview.new()
 var _item_art:TextureRect
 var inspect_selected: Callable
 var _comparison: VBoxContainer
+var _comparison_rows: CompareRows
 var _compare_hint: Label
 var panel: PanelContainer
 # Keep the original selection metadata API for existing regression clients.
@@ -194,6 +197,10 @@ func _ready() -> void:
 	_comparison = VBoxContainer.new()
 	_comparison.add_theme_constant_override("separation",4)
 	details_stack.add_child(_comparison)
+	_comparison.add_child(Style.label("CAMBIO AL EQUIPAR",14,Style.BRONZE))
+	_comparison_rows=CompareRows.new()
+	_comparison.add_child(_comparison_rows)
+	_comparison.hide()
 	_compare_hint = Style.label("",12,Style.MUTED)
 	_compare_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details_stack.add_child(_compare_hint)
@@ -490,38 +497,28 @@ func _comparison_for(id:String)->Dictionary:
 	return _comparison_cache[id]
 
 func _hover_comparison(id:String)->String:
-	var result:=_comparison_for(id)
-	if not result.get("available",false):return "\n"+str(result.get("reason","No equipable"))
+	var readout:=CompareReadout.project(_comparison_for(id))
+	if not readout.available: return "\n"+readout.reason
 	var lines:=PackedStringArray(["","AL EQUIPAR"])
-	for metric in result.metrics:
-		var delta:float=metric.new-metric.old
-		var formatted:="%+.1f%%"%(delta/metric.old*100.0) if absf(metric.old)>.00001 else "%+.2f"%delta
-		lines.append("%s %s %s"%[metric.name,"↑" if delta>.00001 else ("↓" if delta<-.00001 else "="),formatted])
+	for metric in readout.rows:
+		lines.append(metric.summary)
 	return "\n".join(lines)
 
 func _show_comparison(item: Dictionary) -> void:
-	for node in _comparison.get_children():
-		_comparison.remove_child(node)
-		node.queue_free()
 	_compare_hint.text = ""
-	if item.is_empty() or _selected_kind != "bag" or not compare_provider.is_valid(): return
-	var result: Dictionary = _comparison_for(str(item.id))
-	_comparison.add_child(Style.label("CAMBIO AL EQUIPAR",14,Style.BRONZE))
-	if not result.get("available",false):
-		_compare_hint.text = result.get("reason","Comparación no disponible")
+	_compare_hint.tooltip_text = ""
+	if item.is_empty() or _selected_kind != "bag" or not compare_provider.is_valid():
+		_comparison_rows.clear()
+		_comparison.hide()
 		return
+	var result: Dictionary = _comparison_for(str(item.id))
+	_comparison.show()
+	_comparison_rows.refresh(result)
+	if not CompareReadout.project(result).available: return
 	var equipment: Dictionary = inventory.equipment()
 	var previous: Dictionary = equipment.get(item.get("slot",""),{})
 	_compare_hint.text = "Reemplaza: "+_name(previous) if not previous.is_empty() else "Ranura vacía"
 	_compare_hint.tooltip_text = "Comparación sin efectos temporales"
-	for metric in result.metrics:
-		var delta: float = metric.new-metric.old
-		var color := Color("#77c9a0") if delta > 0.00001 else (Color("#e39a90") if delta < -0.00001 else Style.MUTED)
-		var change := "↑ " if delta > 0.00001 else ("↓ " if delta < -0.00001 else "= ")
-		var formatted := "%+.1f%%" % (delta/metric.old*100.0) if absf(metric.old) > 0.00001 else "%+.2f" % delta
-		var row := Style.label("%s   %s%s" % [metric.name,change,formatted],14,color)
-		row.tooltip_text = "%.2f → %.2f" % [metric.old,metric.new]
-		_comparison.add_child(row)
 
 func toggle() -> bool:
 	panel.visible = not panel.visible
