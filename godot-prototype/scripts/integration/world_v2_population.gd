@@ -6,6 +6,8 @@ signal encounter_cleared(title: String, count: int)
 const Rhythm = preload("res://scripts/expeditions_c/encounter_rhythm.gd")
 const Formation = preload("res://scripts/expeditions_c/formation.gd")
 const Member = preload("res://scripts/expeditions_c/pack_member.gd")
+const TrailIndex = preload("res://scripts/integration/population_trail_index.gd")
+var _pending_trail := TrailIndex.new()
 var tactics_enabled := false
 var _squads := {}
 var _rhythm_clock := {"time":0.0}
@@ -133,7 +135,9 @@ static func _bucket(pos:Vector3)->Vector2i:
 func _build_pending_index()->void:
 	_buckets.clear()
 	_group_buckets.clear()
+	_pending_trail.clear()
 	for key in _pending:
+		_pending_trail.add_group(key,_pending[key],_view.cell_at)
 		var cells:Dictionary={}
 		for row in _pending[key]:
 			var cell:=_bucket(row.pos)
@@ -144,6 +148,7 @@ func _build_pending_index()->void:
 		_group_buckets[key]=cells
 
 func _remove_pending_index(key:String)->void:
+	_pending_trail.remove_group(key)
 	for cell in _group_buckets.get(key,{}):
 		_buckets[cell].erase(key)
 		if _buckets[cell].is_empty():_buckets.erase(cell)
@@ -349,11 +354,7 @@ func inspection()->Dictionary:
 # A fresh list of target cells for the expedition compass. Never activate a
 # distant pack to find it. Use its reserved cell until its actors are live.
 func trail_cells(archetype: String = "") -> Dictionary:
-	var cells := {}
-	for group in _pending.values():
-		for row in group:
-			if archetype.is_empty() or row.spawn.archetype == archetype:
-				cells[_view.cell_at(row.pos)] = true
+	var cells := _pending_trail.cells(archetype)
 	for actor in _live.values():
 		if is_instance_valid(actor) and actor.health.alive():
 			if archetype.is_empty() or actor.encounter_profile.get("archetype") == archetype:

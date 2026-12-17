@@ -49,6 +49,15 @@ func _run()->void:
 	var after=scene._population._live.get(row.id)
 	check(is_instance_valid(after) and after.v2_survivor_state()==saved,"exact survivor restored")
 	check(scene._population.inspection().balanced,"one population")
+	# Restored pending members and moved live actors use the actual current cell.
+	var expected := {}
+	for group in scene._population._pending.values():
+		for entry in group:
+			expected[scene._view.cell_at(entry.pos)] = true
+	for mob in scene._population._live.values():
+		if is_instance_valid(mob) and mob.health.alive():
+			expected[scene._view.cell_at(mob.global_position)] = true
+	check(scene._population.trail_cells() == expected,"revisit trail matches full scan")
 	scene.free()
 	await process_frame
 	print("WORLD_V2_SURVIVORS: ",checks-failures,"/",checks)
