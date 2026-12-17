@@ -66,8 +66,8 @@ func _build()->void:
 		draw.connect(Obsidian.landscape.bind(self))
 	var margin:=MarginContainer.new();margin.name="Layout";add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["left","right","top","bottom"]: margin.add_theme_constant_override("margin_"+side,16)
-	var main:=VBoxContainer.new();main.add_theme_constant_override("separation",8);margin.add_child(main)
+	for side in ["left","right","top","bottom"]: margin.add_theme_constant_override("margin_"+side,10)
+	var main:=VBoxContainer.new();main.add_theme_constant_override("separation",6);margin.add_child(main)
 	var header:=HBoxContainer.new();main.add_child(header)
 	Obsidian.Signs.emblem(header,"travel",34)
 	var heading:=_label(header,"Title","Piedras de tránsito",24,GOLD);heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -83,7 +83,7 @@ func _build()->void:
 	for i in range(5): _act_choice.add_item("Acto "+str(i+1),i)
 	lh.add_child(_act_choice);_act_choice.item_selected.connect(_choose_act)
 	_graph=Graph.new();_graph.name="RouteGraph";_graph.size_flags_vertical=Control.SIZE_EXPAND_FILL
-	_graph.custom_minimum_size=Vector2(360,174);left.add_child(_graph);_graph.waypoint_selected.connect(select_waypoint)
+	_graph.custom_minimum_size=Vector2(360,160);left.add_child(_graph);_graph.waypoint_selected.connect(select_waypoint)
 	_legend = _label(left,"Legend","",14,MUTED)
 	_legend.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var right:=_panel(body,"Directory")
@@ -112,9 +112,9 @@ func _build()->void:
 	_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var footer:=_panel(main,"Actions");footer.get_parent().size_flags_vertical=Control.SIZE_FILL
 	_detail=_label(footer,"Selection","",16,INK);_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_detail.custom_minimum_size.y=42
+	_detail.custom_minimum_size.y=34
 	_status=_label(footer,"Status","",15,MUTED);_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_status.custom_minimum_size.y=40
+	_status.custom_minimum_size.y=32
 	var actions:=HBoxContainer.new();actions.add_theme_constant_override("separation",8);footer.add_child(actions)
 	_travel=_button(actions,"Travel","Viajar",_request.bind("travel"));_travel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	Obsidian.action(_travel)
