@@ -1,0 +1,136 @@
+{
+  "scope": "15 loads same tiny fixture, not actual 5 acts",
+  "engine": "Godot 4.8 headless",
+  "values": {
+    "f0": {
+      "attach_ready": {
+        "count": 3,
+        "maxUsec": 5318,
+        "p50Usec": 28,
+        "p95Usec": 5318
+      },
+      "instantiate": {
+        "count": 3,
+        "maxUsec": 157,
+        "p50Usec": 21,
+        "p95Usec": 157
+      },
+      "resource_load": {
+        "count": 3,
+        "maxUsec": 173,
+        "p50Usec": 9,
+        "p95Usec": 173
+      },
+      "teardown": {
+        "count": 3,
+        "maxUsec": 2,
+        "p50Usec": 1,
+        "p95Usec": 2
+      }
+    },
+    "f1": {
+      "attach_ready": {
+        "count": 3,
+        "maxUsec": 36,
+        "p50Usec": 33,
+        "p95Usec": 36
+      },
+      "instantiate": {
+        "count": 3,
+        "maxUsec": 30,
+        "p50Usec": 26,
+        "p95Usec": 30
+      },
+      "resource_load": {
+        "count": 3,
+        "maxUsec": 109,
+        "p50Usec": 9,
+        "p95Usec": 109
+      },
+      "teardown": {
+        "count": 3,
+        "maxUsec": 2,
+        "p50Usec": 2,
+        "p95Usec": 2
+      }
+    },
+    "f2": {
+      "attach_ready": {
+        "count": 3,
+        "maxUsec": 40,
+        "p50Usec": 38,
+        "p95Usec": 40
+      },
+      "instantiate": {
+        "count": 3,
+        "maxUsec": 32,
+        "p50Usec": 30,
+        "p95Usec": 32
+      },
+      "resource_load": {
+        "count": 3,
+        "maxUsec": 129,
+        "p50Usec": 11,
+        "p95Usec": 129
+      },
+      "teardown": {
+        "count": 3,
+        "maxUsec": 3,
+        "p50Usec": 2,
+        "p95Usec": 3
+      }
+    },
+    "f3": {
+      "attach_ready": {
+        "count": 3,
+        "maxUsec": 68,
+        "p50Usec": 43,
+        "p95Usec": 68
+      },
+      "instantiate": {
+        "count": 3,
+        "maxUsec": 34,
+        "p50Usec": 28,
+        "p95Usec": 34
+      },
+      "resource_load": {
+        "count": 3,
+        "maxUsec": 126,
+        "p50Usec": 11,
+        "p95Usec": 126
+      },
+      "teardown": {
+        "count": 3,
+        "maxUsec": 2,
+        "p50Usec": 2,
+        "p95Usec": 2
+      }
+    },
+    "f4": {
+      "attach_ready": {
+        "count": 3,
+        "maxUsec": 144,
+        "p50Usec": 137,
+        "p95Usec": 144
+      },
+      "instantiate": {
+        "count": 3,
+        "maxUsec": 38,
+        "p50Usec": 36,
+        "p95Usec": 38
+      },
+      "resource_load": {
+        "count": 3,
+        "maxUsec": 302,
+        "p50Usec": 13,
+        "p95Usec": 302
+      },
+      "teardown": {
+        "count": 3,
+        "maxUsec": 3,
+        "p50Usec": 3,
+        "p95Usec": 3
+      }
+    }
+  }
+}
