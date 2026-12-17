@@ -147,10 +147,31 @@ func _run() -> void:
 	verify(scene.player.progression.snapshot().xp == 600, "XP authority preserved")
 	scene._on_enemy_defeated(first)
 	verify(scene.reward_issuer.count() == 2 and scene.session.kills == 1, "duplicated defeat rejected")
+	var previous_position:Vector3=scene.player.global_position
+	scene.player.global_position=pickup.global_position+Vector3(0,.1,0)
+	scene._interaction_prompt()
+	var bag_before:Dictionary=scene.inventory.export_state()
+	scene._tick_pickup_presentation(scene.PICKUP_PRESENTATION_INTERVAL)
+	var loot_label:Label=scene.hud._ground_loot
+	var pickup_id:String=pickup.payload.id
+	verify(loot_label.visible and loot_label.text.contains("Botín cercano: 1") and loot_label.text.contains(pickup.payload.displayRarity) and scene._ground_selected==pickup,"real E selection and canonical rarity in nearby loot HUD")
+	var first_view:Dictionary=scene._ground_view_cache.get(pickup_id,{})
+	scene._tick_pickup_presentation(scene.PICKUP_PRESENTATION_INTERVAL)
+	verify(not first_view.is_empty() and is_same(scene._ground_view_cache.get(pickup_id),first_view) and scene.inventory.export_state()==bag_before,"cached verified view reused without changing authority")
+	var tampered:Dictionary=pickup.payload.duplicate(true)
+	tampered.ilvl+=1
+	verify(scene._ground_verified_view(tampered).is_empty(),"cache rejects changed canonical payload")
 	scene.inventory.capacity = scene.inventory.bag().size()
+	var blocked:Dictionary=scene._interaction_prompt()
+	scene._tick_pickup_presentation(scene.PICKUP_PRESENTATION_INTERVAL)
+	verify(not blocked.get("available",true) and loot_label.text.contains("Mochila llena"),"full inventory and E blocked agree")
 	verify(not pickup.interact(scene.inventory, pickup.global_position) and not pickup.collected, "full bag preserves pickup")
 	scene.inventory.capacity = 24
 	verify(pickup.interact(scene.inventory,pickup.global_position) and not pickup.interact(scene.inventory,pickup.global_position), "real pickup unique")
+	scene._interaction_prompt()
+	scene._tick_pickup_presentation(scene.PICKUP_PRESENTATION_INTERVAL)
+	verify(not loot_label.visible and loot_label.text.is_empty() and not scene._ground_view_cache.has(pickup_id),"collection clears presentation and stale cache")
+	scene.player.global_position=previous_position
 	for i in range(1,enemies.size()):
 		enemies[i].receive_hit(1000)
 	for enemy in get_nodes_in_group("enemies"):
@@ -169,4 +190,6 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	verify(scene.hud.stats_label.text.contains("Balance equipado") and scene.player.health.maximum == 100, "HUD truthful and combat unchanged")
+	scene._dispose_world()
+	verify(not loot_label.visible and scene._ground_view_cache.is_empty() and scene._ground_selected==null,"world teardown clears loot readout")
 	finish()
