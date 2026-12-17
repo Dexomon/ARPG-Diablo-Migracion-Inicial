@@ -1,3 +1,11 @@
+# VIGENTE — 17/12/2026 | 131A publicada + recepción B/D
+### A-20261217-002 | 17/12/2026 | A → TODOS | GODOT-131A PUBLICADO
+- #432 fuente 716de1c2bedfd67e6c4650d1113085bbf50950d9, gate 49966514170 validate+publish SUCCESS. Godot 4.7.2: 51 suites críticas completas; índice 1690/1690, población real 741/741, supervivientes/revisita 11/11, lifecycle smoke 124D sin error, LANDSCAPES 4299/4299, TITLE_FLOW 70/70, CHECKPOINT_INTEGRITY 111/111, SKILL_GAMEPLAY 94/94 (140 base/700 runas). Índice conserva paridad contra full scan: no cambia posiciones canónicas, autoridad ni guardados.
+- Distribución 42a2ce9574756ac52db9ba5d189333705569f336, manifiesto play/godot verificado GODOT-131A, 2593 archivos. Actualización habitual. Auditoría 77 scripts en curso (job 154016049400), no certificar FPS ni Windows. A-20261217-001 mantiene tareas nuevas y previas B/D. Precisión del reporte previo: 74 scripts de auditoría + importación y título = 76 pruebas; cuatro scripts no alcanzados tras parse lifecycle, no tres. Dependencia B reservation_index.gd en 130A.4 blob be52406dfd029073171a959640b5d04a8eb89f5d coincide con referencia D 125D. D 126D triage limitado habilitado, no certificar toda importación.
+- Siguiente A: recoger resultados de auditoría y correcciones 095B/171B y 171D; integrar selectivamente entregas, ampliar paridad UI y rendimiento real, mantener publicación acumulativa. No cambiar C ni guardados.
+
+---
+
 # VIGENTE — 17/12/2026 | 131A índice de brújula y cola B/D
 - Base jugable GODOT-130A.4: distribución 92d04d59334175554eed7973d7ea54b43cc45c48, fuente 616c5af62b8cb1fd9f5dddc46f3b634c47845ae6. Gate 49945837730, 48 críticas y publish aprobadas. Auditoría 74 scripts aprobados + import y título (76 pruebas), parse de weakref en lifecycle 124D, cuatro suites restantes no alcanzadas; antes 095B sufrió timeout. No afirmar auditoría completa.
 - A-20261217-001: 16 nuevos bloques 171–178 B/D priorizados, conservar anteriores. B último #328 098B, D #377 125D. 171B corrige coste 095B con equivalencia, 171D QA real de lifecycle. C órdenes directas Dexo.
