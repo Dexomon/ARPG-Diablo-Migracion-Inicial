@@ -22,7 +22,7 @@ func _ready() -> void:
 	_map.overview = true
 	_map.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(_map)
-	Style.label(frame,"Punto dorado: vos · rombo ámbar: piedra pendiente · rombo celeste: activa · línea celeste: ruta",Style.MUTED)
+	Style.label(frame,"Punto dorado · vos     Rombo · piedra     Línea · ruta     Burbuja · viajero     Cruz · pedido",Style.MUTED)
 	var actions:=HBoxContainer.new()
 	frame.add_child(actions)
 	route_button=Style.button(actions,"Mostrar ruta a la piedra",func():
@@ -48,6 +48,9 @@ func configure(layout: Dictionary, explored: Dictionary, cell: Vector2i, level: 
 	return_button.disabled=not can_return
 	_info.text = "%d × %d m · %d%% explorado"%[dimensions.x,dimensions.y,_map.percent()]
 	if waypoint.x>=0:_info.text+=" · "+_map.waypoint_caption()
+
+func chart() -> Control:
+	return _map
 
 func toggle() -> void:
 	panel.visible = not panel.visible
