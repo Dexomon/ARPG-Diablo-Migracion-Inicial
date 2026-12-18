@@ -1,12 +1,12 @@
 {
-  "release": "GODOT-137A",
+  "release": "GODOT-137A.1",
   "distributionBase": "971b9747fdab60c25e51bd0897a6b4c016c5e7ac",
   "sourceBase": "8c7e17dc982abeb20efc4661fcfd436f69680ede",
-  "sourceCommit": "d1278eba49b08e98154dc0069709e6b1c98fe8ee",
+  "sourceCommit": "05664ac6f7c688da3dff158280f2be8a18ff1259",
   "promote": true,
   "criticalSuites": [
-    "tests/integration_qa_v2/roadside.gd",
     "tests/ui/hybrid_inventory_smoke.gd",
+    "tests/integration_qa_v2/roadside.gd",
     "tests/ui/playtest_integration_smoke.gd",
     "tests/integration_qa_v2/landscapes.gd",
     "tests/world_v2_reward_queue_smoke.gd",
