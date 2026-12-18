@@ -4,7 +4,6 @@ const Jade = preload("res://scripts/ui/obsidian/skin.gd")
 ## A's read-only diagram; edges from WorldCatalog, never an alternate graph.
 const World = preload("res://scripts/world_core/world_catalog.gd")
 const POS := {"town":Vector2(.5,.86),"f":Vector2(.5,.49),"c":Vector2(.23,.28),"m":Vector2(.12,.08),"h":Vector2(.77,.28),"s":Vector2(.88,.08),"l":Vector2(.34,.08),"r":Vector2(.66,.08)}
-const LABELS := {"town":"Refugio","f":"Campos","c":"Cueva","m":"Mina","h":"Casa","s":"Sótano","l":"Guarida","r":"Ruinas"}
 var _act := 0
 var _current := "town"
 var _seen: Array = []
@@ -44,8 +43,13 @@ func _draw() -> void:
 		else:
 			draw_arc(point,5,0,TAU,24,color,1.5,true)
 		draw_arc(point,12,0,TAU,24,color,1.4,true)
-		var caption: String = LABELS[key]
-		draw_string(Jade.BOLD,point+Vector2(-45,24),caption,HORIZONTAL_ALIGNMENT_CENTER,90,13,Color("#fffdf5"))
+		var caption := World.display_name(id,true)
+		var span := minf(154.0,size.x*.19)
+		var pt := Vector2(clampf(point.x-span*.5,1.0,size.x-span-1),point.y+27)
+		var font_size := 14
+		while font_size>10 and Jade.BOLD.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x>span:
+			font_size -= 1
+		draw_string(Jade.BOLD,pt,caption,HORIZONTAL_ALIGNMENT_CENTER,span,font_size,Jade.WHITE)
 	# Field-to-field routes continue to neighboring acts (not teleport buttons).
 	var field := _position("f")
 	if _act > 0:

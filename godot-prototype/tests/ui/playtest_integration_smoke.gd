@@ -58,7 +58,8 @@ func run()->void:
 	arena._toggle_menu(arena.inventory_panel)
 	check(arena.inventory_panel._socket_rows[item.id].any(func(g):return g is Dictionary and g.id==gem),"hybrid shows newly inserted gem")
 	arena._close_panels()
-	arena.player.global_position=Vector3(0,.1,-9)
+	arena.player.global_position=arena.refuge_view.LOCATIONS.world+Vector3.UP*.1
+	check(arena.refuge_view.nearby(arena.player)=="world","south world threshold")
 	check(arena._start_region("f0",456),"enter field from gate")
 	if arena.region_journey==null:quit(1);return
 	check(is_instance_valid(arena.waypoint_node),"field physical stone")

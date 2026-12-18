@@ -130,6 +130,7 @@ const DungeonPanel = preload("res://scripts/world/dungeon_panel.gd")
 const DungeonMap = preload("res://scripts/world/dungeon_minimap.gd")
 const RegionBridge = preload("res://scripts/integration/region_scene_bridge.gd")
 const RegionView = preload("res://scripts/world/region_view.gd")
+const RoadDialogue = preload("res://scripts/roadside_c/dialogue.gd")
 const RegionMap = preload("res://scripts/world/region_minimap.gd")
 const WaypointPanel=preload("res://scripts/ui/transit_panel.gd")
 var waypoint_panel
@@ -157,6 +158,9 @@ var _campaign_context_revision := 0
 var _campaign_sent := {}
 var region_journey
 var region_view
+var _traveler_panel: RoadDialogue
+var _travelers := {}
+var _trip_salt := 0
 var region_map
 var region_panel
 const LocalRegionPanel = preload("res://scripts/world/local_region_panel.gd")
@@ -533,6 +537,8 @@ func _ready() -> void:
 		codex = CodexView.new()
 		add_child(codex)
 		codex.configure(func(): return collection.snapshot(campaign))
+	_traveler_panel = RoadDialogue.new()
+	add_child(_traveler_panel)
 	for window in _menu_windows():
 		window.process_mode = Node.PROCESS_MODE_ALWAYS
 		window.panel.visibility_changed.connect(_sync_menu_pause)
@@ -844,7 +850,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,stash_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,stash_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex,_traveler_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -1137,6 +1143,12 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 	refuge_map.hide()
 	region_view = view
 	region_layout = preparation.layout
+	if first:
+		_travelers.clear()
+		_trip_salt = Time.get_ticks_usec()
+	view.travelers_seed = _trip_salt
+	view.live_members = preparation.members
+	view.live_creatures = preparation.creatures
 	_pending_region_gate = ""
 	_zone = view
 	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -1174,6 +1186,10 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 	blessings.configure(region_journey,view,player,region_layout)
 	blessings.activated.connect(func(message:String):hud.notice.text=message)
 	_build_regional_treasures(preparation.members)
+	if is_instance_valid(view.encounters):
+		view.encounters.bind_session(player,_travelers,_camp_left)
+		view.encounters.attach_map(region_map)
+		view.encounters.attach_map(local_region_panel.chart())
 	_world_env.environment = RegionView.Presentation.make_environment(region_layout.paletteId)
 	camera.size = 18
 	_last_region_cell = view.cell_at(player.global_position)
@@ -1580,6 +1596,13 @@ func _grant_starter_weapon() -> void:
 			inventory.equip(candidate.id)
 			return
 
+func _camp_left(ids: Array) -> int:
+	var left := ids.size()
+	if region_journey != null:
+		for id in ids:
+			if region_journey.defeated(id): left -= 1
+	return left
+
 # Construct only from the current prepared encounter/validated POI projection.
 func _build_regional_treasures(members:Array)->void:
 	for spec in RegionalTreasure.plan(region_layout,members,region_view.site_placements):
@@ -1832,6 +1855,9 @@ func _interaction_prompt() -> Dictionary:
 		if is_instance_valid(discovery):
 			var hint: String = discovery.nearby_hint()
 			if not hint.is_empty(): return _prompt("Examinar · "+hint.trim_prefix("E · "))
+		if is_instance_valid(region_view.encounters):
+			var visitor: Dictionary = region_view.encounters.contact()
+			if not visitor.is_empty(): return _prompt(visitor.text)
 		return {}
 	if dungeon_run != null and is_instance_valid(dungeon_portal) and dungeon_portal.in_reach(player) and CombatPath.clear_path(player,dungeon_portal):
 		return _prompt("Salir de la mazmorra" if dungeon_run.can_exit() else "Salida sellada · derrotá a las amenazas",dungeon_run.can_exit())
@@ -1903,6 +1929,15 @@ func _interact_impl() -> bool:
 			if not message.is_empty():
 				hud.notice.text = message
 				region_map.set_sites(region_view.site_placements,region_journey.discovered_sites())
+				return true
+		if is_instance_valid(region_view.encounters):
+			var visit: Dictionary = region_view.encounters.interact()
+			if not visit.is_empty():
+				if visit.has("message"):
+					hud.notice.text = visit.message
+				else:
+					_traveler_panel.configure(visit)
+					_toggle_menu(_traveler_panel)
 				return true
 		return false
 	return try_dungeon_exit() if dungeon_run != null else false

@@ -27,6 +27,11 @@ const EntranceView = preload("res://scripts/interior_entrance_view/view.gd")
 const WaypointPlacement=preload("res://scripts/waypoint_core/projection.gd")
 var waypoint_placement:Dictionary={}
 var site_placements: Array = []
+const Roadside = preload("res://scripts/roadside_c/encounters.gd")
+var encounters: Roadside
+var travelers_seed := 0
+var live_members: Array = []
+var live_creatures: Dictionary = {}
 var site_view: Node3D
 var entrance_views: Dictionary = {}
 var road_plan: Dictionary = {}
@@ -93,7 +98,8 @@ func _ready() -> void:
 	add_child(art)
 	var preserved := site_placements.duplicate(true)
 	# Reserve projected roaming pack cells before scenery/landmarks.
-	for member in Population.compose(_layout):
+	var roster: Array = live_members if not live_members.is_empty() else Population.compose(_layout)
+	for member in roster:
 		if member.id != member.baseId:
 			var cell := {"x":member.x,"y":member.y}
 			if cell not in preserved: preserved.append(cell)
@@ -127,8 +133,12 @@ func _ready() -> void:
 	else:
 		scenery_count = detail_report.groundCount
 		border_count = detail_report.borderCount
-		if landscape != null:
-			landscape.populate_region(_layout,tile_size,preserved,detail_report.positions)
+	if landscape != null:
+		landscape.populate_region(_layout,tile_size,preserved,detail_report.get("positions",[]),
+			live_members,live_creatures,travelers_seed)
+		encounters = landscape.encounters
+		live_members = []
+		live_creatures = {}
 	for gate in _layout.gates:
 		_gate(gate)
 	update_level(_level)
@@ -315,9 +325,12 @@ func _batch_border(mesh: PrimitiveMesh, transforms: Array[Transform3D], color: C
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 
-## Keep the original axis-aligned physics boxes; only replace their materials.
+## The landscape draws sloping banks instead of the rectangular collision proxies.
 func _box(pos: Vector3, size: Vector3, color: Color) -> void:
 	super._box(pos,size,color)
 	var body := get_child(get_child_count()-1)
 	var visual := body.get_child(1) as MeshInstance3D
-	if visual != null: visual.material_override = _ground_material if pos.y < 0 else _wall_material
+	if visual != null:
+		visual.material_override = _ground_material if pos.y < 0 else _wall_material
+		if pos.y >= 0 and Landscape.supports(_layout.zoneId):
+			visual.hide()

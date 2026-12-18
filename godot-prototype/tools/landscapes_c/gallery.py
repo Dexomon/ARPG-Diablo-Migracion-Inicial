@@ -103,7 +103,11 @@ def preview(scene):
                         '-movflags','+faststart','-crf','17',str(out/'movimiento.mp4')], check=True)
 
 
-if '--motion-preview' in sys.argv:
+if '--roadside' in sys.argv:
+    render('viajeros', [('stockade0','stockade1','stockade2','stockade3'),
+                         ('stockade4','camp','inn','shell'),
+                         ('fire','signal','cage','stone')], 'roadside')
+elif '--motion-preview' in sys.argv:
     render('movimiento', [('sluice','telescope','sundial','labyrinth'),
                            ('covenant','islands','diadem','fracture')], 'vistas')
 elif '--vistas' in sys.argv:

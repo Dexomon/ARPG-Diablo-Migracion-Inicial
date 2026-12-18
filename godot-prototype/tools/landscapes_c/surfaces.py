@@ -2,6 +2,7 @@
 Render the terrain fragment math under WebGL2 on a synthetic junction.
 This does not compile Godot shaders or run an engine scene.
 """
+import sys
 import base64
 import json
 from pathlib import Path
@@ -42,7 +43,7 @@ footer{font:15px sans-serif;color:#adc6b7;margin-top:22px}
 </style><header>EDRAN　 /　 MUESTRAS DE TERRENO</header><section></section>
 <footer>Prueba de materiales en WebGL 2 sobre geometría sintética. La iluminación del juego puede variar.</footer>"""
 
-RENDER = r"""async ([sources,textures,cards]) => {
+RENDER = r"""async ([sources,textures,cards,banks]) => {
  const canvas = document.createElement('canvas');
  canvas.width = 720;
  canvas.height = 384;
@@ -61,12 +62,27 @@ RENDER = r"""async ([sources,textures,cards]) => {
    const [common,body] = raw.replace(/^(shader_type|render_mode).*$/gm,'')
      .replace(/(uniform .+?) : [^;]+;/g,'$1;').split('void vertex()');
    const [v,f] = body.split('void fragment()');
+   const relief = banks && raw==sources.terrain;
    const vertex = globals+uniforms+common.replaceAll('varying ','out ')+
       'vec3 VERTEX, NORMAL; vec4 POSITION, INSTANCE_CUSTOM;\nvoid vertex()'+v+
-      'void main(){ VERTEX=vec3(0.0); NORMAL=vec3(0,1,0); vertex(); gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.); }';
+      (relief ? `
+        uniform float mask;
+        void main() {
+          // Match the eight subdivisions and instance data of banks.gd.
+          int id = gl_VertexID/6;
+          int tri = gl_VertexID%6;
+          vec2 coord = vec2(id%8,id/8)+vec2(tri==1||tri>=4,tri>=2&&tri<5);
+          VERTEX=vec3(coord.x-4.,0.,coord.y-4.)*tile_size/8.;
+          NORMAL=vec3(0,1,0);
+          INSTANCE_CUSTOM=vec4(mask/255.,0.,0.,0.);
+          vertex();
+          gl_Position=vec4(world_pos.x/12., (world_pos.y*.64-world_pos.z*.8)/6.4,
+                           -world_pos.y/10.-world_pos.z/32.,1.);
+        }` :
+      'void main(){ VERTEX=vec3(0.0); NORMAL=vec3(0,1,0); vertex(); gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.); }');
    const fragment = globals+uniforms+common.replaceAll('varying ','in ')+
       'out vec4 final_col;uniform float view_size; uniform bool sample_wall; bool OUTPUT_IS_SRGB=false; vec2 UV;vec4 COLOR; vec3 ALBEDO, EMISSION;float ROUGHNESS,SPECULAR,ALPHA;\nvoid shade()'+
-      f.replaceAll('world_pos','local_point').replaceAll('world_normal','(sample_wall?vec3(0,0,1):vec3(0,1,0))').replace('{','{vec3 local_point=vec3((gl_FragCoord.x-360.)/720.,0.,(192.-gl_FragCoord.y)/720.)*view_size;if(sample_wall)local_point=vec3(local_point.x,gl_FragCoord.y/720.*view_size,0.);')+
+      (relief ? f : f.replaceAll('world_pos','local_point').replaceAll('world_normal','(sample_wall?vec3(0,0,1):vec3(0,1,0))').replace('{','{vec3 local_point=vec3((gl_FragCoord.x-360.)/720.,0.,(192.-gl_FragCoord.y)/720.)*view_size;if(sample_wall)local_point=vec3(local_point.x,gl_FragCoord.y/720.*view_size,0.);'))+
       'void main(){EMISSION=vec3(0);shade();final_col=vec4(pow(max(vec3(0),ALBEDO+EMISSION),vec3(1./2.2)),1.);}';
    const prog = gl.createProgram();
    gl.attachShader(prog,compile(gl.VERTEX_SHADER,vertex));
@@ -119,7 +135,31 @@ RENDER = r"""async ([sources,textures,cards]) => {
    set('undercroft','1i',['c0','s0','l0'].includes(row.key)?1:0);
    set('damp','1f',row.tones[5]);set('tile_size','1f',row.tile);
    set('view_size','1f',row.wall?10:row.hub?52:19);
-   gl.drawArrays(gl.TRIANGLES,0,3);
+   if(!banks) gl.drawArrays(gl.TRIANGLES,0,3);
+   else {
+     gl.enable(gl.DEPTH_TEST);
+     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+     const dirs=[[0,-1],[1,0],[0,1],[-1,0],[-1,-1],[1,-1],[1,1],[-1,1]];
+     const open=(x,y)=>x>=0 && y<=0;
+     set('bank_height','1f',1.7);
+     function tone(name,i) {
+       set(name,'4f',...row.tones[i].match(/../g).map(c=>Math.pow(parseInt(c,16)/255,2.2)),1);
+     }
+     tone('earth',0);
+     gl.uniformMatrix3fv(gl.getUniformLocation(p,'MODEL_NORMAL_MATRIX'),false,[1,0,0,0,1,0,0,0,1]);
+     for(const bank of [false,true]) {
+       set('wall_surface','1i',+bank);
+       tone('base_tone',bank?3:0);
+       for(let z=-2;z<=2;z++) for(let x=-2;x<=2;x++) {
+         if(bank && open(x,z))continue;
+         const flags=dirs.reduce((m,[dx,dz],i)=>m | (+open(x+dx,z+dz)<<i),0);
+         set('mask','1f',flags);
+         gl.uniformMatrix4fv(gl.getUniformLocation(p,'MODEL_MATRIX'),false,
+              [1,0,0,0,0,1,0,0,0,0,1,0,x*row.tile,0,z*row.tile,1]);
+         gl.drawArrays(gl.TRIANGLES,0,384);
+       }
+     }
+   }
    if(gl.getError())throw Error('draw');
    let el=document.createElement('article');
    let c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;
@@ -141,11 +181,14 @@ with sync_playwright() as runtime:
     first = ['f0','c0','h0','l0','r0','m0','s0']
     climates = ['f1','c1','f2','c2','c3','m3','f4','m4']
     other = [k for k in profiles('DISTRICTS') if k not in first+climates]
-    for key, ids in [('pisos',first),('climas',climates),('plazas',[x for x in other if x.startswith('hub/')]),
+    sheets = [('pisos',first),('climas',climates),('plazas',[x for x in other if x.startswith('hub/')]),
                      ('muros',['f0','c0','c1','c2','c3','f4']),
-                     (None,[x for x in other if not x.startswith('hub/')])]:
+                     (None,[x for x in other if not x.startswith('hub/')])]
+    if '--banks' in sys.argv:
+        sheets = [('bordes',['f0','c0','f1','f2','f3','f4'])]
+    for key, ids in sheets:
         page.evaluate("document.querySelector('section').replaceChildren()")
-        print(page.evaluate(RENDER,[SOURCES,TEXTURES,[card(x, key=='muros') for x in ids]]))
+        print(page.evaluate(RENDER,[SOURCES,TEXTURES,[card(x, key=='muros') for x in ids],key=='bordes']))
         if key:
             page.screenshot(path=str(OUT/(key+'.jpg')),quality=95,full_page=True)
     browser.close()
