@@ -167,11 +167,6 @@ func _ready() -> void:
 
 	var detail := _layout.details
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0,80)
-	scroll.follow_focus = true
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var preview_row:=HBoxContainer.new()
 	detail.add_child(preview_row)
 	_item_art=TextureRect.new()
@@ -188,13 +183,12 @@ func _ready() -> void:
 	preview_row.add_child(_item_name)
 	_socket_detail=HBoxContainer.new()
 	detail.add_child(_socket_detail)
-	detail.add_child(scroll)
 	_detail = Style.label("Seleccioná una pieza para ver sus atributos.",15)
 	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var details_stack := VBoxContainer.new()
 	details_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(details_stack)
+	detail.add_child(details_stack)
 	_comparison = VBoxContainer.new()
 	_comparison.add_theme_constant_override("separation",4)
 	details_stack.add_child(_comparison)
@@ -212,28 +206,33 @@ func _ready() -> void:
 	_equip_button.text = "Equipar"
 	_equip_button.custom_minimum_size.y = 40
 	_equip_button.pressed.connect(_equip)
-	detail.add_child(_equip_button)
+	_layout.actions.add_child(_equip_button)
 	_remove_button = Button.new()
 	_remove_button.text = "Desequipar"
 	_remove_button.custom_minimum_size.y = 40
 	_remove_button.pressed.connect(_unequip)
-	detail.add_child(_remove_button)
+	_layout.actions.add_child(_remove_button)
 	_favorite_button=Button.new()
 	_favorite_button.text="Marcar favorito"
 	_favorite_button.tooltip_text="Protege esta instancia contra venta, reciclaje, extracción, ascenso, transmutación y reforja."
 	_favorite_button.pressed.connect(_toggle_favorite)
 	_favorite_button.visible=workshop!=null and workshop.ready()
-	detail.add_child(_favorite_button)
+	_layout.actions.add_child(_favorite_button)
 	_drop_button=Button.new()
 	_drop_button.text="Tirar al suelo"
 	_drop_button.tooltip_text="Sólo piezas sin gemas, modificaciones ni favorito. Se pierde al abandonar la zona."
 	_drop_button.visible=drop_provider.is_valid()
 	_drop_button.pressed.connect(_drop_selected)
-	detail.add_child(_drop_button)
+	_layout.actions.add_child(_drop_button)
 	panel.visibility_changed.connect(func():if not panel.visible:_drop_pending="")
 	message = Style.label("Clic derecho para equipar o desequipar",15,Style.MUTED)
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	detail.add_child(message)
+	var feedback_scroll := ScrollContainer.new()
+	feedback_scroll.custom_minimum_size.y = 46
+	feedback_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	feedback_scroll.add_child(message)
+	_layout.actions.add_child(feedback_scroll)
 	bag_list = ItemList.new()
 	gear_list = ItemList.new()
 	panel.add_child(bag_list)
