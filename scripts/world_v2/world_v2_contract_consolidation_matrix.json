@@ -1,0 +1,757 @@
+{
+  "entries": {
+    "GODOT-099B": {
+      "authority": "A",
+      "commit": "a3bb99c1f0c867bcc980e47c2c13b31559ab48f9",
+      "consumer": "regional_population",
+      "contract": "contracts/GODOT-099B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "project(m: Dictionary, level: int, combat: int, requests: Array, budget: int, sites: Array, discovered: Array, protected: Array=[]) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/wandering_encounter_fixtures.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-099B.md": "e54ca88b3e2bc01be204c75c1840afa608e53c2f5b23827915a7bb68960bb881",
+        "docs/GODOT-099B.md": "62f70d73844509081bf56abd173a8a95b4deed479b027791069e26614d0e0e62",
+        "scripts/world_v2/wandering_encounter_fixtures.gd": "806fa4f48c47efb00196499822659d1abe61cc4afc021693231bfd3b0b13cf74"
+      },
+      "versions": []
+    },
+    "GODOT-100B": {
+      "authority": "A",
+      "commit": "cc9d0164442c851284c8adcf73af249904f7957d",
+      "consumer": "activity_board",
+      "contract": "contracts/GODOT-100B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "project(plan_id: String, quote: Dictionary, access: Array, field: Dictionary, metrics: Array) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/endgame_region_adapter.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-100B.md": "5e6dfa4bd07c4f6112ef177540ff364b38ab69b2501e35c1fc9736ee97a45f3d",
+        "docs/GODOT-100B.md": "7f0cd9f51a97fe26425d694338cbb685a8a2917487261c9744b676c30c623301",
+        "scripts/world_v2/endgame_region_adapter.gd": "bbc28c13bff9cc04e44d8ab78592064da49011078d0edb54a87e7dd213b0a5a5"
+      },
+      "versions": []
+    },
+    "GODOT-101B": {
+      "authority": "A",
+      "commit": "c5095a9f9370555f3180929a119db38033e87723",
+      "consumer": "activity_board",
+      "contract": "contracts/GODOT-101B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "compare(id: String, quote: Dictionary, access: Array, field: Dictionary, metrics: Array) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/endgame_route_variants.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-101B.md": "9889b031de9be736da038f3b0295301f774d6e0a0a6d66a1585df14e3d74aabd",
+        "docs/GODOT-101B.md": "ce31ee9e0f01751fc684c15e8e780ac4a6f0b41a1ef2b2ca59f0e7dbd047b16f",
+        "scripts/world_v2/endgame_route_variants.gd": "8e0d9633e90e081dc64b0dda4a1d2cf6b0bf9fb50bd09174bcacbeefb6b77200"
+      },
+      "versions": []
+    },
+    "GODOT-102B": {
+      "authority": "A",
+      "commit": "965ccd1c28c3691225d1dbe4ab4fd968f1161ca0",
+      "consumer": "journey",
+      "contract": "contracts/GODOT-102B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "project(start: String, maps: Dictionary, registered: Dictionary, receipts: Array) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/world_replay_fixtures.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-102B.md": "d8c743ad6eb2efefa8215df9675df574c2af5fcf7df687fed1ffcca3b9ff747a",
+        "docs/GODOT-102B.md": "5fb6c6e1f6ce690c23e56b5ea52b86dce560421e16b440c2d03e0328dff38d01",
+        "scripts/world_v2/world_replay_fixtures.gd": "4e010af4df03b9a4be6639b78a5a218c8dbf20702e7f68ddfae3aa3470366da6"
+      },
+      "versions": []
+    },
+    "GODOT-103B": {
+      "authority": "A",
+      "commit": "bdbf5b7d87412a4e9c97353790df71db56ddb47b",
+      "consumer": "acceptance",
+      "contract": "contracts/GODOT-103B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "check(m: Dictionary) -> Dictionary",
+        "roundtrip(m: Dictionary, hub: Dictionary) -> bool"
+      ],
+      "module": "scripts/world_v2/world_regression_pack.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-103B.md": "0b3c3e30bcc8b63a233dfc502bd1b6bf1d91ea5f3c3498e7b3661ddfecce7ba7",
+        "docs/GODOT-103B.md": "ea3760000120b462c046acff7881d7281f93d0459512c2a9c4d3bc2d5779a462",
+        "scripts/world_v2/world_regression_pack.gd": "346c450a7c2d2a9a60d0599987acc846346135c63963c80460262f409cd130fb"
+      },
+      "versions": []
+    },
+    "GODOT-104B": {
+      "authority": "A",
+      "commit": "1260525ac297f2f8082b24d3b72eec8b08299c0d",
+      "consumer": "acceptance",
+      "contract": "contracts/GODOT-104B.md",
+      "failure": "inspect_status_and_conflicts",
+      "methods": [
+        "snapshot() -> Dictionary",
+        "compare(act: int, root: String=\"res://\") -> Dictionary",
+        "fixture(act: int) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/minimal_import_bundle.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-104B.md": "bf7faf567bed756c8704bee2205ce60f4c9d4004ad7d72cc1b3de28d9f1968db",
+        "docs/GODOT-104B.md": "a2f980cc6e487f34966dde64f6c1e002f325d850eef56b1dc9006ae25255c7dc",
+        "scripts/world_v2/minimal_import_bundle_acts.json": "176f7e06c30832b05160a5120783c730a9164fb54a67198f4bb970f7542506cf",
+        "scripts/world_v2/minimal_import_bundle.gd": "66f8b565fb012e216677c888a61236dc3d738dc2472dbaaac9dee0e7c5717180"
+      },
+      "versions": [
+        "edran-act-import-1"
+      ]
+    },
+    "GODOT-105B": {
+      "authority": "A",
+      "commit": "8e43ebd3e8f10e27ec4d5accc7c5d6a771ecf463",
+      "consumer": "acceptance",
+      "contract": "contracts/GODOT-105B.md",
+      "failure": "inspect_status_and_conflicts",
+      "methods": [
+        "review(root: String, act: int) -> Dictionary",
+        "sample(act: int) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/integration_ready_review.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-105B.md": "d08e0194f64c77260c4d644107badfe46c4879e7e79ab1605b6087f6c41112e8",
+        "docs/GODOT-105B.md": "600134232d6445b72e3aaffeae29e36415f5ab0cd91d0edf4c7f4c89c3b8f01e",
+        "scripts/world_v2/integration_ready_review.gd": "b36359bf7362255f8ee3f88ac6b51441a62e5f634eec1d70facb25b4bdaf2eb7"
+      },
+      "versions": []
+    },
+    "GODOT-106B": {
+      "authority": "A",
+      "commit": "6e47592f7862a7de9293c4b5d9e906df0edd2659",
+      "consumer": "acceptance",
+      "contract": "contracts/GODOT-106B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "case_for(zone: String, seed: int, difficulty: int, confirmed_sites: Array) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/content_playtest_report.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-106B.md": "a92950505ca0a5357075c7dd8633474ed5c9fbe37f698ab6d86629c00f8bba7a",
+        "docs/GODOT-106B.md": "f2dfdb53bf8e190e96ce7dd1cd9bd396cbb56130201715e4fe7e5c2d1cb1440c",
+        "scripts/world_v2/content_playtest_report.gd": "bebc9244ec00d1be159be4a76cebdd16005184bf7c10c7352d8eabc3bf4a04fc"
+      },
+      "versions": []
+    },
+    "GODOT-107B": {
+      "authority": "A",
+      "commit": "276663ae5ff748f1259ab7d1d837eff6dc52ddfd",
+      "consumer": "journey",
+      "contract": "contracts/GODOT-107B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "project(hub: String, seed: int, approved: Array, protected: Array=[], arrival_gate: String=\"\") -> Dictionary"
+      ],
+      "module": "scripts/world_v2/hub_navigation_contract.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-107B.md": "76f61a6c46c4768211a8e6941fd42ae9b2bc7a29c88c89e30878afd7fbf32883",
+        "docs/GODOT-107B.md": "0f0c69b1e0f808178bc0765d5727220e6c56374933594dbb28d647c542171ab2",
+        "scripts/world_v2/hub_navigation_contract.gd": "e4e7676db34e60543b1b549cfac36d1b143642a86c736717a7aa11b75f2ff219"
+      },
+      "versions": []
+    },
+    "GODOT-108B": {
+      "authority": "A",
+      "commit": "fc7e2651adc5ac3a21398d754d1d27e16aa2001a",
+      "consumer": "journey",
+      "contract": "contracts/GODOT-108B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "freeze(hub_id: String, zone: String, seed: int, level: int, access: Array, contexts: Dictionary) -> Dictionary",
+        "trace(frozen: Dictionary, contacts: Array, aborted: bool=false) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/regional_transition_fixtures.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-108B.md": "17c86f49cef151156c9ffbc86a8208a380773beac71e084639357c4f4647fab1",
+        "docs/GODOT-108B.md": "d68369a1d131c026a794ae803675eb96b6071f91072f9e7329c64b028c78bb81",
+        "scripts/world_v2/regional_transition_fixtures.gd": "adf3205e54b611d07044743131db931315693ecfc2fac14f18018708a0a3b557"
+      },
+      "versions": []
+    },
+    "GODOT-109B": {
+      "authority": "A",
+      "commit": "572756c5e09639aced2ade5cc0a662d662aa8f4d",
+      "consumer": "regional_population",
+      "contract": "contracts/GODOT-109B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "capture(projection: Dictionary, live: Dictionary, dead: Array, pending: Array, validate: Callable) -> Dictionary",
+        "restore(projection: Dictionary, snapshot: Dictionary, confirmed_dead: Array, validate: Callable) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/region_population_preservation.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-109B.md": "4fd90b46025cc6882daa4f4a2a93f515456312f5a48b95d76a97818d6bd1fb4c",
+        "docs/GODOT-109B.md": "5b77e4186cd0bd34e69f052a124bf4354a10dc84d7d12db6441cb4e804549a4f",
+        "scripts/world_v2/region_population_preservation.gd": "283992771e938597a0a9ff7df2e053da15bbf799a79fb7d98db09d980dee634a"
+      },
+      "versions": [
+        "edran-visit-population-1"
+      ]
+    },
+    "GODOT-110B": {
+      "authority": "A",
+      "commit": "2300e0d73a6d24dc66bd284e6c413817ba2013d3",
+      "consumer": "journal",
+      "contract": "contracts/GODOT-110B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "catalog(act: int) -> Array",
+        "project(id: String, m: Dictionary, player_level: int, access: Array, available_sites: Array) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/regional_objective_variants.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-110B.md": "ac3709c0672eacae85788b15e6d7aed7d2eda709f168131bc64fe04486a8728e",
+        "docs/GODOT-110B.md": "2fe9f4db60232e0a2c8339fb72ffd57c7b6f1549b3867695e270e3ae14299d83",
+        "scripts/world_v2/regional_objective_variants.gd": "8e34494aa43426582d08f3b8526e14ffd9d86eebb254050dc1a0ec62b648eef0"
+      },
+      "versions": []
+    },
+    "GODOT-111B": {
+      "authority": "A",
+      "commit": "87b113e0648d2efb09be7f8b46ce449ab40db7dc",
+      "consumer": "regional_population",
+      "contract": "contracts/GODOT-111B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "select(zone: String, seed: int, visit: int, pool: Array, recent: Array, budget: int) -> Dictionary",
+        "place(m: Dictionary, visit: int, pool: Array, recent: Array, budget: int, protected: Array=[]) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/regional_event_rotation.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-111B.md": "2fe4a542072e385c978a9ded33023e5e7bff8659154ac9bb2d2757aa603dd1f6",
+        "docs/GODOT-111B.md": "8f9dc8d170f9cf59385f3d17b3722b89a170999fa46d48f19e7266aafd482b7e",
+        "scripts/world_v2/regional_event_rotation.gd": "b9b0789a35951839d4da512ba749a75cc2f997b3701c7f2d4f77b96018ae7797"
+      },
+      "versions": []
+    },
+    "GODOT-112B": {
+      "authority": "A",
+      "commit": "237251be384b50cf35274f4ade8913e8fdb08fe4",
+      "consumer": "exploration",
+      "contract": "contracts/GODOT-112B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "clue(candidate: Dictionary, evidence: Dictionary) -> Dictionary",
+        "project(candidate: Dictionary, evidence: Dictionary, sources: Array, protected: Array=[]) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/treasure_secret_routes.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-112B.md": "f46430df79cb7e66cb1d556f96ce83e742b5fdc2d8f19163816d01ef8abdb48d",
+        "docs/GODOT-112B.md": "70071d7e11ba45224ea5311ac3c1e02df8502c7a0e1f3c7c8e719166d49f5c81",
+        "scripts/world_v2/treasure_secret_routes.gd": "91759b5170285eed7ae57028c9a9679b561cb786332b5ebddfcfc2799d3bea6f"
+      },
+      "versions": []
+    },
+    "GODOT-113B": {
+      "authority": "A",
+      "commit": "03309a149bc9149fed2a05d8c3d2486b6ab75016",
+      "consumer": "exploration",
+      "contract": "contracts/GODOT-113B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "entrance(region: Dictionary, access: Array, discoveries: Array, protected: Array=[]) -> Dictionary",
+        "plan(zone: String, seed: int, budget: int) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/goblin_realm_candidate.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-113B.md": "7cb25757c15cf8a4c85cb481b8e02aee132b9a9267063ad25f9aaa5088a8c9ac",
+        "docs/GODOT-113B.md": "840a17ff8f357540b25930a3114b2d774d7693c2dfceaa9f2370c5a7db4c0e3d",
+        "scripts/world_v2/goblin_realm_candidate.gd": "335ed40eaaaa2c02cc3869ddbe64e9726f1148619e87fac6eeb1d21e69661f04"
+      },
+      "versions": []
+    },
+    "GODOT-114B": {
+      "authority": "A",
+      "commit": "2dffa30b67b394145568e8c323502b44f65e18e8",
+      "consumer": "journey",
+      "contract": "contracts/GODOT-114B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "route(line: int, level: int, accessible: Array, permits: Array) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/island_expansion_routes.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-114B.md": "c54bd909173541891daf952a13477e93a5588bd639a48eec2a3fae2ce47e5503",
+        "docs/GODOT-114B.md": "faef0e123406f2ecbca5a3ada89fee0725255b4b78b3c8e955d8094efbfba69d",
+        "scripts/world_v2/island_expansion_routes.gd": "f7ea6dcb95d9c2de3835dbbd02c942025a320dab6fd552667f44a025917780bf"
+      },
+      "versions": []
+    },
+    "GODOT-115B": {
+      "authority": "A",
+      "commit": "c496513b1e53c254c603aa2770ae4bd0c2c1f726",
+      "consumer": "journal",
+      "contract": "contracts/GODOT-115B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "catalog(act: int) -> Dictionary",
+        "project(act: int, standing: Dictionary, available: Array, confirmed_npcs: Array) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/faction_reputation_objectives.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-115B.md": "3e013df9320fd0872500b99e12cd0697a749a966efff9bbe419112cd0defffd4",
+        "docs/GODOT-115B.md": "65f24273db74c88617fbaa3d581a8a1571c1a1da6f3155a51bbd804e901b15a7",
+        "scripts/world_v2/faction_reputation_objectives.gd": "199e944e6a7547359f1ca4a9898ada5060400aedf6bc31b61725a432caac2ee2"
+      },
+      "versions": []
+    },
+    "GODOT-116B": {
+      "authority": "A",
+      "commit": "14094d2cea4d3c4fcac80f361fff7a7b2d5c3622",
+      "consumer": "journal",
+      "contract": "contracts/GODOT-116B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "graph(act: int) -> Dictionary",
+        "project(act: int, eligible: Array, decisions: Array, returns: Array, hubs: Array) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/campaign_choice_continuity.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-116B.md": "7dfb08f767e4bd766746a0f407f83007abba7ec093c7331bb1f7bd71371b886e",
+        "docs/GODOT-116B.md": "1cb98bff28dac33b9338bc2b764690491776196e07e7b5ca1b74190c397750a6",
+        "scripts/world_v2/campaign_choice_continuity.gd": "b2adbffe8a35ff92a81e34fd129b586c7a33c2242e0b66a339af73f9256cd2fe"
+      },
+      "versions": []
+    },
+    "GODOT-117B": {
+      "authority": "A",
+      "commit": "fba9152ea878699b2fdb5b06e31ba1b6ab150c55",
+      "consumer": "activity_board",
+      "contract": "contracts/GODOT-117B.md",
+      "failure": "reject_or_empty_list",
+      "methods": [
+        "project(act: int, quote: Dictionary, board: String, offers: Array, available: Array, excluded: Array) -> Array"
+      ],
+      "module": "scripts/world_v2/adventure_contract_pool.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-117B.md": "8c6cd19e29e9256018ac64e9b62f51ad918a292619cf213f4971e7b94b81715c",
+        "docs/GODOT-117B.md": "06453f4325a565c59db3e0fff705273f79026c53412d97d0d5c3f53cb7a3c521",
+        "scripts/world_v2/adventure_contract_pool.gd": "b8d7e492b56a5e52dad535aaa57ee1c2b09fb2f6db7ab191e6bb13bf92c38e22"
+      },
+      "versions": []
+    },
+    "GODOT-118B": {
+      "authority": "A",
+      "commit": "d3e232a78b32f542bbc5a54419b360f63934bc2d",
+      "consumer": "rift_pilot",
+      "contract": "contracts/GODOT-118B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "project(candidate: Dictionary, quote: Dictionary, stage: int, registered: int, alive: int) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/rift_stage_candidates.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-118B.md": "3817dba06203812906e31328a6f286cfb77f17add5987f1a4f79b7bce09538e8",
+        "docs/GODOT-118B.md": "17553bdcbea3fb98ea60be9fd2d52170d24ab06533c1466c0506b3c5f29e80c8",
+        "scripts/world_v2/rift_stage_candidates.gd": "af28186a344bc52af0330db5f726fb7ffbc8bd49d4f5cfb4c4cad75e0acb604e"
+      },
+      "versions": []
+    },
+    "GODOT-119B": {
+      "authority": "A",
+      "commit": "721976334e2f69ad623ffb71bcaeec4b34cd8f77",
+      "consumer": "rift_pilot",
+      "contract": "contracts/GODOT-119B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "project(candidate: Dictionary, stage: Dictionary, confirmed_id: String, confirmed_phases: Array, blocked: Array=[]) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/rift_guardian_pool.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-119B.md": "d715aefc5b66a730879aff0b79f26b1a3ca8d94d169dbcb39a3e7ef87152ff4c",
+        "docs/GODOT-119B.md": "6f34ae1da7359cc4ac54e0dbad969ecfc58fc3dac10e600e952b84467b3e1e57",
+        "scripts/world_v2/rift_guardian_pool.gd": "3def53ea9e47cfb8932d668e0b98fdd0248afbc8653b24c2d263036ae8315af6"
+      },
+      "versions": []
+    },
+    "GODOT-120B": {
+      "authority": "A",
+      "commit": "7cfbe2eec3d4e451528d87e6366613e463ea788b",
+      "consumer": "activity_board",
+      "contract": "contracts/GODOT-120B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "project(id: String, quote: Dictionary, access: Array, m: Dictionary, metrics: Array, max_extra: int) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/endgame_route_modifiers.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-120B.md": "9cf199c800e614775ba5cde9d169a190044d46c3f0671a7ea5a257da4d819cee",
+        "docs/GODOT-120B.md": "d9ef76fda803cff863205ba1bbe51dc16d863441782815662c9a4b9a0436cc38",
+        "scripts/world_v2/endgame_route_modifiers.gd": "c6afdced93d499887c9957b251cae95469ef0d51432aae7ad965c6379190e736"
+      },
+      "versions": []
+    },
+    "GODOT-121B": {
+      "authority": "A",
+      "commit": "29913f40e917d7a0bda149b21e7c4e4e6fff6b14",
+      "consumer": "activity_board",
+      "contract": "contracts/GODOT-121B.md",
+      "failure": "inspect_status_and_conflicts",
+      "methods": [
+        "compare(group: String, root: String=\"res://\", manifest: String=FILE) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/endgame_activity_dependencies.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-121B.md": "9afcdaf27556d22e4ddd2feb22ffe29530c97a7f2988676e61bc32d3b64ed01b",
+        "docs/GODOT-121B.md": "5cc20ee3a13b95f390d11add4148f1f6da59f027972f4c81e6da656ed8f2ea02",
+        "scripts/world_v2/endgame_activity_dependencies.gd": "6dedfcb22914abf554be43027e7224914c4f815c78e29e5ccb67ed3fa5eb752c",
+        "scripts/world_v2/endgame_activity_dependencies_inventory.json": "dc006fa49452e90132846e491d80112b2c4914bdb8f34c0d542e983b3dab9144"
+      },
+      "versions": []
+    },
+    "GODOT-122B": {
+      "authority": "A",
+      "commit": "6bac748d23067625d7e47e1ab8ec34b94b36bc41",
+      "consumer": "activity_board",
+      "contract": "contracts/GODOT-122B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "audit(source: Dictionary) -> Dictionary",
+        "evidence(events: Array) -> bool"
+      ],
+      "module": "scripts/world_v2/season_objective_compatibility.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-122B.md": "9acd26189d3b2747fc48f1644a948507e537ac7bef53198072fff20fb9e8b248",
+        "docs/GODOT-122B.md": "9c25eed274136b96cab2086d4c8a71fc419d3a9412c6ec6c51e017f402cfdee7",
+        "scripts/world_v2/season_objective_compatibility_browser.json": "b1d02135b6732e4692e62356df088054202bf7cf57403c2406bc884b541a39aa",
+        "scripts/world_v2/season_objective_compatibility.gd": "235705f932653b1d025fe186f9f2abf7ebca810d2330dc105b60dac5778b2b56"
+      },
+      "versions": []
+    },
+    "GODOT-123B": {
+      "authority": "A",
+      "commit": "6a1d94833660bd7577e83bd26fcbc10ffe1b18d0",
+      "consumer": "character_profile",
+      "contract": "contracts/GODOT-123B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "inspect(profile: Dictionary, authority: Dictionary) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/rebirth_reference_compatibility.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-123B.md": "953c124566ea1dab3befd6351362defb800949c5d5fa4aaffe919b332e48a362",
+        "docs/GODOT-123B.md": "597e371950d8ca850614477110bb024552b31e3654979b57ab45ad6407250948",
+        "scripts/world_v2/rebirth_reference_compatibility.gd": "f97d7f2cccf3bdcdaee1879a4059b711641748478566e1d8adc4bef45f90bd16"
+      },
+      "versions": [
+        "edran-character-4"
+      ]
+    },
+    "GODOT-124B": {
+      "authority": "A",
+      "commit": "52060438562b7623d8a8a138f89dfb1983a9d4ee",
+      "consumer": "activity_board",
+      "contract": "contracts/GODOT-124B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "describe(m: Dictionary, quote: Dictionary) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/world_difficulty_coverage.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-124B.md": "b0a72d180bfe34b42c95ab76b53ede0de52e0d8adbca41bcc058ef24d5492b26",
+        "docs/GODOT-124B.md": "5ca362004837ab5113f1d960db5bfd7198a7400a0c1e5614ce6e6c337a890c3f",
+        "scripts/world_v2/world_difficulty_coverage.gd": "eb8171c3442514be53664034e230e847cb14f4e11c0c178a250941e94226dc05"
+      },
+      "versions": []
+    },
+    "GODOT-125B": {
+      "authority": "A",
+      "commit": "202e5b3368c7de1a16daa5d33c65c4fa4712b80b",
+      "consumer": "regional_population",
+      "contract": "contracts/GODOT-125B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "resume(visit: Dictionary, receipts: Array, projection: Dictionary, snapshot: Dictionary, validate: Callable) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/region_revisit_stress_fixtures.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-125B.md": "de16f6a18e269faa0cf4cbdb2efc99bbee1ff3aa7e0064eb7eb3019925905cbe",
+        "docs/GODOT-125B.md": "563c6b8ac63af060df1d23f6de746abc554a32115471756f4a5bc9f4d4048c16",
+        "scripts/world_v2/region_revisit_stress_fixtures.gd": "874a2fba0f1c4ab4d63b115f59c9368c3addff8fea4f05b6fd2fed4fd1218f57"
+      },
+      "versions": []
+    },
+    "GODOT-126B": {
+      "authority": "A",
+      "commit": "4334a0f5051224ebe4f0b911607ef23a33227cb0",
+      "consumer": "regional_population",
+      "contract": "contracts/GODOT-126B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "measure(m: Dictionary, gate: Dictionary, occupants: Array) -> Dictionary",
+        "compare(zone: String, seed: int, level: int, difficulty: int) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/world_content_density_audit.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-126B.md": "47179c0bd1462244098668d567291b109aecef4c9de01731d2105690ed612e4a",
+        "docs/GODOT-126B.md": "23efeb73a31adcb5c944a1e5461b21748076b49a49bf07b94bc1daad75e62949",
+        "scripts/world_v2/world_content_density_audit.gd": "9a6c296ec361aea572bd9c34f34048a6fed76de98905d34a8b0bc9a40afca3f7"
+      },
+      "versions": []
+    },
+    "GODOT-127B": {
+      "authority": "A",
+      "commit": "121190e633dca76d286584facad4bea0616c4cf9",
+      "consumer": "acceptance",
+      "contract": "contracts/GODOT-127B.md",
+      "failure": "inspect_status_and_conflicts",
+      "methods": [
+        "inspect(group: String, root: String=\"res://\") -> Dictionary"
+      ],
+      "module": "scripts/world_v2/regional_content_import_manifest.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-127B.md": "cd99b7b0575c4a029a0468122979cabc2346e65f8859d98ad7433038eb2cccb2",
+        "docs/GODOT-127B.md": "c14a2a4b534abfe65e016e4e1b0a1f6915a9f3c0c252a2fddd31aeef993150e6",
+        "scripts/world_v2/regional_content_import_manifest.gd": "047188a4fea3554eb2ff1a5fe611b56edbd09f8f2819a568c4b52abb03cd1640",
+        "scripts/world_v2/regional_content_import_manifest_inventory.json": "37b77af980200a4ac354dbee60eade0f0715420b020c4f2a9c82d8811acc3abf"
+      },
+      "versions": []
+    },
+    "GODOT-128B": {
+      "authority": "A",
+      "commit": "998cf1c9c2a05fa9e0a32aa0daaa5ddbac1a0a42",
+      "consumer": "acceptance",
+      "contract": "contracts/GODOT-128B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "review(levels: Array, acts: Array, quotes: Array, completed: Array) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/campaign_to_endgame_acceptance.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-128B.md": "9148aad6c28365255ca911f38afc75fd5b880b3a4a99b8209227087b2bfe31ce",
+        "docs/GODOT-128B.md": "ea8d7dcb107561cf3dcd7e56f4f4c825fd0c32953da07e893dcbf3bbc9f5eab7",
+        "scripts/world_v2/campaign_to_endgame_acceptance.gd": "8daf318a03a9c7f049d8f0426d8614e01072d6b5991fd1d812e9a08a2fbb763e"
+      },
+      "versions": []
+    },
+    "GODOT-171B": {
+      "authority": "A",
+      "commit": "7a0b5082d2da96e922cf8dcbf19e0834ea5cb5f0",
+      "consumer": "journey",
+      "contract": "contracts/GODOT-171B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "project(zone_id: String,seed: int,level: int,contexts: Dictionary,accessible: Array,confirmed_waypoints: Array,v2_destinations: Array,protected: Array=[],approved_hub_services: Array=[])->Dictionary",
+        "probe(zone_id: String,seed: int,level: int,contexts: Dictionary) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-171B.md": "d5b75c79332554b0dcc4067ad35ae51c2001d9db4494bfc2f4719e3ffb02eb91",
+        "docs/GODOT-171B.md": "2beb4bf99a9d9739acca3859d0a408d53682c694c0a46fedd61c19ba80584ded",
+        "scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd": "3cc6d7d8c443298c4592078810b28f0bb0b37d8ed9d52233b3b6d0a2681b0f61"
+      },
+      "versions": []
+    },
+    "GODOT-172B": {
+      "authority": "A",
+      "commit": "dbf6e2218fa5b959367951c5dfbf20808a5d9632",
+      "consumer": "exploration",
+      "contract": "contracts/GODOT-172B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "plan(m: Dictionary, roads: Dictionary, shelves: Dictionary, reserved: Dictionary={}) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/act_landmark_clearance.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-172B.md": "65ad3a9df52afceac31898f3145fd76ec407a060651ae3e324bf6b3fbccfb1e7",
+        "docs/GODOT-172B.md": "0bcdfd99c74b3119d0db2510c5c8bf4de6aad2bcb64cb0484b900556acec94bd",
+        "scripts/world_v2/act_landmark_clearance.gd": "7004bd491f30fdea7873fc46a0412e401763d1ec31fe5d8c749303566630e91c"
+      },
+      "versions": [
+        "edran-world-v2-layout-1"
+      ]
+    },
+    "GODOT-173B": {
+      "authority": "A",
+      "commit": "8b517b678b695cbc44882b2f4b2ad030e5120dbe",
+      "consumer": "journey",
+      "contract": "contracts/GODOT-173B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "refuge(extent: int, solids: Array, locations: Dictionary, spawn: Vector3, circuits: Array) -> Dictionary",
+        "hub(view, directory, circuits: Array, extra: Array=[]) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/npc_route_service_access.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-173B.md": "05da8532a5ce9016e28e8f401f655545960480563cf0b80d6e61d141215d8616",
+        "docs/GODOT-173B.md": "78242f03c942d6fa403d4b2bb10e0609d173ea305b868973654213b5845a481a",
+        "scripts/world_v2/npc_route_service_access.gd": "1d842e5cfa6daef36b3de0a5a80e994b3c9450c0cbd338710e56fc205e744a2e"
+      },
+      "versions": []
+    },
+    "GODOT-174B": {
+      "authority": "A",
+      "commit": "3f31c5a2776ba51484566feea890d52a1789b983",
+      "consumer": "regional_population",
+      "contract": "contracts/GODOT-174B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "filter(m: Dictionary, roster: Array, canonical: Array, blocked: Dictionary, regular_cap: int, event_cap: int, member_budget: int, elites: bool) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/field_event_placement_runtime.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-174B.md": "cf887d4aabc9926a937fc21f95a8941ae7bc7cc5c0c18a7e6da22e191b1146c6",
+        "docs/GODOT-174B.md": "036d0446e37c2d770971c37f7791bf6dc611c8ca53bf2271d5cdcba64529bfdd",
+        "scripts/world_v2/field_event_placement_runtime.gd": "2a0f9f5a80cdf0e5bba800dab30c3a8ec609e98368b171079aa3f0adddfff236"
+      },
+      "versions": []
+    },
+    "GODOT-175B": {
+      "authority": "A",
+      "commit": "6c37cce7145eb4252ef4305319179c9fb9fc5f11",
+      "consumer": "journey",
+      "contract": "contracts/GODOT-175B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "compare(hub: String, target: String, seed: int, level: int, access: Array, contexts: Dictionary) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/region_route_stress.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-175B.md": "9c356eb33c5f9cb480e9cebefe05d1eac8a60e6026372a9d7c632e5b6dbeec4e",
+        "docs/GODOT-175B.md": "612482449c1d3b808054e6df47110cffd033ee0fc2a26ff3c0f8d53670b7a6fa",
+        "scripts/world_v2/region_route_stress.gd": "1bb96c28f395cb57b076c1327c330bfef0d53071f7cad8f6b13a510426cadc3f"
+      },
+      "versions": []
+    },
+    "GODOT-176B": {
+      "authority": "A",
+      "commit": "21b18fdea357556b835d8f6557bf319caa4e6eb9",
+      "consumer": "regional_population",
+      "contract": "contracts/GODOT-176B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "preview(view, key: String, rows: Array, saved: Dictionary, dead: Array, occupied: Array[Vector3], arrange: Callable) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/mixed_pack_revisit_placement.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-176B.md": "f8a7f27d1b84fda6cb291a015080ae68b5d212f315d0a29654df45464d8d0940",
+        "docs/GODOT-176B.md": "eac5160d21161d02efeb06ee23fe5898ef77f4e85242ad2addeb8b4b092a4f5a",
+        "scripts/world_v2/mixed_pack_revisit_placement.gd": "4f4e4f37eca8a807abd5b725b356f38b31e24a17600e0a061846a99ece3959f3"
+      },
+      "versions": []
+    },
+    "GODOT-177B": {
+      "authority": "A",
+      "commit": "5f3dce3592fe1ebb7ee6099034e1d06b5601bc9c",
+      "consumer": "activity_board",
+      "contract": "contracts/GODOT-177B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "campaign(quest_id: String, access: Dictionary, seed: int, sites: Array, completed: Array) -> Dictionary",
+        "inspect(scene, quests: Array, sites: Array, completed: Array) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/activity_access_bridge_audit.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-177B.md": "b5627dadecd1e3c454d48ea0257f86cbf0f83a2d1d9cd03284e36663d275778d",
+        "docs/GODOT-177B.md": "c0310dbc2217589be6fb3203f70f751c336ed38a8f3d29c9d1c0883c69cf5ce6",
+        "scripts/world_v2/activity_access_bridge_audit.gd": "108413fb081070266d2d24aa9ee45d23fad7024df15ed6406e554b93ab85e408"
+      },
+      "versions": []
+    },
+    "GODOT-178B": {
+      "authority": "A",
+      "commit": "019c3655291a53c0287aad89d4f02785676d4607",
+      "consumer": "acceptance",
+      "contract": "contracts/GODOT-178B.md",
+      "failure": "inspect_status_and_conflicts",
+      "methods": [
+        "read_manifest() -> Dictionary",
+        "classify(expected: Dictionary, actual: String) -> String",
+        "inspect(manifest: Dictionary, include_dependencies: bool=true) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/priority_b_integration_handoff.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-178B.md": "2a27184477f88db35f290d6f296b748675cb99cc631ae0674fef5676e05d6127",
+        "docs/GODOT-178B.md": "486488dd86ee480928724cf321dc2d4df25f6deed55750ef7186c092be6b89c8",
+        "scripts/world_v2/priority_b_integration_handoff.gd": "68ddb270508f26ea3e9d6a3b5834e71afaace546b806a38abefdb3acb204ed0c",
+        "scripts/world_v2/priority_b_integration_handoff_manifest.json": "625a42dd6ff852f63e6ecc3d91f4fae3945c46fa955e0f567871fe7c88f4a75b"
+      },
+      "versions": []
+    },
+    "GODOT-179B": {
+      "authority": "A",
+      "commit": "d625f348d159e12219204987bb08efefdf7a4456",
+      "consumer": "regional_population",
+      "contract": "contracts/GODOT-179B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "analyze(m: Dictionary, reserved_cells: Array=[]) -> Dictionary"
+      ],
+      "module": "scripts/world_v2/route_encounter_coverage.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-179B.md": "1b759e1528f2efe45df5065bfd9c06d5f1246cc30207fd6294735a1c2ae01dc1",
+        "docs/GODOT-179B.md": "763c1cc84adcdf010d4ba9fd89e3c4d1678d51271a96b51eb79ff6137362e0ec",
+        "scripts/world_v2/route_encounter_coverage.gd": "4021ac9b42d713b961fff36199455a9f6c44b0a551e34a0d813b0b71b4ab91d6"
+      },
+      "versions": []
+    },
+    "GODOT-180B": {
+      "authority": "A",
+      "commit": "38d3a8f916190045898f369f081363d1308b3d69",
+      "consumer": "regional_population",
+      "contract": "contracts/GODOT-180B.md",
+      "failure": "discard_empty_or_invalid_projection",
+      "methods": [
+        "select(ordered: Array, budget: int) -> Array"
+      ],
+      "module": "scripts/world_v2/dense_pack_physical_regression.gd",
+      "provider": "B",
+      "sha256": {
+        "contracts/GODOT-180B.md": "4182a93ea666b5f0179deeec5384ce6f13408b9acc347785ac6db0dd3a2a0ffb",
+        "docs/GODOT-180B.md": "d0190f2ec6f1c70c3db77233cf483ecf900e023107a374e7cccca3ec04a6f597",
+        "scripts/world_v2/dense_pack_physical_regression.gd": "03a33879b0e0f169dc031ac0c1850bba76193a642cf05f780269675a26953aca"
+      },
+      "versions": []
+    }
+  },
+  "schema": "edran-world-contracts-1"
+}
