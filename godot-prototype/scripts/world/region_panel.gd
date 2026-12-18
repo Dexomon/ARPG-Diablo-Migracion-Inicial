@@ -27,6 +27,7 @@ func _ready() -> void:
 	for act in range(5):
 		var button := Style.button(grid,"",func(): _choose(act))
 		button.custom_minimum_size = Vector2(250,62)
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		Style.Jade.Signs.mark(button,"world",32)
 		button.toggle_mode = true
 		_cards.append(button)
@@ -50,27 +51,30 @@ func toggle() -> void:
 		return
 	_selected = -1
 	_heading.text = "Ubicación: "+(World.display_name(_zone) if _location_override.is_empty() else _location_override)
-	_atlas.configure(maxi(0,World.get_zone(_zone).actIndex),_zone,_discovered)
-	_nodes.text = "Puertas verdes disponibles · Rojas bloqueadas por nivel · %d descubrimientos" % _discovered.size()
-	_message.text = "Elegí un acto junto a la puerta del Refugio para entrar." if _can_enter else "Acercate a las puertas físicas para viajar. Este mapa no teletransporta."
+	_show_routes(maxi(0,World.get_zone(_zone).actIndex))
+	_message.text = "Elegí un acto en la puerta sur del Refugio para entrar." if _can_enter else "Acercate a las puertas físicas para viajar. Este mapa no teletransporta."
 	for act in range(5):
 		var id := "f%d" % act
 		var meta := Bridge.Catalog.get_region(id)
-		_cards[act].text = "ACTO %d · %s\nNv. %d–%d%s" % [act+1,World.ACTS[act],meta.minLevel,meta.maxLevel," · Descubierto" if id in _discovered else ""]
+		_cards[act].text = "ACTO %d · %s\nNv. %d–%d%s" % [act+1,World.display_name(id),meta.minLevel,meta.maxLevel," · Descubierto" if id in _discovered else ""]
 		_cards[act].disabled = false
 		_cards[act].set_pressed_no_signal(act == maxi(0,World.get_zone(_zone).actIndex))
 	panel.show()
+
+func _show_routes(act: int) -> void:
+	_atlas.configure(act,_zone,_discovered)
+	var lines: Array[String] = []
+	for prefix in World.PREFIXES:
+		var key: String = prefix+str(act)
+		var icon := "◆ " if key==_zone else ("● " if key in _discovered else "○ ")
+		lines.append(icon+World.display_name(key))
+	_nodes.text = "◆ Ubicación    ● Visitado    ○ Por explorar     ·     %d descubrimientos\n"%_discovered.size()+"    ".join(lines)
 
 func _choose(act: int) -> void:
 	for i in _cards.size():
 		_cards[i].set_pressed_no_signal(i == act)
 	var id := "f%d" % act
-	_atlas.configure(act,_zone,_discovered)
-	var lines: Array[String] = []
-	for zone in World.list_zones():
-		if zone.actIndex == act:
-			lines.append(("● " if zone.id in _discovered else "○ ")+World.display_name(zone.id))
-	_nodes.text = "Oro: ubicación · verde: descubierto · gris: sin descubrir.\n"+"  •  ".join(lines)
+	_show_routes(act)
 	if not Bridge.eligible(id,_level):
 		_selected = -1
 		_message.text = "Acto bloqueado por nivel. Requiere Nv. %d." % Bridge.Catalog.get_region(id).minLevel
@@ -81,7 +85,7 @@ func _choose(act: int) -> void:
 		return
 	if _selected != act:
 		_selected = act
-		_message.text = "Presioná la tarjeta nuevamente para entrar a "+World.ACTS[act]+"."
+		_message.text = "Presioná la tarjeta nuevamente para entrar a "+World.display_name(id)+"."
 		return
 	if enter.is_valid() and enter.call(id): panel.hide()
 	else: _message.text = "Entrada rechazada: revisá proximidad, nivel y guardado."

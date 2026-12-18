@@ -7,6 +7,8 @@ const World=preload("res://scripts/world_v2/world_catalog.gd")
 const Scenery=preload("res://scripts/integration/world_v2_scenery.gd")
 const Landscape = preload("res://scripts/landscapes_c/landscape.gd")
 var _landscape: Landscape
+const Roadside = preload("res://scripts/roadside_c/encounters.gd")
+var encounters: Roadside
 var _scenery_raw:Dictionary={}
 var _scenery_stats:Dictionary={"props":0,"surfaces":0,"batches":0}
 var scenery_enabled:=true
@@ -72,12 +74,14 @@ func _ready()->void:
 		floor_mesh.material_override = _landscape.ground
 		add_child(_landscape)
 	_walls=wall_rectangles(_layout.tiles,width,height)
-	var wall_mesh:=BoxMesh.new()
-	wall_mesh.size=Vector3.ONE
-	var mesh:=MultiMesh.new()
-	mesh.transform_format=MultiMesh.TRANSFORM_3D
-	mesh.mesh=wall_mesh
-	mesh.instance_count=_walls.size()
+	var mesh: MultiMesh
+	if _landscape == null or _projection.get("safeHub",false):
+		var wall_mesh:=BoxMesh.new()
+		wall_mesh.size=Vector3.ONE
+		mesh=MultiMesh.new()
+		mesh.transform_format=MultiMesh.TRANSFORM_3D
+		mesh.mesh=wall_mesh
+		mesh.instance_count=_walls.size()
 	for i in range(_walls.size()):
 		var rect:=_walls[i]
 		var pos:=_origin+Vector3((rect.position.x+rect.size.x*.5)*tile_size,1.0,(rect.position.y+rect.size.y*.5)*tile_size)
@@ -92,16 +96,17 @@ func _ready()->void:
 		shape.shape=box
 		body.add_child(shape)
 		add_child(body)
-		mesh.set_instance_transform(i,Transform3D(Basis.from_scale(size),pos))
+		if mesh!=null: mesh.set_instance_transform(i,Transform3D(Basis.from_scale(size),pos))
 		_wall_tiles+=rect.size.x*rect.size.y
 		wall_bodies+=1
-	var walls:=MultiMeshInstance3D.new()
-	walls.multimesh=mesh
-	var material:=StandardMaterial3D.new()
-	material.albedo_color=Color(style.wallColor)
-	material.roughness=.9
-	walls.material_override = _landscape.walls if _landscape != null else material
-	add_child(walls)
+	if mesh!=null:
+		var walls:=MultiMeshInstance3D.new()
+		walls.multimesh=mesh
+		var material:=StandardMaterial3D.new()
+		material.albedo_color=Color(style.wallColor)
+		material.roughness=.9
+		walls.material_override = _landscape.walls if _landscape != null else material
+		add_child(walls)
 	_markers=Node3D.new()
 	_markers.name="WorldV2Markers"
 	add_child(_markers)
@@ -132,6 +137,7 @@ func _build_scenery()->void:
 		_scenery_raw.clear()
 	if _landscape != null:
 		_landscape.populate_expedition(_projection,plan)
+		encounters = _landscape.encounters
 	if plan.is_empty():return
 	var art:=Scenery.build(plan)
 	if art==null:return

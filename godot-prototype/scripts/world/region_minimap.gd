@@ -1,4 +1,6 @@
 extends Control
+const Pins = preload("res://scripts/roadside_c/pins.gd")
+var travelers: Callable
 const Bridge = preload("res://scripts/integration/region_scene_bridge.gd")
 var _layout: Dictionary = {}
 var _player := Vector2i(-1,-1)
@@ -120,6 +122,7 @@ func _draw() -> void:
 		if not _found.has(site.siteId) or not _explored.has(c) or not Rect2(source_origin,source_size).has_point(Vector2(c)): continue
 		var point := origin+(Vector2(c)-source_origin+Vector2(.5,.5))*scale
 		draw_circle(point,clampf(scale*.45,2.5,5),Color("#ffdf9a"))
+	Pins.draw(self,travelers,_explored,bounds,origin,scale)
 	if _waypoint.x>=0:
 		if bounds.has_point(Vector2(_waypoint)):
 			_diamond(_map_point(_waypoint,source_origin,origin,scale),waypoint_color,6.5 if not overview else 8.)
