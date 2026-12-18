@@ -115,7 +115,7 @@ def service(kind):
 def build():
     nodes=[]
     data=dict(extent=R,roads=WAYS,buildings=[],solids=[],lights=[],smoke=[],trees=TREES,occluders=[])
-    loc={'world':[0,-9],'training':[0,20]}
+    loc={'world':[0,R-2],'training':[0,20]}
     def add(name,geo,x,z,angle=0):
         nodes.append((name,geo,[x,0,z],angle))
     def solid(x,z,w,d,h=2):
@@ -143,7 +143,7 @@ def build():
             add('Bastion%d%d'%(sx+1,sz+1),turret,sx*R,sz*R)
             solid(sx*R,sz*R,3.06,3.06,5)
     for i,(key,x,z,turn,c) in enumerate([('ruins',0,-R,0,RED),('crypt',-R,-20,pi/2,'a699c3'),
-                                        ('caverns',R,-20,-pi/2,JADE),('South',0,R,pi,'945a3b')]):
+                                        ('caverns',R,-20,-pi/2,JADE),('South',0,R,pi,'51ad98')]):
         side=abs(x)==R
         add(key,portal(c),x,z,turn)
         if key!='South':loc[key]=[x if not side else x-2*(1 if x>0 else -1),z if side else z+2]
@@ -156,9 +156,9 @@ def build():
             add('Watch%d%d'%(i,j),turret,tx,tz)
             solid(tx,tz,3.12,3.12,4)
         solid(x,0,1,2*R,3) if side else solid(0,z,2*R,1,3)
-    add('WorldArch',portal('51ad98',False),0,-9)
-    for s in [-1,1]:solid(2.05*s,-9,.84,1.04,3)
-    data['occluders'].append('WorldArch')
+    # The south gate now leads to the world. Keep the threshold on walkable paving.
+    for s in (-1,1):
+        data['lights'].append([s*1.87,2.42,R-1.14,'7bdcb8'])
     for key,x,z in [('smith',-21,13),('cube',21,13),('stash',5,13)]:
         loc[key]=[x,z]
         add(key,service(key),x,z-1.94)

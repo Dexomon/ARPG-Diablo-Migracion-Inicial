@@ -3,7 +3,7 @@ extends RefCounted
 const EXTENT := 38.0
 const TILE := 2.0
 const LOCATIONS := {
-	"world":Vector3(0,0,-9),
+	"world":Vector3(0,0,36),
 	"training":Vector3(0,0,20),
 	"i0":Vector3(-14,0,13.0),
 	"i1":Vector3(14,0,13.0),
@@ -78,8 +78,6 @@ const TOWN := {
 		[-3.76,38,3.12,3.12,4],
 		[3.76,38,3.12,3.12,4],
 		[0,38,76,1,3],
-		[-2.05,-9,0.84,1.04,3],
-		[2.05,-9,0.84,1.04,3],
 		[-21,11.06,1.82,1.02,1.02],
 		[21,11.06,1.82,1.02,1.02],
 		[5,11.06,1.82,1.02,1.02],
@@ -166,6 +164,8 @@ const TOWN := {
 		[12.64,2.24,12.270000000000001,"ffab53"],
 		[-15.36,2.24,-5.73,"ffab53"],
 		[12.64,2.24,-5.73,"ffab53"],
+		[-1.87,2.42,36.86,"7bdcb8"],
+		[1.87,2.42,36.86,"7bdcb8"],
 		[-4,2.47,9,"ffbc68"],
 		[4,2.47,9,"ffbc68"],
 		[-4,2.47,-8,"ffbc68"],
@@ -187,7 +187,7 @@ const TOWN := {
 		[-31,1],
 		[31,1]
 	],
-	"occluders":["i0","i1","i2","i3","Home4","Home5","Home6","Home7","Home8","Home9","Home10","Home11","Home12","Home13","Home14","Home15","WorldArch","Awning0","Awning1","Orchard0","Orchard1","Orchard2","Orchard3","Orchard4","Orchard5","Orchard6","Orchard7","Orchard8","Orchard9","Orchard10","Orchard11","Orchard12","Orchard13","Orchard14","Orchard15","Orchard16","Orchard17","Orchard18","Orchard19","Orchard20","Orchard21","Orchard22","Orchard23","Orchard24","Orchard25","Orchard26","Orchard27","Orchard28","Orchard29"]
+	"occluders":["i0","i1","i2","i3","Home4","Home5","Home6","Home7","Home8","Home9","Home10","Home11","Home12","Home13","Home14","Home15","Awning0","Awning1","Orchard0","Orchard1","Orchard2","Orchard3","Orchard4","Orchard5","Orchard6","Orchard7","Orchard8","Orchard9","Orchard10","Orchard11","Orchard12","Orchard13","Orchard14","Orchard15","Orchard16","Orchard17","Orchard18","Orchard19","Orchard20","Orchard21","Orchard22","Orchard23","Orchard24","Orchard25","Orchard26","Orchard27","Orchard28","Orchard29"]
 }
 const ROOMS := {
 	"i0":{

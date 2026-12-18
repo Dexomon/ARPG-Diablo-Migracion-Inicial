@@ -1,4 +1,6 @@
 extends Node3D
+const Banks = preload("res://scripts/landscapes_c/banks.gd")
+const Roadside = preload("res://scripts/roadside_c/encounters.gd")
 const Settings = preload("res://scripts/ui/menu_settings.gd")
 ## One cosmetic layer per visit. Only source meshes and textures are cached.
 const Profiles = preload("res://scripts/landscapes_c/profiles.gd")
@@ -20,6 +22,7 @@ static var _meshes := {}
 static var _paint: ShaderMaterial
 static var _motion_materials := {}
 var ground: ShaderMaterial
+var encounters: Roadside
 var walls: ShaderMaterial
 var _atlas: ImageTexture
 var _profile: Array
@@ -59,10 +62,11 @@ static func _warm() -> void:
 func _surface(layout: Dictionary, size: float, wall: bool) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	var tones: Array = Profiles.FINISH[_profile[4]]
-	var detail := _textures.resolve("stone" if wall else "ground",layout.paletteId)
+	var detail := _textures.resolve("stone" if wall and _court>0 else "ground",layout.paletteId)
 	var stone: bool = _profile[0] in [1,3,5] or _court > 0
 	mat.shader = Terrain
 	mat.set_shader_parameter("wall_surface",wall)
+	mat.set_shader_parameter("earth",Color(tones[0]))
 	mat.set_shader_parameter("masonry",stone)
 	mat.set_shader_parameter("grid_size",Vector2(layout.width,layout.height))
 	mat.set_shader_parameter("tile_size",size)
@@ -160,16 +164,26 @@ func populate_expedition(projection: Dictionary, plan: Dictionary) -> void:
 					taken[Vector2i(x,y)] = true
 		for patch in plan.get("surfaces",[]):
 			taken[patch.cell] = true
+		_roadside(projection.layout,projection.tileSize,2.0,taken,projection.members,projection.creatures,0)
 		for p in _roads:
 			_reserve(taken,p,1)
 	_populate(projection.layout,projection.tileSize,2.0,taken)
 
-func populate_region(layout: Dictionary, size: float, preserved: Array, existing: Array) -> void:
+func _roadside(layout: Dictionary, size: float, top: float, taken: Dictionary,
+		members: Array, creatures: Dictionary, variation: int) -> void:
+	encounters = Roadside.new()
+	add_child(encounters)
+	encounters.setup(layout,size,top,_roads,taken,members,creatures,variation)
+
+func populate_region(layout: Dictionary, size: float, preserved: Array, existing: Array,
+		members: Array = [], creatures: Dictionary = {}, variation: int = 0) -> void:
 	var taken := {}
 	for point in preserved:
 		taken[Paths.cell(point)] = true
 	for piece in existing:
 		taken[piece.cell] = true
+	if not members.is_empty():
+		_roadside(layout,size,1.7,taken,members,creatures,variation)
 	_populate(layout,size,1.7,taken)
 
 func _landmarks(layout: Dictionary, size: float, top: float, taken: Dictionary, lots: Dictionary, occupied: Dictionary) -> void:
@@ -205,6 +219,8 @@ func _landmarks(layout: Dictionary, size: float, top: float, taken: Dictionary, 
 		_reserve(occupied,shelf,2)
 
 func _populate(layout: Dictionary, size: float, top: float, taken: Dictionary) -> void:
+	if _court == 0:
+		Banks.build(self,layout,size,top,walls)
 	for point in layout.gates+[layout.entrance]:
 		_reserve(taken,Paths.cell(point),3)
 	for point in layout.spawns+layout.props:
