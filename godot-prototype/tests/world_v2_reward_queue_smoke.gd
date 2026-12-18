@@ -23,7 +23,8 @@ func _initialize()->void:
 			if rewards._completed(row):actual+=1
 		observed.append(rewards.inspection().completed==actual)
 	rewards.workshop.changed.connect(observe)
-	p.changed.connect(func(_result):observe.call())
+	var observe_progress:=func(_result):observe.call()
+	p.changed.connect(observe_progress)
 	rewards.inventory.capacity=1
 	var profile:=battle.encounter(1,0,"jefe")
 	check(rewards.record(event("boss/1"),profile,0),"first canonical drop")
@@ -50,5 +51,7 @@ func _initialize()->void:
 	check(long_id.length()==128 and rewards.record(event(long_id),profile,0),"maximum canonical event ID")
 	check(rewards.inspection().completed==5 and not rewards.capture_verified().is_empty(),"verified reconstruction after overflow")
 	check(not observed.is_empty() and not observed.has(false),"constant-time inspection matches scan during synchronous authority signals")
+	rewards.workshop.changed.disconnect(observe)
+	p.changed.disconnect(observe_progress)
 	print("WORLD_V2_REWARD_QUEUE: ",checks-failures,"/",checks)
 	quit(1 if failures else 0)
