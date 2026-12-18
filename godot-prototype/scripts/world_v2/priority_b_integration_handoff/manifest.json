@@ -1,0 +1,2063 @@
+{
+  "source": "616c5af62b8cb1fd9f5dddc46f3b634c47845ae6",
+  "distribution": "92d04d59334175554eed7973d7ea54b43cc45c48",
+  "items": [
+    {
+      "id": "171B",
+      "pr": 453,
+      "head": "7a0b5082d2da96e922cf8dcbf19e0834ea5cb5f0",
+      "signature": "Acceptance.probe(zone,seed,level,contexts)",
+      "consumers": [
+        "tests/world_v2/waypoint_route_acceptance/smoke.gd"
+      ],
+      "files": {
+        "scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd": {
+          "sha256": "3cc6d7d8c443298c4592078810b28f0bb0b37d8ed9d52233b3b6d0a2681b0f61",
+          "prior": "f87aefdcd8abbc7c2f834448f1c41084329949bcffcb2b315bcc49e8f7f4c4e8"
+        },
+        "tests/world_v2/waypoint_route_acceptance/expanded.json": {
+          "sha256": "50b9196ffc939ced14d412212098d164d64a2c484933e7d7614ac95d44690a22",
+          "prior": ""
+        },
+        "tests/world_v2/waypoint_route_acceptance/oracle.mjs": {
+          "sha256": "c075eeb756bef90ef05ed079ae25240c6746146031e6b52fa70ac1246ab964d9",
+          "prior": "c075eeb756bef90ef05ed079ae25240c6746146031e6b52fa70ac1246ab964d9"
+        },
+        "tests/world_v2/waypoint_route_acceptance/original.json": {
+          "sha256": "eedf92d13ecca5ae55f9cfa2ef8181ed9d8ccb577ff70cee08720a011d568304",
+          "prior": ""
+        },
+        "tests/world_v2/waypoint_route_acceptance/smoke.gd": {
+          "sha256": "78d0dbda8c05b153568c099bac4f301f70022557b68b98d29c31fae74b9b2de4",
+          "prior": "b962de3c4cc472ee49361ae4af68460f309c9e6963b46d55cfe1453444dbe84c"
+        }
+      },
+      "smoke": "tests/world_v2/waypoint_route_acceptance/smoke.gd"
+    },
+    {
+      "id": "176B",
+      "pr": 458,
+      "head": "21b18fdea357556b835d8f6557bf319caa4e6eb9",
+      "signature": "tick → preview(view,key,rows,saved,dead,occupied,Formation.arrange)",
+      "consumers": [
+        "scripts/integration/world_v2_population.gd"
+      ],
+      "files": {
+        "scripts/world_v2/mixed_pack_revisit_placement/revisit.gd": {
+          "sha256": "4f4e4f37eca8a807abd5b725b356f38b31e24a17600e0a061846a99ece3959f3",
+          "prior": ""
+        },
+        "tests/world_v2/mixed_pack_revisit_placement/smoke.gd": {
+          "sha256": "18cb3645f09adf328969095a4ef05d4d2ba5113116ad26b5c588247a9974846b",
+          "prior": ""
+        }
+      },
+      "smoke": "tests/world_v2/mixed_pack_revisit_placement/smoke.gd"
+    },
+    {
+      "id": "174B",
+      "pr": 456,
+      "head": "3f31c5a2776ba51484566feea890d52a1789b983",
+      "signature": "prepare → filter(layout,members,canonical,blocked,regular_cap,event_cap,member_budget,elites)",
+      "consumers": [
+        "scripts/integration/region_scene_bridge.gd"
+      ],
+      "files": {
+        "scripts/world_v2/field_event_placement_runtime/placement.gd": {
+          "sha256": "2a0f9f5a80cdf0e5bba800dab30c3a8ec609e98368b171079aa3f0adddfff236",
+          "prior": ""
+        },
+        "tests/world_v2/field_event_placement_runtime/smoke.gd": {
+          "sha256": "4d90c4e9f5a66b2f74e56bd13367451595a7795b2146af602df2810651c7f93e",
+          "prior": ""
+        }
+      },
+      "smoke": "tests/world_v2/field_event_placement_runtime/smoke.gd"
+    },
+    {
+      "id": "175B",
+      "pr": 457,
+      "head": "6c37cce7145eb4252ef4305319179c9fb9fc5f11",
+      "signature": "access_snapshot → compare(hub,target,seed,level,access,contexts)",
+      "consumers": [
+        "scripts/integration/world_v2_journey.gd"
+      ],
+      "files": {
+        "scripts/world_v2/region_route_stress/itinerary.gd": {
+          "sha256": "1bb96c28f395cb57b076c1327c330bfef0d53071f7cad8f6b13a510426cadc3f",
+          "prior": ""
+        },
+        "tests/world_v2/region_route_stress/smoke.gd": {
+          "sha256": "f80721e1fd3daf6c0abc0911be1ba69ab296210c047b7bb78b94d8b57648dd6d",
+          "prior": ""
+        }
+      },
+      "smoke": "tests/world_v2/region_route_stress/smoke.gd"
+    },
+    {
+      "id": "172B",
+      "pr": 454,
+      "head": "dbf6e2218fa5b959367951c5dfbf20808a5d9632",
+      "signature": "_landmarks → plan(raw,roads,shelves,reserved)",
+      "consumers": [
+        "scripts/landscapes_c/landscape.gd"
+      ],
+      "files": {
+        "scripts/world_v2/act_landmark_clearance/clearance.gd": {
+          "sha256": "7004bd491f30fdea7873fc46a0412e401763d1ec31fe5d8c749303566630e91c",
+          "prior": ""
+        },
+        "tests/world_v2/act_landmark_clearance/smoke.gd": {
+          "sha256": "40f4c690572a870c643430ac6053068cda1f50c7f87a41a7fa200afded52841c",
+          "prior": ""
+        }
+      },
+      "smoke": "tests/world_v2/act_landmark_clearance/smoke.gd"
+    },
+    {
+      "id": "173B",
+      "pr": 455,
+      "head": "8b517b678b695cbc44882b2f4b2ad030e5120dbe",
+      "signature": "_build → hub(view,directory,circuits,extra)",
+      "consumers": [
+        "scripts/expeditions_c/hub_presentation.gd",
+        "scripts/world/refuge_view.gd"
+      ],
+      "files": {
+        "scripts/world_v2/npc_route_service_access/access.gd": {
+          "sha256": "1d842e5cfa6daef36b3de0a5a80e994b3c9450c0cbd338710e56fc205e744a2e",
+          "prior": ""
+        },
+        "tests/world_v2/npc_route_service_access/smoke.gd": {
+          "sha256": "0dd3fb1b534795b32613830a60763bec2076befc26792013b9197a91c2231fc0",
+          "prior": ""
+        }
+      },
+      "smoke": "tests/world_v2/npc_route_service_access/smoke.gd"
+    },
+    {
+      "id": "177B",
+      "pr": 459,
+      "head": "5f3dce3592fe1ebb7ee6099034e1d06b5601bc9c",
+      "signature": "_refresh_contracts → inspect(self,quests,sites,completed)",
+      "consumers": [
+        "tools/world_v2/combat_preview.gd"
+      ],
+      "files": {
+        "scripts/world_v2/activity_access_bridge_audit/access_map.gd": {
+          "sha256": "108413fb081070266d2d24aa9ee45d23fad7024df15ed6406e554b93ab85e408",
+          "prior": ""
+        },
+        "tests/world_v2/activity_access_bridge_audit/smoke.gd": {
+          "sha256": "9b696e8baf45a47e685e584eae59a7fc7d6290bbb949298efcfdfdd42dc9273f",
+          "prior": ""
+        }
+      },
+      "smoke": "tests/world_v2/activity_access_bridge_audit/smoke.gd"
+    }
+  ],
+  "files": {
+    "assets/edran_landscapes_c/landscapes.glb": {
+      "sha256": "1ca3ab7e8c9d1b7745a99792a3fffae47388e5c09e508f9c8cd369f8cbba5105",
+      "requires": []
+    },
+    "assets/edran_landscapes_c/strata.png": {
+      "sha256": "64a7df431e189b6e4585e278b7621ea2607959c07fa76b318650bf39b1a79333",
+      "requires": []
+    },
+    "assets/edran_landscapes_c/vistas.glb": {
+      "sha256": "ebcba16447d901f5800c4c9c6bc74f97039ca67bb424816e5296fb462adcad08",
+      "requires": []
+    },
+    "assets/edran_obsidian_c/LiberationSans-Bold.ttf": {
+      "sha256": "1b5f2da6f4cadce4c05b9ecebe3a6fcd374eb95ae443605e799f4c3287978939",
+      "requires": []
+    },
+    "assets/edran_obsidian_c/LiberationSerif-Bold.ttf": {
+      "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+      "requires": []
+    },
+    "assets/edran_obsidian_c/arms.png": {
+      "sha256": "f7b53aa97deb603215e46e38538e7dca25795ba114c8703e698183ea78a9cd52",
+      "requires": []
+    },
+    "assets/edran_obsidian_c/citadel.png": {
+      "sha256": "26d9cdb42c57072c4ffc84d8eeffffd7579e811c3d4474b70f4e3214451b0df2",
+      "requires": []
+    },
+    "assets/edran_obsidian_c/gear.png": {
+      "sha256": "4ad34446d7306f67d0dbb2b4fe2060f5ca31df141d46eeb6d0ceff77dfd1c7e4",
+      "requires": []
+    },
+    "assets/edran_obsidian_c/relics.png": {
+      "sha256": "cc46142553604608623a604298c31744adbc6cd923466514fef37c60edaa4243",
+      "requires": []
+    },
+    "assets/edran_refuge_c/refuge.glb": {
+      "sha256": "8a58ea39acd9f0d3e18edaa248a7aecc82fca37b1873b0b78a71802700ab0339",
+      "requires": []
+    },
+    "assets/edran_towns_c/wardrobe.glb": {
+      "sha256": "48b08e8b865a23b31d7feec776272253504747310fa532940f490d307b2381b3",
+      "requires": []
+    },
+    "loot/catalog.gd": {
+      "sha256": "9481a39683f7ef9fb7e25b6e39b2a8d0912893654f97cf7f62eabff619702ae2",
+      "requires": []
+    },
+    "scenes/workshop_redesign/workshop_view.tscn": {
+      "sha256": "c48f4b78bb80ccf0d3b8c1e8a3851de0bfafbecc2d316cbe544cfdde5e5cfa41",
+      "requires": [
+        "scripts/workshop_redesign/workshop_view.gd"
+      ]
+    },
+    "scripts/abilities/catalog.gd": {
+      "sha256": "35fd87fd0ebf7ad852b7524afadf18dfcfe7d354ca5c3829569fac0625e97305",
+      "requires": []
+    },
+    "scripts/abilities/controller.gd": {
+      "sha256": "845b68ea2d33beb8f80dc5e39cbc54cb288a00a9e8e09e843d5bf3dd47543b33",
+      "requires": [
+        "scripts/abilities/catalog.gd"
+      ]
+    },
+    "scripts/abilities/feedback.gd": {
+      "sha256": "80f474d8823d2d13e30478f8d1ac3e2231a4213066ace77753ad5664ce283bf0",
+      "requires": []
+    },
+    "scripts/abilities/status_effects.gd": {
+      "sha256": "a0a778273016a27923c97fcf4585fc589fdc6f730d46223816bdb7e5056d4042",
+      "requires": []
+    },
+    "scripts/abilities/targeting.gd": {
+      "sha256": "a88c236d46c1ab54662567b35c0048f8595b7e7de4f5c4e365d3251096516ede",
+      "requires": [
+        "scripts/combat.gd"
+      ]
+    },
+    "scripts/activities/activity_catalog.gd": {
+      "sha256": "e9a49432023265eceafb395735b9988283a38882b6214e90898e106a99a834b3",
+      "requires": [
+        "scripts/activities/activity_rules.gd"
+      ]
+    },
+    "scripts/activities/activity_rules.gd": {
+      "sha256": "15e5b28ad8dda8ec17b4c5353c192e467599db000b09f894113d440b28427c6b",
+      "requires": []
+    },
+    "scripts/activities/contract_board.gd": {
+      "sha256": "b4df4538d9e6816e4986504f357b8a239ee73ca161efe3e87af746ad76068e0d",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/activities/contract_catalog.gd"
+      ]
+    },
+    "scripts/activities/contract_catalog.gd": {
+      "sha256": "f062fed3294ab94a540176d8c4fb4cc8f06b21c0ece01bbe12a61ffd930a988c",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/dungeons/dungeon_catalog.gd"
+      ]
+    },
+    "scripts/activities/rift_run.gd": {
+      "sha256": "2e91791f5a2c30ef15b7fcdee0350499fb78ad2c67a2562e205499df934306b0",
+      "requires": [
+        "scripts/activities/activity_catalog.gd",
+        "scripts/activities/activity_rules.gd"
+      ]
+    },
+    "scripts/asset_core/asset_catalog.gd": {
+      "sha256": "2df1a07526a7d336821e6a5309ddf60d412cc0324f9954f2bb21548b010de2ed",
+      "requires": [
+        "scripts/encounter_core/creature_catalog.gd"
+      ]
+    },
+    "scripts/build_inspector_view/inspector.gd": {
+      "sha256": "dc4cdb5de530d1a98e497c6dd910326f813ce86c0ff7dadd80d4331450a6b28d",
+      "requires": [
+        "scripts/character/class_catalog.gd",
+        "scripts/stash_core/filter_rules.gd",
+        "scripts/stash_view/authority_panel.gd"
+      ]
+    },
+    "scripts/campaign_core/campaign_catalog.gd": {
+      "sha256": "053b7b35bcd8b4da4b2912751963bf59e2553bec66339bcc3a7c61b3cf641d6b",
+      "requires": [
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/campaign_core/campaign_progress.gd": {
+      "sha256": "3ebae0c8f11fa6ed26e0f1f1b23ac3a8e9e1576b7cb3d9fa2a85cb169176e4b1",
+      "requires": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/campaign_encounter_core/catalog.gd": {
+      "sha256": "9244f8eaac0cb5e3bdd567c7fef416943ed9c336f16ceb66b9855da17c40d0d9",
+      "requires": [
+        "scripts/encounter_core/attack_patterns.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/region_core/region_catalog.gd"
+      ]
+    },
+    "scripts/campaign_encounter_core/overlay.gd": {
+      "sha256": "a9263774f3bebf86b288230385bf939a8721fa2e89d0990f2f17a1225ec78fac",
+      "requires": [
+        "scripts/campaign_encounter_core/catalog.gd",
+        "scripts/encounter_core/encounter_content.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/region_core/region_validator.gd"
+      ]
+    },
+    "scripts/character/appearance.gd": {
+      "sha256": "43eec37d5c4d91f46a3af56caf42d960f29cd7a85621e9018ab4987f1fc15960",
+      "requires": []
+    },
+    "scripts/character/character_profile.gd": {
+      "sha256": "a7b3c28745e13162275b4621722b2f387d090b9172f2598b9082e340192f3ea6",
+      "requires": [
+        "scripts/character/appearance.gd",
+        "scripts/character/class_catalog.gd",
+        "scripts/integration/campaign/campaign_session.gd",
+        "scripts/integration/passive_authority.gd",
+        "scripts/integration/skill_authority.gd",
+        "scripts/items/inventory.gd",
+        "scripts/progression/paragon_allocation.gd",
+        "scripts/progression/progression.gd",
+        "scripts/workshop/workshop_authority.gd"
+      ]
+    },
+    "scripts/character/class_catalog.gd": {
+      "sha256": "24b0c66426d3c70c1908fc863db11d2bafa84eca66b4c1b29865189541e52019",
+      "requires": []
+    },
+    "scripts/character/hero_doll.gd": {
+      "sha256": "1972fdd61f2de7bd06a1e2f8c0afdcbc3f9b83804391aed2f3993cdd7acbbd5f",
+      "requires": [
+        "scripts/character/appearance.gd",
+        "scripts/hero_motion_c/rig.gd",
+        "scripts/towns_c/citizen.gd"
+      ]
+    },
+    "scripts/character/profile_store.gd": {
+      "sha256": "94becd662c7a5cca4ba3a59f54c1d38f88c234899b5b4bb1ac4c847263f410eb",
+      "requires": []
+    },
+    "scripts/combat.gd": {
+      "sha256": "a407a7277516e7fb99748a7290965a2e25a9aeb41be9001d45d03f73d94af1cc",
+      "requires": []
+    },
+    "scripts/combat_feedback_view/geometry.gd": {
+      "sha256": "b3f60ff0617fda9c739711de3a4c9e923da6a4f390ee0c7ea64737beb99a9639",
+      "requires": []
+    },
+    "scripts/dungeons/dungeon_catalog.gd": {
+      "sha256": "6ad748f7c934bb79616610dc2a9a4a4c1840b3d015619eaa9486869759d53e8c",
+      "requires": []
+    },
+    "scripts/dungeons/dungeon_generator.gd": {
+      "sha256": "c94503c34a30b8ad5d4452ea226278527633e827921f5558a248a38bbc07a4ba",
+      "requires": [
+        "scripts/dungeons/dungeon_catalog.gd"
+      ]
+    },
+    "scripts/dungeons/dungeon_run.gd": {
+      "sha256": "b819d3403dbfca85c2a953199fc79d6ee727d3eb314ae8be3cbb2d6702f3e7ff",
+      "requires": [
+        "scripts/dungeons/dungeon_validator.gd"
+      ]
+    },
+    "scripts/dungeons/dungeon_validator.gd": {
+      "sha256": "bdcf55534a90fd701cc16a82e003b222a0a230bff96febe3746a6d6a0d62df78",
+      "requires": [
+        "scripts/dungeons/dungeon_catalog.gd",
+        "scripts/dungeons/dungeon_generator.gd"
+      ]
+    },
+    "scripts/encounter_core/attack_patterns.gd": {
+      "sha256": "e31ff5000fab3c4641d97f90a6b877bd4acd678e166538dbabd90a8e5370dc3a",
+      "requires": []
+    },
+    "scripts/encounter_core/creature_catalog.gd": {
+      "sha256": "38acf8b6393f6f054f5e3a13ac22895e7b4a6a98dfca652331393975978019db",
+      "requires": [
+        "scripts/region_core/region_catalog.gd"
+      ]
+    },
+    "scripts/encounter_core/encounter_content.gd": {
+      "sha256": "5e3106fe54d8f5ff20a0eeec8565df2de3ebcbdaa4b0ca7a3afa56e3fe911be0",
+      "requires": [
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_validator.gd"
+      ]
+    },
+    "scripts/encounter_ecology_v2/ecology.gd": {
+      "sha256": "55e5ea64ad24d89108a55eebea4c4fa1cc47eeb18684baefbb7ca6ebb8b44d22",
+      "requires": [
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology_data.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/waypoint_core/projection.gd"
+      ]
+    },
+    "scripts/encounter_ecology_v2/ecology_data.gd": {
+      "sha256": "2765d7594b7974d53c5b37bd5e51b2420db702bfd9884a6975873a0f29206161",
+      "requires": []
+    },
+    "scripts/endgame_core/endgame_catalog.gd": {
+      "sha256": "5ba5416512061cad7b6d7c3a0d6b55efc1db145ee1ed970e1847a1301ae82dd2",
+      "requires": []
+    },
+    "scripts/endgame_core/endgame_state.gd": {
+      "sha256": "d795925edca01ab0ce8426f7bb2ad4bece4fec0dae1fb87072f2cdd66bafcb6c",
+      "requires": [
+        "scripts/activities/activity_catalog.gd",
+        "scripts/endgame_core/endgame_catalog.gd",
+        "scripts/quest_core/quest_catalog.gd"
+      ]
+    },
+    "scripts/enemy.gd": {
+      "sha256": "86fa5175b686235b108c632af1a491f0fe84da2d8e41b7f3403a92b16ca4d280",
+      "requires": [
+        "scripts/abilities/feedback.gd",
+        "scripts/asset_core/asset_catalog.gd",
+        "scripts/combat.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/expeditions_c/beast_art.gd",
+        "scripts/expeditions_c/enemy_fx.gd",
+        "scripts/expeditions_c/enemy_motion.gd",
+        "scripts/health.gd",
+        "scripts/integration/creature_silhouette.gd",
+        "scripts/integration/elemental_channels.gd",
+        "scripts/integration/elite_affixes.gd",
+        "scripts/integration/encounter_attack.gd",
+        "scripts/integration/region_summon_ledger.gd",
+        "scripts/presentation_v2/creatures/creature_presentation.gd",
+        "scripts/visual.gd"
+      ]
+    },
+    "scripts/expeditions_c/arsenal.gd": {
+      "sha256": "1c769d9e9247e03cdec019735fca60f4a396774f2c6b8fbd430449d5ab48234e",
+      "requires": [
+        "scripts/items/catalog.gd"
+      ]
+    },
+    "scripts/expeditions_c/beast_art.gd": {
+      "sha256": "b995c7838e72efc168c265d62e0617bf7733768bc3bbe008a80e048adbfe59c6",
+      "requires": []
+    },
+    "scripts/expeditions_c/encounter_rhythm.gd": {
+      "sha256": "ad72c7167c09effc178afd321c13ad902b796369770f5b02e28104787009890a",
+      "requires": []
+    },
+    "scripts/expeditions_c/enemy_fx.gd": {
+      "sha256": "ae86582ba052d42a2257a970766dc4eb3766c800e79202cec0bb961f0d2b92ae",
+      "requires": [
+        "scripts/expeditions_c/skills/figures.gd",
+        "scripts/integration/encounter_attack.gd"
+      ]
+    },
+    "scripts/expeditions_c/enemy_motion.gd": {
+      "sha256": "a3b88e5a0b52810cc55264371433e3795602fe6a79e48e27163c4c99ef9c0d78",
+      "requires": []
+    },
+    "scripts/expeditions_c/equipment_actor.gd": {
+      "sha256": "c6d12386a0068b5d4de40c699e7df20b8c739fb10dc353b85555c5559fb047bf",
+      "requires": [
+        "scripts/expeditions_c/arsenal.gd",
+        "scripts/items/inventory.gd"
+      ]
+    },
+    "scripts/expeditions_c/footwork.gd": {
+      "sha256": "6ceb05c2002a3d37b9d19333890001e4a113565880a96dde54122beb3e8db150",
+      "requires": []
+    },
+    "scripts/expeditions_c/formation.gd": {
+      "sha256": "1212ba33d4ea08343ec71c2ffd926204d829261adf14b056a673d290ebd1ea10",
+      "requires": [
+        "scripts/expeditions_c/encounter_rhythm.gd",
+        "scripts/expeditions_c/pack_scatter.gd"
+      ]
+    },
+    "scripts/expeditions_c/hub_directory.gd": {
+      "sha256": "3d274d9f7c7c1120e72f6d94e5a8a692550a9055ab3198f87589775dd1312f48",
+      "requires": [
+        "scripts/world/region_v2_view.gd",
+        "scripts/world_v2/hub_service_placements/hub_services.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/reservation_index/reservation_index.gd",
+        "scripts/world_v2/secret_candidates/secret_routes.gd"
+      ]
+    },
+    "scripts/expeditions_c/hub_presentation.gd": {
+      "sha256": "9d4bd5c3991a2bcf213fede88e3387c4203fb5d29035e80651a4d98178f2322a",
+      "requires": [
+        "scripts/expeditions_c/hub_directory.gd",
+        "scripts/landscapes_c/landscape.gd",
+        "scripts/presentation_v2/npc_portraits/portrait_catalog.gd",
+        "scripts/presentation_v2/v2_hub_art_five_acts/kit.gd",
+        "scripts/towns_c/citizen.gd",
+        "scripts/towns_c/streets.gd",
+        "scripts/towns_c/town_life.gd",
+        "scripts/ui/obsidian/trade_sign.gd",
+        "scripts/world/region_v2_view.gd"
+      ]
+    },
+    "scripts/expeditions_c/pack_member.gd": {
+      "sha256": "7efaf11a7f7846aba6b9a8454545433e27dd820cbd19d9b2cd6a495c02dd6b82",
+      "requires": [
+        "scripts/enemy.gd",
+        "scripts/expeditions_c/encounter_rhythm.gd",
+        "scripts/expeditions_c/footwork.gd"
+      ]
+    },
+    "scripts/expeditions_c/pack_scatter.gd": {
+      "sha256": "74aa2c9c6e75f4891101238e1ff355e3e20aa3c1fd540cf63badf5a744e90132",
+      "requires": []
+    },
+    "scripts/expeditions_c/skills/figures.gd": {
+      "sha256": "e99e193ed82fa4bfa097c85df9aaa3301d07f93800513220acc9a7d77eab6dc8",
+      "requires": [
+        "scripts/expeditions_c/skills/strokes.gd"
+      ]
+    },
+    "scripts/expeditions_c/skills/motions.gd": {
+      "sha256": "42287e50d0cd19c72f69ad94100c2fd508cf47a9391b0f7bc1e970c7d1b15c11",
+      "requires": [
+        "scripts/expeditions_c/skills/figures.gd"
+      ]
+    },
+    "scripts/expeditions_c/skills/score.gd": {
+      "sha256": "9f3a35ad3f89fea61c43c835f65780fba148f42833e00f7dd7c78c676f54ba17",
+      "requires": []
+    },
+    "scripts/expeditions_c/skills/stage.gd": {
+      "sha256": "1ffeeca8167c706efa0d1c2ea1002605ad641ecd78c1a88b976e9f2432be6446",
+      "requires": [
+        "scripts/expeditions_c/skills/motions.gd",
+        "scripts/expeditions_c/skills/score.gd"
+      ]
+    },
+    "scripts/expeditions_c/skills/strokes.gd": {
+      "sha256": "ba8f70b30323525fdb3241b15e1e938ffa398841490fa31f4a7d0cf4aac315e0",
+      "requires": []
+    },
+    "scripts/expeditions_c/weapon_preview.gd": {
+      "sha256": "3120532375cd095956879cb5cd65e47c6b9e70113e5588741d832aa4617d3dc8",
+      "requires": [
+        "scripts/expeditions_c/arsenal.gd"
+      ]
+    },
+    "scripts/health.gd": {
+      "sha256": "51d63ff42aae4b6004fbba073a2827f28abb4dc66931649f9305a00a8f92c19f",
+      "requires": []
+    },
+    "scripts/hero_motion_c/rig.gd": {
+      "sha256": "891ff6427551f84f57966869529e4b06361d2ed1430b87d8e24dbd9912cb7355",
+      "requires": [
+        "scripts/hero_motion_c/takes.gd"
+      ]
+    },
+    "scripts/hero_motion_c/takes.gd": {
+      "sha256": "514562c9dbd0274ee85deb3621709eb34606b4cdb7efe4917843922bdb23b1cf",
+      "requires": []
+    },
+    "scripts/input_actions.gd": {
+      "sha256": "634359eb57a822976a7a010339220342b6ac9dd2637aded3d7c35aa3540cd040",
+      "requires": []
+    },
+    "scripts/integration/atlas_effects.gd": {
+      "sha256": "5e414a1f6f69249ba31b87ba7caee6c3b89e16c2b71fbfeadb6711dd67ecbe35",
+      "requires": [
+        "scripts/passive_design_core/passive_design.gd"
+      ]
+    },
+    "scripts/integration/basic_ranged_flights.gd": {
+      "sha256": "9d84ead8170978109f4679e39df804d4c85f272e7900e348ebe90fdd08493853",
+      "requires": []
+    },
+    "scripts/integration/campaign/campaign_session.gd": {
+      "sha256": "004a661ac33c856920c026cf9ed0f86f0d60581947b86b446d7c72471b1b6757",
+      "requires": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/campaign_core/campaign_progress.gd",
+        "scripts/integration/campaign/elite_session.gd",
+        "scripts/region_core/region_catalog.gd"
+      ]
+    },
+    "scripts/integration/campaign/elite_session.gd": {
+      "sha256": "77a8009ffc47c0572ae9950cd75e93bd0fbbe46c326660c2f4454c28e9b4f840",
+      "requires": [
+        "scripts/campaign_encounter_core/catalog.gd",
+        "scripts/campaign_encounter_core/overlay.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/region_core/region_generator.gd"
+      ]
+    },
+    "scripts/integration/combat_bridge.gd": {
+      "sha256": "c57907678829b881020de5d9970990d2b1f2f1cf2621d3fa263e105cb260b085",
+      "requires": [
+        "scripts/abilities/catalog.gd"
+      ]
+    },
+    "scripts/integration/creature_silhouette.gd": {
+      "sha256": "0bda0ae1d60845bf803ae6940a5339d3765290a91ca05e407aa7c76894b24b71",
+      "requires": []
+    },
+    "scripts/integration/dungeon_scene_bridge.gd": {
+      "sha256": "a1b728b157483af82d39445c20ce31b4f4439c8038230a9b50eb7e071757fa72",
+      "requires": [
+        "scripts/dungeons/dungeon_catalog.gd",
+        "scripts/dungeons/dungeon_generator.gd",
+        "scripts/dungeons/dungeon_run.gd"
+      ]
+    },
+    "scripts/integration/elemental_channels.gd": {
+      "sha256": "ecf040145c3f51ef2127e56983b782039e55223e5b078da767309adeb77f87f3",
+      "requires": []
+    },
+    "scripts/integration/elite_affixes.gd": {
+      "sha256": "48f09c44be4a48c614a1e87b178631c2b7e5d0a3d9f3eb36b4a97b2e9d620b7e",
+      "requires": []
+    },
+    "scripts/integration/encounter_attack.gd": {
+      "sha256": "6c6b9a726a270f7cc4e02afb54929946adbf376e24036c5957fa6a0cd2c175fe",
+      "requires": [
+        "scripts/encounter_core/attack_patterns.gd"
+      ]
+    },
+    "scripts/integration/equipment_stats.gd": {
+      "sha256": "8486599e5ef6b4b0f0edd812eafdfb5740871d2e7a0e6dd694ee386262e08c99",
+      "requires": [
+        "scripts/integration/atlas_effects.gd",
+        "scripts/integration/loot_bridge.gd",
+        "scripts/progression/balance_bridge.gd",
+        "scripts/progression/stats.gd"
+      ]
+    },
+    "scripts/integration/gem_bridge.gd": {
+      "sha256": "9e36d0f00a4125f258510bec067ef041bccdce9c4e418580ebec1a0873b1b010",
+      "requires": [
+        "scripts/integration/loot_bridge.gd"
+      ]
+    },
+    "scripts/integration/item_inspection.gd": {
+      "sha256": "68035f5bb5cbee0d8149df5170331fb5d73655bab29b6549a3b6b42f651a0823",
+      "requires": []
+    },
+    "scripts/integration/loot_bridge.gd": {
+      "sha256": "0823eac1f97e54d2084e68810571b006ccc561505a88c486c8a0fb86dc5653c6",
+      "requires": []
+    },
+    "scripts/integration/passive_authority.gd": {
+      "sha256": "178da05f4628add8f49f0e1b7f3fa866a32ae131defdc4864d19bf3704d81d5a",
+      "requires": [
+        "scripts/character/class_catalog.gd",
+        "scripts/integration/atlas_effects.gd",
+        "scripts/passives/passive_atlas.gd"
+      ]
+    },
+    "scripts/integration/region_population.gd": {
+      "sha256": "c7090b534f84a31acc034d70c4ece6436d4ffcd555f8a17d600dae110cf5a920",
+      "requires": [
+        "scripts/expeditions_c/pack_scatter.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/waypoint_core/projection.gd"
+      ]
+    },
+    "scripts/integration/region_scene_bridge.gd": {
+      "sha256": "ace98ec7bd46c5d292b3035a39689c0c904ade3c5baef873d27d42f025ea1907",
+      "requires": [
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/encounter_core/encounter_content.gd",
+        "scripts/integration/region_population.gd",
+        "scripts/integration/region_summon_ledger.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_core/world_travel.gd"
+      ]
+    },
+    "scripts/integration/region_summon_ledger.gd": {
+      "sha256": "04e7aaa2290c228db340d931bde78b23cde83f69a9d5dbb63ee28bbd6c3e9fb1",
+      "requires": []
+    },
+    "scripts/integration/resonance_bridge.gd": {
+      "sha256": "d71d25bef8abe83debcb3c8587cf6c434860f428d76488f05b6a9011cc5af79d",
+      "requires": [
+        "scripts/integration/gem_bridge.gd"
+      ]
+    },
+    "scripts/integration/reward_issuer.gd": {
+      "sha256": "884d0cc2f26beb2299c0ef51335d0e4de7dfd944c8bf57599f01cc6b78e00a4b",
+      "requires": [
+        "scripts/integration/loot_bridge.gd"
+      ]
+    },
+    "scripts/integration/skill_authority.gd": {
+      "sha256": "50db4d80cd71333aff86092af8a7178a36b6e1c259223a9eb74cdfcc5b26e5b2",
+      "requires": [
+        "scripts/skill_core/skill_catalog.gd",
+        "scripts/skill_core/skill_loadout.gd",
+        "scripts/skill_core/skill_rules.gd"
+      ]
+    },
+    "scripts/integration/skill_runtime.gd": {
+      "sha256": "2bb0e19ae923e17998deaeb026be0463d7ee22b0efec3f7a5414c4818949ac66",
+      "requires": [
+        "scripts/combat.gd",
+        "scripts/expeditions_c/skills/stage.gd",
+        "scripts/skill_core/skill_catalog.gd",
+        "scripts/skill_execution_core/execution_spec.gd"
+      ]
+    },
+    "scripts/integration/world_v2_activity_checkpoint.gd": {
+      "sha256": "e6dca1ae085a0d66b21b33ccd14109c24ae35df1e79dcb34f846226e4b1818a2",
+      "requires": [
+        "scripts/activities/activity_catalog.gd",
+        "scripts/activities/activity_rules.gd",
+        "scripts/dungeons/dungeon_generator.gd",
+        "scripts/integration/world_v2_dungeon_pilot.gd",
+        "scripts/integration/world_v2_journey.gd",
+        "scripts/integration/world_v2_rewards.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/integration/world_v2_character_checkpoint.gd": {
+      "sha256": "82fb837a4b06a12d21f2359ff7ab17380393527b736205f2abbf3b237704cc39",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/character/profile_store.gd",
+        "scripts/integration/world_v2_rewards.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/integration/world_v2_complete_checkpoint.gd": {
+      "sha256": "6cfeb4f38748919d0463e611a464180d1637cec2bf063046259cc319cfdae6f6",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/character/profile_store.gd",
+        "scripts/integration/world_v2_activity_checkpoint.gd",
+        "scripts/integration/world_v2_endgame_checkpoint.gd",
+        "scripts/integration/world_v2_event_checkpoint.gd",
+        "scripts/integration/world_v2_exploration_checkpoint.gd",
+        "scripts/integration/world_v2_journey.gd",
+        "scripts/integration/world_v2_journey_codec.gd",
+        "scripts/integration/world_v2_reward_checkpoint.gd",
+        "scripts/player.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/integration/world_v2_dungeon_pilot.gd": {
+      "sha256": "9a690569dee2e7ed936051a50242a1d440e2ae4fb9dda8649a04ee8ccfd3cb82",
+      "requires": [
+        "scripts/combat.gd",
+        "scripts/enemy.gd",
+        "scripts/integration/dungeon_scene_bridge.gd",
+        "scripts/integration/world_v2_nested_activity.gd",
+        "scripts/world/dungeon_portal.gd",
+        "scripts/world/dungeon_view.gd"
+      ]
+    },
+    "scripts/integration/world_v2_endgame.gd": {
+      "sha256": "a8837338f89d7006f544147437b7c737d9bcd17b0813d29a8f18f0ac59e53314",
+      "requires": [
+        "scripts/endgame_core/endgame_catalog.gd",
+        "scripts/endgame_core/endgame_state.gd"
+      ]
+    },
+    "scripts/integration/world_v2_endgame_checkpoint.gd": {
+      "sha256": "7090fcb2409fafcd399029ba400c6291bb8eacd37ff35021aca2db76f8eb6641",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/activities/contract_board.gd",
+        "scripts/endgame_core/endgame_state.gd",
+        "scripts/integration/world_v2_endgame.gd",
+        "scripts/integration/world_v2_rewards.gd"
+      ]
+    },
+    "scripts/integration/world_v2_event_checkpoint.gd": {
+      "sha256": "be2a3ccf255dcfafe0ff7bed298bcda8426769f0fe133c4bba32f0ce0898842f",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/integration/world_v2_journey.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd",
+        "scripts/regional_event_core/event_state.gd"
+      ]
+    },
+    "scripts/integration/world_v2_exploration_checkpoint.gd": {
+      "sha256": "821f2e6f0cefb6763f63841c5f99bb3637d77e433e5412c0832575b007f82f83",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/integration/world_v2_journey.gd"
+      ]
+    },
+    "scripts/integration/world_v2_hub_projection.gd": {
+      "sha256": "125b98f3b6aab97118aaba47db25184734bb5942355ad418e2ed53dc750a33ef",
+      "requires": [
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/integration/world_v2_journey.gd": {
+      "sha256": "bc6827357410430fe5b8015c78e43d4fa715016ec90d9269eea9c8aca5983264",
+      "requires": [
+        "scripts/integration/world_v2_journey_codec.gd",
+        "scripts/integration/world_v2_population.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world/region_v2_view.gd",
+        "scripts/world_v2/cross_act_travel/cross_act_travel.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/integration/world_v2_journey_codec.gd": {
+      "sha256": "ab48421b08b666c1dc22b13904f2815e423835902a75519c74a3b9c02b9ae09b",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/integration/world_v2_hub_projection.gd",
+        "scripts/integration/world_v2_population.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/integration/world_v2_nested_activity.gd": {
+      "sha256": "b5d8ae8e43f3130a51dd4454988bee5208a705487306cb7bdbd727a95c0a06c7",
+      "requires": []
+    },
+    "scripts/integration/world_v2_population.gd": {
+      "sha256": "71ee56cca6f1e08c0292c764aafe9993fab385792b6235981836ee6095b57ef2",
+      "requires": [
+        "scripts/enemy.gd",
+        "scripts/expeditions_c/encounter_rhythm.gd",
+        "scripts/expeditions_c/formation.gd",
+        "scripts/expeditions_c/pack_member.gd",
+        "scripts/integration/region_scene_bridge.gd",
+        "scripts/world/region_v2_view.gd"
+      ]
+    },
+    "scripts/integration/world_v2_regional_events.gd": {
+      "sha256": "7433196fcd439b9c983b51fa3380416c004f4c343394d557d450b16a2cf00a50",
+      "requires": [
+        "scripts/integration/world_v2_population.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd",
+        "scripts/regional_event_core/event_state.gd",
+        "scripts/world/region_v2_view.gd"
+      ]
+    },
+    "scripts/integration/world_v2_reward_checkpoint.gd": {
+      "sha256": "5ab699b23d23f6d26c26ada214f5ebd5797bca4f02a2bc6c27fc21768afb144d",
+      "requires": [
+        "scripts/activities/activity_catalog.gd",
+        "scripts/activities/activity_rules.gd",
+        "scripts/activities/contract_board.gd",
+        "scripts/integration/dungeon_scene_bridge.gd",
+        "scripts/integration/world_v2_character_checkpoint.gd",
+        "scripts/integration/world_v2_rewards.gd"
+      ]
+    },
+    "scripts/integration/world_v2_rewards.gd": {
+      "sha256": "1697643bc17e22bc367d31a5905b95a09485bbca5ce3509ae5646018b001a921",
+      "requires": [
+        "scripts/activities/activity_catalog.gd",
+        "scripts/activities/activity_rules.gd",
+        "scripts/activities/contract_board.gd",
+        "scripts/activities/rift_run.gd",
+        "scripts/character/character_profile.gd",
+        "scripts/integration/dungeon_scene_bridge.gd",
+        "scripts/integration/equipment_stats.gd",
+        "scripts/integration/loot_bridge.gd",
+        "scripts/integration/reward_issuer.gd",
+        "scripts/items/inventory.gd",
+        "scripts/progression/paragon_allocation.gd",
+        "scripts/workshop/workshop_authority.gd"
+      ]
+    },
+    "scripts/integration/world_v2_rift_pilot.gd": {
+      "sha256": "52b9b5e5b763741d2211100a9344990b10952d689b67f8eab285e56e339dbb53",
+      "requires": [
+        "scripts/activities/activity_catalog.gd",
+        "scripts/activities/rift_run.gd",
+        "scripts/combat.gd",
+        "scripts/dungeons/dungeon_generator.gd",
+        "scripts/enemy.gd",
+        "scripts/integration/world_v2_dungeon_pilot.gd",
+        "scripts/integration/world_v2_nested_activity.gd",
+        "scripts/world/dungeon_portal.gd",
+        "scripts/world/dungeon_view.gd"
+      ]
+    },
+    "scripts/integration/world_v2_scenery.gd": {
+      "sha256": "cbe8cce37481bcdc59f075075c807acf5a3ee99fc1b203bf32fa7c598ce7b758",
+      "requires": [
+        "scripts/presentation_v2/v2_scenic_import_pilot/pilot.gd",
+        "scripts/presentation_v2/world_v2_scenic_adapter/adapter.gd",
+        "scripts/world_v2/reservation_index/reservation_index.gd"
+      ]
+    },
+    "scripts/interior_core/interior_catalog.gd": {
+      "sha256": "24990bda7db15efe23c27549451449806805fec6fcd5ff252e2ceeae7ccc90be",
+      "requires": [
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/interior_core/service_catalog.gd": {
+      "sha256": "4c508fb7d58fb2388582f98065957d593eb443072b2773f6c0f3702cf3c1b216",
+      "requires": []
+    },
+    "scripts/items/catalog.gd": {
+      "sha256": "c353b45315127089d586ab87d0b71de0f1845ce932dcb11bf064576f8c1f8203",
+      "requires": []
+    },
+    "scripts/items/inventory.gd": {
+      "sha256": "a297dfebdede93e2393cf5d6f197f4317aa249fd05e41628b626afdc57adc06f",
+      "requires": [
+        "scripts/integration/item_inspection.gd",
+        "scripts/integration/loot_bridge.gd",
+        "scripts/items/catalog.gd",
+        "scripts/items/item.gd",
+        "scripts/stash_core/stash_rules.gd"
+      ]
+    },
+    "scripts/items/inventory_panel.gd": {
+      "sha256": "0810be1ef8eb32fd01bddb9d8d686bf4e38ef0b1600597092a350628760acdcc",
+      "requires": [
+        "scripts/expeditions_c/arsenal.gd",
+        "scripts/expeditions_c/weapon_preview.gd",
+        "scripts/items/catalog.gd",
+        "scripts/stash_core/filter_rules.gd",
+        "scripts/ui/obsidian/compact.gd",
+        "scripts/ui/obsidian/gear_art.gd"
+      ]
+    },
+    "scripts/items/item.gd": {
+      "sha256": "f47cb4e4cbd2a6fff460b7e85536d8cac1f9ce0dea8269860b6b90992d2868c5",
+      "requires": [
+        "scripts/items/catalog.gd"
+      ]
+    },
+    "scripts/landmark_core/catalog.gd": {
+      "sha256": "c6361c45c47e339e796536f3c5dd9681a34204608cbbc2a4d4cee0fe35c89f11",
+      "requires": [
+        "scripts/region_core/region_catalog.gd"
+      ]
+    },
+    "scripts/landscapes_c/landscape.gd": {
+      "sha256": "e64ed54d9aebc0c9675b8cb2c4d427b06673c77107171ce45b3ea1520c2f7031",
+      "requires": [
+        "assets/edran_landscapes_c/landscapes.glb",
+        "assets/edran_landscapes_c/strata.png",
+        "scripts/landscapes_c/paths.gd",
+        "scripts/landscapes_c/profiles.gd",
+        "scripts/landscapes_c/scenic.gdshader",
+        "scripts/landscapes_c/terrain.gdshader",
+        "scripts/landscapes_c/vistas.gd",
+        "scripts/landscapes_c/weather.gdshader",
+        "scripts/world_texture_presentation/world_materials.gd"
+      ]
+    },
+    "scripts/landscapes_c/paths.gd": {
+      "sha256": "a59f5b8fa76da637f0d77f15bd884fffc84ac385b60b7f64b09541f461e98e7b",
+      "requires": []
+    },
+    "scripts/landscapes_c/profiles.gd": {
+      "sha256": "c734d79200b61336ec2decd5ad9b1aa6c14d4c356248f2c2126bf65ab7d87d4d",
+      "requires": []
+    },
+    "scripts/landscapes_c/scenic.gdshader": {
+      "sha256": "4acb51d15d9c12d19c6ebc06e391fec43d7a2a11991656251709815768d10499",
+      "requires": []
+    },
+    "scripts/landscapes_c/terrain.gdshader": {
+      "sha256": "7fbd9468bf0c2827571d97b96017b37731c67af11aa096d76e911bdbb92d2005",
+      "requires": []
+    },
+    "scripts/landscapes_c/vistas.gd": {
+      "sha256": "848b9988dc8540da0d5017c47ef02381ae1f2dc979efa56fdee26be882b3efd2",
+      "requires": [
+        "assets/edran_landscapes_c/vistas.glb",
+        "scripts/landscapes_c/paths.gd"
+      ]
+    },
+    "scripts/landscapes_c/weather.gdshader": {
+      "sha256": "4b8717b97ab7c48ad28febf005ce5b183ec078694242a38796c7d1306e573bb8",
+      "requires": []
+    },
+    "scripts/loot_progression_v2/backpack.gd": {
+      "sha256": "8efce239f80a9cbf8a7ef2c80e6e30d814675253834391b7b2a36067efa15c79",
+      "requires": [
+        "scripts/items/inventory_panel.gd"
+      ]
+    },
+    "scripts/loot_progression_v2/gem_drops.gd": {
+      "sha256": "60121df3246dd4bddb632349dd8ca0ddb616e429aae8740fdf9697e7fa39e853",
+      "requires": []
+    },
+    "scripts/loot_progression_v2/gem_panel.gd": {
+      "sha256": "76d0eb88e9498ef44ebc4e70b17c29236133789a2399e2a40cb9b2f1092096f3",
+      "requires": [
+        "scripts/integration/world_v2_rewards.gd",
+        "scripts/ui/obsidian/menu.gd"
+      ]
+    },
+    "scripts/loot_progression_v2/hub_services.gd": {
+      "sha256": "7ab67da6e2645978fcdb66e211c0d595ac89124bab5f75379ea7b918c8397a74",
+      "requires": [
+        "scripts/integration/world_v2_rewards.gd",
+        "scripts/items/inventory_panel.gd",
+        "scripts/loot_progression_v2/gem_panel.gd",
+        "scripts/loot_progression_v2/inspector.gd",
+        "scripts/loot_progression_v2/paragon_panel.gd",
+        "scripts/player.gd",
+        "scripts/ui/artisan_panel.gd",
+        "scripts/ui/merchant_panel.gd",
+        "scripts/ui/socket_panel.gd",
+        "scripts/ui/stash_panel.gd",
+        "scripts/workshop/cube_panel.gd",
+        "scripts/workshop/workshop_panel.gd"
+      ]
+    },
+    "scripts/loot_progression_v2/inspector.gd": {
+      "sha256": "7bfa10815d4781cbb583c94de8ced6a7d4224232b6cd805b27d192b4cc914317",
+      "requires": [
+        "scripts/build_inspector_view/inspector.gd",
+        "scripts/integration/world_v2_rewards.gd",
+        "scripts/ui/obsidian/menu.gd"
+      ]
+    },
+    "scripts/loot_progression_v2/paragon_panel.gd": {
+      "sha256": "cd67c6a9cef7f6a214580e181ba451de0f1077cda22b48a527dda733ca448ec6",
+      "requires": [
+        "scripts/progression/balance_bridge.gd",
+        "scripts/progression/paragon_panel.gd"
+      ]
+    },
+    "scripts/loot_progression_v2/rift_awards.gd": {
+      "sha256": "c9c2749c22a0b28961f776151968374328417bbb06725ce87ad181c3ea6145ba",
+      "requires": []
+    },
+    "scripts/merchant_core/trade.gd": {
+      "sha256": "e2725a8a5e436245374ced3171df0bd53760f36b2c099681b7c7fce97d640d2f",
+      "requires": []
+    },
+    "scripts/merchant_view_v2/merchant_view.gd": {
+      "sha256": "dde732be87eb09b023ad9cf32f6f0ad9f56c7fb8545ff22f05ecae244fdb8cb9",
+      "requires": [
+        "scripts/merchant_core/trade.gd",
+        "scripts/presentation_v2/merchant_ux/ux_model.gd",
+        "scripts/ui/obsidian/gear_art.gd",
+        "scripts/ui/obsidian/menu.gd",
+        "scripts/ui/obsidian/merchant_art.gd",
+        "scripts/ui/obsidian/showpiece.gd",
+        "scripts/ui/service_layout.gd"
+      ]
+    },
+    "scripts/open_world_content/catalog.gd": {
+      "sha256": "cf2410e14b88ecb20ceb93b9a3ec9cd21ae0e25c26cfc76459e328b458a55e0f",
+      "requires": [
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/open_world_content/planner.gd": {
+      "sha256": "30c93dab8ff611c3bce6c7ed6c06436b051ba3d3aae730dafed0ab9ae5ec8594",
+      "requires": [
+        "scripts/open_world_content/catalog.gd",
+        "scripts/region_core/region_validator.gd"
+      ]
+    },
+    "scripts/passive_design_core/passive_design.gd": {
+      "sha256": "7369d13b169102f5250fb91511a14f258986775deaa2c99a0792f6ecaf1cecbb",
+      "requires": [
+        "scripts/passives/atlas_catalog.gd"
+      ]
+    },
+    "scripts/passives/atlas_catalog.gd": {
+      "sha256": "53756498a7faef8ea462d2895477e545b9ac285fc2187339c2946f4552ff17f9",
+      "requires": []
+    },
+    "scripts/passives/passive_atlas.gd": {
+      "sha256": "508da4a51c5fc4dfb723bc4fb4c3c45499e8b844956c3b174b714d9b620d1c8e",
+      "requires": [
+        "scripts/passives/atlas_catalog.gd",
+        "scripts/passives/passive_graph.gd"
+      ]
+    },
+    "scripts/passives/passive_graph.gd": {
+      "sha256": "1b308cb045fbc88bae0b62abdf879a3c896f2a741940f3a6ee4380030e3b667d",
+      "requires": [
+        "scripts/passives/passive_progress.gd"
+      ]
+    },
+    "scripts/passives/passive_progress.gd": {
+      "sha256": "7f3f508fdc2101ce41aa690284e92a5e1ca26bc75b5c4300fa0a7b295b72c173",
+      "requires": []
+    },
+    "scripts/player.gd": {
+      "sha256": "3f754d66d1ebe54e68024fe5e4f9acc6795b3fe9e85feaa3a560398590d1e21c",
+      "requires": [
+        "scripts/abilities/catalog.gd",
+        "scripts/abilities/controller.gd",
+        "scripts/abilities/feedback.gd",
+        "scripts/abilities/status_effects.gd",
+        "scripts/abilities/targeting.gd",
+        "scripts/asset_core/asset_catalog.gd",
+        "scripts/character/class_catalog.gd",
+        "scripts/combat.gd",
+        "scripts/expeditions_c/equipment_actor.gd",
+        "scripts/health.gd",
+        "scripts/integration/basic_ranged_flights.gd",
+        "scripts/integration/elemental_channels.gd",
+        "scripts/presentation_v2/action_feedback_pool/local_feedback.gd",
+        "scripts/progression/progression.gd",
+        "scripts/progression/stats.gd",
+        "scripts/visual.gd"
+      ]
+    },
+    "scripts/presentation_v2/action_feedback_pool/local_feedback.gd": {
+      "sha256": "4b5f8652c28d63ef03bc95eec819ed933e12e70821c20846d794c8021b84f282",
+      "requires": [
+        "scripts/combat_feedback_view/geometry.gd"
+      ]
+    },
+    "scripts/presentation_v2/creatures/creature_presentation.gd": {
+      "sha256": "281cdb1f848840c9bf430d6bc07c0009ebf8b5f38e257b430f0ff2a85c59c09e",
+      "requires": [
+        "scripts/encounter_core/creature_catalog.gd"
+      ]
+    },
+    "scripts/presentation_v2/merchant_ux/ux_model.gd": {
+      "sha256": "fbef4a9147db11cf2357af0e7eeb1f644dd452f978c9187f49c6591f5f190cc2",
+      "requires": [
+        "scripts/merchant_core/trade.gd"
+      ]
+    },
+    "scripts/presentation_v2/npc_portraits/portrait_catalog.gd": {
+      "sha256": "73dd92fc64971741f582510e2404f48f88f4e6c2cd7658fa3c4171d4efcf41e7",
+      "requires": [
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/world_npc_core/catalog.gd"
+      ]
+    },
+    "scripts/presentation_v2/service_skin/service_skin.gd": {
+      "sha256": "802f6ea8155ca2dd9899163157236af456385a685fa961cf3fdead225415f9e6",
+      "requires": []
+    },
+    "scripts/presentation_v2/v2_exploration_detail/detail.gd": {
+      "sha256": "d21d9a0fcaa087894862df05cfcee1d3e653555f0ec591ebad4c9c70d9fa52c7",
+      "requires": [
+        "scripts/presentation_v2/world_v2_scenic_adapter/adapter.gd"
+      ]
+    },
+    "scripts/presentation_v2/v2_hub_art_five_acts/kit.gd": {
+      "sha256": "90d0941859e3efa1471192e4b06f991804b0a87c629011c022ccfa139e1ba430",
+      "requires": []
+    },
+    "scripts/presentation_v2/v2_rebirth_preview/preview.gd": {
+      "sha256": "5bcf196827ec7804044888183a9ec880ae6dbb70b9fccbdab85ca3fa2014786c",
+      "requires": [
+        "scripts/rebirth_core/rebirth_rules.gd"
+      ]
+    },
+    "scripts/presentation_v2/v2_rift_progress_view/progress.gd": {
+      "sha256": "e2dce8a4c0a54a59ea851a18742da971f79f3e30a9662029333c2cfd86246e29",
+      "requires": []
+    },
+    "scripts/presentation_v2/v2_scenic_import_pilot/pilot.gd": {
+      "sha256": "f92f25f702f8676507c91543a1bc291009810d2e29e030693c9d7f0ba25e2fbd",
+      "requires": [
+        "scripts/presentation_v2/v2_exploration_detail/detail.gd",
+        "scripts/presentation_v2/world_v2_scenic_adapter/adapter.gd"
+      ]
+    },
+    "scripts/presentation_v2/v2_season_journal_view/journal.gd": {
+      "sha256": "8d7b02774aae5bf72d807917e8d96e32004694efafc5c8f08868c0ca4eb3eb32",
+      "requires": [
+        "scripts/endgame_core/endgame_catalog.gd"
+      ]
+    },
+    "scripts/presentation_v2/world_v2_scenic_adapter/adapter.gd": {
+      "sha256": "5e20a9ff38351806dcf62040f5e64da8d83b9cc6af58e9be4e765213aa151216",
+      "requires": []
+    },
+    "scripts/progression/balance_bridge.gd": {
+      "sha256": "203e8a04b7ade9e290f9e2f743647cfce108c45e2341bae020ad177a8a7ada8e",
+      "requires": [
+        "scripts/progression/reference.gd"
+      ]
+    },
+    "scripts/progression/paragon_allocation.gd": {
+      "sha256": "42472da0482f158298843a50068a1d0d947e2dfdda8e75faee6499794868042b",
+      "requires": []
+    },
+    "scripts/progression/paragon_panel.gd": {
+      "sha256": "db72a532e1a4310324e116ca23ef7053daf4abb7629370c09176e1ad923e9dfa",
+      "requires": [
+        "scripts/ui/obsidian/menu.gd"
+      ]
+    },
+    "scripts/progression/progression.gd": {
+      "sha256": "c8a043aa1da4d4769e5dbc63c884a056d62b1061da69011673b696baaba2a4fa",
+      "requires": [
+        "scripts/progression/reference.gd"
+      ]
+    },
+    "scripts/progression/reference.gd": {
+      "sha256": "c1342ccb80eb7b5f334cb9f56e7c7e25c909c209432357af1139ed5aca8ea3a2",
+      "requires": [
+        "scripts/progression/reference_data.gd"
+      ]
+    },
+    "scripts/progression/reference_data.gd": {
+      "sha256": "2179189a747268d43128897065c9510106dd1d858323e9d68a2e86813af964ac",
+      "requires": []
+    },
+    "scripts/progression/stats.gd": {
+      "sha256": "d0de5d1422c1526509c8ccf40fa99c7fd3c2b02241798d63d76f81cd59585699",
+      "requires": [
+        "scripts/progression/reference.gd",
+        "scripts/progression/reference_data.gd"
+      ]
+    },
+    "scripts/quest_content_v2/acts_ii_v/act_content.gd": {
+      "sha256": "cc5b9131f7f5eb7f792d8498689d3ba3d028d5161a6c75c5956f0ab688dd3be9",
+      "requires": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content_data.gd",
+        "scripts/quest_content_v2/forest_content.gd",
+        "scripts/regional_activity_content/catalog.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/quest_content_v2/acts_ii_v/act_content_data.gd": {
+      "sha256": "ea253c7b369e50a8718eb7b26f9fa54d8a9972777ac874a8eae3e85f06ac37ce",
+      "requires": []
+    },
+    "scripts/quest_content_v2/forest_content.gd": {
+      "sha256": "21e3403f88abdbbab6a2ee5377c59e8dc4a4a14bbec2073ea53311f250c891f4",
+      "requires": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/quest_content_v2/forest_content_data.gd",
+        "scripts/regional_activity_content/catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd",
+        "scripts/slice_quest_core/catalog.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/quest_content_v2/forest_content_data.gd": {
+      "sha256": "d74de4835d563508d607aa6baf9b908da45d701d9eeb1633980bb8453a8b8585",
+      "requires": []
+    },
+    "scripts/quest_core/quest_catalog.gd": {
+      "sha256": "a9c01bf493abf3187ec2218d60fe6bdc497dbd5bdbf02810d1ae34d547a58583",
+      "requires": [
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/rebirth_core/rebirth_rules.gd": {
+      "sha256": "63200fb6a309b2214afb4b9c4f1d6f8788e8e140c6fa0c6ab7e4fc991a80cc31",
+      "requires": []
+    },
+    "scripts/region_core/encounter_director.gd": {
+      "sha256": "a708963f4c3f67a42ec7bc5d9ef6c2a021e323071d89e791271b2bc4edc65b0f",
+      "requires": [
+        "scripts/region_core/region_catalog.gd"
+      ]
+    },
+    "scripts/region_core/region_catalog.gd": {
+      "sha256": "eb6f6d9fd94acbe05d65cb71bb1ced9fceca8b3f735e613ea884660397993f1a",
+      "requires": [
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/region_core/region_generator.gd": {
+      "sha256": "68bc6ff3619f502de1976ec6a324a79d27ae1185cde2ec52cf14e36589b1eaf0",
+      "requires": [
+        "scripts/region_core/encounter_director.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/region_core/region_validator.gd": {
+      "sha256": "61f88e7d3c9320515c6d010d5e39bd91e34a38255fa4a0f0ad24b81f62c6053f",
+      "requires": [
+        "scripts/region_core/encounter_director.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/regional_activity_content/catalog.gd": {
+      "sha256": "2694ff2fcbae17bdaa93a1746142912e7272a5e4c14af5a1a5b05260ac3fb6a4",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd"
+      ]
+    },
+    "scripts/regional_event_core/event_catalog.gd": {
+      "sha256": "6f630953a76ccac6f1e39e7decb7b68f205a75595656091f68046fd5eabe250c",
+      "requires": [
+        "scripts/open_world_content/catalog.gd",
+        "scripts/region_core/region_catalog.gd"
+      ]
+    },
+    "scripts/regional_event_core/event_state.gd": {
+      "sha256": "f82e78c7bdb97fb38bf4174f4892502b5ea5b5cca17267dce205ada5795ab821",
+      "requires": [
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/regional_event_core/event_catalog.gd"
+      ]
+    },
+    "scripts/skill_core/skill_catalog.gd": {
+      "sha256": "7bec71fa2b997e653a14092d3a04b9840073540e610accb410811a13691703bb",
+      "requires": []
+    },
+    "scripts/skill_core/skill_loadout.gd": {
+      "sha256": "38ec4f1e972bf5867687cfc417a2e8641c381e1793cebd3b53f43274c0b10a46",
+      "requires": [
+        "scripts/skill_core/skill_catalog.gd"
+      ]
+    },
+    "scripts/skill_core/skill_rules.gd": {
+      "sha256": "9199bfe6d68ffa049508839323cde050d3f6ecfc33e248c98c7e7775bd5dcbf4",
+      "requires": [
+        "scripts/skill_core/skill_catalog.gd",
+        "scripts/skill_core/skill_loadout.gd"
+      ]
+    },
+    "scripts/skill_execution_core/execution_spec.gd": {
+      "sha256": "ac89da0e3cc635d8e4c60d77d289dc59fe4f7f3f43041e6596904b6cbf6b8081",
+      "requires": [
+        "scripts/skill_core/skill_catalog.gd"
+      ]
+    },
+    "scripts/slice_quest_core/catalog.gd": {
+      "sha256": "046307a2525c19597d898faa71be4b7cd7648b33cd8b84961c4fb0ddba24955e",
+      "requires": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/stash_core/filter_rules.gd": {
+      "sha256": "91c8d8baf098d342aabdfc581619de31658557900f378b6ec6eba39722e5afa0",
+      "requires": []
+    },
+    "scripts/stash_core/stash_rules.gd": {
+      "sha256": "a9b519547de11b807d0bc60c6f3717640a24445dc31a8194935aab8929db4461",
+      "requires": []
+    },
+    "scripts/stash_view/authority_panel.gd": {
+      "sha256": "2392d8e3f9f50ebf439f32a79083e21c8f6eb86dc936cffd1a97e9d468d31006",
+      "requires": [
+        "scripts/ui/obsidian/skin.gd"
+      ]
+    },
+    "scripts/towns_c/citizen.gd": {
+      "sha256": "7c84920384f37db79cb9348a9c077f7548f108b948be926d5aa3abfeed2c5b15",
+      "requires": [
+        "assets/edran_towns_c/wardrobe.glb",
+        "scripts/towns_c/roster.gd"
+      ]
+    },
+    "scripts/towns_c/district_art.gd": {
+      "sha256": "fc7809bb14fcdc110eccd053b820e303236b557efbc431f63ea37f133a70be62",
+      "requires": []
+    },
+    "scripts/towns_c/quarter_plan.gd": {
+      "sha256": "9d3222d1787bbd2ba195844e480c62d9509c1dddc6cd36b1066703a6ff9b4f58",
+      "requires": []
+    },
+    "scripts/towns_c/roster.gd": {
+      "sha256": "d80e1a79d1f51d114d157637bbea870d3355ce063d3e2bac5d64333b7cb0331a",
+      "requires": []
+    },
+    "scripts/towns_c/streets.gd": {
+      "sha256": "7067a045c66e778a1461381a87189f0c38bee2ce4c574e1f2631253595c03a6a",
+      "requires": []
+    },
+    "scripts/towns_c/town_life.gd": {
+      "sha256": "66376a9c90fd7df358730bb55d36f46c698061d8e018db5ec7bb6cf4b14f9f72",
+      "requires": [
+        "scripts/towns_c/citizen.gd",
+        "scripts/towns_c/roster.gd",
+        "scripts/towns_c/streets.gd"
+      ]
+    },
+    "scripts/ui/artisan_panel.gd": {
+      "sha256": "c37aa3ac4c84112b7c6585d2588ee9a0019b732f5a492185e034a02cbb7f5436",
+      "requires": [
+        "scripts/ui/obsidian/gear_art.gd",
+        "scripts/ui/obsidian/menu.gd",
+        "scripts/ui/obsidian/showpiece.gd",
+        "scripts/ui/service_layout.gd"
+      ]
+    },
+    "scripts/ui/hud_theme.gd": {
+      "sha256": "a55e1e7e2b9f006f8d25af0eddb061aae520e4d78bc7768561ba965230891156",
+      "requires": []
+    },
+    "scripts/ui/item_symbols.gd": {
+      "sha256": "a315b690c0672d16120152d6289861c22d1937732f6183665d3b167c4335bff4",
+      "requires": []
+    },
+    "scripts/ui/jeweler_service_page.gd": {
+      "sha256": "5bb4e215f307ea19fcb01f8747ef198d3b8cd35fa1489ed0d5ab5ec3981c846d",
+      "requires": [
+        "scripts/ui/obsidian/gear_art.gd",
+        "scripts/ui/obsidian/menu.gd",
+        "scripts/ui/service_layout.gd"
+      ]
+    },
+    "scripts/ui/merchant_panel.gd": {
+      "sha256": "a977ce6231897f0debdcff68d221eab9f20228764ae206e40b30516185a2a751",
+      "requires": [
+        "scripts/merchant_view_v2/merchant_view.gd",
+        "scripts/ui/obsidian/gear_art.gd",
+        "scripts/ui/obsidian/menu.gd",
+        "scripts/ui/service_layout.gd"
+      ]
+    },
+    "scripts/ui/obsidian/compact.gd": {
+      "sha256": "9e631a22bf1e73e47ef6ddfc423dac4ecd0ef77500c4c31e96245b69ab78cf2f",
+      "requires": [
+        "scripts/ui/hud_theme.gd",
+        "scripts/ui/obsidian/skin.gd"
+      ]
+    },
+    "scripts/ui/obsidian/gear_art.gd": {
+      "sha256": "0ed1e42a996b5c510bf9ebd5e7872a197e35b0c40f9b92019930038ea73cb43d",
+      "requires": [
+        "assets/edran_obsidian_c/arms.png",
+        "assets/edran_obsidian_c/gear.png",
+        "assets/edran_obsidian_c/relics.png",
+        "scripts/ui/item_symbols.gd"
+      ]
+    },
+    "scripts/ui/obsidian/menu.gd": {
+      "sha256": "c2473562b88460fe4d98b28bdcd37ac28d6abe7af914f59dbea92e59899cd8b7",
+      "requires": [
+        "scripts/ui/obsidian/skin.gd",
+        "scripts/ui/secondary_menu_style.gd"
+      ]
+    },
+    "scripts/ui/obsidian/merchant_art.gd": {
+      "sha256": "edcb93a21f66fb3c7549dc14522988c585ae7caf46f0e84bc2ab4dd063eb3c15",
+      "requires": [
+        "scripts/items/catalog.gd"
+      ]
+    },
+    "scripts/ui/obsidian/showpiece.gd": {
+      "sha256": "f0535aacf1feaabb9f06a1cdccaeb3eabf1f583ac334407641b66b48b4a7f43e",
+      "requires": [
+        "scripts/expeditions_c/arsenal.gd",
+        "scripts/expeditions_c/weapon_preview.gd",
+        "scripts/ui/obsidian/skin.gd"
+      ]
+    },
+    "scripts/ui/obsidian/skin.gd": {
+      "sha256": "66fdcb770c93dabd74199be6e88428038fbef102cc2cb4b561b6fd78163921e4",
+      "requires": [
+        "assets/edran_obsidian_c/LiberationSans-Bold.ttf",
+        "assets/edran_obsidian_c/LiberationSerif-Bold.ttf",
+        "assets/edran_obsidian_c/citadel.png"
+      ]
+    },
+    "scripts/ui/obsidian/trade_sign.gd": {
+      "sha256": "2fac4882eee9321973c432c46897101a578d74b1f05313fa63c380b34850fcac",
+      "requires": [
+        "scripts/ui/obsidian/gear_art.gd"
+      ]
+    },
+    "scripts/ui/secondary_menu_style.gd": {
+      "sha256": "16bec1d5f2316c8e3466d0709688e6cb652815984c9c8b9853871dc600abe16d",
+      "requires": []
+    },
+    "scripts/ui/service_layout.gd": {
+      "sha256": "b959585e26c54f9586cf0084ed527bca264a5b4fe5bd220950d7e95fdbdac320",
+      "requires": [
+        "scripts/presentation_v2/service_skin/service_skin.gd",
+        "scripts/ui/obsidian/menu.gd"
+      ]
+    },
+    "scripts/ui/skill_panel.gd": {
+      "sha256": "6d73d12848a1390189faf5fecb9a91dcf4cbeba395eea88b06d10fa1202ae053",
+      "requires": [
+        "scripts/integration/skill_runtime.gd",
+        "scripts/skill_core/skill_catalog.gd",
+        "scripts/skill_execution_core/execution_spec.gd",
+        "scripts/ui/obsidian/compact.gd",
+        "scripts/ui/skill_symbols.gd"
+      ]
+    },
+    "scripts/ui/skill_symbols.gd": {
+      "sha256": "2443ad9e68441e9a50938ea18c447cd57226d92f0e2b151975b4eff56350ea72",
+      "requires": []
+    },
+    "scripts/ui/socket_panel.gd": {
+      "sha256": "85b0b412d0afa235600b72ce84c7183c399b56923e6aa861d79ccc472f40bfde",
+      "requires": [
+        "scenes/workshop_redesign/workshop_view.tscn",
+        "scripts/ui/jeweler_service_page.gd",
+        "scripts/ui/obsidian/menu.gd",
+        "scripts/ui/service_layout.gd",
+        "scripts/workshop_redesign/insert_preview.gd"
+      ]
+    },
+    "scripts/ui/stash_panel.gd": {
+      "sha256": "637dffc561f1211b0f6b80566a88671e46ab4c8da280034bd9178962557ee808",
+      "requires": [
+        "scripts/ui/obsidian/gear_art.gd",
+        "scripts/ui/obsidian/menu.gd",
+        "scripts/ui/service_layout.gd"
+      ]
+    },
+    "scripts/ui/world_v2_contract_panel.gd": {
+      "sha256": "fd197649ed61969a3abf920206b9bfe58ef3f06a64ecb545a2db1236ed6f9d9c",
+      "requires": [
+        "scripts/ui/obsidian/skin.gd"
+      ]
+    },
+    "scripts/ui/world_v2_explorer_map.gd": {
+      "sha256": "aa817a7a3b58bf24ff9a8980edec5a27a43632cd603eaf3f927c9cf12bbdebec",
+      "requires": [
+        "scripts/ui/obsidian/skin.gd"
+      ]
+    },
+    "scripts/ui/world_v2_skill_bar.gd": {
+      "sha256": "858142159557d4c5f1bf5855b635b054b19e6c3ac7fd4774c2e154e80210e206",
+      "requires": [
+        "scripts/skill_core/skill_catalog.gd"
+      ]
+    },
+    "scripts/visual.gd": {
+      "sha256": "de946e2a314c9a7089fd7597e41eab8e6f729f79a2a92ed7d279e0e6b563fe7b",
+      "requires": [
+        "scripts/character/hero_doll.gd",
+        "scripts/hero_motion_c/rig.gd"
+      ]
+    },
+    "scripts/waypoint_core/catalog.gd": {
+      "sha256": "124a46c98b57293c98b8cc20f2834c08c05f841a6baf0b09e385ee4385dd1e6f",
+      "requires": [
+        "scripts/landmark_core/catalog.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/waypoint_core/projection.gd": {
+      "sha256": "73c873ad42bf798579b7a73c3b7d674eda8803c960e1958541eea62f92d94f02",
+      "requires": [
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/waypoint_core/catalog.gd"
+      ]
+    },
+    "scripts/workshop/cube_panel.gd": {
+      "sha256": "df8a246fabc7f797019d2802ed53d0efdaf34acda10f8bbb352cfb82a425280d",
+      "requires": [
+        "scripts/ui/obsidian/gear_art.gd",
+        "scripts/ui/obsidian/menu.gd"
+      ]
+    },
+    "scripts/workshop/workshop_authority.gd": {
+      "sha256": "4c0833eb8a5693a03a89dae9cad87cc99a2ea86d86d123ea202dca3c7ddcfbbe",
+      "requires": [
+        "loot/catalog.gd",
+        "scripts/integration/gem_bridge.gd",
+        "scripts/integration/loot_bridge.gd",
+        "scripts/integration/resonance_bridge.gd",
+        "scripts/loot_progression_v2/gem_drops.gd",
+        "scripts/loot_progression_v2/rift_awards.gd",
+        "scripts/merchant_core/trade.gd",
+        "scripts/stash_core/stash_rules.gd"
+      ]
+    },
+    "scripts/workshop/workshop_panel.gd": {
+      "sha256": "1a84d90399e65d51ff419113d2a05a551d00879fd946a34998ac44bfaf6fe26e",
+      "requires": [
+        "scripts/integration/item_inspection.gd",
+        "scripts/ui/obsidian/gear_art.gd",
+        "scripts/ui/obsidian/menu.gd"
+      ]
+    },
+    "scripts/workshop_redesign/insert_preview.gd": {
+      "sha256": "eedcdf7eea27461ae14e0a0c50540ab29b8dbc22b8196a848e62770757d8f37a",
+      "requires": [
+        "scripts/integration/gem_bridge.gd"
+      ]
+    },
+    "scripts/workshop_redesign/workshop_view.gd": {
+      "sha256": "ce6617794e206318be8f2d64943dd98f5a84d0ea5ccf2ce3e70a37c5326dc9cb",
+      "requires": [
+        "scripts/ui/item_symbols.gd",
+        "scripts/ui/obsidian/menu.gd"
+      ]
+    },
+    "scripts/world/dungeon_minimap.gd": {
+      "sha256": "bb31580c004f823834fa2cab464c30445c8c80b9ad86d1b36350fdae11150181",
+      "requires": []
+    },
+    "scripts/world/dungeon_portal.gd": {
+      "sha256": "78a6486b738e56b2b0ae0ba92c0ae3bf4557dfcf02828b8663ed1a6003ee4c11",
+      "requires": []
+    },
+    "scripts/world/dungeon_view.gd": {
+      "sha256": "99e1177b7d9eac0a3b706394beaa431482a5b5fab2452fad8c261bc26e16c592",
+      "requires": [
+        "scripts/dungeons/dungeon_validator.gd"
+      ]
+    },
+    "scripts/world/refuge_view.gd": {
+      "sha256": "e3ea69fa6c48cb4930a02e25e4832849be43917eef1914560e576f5d41003c75",
+      "requires": [
+        "assets/edran_refuge_c/refuge.glb",
+        "scripts/dungeons/dungeon_catalog.gd",
+        "scripts/towns_c/district_art.gd",
+        "scripts/towns_c/quarter_plan.gd",
+        "scripts/towns_c/streets.gd",
+        "scripts/towns_c/town_life.gd",
+        "scripts/ui/obsidian/trade_sign.gd",
+        "scripts/world_detail/detail.gd"
+      ]
+    },
+    "scripts/world/region_v2_view.gd": {
+      "sha256": "6917c352b2d240f82cddf0558093898cafd991216fe5aff61c12fbf748a4918d",
+      "requires": [
+        "scripts/integration/world_v2_hub_projection.gd",
+        "scripts/integration/world_v2_scenery.gd",
+        "scripts/landscapes_c/landscape.gd",
+        "scripts/world/dungeon_view.gd",
+        "scripts/world_presentation_core/biome_style.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_core/world_catalog.gd": {
+      "sha256": "6488eb1e1486cee8d0152daaa6825a30ae405e2d23b5bde147d3c07d7ccbc1f2",
+      "requires": []
+    },
+    "scripts/world_core/world_travel.gd": {
+      "sha256": "5b2a06fce6855b1619893d9e6c49e452bd5f3387932b16a3568f00547af279e2",
+      "requires": [
+        "scripts/world_core/world_catalog.gd"
+      ]
+    },
+    "scripts/world_detail/detail.gd": {
+      "sha256": "50b0a20cd802da3119b69218c17582c7e0973b2dd7f1a884c4f3a2a65fb68d25",
+      "requires": [
+        "scripts/region_core/region_validator.gd",
+        "scripts/world_detail/prop_surface.gdshader",
+        "scripts/world_detail/terrain.gdshader",
+        "scripts/world_texture_presentation/world_materials.gd"
+      ]
+    },
+    "scripts/world_detail/prop_surface.gdshader": {
+      "sha256": "94ffefafcc58f067b1dc2a189177449b6b0b4212797cb452ed58a2f93a5cf494",
+      "requires": []
+    },
+    "scripts/world_detail/terrain.gdshader": {
+      "sha256": "a1546872e99b1d0526b600e73f720622224e32535d3816b368dadbf7d1e60de6",
+      "requires": []
+    },
+    "scripts/world_npc_core/catalog.gd": {
+      "sha256": "f11b63fd37ec29bcbe5408c3609ee034463d998c2d1275fb1983bbbb37f75b6f",
+      "requires": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/interior_core/interior_catalog.gd",
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/region_core/region_catalog.gd"
+      ]
+    },
+    "scripts/world_presentation_core/biome_style.gd": {
+      "sha256": "3895de4bb937f33fc6d1f1494c114128831e7fcc6da99e73667bfdab4465fca6",
+      "requires": []
+    },
+    "scripts/world_texture_presentation/world_materials.gd": {
+      "sha256": "90069453be0f6ef526745b554b0054d25b8c0c818372fb39a6ec4faa703dc1ff",
+      "requires": []
+    },
+    "scripts/world_v2/act_landmark_clearance/clearance.gd": {
+      "sha256": "7004bd491f30fdea7873fc46a0412e401763d1ec31fe5d8c749303566630e91c",
+      "requires": [
+        "scripts/world_v2/integration_fixtures/world_fixture.gd"
+      ]
+    },
+    "scripts/world_v2/activity_access_bridge_audit/access_map.gd": {
+      "sha256": "108413fb081070266d2d24aa9ee45d23fad7024df15ed6406e554b93ab85e408",
+      "requires": [
+        "scripts/activities/activity_catalog.gd",
+        "scripts/world_v2/campaign_objective_routes/objective_routes.gd"
+      ]
+    },
+    "scripts/world_v2/campaign_objective_routes/objective_routes.gd": {
+      "sha256": "2f4136c38262bfb43b80e3d5ed62a7272805ad0255ea62658dc264b8b703e8ec",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content.gd",
+        "scripts/world_v2/cross_act_travel/cross_act_travel.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/secret_candidates/secret_routes.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/cross_act_travel/cross_act_travel.gd": {
+      "sha256": "de32a89e16250fa361af6d6153938ea4f0458340458eb35164732e8a2bd35a6a",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/field_event_placement_runtime/placement.gd": {
+      "sha256": "2a0f9f5a80cdf0e5bba800dab30c3a8ec609e98368b171079aa3f0adddfff236",
+      "requires": []
+    },
+    "scripts/world_v2/hub_service_placements/hub_services.gd": {
+      "sha256": "f7a221a226506112e3dcdc6c4fb44f72f52932e75cd8bc13c0d1fb61291298e8",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/world_v2/hub_service_placements/service_references.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/reservation_index/reservation_index.gd",
+        "scripts/world_v2/secret_candidates/secret_routes.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/hub_service_placements/service_references.gd": {
+      "sha256": "10786815c8588df5457ba6814044d8145d8861fee34dd0393e11bb9c266e4963",
+      "requires": []
+    },
+    "scripts/world_v2/integration_fixtures/world_fixture.gd": {
+      "sha256": "5d6d90939edcd5c6d2ffac3fb0ba4993daaf31cc039ff1b7b9d4bc5861ea24be",
+      "requires": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content.gd",
+        "scripts/quest_content_v2/forest_content_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_layout.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/layout/hub_links/boundary.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_ii_data.gd": {
+      "sha256": "e861543a93e7676a2c0bfca72a647ebcd16d1a4aa08695676b8057e87cf466fc",
+      "requires": []
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd": {
+      "sha256": "4d59546eb66a87231cdd07f07ae70fbe1074f8bfb2ebe9a87344b23ac7f00e43",
+      "requires": [
+        "scripts/world_v2/layout/acts_ii_v/act_ii_data.gd",
+        "scripts/world_v2/layout/forest_layout.gd"
+      ]
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_iii_data.gd": {
+      "sha256": "639f8c1b07c7f16f744ac5702f004f2e1f661ed387868847c9d3a7d2bdb88538",
+      "requires": []
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd": {
+      "sha256": "aeeea8d3a61036ffe1436c7c05aa5524519439bd2fdb22767a39803e0671db1a",
+      "requires": [
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_data.gd"
+      ]
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_iv_data.gd": {
+      "sha256": "92295723cb4851b71fbc594493710e9bb4c4dae001b979b03732adef8b1436cb",
+      "requires": []
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd": {
+      "sha256": "35114c50a6c667e5f5e1e163dc574cd7319ae0c8ec9094d1cd01b1bd1ef6c60b",
+      "requires": [
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_data.gd"
+      ]
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_v_data.gd": {
+      "sha256": "b6f9fcef51418764d49b92baf8f60011e1430a31af657c68871be8c27038451c",
+      "requires": []
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_v_layout.gd": {
+      "sha256": "895341a1b75fed70c2d5321d9cbf443c976f00eefa452f4bcd9166daae81afc4",
+      "requires": [
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_data.gd"
+      ]
+    },
+    "scripts/world_v2/layout/forest_data.gd": {
+      "sha256": "2e934a6fb38227c08e075481a5570145919541da16541c37cdd07f5c37ac1d00",
+      "requires": []
+    },
+    "scripts/world_v2/layout/forest_layout.gd": {
+      "sha256": "5c3b45598235003b68b483d221975730661374d807a3d14603bbaeecb2e55792",
+      "requires": [
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/world_v2/layout/forest_data.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/layout/hub_links/boundary.gd": {
+      "sha256": "07d7fdd954c5803ed2c6cdf640e9895f859cffe026bc14254aeb06c9f123c171",
+      "requires": [
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/layout/hub_links/hub_layout.gd": {
+      "sha256": "c29681418fdae3704a4e1a5a81c64dab5bb8bb09929d847274b7390820287e25",
+      "requires": [
+        "scripts/world_v2/layout/forest_layout.gd"
+      ]
+    },
+    "scripts/world_v2/mixed_pack_revisit_placement/revisit.gd": {
+      "sha256": "4f4e4f37eca8a807abd5b725b356f38b31e24a17600e0a061846a99ece3959f3",
+      "requires": []
+    },
+    "scripts/world_v2/npc_route_service_access/access.gd": {
+      "sha256": "1d842e5cfa6daef36b3de0a5a80e994b3c9450c0cbd338710e56fc205e744a2e",
+      "requires": [
+        "scripts/world_v2/secret_candidates/secret_routes.gd"
+      ]
+    },
+    "scripts/world_v2/region_route_stress/itinerary.gd": {
+      "sha256": "1bb96c28f395cb57b076c1327c330bfef0d53071f7cad8f6b13a510426cadc3f",
+      "requires": [
+        "scripts/world_v2/cross_act_travel/cross_act_travel.gd",
+        "scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/reservation_index/reservation_index.gd": {
+      "sha256": "4384f919d623ca35637d4c26b2b3ce3aec538e14b1d15b839ea0571962557a90",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/runtime_adapter/runtime_adapter.gd": {
+      "sha256": "1e1d6fee98f050077d7f92c24f9d8378d3942fa0b476e3e29514f62aa1b249d9",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/secret_candidates/secret_data.gd": {
+      "sha256": "e78ad7bf47bb70ef812786efa9715d9320a56b751e31c914c592ab7d87db0a5e",
+      "requires": []
+    },
+    "scripts/world_v2/secret_candidates/secret_routes.gd": {
+      "sha256": "86472fb209abc2b71e5e7d5c5665d037ed09064ee152fda523776424c0adbd32",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/world_v2/secret_candidates/secret_data.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd": {
+      "sha256": "3cc6d7d8c443298c4592078810b28f0bb0b37d8ed9d52233b3b6d0a2681b0f61",
+      "requires": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/waypoint_core/catalog.gd",
+        "scripts/world_v2/cross_act_travel/cross_act_travel.gd",
+        "scripts/world_v2/hub_service_placements/hub_services.gd",
+        "scripts/world_v2/reservation_index/reservation_index.gd",
+        "scripts/world_v2/secret_candidates/secret_routes.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "scripts/world_v2/world_catalog.gd": {
+      "sha256": "56af5fd8d87487fe5c47a4a58c2a936fd707ce7b671aa2e326906a0ba4e65cac",
+      "requires": [
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_v2/world_data.gd"
+      ]
+    },
+    "scripts/world_v2/world_data.gd": {
+      "sha256": "93c60ea250374bcde7235c5032663b8d00b38669377f32a8c9824f059bb8bd1e",
+      "requires": []
+    },
+    "tests/world_v2/act_landmark_clearance/smoke.gd": {
+      "sha256": "40f4c690572a870c643430ac6053068cda1f50c7f87a41a7fa200afded52841c",
+      "requires": [
+        "scripts/landscapes_c/vistas.gd",
+        "scripts/world/region_v2_view.gd",
+        "scripts/world_v2/act_landmark_clearance/clearance.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "tests/world_v2/activity_access_bridge_audit/smoke.gd": {
+      "sha256": "9b696e8baf45a47e685e584eae59a7fc7d6290bbb949298efcfdfdd42dc9273f",
+      "requires": [
+        "scripts/quest_content_v2/acts_ii_v/act_content_data.gd",
+        "scripts/world_v2/activity_access_bridge_audit/access_map.gd",
+        "tools/world_v2/combat_preview.tscn"
+      ]
+    },
+    "tests/world_v2/field_event_placement_runtime/smoke.gd": {
+      "sha256": "4d90c4e9f5a66b2f74e56bd13367451595a7795b2146af602df2810651c7f93e",
+      "requires": [
+        "scripts/integration/region_population.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/world_v2/field_event_placement_runtime/placement.gd"
+      ]
+    },
+    "tests/world_v2/mixed_pack_revisit_placement/smoke.gd": {
+      "sha256": "18cb3645f09adf328969095a4ef05d4d2ba5113116ad26b5c588247a9974846b",
+      "requires": [
+        "scripts/input_actions.gd",
+        "scripts/integration/combat_bridge.gd",
+        "scripts/integration/world_v2_population.gd",
+        "scripts/player.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/mixed_pack_revisit_placement/revisit.gd"
+      ]
+    },
+    "tests/world_v2/npc_route_service_access/smoke.gd": {
+      "sha256": "0dd3fb1b534795b32613830a60763bec2076befc26792013b9197a91c2231fc0",
+      "requires": [
+        "scripts/expeditions_c/hub_directory.gd",
+        "scripts/towns_c/streets.gd",
+        "scripts/world/refuge_view.gd",
+        "scripts/world_v2/npc_route_service_access/access.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "tests/world_v2/region_route_stress/smoke.gd": {
+      "sha256": "f80721e1fd3daf6c0abc0911be1ba69ab296210c047b7bb78b94d8b57648dd6d",
+      "requires": [
+        "scripts/world_v2/region_route_stress/itinerary.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "tests/world_v2/waypoint_route_acceptance/expanded.json": {
+      "sha256": "50b9196ffc939ced14d412212098d164d64a2c484933e7d7614ac95d44690a22",
+      "requires": []
+    },
+    "tests/world_v2/waypoint_route_acceptance/oracle.mjs": {
+      "sha256": "c075eeb756bef90ef05ed079ae25240c6746146031e6b52fa70ac1246ab964d9",
+      "requires": []
+    },
+    "tests/world_v2/waypoint_route_acceptance/original.json": {
+      "sha256": "eedf92d13ecca5ae55f9cfa2ef8181ed9d8ccb577ff70cee08720a011d568304",
+      "requires": []
+    },
+    "tests/world_v2/waypoint_route_acceptance/smoke.gd": {
+      "sha256": "78d0dbda8c05b153568c099bac4f301f70022557b68b98d29c31fae74b9b2de4",
+      "requires": [
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    },
+    "tools/world_v2/combat_preview.gd": {
+      "sha256": "61593d21409ffd7d9f4cf62eaf7a825c45a9debd4b2a75f0a47cfec6ce4c24cb",
+      "requires": [
+        "scripts/activities/activity_catalog.gd",
+        "scripts/activities/contract_board.gd",
+        "scripts/character/class_catalog.gd",
+        "scripts/input_actions.gd",
+        "scripts/integration/combat_bridge.gd",
+        "scripts/integration/skill_authority.gd",
+        "scripts/integration/skill_runtime.gd",
+        "scripts/integration/world_v2_character_checkpoint.gd",
+        "scripts/integration/world_v2_complete_checkpoint.gd",
+        "scripts/integration/world_v2_dungeon_pilot.gd",
+        "scripts/integration/world_v2_endgame.gd",
+        "scripts/integration/world_v2_journey.gd",
+        "scripts/integration/world_v2_nested_activity.gd",
+        "scripts/integration/world_v2_population.gd",
+        "scripts/integration/world_v2_regional_events.gd",
+        "scripts/integration/world_v2_rewards.gd",
+        "scripts/integration/world_v2_rift_pilot.gd",
+        "scripts/loot_progression_v2/backpack.gd",
+        "scripts/loot_progression_v2/hub_services.gd",
+        "scripts/player.gd",
+        "scripts/presentation_v2/v2_rebirth_preview/preview.gd",
+        "scripts/presentation_v2/v2_rift_progress_view/progress.gd",
+        "scripts/presentation_v2/v2_season_journal_view/journal.gd",
+        "scripts/progression/balance_bridge.gd",
+        "scripts/progression/progression.gd",
+        "scripts/skill_core/skill_catalog.gd",
+        "scripts/ui/obsidian/skin.gd",
+        "scripts/ui/skill_panel.gd",
+        "scripts/ui/world_v2_contract_panel.gd",
+        "scripts/ui/world_v2_explorer_map.gd",
+        "scripts/ui/world_v2_skill_bar.gd",
+        "scripts/world/dungeon_minimap.gd",
+        "tools/world_v2/physical_preview.gd"
+      ]
+    },
+    "tools/world_v2/combat_preview.tscn": {
+      "sha256": "75b15018a18a1f05af787f214b0e5a0c8430bfe5426217844167897f39a5efd5",
+      "requires": [
+        "tools/world_v2/combat_preview.gd"
+      ]
+    },
+    "tools/world_v2/physical_preview.gd": {
+      "sha256": "9a3a75952fe86264eaa86e683967b50986ac9dedea7329d3083b7e1f97acf728",
+      "requires": [
+        "scripts/world/region_v2_view.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ]
+    }
+  }
+}
