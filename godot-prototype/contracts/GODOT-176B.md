@@ -1,0 +1,3 @@
+# GODOT-176B · Previsualización segura de formaciones mixtas
+
+En scripts/integration/world_v2_population.gd, antes de Formation.arrange en tick, probar revisit.gd preview(view,key,rows,saved,dead,occupied,arrange) con filas pendientes, supervivientes de ese grupo, IDs derrotados, vecinos y el Callable Formation.arrange. No incluir los supervivientes del propio grupo dos veces en occupied. Devuelve {} ante identidad inconsistente, ok falso si debe diferirse o posiciones por ID y plan en una copia. Verifica suelo y puertas con 13 muestras del recorrido de patrulla. Usar en QA, sin duplicar la decisión de aparición en producción.
