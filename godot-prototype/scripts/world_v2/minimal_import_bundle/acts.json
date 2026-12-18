@@ -1,0 +1,605 @@
+{
+  "acts": [
+    {
+      "act": 1,
+      "entry": "scripts/world_v2/act1_compatibility/compatibility.gd",
+      "level": 1,
+      "method": "compare",
+      "paths": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/encounter_ecology_v2/ecology_data.gd",
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/landmark_core/catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content_data.gd",
+        "scripts/quest_content_v2/forest_content.gd",
+        "scripts/quest_content_v2/forest_content_data.gd",
+        "scripts/region_core/encounter_director.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/regional_activity_content/catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd",
+        "scripts/slice_quest_core/catalog.gd",
+        "scripts/waypoint_core/catalog.gd",
+        "scripts/waypoint_core/projection.gd",
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_v2/act1_compatibility/compatibility.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_layout.gd",
+        "scripts/world_v2/layout/forest_data.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/layout/hub_links/boundary.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+        "scripts/world_v2/world_catalog.gd",
+        "scripts/world_v2/world_data.gd"
+      ],
+      "zone": "f0"
+    },
+    {
+      "act": 2,
+      "entry": "scripts/world_v2/act2_adapter/act_adapter.gd",
+      "level": 15,
+      "method": "project",
+      "paths": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/encounter_ecology_v2/ecology_data.gd",
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/landmark_core/catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content_data.gd",
+        "scripts/quest_content_v2/forest_content.gd",
+        "scripts/quest_content_v2/forest_content_data.gd",
+        "scripts/region_core/encounter_director.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/regional_activity_content/catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd",
+        "scripts/slice_quest_core/catalog.gd",
+        "scripts/waypoint_core/catalog.gd",
+        "scripts/waypoint_core/projection.gd",
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_v2/act2_adapter/act_adapter.gd",
+        "scripts/world_v2/act2_adapter/import_manifest.gd",
+        "scripts/world_v2/act2_adapter/shared_act_adapter.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_layout.gd",
+        "scripts/world_v2/layout/forest_data.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/layout/hub_links/boundary.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+        "scripts/world_v2/world_catalog.gd",
+        "scripts/world_v2/world_data.gd"
+      ],
+      "zone": "f1"
+    },
+    {
+      "act": 3,
+      "entry": "scripts/world_v2/act3_adapter/act_adapter.gd",
+      "level": 29,
+      "method": "project",
+      "paths": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/encounter_ecology_v2/ecology_data.gd",
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/landmark_core/catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content_data.gd",
+        "scripts/quest_content_v2/forest_content.gd",
+        "scripts/quest_content_v2/forest_content_data.gd",
+        "scripts/region_core/encounter_director.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/regional_activity_content/catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd",
+        "scripts/slice_quest_core/catalog.gd",
+        "scripts/waypoint_core/catalog.gd",
+        "scripts/waypoint_core/projection.gd",
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_v2/act2_adapter/shared_act_adapter.gd",
+        "scripts/world_v2/act3_adapter/act_adapter.gd",
+        "scripts/world_v2/act3_adapter/import_manifest.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_layout.gd",
+        "scripts/world_v2/layout/forest_data.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/layout/hub_links/boundary.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+        "scripts/world_v2/world_catalog.gd",
+        "scripts/world_v2/world_data.gd"
+      ],
+      "zone": "f2"
+    },
+    {
+      "act": 4,
+      "entry": "scripts/world_v2/act4_adapter/act_adapter.gd",
+      "level": 43,
+      "method": "project",
+      "paths": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/encounter_ecology_v2/ecology_data.gd",
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/landmark_core/catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content_data.gd",
+        "scripts/quest_content_v2/forest_content.gd",
+        "scripts/quest_content_v2/forest_content_data.gd",
+        "scripts/region_core/encounter_director.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/regional_activity_content/catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd",
+        "scripts/slice_quest_core/catalog.gd",
+        "scripts/waypoint_core/catalog.gd",
+        "scripts/waypoint_core/projection.gd",
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_v2/act2_adapter/shared_act_adapter.gd",
+        "scripts/world_v2/act4_adapter/act_adapter.gd",
+        "scripts/world_v2/act4_adapter/import_manifest.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_layout.gd",
+        "scripts/world_v2/layout/forest_data.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/layout/hub_links/boundary.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+        "scripts/world_v2/world_catalog.gd",
+        "scripts/world_v2/world_data.gd"
+      ],
+      "zone": "f3"
+    },
+    {
+      "act": 5,
+      "entry": "scripts/world_v2/act5_adapter/act_adapter.gd",
+      "level": 57,
+      "method": "project",
+      "paths": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/encounter_ecology_v2/ecology_data.gd",
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/landmark_core/catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content_data.gd",
+        "scripts/quest_content_v2/forest_content.gd",
+        "scripts/quest_content_v2/forest_content_data.gd",
+        "scripts/region_core/encounter_director.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/regional_activity_content/catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd",
+        "scripts/slice_quest_core/catalog.gd",
+        "scripts/waypoint_core/catalog.gd",
+        "scripts/waypoint_core/projection.gd",
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_v2/act2_adapter/shared_act_adapter.gd",
+        "scripts/world_v2/act5_adapter/act_adapter.gd",
+        "scripts/world_v2/act5_adapter/import_manifest.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_layout.gd",
+        "scripts/world_v2/layout/forest_data.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/layout/hub_links/boundary.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+        "scripts/world_v2/world_catalog.gd",
+        "scripts/world_v2/world_data.gd"
+      ],
+      "zone": "f4"
+    }
+  ],
+  "files": {
+    "scripts/activities/activity_rules.gd": {
+      "deps": [],
+      "sha256": "cf1e685b1865d0123d0af830f4283d176ff7f0605ef62b21a9919269ed9410c8"
+    },
+    "scripts/campaign_core/campaign_catalog.gd": {
+      "deps": [
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ],
+      "sha256": "053b7b35bcd8b4da4b2912751963bf59e2553bec66339bcc3a7c61b3cf641d6b"
+    },
+    "scripts/encounter_core/creature_catalog.gd": {
+      "deps": [
+        "scripts/region_core/region_catalog.gd"
+      ],
+      "sha256": "38acf8b6393f6f054f5e3a13ac22895e7b4a6a98dfca652331393975978019db"
+    },
+    "scripts/encounter_ecology_v2/ecology.gd": {
+      "deps": [
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology_data.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/waypoint_core/projection.gd"
+      ],
+      "sha256": "55e5ea64ad24d89108a55eebea4c4fa1cc47eeb18684baefbb7ca6ebb8b44d22"
+    },
+    "scripts/encounter_ecology_v2/ecology_data.gd": {
+      "deps": [],
+      "sha256": "2765d7594b7974d53c5b37bd5e51b2420db702bfd9884a6975873a0f29206161"
+    },
+    "scripts/interior_core/service_catalog.gd": {
+      "deps": [],
+      "sha256": "4c508fb7d58fb2388582f98065957d593eb443072b2773f6c0f3702cf3c1b216"
+    },
+    "scripts/landmark_core/catalog.gd": {
+      "deps": [
+        "scripts/region_core/region_catalog.gd"
+      ],
+      "sha256": "c6361c45c47e339e796536f3c5dd9681a34204608cbbc2a4d4cee0fe35c89f11"
+    },
+    "scripts/open_world_content/catalog.gd": {
+      "deps": [
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ],
+      "sha256": "cf2410e14b88ecb20ceb93b9a3ec9cd21ae0e25c26cfc76459e328b458a55e0f"
+    },
+    "scripts/open_world_content/planner.gd": {
+      "deps": [
+        "scripts/open_world_content/catalog.gd",
+        "scripts/region_core/region_validator.gd"
+      ],
+      "sha256": "30c93dab8ff611c3bce6c7ed6c06436b051ba3d3aae730dafed0ab9ae5ec8594"
+    },
+    "scripts/quest_content_v2/acts_ii_v/act_content.gd": {
+      "deps": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content_data.gd",
+        "scripts/quest_content_v2/forest_content.gd",
+        "scripts/regional_activity_content/catalog.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ],
+      "sha256": "cc5b9131f7f5eb7f792d8498689d3ba3d028d5161a6c75c5956f0ab688dd3be9"
+    },
+    "scripts/quest_content_v2/acts_ii_v/act_content_data.gd": {
+      "deps": [],
+      "sha256": "ea253c7b369e50a8718eb7b26f9fa54d8a9972777ac874a8eae3e85f06ac37ce"
+    },
+    "scripts/quest_content_v2/forest_content.gd": {
+      "deps": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/quest_content_v2/forest_content_data.gd",
+        "scripts/regional_activity_content/catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd",
+        "scripts/slice_quest_core/catalog.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ],
+      "sha256": "21e3403f88abdbbab6a2ee5377c59e8dc4a4a14bbec2073ea53311f250c891f4"
+    },
+    "scripts/quest_content_v2/forest_content_data.gd": {
+      "deps": [],
+      "sha256": "d74de4835d563508d607aa6baf9b908da45d701d9eeb1633980bb8453a8b8585"
+    },
+    "scripts/region_core/encounter_director.gd": {
+      "deps": [
+        "scripts/region_core/region_catalog.gd"
+      ],
+      "sha256": "a708963f4c3f67a42ec7bc5d9ef6c2a021e323071d89e791271b2bc4edc65b0f"
+    },
+    "scripts/region_core/region_catalog.gd": {
+      "deps": [
+        "scripts/world_core/world_catalog.gd"
+      ],
+      "sha256": "eb6f6d9fd94acbe05d65cb71bb1ced9fceca8b3f735e613ea884660397993f1a"
+    },
+    "scripts/region_core/region_generator.gd": {
+      "deps": [
+        "scripts/region_core/encounter_director.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ],
+      "sha256": "68bc6ff3619f502de1976ec6a324a79d27ae1185cde2ec52cf14e36589b1eaf0"
+    },
+    "scripts/region_core/region_validator.gd": {
+      "deps": [
+        "scripts/region_core/encounter_director.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/world_core/world_catalog.gd"
+      ],
+      "sha256": "61f88e7d3c9320515c6d010d5e39bd91e34a38255fa4a0f0ad24b81f62c6053f"
+    },
+    "scripts/regional_activity_content/catalog.gd": {
+      "deps": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/regional_event_core/event_catalog.gd"
+      ],
+      "sha256": "2694ff2fcbae17bdaa93a1746142912e7272a5e4c14af5a1a5b05260ac3fb6a4"
+    },
+    "scripts/regional_event_core/event_catalog.gd": {
+      "deps": [
+        "scripts/open_world_content/catalog.gd",
+        "scripts/region_core/region_catalog.gd"
+      ],
+      "sha256": "6f630953a76ccac6f1e39e7decb7b68f205a75595656091f68046fd5eabe250c"
+    },
+    "scripts/slice_quest_core/catalog.gd": {
+      "deps": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/interior_core/service_catalog.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ],
+      "sha256": "046307a2525c19597d898faa71be4b7cd7648b33cd8b84961c4fb0ddba24955e"
+    },
+    "scripts/waypoint_core/catalog.gd": {
+      "deps": [
+        "scripts/landmark_core/catalog.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_core/world_catalog.gd"
+      ],
+      "sha256": "124a46c98b57293c98b8cc20f2834c08c05f841a6baf0b09e385ee4385dd1e6f"
+    },
+    "scripts/waypoint_core/projection.gd": {
+      "deps": [
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/waypoint_core/catalog.gd"
+      ],
+      "sha256": "73c873ad42bf798579b7a73c3b7d674eda8803c960e1958541eea62f92d94f02"
+    },
+    "scripts/world_core/world_catalog.gd": {
+      "deps": [],
+      "sha256": "6488eb1e1486cee8d0152daaa6825a30ae405e2d23b5bde147d3c07d7ccbc1f2"
+    },
+    "scripts/world_v2/act1_compatibility/compatibility.gd": {
+      "deps": [
+        "scripts/open_world_content/catalog.gd",
+        "scripts/open_world_content/planner.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/region_core/region_generator.gd",
+        "scripts/region_core/region_validator.gd",
+        "scripts/waypoint_core/projection.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd"
+      ],
+      "sha256": "a5afd7fec997e21774d2f84e8f6505fdc39d8f5f2e3d3f98965abc030c00f145"
+    },
+    "scripts/world_v2/act2_adapter/act_adapter.gd": {
+      "deps": [
+        "scripts/world_v2/act2_adapter/import_manifest.gd",
+        "scripts/world_v2/act2_adapter/shared_act_adapter.gd"
+      ],
+      "sha256": "6418d7ce0d024fa140ea9e6696bf487c782c040431b9641e0821993c4767867f"
+    },
+    "scripts/world_v2/act2_adapter/import_manifest.gd": {
+      "deps": [],
+      "sha256": "5fed66a1d4271e9054d60ef88ddf5e6c4a88a9c8992d5c7ad8e2582812180eb7"
+    },
+    "scripts/world_v2/act2_adapter/shared_act_adapter.gd": {
+      "deps": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/runtime_adapter/runtime_adapter.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ],
+      "sha256": "bd1dd6a429165804fb4c40785c1f25262b00d599876132a2e9e4f328531beccb"
+    },
+    "scripts/world_v2/act3_adapter/act_adapter.gd": {
+      "deps": [
+        "scripts/world_v2/act2_adapter/shared_act_adapter.gd",
+        "scripts/world_v2/act3_adapter/import_manifest.gd"
+      ],
+      "sha256": "ecf3bc8bc2b41e21551bf2e1b7bab0f6ae593edf4d6b3e160c77de5c881010d9"
+    },
+    "scripts/world_v2/act3_adapter/import_manifest.gd": {
+      "deps": [],
+      "sha256": "13ad29a21f89087d7151aab6e88e2e090c06e7228440cb49e2870b30aeed5138"
+    },
+    "scripts/world_v2/act4_adapter/act_adapter.gd": {
+      "deps": [
+        "scripts/world_v2/act2_adapter/shared_act_adapter.gd",
+        "scripts/world_v2/act4_adapter/import_manifest.gd"
+      ],
+      "sha256": "600a55b06aca3b6dfc0fe4aded60c0d61293efdd9a756835a4d6259e6b0214cf"
+    },
+    "scripts/world_v2/act4_adapter/import_manifest.gd": {
+      "deps": [],
+      "sha256": "1909844fe970ecbfa68f28197b853266622caa7735d8cdbb67a88cba1d926c22"
+    },
+    "scripts/world_v2/act5_adapter/act_adapter.gd": {
+      "deps": [
+        "scripts/world_v2/act2_adapter/shared_act_adapter.gd",
+        "scripts/world_v2/act5_adapter/import_manifest.gd"
+      ],
+      "sha256": "99f9f4474214a5ba1e57f54c2e3197a2125e35dfdf96b8b08986f21fb8e121de"
+    },
+    "scripts/world_v2/act5_adapter/import_manifest.gd": {
+      "deps": [],
+      "sha256": "643b733e0d088ca51adfa90bc826c55b1cd566b2c61a9b11aa44a3f65c955d57"
+    },
+    "scripts/world_v2/integration_fixtures/world_fixture.gd": {
+      "deps": [
+        "scripts/campaign_core/campaign_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/quest_content_v2/acts_ii_v/act_content.gd",
+        "scripts/quest_content_v2/forest_content_data.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_layout.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/layout/hub_links/boundary.gd",
+        "scripts/world_v2/layout/hub_links/hub_layout.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ],
+      "sha256": "5d6d90939edcd5c6d2ffac3fb0ba4993daaf31cc039ff1b7b9d4bc5861ea24be"
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_ii_data.gd": {
+      "deps": [],
+      "sha256": "e861543a93e7676a2c0bfca72a647ebcd16d1a4aa08695676b8057e87cf466fc"
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd": {
+      "deps": [
+        "scripts/world_v2/layout/acts_ii_v/act_ii_data.gd",
+        "scripts/world_v2/layout/forest_layout.gd"
+      ],
+      "sha256": "4d59546eb66a87231cdd07f07ae70fbe1074f8bfb2ebe9a87344b23ac7f00e43"
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_iii_data.gd": {
+      "deps": [],
+      "sha256": "639f8c1b07c7f16f744ac5702f004f2e1f661ed387868847c9d3a7d2bdb88538"
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_iii_layout.gd": {
+      "deps": [
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iii_data.gd"
+      ],
+      "sha256": "aeeea8d3a61036ffe1436c7c05aa5524519439bd2fdb22767a39803e0671db1a"
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_iv_data.gd": {
+      "deps": [],
+      "sha256": "92295723cb4851b71fbc594493710e9bb4c4dae001b979b03732adef8b1436cb"
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_iv_layout.gd": {
+      "deps": [
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_iv_data.gd"
+      ],
+      "sha256": "35114c50a6c667e5f5e1e163dc574cd7319ae0c8ec9094d1cd01b1bd1ef6c60b"
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_v_data.gd": {
+      "deps": [],
+      "sha256": "b6f9fcef51418764d49b92baf8f60011e1430a31af657c68871be8c27038451c"
+    },
+    "scripts/world_v2/layout/acts_ii_v/act_v_layout.gd": {
+      "deps": [
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/acts_ii_v/act_v_data.gd"
+      ],
+      "sha256": "895341a1b75fed70c2d5321d9cbf443c976f00eefa452f4bcd9166daae81afc4"
+    },
+    "scripts/world_v2/layout/forest_data.gd": {
+      "deps": [],
+      "sha256": "2e934a6fb38227c08e075481a5570145919541da16541c37cdd07f5c37ac1d00"
+    },
+    "scripts/world_v2/layout/forest_layout.gd": {
+      "deps": [
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/world_v2/layout/forest_data.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ],
+      "sha256": "5c3b45598235003b68b483d221975730661374d807a3d14603bbaeecb2e55792"
+    },
+    "scripts/world_v2/layout/hub_links/boundary.gd": {
+      "deps": [
+        "scripts/world_v2/layout/acts_ii_v/act_ii_layout.gd",
+        "scripts/world_v2/layout/forest_layout.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ],
+      "sha256": "07d7fdd954c5803ed2c6cdf640e9895f859cffe026bc14254aeb06c9f123c171"
+    },
+    "scripts/world_v2/layout/hub_links/hub_layout.gd": {
+      "deps": [
+        "scripts/world_v2/layout/forest_layout.gd"
+      ],
+      "sha256": "c29681418fdae3704a4e1a5a81c64dab5bb8bb09929d847274b7390820287e25"
+    },
+    "scripts/world_v2/runtime_adapter/runtime_adapter.gd": {
+      "deps": [
+        "scripts/activities/activity_rules.gd",
+        "scripts/encounter_core/creature_catalog.gd",
+        "scripts/encounter_ecology_v2/ecology.gd",
+        "scripts/open_world_content/catalog.gd",
+        "scripts/region_core/region_catalog.gd",
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_v2/integration_fixtures/world_fixture.gd",
+        "scripts/world_v2/world_catalog.gd"
+      ],
+      "sha256": "1e1d6fee98f050077d7f92c24f9d8378d3942fa0b476e3e29514f62aa1b249d9"
+    },
+    "scripts/world_v2/world_catalog.gd": {
+      "deps": [
+        "scripts/world_core/world_catalog.gd",
+        "scripts/world_v2/world_data.gd"
+      ],
+      "sha256": "56af5fd8d87487fe5c47a4a58c2a936fd707ce7b671aa2e326906a0ba4e65cac"
+    },
+    "scripts/world_v2/world_data.gd": {
+      "deps": [],
+      "sha256": "93c60ea250374bcde7235c5032663b8d00b38669377f32a8c9824f059bb8bd1e"
+    }
+  },
+  "schema": "edran-act-import-1"
+}
