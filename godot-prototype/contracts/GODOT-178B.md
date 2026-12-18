@@ -1,0 +1,5 @@
+# GODOT-178B · Orden de integración y verificación de dependencias de B
+
+Usar handoff.gd inspect(read_manifest()) en QA sobre 130A.4. El orden de manifest.json empieza por desbloquear 095B y continúa con formación, eventos, rutas, paisaje, servicios y actividades. Cada fila tiene el consumidor, firma, SHA de B, prueba y huellas SHA-256. El índice files permite recorrer las dependencias estáticas por requires. No cubre las rutas construidas dinámicamente. Balance y Loot se montan desde la distribución indicada.
+
+Para iniciar, revisar tests/world_v2/priority_b_integration_handoff/activate_171B.diff y comprobarlo desde la raíz del repositorio con git apply --check. Reemplaza los dos archivos de 095B y añade sus dos referencias. El oracle anterior ya está importado. Inspeccionar conflictos antes de copiar, especialmente si cambió la población. 175B consume 171B. Las discrepancias de h0 y f4 sólo aparecieron con miembros fijos. Para 173B la segunda entrada es refuge(extent,solids,locations,spawn,circuits). El enlace del NPC de 177B sigue pendiente de A. 179B y 180B tienen otra referencia, 132A.1, y no forman parte de este parche.
