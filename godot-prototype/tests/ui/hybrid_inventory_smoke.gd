@@ -54,7 +54,7 @@ func run()->void:
 		for button in inv._bag_grid.get_children()+inv._gear_grid.get_children():
 			if button.disabled: continue
 			await click(button)
-			check(inv._layout.inspector.is_visible_in_tree() and bounds.encloses(inv._layout.inspector.get_global_rect()),"inspect without leaving the inventory")
+			check(inv._layout.inspector.is_visible_in_tree() and bounds.encloses(inv._layout.inspector.get_global_rect()),"inspect without leaving the inventory | viewport="+str(bounds)+" visible="+str(inv._layout.inspector.is_visible_in_tree())+" rect="+str(inv._layout.inspector.get_global_rect())+" key="+str(inv._selected_key)+" panel="+str(inv.panel.get_global_rect())+" page="+str(inv._layout.page.get_global_rect()))
 			check(not inv._layout.inspector.get_global_rect().intersects(inv._layout.page.get_global_rect()),"side comparison clear of all slots")
 			await click(inv._layout.dismiss)
 			check(not inv._layout.inspector.visible and inv.panel.visible,"back returns to the grid")
