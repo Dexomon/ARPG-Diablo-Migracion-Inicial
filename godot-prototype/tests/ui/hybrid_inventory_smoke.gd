@@ -56,6 +56,7 @@ func run()->void:
 			await click(button)
 			check(inv._layout.inspector.is_visible_in_tree() and bounds.encloses(inv._layout.inspector.get_global_rect()),"inspect without leaving the inventory | viewport="+str(bounds)+" visible="+str(inv._layout.inspector.is_visible_in_tree())+" rect="+str(inv._layout.inspector.get_global_rect())+" key="+str(inv._selected_key)+" panel="+str(inv.panel.get_global_rect())+" page="+str(inv._layout.page.get_global_rect()))
 			check(not inv._layout.inspector.get_global_rect().intersects(inv._layout.page.get_global_rect()),"side comparison clear of all slots")
+			check(inv._layout.inspector.get_global_rect().grow(.5).encloses(inv._layout.actions.get_global_rect()) and inv._layout.inspector.get_global_rect().grow(.5).encloses(inv._layout.body_scroll.get_global_rect()),"fixed actions and scroll body inside inspector")
 			await click(inv._layout.dismiss)
 			check(not inv._layout.inspector.visible and inv.panel.visible,"back returns to the grid")
 			break
