@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-137A.1",
+  "release": "GODOT-137A.2",
   "distributionBase": "971b9747fdab60c25e51bd0897a6b4c016c5e7ac",
   "sourceBase": "8c7e17dc982abeb20efc4661fcfd436f69680ede",
-  "sourceCommit": "05664ac6f7c688da3dff158280f2be8a18ff1259",
+  "sourceCommit": "bd0452a952f88c5668c1d5d3e3efac93736308a5",
   "promote": true,
   "criticalSuites": [
     "tests/ui/hybrid_inventory_smoke.gd",
