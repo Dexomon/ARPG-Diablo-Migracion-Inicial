@@ -1,4 +1,6 @@
 extends Control
+const Pins = preload("res://scripts/roadside_c/pins.gd")
+var travelers: Callable
 ## Session-only map renderer. V2 geometry comes from the physical projection;
 ## never generate terrain or expose positions of undiscovered objects.
 const RADIUS:=4
@@ -159,6 +161,7 @@ func _draw()->void:
 		var c:=Vector2i(_waypoint.x,_waypoint.y)
 		if _seen.has(c) and bounds.has_point(Vector2(c)):
 			_mark(_point(c,source,origin,scale),4,5)
+	Pins.draw(self,travelers,_seen,bounds,origin,scale)
 	if bounds.has_point(Vector2(_cell)):
 		_mark(_point(_cell,source,origin,scale),0,4.5)
 	if _overview:

@@ -172,7 +172,7 @@ func _build_guidance(zone: String, obj: Dictionary) -> String:
 		if destination == "town": return "Explorá el Refugio."
 		if destination.begins_with("i"):
 			return "E en %s." % Catalog.World.get_zone(destination).name
-		return "E en Camino al mundo → %s." % Catalog.World.display_name("f"+str(obj.act))
+		return "E en Camino al mundo (puerta sur) → %s." % Catalog.World.display_name("f"+str(obj.act))
 	if zone == destination:
 		match obj.kind:
 			"interact", "talk":

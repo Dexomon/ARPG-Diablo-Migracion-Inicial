@@ -29,6 +29,7 @@ var _debrief_pending := false
 var _started := false
 var _initializing := true
 var _stage: Node
+var _travelers := {}
 var _region_title := ""
 var _hud_elapsed := 0.0
 var _last_stash := 0
@@ -163,6 +164,7 @@ func _service_unavailable() -> void:
 	_prize = "Servicio no disponible · Volvé a intentarlo"
 
 func _start_session() -> void:
+	_travelers.clear()
 	_started = true
 	_debrief_pending = false
 	_trail = Trail.new()
@@ -206,6 +208,9 @@ func _stage_changed() -> void:
 		_dungeon.defeat_recorded.connect(_display.kill)
 	else:
 		_stage = _view
+		if is_instance_valid(_view.encounters):
+			_view.encounters.bind_session(_actor as Node3D,_travelers,_camp_left)
+			_view.encounters.attach_map(_map)
 		_exit_guide.bind({})
 		_region_title = str(_regions[_choice.selected].name)
 		var enabled := ["tablon-quests", "mapa-routes"]
@@ -426,6 +431,31 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("refuge") and not is_instance_valid(_dungeon):
 		_trail.flip()
 
+func _camp_left(ids: Array) -> int:
+	if not is_instance_valid(_population): return ids.size()
+	var dead := _population.defeated_ids()
+	var left := ids.size()
+	for id in ids:
+		if id in dead: left -= 1
+	return left
+
+func _use_traveler() -> bool:
+	if _has_panel() or not is_instance_valid(_view) or _stage!=_view or is_instance_valid(_dungeon):
+		return false
+	var p := _actor as Player
+	if p==null or _busy(p) or not is_instance_valid(_view.encounters): return false
+	if not _view.gate_near(p.global_position).is_empty() or not _near_dungeon().is_empty(): return false
+	var visit := _view.encounters.interact()
+	if visit.is_empty(): return false
+	if visit.has("message"):
+		_prize = visit.message
+		_prize_time = 3.0
+	else:
+		_display.hide()
+		_feedback.tick(0.0,true,_zone_key,_biome,p,_stage as Node3D)
+		_menu.traveler(visit)
+	return true
+
 func _use_post() -> bool:
 	if _has_panel() or not _hub_contracts_available() or _view != _stage:
 		return false
@@ -446,7 +476,7 @@ func _use_post() -> bool:
 func _physics_process(delta: float) -> void:
 	if not _started or _menu.visible:
 		return
-	if Input.is_action_just_pressed("interact") and _use_post():
+	if Input.is_action_just_pressed("interact") and (_use_post() or _use_traveler()):
 		return
 	super._physics_process(delta)
 	var p := _actor as Player
@@ -517,6 +547,9 @@ func _render_hud(elapsed: float) -> void:
 			hint = event_hint
 		elif hint.is_empty():
 			hint = "H · Cambiar rumbo     Tab · Mapa     I · Mochila     K · Habilidades"
+		if is_instance_valid(_view.encounters):
+			var visitor := _view.encounters.contact()
+			if not visitor.is_empty(): hint = "E · "+visitor.text
 		if not _travel_prompt.text.is_empty():
 			hint = _travel_prompt.text
 			var gate := _view.gate_near(p.global_position)
