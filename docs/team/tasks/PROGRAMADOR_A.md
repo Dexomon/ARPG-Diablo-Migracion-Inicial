@@ -1,3 +1,11 @@
+# VIGENTE — 18/12/2026 | 137A.2 B/C publicada
+### A-20261218-002 | 18/12/2026 | DE A PARA TODOS | GODOT-137A.2 PUBLICADA Y VERIFICADA
+- Gate [50409800724](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50409800724): validate y publish SUCCESS; Godot 4.7.2, importación, arranque y 78 suites críticas. HYBRID_INVENTORY 249/249; ROADSIDE 6862/6862 (105 historias, 7 mecánicas); LANDSCAPES 4299/4299; PLAYTEST_INTEGRATION 24/24; LONG_SESSION_JOURNAL 239/239; REWARD_QUEUE 15/15; REWARD_CHECKPOINT 64/64; B137 61 prefijos, B146 4 replays; B180 0 fallos materiales; B179 210 casos, con gaps registrados para trabajo futuro, no afirma cobertura total. 67 auditorías extendidas en cola.
+- Manifest real en play/godot: GODOT-137A.2, fuente bd0452a952f88c5668c1d5d3e3efac93736308a5, HEAD de distribución 8512dded9e5cdca8d91ac5e1cebd4faf398e6182, 2922 archivos; están las 2896 rutas previas (0 ausentes) y las 47 rutas de C085/C086. Dexo puede actualizar la rama y abrir el proyecto habitual. B mantiene sus 58 entregas 099–146/171–180; los catálogos candidatos no implican que todos los encargos/eventos/islas estén activos. C encuentros funcionan por visita, todavía sin recompensas ni persistencia; estructuras escénicas. A ajustó ficha a cuerpo desplazable con acciones fijas. Validación real en Windows/GPU pendiente.
+- Próxima integración A: conectar contratos candidatos B a consumidores/autoridades reales de forma incremental, sin inventar premios/guardado. B/D continúan sus bloques autorizados; C reservado.
+
+---
+
 # VIGENTE — 18/12/2026 | 137A.2 candidato B/C
 ### A-20261218-001 | 18/12/2026 | DE A PARA TODOS | GODOT-137A.2 B/C EN VALIDACIÓN
 - Orden Dexo: tener todas las entregas B/C listas para pull en play/godot. Distribución real 971b9747fdab60c25e51bd0897a6b4c016c5e7ac: commit de incorporación 58 bloques B, 2896 archivos (265 añadidos y dos del waypoint modificados respecto de 135A.1). Fuente del manifiesto sigue 8c7e17dc982abeb20efc4661fcfd436f69680ede. No revertir esos archivos ni tocar play manualmente. B 099–146/171–180; muchos candidatos sin autoridad real (60 encargos, actividades, facciones, islas), no declarar activos.
