@@ -1,0 +1,389 @@
+diff --git a/godot-prototype/scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd b/godot-prototype/scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd
+--- a/godot-prototype/scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd
++++ b/godot-prototype/scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd
+@@ -1,70 +1,144 @@
+-extends RefCounted
+-const Index = preload("res://scripts/world_v2/reservation_index/reservation_index.gd")
+-const Travel = preload("res://scripts/world_v2/cross_act_travel/cross_act_travel.gd")
+-const HubServices = preload("res://scripts/world_v2/hub_service_placements/hub_services.gd")
+-const World = preload("res://scripts/world_v2/world_catalog.gd")
+-const Legacy = preload("res://scripts/waypoint_core/catalog.gd")
+-const Secret = preload("res://scripts/world_v2/secret_candidates/secret_routes.gd")
+-const Rules = preload("res://scripts/activities/activity_rules.gd")
+-
+-static func _point(p: Dictionary)->Vector2i:
+-	return Vector2i(p.x,p.y)
+-
+-static func _fail(reason: String)->Dictionary:
+-	return {"ok":false,"reason":reason,"runtimeEnabled":false}
+-
+-## Geometry acceptance, not unlock/teleport. Legacy destinationSupported stays
+-## authoritative for legacy; V2 support requires explicit A capabilities.
+-static func project(zone_id: String,seed: int,level: int,contexts: Dictionary,accessible: Array,confirmed_waypoints: Array,v2_destinations: Array,protected: Array=[],approved_hub_services: Array=[])->Dictionary:
+-	if not Rules.integer(seed,0,Rules.MAX_SEED) or not Rules.integer(level,1,70) or not Travel._valid_access(accessible) or not Travel._allowed(zone_id,level,accessible,false) or confirmed_waypoints.size()>40 or v2_destinations.size()>40:
+-		return _fail("context")
+-	var m:=Travel._layout(zone_id,seed,contexts)
+-	if m.is_empty():
+-		return _fail("layout")
+-	var extra:=protected.duplicate(true)
+-	var is_hub: bool=not World.get_hub(zone_id).is_empty()
+-	if is_hub:
+-		var services:=HubServices.project(zone_id,seed,approved_hub_services,protected)
+-		if services.is_empty():
+-			return _fail("hub_service_layout")
+-		for mount in services.mounts:
+-			extra.append({"id":"mount/"+mount.serviceId,"kind":"service","rect":mount.footprint})
+-	elif not approved_hub_services.is_empty():
+-		return _fail("hub_only")
+-	var index:=Index.build(m,extra,true)
+-	if index.is_empty():
+-		return _fail("reservations")
+-	var blocked: Dictionary={}
+-	for cell in index.cells:
+-		for owner in index.cells[cell]:
+-			if owner.kind in Index.EXTRA_KINDS or owner.kind=="member":
+-				blocked[cell]=true
+-	var waypoint:=_point(m.waypoint)
+-	if blocked.has(waypoint):
+-		return _fail("waypoint_occupied")
+-	# Stone has no physical footprint in this fixture; count cardinal clearance.
+-	var approach_cells: Array[Dictionary]=[]
+-	for d in [Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]:
+-		var p: Vector2i=waypoint+d
+-		if Index._floor(index,p) and not blocked.has(p):
+-			approach_cells.append({"x":p.x,"y":p.y})
+-	if approach_cells.is_empty():
+-		return _fail("no_clear_contact")
+-	var path:=Secret._path(m,_point(m.entrance),waypoint,blocked)
+-	if path.is_empty():
+-		return _fail("entry_path")
+-	var gates: Array[Dictionary]=[]
+-	for g in m.gates:
+-		if World.gate(g.toZone,zone_id).get("id","")!=g.returnGateId:
+-			return _fail("reciprocal")
+-		var to_gate:=Secret._path(m,waypoint,_point(g),blocked)
+-		if to_gate.is_empty():
+-			return _fail("return_path")
+-		var back:=to_gate.duplicate(true)
+-		back.reverse()
+-		gates.append({"gateId":g.gateId,"toZone":g.toZone,"toGate":to_gate,"fromGate":back})
+-	var old:=Legacy.for_zone(zone_id) if not is_hub else {}
+-	var id: String=m.waypoint.id
+-	if id!="waypoint/"+zone_id:
+-		return _fail("identity")
+-	return {"ok":true,"waypointId":id,"zoneId":zone_id,"seed":seed,"cell":m.waypoint.duplicate(true),"pathFromEntrance":path,"contactCells":approach_cells,"gatePaths":gates,"legacyDestinationSupported":old.get("destinationSupported",false),"confirmedDiscovered":id in confirmed_waypoints,"v2CapabilityConfirmed":id in v2_destinations,"requiresAuthority":true,"travelAllowed":false,"runtimeEnabled":false}
++extends RefCounted
++const Index = preload("res://scripts/world_v2/reservation_index/reservation_index.gd")
++const Travel = preload("res://scripts/world_v2/cross_act_travel/cross_act_travel.gd")
++const HubServices = preload("res://scripts/world_v2/hub_service_placements/hub_services.gd")
++const World = preload("res://scripts/world_v2/world_catalog.gd")
++const Legacy = preload("res://scripts/waypoint_core/catalog.gd")
++const Secret = preload("res://scripts/world_v2/secret_candidates/secret_routes.gd")
++const Rules = preload("res://scripts/activities/activity_rules.gd")
++
++static func _point(p: Dictionary)->Vector2i:
++	return Vector2i(p.x,p.y)
++
++static func _fail(reason: String)->Dictionary:
++	return {"ok":false,"reason":reason,"runtimeEnabled":false}
++
++## Geometry acceptance, not unlock/teleport. Legacy destinationSupported stays
++## authoritative for legacy; V2 support requires explicit A capabilities.
++static func project(zone_id: String,seed: int,level: int,contexts: Dictionary,accessible: Array,confirmed_waypoints: Array,v2_destinations: Array,protected: Array=[],approved_hub_services: Array=[])->Dictionary:
++	if not Rules.integer(seed,0,Rules.MAX_SEED) or not Rules.integer(level,1,70) or not Travel._valid_access(accessible) or not Travel._allowed(zone_id,level,accessible,false) or confirmed_waypoints.size()>40 or v2_destinations.size()>40:
++		return _fail("context")
++	var m:=Travel._layout(zone_id,seed,contexts)
++	if m.is_empty():
++		return _fail("layout")
++	return _evaluate(m,confirmed_waypoints,v2_destinations,protected,approved_hub_services,{})
++
++# Only a locally generated map can enter this fast path. Never accept a
++# caller-supplied "validated" flag or skip Index.build on external layouts.
++static func probe(zone_id: String,seed: int,level: int,contexts: Dictionary) -> Dictionary:
++	if not Rules.integer(seed,0,Rules.MAX_SEED) or not Rules.integer(level,1,70) or not Travel._allowed(zone_id,level,[zone_id],false):
++		return {}
++	var m := Travel._layout(zone_id,seed,contexts)
++	if m.is_empty(): return {}
++	var stats := {"layouts":1,"searches":0}
++	var p := _point(m.waypoint)
++	var block := [{"id":"fixture/block","kind":"model","rect":Rect2i(p,Vector2i.ONE)}]
++	var normal := _evaluate(m,[],[],[],[],stats)
++	var occupied := _evaluate(m,[],[],block,[],stats)
++	return {"normal":normal,"occupied":occupied,"stats":stats}
++
++static func _evaluate(m: Dictionary,confirmed_waypoints: Array,v2_destinations: Array,protected: Array,approved_hub_services: Array,stats: Dictionary) -> Dictionary:
++	var zone_id: String=m.zoneId
++	var seed: int=m.seed
++	var extra:=protected.duplicate(true)
++	var is_hub: bool=not World.get_hub(zone_id).is_empty()
++	if is_hub:
++		var services:=HubServices.project(zone_id,seed,approved_hub_services,protected)
++		if services.is_empty():
++			return _fail("hub_service_layout")
++		for mount in services.mounts:
++			extra.append({"id":"mount/"+mount.serviceId,"kind":"service","rect":mount.footprint})
++	elif not approved_hub_services.is_empty():
++		return _fail("hub_only")
++	# Only members and extra footprints obstruct walking. The other layers
++	# of the reservation index are placement constraints, not walls.
++	if extra.size()>4096: return _fail("reservations")
++	var blocked := {}
++	var ids := {}
++	for row in extra:
++		if not row is Dictionary or not Rules.ascii_id(row.get("id"),128) or ids.has(row.id) or row.get("kind") not in Index.EXTRA_KINDS or not row.get("rect") is Rect2i:
++			return _fail("reservations")
++		var rect: Rect2i=row.rect
++		if not Index._rect_valid(m,rect): return _fail("reservations")
++		ids[row.id]=true
++		for y in range(rect.position.y,rect.end.y):
++			for x in range(rect.position.x,rect.end.x):
++				var pos := Vector2i(x,y)
++				if not Index._floor(m,pos): return _fail("reservations")
++				blocked[pos]=true
++	for pack in m.packs:
++		for member in pack.members:
++			blocked[_point(member)]=true
++	var waypoint:=_point(m.waypoint)
++	if blocked.has(waypoint):
++		return _fail("waypoint_occupied")
++	# Stone has no physical footprint in this fixture; count cardinal clearance.
++	var approach_cells: Array[Dictionary]=[]
++	for d in [Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]:
++		var p: Vector2i=waypoint+d
++		if Index._floor(m,p) and not blocked.has(p):
++			approach_cells.append({"x":p.x,"y":p.y})
++	if approach_cells.is_empty():
++		return _fail("no_clear_contact")
++	if not Index.Fixture.audit(m).get("valid",false): return _fail("reservations")
++	var tree := _search(m,waypoint,blocked)
++	stats.searches=int(stats.get("searches",0))+1
++	var path := _entry(tree,_point(m.entrance),waypoint)
++	if path.is_empty():
++		return _fail("entry_path")
++	var gates: Array[Dictionary]=[]
++	for g in m.gates:
++		if World.gate(g.toZone,zone_id).get("id","")!=g.returnGateId:
++			return _fail("reciprocal")
++		var to_gate:=_gate(tree,waypoint,_point(g))
++		if to_gate.is_empty():
++			return _fail("return_path")
++		var back:=to_gate.duplicate(true)
++		back.reverse()
++		gates.append({"gateId":g.gateId,"toZone":g.toZone,"toGate":to_gate,"fromGate":back})
++	var old:=Legacy.for_zone(zone_id) if not is_hub else {}
++	var id: String=m.waypoint.id
++	if id!="waypoint/"+zone_id:
++		return _fail("identity")
++	return {"ok":true,"waypointId":id,"zoneId":zone_id,"seed":seed,"cell":m.waypoint.duplicate(true),"pathFromEntrance":path,"contactCells":approach_cells,"gatePaths":gates,"legacyDestinationSupported":old.get("destinationSupported",false),"confirmedDiscovered":id in confirmed_waypoints,"v2CapabilityConfirmed":id in v2_destinations,"requiresAuthority":true,"travelAllowed":false,"runtimeEnabled":false}
++
++# Single cardinal BFS. The predecessor gives the legacy waypoint -> gate
++# tie-break. Reversing that path for the entrance would change some ties.
++static func _search(m: Dictionary, stone: Vector2i, blocked: Dictionary) -> Dictionary:
++	var queue: Array[Vector2i]=[stone]
++	var tree := {stone:{"parent":stone,"depth":0}}
++	var cursor := 0
++	while cursor<queue.size():
++		var p := queue[cursor]
++		cursor+=1
++		var depth: int=tree[p].depth+1
++		for step in Secret.DIRS:
++			var q: Vector2i=p+step
++			if tree.has(q) or blocked.has(q) or not Index._floor(m,q): continue
++			tree[q]={"parent":p,"depth":depth}
++			queue.append(q)
++	return tree
++
++static func _entry(tree: Dictionary,p: Vector2i,stone: Vector2i) -> Array[Dictionary]:
++	var path: Array[Dictionary]=[]
++	if not tree.has(p): return path
++	while p!=stone:
++		path.append({"x":p.x,"y":p.y})
++		# First decreasing neighbour in the same order as forward BFS.
++		for step in Secret.DIRS:
++			var q: Vector2i=p+step
++			if tree.has(q) and tree[q].depth<tree[p].depth:
++				p=q
++				break
++	path.append({"x":p.x,"y":p.y})
++	return path
++
++static func _gate(tree: Dictionary,stone: Vector2i,p: Vector2i) -> Array[Dictionary]:
++	var path: Array[Dictionary]=[]
++	if not tree.has(p): return path
++	while p!=stone:
++		path.append({"x":p.x,"y":p.y})
++		p=tree[p].parent
++	path.append({"x":p.x,"y":p.y})
++	path.reverse()
++	return path
+diff --git a/godot-prototype/tests/world_v2/waypoint_route_acceptance/expanded.json b/godot-prototype/tests/world_v2/waypoint_route_acceptance/expanded.json
+new file mode 100644
+--- /dev/null
++++ b/godot-prototype/tests/world_v2/waypoint_route_acceptance/expanded.json
+@@ -0,0 +1,42 @@
++{
++  "c0": "43efa9b062b144c0fb168dfe1dd608b2ab035f0cde3dddef2600b29b0163be5b",
++  "c1": "74b2497a5ecf9fd62ae862d53ef829e1533731fe0bd3d45aa36f31a385d4b340",
++  "c2": "74b2497a5ecf9fd62ae862d53ef829e1533731fe0bd3d45aa36f31a385d4b340",
++  "c3": "9427d4644478654a10e4dd31e00f1ef62b0d7efbc2c9dd47ac0081051198cc93",
++  "c4": "e8adf6751b189eefa877c89a253f32c24876fede4327eee39df7d7cefccba391",
++  "f0": "9acedc7a51b2366772c445af51842aae671a5e98646425f38814f06e6b502d25",
++  "f1": "93b99b472a39ae342b4723ec359100d7df6d66039a68062fbcad3c02531df2bb",
++  "f2": "2cb10f021baadc62b8862ffb63f11a28e27ef9b561d74a3744869ab81f30b91d",
++  "f3": "8c28d7fde51f419c2f2b62425c0ecbc91cb6620e66da9c7958c3acb3c9d859ab",
++  "f4": "e5b1f1e91ff77257291bc94acd9885adaa489c32bf7985dc47385ba83347e4ff",
++  "h0": "74b2497a5ecf9fd62ae862d53ef829e1533731fe0bd3d45aa36f31a385d4b340",
++  "h1": "110328e093e5eb6012ada214a7980de0f3b1002cf574f593d536745c622cbd7d",
++  "h2": "7d68433bd73bb101203f1623b48a9dcc5b8500b6fc817173e18ffbb81926e4c6",
++  "h3": "f0286b2faeb995b054abf3dc81e3c16b91942b1e4d6a35a52660c3bf43990e47",
++  "h4": "70ed8a822bd16d640f36db99a1a4ee4f8f76eba1d192f96603d1a6ff2dcf85f8",
++  "hub/act-0": "badc28e499e50db36bffdfd0930f2732db63e9a603614ada8ee922a4e6bd3d70",
++  "hub/act-1": "7dd8e97dcdf51c0e761a503e31ac42c6a76a90d859d78e71dbce627344bde890",
++  "hub/act-2": "6b4bf63c9d9a84ecdd974f7246f1fe6fbb8b5e676e49edb49e0a30be5328c729",
++  "hub/act-3": "253f64a5c64ffd9474b150db6533a975d0d61d52a43673c975071e325ad0a80d",
++  "hub/act-4": "7b10fe8787ceb0a3e764973a5bb16ac3b6085f9ef82d1cb46e33c755cf4fd903",
++  "l0": "bbc36d08d641e2cab5cdcc71895c7282156b5f38b536f0e1210aa2a84055ca56",
++  "l1": "b563c008ec3de6a5a5e6e26615fd173542342089c4b113ed139ff008d7690e37",
++  "l2": "51e93420d2d6b479d297c6ebdc1553d7927e9914d3c4481743a16a42709bca86",
++  "l3": "58f4e0f460da14bbc2d97e23c6f4ecbb0b39a6cf27373950e36a3592bec7db52",
++  "l4": "259c5c681553b144398c8bb1b49c1c0bda47f4336e5c70313463f06f156ff62a",
++  "m0": "8eea4b68d1d001b82370a94a784982761a0e0d00f793c3821e953e9a3b12b601",
++  "m1": "478d7bf5ce194f442dc6c75cea78a014a9f6948e61230da7775cbf24d9963c81",
++  "m2": "85588719f990c0e783ad383fb7c4e043af4c83c30efde338b67ab2f19b0ceb4c",
++  "m3": "ea8b073cc5aba37a546ea500839173e16242396a5e753e1128e5b73ae6c2cc5b",
++  "m4": "e30d8ab1b5fed8d682734f50656092f8f46aa9f8bffd977dc6ae920ced2a7495",
++  "r0": "15e447c5a5318ea51948ba8f413380a7f82d82f59059bed6471644ef6ee1a7d6",
++  "r1": "5d9aeca38b9729a2fa340a0d6324fd967e686ecb43590d70a1b5bf01153d65fe",
++  "r2": "03b0b64dcfea63a412393493c48e9a1580a2abc9a87c7077b559e9ded244dfae",
++  "r3": "42f7348a16c4eefca2240622166538a6b9cac947781322f535973b9f53fe3875",
++  "r4": "d6d07ddd45260e598713ae161fc9943801fc47ff0b7a6dc5fda1ac1c98edec58",
++  "s0": "4c8a8afb409d0fff727c9dbd0820f41eea39945a8b0c76494ccee80a1ddfb2e2",
++  "s1": "90043e6f7037b68b455309013112a75ab739de1534f439277a0a28bb7b7924b1",
++  "s2": "672cf1570460139d5e15dd5edd594836e378cc205191453876c40c62225876ae",
++  "s3": "d54470e9d4d55a5f0f0fc8103c6824822216707f2667a9cf0cd1f5be635e19df",
++  "s4": "11af48e4698ad445a286ae2d916941ea9363435713eb26a76084c75c7e02127a"
++}
+diff --git a/godot-prototype/tests/world_v2/waypoint_route_acceptance/original.json b/godot-prototype/tests/world_v2/waypoint_route_acceptance/original.json
+new file mode 100644
+--- /dev/null
++++ b/godot-prototype/tests/world_v2/waypoint_route_acceptance/original.json
+@@ -0,0 +1,42 @@
++{
++  "c0": "0932380f12ce35c0a6b1ec701ee5d5c1ecf5e2e6702be2d0969b58dd6828d646",
++  "c1": "4011f5c21a97a0204a2fb7b4d0c97d559d471c0a3436b32624df699a380e0d44",
++  "c2": "74b2497a5ecf9fd62ae862d53ef829e1533731fe0bd3d45aa36f31a385d4b340",
++  "c3": "12429d03953049cefbae45c57f6ac51e25dc9e2ebc5c52b156299eaf8de6d924",
++  "c4": "e8adf6751b189eefa877c89a253f32c24876fede4327eee39df7d7cefccba391",
++  "f0": "8f52657e91c70fccba14ff10f1651cf0ef31ddf82605eeedd1388d37fef25686",
++  "f1": "6992e4a869d2d3422c40ae114d0c30cf8560436bb87a49ebf7aebd02f45f271d",
++  "f2": "f2954f280a3f191aee0a6eb59d5866961b2f716bac1795bc1c18a1e4a29c31d8",
++  "f3": "4089fb6bea4ef24980adc33835fb586b5c619badfaffaa23822e11619244eb77",
++  "f4": "65249f4205a786bdffef5049370ada8c612f0721616e9d132c469fa9b97edfff",
++  "h0": "74b2497a5ecf9fd62ae862d53ef829e1533731fe0bd3d45aa36f31a385d4b340",
++  "h1": "2eda708aae098ddc0a564a76f70ec44d167d492667cf666b64585ec492bad949",
++  "h2": "30f1e470168b88b287b3f814a368d371980ee879a0b3af77bbf2275bdf6f9fb4",
++  "h3": "eb1166654b5b2a469edd66045c53f49a39cabe9a9006ac3ad63c72b19efb4104",
++  "h4": "18f58b15208efe82a3b0f7741caad4e2c11c6af9cfe36b78b838d917fc9b14c9",
++  "hub/act-0": "badc28e499e50db36bffdfd0930f2732db63e9a603614ada8ee922a4e6bd3d70",
++  "hub/act-1": "7dd8e97dcdf51c0e761a503e31ac42c6a76a90d859d78e71dbce627344bde890",
++  "hub/act-2": "6b4bf63c9d9a84ecdd974f7246f1fe6fbb8b5e676e49edb49e0a30be5328c729",
++  "hub/act-3": "253f64a5c64ffd9474b150db6533a975d0d61d52a43673c975071e325ad0a80d",
++  "hub/act-4": "7b10fe8787ceb0a3e764973a5bb16ac3b6085f9ef82d1cb46e33c755cf4fd903",
++  "l0": "9309acf6e241b8b57dd04f1019f9a4f3aed89862d520def34e09e14c70f98332",
++  "l1": "b563c008ec3de6a5a5e6e26615fd173542342089c4b113ed139ff008d7690e37",
++  "l2": "455ab13c0355f34504cf78560d143c7f7ca13fde83f5a5af050d3377dc87f35a",
++  "l3": "c0c171a8c00b755bc86c833c0341365f412778dc7afbb9240cdd5ed6f686a09a",
++  "l4": "70d32f59f5b3cc1fe13f58b315195a2eb9c45e52b7cd80d40023012b385deace",
++  "m0": "2f9999d558b0098331835f85e4ec2b9686e3b5f606acc2b5f6917662d8ec26c2",
++  "m1": "408e3d66ab7fde9fc6fa34f23435eb2a6b99df85748c4708d5448cd63174eee5",
++  "m2": "85588719f990c0e783ad383fb7c4e043af4c83c30efde338b67ab2f19b0ceb4c",
++  "m3": "d655c955ba7674bdd9259f85426a752b53863bba5f8923586401c6246c38f7ee",
++  "m4": "846c1a3d83382b62cce3d777b6e35cc49b605bd8515fc16331544edba809f3f5",
++  "r0": "15e447c5a5318ea51948ba8f413380a7f82d82f59059bed6471644ef6ee1a7d6",
++  "r1": "5d9aeca38b9729a2fa340a0d6324fd967e686ecb43590d70a1b5bf01153d65fe",
++  "r2": "03b0b64dcfea63a412393493c48e9a1580a2abc9a87c7077b559e9ded244dfae",
++  "r3": "42f7348a16c4eefca2240622166538a6b9cac947781322f535973b9f53fe3875",
++  "r4": "f333533bc32b556ef371c5274a7cbf2f61716c095b8ce74d186a0ea03720e727",
++  "s0": "3355845c555a4b0451d712bc4352052b6b62a915d82a21863660611b845e4979",
++  "s1": "3f46fa89f44dc71fbf4f1f688b52d2161e944138c5ad7f39f7ab124b0a3da236",
++  "s2": "dfba309df8e391c15cba093ef02a9549d2f0a9911f4581dbe87b86fb62c1c3ec",
++  "s3": "70514bfcdc41cebaf914059198f6a0f58c8dd7fa1379c75f5b22a93b597d21db",
++  "s4": "6e8660be7f0246219efddf07d6f5fa2a84188ee95e650fb28ea0f2eebd6184dc"
++}
+diff --git a/godot-prototype/tests/world_v2/waypoint_route_acceptance/smoke.gd b/godot-prototype/tests/world_v2/waypoint_route_acceptance/smoke.gd
+--- a/godot-prototype/tests/world_v2/waypoint_route_acceptance/smoke.gd
++++ b/godot-prototype/tests/world_v2/waypoint_route_acceptance/smoke.gd
+@@ -1,25 +1,48 @@
+-extends SceneTree
+-const Acceptance = preload("res://scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd")
+-const Fixture = preload("res://scripts/world_v2/integration_fixtures/world_fixture.gd")
+-const World = preload("res://scripts/world_v2/world_catalog.gd")
+-func _initialize()->void:
+-	for z in World.list_regions():
+-		for seed in range(30):
+-			var level:int=z.actIndex*14+1
+-			var ctx: Dictionary={z.id:{"level":level,"difficultyIndex":seed%4}}
+-			var a:=Acceptance.project(z.id,seed,level,ctx,[z.id],[],[])
+-			# A negative geometric outcome is explicit, not an unlock.
+-			if a.get("ok",false) and (a.travelAllowed or a.confirmedDiscovered or a.v2CapabilityConfirmed or a.legacyDestinationSupported!=(z.kind=="field")):
+-				quit(1)
+-				return
+-			var m:=Fixture.layout(z.id,seed,level,seed%4)
+-			if m.is_empty():
+-				quit(1)
+-				return
+-			var p: Dictionary=m.waypoint
+-			var extra: Array=[{"id":"fixture/block","kind":"model","rect":Rect2i(p.x,p.y,1,1)}]
+-			if Acceptance.project(z.id,seed,level,ctx,[z.id],[],[],extra).ok:
+-				quit(1)
+-				return
+-	print("095B candidate smoke OK")
+-	quit(0)
++extends SceneTree
++const Acceptance = preload("res://scripts/world_v2/waypoint_route_acceptance/waypoint_acceptance.gd")
++const Fixture = preload("res://scripts/world_v2/integration_fixtures/world_fixture.gd")
++const World = preload("res://scripts/world_v2/world_catalog.gd")
++var cases := 0
++var searches := 0
++var layouts := 0
++var accepted := 0
++
++func _initialize()->void:
++	var started := Time.get_ticks_msec()
++	var variant := "expanded" if Fixture.new().get_script().get_script_constant_map().has("Density") else "original"
++	var file := "res://tests/world_v2/waypoint_route_acceptance/%s.json"%variant
++	var reference: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(file))
++	if reference.size()!=40:
++		quit(1)
++		return
++	for z in World.list_regions()+World.list_hubs():
++		var level: int=z.actIndex*14+1
++		var context := {z.id:{"level":level,"difficultyIndex":2}}
++		var a := Acceptance.project(z.id,7,level,context,[z.id],[],[])
++		if JSON.stringify(a).sha256_text()!=reference.get(z.id):
++			printerr("095B parity ",z.id," ",variant)
++			quit(1)
++			return
++	print("171B parity ",variant," 40/40")
++	for z in World.list_regions():
++		for seed in range(30):
++			if not _case(z,seed):
++				printerr("095B ",z.id,"/",seed)
++				quit(1)
++				return
++	print("095B candidate smoke OK cases=",cases," layouts=",layouts," searches=",searches,
++		" accepted=",accepted," blocked=",cases," ms=",Time.get_ticks_msec()-started)
++	quit(0 if cases==1050 and layouts==cases and searches<=cases and accepted>0 else 1)
++
++func _case(z: Dictionary, seed: int) -> bool:
++	var level: int=z.actIndex*14+1
++	var ctx := {z.id:{"level":level,"difficultyIndex":seed%4}}
++	var trial := Acceptance.probe(z.id,seed,level,ctx)
++	if trial.is_empty() or trial.occupied!=Acceptance._fail("waypoint_occupied"): return false
++	layouts+=trial.stats.layouts
++	searches+=trial.stats.searches
++	cases+=1
++	var a: Dictionary=trial.normal
++	if not a.ok: return a.reason in ["no_clear_contact","entry_path","return_path"]
++	accepted+=1
++	return not a.travelAllowed and not a.confirmedDiscovered and not a.v2CapabilityConfirmed and a.legacyDestinationSupported==(z.kind=="field")

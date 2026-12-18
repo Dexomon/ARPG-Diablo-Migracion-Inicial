@@ -1,0 +1,3 @@
+# GODOT-177B · Acceso al tablero, umbral y fisuras del piloto
+
+En tools/world_v2/combat_preview.gd invocar access_map.gd inspect(self,quests,sites,completed) para diagnóstico tras _refresh_contracts y al cambiar de región. Listas de IDs confirmadas por A. La salida conserva la revisión y separa ofertas del tablero de rutas 093B, accesos a pie y cotizaciones de ActivityCatalog. board y quote identifican opciones que aún requieren interacción y confirmación. Una referencia de campaña sin enlace a un NPC se señala con npc_binding. La resolución de cadenas 132B a 137B sigue fuera de este adaptador. No aceptar, viajar ni consumir piedras desde este informe.

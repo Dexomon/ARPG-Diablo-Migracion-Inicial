@@ -1,0 +1,3 @@
+# GODOT-173B · Acceso peatonal al Refugio y puestos regionales
+
+En scripts/expeditions_c/hub_presentation.gd antes de TownLife.populate, pasar a access.gd hub(view,directory,circuits,extra) el HubDirectory configurado y Streets.hub_routes. extra son obstáculos Vector2i. Valida separación de puestos, huellas, destinos y circuitos. En scripts/world/refuge_view.gd, refuge(extent,solids,locations,spawn,circuits) usa QuarterPlan y los recorridos de Streets.stops. Excluye training como nearby. El resultado informa paths de ida y vuelta, unreachable, wait por circuito libre y obstructions. Refugio usa una grilla de un metro desplazada +38 en XZ, con margen 0,42 m. En hubs se usan celdas de la vista. No otorga permisos ni crea habitantes.
