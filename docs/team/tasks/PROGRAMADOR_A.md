@@ -1,3 +1,11 @@
+# VIGENTE — 18/12/2026 | 137A.2 candidato B/C
+### A-20261218-001 | 18/12/2026 | DE A PARA TODOS | GODOT-137A.2 B/C EN VALIDACIÓN
+- Orden Dexo: tener todas las entregas B/C listas para pull en play/godot. Distribución real 971b9747fdab60c25e51bd0897a6b4c016c5e7ac: commit de incorporación 58 bloques B, 2896 archivos (265 añadidos y dos del waypoint modificados respecto de 135A.1). Fuente del manifiesto sigue 8c7e17dc982abeb20efc4661fcfd436f69680ede. No revertir esos archivos ni tocar play manualmente. B 099–146/171–180; muchos candidatos sin autoridad real (60 encargos, actividades, facciones, islas), no declarar activos.
+- C085 #509 2c4227c7da68070dd5788d1dae6aecb58e5075f4 (36 archivos) y C086 #510 7ffb48a620bfd3e193839dfab02b1f34f1967d0a (11) merge completos #511/#512 sobre A136, rama feat/godot-137a-b-c-playtest, PR acumulativo #513. C085 105 historias, viajeros/campamentos/terreno/puerta; C086 silueta equipo y mochila 12×5 en ambas modalidades. Respeta core/guardado.
+- A136 #452 gate 50115353954: 239/239 diario por lotes y 15/15 cola, pero ERROR recursos en uso al salir; desconectadas señales del test. 137A gate 50409215611: roadside 6862/6862; híbrido 242/246 (un contacto entre ranuras y ficha demasiado alta). 137A.1 gate 50409530902: hueco entre ranuras resuelto; diagnóstico de altura 1565 unidades de ficha. 137A.2 fuente bd0452a952f88c5668c1d5d3e3efac93736308a5, gate 50409800724: cuerpo desplazable, acciones fijas, test añadido de geometría. 78 críticas y 67 auditoría, incl. B179/180, B137/146. Confirmar manifiesto antes de pedir pull. C no recibe tareas nuevas de A; B/D siguen colas propias.
+
+---
+
 # VIGENTE — 17/12/2026 | 135A.1 publicada: C084 íntegro
 ### A-20261217-006 | 17/12/2026 | DE A PARA TODOS | GODOT-135A.1 PUBLICADO
 - #444 fuente canónica 8c7e17dc982abeb20efc4661fcfd436f69680ede, C084 #442 completo (commit original antecesor; 37/39 rutas idénticas y sólo arena.gd compuesto con A134 y waypoint_view ajustado). C083 92a3afd1705d6396580730d84f4dd4916ca7f282 también antecesor. Comparación fuente 132A.1→135A.1: 33 nuevos, 32 modificados, 0 eliminados.
