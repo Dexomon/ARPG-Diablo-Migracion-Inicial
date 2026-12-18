@@ -28,6 +28,8 @@ const WELLS := {
 var page := Control.new()
 var inspector := PanelContainer.new()
 var details := VBoxContainer.new()
+var actions := VBoxContainer.new()
+var body_scroll := ScrollContainer.new()
 var dismiss := Button.new()
 var _standard := TextureRect.new()
 var _hero := Label.new()
@@ -83,17 +85,29 @@ func build(owner_panel: PanelContainer) -> void:
 	inspector.hide()
 	Jade.mount(inspector,16,true)
 	place(self,inspector,[0,58,386,684])
-	inspector.add_child(details)
-	details.add_theme_constant_override("separation",7)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation",7)
+	inspector.add_child(column)
 	var row := HBoxContainer.new()
-	details.add_child(row)
+	column.add_child(row)
 	var heading := Style.label("Pieza seleccionada",19,Jade.GOLD)
 	heading.size_flags_horizontal = SIZE_EXPAND_FILL
 	row.add_child(heading)
 	dismiss.text = "Volver"
 	dismiss.custom_minimum_size.y = 38
 	row.add_child(dismiss)
-	details.add_child(HSeparator.new())
+	column.add_child(HSeparator.new())
+	# Only the information body scrolls. The title and action buttons stay
+	# reachable even when a long localized title or attributes wrap.
+	body_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body_scroll.size_flags_vertical = SIZE_EXPAND_FILL
+	body_scroll.follow_focus = true
+	column.add_child(body_scroll)
+	details.size_flags_horizontal = SIZE_EXPAND_FILL
+	details.add_theme_constant_override("separation",7)
+	body_scroll.add_child(details)
+	actions.add_theme_constant_override("separation",5)
+	column.add_child(actions)
 
 func _draw_page() -> void:
 	Jade.landscape(page)
@@ -113,10 +127,14 @@ func fit(owner_panel: PanelContainer) -> void:
 	size = Vector2(width,HEIGHT)
 	scale = Vector2.ONE * factor
 	page.position.x = 0 if _overlay else SIDE
+	inspector.size = Vector2(386,684)
 	inspector.position.x = (WIDTH-inspector.size.x)*.5 if _overlay else 0
 	page.visible = not (_overlay and inspector.visible)
 
 func inspect(enabled: bool) -> void:
+	if enabled:
+		inspector.size = Vector2(386,684)
+		body_scroll.scroll_vertical = 0
 	inspector.visible = enabled
 	page.visible = not (_overlay and enabled)
 
