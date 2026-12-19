@@ -4,6 +4,8 @@ const Style=preload("res://scripts/ui/obsidian/menu.gd")
 const MerchantView=preload("res://scripts/merchant_view_v2/merchant_view.gd")
 const Gear=preload("res://scripts/ui/obsidian/gear_art.gd")
 const Service=preload("res://scripts/ui/service_layout.gd")
+var vendor := "mercader"
+var _title: Label
 var authority
 var character_id: String
 var allowed: Callable
@@ -34,9 +36,9 @@ func _ready() -> void:
 	badge.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	badge.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	header.add_child(badge)
-	var title:=Style.label(header,"Mercader",Service.GOLD,22)
-	Style.Jade.heading(title)
-	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_title=Style.label(header,"Mercader",Service.GOLD,22)
+	Style.Jade.heading(_title)
+	_title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	var close:=Button.new()
 	close.text="Cerrar · Esc"
 	Style.Jade.close(close)
@@ -56,7 +58,7 @@ func _ready() -> void:
 	refresh_button.text="Actualizar cotización"
 	refresh_button.pressed.connect(func(): _refresh())
 	footer.add_child(refresh_button)
-	Style.focus_when_open(panel,_view.offers)
+	Style.focus_when_open(panel,_view._tabs[0])
 	panel.hide()
 
 func _contact() -> bool:
@@ -72,14 +74,17 @@ func toggle() -> void:
 
 func _refresh() -> bool:
 	if not _contact(): return false
-	var model: Dictionary=authority.merchant_snapshot(character_id,Time.get_ticks_msec())
-	if model.is_empty(): return false
+	var model: Dictionary=authority.merchant_snapshot(character_id,Time.get_ticks_msec(),vendor)
+	if model.is_empty() or model.merchantId != vendor: return false
+	_title.text = vendor.capitalize()
+	if _view.data.get("merchantId") != vendor:
+		_view.data.clear()
 	if _view.data.is_empty():
 		return _view.configure(model,func(): return Time.get_ticks_msec(),func(): return authority.merchant_receipt())
 	return _view.refresh(model)
 
 func _trade(request: Dictionary) -> void:
-	if not panel.visible or not _contact():
+	if not panel.visible or not _contact() or _view.data.get("merchantId") != vendor:
 		panel.hide()
 		return
 	var result: Dictionary=authority.merchant_execute(character_id,request,Time.get_ticks_msec())

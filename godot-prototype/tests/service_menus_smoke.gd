@@ -42,22 +42,24 @@ func _run()->void:
 	check(viewport_size==Vector2(1112,632),"test viewport is the reported size")
 	check(vendor.panel.size.x<=viewport_size.x and vendor.panel.size.y<=viewport_size.y,"merchant fits reported viewport")
 	check(vendor._view.confirm.get_global_rect().end.y<=vendor.panel.get_global_rect().end.y,"confirm visible inside panel")
-	check(vendor._view.offers.size.y>=64 and vendor._view.offers.icon_mode==ItemList.ICON_MODE_LEFT,"readable full width rows")
+	check(vendor._view.offers.size.y>=64 and vendor._view.offers.wells.get_child_count()==60 and vendor._view.backpack.wells.get_child_count()==60,"two inventory grids")
 	check(vendor.panel.visible and vendor._view._tabs.size()==3 and vendor._view.offers.item_count>0,"merchant grid and visible tabs")
 	if vendor._view.offers.item_count==0:quit(1);return
 	var all_count:int=vendor._view.offers.item_count
-	check(vendor._view._offer_counts[""]==all_count and vendor._view._slot_buttons[0].text=="Todos (%d)"%all_count,"category counters from live offers")
+	check(vendor._view._offer_counts[""]==all_count and vendor._view._filter.get_item_text(0)=="Todos (%d)"%all_count,"category counters from live offers")
 	check(vendor._view._bag_summary.get("capacity")==inv.capacity and vendor._view._bag_summary.get("used")==0,"bag summary from live capacity")
 	vendor._view.search.text="__no_such_offer__"
 	vendor._view._list()
 	check(vendor._view.offers.item_count==0 and vendor._view.confirm.disabled and vendor._view.details.text.contains("No hay"),"empty search clears quote and explains result")
 	vendor._view.search.text=""
 	vendor._view._list()
-	vendor._view._set_slot(1)
-	check(vendor._view.offers.item_count>0 and vendor._view.offers.item_count<all_count and vendor._view._slot_buttons.size()==8,"visible item-type tabs filter offers")
+	vendor._view._set_mode(1)
+	all_count=vendor._view.offers.item_count
+	vendor._view._set_slot(6)
+	check(vendor._view.offers.item_count>0 and vendor._view.offers.item_count<all_count and vendor._view._filter.item_count==8,"visible item-type tabs filter offers")
 	vendor._view._set_slot(0)
 	check(vendor._view.offers.item_count==all_count,"all categories restored")
-	vendor._view.offers.select(0)
+	vendor._view._set_mode(0)
 	vendor._view._select(0)
 	check(vendor._view.comparison.get_child_count()>=3,"buy preview displays equipment comparison")
 	check(vendor._view.comparison.get_child(2) is HBoxContainer,"live comparison uses icon and numeric row")
@@ -71,7 +73,30 @@ func _run()->void:
 	check(authority.set_favorite(item.id,true),"protect purchased item")
 	vendor._refresh()
 	vendor._view._select_bag(0)
-	check(vendor._view.mode.selected==1 and vendor._view.confirm.disabled,"click protected backpack item blocks sale")
+	check(vendor._view.preview.get("error")=="protected" and vendor._view.confirm.disabled,"click protected backpack item blocks sale")
+	var ui = vendor._view
+	var payload := {"bag":ui.backpack.get_instance_id(),"revision":ui.data.revision,"offer":ui.backpack.get_item_metadata(0)}
+	ui._drop_sale(Vector2.ZERO,payload)
+	check(inv.owns(item.id) and authority.wallet_gold()==before_gold-cost,"protected drop rejected")
+	check(authority.set_favorite(item.id,false) and vendor._refresh(),"unprotect")
+	check(not ui._can_drop_sale(Vector2.ZERO,payload),"stale drag rejected")
+	payload.revision=ui.data.revision
+	ui._drop_sale(Vector2.ZERO,payload)
+	check(not inv.owns(item.id) and ui.backpack.item_count==0,"one sale by drop")
+	ui._set_mode(2)
+	check(ui.offers.item_count==1,"buyback tab")
+	ui._select(0)
+	ui._confirm()
+	check(inv.owns(item.id) and authority.wallet_gold()==before_gold-cost,"exact buyback")
+	var click := InputEventMouseButton.new()
+	click.button_index=MOUSE_BUTTON_LEFT
+	click.pressed=true
+	click.shift_pressed=true
+	ui.backpack.wells.get_child(0).gui_input.emit(click)
+	check(not inv.owns(item.id) and ui.offers.item_count==1,"shift click sells from buyback tab")
+	ui._select(0)
+	ui._confirm()
+	check(authority.set_favorite(item.id,true),"restore favorite")
 	vendor.toggle()
 	var smith:=Smith.new()
 	smith.authority=authority

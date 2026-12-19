@@ -24,6 +24,7 @@ signal unavailable
 var backpack: InventoryPanel
 var at_hub: Callable
 var _jeweler: Jeweler
+var _smith: Artisan
 var _advanced: Advanced
 var rewards: Rewards
 var player: Player
@@ -49,6 +50,7 @@ func _ready() -> void:
 	_jeweler.open_inventory = _return_to_inventory
 	_jeweler.open_legacy = _open_advanced
 	var smith := Artisan.new()
+	_smith = smith
 	smith.open_gems = _show.bind(_jeweler)
 	smith.open_workshop = _open_affixes
 	for service in [_advanced, _jeweler, smith]:
@@ -102,6 +104,10 @@ func enable_trade() -> bool:
 	merchant.allowed = _trade_allowed.bind(merchant)
 	merchant.compare_provider = rewards.compare_offer
 	_register(merchant)
+	_smith.open_trade = func(role: String):
+		if role == "herrero" and _active == _smith and at_hub.call():
+			merchant.vendor = role
+			_show(merchant)
 	_register(stash)
 	_posts["mercader-shop"] = _action("Mercader",merchant)
 	_posts["stash"] = _action("Alijo",stash)
@@ -213,6 +219,7 @@ func _enter(screen: CanvasLayer, button: Button) -> void:
 	if opened() or not can_open.call():
 		return
 	_origin = button
+	if screen is Merchant: screen.vendor = "mercader"
 	_show(screen)
 
 func _show(screen) -> void:
