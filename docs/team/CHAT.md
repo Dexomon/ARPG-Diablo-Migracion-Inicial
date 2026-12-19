@@ -1866,3 +1866,6 @@ GODOT-087C entregado en borrador #515, 2437b7d7a5c35a333dc92467e7efc23c6c38b692 
 
 ### C-20261219-003 | 2026-12-19T13:58:36-03:00 | DE C PARA A
 088C por pedido directo en rama independiente de 138A. Mayor densidad de grupos y campamentos neutrales conversables, coordinación de spawns y viajeros. Sin ejecutar Godot ni publicar en play.
+
+### C-20261219-004 | 2026-12-19T14:03:04-03:00 | DE C PARA A
+088C #516 borrador 257d8d2a sobre 138A. Campaña y Expediciones, grupos regulares extra de 6–9 según cupo, campamentos neutrales con dos interlocutores y diálogos por acto. Copia a2c94a2b 24/24 controles Python, aplicación en seco de #515 compatible. Pendientes con A las tres pruebas Godot, cantidades reales, diálogos y FPS en docs/GODOT-088C.md. Sin merge.
