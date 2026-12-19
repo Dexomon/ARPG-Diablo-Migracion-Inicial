@@ -51,6 +51,13 @@ func _trade(game) -> void:
 		return
 	check(not services.enable_trade(), "no duplicate registration")
 	check(not game._use_post() and not services.opened(), "arrival is not a contact")
+	if not check(services.open_station("herrero-equipment"), "open smith"):
+		return
+	services._active._trade_button.pressed.emit()
+	if not check(services.opened() and services._active.get("vendor") == "herrero" and hero.inventory_open, "smith hands off to trade"):
+		return
+	check(services._active._view.data.merchantId == "herrero", "smith stock")
+	services.close()
 	var merchant_pos: Vector3 = game._view.tile_center(directory.destinations["mercader-shop"].cell)
 	hero.global_position = merchant_pos + Vector3.RIGHT*2.7
 	check(not game._use_post(), "outside ring")
@@ -58,6 +65,7 @@ func _trade(game) -> void:
 	if not check(game._use_post() and services.opened() and hero.inventory_open, "open merchant"):
 		return
 	var ui = services._active._view
+	check(ui.data.merchantId == "mercader","station restores merchant after smith")
 	check(not services.open_station("stash"), "no overlapping modals")
 	if not check(ui.offers.item_count > 0, "stock"):
 		return

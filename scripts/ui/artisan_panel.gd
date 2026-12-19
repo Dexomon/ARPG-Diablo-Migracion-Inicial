@@ -9,6 +9,8 @@ var authority
 var inventory
 var open_workshop: Callable
 var open_gems: Callable
+var open_trade: Callable
+var _trade_button: Button
 var panel: PanelContainer
 var _symbols = Symbols.new()
 var _role := "herrero"
@@ -37,6 +39,10 @@ func _ready() -> void:
 	panel.theme=Service.theme()
 	var body := Style.stack(panel,"Herrero","Esc · cerrar","")
 	_title = panel.find_child("MenuTitle",true,false) as Label
+	var header := _title.get_parent()
+	_trade_button = Style.button(header,"Comerciar",func():
+		if open_trade.is_valid(): open_trade.call(_role))
+	_trade_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_balance = Style.pin(body,"",Style.ACCENT,16)
 	_balance.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_tabs=Service.tabs(body,["Fabricar","Reciclar","Mejorar"],_set_mode)
@@ -156,6 +162,7 @@ func refresh() -> void:
 	var merchant:=_role=="mercader"
 	_title.text = "Mercader" if merchant else ("Armero" if _role=="armero" else "Herrero")
 	_section_name.text = "Mochila" if merchant else ["Recetas","Mochila","Mochila y equipo"][_mode]
+	_trade_button.visible=open_trade.is_valid() and not merchant
 	_workshop.visible=not merchant
 	_gems.visible=not merchant
 	_confirm.visible=not merchant

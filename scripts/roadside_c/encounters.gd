@@ -22,6 +22,8 @@ var _remaining: Callable
 var _book := {}
 var _tracking := ""
 var _offers: Array = []
+var _stops: Array = []
+var _guests: Array[Dictionary] = []
 var _marker: Label3D
 var _route := {}
 var _beat := 0.0
@@ -77,6 +79,7 @@ func setup(layout: Dictionary, size: float, top: float, roads: Dictionary,
 		var prop := _model(row[0],p,atan2(float(face.x),float(face.y)))
 		prop.scale = Vector3.ONE * minf(1.0,size/6.0)
 	_offers = result.offers
+	_stops = result.neutral
 	_marker = _sign()
 	_marker.modulate = Color("#9fffd1")
 	_marker.font_size = 25
@@ -101,9 +104,43 @@ func bind_session(hero: Node3D, journal: Dictionary, remaining: Callable) -> voi
 		offer.target.position = _at(offer.goal)+Vector3.UP*3.05
 		offer.left = offer.guards.size()
 		_refresh_prop(offer)
+	if _guests.is_empty(): _pitch_tents()
 	_follow()
 	set_process(true)
 	_process(.5)
+
+func _pitch_tents() -> void:
+	# The 4.4 m tent and the hearth fit in a single reserved 6 or 9 m cell.
+	for stop in _stops:
+		var home := _at(stop.home)
+		var scale_factor := minf(_size/6.0,1.3)
+		var tent := _model("camp",home+Vector3.FORWARD*1.45*scale_factor)
+		tent.scale = Vector3.ONE*.59*scale_factor
+		var fire := _model("fire",home+Vector3.BACK*1.04*scale_factor)
+		fire.scale = Vector3.ONE*.68*scale_factor
+		for seat in 2:
+			var person := Citizen.new()
+			add_child(person)
+			person.dress(stop.profiles[seat],"traveler")
+			var side := -1.0 if seat == 0 else 1.0
+			person.position = home+Vector3(1.75*side,0,.91)*scale_factor
+			person.rotation.y = -side*1.3
+			var label := _sign()
+			label.position = person.position+Vector3.UP*2.5
+			label.modulate = Color("#a2eed1")
+			var chat := Plan.Wayfarers.conversation(_layout.zoneId,stop,seat)
+			chat.meters = roundi(float(stop.steps)*_size)
+			_guests.append({"npc":person,"label":label,"chat":chat})
+
+func _nearest_guest(pos: Vector3) -> int:
+	var best := RANGE_M*RANGE_M
+	var selected := -1
+	for i in _guests.size():
+		var distance := pos.distance_squared_to(_guests[i].npc.position)
+		if distance <= best:
+			best = distance
+			selected = i
+	return selected
 
 func _state(offer: Dictionary) -> String:
 	return _book.get(offer.story[0],"new")
@@ -129,6 +166,7 @@ func _follow() -> void:
 
 func pins() -> Array:
 	var list := []
+	for stop in _stops: list.append({"cell":stop.home,"kind":"camp"})
 	for offer in _offers:
 		var phase := _state(offer)
 		if phase == "done": continue
@@ -184,13 +222,16 @@ func contact() -> Dictionary:
 			return {"index":i,"goal":false,"text":"Hablar · "+offer.story[1]}
 		if _state(offer)=="active" and offer.guards.is_empty() and _near(pos,_at(offer.goal)):
 			return {"index":i,"goal":true,"text":VERBS[offer.story[2]]+" · "+offer.story[4]}
+	var guest := _nearest_guest(pos)
+	if guest >= 0:
+		return {"guest":guest,"text":"Hablar · "+_guests[guest].chat.speaker}
 	return {}
 
 ## Re-check range and state when confirming a conversation. No loot, quest
 ## receipts or inventory writes. Following another request keeps the first.
 func choose(index: int, phase: String) -> bool:
 	var hit := contact()
-	if hit.get("index",-1)!=index or hit.goal: return false
+	if not hit.has("index") or hit.index!=index or hit.goal: return false
 	var offer: Dictionary = _offers[index]
 	if _state(offer)!=phase or phase=="done": return false
 	_advance(offer,"done" if phase=="return" else "active")
@@ -200,6 +241,7 @@ func choose(index: int, phase: String) -> bool:
 func interact() -> Dictionary:
 	var hit := contact()
 	if hit.is_empty(): return {}
+	if hit.has("guest"): return _guests[hit.guest].chat.duplicate()
 	var offer: Dictionary = _offers[hit.index]
 	if hit.goal:
 		_advance(offer,"return")
@@ -241,6 +283,13 @@ func _process(delta: float) -> void:
 	_beat = .09
 	var pos := _position()
 	_marker.hide()
+	var closest := _nearest_guest(pos)
+	for i in _guests.size():
+		var visitor: Dictionary = _guests[i]
+		visitor.npc.speaking = i == closest
+		visitor.npc.listening = closest >= 0 and (i ^ 1) == closest
+		visitor.label.visible = pos.distance_squared_to(visitor.npc.position)<144.0
+		visitor.label.text = ("E · " if closest == i else "")+visitor.chat.speaker
 	for offer in _offers:
 		if _check<=0 and _state(offer)=="active": _poll(offer)
 		var phase := _state(offer)
