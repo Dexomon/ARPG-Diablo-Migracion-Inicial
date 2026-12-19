@@ -51,6 +51,16 @@ func _play(layout: Dictionary, members: Array, salt: int, kind: String, hero: No
 	road.setup(layout,6.0,1.7,{}, {},members,{},salt)
 	road.bind_session(hero,journal,_left)
 	_check(layout==before and road.find_children("*","CollisionObject3D",true,false).is_empty(),"layout and colliders")
+	_check(road._guests.size()==road._stops.size()*2 and not road._guests.is_empty(),"two neutral speakers per tent")
+	for guest in road._guests:
+		hero.position = guest.npc.position
+		var chat := road.interact()
+		_check(chat.get("phase")=="camp" and chat.get("speaker")==guest.chat.speaker,"nearest conversational partner")
+		_check(not chat.has("confirm") and journal.is_empty() and not road.choose(0,"new"),"neutral visit cannot accept a request")
+		var talks := Dialogue.new()
+		root.add_child(talks)
+		talks.configure(chat)
+		talks.free()
 	for offer in road._offers:
 		if offer.story[2]!=kind: continue
 		_observed[kind] = true
@@ -107,6 +117,13 @@ func _run() -> void:
 			var changed := members.duplicate(true)
 			changed.append({"id":"summon/test","summonedBy":members[0].id,"x":4,"y":8,"archetype":"normal"})
 			_check(result==Plan.plan(layout,changed,{}, {},{},salt),"late summons preserve requests")
+			_check(result.neutral.size()>=1 and result.neutral.size() <= (2 if zone.begins_with("f") else 1),"neutral count")
+			for stop in result.neutral:
+				_check(result.marks.has(stop.home) and stop.home!=Vector2i(16,7),"reserved reachable camp")
+				_check(stop.profiles[0][13]!=stop.profiles[1][13],"different coats around fire")
+				for member in members:
+					var delta: Vector2i = stop.home - Vector2i(member.x,member.y)
+					_check(maxi(absi(delta.x),absi(delta.y))>1,"no hostile in adjacent cell")
 			_check(result.offers.size()==2,"two visitors in an open map")
 			if result.offers.size()==2:
 				_check(result.offers[0].profile[13]!=result.offers[1].profile[13],"different clothing")
@@ -116,6 +133,8 @@ func _run() -> void:
 				_check(offer.home!=Vector2i(16,7) and offer.goal!=Vector2i(16,7),"inaccessible pocket")
 				if not _observed.has(kind): _play(layout,members,salt,kind,hero)
 		var isolated := Plan.plan(layout,[],{}, {})
+		var reserved := Plan.flood(layout,Vector2i(2,10))
+		_check(Plan.plan(layout,[],{},reserved).neutral.is_empty(),"no free ground, no camp")
 		for offer in isolated.offers:
 			_check(offer.story[2]!="guardia","no invented guard")
 	_check(found.size()==105 and _observed.size()==7,"all authored stories and action types")

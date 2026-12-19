@@ -35,7 +35,13 @@ func _run() -> void:
 	if buys.is_empty(): quit(1); return
 	var coverage:Dictionary={}
 	for offer in buys:coverage[offer.slot]=int(coverage.get(offer.slot,0))+1
-	check(coverage.size()==7 and coverage.values().all(func(n):return n<=3),"stock distributed across seven slots")
+	check(coverage.has("arma") and coverage.has("anillo") and not coverage.has("pecho") and not coverage.has("casco") and coverage.values().all(func(n):return n<=3),"travel stock and per-slot limit")
+	var plain := {"slot":"botas","affixes":[]}
+	var plated := {"slot":"botas","affixes":[{"stat":"armor","value":1.0}]}
+	check(w.Assortment.accepts("herrero",plated) and not w.Assortment.accepts("herrero",plain),"only plated boots at smith")
+	check(w.Assortment.accepts("mercader",plain) and not w.Assortment.accepts("mercader",plated),"light boots at merchant")
+	for slot in ["anillo","amuleto","cinto"]:
+		check(not w.Assortment.accepts("herrero",{"slot":slot}),"smith excludes "+slot)
 	check(inv.capacity==60,"larger backpack")
 	var row: Dictionary=buys[0]
 	var original:Dictionary=w.merchant_piece(row.id,model.revision)
@@ -83,6 +89,18 @@ func _run() -> void:
 	var gold:=w.wallet_gold()
 	check(not w.merchant_execute("character-test",req,now).is_empty() and not inv.owns(row.itemId) and w.wallet_gold()==gold+sale.price,"sale atomic")
 	model=w.merchant_snapshot("character-test",now)
+	var prior := model.duplicate(true)
+	var smith := w.merchant_snapshot("character-test",now,"herrero")
+	check(smith.get("merchantId")=="herrero" and smith.offers.any(func(o):return o.action=="buy" and o.slot=="pecho"),"smith has armor")
+	check(not smith.offers.any(func(o):return o.action=="buyback" or (o.action=="buy" and o.slot in ["anillo","amuleto"])),"independent buyback and stock")
+	for offer in smith.offers:
+		if offer.action=="buy" and offer.slot=="botas":
+			check(w.Assortment.armored(w.merchant_piece(offer.id,smith.revision)),"real boots require armor affix")
+	var stale := Trade.intent(prior,Trade.quote(prior,"buyback:"+row.itemId,now),now,w.merchant_receipt())
+	check(not stale.is_empty() and w.merchant_execute("character-test",stale,now).is_empty(),"cannot cross vendors")
+	check(w.merchant_snapshot("character-test",now,"unknown").is_empty(),"unknown vendor")
+	model=w.merchant_snapshot("character-test",now)
+	check(model.offers==prior.offers,"reopen without reroll or loss")
 	var back: Array=model.offers.filter(func(o):return o.itemId==row.itemId and o.action=="buyback")
 	if back.is_empty(): quit(1); return
 	req=Trade.intent(model,Trade.quote(model,back[0].id,now),now,w.merchant_receipt())
