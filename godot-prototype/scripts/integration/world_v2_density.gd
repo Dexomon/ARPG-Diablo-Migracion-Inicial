@@ -110,7 +110,8 @@ static func expand(m: Dictionary) -> Dictionary:
 		if a.point.y!=b.point.y: return a.point.y<b.point.y
 		return a.point.x<b.point.x)
 	var new_anchors: Array[Vector2i] = []
-	var desired := maxi(1,ceili(float(old_packs)*.25))
+	var previous_target := maxi(1,ceili(float(old_packs)*.25))
+	var desired := previous_target + ceili(float(old_packs)*.20)
 	for candidate in candidates:
 		if new_anchors.size()>=desired or MAX_MEMBERS-count<6: break
 		var p: Vector2i = candidate.point
@@ -120,6 +121,10 @@ static func expand(m: Dictionary) -> Dictionary:
 			if _distance(anchor,p)<4: clear=false; break
 		if not clear: continue
 		var goal := mini(14,10+posmod(int(m.seed)+p.x*7+p.y*3,5))
+		# Smaller independent patrols in the gaps, never a new elite.
+		if new_anchors.size() >= previous_target:
+			if candidate.distance < 4: break
+			goal = 6+posmod(int(m.seed)+p.x+p.y*3,4)
 		var cells: Array[Vector2i] = [p]
 		cells.append_array(_grow_cells(m,p,{p:true},blocked,used,mini(goal-1,MAX_MEMBERS-count-1)))
 		if cells.size()<6: continue

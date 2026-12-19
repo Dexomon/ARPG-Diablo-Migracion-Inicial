@@ -33,6 +33,20 @@ def records():
     assert all(max(models[k][0], models[k][2]) <= 2.85 for k in required)
     assert set(models) == required | {name for pair in variants.values() for name in pair if name}
     assert len(models) == 18
+    pairs = literal("scripts/roadside_c/wayfarers.gd", "FIRES")
+    news = literal("scripts/roadside_c/wayfarers.gd", "NEWS")
+    speakers = [speaker for title, a, b in pairs for speaker in (a, b)]
+    assert len({p[0] for p in pairs}) == len(pairs) == 4
+    assert len(set(news)) == 5 and all(int(zone[-1]) < len(news) for zone in zones)
+    assert all(len(row) == 4 and all(v.strip() for v in row) for row in speakers)
+    assert all(len({row[i] for row in speakers}) == 8 for i in range(4))
+    for tile in (6, 9):
+        factor = min(tile / 6, 1.3)
+        for model, offset, scale in [('camp', -1.45, .59), ('fire', 1.04, .68)]:
+            x, _, z = models[model]
+            assert max(abs(offset) + z * scale, x * scale) * factor < tile / 2
+        assert 1.75 * factor + .5 < tile / 2 and 3.5 * factor > 2.5
+    print("4 neutral pairs, 8 distinct conversations, 5 acts, tent and fire fit both tile sizes")
 
 
 # At shared edges the two 8-bit masks can differ. Compare the distance
