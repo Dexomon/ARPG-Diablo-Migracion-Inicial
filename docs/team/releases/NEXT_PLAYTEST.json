@@ -1,12 +1,12 @@
 {
-  "release": "GODOT-139A",
+  "release": "GODOT-139A.1",
   "distributionBase": "a2c94a2b5911bbc5b30afa69a502add8b0dec750",
   "sourceBase": "81fbfd6ca3c16a646c79749bbde64aabe99c93c7",
-  "sourceCommit": "74dd76639c9c97ca76c2e62022ed8b29d9b6b541",
+  "sourceCommit": "cc357c831ef1b4b7f830d456f809c84527bb143c",
   "promote": true,
   "criticalSuites": [
-    "tests/merchant_authority_smoke.gd",
     "tests/merchant_view_v2/smoke.gd",
+    "tests/merchant_authority_smoke.gd",
     "tests/service_menus_smoke.gd",
     "tests/integration_qa_v2/merchant_heraldry.gd",
     "tests/integration_qa_v2/hub_trade.gd",
