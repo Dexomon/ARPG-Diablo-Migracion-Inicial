@@ -19,6 +19,8 @@ var _elapsed:=0.0
 var _targets:Dictionary={}
 
 func bind(view:View,population:Population,actor:CharacterBody3D)->void:
+	# A rebind cannot strand a timed event with no targets or old provider.
+	if _state().get("status")=="active":leave()
 	if is_instance_valid(_population) and _population.member_defeated.is_connected(_on_defeat):_population.member_defeated.disconnect(_on_defeat)
 	_view=view
 	_population=population
@@ -69,7 +71,7 @@ func near_site()->bool:
 	return _actor.global_position.distance_squared_to(_view.position_for(_site))<=CONTACT*CONTACT
 
 func start()->bool:
-	if not near_site() or _actor.inventory_open or _state().get("status")!="locked":return false
+	if not near_site() or not is_instance_valid(_population) or _actor.inventory_open or _state().get("status")!="locked":return false
 	var candidates:Array[Dictionary]=[]
 	var dead:=_population.defeated_ids()
 	var at:=_view.position_for(_site)
@@ -81,13 +83,23 @@ func start()->bool:
 	if candidates.size()<count:return false
 	var targets:Dictionary={}
 	for i in range(count):targets[candidates[i].id]=true
+	# Accept and scout are one contact. Commit both or restore the old record.
+	var previous:=_record().duplicate(true)
 	if not _apply("accept",0,"accept/"+_site.siteId):return false
-	if not _apply("inspect",1,"inspect/"+_site.siteId):return false
+	if not _apply("inspect",1,"inspect/"+_site.siteId):
+		_records[_zone]=previous
+		return false
 	_targets=targets
 	return true
 
 func _on_defeat(id:String)->void:
 	if _state().get("status")!="active" or not _targets.has(id):return
+	if not is_instance_valid(_actor) or not _actor.health.alive():
+		leave()
+		return
+	if _now()>=_state().deadlineMs:
+		_expire()
+		return
 	if _apply("defeat",1,"defeat/"+id):_targets.erase(id)
 
 func advance(delta:float)->void:
@@ -98,7 +110,12 @@ func advance(delta:float)->void:
 	if not is_instance_valid(_actor) or not _actor.health.alive():
 		leave()
 	elif _now()>=s.deadlineMs:
-		_apply("timeout",0,"timeout/"+str(s.revision))
+		_expire()
+
+func _expire()->void:
+	if _state().get("status")!="active":return
+	if _apply("timeout",0,"timeout/"+str(_state().revision)):
+		_targets.clear()
 
 func leave()->void:
 	if _state().get("status")=="active":_apply("abandon",0,"abandon/"+str(_state().revision))
@@ -126,7 +143,10 @@ func caption()->String:
 
 # Checkpoint preparation is read-only until a complete session is installed.
 func checkpoint_records()->Dictionary:
-	return {"records":_records.duplicate(true),"elapsedMs":_now()} if _targets.is_empty() else {}
+	if not _targets.is_empty():return {}
+	for record in _records.values():
+		if record.state.status=="active":return {}
+	return {"records":_records.duplicate(true),"elapsedMs":_now()}
 
 func install_checkpoint(prepared:Dictionary)->bool:
 	if not _records.is_empty() or is_instance_valid(_view) or not _zone.is_empty():return false

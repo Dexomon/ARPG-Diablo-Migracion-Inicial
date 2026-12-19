@@ -19,6 +19,7 @@ func _run()->void:
 	var targets:Array=ev.snapshot().targetIds
 	check(targets.size()==8 and ev.snapshot().targetCount==8,"eight exact existing members")
 	check(not ev.start(),"reject repeat start")
+	check(ev.checkpoint_records().is_empty(),"active event cannot enter checkpoint")
 	var unrelated:Dictionary={}
 	for m in scene._view.projection_snapshot().members:
 		if m.id not in targets and m.archetype!="jefe":
@@ -47,6 +48,21 @@ func _run()->void:
 	check(ev.start(),"fresh sandbox event")
 	ev.advance(100.0)
 	check(ev.snapshot().status=="failure" and not ev.start(),"actual simulation timeout")
+	check(ev.snapshot().targetIds.is_empty(),"timeout releases target membership")
+	var terminal:Dictionary=ev.checkpoint_records()
+	check(not terminal.is_empty() and terminal.records[ev._zone].state.status=="failure","terminal timeout is checkpoint-ready without travel")
+	var before:Dictionary=ev.snapshot()
+	# A late signal must not alter a terminal record.
+	ev._on_defeat(targets[0])
+	check(ev.snapshot()==before,"terminal event cannot credit a late kill")
+	scene._load_region()
+	ev=scene._events
+	p=scene._actor
+	p.global_position=scene._view.position_for(ev._site)
+	check(ev.start(),"event before rebind")
+	ev.bind(scene._view,scene._population,p)
+	check(ev.snapshot().status=="failure" and ev.snapshot().targetIds.is_empty(),"rebind abandons old event and releases targets")
+	check(not ev.checkpoint_records().is_empty(),"rebound terminal record remains checkpoint-ready")
 	scene.free()
 	await process_frame
 	print("WORLD_V2_EVENTS: ",checks-failures,"/",checks)
