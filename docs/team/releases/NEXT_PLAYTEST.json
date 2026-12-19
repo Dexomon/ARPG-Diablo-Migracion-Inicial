@@ -1,10 +1,11 @@
 {
-  "release": "GODOT-137A.2",
-  "distributionBase": "971b9747fdab60c25e51bd0897a6b4c016c5e7ac",
-  "sourceBase": "8c7e17dc982abeb20efc4661fcfd436f69680ede",
-  "sourceCommit": "bd0452a952f88c5668c1d5d3e3efac93736308a5",
+  "release": "GODOT-138A",
+  "distributionBase": "8512dded9e5cdca8d91ac5e1cebd4faf398e6182",
+  "sourceBase": "bd0452a952f88c5668c1d5d3e3efac93736308a5",
+  "sourceCommit": "81fbfd6ca3c16a646c79749bbde64aabe99c93c7",
   "promote": true,
   "criticalSuites": [
+    "tests/world_v2_events_smoke.gd",
     "tests/ui/hybrid_inventory_smoke.gd",
     "tests/integration_qa_v2/roadside.gd",
     "tests/ui/playtest_integration_smoke.gd",
@@ -109,7 +110,6 @@
     "tests/world_v2_combat_preview_smoke.gd",
     "tests/world_v2_map_smoke.gd",
     "tests/regional_event_core/events_smoke.gd",
-    "tests/world_v2_events_smoke.gd",
     "tests/world_v2_dungeon_smoke.gd",
     "tests/world_v2_contracts_smoke.gd",
     "tests/presentation_v2/v2_rift_progress_view/smoke.gd",
