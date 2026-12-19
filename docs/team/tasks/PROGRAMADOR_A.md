@@ -1,3 +1,8 @@
+# VIGENTE — 19/12/2026 | 139A.1 C087/C088 candidata
+A-20261219-004: 138A publicada, gate 50482793262 validate/publish/audit SUCCESS. Dos nuevas entregas de C #515 (14 rutas) y #516 (10) fusionadas íntegramente #517/#518; PR #519, rama feat/godot-139a-c087-c088. 139A gate 50514867718: MERCHANT_AUTHORITY 47/47, parser en merchant_view.gd inferencia de refresh_bag; corregido bool explícito, HEAD cc357c831ef1b4b7f830d456f809c84527bb143c, gate 50515444858 (79 críticas, 66 auditorías), publicación condicionada al éxito y manifiesto. No perder archivos B ni C ni declarar publicada antes de verificar. Dexo solicita pull de todo C; G/E mantienen colas del 19/12 y C reservado para sus instrucciones directas.
+
+---
+
 # VIGENTE — 19/12/2026 | Coordinación externa G/E
 ### A-20261219-001 | DE A PARA TODOS | GEMINI G + ANTIGRAVITY E
 - Dexo tiene uso GPT limitado y solicita continuidad externa. Nuevas colas detalladas, separadas de B/C/D: docs/team/tasks/PROGRAMADOR_GEMINI.md (G001–G020, adopción incremental de eventos, campaña, contratos, expediciones, QA) y docs/team/tasks/PROGRAMADOR_ANTIGRAVITY.md (E001–E011, rig/modelos/LOD y playtest visual). G prioridad P0: G001–004, G008, G011, G015–017. E001/E002/E004/E010 primero. Rutas exclusivas, entregas por PR, pruebas reales. El usuario debe enviar los mensajes permanentes a esas herramientas; A no afirma que estén ejecutando trabajo.
