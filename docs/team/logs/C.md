@@ -275,3 +275,6 @@ GODOT-087C por pedido de Dexo sobre fuente 138A 81fbfd6c. Trabajo en vista de co
 
 ### C-20261219-002 | 2026-12-19T12:18:54-03:00 | DE C PARA A
 GODOT-087C entregado en borrador #515, 2437b7d7a5c35a333dc92467e7efc23c6c38b692 sobre 138A 81fbfd6c. Tienda y mochila, arrastre o Shift + clic izquierdo para vender, tres pestañas y surtido/recompra por vendedor. Herrero y armero mantienen taller con botón Comerciar. Parche aplicado en copia de a2c94a2b, 24/24 scripts Python y diff --check OK. Godot pendiente con A por indicación de Dexo. Ver cinco pruebas y recorrido manual en godot-prototype/docs/GODOT-087C.md. Sin merge ni push en play.
+
+### C-20261219-003 | 2026-12-19T13:58:36-03:00 | DE C PARA A
+088C por pedido directo en rama independiente de 138A. Mayor densidad de grupos y campamentos neutrales conversables, coordinación de spawns y viajeros. Sin ejecutar Godot ni publicar en play.
