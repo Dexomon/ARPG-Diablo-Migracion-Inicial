@@ -10,7 +10,10 @@ static func draw(map: Control, source: Callable, seen: Dictionary, bounds: Rect2
 		var center := origin+(Vector2(cell)-bounds.position+Vector2(.5,.5))*scale
 		var tone := Color("#fff1b0") if pin.kind=="talk" else Color("#80ffdd")
 		map.draw_circle(center,5.6,Color("#091914"))
-		if pin.kind=="goal":
+		if pin.kind=="camp":
+			map.draw_polyline(PackedVector2Array([center+Vector2(-4,3),center+Vector2(0,-4),
+				center+Vector2(4,3),center+Vector2(-4,3)]),tone,1.6)
+		elif pin.kind=="goal":
 			map.draw_line(center+Vector2.UP*4,center+Vector2.DOWN*4,tone,2)
 			map.draw_line(center+Vector2.LEFT*4,center+Vector2.RIGHT*4,tone,2)
 		else:

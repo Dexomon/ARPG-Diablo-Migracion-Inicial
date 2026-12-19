@@ -183,7 +183,9 @@ static func _expand_roaming(layout: Dictionary,result: Array[Dictionary],packs: 
 	for pack in packs:
 		if pack.event: regular_count-=pack.count
 		else: regular_packs+=1
-	var budget := mini(ceili(float(regular_count)*.55),(FIELD_CAP if field else OTHER_CAP)-regular_count)
+	var room := (FIELD_CAP if field else OTHER_CAP)-regular_count
+	var budget := mini(ceili(float(regular_count)*.55),room)
+	var reserve := room-budget
 	if budget<=0 or regular_packs==0: return
 	var tile := tile_size(layout.zoneId)
 	# Reinforce only ordinary roaming packs. Event leaders, event triggers
@@ -221,8 +223,17 @@ static func _expand_roaming(layout: Dictionary,result: Array[Dictionary],packs: 
 	ranked.sort_custom(func(a,b):return a.distance>b.distance if a.distance!=b.distance else a.order<b.order)
 	var new_centres: Array[Vector2i] = []
 	var desired_groups := maxi(1,ceili(float(regular_packs)*.25))
+	# Continue only after the previous expansion stops. Its IDs, offsets,
+	# event leaders and RNG draws must remain an exact prefix.
+	var patrols := 0
+	var patrol_limit := ceili(float(regular_packs)*.20)
+	var patrol_phase := false
 	for row in ranked:
-		if budget<6 or new_centres.size()>=desired_groups: break
+		if not patrol_phase and (budget<6 or new_centres.size()>=desired_groups):
+			patrol_phase = true
+			budget += reserve
+		if budget<6 or patrols>=patrol_limit: break
+		if patrol_phase and row.distance<2: break
 		var point: Vector2i = row.point
 		if not unused.has(point): continue
 		var clear := true
@@ -234,7 +245,7 @@ static func _expand_roaming(layout: Dictionary,result: Array[Dictionary],packs: 
 			if unused.has(point+direction): floor_cells[direction]=true
 		var base: Dictionary = bases[rng.randi_range(0,bases.size()-1)]
 		var prefix := "%s/roam/%03d" % [base.id,next_index]
-		var count := mini(budget,rng.randi_range(14,22) if field else rng.randi_range(9,13))
+		var count := mini(budget,rng.randi_range(6,9) if patrol_phase else (rng.randi_range(14,22) if field else rng.randi_range(9,13)))
 		var offsets: Array[Vector2] = []
 		while count>=6:
 			var stream := Scatter.new(layout.seed,prefix+"/extra")
@@ -253,6 +264,7 @@ static func _expand_roaming(layout: Dictionary,result: Array[Dictionary],packs: 
 		budget-=offsets.size()
 		next_index+=1
 		new_centres.append(point)
+		if patrol_phase: patrols+=1
 
 static func _place_extra(row: Dictionary,point: Vector2i,offset: Vector2,tile: float) -> void:
 	var delta := Scatter.cell(offset,tile)

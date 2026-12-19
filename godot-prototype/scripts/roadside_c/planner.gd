@@ -5,6 +5,7 @@ const Paths = preload("res://scripts/landscapes_c/paths.gd")
 const Stories = preload("res://scripts/roadside_c/events.gd")
 const Roster = preload("res://scripts/towns_c/roster.gd")
 const Factions = preload("res://scripts/world_v2/faction_packs/faction_packs.gd")
+const Wayfarers = preload("res://scripts/roadside_c/wayfarers.gd")
 const BANNERS := [0,2,1,3,4,0,3,4]
 const EMPTY := Vector2i(-1,-1)
 
@@ -147,7 +148,7 @@ static func plan(layout: Dictionary, members: Array, roads: Dictionary, reserved
 		creatures: Dictionary = {}, variation: int = 0) -> Dictionary:
 	var offers := []
 	var marks := {}
-	var result := {"offers":offers,"sites":[],"marks":marks}
+	var result := {"offers":offers,"sites":[],"marks":marks,"neutral":[]}
 	if not Stories.STORIES.has(layout.zoneId): return result
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(layout.seed) ^ str(layout.zoneId).hash() ^ 0x85c ^ variation
@@ -188,4 +189,41 @@ static func plan(layout: Dictionary, members: Array, roads: Dictionary, reserved
 		_exclude(used,goal,1)
 		marks[home] = true
 		marks[goal] = true
+	# Neutral stops come last so they cannot displace a request or its target.
+	result.neutral = _rest_stops(layout,members,distances,roads,used,marks,rng)
 	return result
+
+static func _rest_stops(layout: Dictionary, members: Array, distances: Dictionary, roads: Dictionary,
+		used: Dictionary, marks: Dictionary, rng: RandomNumberGenerator) -> Array:
+	var hostile := {}
+	for member in members:
+		if not member.has("summonedBy"):
+			hostile[Paths.cell(member)] = true
+	var unsafe := {}
+	for cell in hostile:
+		_exclude(unsafe,cell,1)
+	var stops := []
+	var kind := int(rng.randi() % Wayfarers.FIRES.size())
+	var limit := 2 if str(layout.zoneId).begins_with("f") else 1
+	for i in limit:
+		var best := INF
+		var home := EMPTY
+		for p in distances:
+			if distances[p] < 4 or used.has(p) or unsafe.has(p) or roads.has(p): continue
+			if i > 0 and p.distance_squared_to(stops[0].home) < 144: continue
+			var score := rng.randf()*3.0
+			if not _adjacent(p,roads): score += 5.0
+			if i == 0: score += absf(float(distances[p])-9.0)*.24
+			else: score -= minf(float(distances[p]),40.0)*.1
+			if score < best:
+				home = p
+				best = score
+		if home == EMPTY: break
+		var first := Roster.resident(rng)
+		var second := Roster.resident(rng)
+		if first[13] == second[13]:
+			second[13] = Roster.COATS[(Roster.COATS.find(first[13])+1)%Roster.COATS.size()]
+		stops.append({"home":home,"kind":(kind+i)%Wayfarers.FIRES.size(),
+			"profiles":[first,second],"steps":distances[home]})
+		marks[home] = true
+	return stops
