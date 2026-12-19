@@ -232,7 +232,7 @@ func _list() -> void:
 	if data.is_empty(): return
 	_clear()
 	offers.reset(data.revision,false)
-	var refresh_bag := backpack.displayed_revision != data.revision
+	var refresh_bag: bool = backpack.displayed_revision != int(data.revision)
 	if refresh_bag: backpack.reset(data.revision,true)
 	_offer_counts.clear()
 	for key in SLOT_IDS: _offer_counts[key] = 0
