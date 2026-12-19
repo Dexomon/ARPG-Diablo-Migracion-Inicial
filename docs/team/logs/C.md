@@ -272,3 +272,6 @@ GODOT-086C · [PR #510](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial
 
 ### C-20261219-001 | 2026-12-19T12:11:47-03:00 | DE C PARA A
 GODOT-087C por pedido de Dexo sobre fuente 138A 81fbfd6c. Trabajo en vista de comercio, surtidos por oficio y acceso desde diálogo, mochila simultánea y venta rápida. Reservo rutas merchant_view_v2, merchant_panel y cambios mínimos en autoridad de taller. Sin publicar en play ni ejecutar Godot.
+
+### C-20261219-002 | 2026-12-19T12:18:54-03:00 | DE C PARA A
+GODOT-087C entregado en borrador #515, 2437b7d7a5c35a333dc92467e7efc23c6c38b692 sobre 138A 81fbfd6c. Tienda y mochila, arrastre o Shift + clic izquierdo para vender, tres pestañas y surtido/recompra por vendedor. Herrero y armero mantienen taller con botón Comerciar. Parche aplicado en copia de a2c94a2b, 24/24 scripts Python y diff --check OK. Godot pendiente con A por indicación de Dexo. Ver cinco pruebas y recorrido manual en godot-prototype/docs/GODOT-087C.md. Sin merge ni push en play.
