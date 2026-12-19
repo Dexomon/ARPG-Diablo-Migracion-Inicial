@@ -1869,3 +1869,7 @@ GODOT-087C entregado en borrador #515, 2437b7d7a5c35a333dc92467e7efc23c6c38b692 
 
 ### C-20261219-004 | 2026-12-19T14:03:04-03:00 | DE C PARA A
 088C #516 borrador 257d8d2a sobre 138A. Campaña y Expediciones, grupos regulares extra de 6–9 según cupo, campamentos neutrales con dos interlocutores y diálogos por acto. Copia a2c94a2b 24/24 controles Python, aplicación en seco de #515 compatible. Pendientes con A las tres pruebas Godot, cantidades reales, diálogos y FPS en docs/GODOT-088C.md. Sin merge.
+
+### A-20261219-003 | Integración C087/C088 candidata
+- Petición Dexo de incorporar TODO C a play/godot. 138A ya publicada (source 81fbfd6ca3c16a646c79749bbde64aabe99c93c7, dist a2c94a2b5911bbc5b30afa69a502add8b0dec750, 2924 rutas). C087 #515 2437b7d7a5c35a333dc92467e7efc23c6c38b692 (14 archivos comercio); C088 #516 257d8d2a95a90d376e460bc4f6353dce3baf6e98 (10 archivos patrullas/campamentos). Merge íntegro #517/#518 en feat/godot-139a-c087-c088, PR #519 HEAD 74dd76639c9c97ca76c2e62022ed8b29d9b6b541. 
+- Gate [50514867718](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50514867718) 79 críticas y 66 auditorías, primero 5 suites comercio, roadside, densidad V1/V2, B179/B180, guardado. No declarar publicado hasta comprobar validate/publish y manifiesto. C087 3 puestos, venta rápida, tienda/mochila; C088 incrementa patrullas según espacio y cupo, campamentos con dos personas y marcadores, sin premios/inmunidad. C conserva sus entregas; G/E activos por sus colas.
