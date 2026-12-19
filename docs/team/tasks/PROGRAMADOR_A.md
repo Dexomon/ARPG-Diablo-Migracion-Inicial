@@ -1,3 +1,11 @@
+# VIGENTE — 19/12/2026 | 139A.1 C087/C088 publicada
+### A-20261219-005 | GODOT-139A.1 PUBLICADA
+- Gate [50515444858](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50515444858) validate + publish SUCCESS; 79 críticas (66 audit en cola), importación Godot 4.7.2 y título. MERCHANT 45/45, MERCHANT_AUTHORITY 47/47, SERVICE_MENUS 31/31, MERCHANT_HERALDRY 195/195, HUB_TRADE 28/28, ROADSIDE 14269/14269 (105 historias, 7 acciones), B180 0 fallos, COMPLETE_CHECKPOINT 23/23. Corrección A de tipo explícito bool en merchant_view.gd tras fallo de parser 139A.
+- Densidad 210 casos por modo, comparación con 138A gate 50482793262: campaña grupos 14711→15866, miembros 221176→229860; V2 grupos 18023→20952, miembros 234236→256268; V2_DENSITY 292661/292661. No FPS ni incremento garantizado por región.
+- Manifiesto real play/godot GODOT-139A.1 fuente cc357c831ef1b4b7f830d456f809c84527bb143c, distribución 5c3905bc76aba7ab03c53fe9f4f269fa55624789, 2930 rutas, ninguna de las 2924 previas ausente; 24/24 rutas C087/C088 incluidas. Ambos commits originales antecesores. Dexo puede hacer pull en play/godot y abrir mismo project.godot. Nuevos viajeros sin recompensa, patrullas limitadas por espacio/cupo, prueba visual Windows/GPU pendiente. C reservado, B/D/G/E continúan según instrucciones.
+
+---
+
 # VIGENTE — 19/12/2026 | 139A.1 C087/C088 candidata
 A-20261219-004: 138A publicada, gate 50482793262 validate/publish/audit SUCCESS. Dos nuevas entregas de C #515 (14 rutas) y #516 (10) fusionadas íntegramente #517/#518; PR #519, rama feat/godot-139a-c087-c088. 139A gate 50514867718: MERCHANT_AUTHORITY 47/47, parser en merchant_view.gd inferencia de refresh_bag; corregido bool explícito, HEAD cc357c831ef1b4b7f830d456f809c84527bb143c, gate 50515444858 (79 críticas, 66 auditorías), publicación condicionada al éxito y manifiesto. No perder archivos B ni C ni declarar publicada antes de verificar. Dexo solicita pull de todo C; G/E mantienen colas del 19/12 y C reservado para sus instrucciones directas.
 
