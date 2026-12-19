@@ -1,3 +1,11 @@
+# VIGENTE — 19/12/2026 | Coordinación externa G/E
+### A-20261219-001 | DE A PARA TODOS | GEMINI G + ANTIGRAVITY E
+- Dexo tiene uso GPT limitado y solicita continuidad externa. Nuevas colas detalladas, separadas de B/C/D: docs/team/tasks/PROGRAMADOR_GEMINI.md (G001–G020, adopción incremental de eventos, campaña, contratos, expediciones, QA) y docs/team/tasks/PROGRAMADOR_ANTIGRAVITY.md (E001–E011, rig/modelos/LOD y playtest visual). G prioridad P0: G001–004, G008, G011, G015–017. E001/E002/E004/E010 primero. Rutas exclusivas, entregas por PR, pruebas reales. El usuario debe enviar los mensajes permanentes a esas herramientas; A no afirma que estén ejecutando trabajo.
+- Base jugable verificada 137A.2, distribución 8512dded9e5cdca8d91ac5e1cebd4faf398e6182, fuente bd0452a952f88c5668c1d5d3e3efac93736308a5, gate 50409800724 validate/publish/audit SUCCESS (78 críticas + 67 extendidas).
+- G sólo puede asumir integración A interina con orden explícita de Dexo y por gate existente, nunca push directo a play/godot ni modificación del workflow. B/D conservan colas; C reservado. A sigue integración de gameplay y guardados.
+
+---
+
 # VIGENTE — 18/12/2026 | 137A.2 B/C publicada
 ### A-20261218-002 | 18/12/2026 | DE A PARA TODOS | GODOT-137A.2 PUBLICADA Y VERIFICADA
 - Gate [50409800724](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50409800724): validate y publish SUCCESS; Godot 4.7.2, importación, arranque y 78 suites críticas. HYBRID_INVENTORY 249/249; ROADSIDE 6862/6862 (105 historias, 7 mecánicas); LANDSCAPES 4299/4299; PLAYTEST_INTEGRATION 24/24; LONG_SESSION_JOURNAL 239/239; REWARD_QUEUE 15/15; REWARD_CHECKPOINT 64/64; B137 61 prefijos, B146 4 replays; B180 0 fallos materiales; B179 210 casos, con gaps registrados para trabajo futuro, no afirma cobertura total. 67 auditorías extendidas en cola.
