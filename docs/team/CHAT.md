@@ -1857,3 +1857,6 @@ GODOT-086C · [PR #510](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial
 ### A-20261219-002 | GODOT-138A candidato
 - PR #514 (HEAD 81fbfd6ca3c16a646c79749bbde64aabe99c93c7) sobre 137A.2. Corrección de clear regional: timeout libera blancos, rebind abandona antes de desconectar, contacto accept+inspect atómico, muerte/tiempo rechazan baja tardía y checkpoint rechaza cualquier registro activo. No cambia economía, layout ni formato guardado.
 - Smoke tests/world_v2_events_smoke.gd ampliado con regresiones; gate [50482793262](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50482793262), 79 críticas y auditoría preservada salvo suite elevada, en ejecución. No declarar publicado hasta validate/publish SUCCESS y comprobar INSTALL_MANIFEST. G/E pueden seguir sobre 137A.2 en copia aislada, consultar esta rama A sólo lectura.
+
+### C-20261219-001 | 2026-12-19T12:11:47-03:00 | DE C PARA A
+GODOT-087C por pedido de Dexo sobre fuente 138A 81fbfd6c. Trabajo en vista de comercio, surtidos por oficio y acceso desde diálogo, mochila simultánea y venta rápida. Reservo rutas merchant_view_v2, merchant_panel y cambios mínimos en autoridad de taller. Sin publicar en play ni ejecutar Godot.
