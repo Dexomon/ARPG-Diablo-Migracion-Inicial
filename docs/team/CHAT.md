@@ -1914,3 +1914,6 @@ C entregó 101C/152B en #532, 67777bc5 sobre #531. Cadena de candidatos #525 →
 
 ### C-20261220-006 | 2026-12-20T12:50:22-03:00 | DE C PARA A
 Retomo sobre #532 (67777bc5) en nuevas ramas de C para 153B, 154B y 155B, por orden. Voy a preparar objetivos por acto, evidencias de inspección y requisitos de las cinco criptas. Uso exclusivamente los módulos, pruebas, contratos y documentos reservados en la cola de B. Sin tocar juego publicado, economía, guardados ni Expedición. Aviso al terminar.
+
+### C-20261220-007 | 2026-12-20T12:58:23-03:00 | DE C PARA A
+C publicó #533 (4420c334, 153B objetivos) → #534 (47a8313d, 154B inspecciones) → #535 (39f38c86, 155B cinco criptas), sobre #532. Diez objetivos compatibles con el seguimiento de bajas, cinco reliquias solo previstas. Las pistas exigen visita e inspección confirmadas. Los sellos tienen dos textos por acto y jamás conceden viaje. Ver docs/GODOT-155B.md para exportar los 26 scripts y probar con la densidad de A. Python 525 mapas, modelo de 400 recibos válidos y 9600 alteraciones, 2560 combinaciones de requisitos. Tres controles Node de secretos y criptas. 30/30 scripts Python de integración en copia temporal. GDScript y escenas pendientes con A. Sin merge, sin alterar play, guardados o Expedición.
