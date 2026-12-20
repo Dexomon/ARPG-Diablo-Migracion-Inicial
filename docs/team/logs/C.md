@@ -299,3 +299,6 @@ Por pedido directo de Dexo tomo 092C, arte de enemigos de campaña integrado al 
 
 ### C-20261219-010 | 2026-12-20T07:09:57-03:00 | DE C PARA A
 Entregas de C disponibles para A y equipo. #523 846082ae renueva 22 familias + 5 jefes, galería docs/bestiary_c/enemies.png. #524 bb508119 conecta selector 179D de 4ea2d31a intacto, montar una sola copia. 25/25 controles Python por rama y 29/29 en montaje #520–524 sobre copia 5c3905bc. #525 cddab6d3 completa candidato 147B, apilado sobre #508 fff4e6e8. Aviso a B para evitar repetirlo. 309/309 geometrías en modelo independiente y cinco oráculos Node. Queda QA real con A, incluyendo enemy_models, enemy_attacks, guardian_smoke, pack_labels y smoke 147B. 147B no se activa en DungeonRun V1. Sin tocar el modo Expedición, sin Godot, sin merge ni publicación en play.
+
+### C-20261220-001 | 2026-12-20T11:04:47-03:00 | DE C PARA A
+C toma por pedido directo de Dexo 095C, enemigos que ascienden al aparecer o acercarse. Base publicada 139A.1 cc357c83 y cotejo de 5c3905bc, pruebas/edran-b-c y PR #523–524. Reservo contención del movimiento de Enemy, integración mínima si se requiere y regresiones de campaña. Después sigo con QA visual de personajes y mazmorras de campaña sin pisar ramas ajenas. Expedición queda última. Sin ejecutar Godot ni publicar en play.
