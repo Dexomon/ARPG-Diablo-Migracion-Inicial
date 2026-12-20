@@ -1,5 +1,6 @@
 extends Node3D
 const Banks = preload("res://scripts/landscapes_c/banks.gd")
+const Byways = preload("res://scripts/landscapes_c/byways.gd")
 const Roadside = preload("res://scripts/roadside_c/encounters.gd")
 const Settings = preload("res://scripts/ui/menu_settings.gd")
 ## One cosmetic layer per visit. Only source meshes and textures are cached.
@@ -24,6 +25,7 @@ static var _motion_materials := {}
 var ground: ShaderMaterial
 var encounters: Roadside
 var walls: ShaderMaterial
+var _trail_mask: Image
 var _atlas: ImageTexture
 var _profile: Array
 var _court := 0
@@ -98,7 +100,9 @@ func prepare(layout: Dictionary, size: float, roads: Dictionary, sectors: Array)
 	_court = int(str(layout.zoneId).right(1)) if str(layout.zoneId).begins_with("hub/act-") else 0
 	_rng.seed = int(layout.seed) ^ str(layout.zoneId).hash() ^ 0x82C
 	_roads = roads
-	_atlas = ImageTexture.create_from_image(Paths.mask(layout,_roads,sectors))
+	var mask := Paths.mask(layout,_roads,sectors)
+	_atlas = ImageTexture.create_from_image(mask)
+	_trail_mask = mask if _court == 0 else null
 	ground = _surface(layout,size,false)
 	walls = _surface(layout,size,true)
 	_warm()
@@ -174,6 +178,13 @@ func _roadside(layout: Dictionary, size: float, top: float, taken: Dictionary,
 	encounters = Roadside.new()
 	add_child(encounters)
 	encounters.setup(layout,size,top,_roads,taken,members,creatures,variation)
+	if _trail_mask != null:
+		var trails := Byways.plan(layout,_roads,encounters.meeting_places(),taken)
+		if not trails.is_empty():
+			Byways.paint(_trail_mask,trails)
+			_atlas.update(_trail_mask)
+			taken.merge(trails)
+		_trail_mask = null
 
 func populate_region(layout: Dictionary, size: float, preserved: Array, existing: Array,
 		members: Array = [], creatures: Dictionary = {}, variation: int = 0) -> void:

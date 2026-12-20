@@ -164,6 +164,15 @@ func _follow() -> void:
 		_route = Plan.flood(_layout,destination)
 		break
 
+## Permanent landmarks only. No quest endpoints or journal state.
+func meeting_places() -> Array[Vector2i]:
+	var places: Array[Vector2i] = []
+	for stop in _stops:
+		places.append(stop.home)
+	for offer in _offers:
+		places.append(offer.home)
+	return places
+
 func pins() -> Array:
 	var list := []
 	for stop in _stops: list.append({"cell":stop.home,"kind":"camp"})
