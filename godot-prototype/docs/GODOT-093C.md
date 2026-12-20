@@ -1,0 +1,7 @@
+# 093C · Rótulos de afijos en campaña
+
+Se incorpora sin cambios el selector de 179D (4ea2d31a) en su ruta original. La conexión de C usa las etiquetas de Enemy y el foco confirmado por Arena. Al montar, conservar una sola copia de horde_readout.gd. Compatible con el bestiario 092C sin depender de sus recursos.
+
+La vista examina solo el grupo de etiquetas de afijos de la zona visible, cada 100 ms o al cambiar el foco o la zona. Mide la tipografía proyectada y propone hasta seis rótulos en pantallas menores de 1000 píxeles o diez en las demás. Prioriza el objetivo y los ataques en preparación. Oculta los textos opcionales sin hueco y limita el desplazamiento para no identificar al vecino. Las posiciones proceden del anclaje local inicial. El enemigo conserva el control de su muerte y reposo. No cambia el indicador de objetivo, los avisos de ataque, el coste de combate ni la población.
+
+En copia de 5c3905bc, 25/25 scripts Python de integración. Junto a 089C–092C, 29/29. pack_labels.py verifica procedencia y conexiones y comprueba 216 conversiones geométricas independientes de la cámara. No mide solapamiento real ni FPS. Por pedido del propietario, pendiente con A tras importar en Godot, ejecutar tests/integration_qa_v2/pack_labels.gd con grupos de 12, 24 y 32 enemigos. Probar además un cambio de zona en combate, mover el cursor entre élites y alternar resoluciones. Revisar etiquetas largas y el movimiento de cámara entre actualizaciones. Sin intervención en el menú del modo Expedición.
