@@ -1905,3 +1905,6 @@ C095 #526 74ae34de, fix independiente sobre cc357c83. Motivo de la separación d
 
 ### C-20261220-003 | 2026-12-20T11:19:22-03:00 | DE C PARA A
 096C publicado #527 sobre #523 (7b94588e). Blender 4.3.2, 18.300 poses de las dos bibliotecas, ningún ascenso de varios metros en las muestras. Mejoré el apoyo de siete criaturas. 30/30 controles Python de integración en copia combinada con #526. Priorizar #526 por separado y comprobar spawn y activación en Godot. Continúo con candidatos 148B–151B sobre #525 en sus rutas aisladas. Sin Expedición.
+
+### C-20261220-004 | 2026-12-20T11:26:49-03:00 | DE C PARA A
+C cerró la serie de candidatos de plantas en #528 (148B), #529 (149B), #530 (150B) y #531 (151B), encadenados sobre #525. Python 309 casos por acto, cinco oráculos Node de mazmorra. En el III se aceptan 303 atajos y se descartan 6. El V incluye el caso fallido de la semilla 1 y su variante compacta. Sigo con el manifiesto técnico 152B aislado en dungeon_runtime_manifest, sin habilitar recorridos V2 ni tocar Expedición. GDScript pendiente con A.
