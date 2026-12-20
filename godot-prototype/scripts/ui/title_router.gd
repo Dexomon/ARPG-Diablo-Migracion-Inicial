@@ -185,6 +185,7 @@ func _handle(req:Dictionary)->void:
 		return
 	if page in ["options","help","credits"]:
 		if kind=="back": _sound("close"); _show("cover")
+		elif page=="options" and kind=="admin_maps": _launch_world_v2("res://scenes/admin_exploration.tscn")
 		elif page=="options" and kind=="admin": _launch(selected if summaries.has(selected) else Classes.DEFAULT,true)
 		elif page=="options" and kind=="world_v2": _launch_world_v2()
 		elif page=="options" and kind=="apply_options":

@@ -17,6 +17,7 @@ var volume:=HSlider.new()
 var volume_label:=Label.new()
 var fullscreen:=CheckBox.new()
 var admin:=Button.new()
+var maps := Button.new()
 var world_v2:=Button.new()
 var apply:=Button.new()
 var defaults:=Button.new()
@@ -53,7 +54,9 @@ func _ready()->void:
 	volume.value_changed.connect(_volume_changed)
 	fullscreen.text="Pantalla completa"
 	fullscreen.toggled.connect(_fullscreen_changed)
-	admin.text="Administración…"
+	maps.text = "Admin · Mapas y niveles"
+	maps.pressed.connect(_ask.bind("admin_maps"))
+	admin.text="Laboratorio de combate…"
 	admin.pressed.connect(_ask.bind("admin"))
 	world_v2.text="Probar World V2 (temporal)…"
 	world_v2.pressed.connect(_ask.bind("world_v2"))
@@ -112,7 +115,7 @@ func _label(parent:Control,text:String)->void:
 	parent.add_child(label)
 
 func _render()->void:
-	for control in [volume,volume_label,fullscreen,admin,world_v2]:
+	for control in [volume,volume_label,fullscreen,admin,world_v2,maps]:
 		if control.get_parent():control.get_parent().remove_child(control)
 	for child in tabs.get_children():
 		tabs.remove_child(child)
@@ -140,6 +143,7 @@ func _render()->void:
 		_label(access,"Movimiento reducido y ajuste de destellos · No disponible")
 		if _cap("admin") or _cap("worldV2"):
 			var tools:=_section("Administración")
+			if _cap("admin") and _cap("worldV2"): tools.add_child(maps)
 			if _cap("admin"):tools.add_child(admin)
 			if _cap("worldV2"):
 				_label(tools,"World V2 · prueba mapas y combate sin cargar personajes ni guardar progreso.")
@@ -177,6 +181,7 @@ func _footer()->void:
 		for key in draft:
 			if draft[key]!=model.options[key]:apply.disabled=false
 	defaults.disabled=not _ready_for_edits() or draft.is_empty()
+	maps.disabled=not _ready_for_edits()
 	admin.disabled=not _ready_for_edits()
 	world_v2.disabled=not _ready_for_edits() or not _cap("worldV2")
 	tabs.visible=operation.is_empty()
@@ -193,12 +198,14 @@ func _defaults()->void:
 
 func _ask(kind:String)->void:
 	if not _ready_for_edits() or not operation.is_empty():return
-	if kind not in ["admin","world_v2","apply_options"]:return
+	if kind not in ["admin","admin_maps","world_v2","apply_options"]:return
+	if kind=="admin_maps" and not (_cap("admin") and _cap("worldV2")):return
 	if kind=="admin" and not _cap("admin"):return
 	if kind=="world_v2" and not _cap("worldV2"):return
 	if kind=="apply_options" and apply.disabled:return
 	operation=kind
 	match kind:
+		"admin_maps":note.text="¿Probar los cinco actos con un personaje temporal? No se cargan ni se guardan partidas."
 		"admin":note.text="¿Abrir la sesión temporal de administración?"
 		"world_v2":note.text="¿Abrir World V2? No se cargarán personajes ni se guardará el progreso."
 		_:note.text="¿Aplicar estos ajustes? "+JSON.stringify(draft)
@@ -210,7 +217,8 @@ func _dismiss()->void:
 	operation=""
 	note.text=""
 	_footer()
-	if previous=="admin":admin.grab_focus()
+	if previous=="admin_maps":maps.grab_focus()
+	elif previous=="admin":admin.grab_focus()
 	elif previous=="world_v2":world_v2.grab_focus()
 	elif not apply.disabled:apply.grab_focus()
 	else:back.grab_focus()
@@ -239,5 +247,5 @@ func _unhandled_input(event:InputEvent)->void:
 		_back()
 
 func _exit_tree()->void:
-	for control in [volume,volume_label,fullscreen,admin,world_v2]:
+	for control in [volume,volume_label,fullscreen,admin,world_v2,maps]:
 		if not control.get_parent():control.free()

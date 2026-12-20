@@ -26,6 +26,8 @@ var _fog_revision := -1
 var _threshold_seen := false
 var _exit_guide := ExitGuide.new()
 var _debrief_pending := false
+@export var admin_exploration := false
+var _trial := {}
 var _started := false
 var _initializing := true
 var _stage: Node
@@ -42,6 +44,11 @@ var _dead_menu := false
 
 func _ready() -> void:
 	super._ready()
+	if admin_exploration:
+		_checkpoint_allowed = false
+		_refresh_checkpoint_controls()
+	_menu.temporary = admin_exploration
+	_menu.show_admin = _admin_options
 	_initializing = false
 	_contract_panel.regional_hint_provider = _contract_regional_hints
 	add_child(_feedback)
@@ -64,7 +71,8 @@ func _ready() -> void:
 	_menu.command.connect(_command)
 	add_child(_menu)
 	_full_checkpoint = FullCheckpoint.new(full_checkpoint_directory)
-	_menu.choose(_checkpoint_can_resume(),_legacy_load_available(),_full_save_exists())
+	if admin_exploration: _menu.choose(false,false,false)
+	else: _menu.choose(_checkpoint_can_resume(),_legacy_load_available(),_full_save_exists())
 
 func _attach_enemy_feedback(node: Node) -> void:
 	if node is EnemyActor and is_ancestor_of(node):
@@ -97,7 +105,7 @@ func _restored_appearance(cls:String,saved:Dictionary)->Dictionary:
 	return Menu.Editor.Look.defaults(cls) if saved.is_empty() else saved.duplicate(true)
 
 func _full_save_exists() -> bool:
-	return is_instance_valid(_full_checkpoint) and _full_checkpoint.has_files()
+	return not admin_exploration and is_instance_valid(_full_checkpoint) and _full_checkpoint.has_files()
 
 func _resume_available(has_files: bool) -> bool:
 	if _initializing or not _checkpoint_allowed or not has_files or is_instance_valid(_dungeon):
@@ -108,7 +116,7 @@ func _resume_available(has_files: bool) -> bool:
 	return is_instance_valid(_view) and (p == null or not p.health.alive() or not _busy(p))
 
 func _legacy_load_available() -> bool:
-	return _resume_available(is_instance_valid(_checkpoint) and _checkpoint.has_files())
+	return not admin_exploration and _resume_available(is_instance_valid(_checkpoint) and _checkpoint.has_files())
 
 func _checkpoint_can_resume() -> bool:
 	return _resume_available(_full_save_exists()) or _legacy_load_available()
@@ -132,9 +140,43 @@ func _load_expedition(legacy: bool = false) -> bool:
 	var prepared := _full_checkpoint.load_latest(_battle)
 	return not prepared.is_empty() and _install_prepared_checkpoint(prepared,true)
 
+func preview_context(row: Dictionary) -> Dictionary:
+	if not admin_exploration or _trial.is_empty(): return super.preview_context(row)
+	var meta := Menu.AdminMaps.Regions.get_region(row.get("entryZone",row.id))
+	return {"level":clampi(_trial.level,meta.minLevel,meta.maxLevel),"difficultyIndex":_trial.difficulty}
+
+func _admin_options(page: Menu.Options) -> void:
+	if admin_exploration:
+		var line := HBoxContainer.new()
+		page.add_child(line)
+		var target := SpinBox.new()
+		target.min_value = _rewards.inventory.level
+		target.max_value = 70
+		target.value = mini(70,_rewards.inventory.level+1)
+		target.prefix = "Nivel"
+		line.add_child(target)
+		var raise_button := Menu.Interior.button(line,"Admin · Subir nivel",func():
+			target.apply()
+			var hero := _actor as Player
+			if is_instance_valid(hero) and hero.health.alive() and not is_instance_valid(_dungeon) and Menu.AdminMaps.raise_level(hero.progression,int(target.value)):
+				_pause())
+		raise_button.disabled = is_instance_valid(_dungeon) or _rewards.inventory.level>=70
+	page.admin_action(_open_trial,"Descartar esta prueba y elegir otro mapa" if admin_exploration else ("Guardar la expedición en un refugio y abrir una prueba temporal" if _checkpoint_allowed else "Descartar la expedición temporal y abrir Admin"))
+
+func _open_trial() -> bool:
+	if not _menu.visible or not _started: return false
+	if _checkpoint_allowed and not _save_expedition(): return false
+	if get_tree().change_scene_to_file(Menu.AdminMaps.SCENE) != OK: return false
+	get_tree().paused = false
+	return true
+
 func _embark(index: int, destination: String) -> void:
 	if _started or index < 0 or index >= Classes.IDS.size():
 		return
+	if admin_exploration:
+		if _checkpoint_allowed or not is_instance_valid(_menu.admin_maps): return
+		_trial = _menu.admin_maps.request()
+		if destination != _trial.zone: return
 	var master := destination == "master"
 	var zone := "hub/act-4" if master else destination
 	var selected := -1
@@ -150,13 +192,23 @@ func _embark(index: int, destination: String) -> void:
 	_new_appearance = _menu.appearance_for(Classes.IDS[index])
 	_level70.button_pressed = master
 	_torment_choice.select(0)
+	if admin_exploration and _trial.difficulty < 3:
+		if _torment_choice.get_item_index(_trial.difficulty)<0:
+			_torment_choice.add_item("Prueba "+str(_trial.difficulty),_trial.difficulty)
+		_torment_choice.select(_torment_choice.get_item_index(_trial.difficulty))
 	_reward_mode.button_pressed = true
 	_skill_mode.button_pressed = true
-	_seed.value = Crypto.new().generate_random_bytes(4).decode_u32(0)
+	_seed.value = _trial.seed if admin_exploration else Crypto.new().generate_random_bytes(4).decode_u32(0)
 	_load_region()
 	if not is_instance_valid(_journey) or not is_instance_valid(_population) or not is_instance_valid(_rewards) or not is_instance_valid(_skill_panel):
 		_menu.notice("No se pudo preparar la expedición. Revisá los módulos de juego. " + _status.text)
 		return
+	if admin_exploration:
+		var hero := _actor as Player
+		if hero.progression.snapshot().level < _trial.level and not Menu.AdminMaps.raise_level(hero.progression,_trial.level):
+			_menu.notice("No se pudo validar el nivel de prueba.")
+			return
+		_sync_act_access()
 	_start_session()
 
 func _service_unavailable() -> void:
@@ -319,7 +371,7 @@ func _pause() -> void:
 		if terminal.state == "failed":
 			loss = RiftReport.describe(terminal.result,{})
 	_feedback.tick(0.0,true,_zone_key,_biome,p,_stage as Node3D)
-	_menu.pause_menu({"dead":not p.health.alive(), "region":_region_title,
+	_menu.pause_menu({"dead":not p.health.alive(), "region":("ADMIN · Sin guardado · " if admin_exploration else "")+_region_title,
 		"hero":Classes.definition(p.character_class).name, "level":_rewards.inventory.level,
 		"stored":_rewards.inventory.stash_count(),
 		"gold":_rewards.workshop.wallet_gold(), "bag":_rewards.inventory.bag_count(),
