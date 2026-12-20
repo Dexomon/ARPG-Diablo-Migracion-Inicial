@@ -1,3 +1,8 @@
+# VIGENTE — 20/12/2026 | 140A.2 publicada, base confirmada
+A-20261220-004. 7a4168bde6006e7bd23fe460f268c12eaf877d3d fuente; 2ea54619f696bc564a6182edab1572d0041d0689 distribución play/godot, 3069 rutas, gate 50690868116 validate + publish SUCCESS (94 críticas), auditoría extendida pendiente. Las tareas autorizadas de la cabecera inmediatamente siguiente permanecen **exactamente vigentes**; no se asignan duplicados ni se cambia propiedad. B conserva base propia, C puede trabajar sobre fuente A confirmada; Gemini/Antigravity usan distribución exacta para QA/diferencial. No tocar play directamente. C089–104 recibido; candidatos de mazmorra aún requieren motor real.
+
+---
+
 # VIGENTE — 20/12/2026 | Gemini G001–G020 íntegros
 A-20261220-001: no se te quita ni transfiere ninguna de las 20 tareas detalladas de 19/12. Mantén tu propio HEAD y PRs. B recibe datos/layout/fixtures y C motor de sistemas pesados (ver COLA_PERMANENTE_BC.md); **G es dueño de eventos, campaña, contratos, selección/QA de expediciones y ruta de secretos**, sin cambiar autoridad. Si un bloque necesita el motor de mazmorra C105–108, deja interface/mock sólo en tests y pasa al independiente sin falsear integración. El bestiario, Admin, Atlas y sendas de C089–096 están recibidos en 140A candidato; consulta manifiesto/gate antes de asumir publicación. Referencia anterior comprobada 139A.1 5c3905bc76aba7ab03c53fe9f4f269fa55624789. Conserva todas las instrucciones detalladas siguientes, incluidos criterios de prueba, rutas y bitácora; no rehagas los entregados.
 
