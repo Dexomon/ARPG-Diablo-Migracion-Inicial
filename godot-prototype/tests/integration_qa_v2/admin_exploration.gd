@@ -32,9 +32,12 @@ func run() -> void:
 	picker.act.select(0)
 	picker._choose_act(0)
 	picker.level.value = 12
-	game._embark(0,picker.request().zone)
 	await process_frame
-	check(game._started and game._rewards.inventory.level==12,"start in first hub")
+	var first: Dictionary = picker.request()
+	check(first.level == 12,"selected level 12: "+str(first))
+	game._embark(0,first.zone)
+	await process_frame
+	check(game._started and game._rewards.inventory.level==12,"start in first hub: started=%s inventory=%s request=%s" % [game._started,game._rewards.inventory.level if is_instance_valid(game._rewards) else -1,first])
 	if game._started:
 		check(game.Menu.AdminMaps.raise_level(game._actor.progression,70),"raise to 70")
 		check(game._journey.access_snapshot().accessible.size()==40,"all travel unlocked")
