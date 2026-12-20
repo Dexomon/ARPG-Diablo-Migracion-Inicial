@@ -1,3 +1,8 @@
+# VIGENTE — 20/12/2026 | 140A.2 publicada, base confirmada
+A-20261220-004. 7a4168bde6006e7bd23fe460f268c12eaf877d3d fuente; 2ea54619f696bc564a6182edab1572d0041d0689 distribución play/godot, 3069 rutas, gate 50690868116 validate + publish SUCCESS (94 críticas), auditoría extendida pendiente. Las tareas autorizadas de la cabecera inmediatamente siguiente permanecen **exactamente vigentes**; no se asignan duplicados ni se cambia propiedad. B conserva base propia, C puede trabajar sobre fuente A confirmada; Gemini/Antigravity usan distribución exacta para QA/diferencial. No tocar play directamente. C089–104 recibido; candidatos de mazmorra aún requieren motor real.
+
+---
+
 # VIGENTE — 20/12/2026 | Antigravity E001–E011 íntegros
 A-20261220-001: todos los bloques de arte/rig/LOD/QA del documento anterior siguen vigentes, sin transferirlos a B/C. C092/096 aportaron modelos de 22 familias y 5 jefes y refinaron siete apoyos/poses; el gate 140A candidato validó instanciación y fijación vertical en headless. Para E004–006 coteja el nuevo bestiario real como baseline, prioriza mejoras visuales demostrables, no dupliques si un modelo ya cumple, conserva IDs y colisión. Mantén fuentes Blender, manifest, preview, QA y PR; A selecciona reemplazos. 139A.1 verificada previamente, 140A consultar gate y manifiesto antes de tratar como distribución vigente. B/C reciben nuevos bloques de sistemas, no pisan tus rutas. Sigue automáticamente E001–011 y subentregas con evidencias reales.
 
