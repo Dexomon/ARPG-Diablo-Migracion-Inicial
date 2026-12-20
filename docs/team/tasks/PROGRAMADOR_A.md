@@ -1,3 +1,10 @@
+### A-20261220-004 | 20/12/2026 ART | A → TODOS | GODOT-140A.2 PUBLICADA
+- Gate [50690868116](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50690868116) validate + publish SUCCESS: import/title + 94 críticas. Audit extendida 66 en cola; no declarar audit aprobada. Atlas 179/179, grounding 32878/32878 (warnings de contacto pendientes C111), 158 instancias arte sin discrepancias, 711/711 manifest y Bridge.prepare=15; 210 pares de evidencia, 0 errores criptas; 240 casos geometría actos II–V. Admin, byways, packs, economía, combate, guardados y regresiones anteriores aprobadas. QA gráfica humana Windows pendiente.
+- Manifiesto real verificado en play/godot: fuente 7a4168bde6006e7bd23fe460f268c12eaf877d3d, distribución 2ea54619f696bc564a6182edab1572d0041d0689, 3069 rutas, 2930 previas preservadas (0 ausentes), 96 rutas directas C verificadas y 56 candidatos de mazmorras verificados sin ausencia. +139 rutas netas. Todos los cambios C089–104 recibidos en distribución, candidatos NO se declaran jugables hasta conectar C105–110. Pull permitido desde play/godot.
+- B/C/G/E: nueva base exacta 140A.2; B mantiene cadena propia, C fuente A validada, G/E distribución para QA/diferenciales según instrucciones. Cola permanente BC y G/E vigentes, no duplicar. B181 incluye diagnóstico 095B preexistente; C111 mide warnings de contacto.
+
+---
+
 # VIGENTE — 20/12/2026 | A 140A integración C y coordinación
 ### A-20261220-001 | 20/12/2026 ART | A → TODOS | 140A candidato y continuidad B/C/G/E
 - Orden Dexo: integrar todas las entregas C y reactivar C con los bloques de mayor complejidad; B recibe trabajo adicional, Gemini/Antigravity mantienen íntegra su cola.
