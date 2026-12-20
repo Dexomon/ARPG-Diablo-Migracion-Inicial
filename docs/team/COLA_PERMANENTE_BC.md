@@ -17,28 +17,28 @@ Dependencias: 170B; 171–180 ya recibidos. Backlog: CORE-013/014; REG-*-11. Rut
 **Implementación y aceptación:** Auditar catálogos y materialización efectiva usando semillas 42/1337/2026; exportar módulo que distingue layout, render, interacción y runtime; delta por región, no generar reemplazo del mapa. Comprobar 35 entradas y alias, fallar ante referencias huérfanas. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
 
 ### GODOT-182B — Rutas y máscaras de seguridad del Acto I [P0]
-Dependencias: 181B. Backlog: REG-f*-02/03/04/11. Rutas exclusivas: scripts/world_v2/b182_*, tests/world_v2/b182_*, docs/GODOT-182B.md, contracts/GODOT-182B.md.
-**Implementación y aceptación:** Cinco regiones f, 100 semillas por región: puerta→POI→piedra→salida caminable, rutas alternativas cuando geometría permite, ocupación de campamentos/sendas y exclusión de spawns. Entregar propuestas de celdas y 500 casos reproducibles. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
+Dependencias: 181B. Backlog: REG-[fchlrms]0-02/03/04/11. Rutas exclusivas: scripts/world_v2/b182_*, tests/world_v2/b182_*, docs/GODOT-182B.md, contracts/GODOT-182B.md.
+**Implementación y aceptación:** Siete regiones f0/c0/h0/l0/r0/m0/s0, 100 semillas por región: puerta→POI→piedra→salida caminable, rutas alternativas cuando geometría permite, ocupación de campamentos/sendas y exclusión de spawns. Entregar propuestas de celdas y 700 casos reproducibles. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
 
 ### GODOT-183B — Rutas de Acto II [P1]
-Dependencias: 182B. Backlog: REG-c*-02/03/04/11. Rutas exclusivas: scripts/world_v2/b183_*, tests/world_v2/b183_*, docs/GODOT-183B.md, contracts/GODOT-183B.md.
-**Implementación y aceptación:** Aplicar herramienta 182 a cinco regiones c; variante por cañón/cripta, anclas sin solapamiento; 500 seeds, casos angostos y ruta bloqueada. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
+Dependencias: 182B. Backlog: REG-[fchlrms]1-02/03/04/11. Rutas exclusivas: scripts/world_v2/b183_*, tests/world_v2/b183_*, docs/GODOT-183B.md, contracts/GODOT-183B.md.
+**Implementación y aceptación:** Aplicar herramienta 182 a siete regiones f1/c1/h1/l1/r1/m1/s1; variante por cañón/cripta, anclas sin solapamiento; 700 seeds, casos angostos y ruta bloqueada. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
 
 ### GODOT-184B — Rutas de Acto III [P1]
-Dependencias: 182B. Backlog: REG-h*-02/03/04/11. Rutas exclusivas: scripts/world_v2/b184_*, tests/world_v2/b184_*, docs/GODOT-184B.md, contracts/GODOT-184B.md.
-**Implementación y aceptación:** Cinco regiones h; detectar cuellos de botella y pasajes falsos; reservar puente/senda, hub y tránsito; 500 seeds, prueba de conectividad. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
+Dependencias: 182B. Backlog: REG-[fchlrms]2-02/03/04/11. Rutas exclusivas: scripts/world_v2/b184_*, tests/world_v2/b184_*, docs/GODOT-184B.md, contracts/GODOT-184B.md.
+**Implementación y aceptación:** Siete regiones f2/c2/h2/l2/r2/m2/s2; detectar cuellos de botella y pasajes falsos; reservar puente/senda, hub y tránsito; 700 seeds, prueba de conectividad. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
 
 ### GODOT-185B — Rutas de Acto IV [P1]
-Dependencias: 182B. Backlog: REG-l*-02/03/04/11. Rutas exclusivas: scripts/world_v2/b185_*, tests/world_v2/b185_*, docs/GODOT-185B.md, contracts/GODOT-185B.md.
-**Implementación y aceptación:** Cinco regiones l; contraste espacios de combate/descanso, camino secundario sin lava física nueva; 500 seeds, rechazo de caminos inválidos. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
+Dependencias: 182B. Backlog: REG-[fchlrms]3-02/03/04/11. Rutas exclusivas: scripts/world_v2/b185_*, tests/world_v2/b185_*, docs/GODOT-185B.md, contracts/GODOT-185B.md.
+**Implementación y aceptación:** Siete regiones f3/c3/h3/l3/r3/m3/s3; contraste espacios de combate/descanso, camino secundario sin lava física nueva; 700 seeds, rechazo de caminos inválidos. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
 
 ### GODOT-186B — Rutas de Acto V [P1]
-Dependencias: 182B. Backlog: REG-r*-02/03/04/11. Rutas exclusivas: scripts/world_v2/b186_*, tests/world_v2/b186_*, docs/GODOT-186B.md, contracts/GODOT-186B.md.
-**Implementación y aceptación:** Cinco regiones r; identidad terminal y zonas de élite, acceso a guardianes y rutas de regreso; 500 semillas sin encerrar jugador. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
+Dependencias: 182B. Backlog: REG-[fchlrms]4-02/03/04/11. Rutas exclusivas: scripts/world_v2/b186_*, tests/world_v2/b186_*, docs/GODOT-186B.md, contracts/GODOT-186B.md.
+**Implementación y aceptación:** Siete regiones f4/c4/h4/l4/r4/m4/s4; identidad terminal y zonas de élite, acceso a guardianes y rutas de regreso; 700 semillas sin encerrar jugador. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
 
-### GODOT-187B — Regiones restantes y cobertura total [P1]
-Dependencias: 182B–186B. Backlog: REG-m*/s*-02/03/04/11. Rutas exclusivas: scripts/world_v2/b187_*, tests/world_v2/b187_*, docs/GODOT-187B.md, contracts/GODOT-187B.md.
-**Implementación y aceptación:** Identificar claves exactas en catálogo (no inventar correspondencias), cubrir las diez regiones restantes; 1000 casos, total agregado 3500 semillas/región y módulos reutilizables; trocear por familia si coste alto. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
+### GODOT-187B — Cobertura total y fronteras entre actos [P1]
+Dependencias: 182B–186B. Backlog: REG-[fchlrms][0-4]-02/03/04/11. Rutas exclusivas: scripts/world_v2/b187_*, tests/world_v2/b187_*, docs/GODOT-187B.md, contracts/GODOT-187B.md.
+**Implementación y aceptación:** Unificar runner sin duplicar cases de 182–186; contrastar 35 IDs reales, enlaces entre actos y hubs, agregación de 3500 pares región/semilla, reproducibilidad, comparaciones entre biomas y cobertura por región. Añadir casos frontera de transición, no volver a ejecutar 3500 en un único proceso si excede presupuesto. Registrar fuente/consumidor, pruebas ejecutadas y limitación. No marcar fila completa sin evidencia de gameplay cuando corresponda.
 
 ### GODOT-188B — Mapa de densidad por ruta real [P0]
 Dependencias: 165B,179B,180B,181B. Backlog: REG-*-07; CORE-014. Rutas exclusivas: scripts/world_v2/b188_*, tests/world_v2/b188_*, docs/GODOT-188B.md, contracts/GODOT-188B.md.
