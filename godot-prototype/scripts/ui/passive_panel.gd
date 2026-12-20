@@ -13,7 +13,6 @@ var _matches:OptionButton
 var _home:Button
 var _legend:Label
 var _close:Button
-var _scroll: ScrollContainer
 var _balance: Label
 var _detail: Label
 var _route: Label
@@ -39,7 +38,7 @@ func _ready() -> void:
 	_close=Style.button(header,"Cerrar · Esc",panel.hide)
 	_close.size_flags_horizontal=Control.SIZE_SHRINK_END
 	_balance = Style.label(frame,"",Style.GOOD,18)
-	Style.label(frame,"Planificá tu ruta · bonificaciones piloto activas al asignar",Style.MUTED,14)
+	Style.label(frame,"Arrastrá para explorar · Rueda para acercar · Seleccionar no gasta puntos",Style.MUTED,14)
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(columns)
@@ -51,6 +50,8 @@ func _ready() -> void:
 	var nav:=HBoxContainer.new()
 	left.add_child(nav)
 	_region_selector.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_region_selector.clip_text = true
+	_region_selector.fit_to_longest_item = false
 	nav.add_child(_region_selector)
 	_home=Style.button(nav,"Mi raíz",_own_root)
 	_home.size_flags_horizontal=Control.SIZE_SHRINK_END
@@ -70,12 +71,12 @@ func _ready() -> void:
 	_matches.item_selected.connect(_focus_match)
 	_search.text_submitted.connect(func(_value): 
 		if _matches.item_count>0 and not _matches.disabled: _focus_match(0))
-	_scroll = ScrollContainer.new()
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_scroll.follow_focus = true
-	left.add_child(_scroll)
 	_graph_view = Graph.new()
-	_scroll.add_child(_graph_view)
+	left.add_child(_graph_view)
+	for pair in [["−",_graph_view.zoom_by.bind(.8)],["+",_graph_view.zoom_by.bind(1.25)],["Todo",_graph_view.fit_all]]:
+		var control := Style.button(nav,pair[0],pair[1])
+		control.size_flags_horizontal = Control.SIZE_SHRINK_END
+		control.custom_minimum_size.x = 40
 	var graph: Dictionary = authority.graph()
 	for n in graph.nodes: _nodes[n.id] = n
 	_graph_view.configure(graph)
@@ -103,7 +104,7 @@ func _ready() -> void:
 	right.add_child(_masteries)
 	_reset = Style.button(right,"Reiniciar asignaciones",_request_reset)
 	_message = Style.label(right,"",Style.ACCENT,14)
-	_legend=Style.label(frame,"◆ Asignado (verde)  ·  Ruta (oro)  ·  Objetivo (violeta)  ·  Gris: libre",Style.MUTED,13)
+	_legend=Style.label(frame,"✓ Asignado · Oro: ruta prevista · Violeta: objetivo · Corona: raíz de clase",Style.MUTED,13)
 	_search_nodes("")
 	authority.changed.connect(_refresh_if_visible)
 	panel.hide()
@@ -122,8 +123,8 @@ func toggle() -> void:
 	panel.show()
 	_refresh()
 	var region: int = _nodes[_target].region
-	_region_selector.select(region-1)
-	_jump.call_deferred(region)
+	_region_selector.select(_region_selector.get_item_index(region))
+	_graph_view.fit_all.call_deferred()
 
 func _search_nodes(value:String)->void:
 	_matches.clear()
@@ -148,19 +149,16 @@ func _own_root()->void:
 func _focus_node(id:String)->void:
 	if not _nodes.has(id): return
 	_select(id)
-	var region:int=_nodes[id].region
-	_region_selector.select(region-1)
-	var button:Control=_graph_view._buttons[id]
-	_scroll.ensure_control_visible.call_deferred(button)
+	_graph_view.center_on(_graph_view._positions[id])
 
 func _jump(region: int) -> void:
-	var pos: Vector2 = _graph_view._regions.get(region,Vector2.ZERO)
-	_scroll.scroll_horizontal = int(pos.x)
-	_scroll.scroll_vertical = int(pos.y)
+	if _graph_view._regions.has(region):
+		_graph_view.center_on(_graph_view._regions[region])
 
 func _select(id: String) -> void:
 	if not _nodes.has(id): return
 	_target = id
+	_region_selector.select(_region_selector.get_item_index(_nodes[id].region))
 	_reset_pending = false
 	_reset.text = "Reiniciar asignaciones"
 	_message.text = ""
