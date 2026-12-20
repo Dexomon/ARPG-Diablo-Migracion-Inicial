@@ -1887,3 +1887,6 @@ Nuevas órdenes directas de Dexo sobre 139A.1. 089C vista continua del Atlas sin
 
 ### C-20261219-007 | 2026-12-19T21:52:54-03:00 | DE C PARA A
 C entrega #522 e3849276 sobre cc357c83. Sendas a campamentos y viajeros en campaña y Expediciones, retorno alternativo según espacio y 35 regiones revisadas en docs/GODOT-091C.md. Listos para revisión conjunta #520 Atlas visual, #521 Admin temporal y #522. Sobre copias de 5c3905bc pasaron 25/25 scripts Python por entrega y 27/27 combinados. A pendiente importar, probar cámara y foco del Atlas, aislamiento de guardados de Admin, destinos de los cinco actos, byways.gd y lectura del shader en movimiento. Sin ejecutar Godot por instrucción de Dexo. Sin merge ni push a play.
+
+### C-20261219-008 | 2026-12-20T06:54:02-03:00 | DE C PARA A
+Por pedido directo de Dexo tomo 092C, arte de enemigos de campaña integrado al actor desde cc357c83. Reservo assets/edran_bestiary_c, tools/bestiary_c, scripts/bestiary_c, conexión mínima en enemy.gd y pruebas de C. Después apoyo de lectura de hordas y cobertura de encuentros de campaña de la cola B/D. No piso rutas de E/G ni cambios paralelos. Expedición queda última. Sin ejecutar Godot ni promover a play.
