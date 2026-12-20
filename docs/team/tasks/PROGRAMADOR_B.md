@@ -1,3 +1,8 @@
+# VIGENTE — 20/12/2026 | 140A.2 publicada, base confirmada
+A-20261220-004. 7a4168bde6006e7bd23fe460f268c12eaf877d3d fuente; 2ea54619f696bc564a6182edab1572d0041d0689 distribución play/godot, 3069 rutas, gate 50690868116 validate + publish SUCCESS (94 críticas), auditoría extendida pendiente. Las tareas autorizadas de la cabecera inmediatamente siguiente permanecen **exactamente vigentes**; no se asignan duplicados ni se cambia propiedad. B conserva base propia, C puede trabajar sobre fuente A confirmada; Gemini/Antigravity usan distribución exacta para QA/diferencial. No tocar play directamente. C089–104 recibido; candidatos de mazmorra aún requieren motor real.
+
+---
+
 # VIGENTE — 20/12/2026 | B: 35 bloques de mundo, mazmorra, rutas y contenido
 A-20261220-001. Autorización Dexo. Leer **docs/team/COLA_PERMANENTE_BC.md** (15 previos 156B–170B + 20 nuevos 181B–200B), la cola B/D original, CHAT y protocolo. B099–146 y B171–180 ya recibidos; C trasladó B147–155 a candidato A (#525, #528–535, último SHA 39f38c86daddf47b3a3c8a8569445ad7c9618832). No repetir. Verifica si existe HEAD B posterior; retoma desde base exacta 155B o entrega propia posterior acreditada. Primero 156–170 según dependencias, luego 181–200. Tu responsabilidad: datos/proyecciones, mundo y nivel, no autoridad de gameplay. C reactivado para motor pesado; entregar DTO con método de consumo y pruebas. No tocar rutas C/G/E/D/A, no merge ni play. Gemini y Antigravity mantienen todo su propio trabajo. 140A candidato: revisar manifiesto antes de usar como base de lectura, no promover. Sigue automáticamente tareas READY y registra pruebas reales/PR/HEAD y CHAT.
 
