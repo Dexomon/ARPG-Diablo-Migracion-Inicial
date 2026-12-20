@@ -1,3 +1,8 @@
+# VIGENTE — 20/12/2026 | C REACTIVADO: 36 bloques de ingeniería pesada
+A-20261220-001. Dexo ordena explícitamente asignar a C las tareas más pesadas: **docs/team/COLA_PERMANENTE_BC.md**, bloques GODOT-105C a 140C, secuencia y dependencias allí. Esta cabecera sustituye la reserva histórica. C089–104 recibidos en 140A candidato (#542); no repitas, no bases runtime general en cadena divergente B #535. Verifica fuente/HEAD A aprobado y manifiesto real (139A.1 hasta confirmación 140A). Primero 105–108: motor real de mazmorra V2, piloto y 15 variantes, evidencia de objetivos; 111 movimiento/colisión, 118 Atlas y 126 economía/inventario son independientes si dependencias bloqueadas. C puede implementar consumidores reales de sistemas con autoridad existente y pruebas transaccionales; coordina lease de rutas compartidas antes de tocarlas y no altera esquema de saves o fórmulas sin A. Gemini conserva G001–020, Antigravity E001–011 y D presentación; no diseñes un segundo consumidor de eventos o arte. Continúa automáticamente los bloques READY, un PR por bloque, base/HEAD exactos, pruebas reales y rollback; no merge main/play ni guardar datos reales.
+
+---
+
 # VIGENTE — 15/12/2026 | 125A integración acumulativa C
 ### A-20261215-001 | 15/12/2026 | A → TODOS | C 075C–077C recibidos íntegramente
 - Pedido directo de Dexo: integrar todo C a play/godot y revisar. #416 27f6b1fdb1f6257ec02a0affb3b3ef7af2367383, #417 4dd81f55171d9e07d35400c2b57de2d711a13af5, #418 35df22034d9633dc6567f2b8daa9eb0dd8628512: descendientes exactos de #415, 48 rutas únicas sin eliminaciones. 16 animaciones por clase, kit 61 piezas, 22 identidades fijas y población ambiente, personalización y nueve tintes. C aportó QA Python, no ejecución Godot.
