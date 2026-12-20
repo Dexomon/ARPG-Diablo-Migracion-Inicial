@@ -5,6 +5,8 @@ var panel: PanelContainer
 var resume: Callable
 var save: Callable
 var return_title: Callable
+var admin_maps: Callable
+var admin_warning := ""
 var context: Callable
 var navigate: Callable
 var destinations: Callable
@@ -97,6 +99,7 @@ func _ready() -> void:
 	_options = Options.new()
 	body.add_child(_options)
 	_options.build(back_to_pause)
+	if admin_maps.is_valid(): _options.admin_action(admin_maps,admin_warning)
 	_options.hide()
 	panel.hide()
 	Style.focus_when_open(panel,_resume)

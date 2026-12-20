@@ -522,6 +522,9 @@ func _ready() -> void:
 	pause_menu.resume = _close_panels
 	pause_menu.save = save_character
 	pause_menu.return_title = _return_title
+	if calibrated:
+		pause_menu.admin_maps = _open_admin_maps
+		pause_menu.admin_warning = "Guardar personaje y abrir Admin" if _save_allowed else "Descartar sesión temporal y abrir Admin"
 	pause_menu.context = _pause_context
 	pause_menu.navigate = _navigate_pause
 	pause_menu.destinations = _pause_destinations
@@ -934,6 +937,17 @@ func _pause_context() -> Dictionary:
 	if campaign != null: warning += " El diario se guardará con el personaje." if _save_allowed else " El diario de campaña no se conservará."
 	if _save_allowed and _save_blocked: warning = "El checkpoint está bloqueado; no se podrá regresar guardando."
 	return {"canSave":_save_allowed and not _save_blocked,"description":"%s · %s · Nivel %d" % [location,Classes.definition(selected_class).name,inventory.level],"warning":warning}
+
+func _open_admin_maps() -> bool:
+	if _transitioning or _changing_class or not pause_menu.panel.visible or _save_blocked: return false
+	var trial := load("res://scenes/admin_exploration.tscn") as PackedScene
+	if trial == null or (_save_allowed and not save_character()): return false
+	_transitioning = true
+	_close_panels()
+	if get_tree().change_scene_to_packed(trial) == OK: return true
+	_transitioning = false
+	pause_menu.toggle()
+	return false
 
 func _return_title() -> bool:
 	if _transitioning or _changing_class or not is_instance_valid(pause_menu) or not pause_menu.panel.visible: return false
