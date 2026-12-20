@@ -20,6 +20,7 @@ var feedback = Feedback.new()
 enum State { IDLE, CHASE, WINDUP, RECOVERY, DEAD }
 var health = Health.new()
 var visual = Visual.new()
+const Bestiary = preload("res://scripts/bestiary_c/look.gd")
 const BeastArt = preload("res://scripts/expeditions_c/beast_art.gd")
 const EnemyMotion = preload("res://scripts/expeditions_c/enemy_motion.gd")
 const EnemyFX = preload("res://scripts/expeditions_c/enemy_fx.gd")
@@ -346,6 +347,9 @@ func _ready() -> void:
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	_family=EnemyMotion.family(str(creature_content.get("creatureId","")),boss)
 	reach = attack_spec.range
+	# The new meshes carry their own helmets and crowns. Keep the rank
+	# markers from BeastArt and the entire prior look if art is unavailable.
+	asset = Bestiary.resolve(asset)
 	visual.setup(asset,tint,r,h,source_front_x)
 	if is_instance_valid(visual.model): visual.model.scale*=model_scale
 	# Preserve imported models; an original lightweight silhouette replaces
