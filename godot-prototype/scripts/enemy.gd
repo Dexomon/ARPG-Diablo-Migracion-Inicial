@@ -20,6 +20,7 @@ var feedback = Feedback.new()
 enum State { IDLE, CHASE, WINDUP, RECOVERY, DEAD }
 var health = Health.new()
 var visual = Visual.new()
+const Bestiary = preload("res://scripts/bestiary_c/look.gd")
 const BeastArt = preload("res://scripts/expeditions_c/beast_art.gd")
 const EnemyMotion = preload("res://scripts/expeditions_c/enemy_motion.gd")
 const EnemyFX = preload("res://scripts/expeditions_c/enemy_fx.gd")
@@ -190,6 +191,11 @@ var creature_content: Dictionary = {}
 var display_name := ""
 var attack_spec: Dictionary = {}
 var attack_plan: Dictionary = {}
+# Arena, regions and dungeons share an XZ floor at local Y=0. Leave a
+# two-millimetre gap above the floor (larger than the 1 mm safe margin).
+# Flying, pouncing and diving are animations of Visual, never of the collider.
+const GROUND_Y := 0.002
+
 # Dormancy is runtime-only. The original node, HP, ID and transform stay live.
 const REGION_SLEEP_DISTANCE := 48.0
 const REGION_WAKE_DISTANCE := 36.0
@@ -267,9 +273,22 @@ func restore_v2_survivor(row:Dictionary)->bool:
 	_phase_pulse_pending=row.pulse
 	_phase_pulse_attack=false
 	global_position=row.position
+	_ground_body()
 	return true
 
+func _ground_body() -> void:
+	if not is_equal_approx(position.y,GROUND_Y):
+		position.y = GROUND_Y
+	velocity.y = 0.0
+
 func _ready() -> void:
+	# Crowded capsules are obstacles, not moving platforms or ramps.
+	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+	axis_lock_linear_y = true
+	platform_floor_layers = 0
+	platform_wall_layers = 0
+	platform_on_leave = CharacterBody3D.PLATFORM_ON_LEAVE_DO_NOTHING
+	_ground_body()
 	collision_layer = 4
 	collision_mask = 1 | 2 | 4
 	add_to_group("enemies")
@@ -343,9 +362,13 @@ func _ready() -> void:
 		_affix_label.pixel_size=.008
 		_affix_label.modulate=Color("#f4ce79")
 		add_child(_affix_label)
+		preload("res://scripts/bestiary_c/pack_labels.gd").register(_affix_label)
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	_family=EnemyMotion.family(str(creature_content.get("creatureId","")),boss)
 	reach = attack_spec.range
+	# The new meshes carry their own helmets and crowns. Keep the rank
+	# markers from BeastArt and the entire prior look if art is unavailable.
+	asset = Bestiary.resolve(asset)
 	visual.setup(asset,tint,r,h,source_front_x)
 	if is_instance_valid(visual.model): visual.model.scale*=model_scale
 	# Preserve imported models; an original lightweight silhouette replaces
@@ -456,6 +479,7 @@ func region_dormant() -> bool:
 
 func _wake_region_actor() -> void:
 	if not _region_dormant: return
+	_ground_body()
 	_region_dormant=false
 	if not health.alive(): return
 	if is_instance_valid(_affix_label):_affix_label.show()
@@ -545,6 +569,7 @@ func _pose(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD: return
+	_ground_body()
 	if not is_instance_valid(target) or not target.health.alive():
 		if not _gesture.is_empty():
 			_reset_strike()
@@ -614,7 +639,6 @@ func _physics_process(delta: float) -> void:
 		_pose(delta)
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(1, delta * 12))
 	if skill_stun>0: desired=Vector3.ZERO
-	velocity.x = desired.x
-	velocity.z = desired.z
-	velocity.y = -2.0 if is_on_floor() else velocity.y - 9.8 * delta
+	velocity = Vector3(desired.x,0.0,desired.z)
 	move_and_slide()
+	_ground_body()

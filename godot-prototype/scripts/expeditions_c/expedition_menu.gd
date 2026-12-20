@@ -28,6 +28,10 @@ var _was_paused := false
 const Interior = preload("res://scripts/ui/obsidian/menu.gd")
 const Signs = preload("res://scripts/ui/obsidian/insignia.gd")
 const Conversation = preload("res://scripts/ui/obsidian/conversation.gd")
+const AdminMaps = preload("res://scripts/expeditions_c/admin_maps.gd")
+var admin_maps: AdminMaps
+var temporary := false
+var show_admin: Callable
 const Options = preload("res://scripts/ui/obsidian/adventure_options.gd")
 var _card: PanelContainer
 var _entry_theme: Theme
@@ -185,6 +189,18 @@ func choose(can_resume: bool, can_legacy: bool = false, full_available: bool = f
 		_entry.add_item("Acto %s    ·    %s    ·    Nivel %d" % [["I","II","III","IV","V"][act], region.name, act*14+1])
 		_entry.set_item_metadata(_entry.item_count-1,hub.id)
 	_entry.select(0)
+	if temporary:
+		_title.text = "Admin · Exploración temporal"
+		_entry.hide()
+		admin_maps = AdminMaps.new()
+		_frame.add_child(admin_maps)
+		var launch := Style.button(_frame,"Iniciar prueba sin guardado",func():
+			embark.emit(_selected,str(admin_maps.destination.get_selected_metadata())))
+		_emphasize(launch)
+		_action(_frame,"Volver a portada","title")
+		_finish()
+		_portraits[_selected].grab_focus()
+		return
 	var routes := _buttons(2)
 	var hunt := Style.button(routes,"Comenzar en el campo",_embark.bind("field"))
 	_emphasize(hunt)
@@ -411,6 +427,7 @@ func _open_options() -> void:
 	var page := Options.new()
 	_frame.add_child(page)
 	page.build(func(): command.emit("pause"))
+	if show_admin.is_valid(): show_admin.call(page)
 	_finish()
 	page.focus_first()
 
