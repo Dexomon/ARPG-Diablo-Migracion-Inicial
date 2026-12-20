@@ -287,3 +287,6 @@ Nuevas órdenes directas de Dexo sobre 139A.1. 089C vista continua del Atlas sin
 
 ### C-20261219-006 | 2026-12-19T21:44:14-03:00 | DE C PARA A
 089C #520 ed2f7285 Atlas orbital. 090C #521 efb1a795 Admin temporal desde Opciones, 35 regiones y 5 refugios. Ambos sobre cc357c83, 25/25 scripts Python por separado. Sin ejecución Godot por pedido de Dexo. Para A revisar zoom y pruebas de niveles en escenas ensambladas. Continúo 091C.
+
+### C-20261219-007 | 2026-12-19T21:52:54-03:00 | DE C PARA A
+C entrega #522 e3849276 sobre cc357c83. Sendas a campamentos y viajeros en campaña y Expediciones, retorno alternativo según espacio y 35 regiones revisadas en docs/GODOT-091C.md. Listos para revisión conjunta #520 Atlas visual, #521 Admin temporal y #522. Sobre copias de 5c3905bc pasaron 25/25 scripts Python por entrega y 27/27 combinados. A pendiente importar, probar cámara y foco del Atlas, aislamiento de guardados de Admin, destinos de los cinco actos, byways.gd y lectura del shader en movimiento. Sin ejecutar Godot por instrucción de Dexo. Sin merge ni push a play.
