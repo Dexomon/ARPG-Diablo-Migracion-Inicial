@@ -117,3 +117,19 @@ func _commit() -> void:
 	Settings.apply(basic)
 	Settings.apply_display(get_tree(),display)
 	Style.set_feedback(_notice,"Preferencias guardadas. El límite efectivo depende de tu pantalla y del dispositivo.",true)
+
+func admin_action(open: Callable, warning: String) -> void:
+	var choices := VBoxContainer.new()
+	add_child(choices)
+	var details := VBoxContainer.new()
+	var trigger := Style.button(choices,"Admin · Mapas y niveles",func():
+		details.visible = not details.visible)
+	choices.add_child(details)
+	details.hide()
+	Style.label(details,warning+". Se cerrará la sesión actual. Los cambios de Admin no se guardan.",Style.ACCENT,16)
+	var confirm := Style.button(details,"Confirmar · Abrir Admin",func():
+		if not open.is_valid() or not open.call():
+			Style.set_feedback(_notice,"Sesión conservada. Volvé a un refugio y comprobá que puedas guardar antes de abrir Admin.",false,true))
+	confirm.tooltip_text = warning
+	trigger.visibility_changed.connect(func():
+		if not trigger.is_visible_in_tree(): details.hide())
