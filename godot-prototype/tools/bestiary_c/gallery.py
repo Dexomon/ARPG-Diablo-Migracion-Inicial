@@ -28,7 +28,8 @@ for f in sorted(root.glob('*.glb')):
     before=set(scene.objects)
     bpy.ops.import_scene.gltf(filepath=str(f))
     objs=set(scene.objects)-before
-    nodes=[o for o in objs if o.type=='MESH']
+    nodes=[o for o in objs if o.type=='MESH' and not o.hide_render and
+           (f.stem!='frost_guardian' or o.find_armature() is not None)]
     assert nodes and any(o.animation_data for o in objs),f
     if f.stem not in slots:
         for obj in objs: obj.hide_render=True

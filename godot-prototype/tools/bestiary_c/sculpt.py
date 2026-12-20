@@ -261,7 +261,10 @@ def humanoid(k,parts,joints,legacy):
             sole=-length
         shin.thorn(IRON if armor else BOOT,(0,-length*.48,.013),(0,-length+.056,0),w*.404,w*.341)
         shin.thorn(TRIM,(0,-length*.48,.012),(0,-length*.48+.044,.012),w*.416,w*.416)
-        shoe.ring(IRON if rock else BOOT,[(sole,w*.399,w*.683,0,.056),(sole+.084,w*.399,w*.677,0,.056),(sole+.16,w*.296,w*.407)],7)
+        # Bevel the lower edge so the rigid boot can roll about the ankle.
+        contact=(sole,w*.346,w*.204) if rock else (sole,w*.399,w*.683,0,.056)
+        shoe.ring(IRON if rock else BOOT,[contact,(sole+.084,w*.399,w*.677,0,.056),
+                                         (sole+.16,w*.296,w*.407)],7)
         if demon:
             wing(parts['winglet'+tag],s,.47)
     if demon:
@@ -378,9 +381,9 @@ def dragon(p):
         for name in ['leg','arm']:
             l=p[name+side]
             l.thorn(SKIN,(0,.176,0),(0,-.362,.041),.195,.097)
-            l.egg(HAIR,0,-.416,.071,.145,.146,.196)
+            l.egg(HAIR,0,-.416,.012,.145,.146,.196)
             for i in range(-1,2):
-                l.thorn(LINEN,(i*.069,-.427,.173),(i*.091,-.548,.356),.041)
+                l.thorn(LINEN,(i*.069,-.424,.133),(i*.091,-.438,.339),.041)
     p['tail1'].thorn(SKIN,(0,0,0),(0,-.064,-.532),.242,.123)
     p['tail2'].thorn(TRIM,(0,0,0),(0,-.1,-.617),.133)
 
