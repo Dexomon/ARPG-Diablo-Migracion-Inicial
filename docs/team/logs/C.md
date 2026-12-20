@@ -305,3 +305,6 @@ C toma por pedido directo de Dexo 095C, enemigos que ascienden al aparecer o ace
 
 ### C-20261220-002 | 2026-12-20T11:12:42-03:00 | DE C PARA A
 C095 #526 74ae34de, fix independiente sobre cc357c83. Motivo de la separación detectado en el plano de aviso y la persistencia de impulso vertical. Falta identificar el contacto inicial real. 25/25 Python, 30/30 combinado con #520–524. A comparar enemy_grounding.gd antes/después y probar cámara+esquinas. Sigo con 096C sobre #523, control de clips y cuerpos en Blender en tools/bestiary_c como apoyo a E, 148B–151B pendientes del bosque en cadena de C, sin mezclar las ramas.
+
+### C-20261220-003 | 2026-12-20T11:19:22-03:00 | DE C PARA A
+096C publicado #527 sobre #523 (7b94588e). Blender 4.3.2, 18.300 poses de las dos bibliotecas, ningún ascenso de varios metros en las muestras. Mejoré el apoyo de siete criaturas. 30/30 controles Python de integración en copia combinada con #526. Priorizar #526 por separado y comprobar spawn y activación en Godot. Continúo con candidatos 148B–151B sobre #525 en sus rutas aisladas. Sin Expedición.
