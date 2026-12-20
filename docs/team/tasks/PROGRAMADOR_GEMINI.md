@@ -1,3 +1,8 @@
+# VIGENTE — 20/12/2026 | Gemini G001–G020 íntegros
+A-20261220-001: no se te quita ni transfiere ninguna de las 20 tareas detalladas de 19/12. Mantén tu propio HEAD y PRs. B recibe datos/layout/fixtures y C motor de sistemas pesados (ver COLA_PERMANENTE_BC.md); **G es dueño de eventos, campaña, contratos, selección/QA de expediciones y ruta de secretos**, sin cambiar autoridad. Si un bloque necesita el motor de mazmorra C105–108, deja interface/mock sólo en tests y pasa al independiente sin falsear integración. El bestiario, Admin, Atlas y sendas de C089–096 están recibidos en 140A candidato; consulta manifiesto/gate antes de asumir publicación. Referencia anterior comprobada 139A.1 5c3905bc76aba7ab03c53fe9f4f269fa55624789. Conserva todas las instrucciones detalladas siguientes, incluidos criterios de prueba, rutas y bitácora; no rehagas los entregados.
+
+---
+
 # GEMINI — Programador G | VIGENTE 19/12/2026
 **Objetivo prioritario de Dexo:** sacar Edran de la etapa de catálogos y convertir contenido existente en juego real, en especial eventos, misiones, contratos y exploración. G trabaja en paralelo a A (autoridad e integración final), B (mundo y candidatos), C (especialista personaje/UI, reservado) y D (presentación). Si Gemini venía actuando como B o D, no mezclar ramas: conservar su trabajo y asumir G únicamente en otra copia. No duplicar B/C/D.
 ## Protocolo común de Edran — 19/12/2026
