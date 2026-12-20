@@ -1,0 +1,7 @@
+# 148B por C · Minas y cavernas de ceniza
+
+Candidato sobre #525. La cripta abre un pozo transversal de extracción. Las ruinas tienen dos vías que se reúnen en una cola de maniobra. Las cavernas rodean un núcleo de escoria. Los desvíos salen de paredes intermedias y se rechazan si se unen a otro pasillo. Los grupos, nivel, entrada, guardián y salida de la base siguen fijos.
+
+- Ejecutado `python3 -B tests/world_v2/dungeon_layout_act2/oracle.py`. Referencia Python independiente con plantillas reales, 103 semillas por variante (0–99, 1337, 2026, 4294967295) y dificultad semilla módulo cuatro. Los 309 mapas alcanzaron todo el piso en ambas direcciones sin acortar la distancia original desde la entrada. 203 pozos, 348 vías y 518 bóvedas. Se verificaron posiciones interiores únicas y jefe separado de la salida. No se ejecutó GDScript.
+- El oráculo genera 15 casos fijos para comparar celdas, FNV32 y ubicación del jefe. Regenerarlos solo al cambiar intencionalmente el diseño, con el argumento --write. Pasaron también el oráculo Python de 147B y los cinco oracle.mjs de dungeon_* en Node.
+- Pendiente con A desde godot-prototype, `godot --headless --path . --script res://tests/world_v2/dungeon_layout_act2/smoke.gd`. Compara en cuatro dificultades, comprueba vuelta, rechazo de alteraciones, presupuesto y recuperación V1. Inspeccionar anchos y cámara en la vista previa antes de considerar una activación.
