@@ -113,13 +113,20 @@ func _run() -> void:
 	verify(saved.schema==Profile.SCHEMA and saved.has("passiveAtlas"),"new schema includes atlas")
 	var restored: Dictionary = Profile.reconstruct(saved,arena.loot_bridge,arena.equipment_stats,"atlas-test","guerrero")
 	verify(not restored.is_empty() and restored.passive.snapshot()==state,"reconstructed mastery, route, receipts, plan")
-	var legacy := saved.duplicate(true)
-	legacy.schema=Profile.LEGACY_SCHEMA
-	legacy.erase("passiveAtlas")
-	legacy.erase("skillLoadout")
-	legacy.erase("campaign")
+	# Construct an actual v1 fixture from the authorities that existed then.
+	# Modern appearance/name/atlas/skills/campaign/favorites are NOT v1 fields.
+	var legacy: Dictionary = {"schema":Profile.LEGACY_SCHEMA, "core":saved.core,
+		"cls":saved.cls, "difficulty":saved.difficulty,
+		"progression":saved.progression.duplicate(true), "paragon":saved.paragon.duplicate(true),
+		"inventory": {"bag":saved.inventory.bag.duplicate(true), "equipment":saved.inventory.equipment.duplicate(true)},
+		"workshop":saved.workshop.duplicate(true)}
+	verify(saved.inventory.get("stash",[]).is_empty() and saved.get("favoriteIds",[]).is_empty(),"legacy fixture has no modern item holdings to discard")
+	var bad_legacy := legacy.duplicate(true)
+	bad_legacy.appearance = saved.get("appearance",{})
+	verify(Profile.reconstruct(bad_legacy,arena.loot_bridge,arena.equipment_stats,"forged-v1","guerrero").is_empty(),"v1 rejects modern appearance field")
 	var migrate: Dictionary = Profile.reconstruct(legacy,arena.loot_bridge,arena.equipment_stats,"migration","guerrero")
 	verify(not migrate.is_empty() and migrate.passive.balance().remaining==20 and migrate.passive.snapshot().allocated.is_empty(),"legacy profile migrates without losing level")
+	if migrate.is_empty(): quit(1); return
 	verify(migrate.inventory.equipment()==restored.inventory.equipment() and migrate.workshop.snapshot()==restored.workshop.snapshot() and migrate.progression.snapshot()==restored.progression.snapshot(),"legacy migration preserves other authorities")
 	var legacy_store = Store.new()
 	legacy_store.directory=folder.path_join("legacy")
