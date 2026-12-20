@@ -1,3 +1,8 @@
+# VIGENTE — 20/12/2026 | 140A.2 publicada, base confirmada
+A-20261220-004. 7a4168bde6006e7bd23fe460f268c12eaf877d3d fuente; 2ea54619f696bc564a6182edab1572d0041d0689 distribución play/godot, 3069 rutas, gate 50690868116 validate + publish SUCCESS (94 críticas), auditoría extendida pendiente. Las tareas autorizadas de la cabecera inmediatamente siguiente permanecen **exactamente vigentes**; no se asignan duplicados ni se cambia propiedad. B conserva base propia, C puede trabajar sobre fuente A confirmada; Gemini/Antigravity usan distribución exacta para QA/diferencial. No tocar play directamente. C089–104 recibido; candidatos de mazmorra aún requieren motor real.
+
+---
+
 # COLA PERMANENTE B/C — autorización Dexo 20/12/2026
 A-20261220-001. Confirma explícitamente reactivar C para ingeniería pesada. No sustituye ni recorta tareas G001–020 o E001–011, ni D. Backlog oficial: docs/team/backlog/2026-12-09/ (2206 filas); los IDs y rangos abajo enlazan a ese inventario, no equivalen a filas cerradas. Antes de cada bloque revisar CSV y entregas posteriores; sólo trabajar brechas verificadas (ninguna duplicación). Los bloques son de implementación, no meros documentos.
 
