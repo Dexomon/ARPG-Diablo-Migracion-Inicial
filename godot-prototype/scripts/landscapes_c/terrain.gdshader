@@ -363,6 +363,45 @@ void fragment() {
 			relief_amount *= 0.24;
 			shine *= smoothstep(4.8,6.1,length((data.ba-vec2(8.0)+local)*tile_size));
 		}
+		// Upper green nibble: narrow walking routes between public stops and
+		// the trunk. Texture coordinates are continuous through cell seams.
+		if (data.g >= 16.0 && court == 0 && !hillside) {
+			vec4 turns = flags(floor(data.g/16.0));
+			vec2 stem = vec2(0.0,clamp(local.y,-turns.x*0.5,turns.z*0.5));
+			vec2 crossbar = vec2(clamp(local.x,-turns.w*0.5,turns.y*0.5),0.0);
+			float radius = min(length(local-stem),length(local-crossbar))*tile_size;
+			float worn = 1.0-smoothstep(0.49,0.98,radius+(grit-0.5)*0.34);
+			vec3 tread = paving.rgb*(0.66+0.52*soil.r+0.18*moss);
+			if (province==0) {
+				// Pairs of ruts in the forest loam.
+				tread *= 0.69+0.38*smoothstep(0.01,0.15,abs(radius-0.32));
+			} else if (province==1) {
+				tread = mix(tread,inlay.rgb,smoothstep(0.54,0.79,grit)*0.56);
+			} else if (province==2 && !foundry) {
+				// Snow compressed along the middle, a pale rim on the banks.
+				tread = mix(tread,vec3(0.66,0.77,0.85),smoothstep(0.35,0.72,radius));
+			} else if (province==3) {
+				tread *= stone;
+			} else {
+				shine += inlay.rgb*worn*fracture*0.34;
+			}
+			float wear = worn*(1.0-path);
+			albedo = mix(albedo,tread,wear*0.86);
+			relief_amount *= 1.0-0.52*wear;
+			wet *= 1.0-wear;
+			if (data.r>0.0) {
+				// Wayfarers' mark: broken lozenge with an elongated tip
+				// facing the side trail, always on the main road.
+				vec2 axis = vec2(turns.y-turns.w,turns.z-turns.x);
+				vec2 offset = local*tile_size;
+				float along = dot(offset,axis);
+				float lateral = abs(dot(offset,vec2(axis.y,-axis.x)));
+				float line = abs(lateral+abs(along-0.42)*0.62-0.49);
+				float mark = (1.0-smoothstep(0.048,0.11,line))*smoothstep(-0.37,-0.18,along);
+				albedo = mix(albedo,inlay.rgb,mark);
+				shine += inlay.rgb*mark*0.37;
+			}
+		}
 		// Run the same ground treatment up the toe. Only the old city walls
 		// use a contact stripe tied to the grid.
 		if (hillside) {
