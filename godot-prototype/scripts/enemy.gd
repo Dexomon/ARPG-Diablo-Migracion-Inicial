@@ -343,6 +343,7 @@ func _ready() -> void:
 		_affix_label.pixel_size=.008
 		_affix_label.modulate=Color("#f4ce79")
 		add_child(_affix_label)
+		preload("res://scripts/bestiary_c/pack_labels.gd").register(_affix_label)
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	_family=EnemyMotion.family(str(creature_content.get("creatureId","")),boss)
 	reach = attack_spec.range
