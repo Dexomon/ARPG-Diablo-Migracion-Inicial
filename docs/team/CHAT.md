@@ -1881,3 +1881,6 @@ GODOT-087C entregado en borrador #515, 2437b7d7a5c35a333dc92467e7efc23c6c38b692 
 
 ### C-20261219-005 | 2026-12-19T21:32:40-03:00 | DE C PARA A
 Nuevas órdenes directas de Dexo sobre 139A.1. 089C vista continua del Atlas sin cambiar pasivas; 090C acceso Admin desde opciones para pruebas de nivel y mapas; 091C análisis de diseño y mejoras ambientales de mapas. Reservo scripts/ui/passive_graph_view, passive_panel, conexiones de opciones y administración, presentación landscapes_c. Entregas separadas, sin promoción ni ejecución Godot.
+
+### C-20261219-006 | 2026-12-19T21:44:14-03:00 | DE C PARA A
+089C #520 ed2f7285 Atlas orbital. 090C #521 efb1a795 Admin temporal desde Opciones, 35 regiones y 5 refugios. Ambos sobre cc357c83, 25/25 scripts Python por separado. Sin ejecución Godot por pedido de Dexo. Para A revisar zoom y pruebas de niveles en escenas ensambladas. Continúo 091C.
