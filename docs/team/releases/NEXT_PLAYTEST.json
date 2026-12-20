@@ -1,14 +1,14 @@
 {
-  "release": "GODOT-140A",
+  "release": "GODOT-140A.1",
   "distributionBase": "5c3905bc76aba7ab03c53fe9f4f269fa55624789",
   "sourceBase": "cc357c831ef1b4b7f830d456f809c84527bb143c",
-  "sourceCommit": "256be70420f9bba947849c59a6552f734acdb947",
+  "sourceCommit": "5253176ee15f3f38f9af5a4ed2a7b6d99bc3b265",
   "promote": true,
   "criticalSuites": [
+    "tests/integration_qa_v2/admin_exploration.gd",
     "tests/integration_qa_v2/enemy_grounding.gd",
     "tests/integration_qa_v2/enemy_models.gd",
     "tests/integration_qa_v2/pack_labels.gd",
-    "tests/integration_qa_v2/admin_exploration.gd",
     "tests/ui/passive_gameplay_smoke.gd",
     "tests/integration_qa_v2/byways.gd",
     "tests/integration_qa_v2/enemy_attacks.gd",
