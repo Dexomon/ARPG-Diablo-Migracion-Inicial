@@ -8,6 +8,7 @@ const CombatPath = preload("res://scripts/combat.gd")
 const Session = preload("res://scripts/session.gd")
 const Streak=preload("res://scripts/integration/kill_streak.gd")
 var kill_streak=Streak.new()
+var _pack_labels := preload("res://scripts/bestiary_c/pack_labels.gd").new()
 const GroundLootReadout = preload("res://scripts/presentation_v2/loot_pickup_readability/ground_readout.gd")
 const Hud = preload("res://scripts/hud.gd")
 const Audiovisual = preload("res://scripts/integration/audiovisual_session.gd")
@@ -2192,6 +2193,8 @@ func _refresh_hud_impl(delta: float = -1.0) -> void:
 		_hud_focus=null
 		_hud_focus_left=0.0
 	hud.show_target(focus.inspection() if focus != null else {})
+	if not in_refuge and not _transitioning:
+		_pack_labels.update(_zone,camera,focus,delta)
 	if region_journey != null and remaining == 0 and player.health.alive() and _return_time<=0 and not _pending_region_gate.is_empty():
 		hud.notice.text = "E otra vez para viajar; botín no recogido."
 	if calibrated:
