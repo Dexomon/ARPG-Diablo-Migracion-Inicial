@@ -202,6 +202,27 @@ def frost_groups(d,raw,parts):
         yield result,i
 
 
+def align_spider_stride(nodes,parts):
+    # The legacy rig's lift points down with the sculpt's outward legs.
+    # Change basis once for all eight pivots. The compensating half-turn
+    # keeps the bind pose and horizontal swing; no new animation samples.
+    rig=next(n for n in nodes if n['name'].startswith('rig-'))
+    legs=[i for i in rig['children'] if nodes[i]['name'].startswith('leg')]
+    assert len(legs)==8
+    rig['children']=[i for i in rig['children'] if i not in legs]+[len(nodes)]
+    nodes.append(dict(name='stride',rotation=[0,1,0,0],children=legs))
+
+    def turn(v):
+        return -v[0],v[1],-v[2]
+
+    for i in legs:
+        node=nodes[i]
+        node['translation']=turn(node['translation'])
+        faces=parts[node['name']].faces
+        for mat,verts in faces.items():
+            faces[mat]=[(turn(p),turn(n)) for p,n in verts]
+
+
 def build(path):
     d,raw=source(path)
     legacy=path.parent.name=='edran_creatures'
@@ -213,6 +234,8 @@ def build(path):
         joints[n['name']]=(-z/16,y/16,x/16) if legacy else (x,y,z)
     parts=sculpt(kind,joints,legacy,key!=path.stem)
     writer=Writer(d,raw,legacy)
+    if kind in ("spider","matriarca-arana"):
+        align_spider_stride(writer.doc["nodes"],parts)
     nodes={n['name']:n for n in writer.doc['nodes']}
     if 'skins' in d:
         writer.mesh(nodes['GuardianSculpt'],frost_groups(d,raw,parts),False)
