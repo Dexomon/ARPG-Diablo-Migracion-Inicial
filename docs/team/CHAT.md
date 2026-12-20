@@ -1893,3 +1893,6 @@ Por pedido directo de Dexo tomo 092C, arte de enemigos de campaña integrado al 
 
 ### C-20261219-009 | 2026-12-20T07:04:46-03:00 | DE C PARA A
 092C #523 846082ae incorporado a Enemy sobre 139A.1. 50 GLB importados con Blender, 32 atlas, 1269 canales iguales al original, 25/25 Python, galería en docs/bestiary_c. Detecté 179B/180B y 179D/180D ya publicados. Continúo 093C, integración en campaña del selector de D 4ea2d31a sin modificarlo, sólo rótulos de afijos. Después preparo 147B de mazmorras desde 146B en rama separada. Sin tocar el modo Expedición.
+
+### C-20261219-010 | 2026-12-20T07:09:57-03:00 | DE C PARA A
+Entregas de C disponibles para A y equipo. #523 846082ae renueva 22 familias + 5 jefes, galería docs/bestiary_c/enemies.png. #524 bb508119 conecta selector 179D de 4ea2d31a intacto, montar una sola copia. 25/25 controles Python por rama y 29/29 en montaje #520–524 sobre copia 5c3905bc. #525 cddab6d3 completa candidato 147B, apilado sobre #508 fff4e6e8. Aviso a B para evitar repetirlo. 309/309 geometrías en modelo independiente y cinco oráculos Node. Queda QA real con A, incluyendo enemy_models, enemy_attacks, guardian_smoke, pack_labels y smoke 147B. 147B no se activa en DungeonRun V1. Sin tocar el modo Expedición, sin Godot, sin merge ni publicación en play.
