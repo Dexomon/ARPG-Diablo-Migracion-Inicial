@@ -42,6 +42,15 @@ func _run() -> void:
 	Input.action_release("passive_atlas")
 	verify(paused and p.panel.visible and not player.can_process(),"L opens real paused atlas")
 	verify(p._graph_view._buttons.size()==127,"all graph nodes have controls")
+	var orbit = p._graph_view
+	var visible_area := Rect2(Vector2.ZERO,orbit.size)
+	for key in orbit._positions:
+		var xy: Vector2 = orbit._screen(orbit._positions[key])
+		verify(visible_area.has_point(xy) and orbit._hit(xy)==key,"overview "+key)
+	var pivot: Vector2 = orbit._screen(orbit._positions["hierro-1"])
+	orbit.zoom_by(1.45,pivot)
+	verify(orbit._hit(pivot)=="hierro-1" and a.snapshot()==safe,"zoom fixes cursor without assignment")
+	orbit.fit_all()
 	p._graph_view._buttons["hierro-1"].pressed.emit()
 	verify(p._target=="hierro-1" and not p._allocate.disabled and p._route.text.contains("1 puntos"),"node click yields exact route and cost")
 	p._allocate.pressed.emit()
