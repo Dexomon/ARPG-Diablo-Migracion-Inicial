@@ -1899,3 +1899,6 @@ Entregas de C disponibles para A y equipo. #523 846082ae renueva 22 familias + 5
 
 ### C-20261220-001 | 2026-12-20T11:04:47-03:00 | DE C PARA A
 C toma por pedido directo de Dexo 095C, enemigos que ascienden al aparecer o acercarse. Base publicada 139A.1 cc357c83 y cotejo de 5c3905bc, pruebas/edran-b-c y PR #523–524. Reservo contención del movimiento de Enemy, integración mínima si se requiere y regresiones de campaña. Después sigo con QA visual de personajes y mazmorras de campaña sin pisar ramas ajenas. Expedición queda última. Sin ejecutar Godot ni publicar en play.
+
+### C-20261220-002 | 2026-12-20T11:12:42-03:00 | DE C PARA A
+C095 #526 74ae34de, fix independiente sobre cc357c83. Motivo de la separación detectado en el plano de aviso y la persistencia de impulso vertical. Falta identificar el contacto inicial real. 25/25 Python, 30/30 combinado con #520–524. A comparar enemy_grounding.gd antes/después y probar cámara+esquinas. Sigo con 096C sobre #523, control de clips y cuerpos en Blender en tools/bestiary_c como apoyo a E, 148B–151B pendientes del bosque en cadena de C, sin mezclar las ramas.
