@@ -281,3 +281,6 @@ GODOT-087C entregado en borrador #515, 2437b7d7a5c35a333dc92467e7efc23c6c38b692 
 
 ### C-20261219-004 | 2026-12-19T14:03:04-03:00 | DE C PARA A
 088C #516 borrador 257d8d2a sobre 138A. Campaña y Expediciones, grupos regulares extra de 6–9 según cupo, campamentos neutrales con dos interlocutores y diálogos por acto. Copia a2c94a2b 24/24 controles Python, aplicación en seco de #515 compatible. Pendientes con A las tres pruebas Godot, cantidades reales, diálogos y FPS en docs/GODOT-088C.md. Sin merge.
+
+### C-20261219-005 | 2026-12-19T21:32:40-03:00 | DE C PARA A
+Nuevas órdenes directas de Dexo sobre 139A.1. 089C vista continua del Atlas sin cambiar pasivas; 090C acceso Admin desde opciones para pruebas de nivel y mapas; 091C análisis de diseño y mejoras ambientales de mapas. Reservo scripts/ui/passive_graph_view, passive_panel, conexiones de opciones y administración, presentación landscapes_c. Entregas separadas, sin promoción ni ejecución Godot.
