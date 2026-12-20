@@ -38,3 +38,14 @@ for t in tests/world_v2/dungeon_layout_act*/smoke.gd; do godot --headless --path
 ```
 
 Exigir cero errores y 15 preparaciones con el Bridge real. La rama B sola carece del directorio balance, por lo que el smoke informa la omisión y, con la opción indicada, debe fallar. Verificar rechazo del cambio de etiqueta de versión, alteración de tipos, semilla, perfiles ausentes y mezcla entre consumidor y planta. Revisar después los recorridos físicos en una copia de pruebas. La autorización para montar las nuevas variantes en el juego sigue pendiente.
+
+## Repetir la proyección sin editar los dos proyectos
+
+Desde B, apuntar ASSEMBLY a una copia de Godot de A. La opción de exportación genera solo los 18 GDScript de la serie para una revisión del diff. No copia el juego, no escribe en A ni en B, no instala y no activa los candidatos.
+
+```sh
+STAGE=$(mktemp -d)
+python3 -B tests/world_v2/dungeon_runtime_manifest/oracle.py --assembled "$ASSEMBLY" --export "$STAGE/propuesta"
+```
+
+Se rechaza un destino existente, una referencia sin resolver o un archivo de destino de A en conflicto. Para probar la combinación, se proyectaron estos scripts en una copia temporal de 5c3905bc con #520–524 y #526–527. Los 30 controles Python de tests/integration_qa_v2 pasaron en esa copia. No validan que GDScript compile.

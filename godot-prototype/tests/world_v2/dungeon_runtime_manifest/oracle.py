@@ -1,6 +1,7 @@
 """Static compatibility check for source B and an optional isolated A assembly.
 
-Nothing is written to either project. This does not run the Godot engine.
+Neither project is modified. Optional export to a new directory only.
+This does not run the Godot engine.
 """
 import argparse
 from copy import deepcopy
@@ -108,6 +109,21 @@ def preflight(target):
             assert rel in files or (target/rel).is_file(),(key,path)
             refs+=1
     print('source' if target==ROOT else 'assembly projection',len(files),'files',refs,'direct preloads')
+    return files
+
+
+def export(files,destination,assembly):
+    # Refuse either project as a destination, even through a symlink.
+    if any(destination.is_relative_to(root) for root in (ROOT.parent,assembly)):
+        raise ValueError('use a new directory outside both projects')
+    destination.mkdir(exist_ok=False)
+    for rel,text in sorted(files.items()):
+        path=destination/rel
+        path.parent.mkdir(parents=True,exist_ok=True)
+        with path.open('x',encoding='utf-8') as file:
+            file.write(text)
+    print('exported',len(files),'files to',destination)
+
 
 
 def negatives(specs):
@@ -130,10 +146,20 @@ def negatives(specs):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--assembled',type=Path)
+    parser.add_argument('--export',type=Path,help='write just the adapted GDScript files to a new directory')
     args=parser.parse_args()
+    if not __debug__:
+        parser.error('assertions required, do not use -O')
+    if args.export and not args.assembled:
+        parser.error('--export needs --assembled')
     audit(catalog())
     negatives(catalog())
     consumers()
     preflight(ROOT)
     if args.assembled:
-        preflight(args.assembled.resolve())
+        target=args.assembled.resolve()
+        if target==ROOT:
+            parser.error('--assembled must refer to the separate assembly')
+        projected=preflight(target)
+        if args.export:
+            export(projected,args.export.resolve(),target)
