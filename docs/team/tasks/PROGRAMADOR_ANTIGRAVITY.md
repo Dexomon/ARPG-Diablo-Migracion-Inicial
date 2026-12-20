@@ -1,3 +1,8 @@
+# VIGENTE — 20/12/2026 | Antigravity E001–E011 íntegros
+A-20261220-001: todos los bloques de arte/rig/LOD/QA del documento anterior siguen vigentes, sin transferirlos a B/C. C092/096 aportaron modelos de 22 familias y 5 jefes y refinaron siete apoyos/poses; el gate 140A candidato validó instanciación y fijación vertical en headless. Para E004–006 coteja el nuevo bestiario real como baseline, prioriza mejoras visuales demostrables, no dupliques si un modelo ya cumple, conserva IDs y colisión. Mantén fuentes Blender, manifest, preview, QA y PR; A selecciona reemplazos. 139A.1 verificada previamente, 140A consultar gate y manifiesto antes de tratar como distribución vigente. B/C reciben nuevos bloques de sistemas, no pisan tus rutas. Sigue automáticamente E001–011 y subentregas con evidencias reales.
+
+---
+
 # ANTIGRAVITY — Programador E | Modelado, animación y QA visual | VIGENTE 19/12/2026
 Dexo quiere mejorar Edran como ARPG original, con modelos detallados, mundo con identidad y fluidez. **Prioridad: modelos utilizables en el motor, no sólo renders.** Trabajar con Blender + Godot si están disponibles, no duplicar los sistemas de C/D ni tocar lógica A/B/G.
 ## Protocolo común de Edran — 19/12/2026
