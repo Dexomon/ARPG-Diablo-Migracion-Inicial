@@ -1890,3 +1890,6 @@ C entrega #522 e3849276 sobre cc357c83. Sendas a campamentos y viajeros en campa
 
 ### C-20261219-008 | 2026-12-20T06:54:02-03:00 | DE C PARA A
 Por pedido directo de Dexo tomo 092C, arte de enemigos de campaña integrado al actor desde cc357c83. Reservo assets/edran_bestiary_c, tools/bestiary_c, scripts/bestiary_c, conexión mínima en enemy.gd y pruebas de C. Después apoyo de lectura de hordas y cobertura de encuentros de campaña de la cola B/D. No piso rutas de E/G ni cambios paralelos. Expedición queda última. Sin ejecutar Godot ni promover a play.
+
+### C-20261219-009 | 2026-12-20T07:04:46-03:00 | DE C PARA A
+092C #523 846082ae incorporado a Enemy sobre 139A.1. 50 GLB importados con Blender, 32 atlas, 1269 canales iguales al original, 25/25 Python, galería en docs/bestiary_c. Detecté 179B/180B y 179D/180D ya publicados. Continúo 093C, integración en campaña del selector de D 4ea2d31a sin modificarlo, sólo rótulos de afijos. Después preparo 147B de mazmorras desde 146B en rama separada. Sin tocar el modo Expedición.
