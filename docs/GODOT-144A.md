@@ -1,0 +1,19 @@
+# GODOT-144A — Admin dentro de la partida normal, Expedición V2 suspendida
+
+Directriz Dexo 21/12/2026. Base fuente 9a341bcba4a6798c5acb4d9f91360a64bc987210, distribución cd5bcc4019320fa15dbe500acdf8dcdff65b7dd8 (143A.2).
+
+## Usuario
+- Expedición V2 y World V2 temporal: acceso de portada, opciones y llamadas del router desactivados por ExpeditionAvailability.ENABLED=false hasta nueva orden. No se borran escenas, assets, perfiles V2 ni QA directa. M ahora dice Mazmorras; las actividades de la partida normal permanecen.
+- Entrar con personaje normal. Esc → Admin · Mapas y niveles (también en Opciones). Desde opciones de portada, Admin carga el personaje seleccionado y abre ese mismo panel; sin perfil, lleva al salón normal. No abre la escena AdminExploration ni combat_preview.
+- Aplicar nivel 1–70, dificultad de próximas regiones, abrir/cerrar acceso a los 5 actos, puertas y piedras principales. Las piedras habilitadas normalmente se conservan al retirar el override. Las habilidades/runas/Atlas se sujetan al nivel real, no a iconos falsos; nivel 70 no simula misión de campaña o Paragon ganado.
+- Viaje Admin al Refugio o a cualquiera de las 35 regiones existentes del modo normal. Mantiene jugador, equipo, campaña, taller, HUD y mundo; usar los catálogos V1 canónicos. Si acceso abierto, puede ir a un área a nivel inferior: la generación de enemigos respeta el mínimo regional. No acredita un descubrimiento de campaña por salto. Las interacciones y combate reales siguen funcionando en la prueba.
+- Semilla/dificultad de mapas ya generados no se cambian silenciosamente. Si se elige otra semilla o se quiere regenerar con la nueva dificultad, marcar confirmación: se pierde memoria y botín de suelo de los mapas anteriores, no inventario/personaje. Si sólo se viaja se conservan mapas de #555. Salir de interior/pueblo/mazmorra antes de salto.
+- Primera mutación conserva checkpoint previo con la autoridad real; después no se guarda ninguna modificación Admin, incluida durabilidad. El perfil se recupera al volver al título y cargar. Cambiar nivel hacia abajo usa curva real, quita puntos Paragon y asignaciones Atlas, retira runas incompatibles, mueve equipo inelegible a mochila; si no hay espacio, rechaza antes de mutar. Cancela acciones comprometidas de combate sin curar ni recargar poción. Abrir Admin sin modificar no altera guardado.
+
+## Arquitectura
+NormalAdmin sólo vista y solicitudes tipadas. Arena valida pausa y contexto; Progression exige capacidad separada de test, WorldTravel admite modo admin únicamente si el puente de sesión lo autorizó; las rutas normales siguen verificando gate y waypoint. No altera perfil/schema ni transfiere datos de V2. No cambia curvas, tablas, IDs, cosmología ni bloqueos narrativos futuros. Reset de mundo explícito limpia memoria/visitantes/reservas pendientes pero conserva justificantes de élite reclamados. Sin escritura directa en play/godot ni ramas ajenas.
+
+## QA local (Godot 4.8, perfiles descartables)
+- Importación sin errores de parser. admin_normal_a.gd 41/41: abre desde pausa, aplica controles reales, 36 destinos, perfil previo verificable, nivel y dificultad, gear/runa/Atlas/Paragon reales, salto desde UI a s4, mismo actor y autoridades, regreso/retorno, puerta física a nivel bajo, regeneración, retiro override y salida sin guardar. El test espera frame al cambiar SpinBox por código para que su LineEdit confirme (no se omite comprobación de nivel).
+- world_v2_title_smoke.gd 9/9: botones ocultos, falsificación de acciones y llamadas directas al router rechazadas, no se escribe perfil; title_flow_smoke 71/71 (Admin de portada entra al perfil normal). start_menu_smoke 26/26.
+- region_gameplay 72/72, encargo_field_memory cero fallos, elite_smoke 79/79, admin_exploration directo (QA interna anterior) exit 0. Verificación gráfica Windows y rendimiento pendiente. Gate oficial 4.7.2 con críticas previas + admin_normal_a.
