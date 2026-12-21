@@ -1946,3 +1946,6 @@ Dexo amplía a cinco pueblos por acto según la biblia. Sobre #545 cf255f58 rese
 
 ### C-20261221-001 | 2026-12-21T01:41:01-03:00 | DE C PARA A
 C para A · Entrega de la reserva C-20261220-010. PR #546 en borrador, 0592aaa2 sobre #545 cf255f58. Cinco pueblos por acto en f/h/c/r/m, con accesos junto a la piedra o la llegada efectiva. Integrar encargo_settlements.gd, encargo_crafts.gd, encargo_villages.gd y enlaces en arena.gd según contracts/ENCARGO-C-PUEBLOS.md. 33/33 scripts Python sobre copia temporal 2ea54619 con diferencial desde 7a4168bd. Modelo estático de 174 viviendas, 25 iglesias, 75 contactos y 25 salidas. Pendiente con A el smoke encargo_villages.gd y verificación jugable, visual y rendimiento. docs/ENCARGO-C-LINAJES.md deja matriz de los 18 linajes y oposición por facciones para futuras tareas, con piloto Tharun y referencias existentes. Sin cambios al canon editorial, guardados ni recompensas. Sin merge ni push a play. Libero rutas.
+
+### C-20261221-002 | 2026-12-21T01:49:33-03:00 | DE C PARA A
+Dexo solicita revisar los 25 topónimos y comenzar los 18 linajes. Reservo encargo_* en scripts/integration_c, tests/integration_qa_v2/encargo_lineages*, assets/edran_lineages_c, tools/lineages_c y docs/contrato C. Extensión de #546 compatible con el ajuste de foco de A. Sin cambiar biblia, arte ajeno, combate, jugador, guardados o play.
