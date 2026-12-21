@@ -1,0 +1,9 @@
+# GODOT-143A — integración de linajes y QA de pueblos
+
+Base publicada 141A.2 `1a9509caf33273dd8f07ee4ea0f194005a480413`, fuente `83a3ae8fb0b80d753ab576c6312a440b7ca90b7c`. Merge interno #551 reúne #548 (142A) y la cadena #549–550 de C, hasta `d688ebfee38460f45a3a23afdb36fa5d2776ba05`. No altera las ramas C activas. 30 rutas fuente nuevas/modificadas respecto de 141A.2; ningún borrado. Ensamblador oficial local: 32 entradas contando manifiesto y nota, 3111 archivos en manifiesto antes de este informe.
+
+## QA real local
+Godot 4.8.stable, headless, paquete incremental desde distribución exacta (sin datos reales del usuario). Importación sin SCRIPT ERROR ni ERROR; `encargo_lineages.gd` 0 fallos; `encargo_playable.gd` 0 fallos, 126 combinaciones de clase/linaje, clips, JSON, editor, roster; aldeas exit 0; `encargo_live_acceptance_a.gd` 47/47; `encargo_durability_profile_a.gd` 20/20; `encargo_village_route_geometry_a.gd` 750 diseños, 1890 endpoints, 0 errores; `hero_wardrobe.gd` 0 fallos; `title_flow_smoke.gd -- --isolated-title-flow` 70/70; `encargo_motion.gd` 1636/1636; `encargo_defeat.gd` 0 errores. Sin equivalencia automática al gate 4.7.2: exigir críticas previas + cuatro nuevas. Pruebas visuales Windows/GPU y rendimiento pendientes.
+
+## Alcance
+18 linajes elegibles con las siete clases, apariencia edran-look-2 para no humanos y representación civil; 75 contactos, 25 pueblos con dos topónimos renombrados; selección y gestos. Escala civil de Garo 3, representación jugable Tharun 1.38, no cambia colisión ni canon de talla. Afinidades de #550 son propuestas inactivas: autor ha pedido humanos neutrales en tarea nueva de C, no activar aquí. Edición vigente de C (AS-002, población, memoria mapas) queda fuera de este snapshot. No cambia la economía/loot/atributos ni añade hostilidad racial. El lore editorial se registra en coordination/edran, no es un dato ejecutable. No publicar manualmente play/godot.
