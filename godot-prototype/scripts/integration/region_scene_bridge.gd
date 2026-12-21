@@ -1,5 +1,5 @@
 extends RefCounted
-## Consumer of B's canonical generation/travel. A single transient expedition.
+## Consumer of B's canonical generation/travel. One transient world per play session.
 const Catalog = preload("res://scripts/region_core/region_catalog.gd")
 const Generator = preload("res://scripts/region_core/region_generator.gd")
 const Validator = preload("res://scripts/region_core/region_validator.gd")
@@ -39,6 +39,26 @@ func configure(id: String, world_seed: int, difficulty_index: int) -> bool:
 func zone() -> String:
 	return travel.snapshot().get("currentZone","")
 
+func park_at_refuge() -> void:
+	# Gate travel has already committed. H and the transit stone bypass the gate.
+	if zone()=="town": return
+	var quote: Dictionary = travel.quote_travel("town","waypoint","visit:%d" % (travel.snapshot().revision+1))
+	if not quote.is_empty() and travel.commit_travel(quote): return
+	# Defeat in a side area has no legal gate to town. Start a fresh route,
+	# retaining the world ledgers and invalidating quotes from the old route.
+	var route := Travel.new()
+	if route.configure("world:"+Crypto.new().generate_random_bytes(16).hex_encode()):
+		travel = route
+
+func visited() -> Array:
+	return ["town"]+_prepared.keys()
+
+func _unavailable(layout: Dictionary) -> Array:
+	var ids := []
+	for spawn in layout.spawns:
+		if defeated(spawn.id): ids.append(spawn.id)
+	return ids
+
 static func eligible(destination: String, player_level: int) -> bool:
 	if destination == "town": return player_level >= 1
 	var meta := Catalog.get_region(destination)
@@ -50,6 +70,7 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 	if quote.is_empty(): return {}
 	if destination == "town": return {"quote":quote}
 	var data: Dictionary = _prepared.get(destination,{})
+	var promoted: Array[String] = []
 	if data.is_empty():
 		var meta := Catalog.get_region(destination)
 		var frozen: Dictionary = campaign.elites.frozen(destination) if campaign != null else {}
@@ -78,27 +99,28 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 				creatures[spawn.id]["wanderingBoss"]=true
 			profiles[spawn.id] = profile
 		data = {"layout":layout,"profiles":profiles,"creatures":creatures,"members":members}
-		if campaign != null and campaign.current().get("id","") == "camp-0-elites":
-			var offer: Dictionary = campaign.elites.offer(campaign,layout)
-			if offer.get("allowed",false):
-				var valid := true
-				for placement in offer.placements:
-					var profile: Dictionary = battle.encounter(layout.level,layout.difficultyIndex,"élite")
-					if profile.is_empty(): valid = false; break
-					var row: Dictionary = campaign.elites.EliteCatalog.get_elite(layout.zoneId,placement.creatureId)
-					if row.is_empty(): valid = false; break
-					for member in members:
-						if member.id != placement.baseSpawnId: continue
-						member.archetype = "élite"
-						member["campaignEliteId"] = placement.encounterId
-						profiles[member.id] = profile
-						creatures[member.id] = row.merged({"spawnId":member.id,"level":layout.level})
-				if not valid: return {}
-				data["eliteOffer"] = offer
+	# A quest can become active after visiting this zone. Promote only eligible
+	# living members and keep prepare() side-effect free until commit succeeds.
+	if campaign!=null and campaign.current().get("id","")=="camp-0-elites" and data.get("eliteOffer",{}).is_empty():
+		var offer: Dictionary = campaign.elites.offer(campaign,data.layout,_unavailable(data.layout))
+		if offer.get("allowed",false):
+			data = data.duplicate(true)
+			for placement in offer.placements:
+				var profile: Dictionary = battle.encounter(data.layout.level,data.layout.difficultyIndex,"élite")
+				var row: Dictionary = campaign.elites.EliteCatalog.get_elite(destination,placement.creatureId)
+				if profile.is_empty() or row.is_empty(): return {}
+				for member in data.members:
+					if member.id!=placement.baseSpawnId: continue
+					promoted.append(member.id)
+					member.archetype = "élite"
+					member["campaignEliteId"] = placement.encounterId
+					data.profiles[member.id] = profile
+					data.creatures[member.id] = row.merged({"spawnId":member.id,"level":data.layout.level})
+			data["eliteOffer"] = offer
 	var return_id: String = World.get_gate(zone(),destination).returnGateId
 	for gate in data.layout.gates:
 		if gate.gateId == return_id:
-			return {"quote":quote,"layout":data.layout.duplicate(true),"profiles":data.profiles.duplicate(true),"creatures":data.creatures.duplicate(true),"members":data.members.duplicate(true),"arrival":{"x":gate.x,"y":gate.y},"eliteOffer":data.get("eliteOffer",{}).duplicate(true)}
+			return {"quote":quote,"promoted":promoted,"layout":data.layout.duplicate(true),"profiles":data.profiles.duplicate(true),"creatures":data.creatures.duplicate(true),"members":data.members.duplicate(true),"arrival":{"x":gate.x,"y":gate.y},"eliteOffer":data.get("eliteOffer",{}).duplicate(true)}
 	return {}
 
 func commit(preparation: Dictionary, player_level: int, battle) -> bool:
@@ -108,13 +130,13 @@ func commit(preparation: Dictionary, player_level: int, battle) -> bool:
 	var expected := prepare(destination,player_level,battle)
 	if expected.is_empty() or preparation != expected: return false
 	var bound := {}
-	if destination != "town" and not _prepared.has(destination) and not preparation.get("eliteOffer",{}).is_empty():
+	if destination!="town" and _prepared.get(destination,{}).get("eliteOffer",{}).is_empty() and not expected.eliteOffer.is_empty():
 		if campaign == null: return false
-		bound = campaign.elites.binding_candidate(campaign,expected.layout,expected.eliteOffer)
+		bound = campaign.elites.binding_candidate(campaign,expected.layout,expected.eliteOffer,_unavailable(expected.layout))
 		if bound.is_empty(): return false
 	if not travel.commit_travel(expected.quote): return false
 	if not bound.is_empty(): campaign.elites.bindings = bound.bindings
-	if destination != "town" and not _prepared.has(destination):
+	if destination!="town" and (not _prepared.has(destination) or not bound.is_empty()):
 		_prepared[destination] = {"layout":expected.layout.duplicate(true),"profiles":expected.profiles.duplicate(true),"creatures":expected.creatures.duplicate(true),"members":expected.members.duplicate(true),"eliteOffer":expected.get("eliteOffer",{}).duplicate(true)}
 	return true
 
