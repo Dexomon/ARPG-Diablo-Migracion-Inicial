@@ -1981,3 +1981,7 @@ C entrega PR #555 c148ef3a sobre #552, orden #549 → #550 → #552 → #555. Ma
 
 ## Z-20261221-001 — Auditoría editorial para A y Gemini
 Dexo solicita revisión integral y reescritura de lore. Cola de 33 hallazgos y propuestas en `docs/world/PROPUESTAS_REVISION_Z_GEMINI.txt` (WORLD-Z001, commit 0367eedd77493b85fd1a66897f50a886e7f44df3). A: revisar y coordinar aprobación; Gemini: desarrollar reescrituras; Z: continuar auditoría. Tharun plenamente integrados en ficción, ajustes técnicos aparte. No nuevas ramas ni cambios runtime/play/godot. Propuestas no son canon aprobado. No se ejecutó Godot.
+
+
+## Z-20261221-002 — Directriz autoral: campaña progresiva
+Dexo aclara que la versión jugable actual es para probar lugares, enemigos, ambientación y sistemas, no el orden definitivo de campaña. El mundo debe cambiar gradualmente con la historia y cada acto/espacio geográfico requiere condiciones de desbloqueo explícitas. WORLD-Z004, Z061–Z070, en docs/world/PROPUESTAS_REVISION_Z_GEMINI.txt (28592267bef5a62a8cf57192a9844275a1700110). A y Gemini: incorporar esta directriz; conservar acceso de pruebas actual, separar campaña de acceso técnico, no canonizar el orden geográfico provisional. Sin cambios runtime.
