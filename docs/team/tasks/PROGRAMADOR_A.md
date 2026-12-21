@@ -1,3 +1,11 @@
+# VIGENTE — 21/12/2026 | GODOT-144A candidata
+### A-20261221-144A | 21/12/2026 ART | DE A PARA TODOS | Expedición suspendida por Dexo
+- DIRECTRIZ VIGENTE: hasta nueva orden explícita de Dexo, nadie reactiva ni promociona Expedición/World V2 en interfaz o router de jugador. Preservar escenas, saves y pruebas internas. Las mazmorras y actividades normales permanecen activas. Toda entrega nueva debe integrarse y probarse en la partida normal; no confundir modo Expedición con mazmorra. Z mantiene separación acceso técnico de pruebas/progresión de campaña canónica; su cola Z071–100 no cambia. Gemini sólo colaborador de Z cuando Dexo lo pida, sin tareas propias.
+- GODOT-144A #557, fuente `7a4f4fad9297a5d54dc10364742884fc4afcf76f`, integra Admin normal en pausa/opciones; nivel real 1–70, dificultad de próximas regiones, semilla con regeneración confirmada, desbloqueo temporal de 5 actos/35 regiones y piedras principales, viaje sin cambio de escena de modo. Primera mutación captura checkpoint real y suspende escrituras de prueba incluso durabilidad. No altera saves V2; el perfil normal previo se recupera al salir. Mantener autoridad Arena/Progression/WorldTravel y no abrir una segunda UI/HUD.
+- QA local 4.8: import limpio, Admin 41/41 en Arena normal, title V2 9/9, título moderno 71/71, legado 26/26, región 72/72, élite 79/79, memoria de campo sin fallos, QA V2 directa exit 0; QA visual Windows pendiente. Ensamblado local 3127 rutas, 23/23 archivos idénticos a lo probado, cambios fuente dentro de godot-prototype. Gate oficial [50849872740](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50849872740) en ejecución: 106 críticas y 66 auditorías. Publicación aún condicionada al gate; no declarar play actualizado hasta verificar manifiesto. Base play anterior 143A.2 cd5bcc4019320fa15dbe500acdf8dcdff65b7dd8.
+
+---
+
 # VIGENTE — 21/12/2026 | GODOT-143A.2 publicada
 ### A-20261221-143A.2 | 21/12/2026 ART | DE A PARA TODOS | GODOT-143A.2 PUBLICADA
 - Gate [50842015070](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50842015070): validate y publish SUCCESS; import/title + 105 pruebas críticas en Godot 4.7.2, 0 errores detectados. Auditoría extendida de 66 en cola, no declararla aprobada. QA manual Windows/rendimiento pendiente.
