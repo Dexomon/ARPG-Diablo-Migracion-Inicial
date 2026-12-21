@@ -725,7 +725,11 @@ func _waypoint_intent(intent:Dictionary)->void:
 	waypoint_panel.refresh()
 
 func _return_safe() -> bool:
-	if region_journey == null or region_journey.zone() not in ["f0","f1","f2","f3","f4"] or interior_view != null or _transitioning or not player.health.alive() or player.attack_timer>0 or player.skill_timer>0 or player.dodge_timer>0: return false
+	return region_journey != null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and _road_safe()
+
+# Local visits check the same enemies and timers, without granting field travel.
+func _road_safe() -> bool:
+	if region_journey == null or interior_view != null or _transitioning or not player.health.alive() or player.attack_timer>0 or player.skill_timer>0 or player.dodge_timer>0: return false
 	for row in _region_spawn_pending:
 		if player.global_position.distance_squared_to(row.pos)<144.0: return false
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -1202,8 +1206,8 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 		waypoint_guide=region_layout.zoneId not in waypoint_zones
 		_build_waypoint(view.position_for(stone.cell))
 	if Village.PLACES.has(region_layout.zoneId):
-		var access: Vector3 = view.position_for(stone.cell if not stone.is_empty() else region_layout.entrance)
-		_village_sign = Village.signpost(view,access+Vector3(3.25,0,0),"Camino a "+str(Village.PLACES[region_layout.zoneId][0]))
+		var access: Vector3 = view.position_for(stone.cell if not stone.is_empty() else preparation.arrival)
+		_village_sign = Village.signpost(view,access+Vector3(2.1 if stone.is_empty() else 3.25,0,0),"Camino a "+str(Village.PLACES[region_layout.zoneId].name))
 	var arrival: Vector3 = view.position_for(preparation.arrival)
 	if first: player.reset_expedition(arrival)
 	else:
@@ -1848,10 +1852,10 @@ func _prompt(text: String, enabled: bool = true) -> Dictionary:
 
 func _near_village() -> bool:
 	return is_instance_valid(_village_sign) and not is_instance_valid(_village) and region_journey!=null \
-		and player.global_position.distance_to(_village_sign.global_position)<1.85
+		and player.global_position.distance_to(_village_sign.global_position)<1.85 and region_view.nearby(player).is_empty()
 
 func _enter_village() -> bool:
-	if not _near_village() or not _return_safe() or _return_time>0 or player.inventory_open:
+	if not _near_village() or not _road_safe() or _return_time>0 or player.inventory_open:
 		return false
 	if player.skill_runtime!=null and player.skill_runtime.channeling():
 		return false
@@ -1917,15 +1921,15 @@ func _visit_tick(delta: float) -> void:
 	if Input.is_action_just_pressed("refuge") or (index==-2 and Input.is_action_just_pressed("interact")):
 		_leave_village()
 	elif index>=0 and Input.is_action_just_pressed("interact"):
-		_village_talk.prepare(_village.caption(),_village.line(index))
+		_village_talk.prepare(_village.caption(),_village.line(index),_village.history(),_village.roads())
 		_toggle_menu(_village_talk)
 
 func _interaction_prompt() -> Dictionary:
 	_ground_selected=null
 	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning: return {}
 	if _near_village() and not _near_waypoint():
-		var safe := _return_safe() and _return_time<=0
-		return _prompt("Visitar "+str(Village.PLACES[region_layout.zoneId][0]) if safe else "Despejá el camino para entrar",safe)
+		var safe: bool = _road_safe() and _return_time<=0 and (player.skill_runtime==null or not player.skill_runtime.channeling())
+		return _prompt("Visitar "+str(Village.PLACES[region_layout.zoneId].name) if safe else "Despejá el camino para entrar",safe)
 	if _near_waypoint():
 		if region_journey!=null and not _return_safe():return _prompt("Despejá la zona para usar la piedra",false)
 		return _prompt("Piedra de tránsito · viajar" if in_refuge or region_journey.zone() in waypoint_zones else "Activar piedra de tránsito")
@@ -2274,6 +2278,9 @@ func _process(delta: float) -> void:
 	_tick_region_population(delta)
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
+		if is_instance_valid(_village):
+			# The annex has its own coordinates. Never reveal it on the regional map.
+			return
 	_update_camera(delta)
 	_refresh_hud(delta)
 	_tick_pickup_presentation(delta)
