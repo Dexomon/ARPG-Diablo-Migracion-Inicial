@@ -10,6 +10,8 @@ uniform int trail;
 uniform int court;
 uniform bool masonry;
 uniform bool wall_surface;
+uniform float bank_height;
+uniform vec4 earth : source_color;
 uniform bool has_grain;
 uniform sampler2D strata : repeat_enable, filter_linear_mipmap;
 uniform sampler2D relief : repeat_enable, filter_linear_mipmap;
@@ -99,6 +101,27 @@ vec3 plaza(vec3 under, vec2 p, float stone) {
 }
 
 void vertex() {
+	// Packed open neighbours in NESW, NW NE SE SW order. Measure distance
+	// to open *squares*, not their centres. Adjacent tiles agree even where
+	// only a corner touches the path. Interior quads stay at full height.
+	if (wall_surface && bank_height>0.0) {
+		float bits = floor(INSTANCE_CUSTOM.x*255.0+0.5);
+		vec4 free_side = flags(bits);
+		vec4 free_corner = flags(floor(bits/16.0));
+		vec4 d = tile_size*0.5+vec4(VERTEX.z,-VERTEX.x,-VERTEX.z,VERTEX.x);
+		vec4 sides = d + (1.0-free_side)*tile_size;
+		vec4 corners = sqrt(d*d+d.wxyz*d.wxyz)+(1.0-free_corner)*tile_size;
+		vec4 near_edge = min(sides,corners);
+		float distance_m = min(min(near_edge.x,near_edge.y),min(near_edge.z,near_edge.w));
+		vec2 site = (MODEL_MATRIX*vec4(VERTEX,1.0)).xz+shift;
+		// Use longer folds as well as fine erosion. The toe may retreat
+		// into the bank, never into a walkable tile.
+		float crest = field(site*0.31);
+		float roll = smoothstep(0.19,0.77,0.52*field(site*0.88)+0.48*crest);
+		float toe = 0.82*smoothstep(0.24,0.79,crest);
+		float slope = smoothstep(toe,1.10+1.61*roll,distance_m);
+		VERTEX.y = mix(-0.038,bank_height,slope)+slope*(1.0-slope)*(roll-0.5)*1.18;
+	}
 	world_pos = (MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	world_normal = normalize(MODEL_NORMAL_MATRIX*NORMAL);
 }
@@ -140,7 +163,8 @@ void fragment() {
 	float rough = smoothstep(0.29,0.56,regions+rock.b*0.13);
 	float relief_amount = 0.73;
 	vec3 shine = vec3(0.0);
-	if (wall_surface) {
+	bool hillside = wall_surface && bank_height>0.0;
+	if (wall_surface && !hillside) {
 		if (masonry) {
 			albedo *= cobble(p,vec2(1.56,0.52),erosion);
 		} else {
@@ -171,6 +195,9 @@ void fragment() {
 		}
 	} else {
 		vec2 grid = p/tile_size+grid_size*0.5;
+		if (hillside) {
+			albedo = mix(earth.rgb,patch_tone.rgb,smoothstep(0.25,0.75,regions));
+		}
 		vec2 local = fract(grid)-0.5;
 		vec4 data = floor(texture(atlas,(floor(grid)+0.5)/grid_size)*255.0+0.5);
 		vec4 roads = flags(data.r);
@@ -336,7 +363,26 @@ void fragment() {
 			relief_amount *= 0.24;
 			shine *= smoothstep(4.8,6.1,length((data.ba-vec2(8.0)+local)*tile_size));
 		}
-		albedo *= 0.56+0.44*smoothstep(0.0,1.48,edge);
+		// Run the same ground treatment up the toe. Only the old city walls
+		// use a contact stripe tied to the grid.
+		if (hillside) {
+			float h = clamp(world_pos.y/bank_height,0.0,1.0);
+			float shelf = smoothstep(0.06,0.79,h*(0.66+0.85*moss));
+			vec3 cliff = mix(base_tone.rgb,patch_tone.rgb,0.19+0.32*moss);
+			float ledges = smoothstep(0.29,0.66,grit+0.24*(soil.b-0.5));
+			cliff *= 0.56+0.64*ledges+rock.b*0.29;
+			cliff *= 1.0-0.58*fracture;
+			if (province==0) {
+				cliff = mix(cliff,vec3(0.093,0.16,0.05),flora.r*0.74);
+			} else if (province==2 && !foundry) {
+				cliff = mix(cliff,vec3(0.57,0.71,0.79),max(flora.g,0.67*h));
+			} else if (province==4 || foundry) {
+				shine = inlay.rgb*fracture*rough*0.48*shelf;
+			}
+			albedo = mix(albedo,cliff,shelf)*(1.0-0.32*sin(3.14159*h));
+		} else if (court>0) {
+			albedo *= 0.86+0.14*smoothstep(0.0,0.55+1.22*moss,edge);
+		}
 	}
 	// Dappled shade, slow and independent of the gameplay clock.
 	float shade = field(q*0.14+TIME*vec2(0.027,0.019));

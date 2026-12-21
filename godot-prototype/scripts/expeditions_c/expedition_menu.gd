@@ -3,6 +3,7 @@ extends CanvasLayer
 signal embark(class_index: int, start: String)
 signal command(action: String)
 const Style = preload("res://scripts/ui/secondary_menu_style.gd")
+const RoadDialogue = preload("res://scripts/roadside_c/dialogue.gd")
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const World = preload("res://scripts/world_v2/world_catalog.gd")
 const Symbols = preload("res://scripts/ui/skill_symbols.gd")
@@ -141,6 +142,11 @@ func _emphasize(button: Button) -> void:
 		return
 	button.add_theme_stylebox_override("normal", Style.box(Color("#1a423e"), SEA, 10))
 	button.add_theme_color_override("font_color", Color("#dcfff2"))
+
+func traveler(data: Dictionary) -> void:
+	_begin("Encuentros del camino","Una historia de la región","close")
+	RoadDialogue.present(_frame,data,func(): command.emit("close"))
+	_finish()
 
 func _finish() -> void:
 	_frame.add_child(_note)

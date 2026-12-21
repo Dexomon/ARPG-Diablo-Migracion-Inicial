@@ -37,8 +37,9 @@ func _draw() -> void:
 		var entry := View.Catalog.get_activity(id)
 		var locked: bool = not entry.is_empty() and _level < entry.minLevel
 		draw_circle(_point(View.LOCATIONS[id]),5,Color("#e29080") if locked else Color("#9ae6c1"))
-		var names := {"crypt":"C","ruins":"R","caverns":"V","world":"W","training":"E","smith":"T","cube":"U","stash":"A","i0":"1","i1":"2","i2":"3","i3":"4"}
+		var names := {"crypt":"C","ruins":"R","caverns":"V","world":"Mundo","training":"E","smith":"T","cube":"U","stash":"A","i0":"1","i1":"2","i2":"3","i3":"4"}
 		var shift := Vector2(-3,17) if id=="ruins" else Vector2(-3,-8)
+		if id=="world": shift = Vector2(-19,-8)
 		if id in TradeSign.MOTIFS: shift = Vector2(-3,4)
 		var ink := Color("#0b211e") if id in TradeSign.MOTIFS else Color("#fffdf5")
 		draw_string(ThemeDB.fallback_font,_point(View.LOCATIONS[id])+shift,names[id],HORIZONTAL_ALIGNMENT_LEFT,-1,11,ink)

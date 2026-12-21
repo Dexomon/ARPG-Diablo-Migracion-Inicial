@@ -45,7 +45,7 @@ func _run()->void:
 		check(viewport.size==Vector2(dimensions),"actual viewport "+str(viewport.size))
 		check(paused and not hub.panel.visible and inv.panel.visible and not arena.hud._root.visible,"navigation keeps pause and hides HUD")
 		check(viewport.encloses(inv.panel.get_global_rect()),"inventory fits "+str(dimensions)+" "+str(inv.panel.get_global_rect()))
-		check(inv._bag_grid.columns==6 and inv._bag_grid.get_child_count()==24,"icon grid has 24 slots")
+		check(inv._bag_grid.columns==12 and inv._bag_grid.get_child_count()==arena.inventory.capacity and arena.inventory.capacity==60,"12 × 5 active inventory slots")
 		check(inv._bag_grid.get_children().all(func(n):return n.text.is_empty()),"bag tiles have no repetitive text")
 		check(inv.panel.get_global_rect().encloses(inv._gear_grid.get_global_rect()),"gear stays inside panel")
 		check(inv.panel.get_global_rect().encloses(inv._equip_button.get_global_rect()),"equip CTA stays inside panel")

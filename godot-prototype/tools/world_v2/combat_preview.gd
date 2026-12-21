@@ -817,7 +817,7 @@ func _toggle_journal()->void:
 	_rebirth_view.refresh(identity,identity.duplicate(true),true)
 	var info:=_endgame.inspection()
 	_journal_notice.text="Diario local UTC · sin premios ni ejecución de renacer."
-	if not ok or info.rejected>0:_journal_notice.text+=" · Registro limitado: "+str(info.buffered)+" pendientes."
+	if not ok or info.rejected>0:_journal_notice.text+=" · Registro limitado: %d pendientes, %d no admitidos."%[info.buffered,info.rejected]
 	if info.expired:_journal_notice.text+=" · Período cerrado."
 	_journal_panel.show()
 	p.inventory_open=true

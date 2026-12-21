@@ -355,7 +355,9 @@ func capture_verified()->Dictionary:
 	return state
 
 func inspection()->Dictionary:
-	var completed:=0
-	for row in _receipts.values():
-		if _completed(row):completed+=1
+	var completed:=_receipts.size()-_queue.size()
+	# Each new receipt enters FIFO once and leaves only after all legs settle.
+	# Only the FIFO head can finish before its pop during reentrant signals.
+	if not _queue.is_empty() and _completed(_receipts[_queue.front()]):
+		completed+=1
 	return {"events":_receipts.size(),"completed":completed,"pending":_pending.size(),"queued":_queue.size(),"pendingLimit":_pending_limit,"queueLimit":MAX_EVENTS,"pieces":_issuer.piece_count() if _issuer!=null else 0,"gold":workshop.wallet_gold(),"bag":inventory.bag_count(),"level":inventory.level}

@@ -18,7 +18,7 @@ def literal(key):
 
 town, rooms = literal('TOWN'), literal('ROOMS')
 points = {k:(float(x),float(z)) for k,x,z in re.findall(r'"(\w+)":Vector3\(([-.\d]+),0,([-.\d]+)\)',source)}
-assert len(points)==12 and points['world']==(0,-9)
+assert len(points)==12 and points['world']==(0,36)
 nodes={}
 for path,data in assets():
     assert path.read_bytes()==data, path
@@ -73,6 +73,7 @@ for k in points.keys()-{'training'}:
     if k in ('crypt','ruins','caverns'):
         assert math.dist((x,z),nodes['refuge'][k])==2
 assert nodes['refuge']['South']==(0,38)
+assert 'WorldArch' not in nodes['refuge'] and math.dist(points['world'], nodes['refuge']['South']) == 2
 
 # Actual capsule radius .38. Sample the paving at .5 m with extra clearance.
 road=set()
