@@ -1,7 +1,7 @@
 extends CanvasLayer
 const Events:=preload("res://scripts/regional_event_core/event_catalog.gd")
 const Sites:=preload("res://scripts/open_world_content/catalog.gd")
-const TITLES:={"defend":"Defender enclave","clear":"Despejar amenaza","rescue":"Rescatar exploradores","relic":"Investigar reliquia","roaming":"Encuentro itinerante"}
+const TITLES:={"defend":"Defender enclave","clear":"Despejar amenaza","rescue":"Rescatar exploradores","relic":"Investigar reliquia","roaming":"Encuentro itinerante","survey":"Cartografiar ruina","cipher":"Descifrar hito","route":"Señalizar el paso"}
 const PHASES:={"interact":"Interactuar","inspect":"Investigar","defeat":"Derrotar amenazas","rescue":"Rescatar"}
 const STATUS:={"locked":"Disponible","active":"En curso","success":"Completado","failure":"Finalizado sin éxito"}
 var panel:PanelContainer

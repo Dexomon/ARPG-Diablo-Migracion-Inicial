@@ -141,7 +141,7 @@ func _run() -> void:
 		if row.kind=="healing":
 			player.health.current=maxi(1,player.health.maximum-10)
 			scene.blessings.advance(.2)
-			verify(player.health.current==player.health.maximum and journey.site_result(site_id)=="success","healing fountain restores life and records receipt")
+			verify(player.health.current==player.health.maximum and journey.blessing_claimed(site_id) and journey.site_result(site_id)=="","healing fountain restores life without consuming regional event")
 			player.health.current=maxi(1,player.health.maximum-10)
 			scene.blessings.advance(.2)
 			verify(player.health.current<player.health.maximum,"used fountain cannot heal twice")

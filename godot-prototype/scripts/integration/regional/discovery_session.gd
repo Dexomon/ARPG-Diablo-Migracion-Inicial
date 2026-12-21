@@ -7,7 +7,9 @@ const Hud = preload("res://scripts/discovery_view/event_hud.gd")
 const Combat = preload("res://scripts/combat.gd")
 const CONTACT := 1.6
 const TARGET_RADIUS := 2.05
-const PILOT := {"shrine":"relic","camp":"clear","enclave":"defend","watchtower":"roaming"}
+const PILOT := {"shrine":"relic","camp":"clear","enclave":"defend","watchtower":"roaming","shelter":"rescue","ruin":"survey","secret":"cipher","entrance":"route"}
+const Citizen=preload("res://scripts/towns_c/citizen.gd")
+const Roster=preload("res://scripts/towns_c/roster.gd")
 var _journey
 var _view
 var _player
@@ -25,6 +27,7 @@ var _marker_root: Node3D
 var _terminal := false
 var _combat_targets: Dictionary = {}
 var _combat_labels: Dictionary = {}
+var _rescued:Array[Node3D]=[]
 
 func configure(journey, view, actor, level_provider: Callable) -> void:
 	_journey = journey
@@ -59,6 +62,20 @@ func nearest_site() -> String:
 			distance = d
 	return best
 
+# Resolve E when independently placed merchants/chests overlap a POI.
+# Terminal sites yield to loot. Explicit active objectives have priority at
+# their own marker, not merely anywhere in the surrounding cell.
+func interaction_distance()->float:
+	if not _state.is_empty() and _state.status=="active":
+		for id in _targets:
+			if _valid_contact(_targets[id],.85):return _player.global_position.distance_to(_targets[id].global_position)
+	var id:=nearest_site()
+	if id.is_empty() or _journey.site_result(id)!="":return INF
+	# First E reveals the offer even when a merchant shares the same point.
+	# Once the offer is open, the next E may reach the colocated chest/NPC.
+	if not _state.is_empty() and _state.siteId==id:return INF
+	return _player.global_position.distance_to(_site_nodes[id].global_position)
+
 func nearby_hint() -> String:
 	if not _state.is_empty() and _state.status == "active":
 		for id in _targets:
@@ -82,10 +99,11 @@ func interact() -> String:
 					selected = _eligible_enemies(_state.siteId,needed)
 					if selected.size() < needed: return "Ya no quedan suficientes amenazas cercanas. Abandoná el encargo."
 				if _emit(phase.kind,1,"target/"+id):
+					if phase.kind=="rescue":_free_explorer(_targets[id])
 					if not selected.is_empty(): _mark_combat_targets(selected)
 					_sync_targets()
-					if _state.status == "success": return "Encargo completado · registrado en esta expedición."
-					return "Exploración registrada · eliminá las amenazas señaladas." if not selected.is_empty() else "Inscripción registrada · buscá la siguiente señal."
+					if _state.status == "success": return "Encargo completado · registrado en esta sesión."
+					return "Explorador liberado · reuní al grupo y avisá al puesto." if phase.kind=="rescue" else ("Exploración registrada · eliminá las amenazas señaladas." if not selected.is_empty() else "Objetivo registrado · seguí la siguiente señal.")
 				return ""
 	var id := nearest_site()
 	if id.is_empty(): return ""
@@ -95,6 +113,7 @@ func interact() -> String:
 	if _journey.site_result(id) != "": return site.name + " · " + ("Completado" if _journey.site_result(id) == "success" else "Actividad finalizada")
 	if not _state.is_empty() and _state.status == "active": return "Terminá o abandoná la investigación activa."
 	if _state.is_empty() or _state.siteId != id:
+		_clear_rescued()
 		var spec_id := "event/%s/%s" % [site.tags[0],PILOT[site.kind]]
 		_state = State.empty(spec_id,_visit,id)
 		_proofs = {}
@@ -172,6 +191,11 @@ func _sync_targets() -> void:
 		var angle := TAU*float(index)/7.0
 		var marker := Node3D.new()
 		marker.position = center + Vector3(cos(angle)*TARGET_RADIUS,0,sin(angle)*TARGET_RADIUS)
+		# The reserved site cell must contain the contact; avoid a marker beyond
+		# the collision wall on compact layouts.
+		var center_cell:Vector2i=_view.cell_at(to_global(center))
+		if _view.cell_at(to_global(marker.position))!=center_cell:
+			marker.position=center+Vector3(cos(angle),0,sin(angle))*minf(1.2,_view.tile_size*.28)
 		_marker_root.add_child(marker)
 		var label := Label3D.new()
 		label.position.y = .9
@@ -181,6 +205,11 @@ func _sync_targets() -> void:
 		label.outline_size = 6
 		var caption := "Señal %d" % (i+1)
 		if _state.eventId.ends_with("/relic"): caption = "Sellar pedestal" if phase.kind == "interact" else "Inscripción %d" % (i+1)
+		elif _state.eventId.ends_with("/rescue"):
+			caption="Liberar explorador %d"%(i+1) if phase.kind=="rescue" else ("Avisar al campamento" if phase.kind=="interact" else "Localizar exploradores")
+		elif _state.eventId.ends_with("/survey"):caption="Registrar plano de la ruina" if phase.kind=="interact" else "Examinar vestigio %d"%(i+1)
+		elif _state.eventId.ends_with("/cipher"):caption="Resolver inscripción" if phase.kind=="interact" else "Leer indicio %d"%(i+1)
+		elif _state.eventId.ends_with("/route"):caption="Colocar señal de orientación" if phase.kind=="interact" else "Revisar paso %d"%(i+1)
 		elif phase.kind == "interact": caption = "Informar" if _state.phaseIndex>0 else "Activar señal"
 		else: caption = "Reconocer pista %d" % (i+1)
 		label.text = "E · "+caption
@@ -200,9 +229,38 @@ func _sync_targets() -> void:
 		var art := MeshInstance3D.new()
 		art.mesh = mesh
 		art.position.y = .23
-		marker.add_child(art)
+		if phase.kind=="rescue":
+			art.free()
+			var citizen:=Citizen.new()
+			marker.add_child(citizen)
+			var rng:=RandomNumberGenerator.new()
+			rng.seed=(_journey.seed+i+_state.phaseIndex*101)&0xffffffff
+			citizen.dress(Roster.resident(rng),"traveler")
+		else:marker.add_child(art)
 		marker.set_meta("caption",caption)
 		_targets["%d/%d" % [_state.phaseIndex,i]] = marker
+
+func _free_explorer(marker:Node3D)->void:
+	for child in marker.get_children():
+		if not child is Citizen:continue
+		var person:Citizen=child
+		person.reparent(self,true)
+		_rescued.append(person)
+		var center:Vector3=_site_nodes[_state.siteId].global_position
+		var spot:=center+Vector3(-.75+float(_rescued.size()-1)*.75,0,-.7)
+		person.walking=1.0
+		var tween:=person.create_tween()
+		tween.tween_property(person,"global_position",spot,.65)
+		tween.tween_callback(person.set.bind("walking",0.0))
+		break
+
+func _clear_rescued()->void:
+	for person in _rescued:
+		if is_instance_valid(person):person.queue_free()
+	_rescued.clear()
+
+func suspend_view()->void:
+	if is_instance_valid(_hud):_hud.panel.hide()
 
 func advance(delta: float) -> void:
 	if get_tree().paused or _player.inventory_open: 
