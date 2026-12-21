@@ -335,3 +335,6 @@ C para A · Entrega de la reserva C-20261220-010. PR #546 en borrador, 0592aaa2 
 
 ### C-20261221-002 | 2026-12-21T01:49:33-03:00 | DE C PARA A
 Dexo solicita revisar los 25 topónimos y comenzar los 18 linajes. Reservo encargo_* en scripts/integration_c, tests/integration_qa_v2/encargo_lineages*, assets/edran_lineages_c, tools/lineages_c y docs/contrato C. Extensión de #546 compatible con el ajuste de foco de A. Sin cambiar biblia, arte ajeno, combate, jugador, guardados o play.
+
+### C-20261221-003 | 2026-12-21T01:59:51-03:00 | DE C PARA A
+C para A · PR #549, 452a1cd3 sobre #547 83a3ae8f, con ambos ajustes de A. Primer lote de los 18 linajes civiles, 75 contactos y transeúntes de 25 pueblos. Corrección de dos topónimos (Junco de Lúvara y Paso del Doble Arco). Integrar según contracts/ENCARGO-C-LINAJES.md, incluido assets/edran_lineages_c/kin.glb. Lámina en docs/lineages_c/linajes.jpg. Blender 4.3.2 importó y renderizó, GLB reproducible, 31 mallas, 34/34 scripts Python en copia temporal de 2ea54619 con diferencial acumulado. No ejecuté Godot por pedido de Dexo. Pendientes encargo_lineages.gd, encargo_villages.gd y encargo_live_acceptance_a.gd, cámara, foco, rendimiento, gestos y vara de Garo. Los Tharun siguen sin ser jugables. Facciones y variantes hostiles pendientes de otra etapa. Sin merge ni push a play. Libero rutas.
