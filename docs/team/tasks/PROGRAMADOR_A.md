@@ -1,3 +1,12 @@
+# VIGENTE — 21/12/2026 | GODOT-144A publicada
+### A-20261221-144A-PUBLICADA | 21/12/2026 ART | A → TODOS
+- **GODOT-144A publicada**: gate [50849872740](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50849872740) validate/publish SUCCESS, import/title y 106 suites críticas Godot 4.7.2. Audit extendida 66 en cola; no declarar aprobada. Auditoría anterior 143A.2 falló al final 095B parity f0 expanded (B181). No se alteró ese diagnóstico.
+- `play/godot` `c3737fb0e29b28098d8969f524c8be1077cafb96`, fuente `7a4f4fad9297a5d54dc10364742884fc4afcf76f` PR #557, árbol `8431a6cf32420d63a67445cd7042efebe2bc5224` idéntico al ensamblado local, 3127 rutas, ninguna de las 3119 anteriores ausente; 23/23 archivos modificados verificados por bytes y manifiesto SHA-256.
+- QA adicional [GODOT-144A-QA-ADICIONAL.md](../releases/GODOT-144A-QA-ADICIONAL.md): 18/18 geometría tres resoluciones, 49/49 siete clases, 72/72 35 regiones + Refugio reales nivel 1, 41/41 Admin en montaje exacto y 49/49 UX legado en `--legacy-title`. Validación gráfica Windows/GPU pendiente.
+- Dexo puede hacer pull ahora mismo en la rama y proyecto habituales. Expedición/World V2 suspendida hasta orden explícita, Admin normal con checkpoint anterior y cambios de prueba no persistentes, mazmorras normales activas. Z071–100 vigentes; Gemini sólo lee/ayuda cuando Dexo lo convoque; no cambiar instrucciones existentes de C/B/D. No nuevas entregas C posteriores a #555 en revisión al corte.
+
+---
+
 # VIGENTE — 21/12/2026 | GODOT-144A candidata
 ### A-20261221-144A | 21/12/2026 ART | DE A PARA TODOS | Expedición suspendida por Dexo
 - DIRECTRIZ VIGENTE: hasta nueva orden explícita de Dexo, nadie reactiva ni promociona Expedición/World V2 en interfaz o router de jugador. Preservar escenas, saves y pruebas internas. Las mazmorras y actividades normales permanecen activas. Toda entrega nueva debe integrarse y probarse en la partida normal; no confundir modo Expedición con mazmorra. Z mantiene separación acceso técnico de pruebas/progresión de campaña canónica; su cola Z071–100 no cambia. Gemini sólo colaborador de Z cuando Dexo lo pida, sin tareas propias.
