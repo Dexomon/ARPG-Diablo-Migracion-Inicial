@@ -1,10 +1,14 @@
 {
-  "release": "GODOT-140A.2",
-  "distributionBase": "5c3905bc76aba7ab03c53fe9f4f269fa55624789",
-  "sourceBase": "cc357c831ef1b4b7f830d456f809c84527bb143c",
-  "sourceCommit": "7a4168bde6006e7bd23fe460f268c12eaf877d3d",
+  "release": "GODOT-141A",
+  "distributionBase": "2ea54619f696bc564a6182edab1572d0041d0689",
+  "sourceBase": "7a4168bde6006e7bd23fe460f268c12eaf877d3d",
+  "sourceCommit": "93a68d0b5d7138ceac62652897b3c97341ec02aa",
   "promote": true,
   "criticalSuites": [
+    "tests/integration_qa_v2/encargo_motion.gd",
+    "tests/integration_qa_v2/encargo_villages.gd",
+    "tests/integration_qa_v2/encargo_defeat.gd",
+    "tests/integration_qa_v2/encargo_live_acceptance_a.gd",
     "tests/ui/passive_gameplay_smoke.gd",
     "tests/integration_qa_v2/admin_exploration.gd",
     "tests/integration_qa_v2/enemy_grounding.gd",
