@@ -80,6 +80,10 @@ func _run() -> void:
 		_check(not Look.valid("guerrero",sample.merged(patch,true)),"bad lineage "+str(patch))
 	var source := {"life":100,"speed":100,"restore":100}
 	_check(Affinities.changes("human").is_empty() and Affinities.preview("human",source)==source,"neutral")
+	var neutral := Affinities.preview("human",source)
+	_check(typeof(neutral.life)==TYPE_INT,"neutral preserves the numeric type")
+	neutral.life = 0
+	_check(source.life==100 and Affinities.preview("human",{"life":INF}).is_empty() and Affinities.preview("human",{"unknown":1}).is_empty(),"neutral validation and copy")
 	var after := Affinities.preview("tharun",source)
 	_check(after=={"life":103.0,"speed":98.0,"restore":100.0} and source.life==100,"sandbox")
 	_check(Affinities.preview("orvel",{"life":INF}).is_empty(),"infinite")

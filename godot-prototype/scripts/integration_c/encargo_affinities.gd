@@ -61,7 +61,7 @@ static func preview(key: String, reference: Dictionary) -> Dictionary:
 		var adjusted := float(v)*(1.0+float(percentages.get(id,0))/100.0)
 		if not is_finite(adjusted):
 			return {}
-		values[id] = adjusted
+		values[id] = v if key == "human" else adjusted
 	return values
 
 static func describe(key: String, strengths: bool) -> String:
