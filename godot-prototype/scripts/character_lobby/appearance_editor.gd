@@ -1,6 +1,17 @@
 extends VBoxContainer
 ## Local drafts live only for the duration of this creation session.
 signal changed
+signal gesture_requested(clip: String)
+const GESTURES := {
+	"idle":"Reposo", "walk":"Caminar", "run":"Correr", "cleave":"Barrido",
+	"smash":"Martillazo", "slash":"Corte", "palm":"Palma", "draw":"Arco",
+	"cast":"Conjuro", "reap":"Siega", "invoke":"Invocación", "ward":"Protección",
+	"channel":"Canalizar", "lunge":"Embestida", "slip":"Esquiva", "flinch":"Impacto",
+	"defeat":"Caída"
+}
+var _demo := HBoxContainer.new()
+var _gesture := OptionButton.new()
+var _can_preview := false
 const Look = preload("res://scripts/character/appearance.gd")
 const Style = preload("res://scripts/character_lobby/lobby_theme.gd")
 const PARTS := {
@@ -21,6 +32,13 @@ const COMPLEXIONS := {
 	"Porcelana":"f5d4b7","Arena":"e9b890","Canela":"d49a6b","Miel":"bb855d","Castaña":"965f41","Ébano":"58352c",
 	"Nieve":"e8e0cd","Trigo":"c8a369","Ámbar":"af6432","Caoba":"7c392b","Nogal":"543328","Tinta":"292028"
 }
+const Affinities = preload("res://scripts/integration_c/encargo_affinities.gd")
+var _lineage := OptionButton.new()
+var _info: Label
+var _pros: Label
+var _cons: Label
+var _labels := {}
+var _saved := {}
 var _cls := ""
 var _drafts := {}
 var _channel := "cloth"
@@ -39,6 +57,34 @@ var _colors_tab: Button
 
 func _ready() -> void:
 	theme = Style.theme()
+	var chooser := HBoxContainer.new()
+	add_child(chooser)
+	Style.label(chooser,"Linaje",15,Style.GOLD).custom_minimum_size.x = 55
+	_lineage.name = "Lineage"
+	_lineage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lineage.custom_minimum_size.y = 38
+	for key in Look.Lineages.LOOKS:
+		_lineage.add_item(Look.Lineages.LOOKS[key].name)
+		_lineage.set_item_metadata(_lineage.item_count-1,key)
+	_lineage.item_selected.connect(_choose_lineage)
+	chooser.add_child(_lineage)
+	var detail := VBoxContainer.new()
+	var more := Style.button(chooser,"Afinidades",func(): detail.visible = not detail.visible)
+	more.custom_minimum_size.x = 111
+	more.toggle_mode = true
+	add_child(detail)
+	detail.hide()
+	_info = Style.label(detail,"",14,Style.INK,true)
+	Style.label(detail,"Propuesta para revisión · sin efecto en combate",14,Style.GOLD,true)
+	_pros = Style.label(detail,"",14,Color("a7e6c4"),true)
+	_cons = Style.label(detail,"",14,Color("efb6a0"),true)
+	add_child(_demo)
+	_demo.hide()
+	_gesture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for clip in GESTURES:
+		_gesture.add_item(GESTURES[clip])
+	_demo.add_child(_gesture)
+	Style.button(_demo,"Ver gesto",_play_gesture).custom_minimum_size.x = 111
 	var tabs := HBoxContainer.new()
 	add_child(tabs)
 	_shapes_tab = Style.button(tabs,"Rasgos y ropa",_tab.bind(false))
@@ -55,7 +101,7 @@ func _ready() -> void:
 		var cell := VBoxContainer.new()
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_body.add_child(cell)
-		Style.label(cell,PARTS[key][0],13,Style.GOLD)
+		_labels[key] = Style.label(cell,PARTS[key][0],13,Style.GOLD)
 		var field := OptionButton.new()
 		field.custom_minimum_size.y = 36
 		for i in Look.SHAPES[key].size():
@@ -110,9 +156,18 @@ func _tab(colors: bool) -> void:
 	_palette.visible = colors
 	if not colors and _gear.button_pressed: _gear.button_pressed = false
 
+func allow_preview(enabled: bool) -> void:
+	_can_preview = enabled
+	_demo.visible = enabled and not _cls.is_empty() and Look.lineage(_drafts[_cls])!="human"
+
+func _play_gesture() -> void:
+	if _demo.is_visible_in_tree() and _gesture.selected>=0:
+		gesture_requested.emit(GESTURES.keys()[_gesture.selected])
+
 func clear_drafts() -> void:
 	_cls = ""
 	_drafts.clear()
+	_saved.clear()
 	_channel = "cloth"
 	_gear.set_pressed_no_signal(false)
 	_tab(false)
@@ -130,13 +185,51 @@ func value() -> Dictionary:
 func worn() -> Array:
 	return Look.PREVIEW.duplicate() if _gear.button_pressed else []
 
+func _choose_lineage(index: int) -> void:
+	if _cls.is_empty() or index<0 or index>=_lineage.item_count: return
+	var key: String = _lineage.get_item_metadata(index)
+	var prior: Dictionary = _drafts[_cls]
+	if key==Look.lineage(prior): return
+	_saved[_cls+"/"+Look.lineage(prior)] = prior
+	var next: Dictionary = _saved.get(_cls+"/"+key,{})
+	if next.is_empty():
+		next = Look.for_lineage(_cls,key)
+		for part in ["top","lower","shoe","helmet"]:
+			next[part] = prior[part]
+		for channel in Look.CHANNELS:
+			if channel not in ["skin","hair"]:
+				next.colors[channel] = prior.colors[channel]
+	_drafts[_cls] = next
+	_refresh()
+	changed.emit()
+
 func _reset() -> void:
-	_drafts[_cls] = Look.defaults(_cls)
+	_drafts[_cls] = Look.for_lineage(_cls,Look.lineage(_drafts[_cls]))
 	_refresh()
 	changed.emit()
 
 func _refresh() -> void:
 	var draft: Dictionary = _drafts[_cls]
+	var race := Look.lineage(draft)
+	_lineage.select(Look.Lineages.LOOKS.keys().find(race))
+	_info.text = Look.Lineages.NOTES[race]
+	_pros.text = "Ventajas propuestas\n"+Affinities.describe(race,true)
+	_cons.text = "Desventajas propuestas\n"+Affinities.describe(race,false)
+	var human := race=="human"
+	_demo.visible = _can_preview and not human
+	_gesture.select(0)
+	var face_label := "Sin astas" if race=="vaelun" else ("Sin barba" if race=="durgan" else "Anguloso")
+	for id in ["face","haircut"]:
+		var options: Array = PARTS[id] if human else (["Fisonomía","Original",face_label] if id=="face" else ["Adorno","Natural","Diadema","Pendientes"])
+		_labels[id].text = options[0]
+		var select: OptionButton = _fields[id]
+		select.clear()
+		for i in range(1,options.size()):
+			select.add_item(options[i],i-1)
+	_fields.shoe.disabled = race=="vaelun"
+	_labels.shoe.text = "Pezuñas" if race=="vaelun" else "Calzado"
+	_fields.shoe.tooltip_text = "Las botas equipadas cubren las pezuñas." if race=="vaelun" else ""
+	_chips.hair.text = "Pelo" if human else "Detalles"
 	for key in _fields:
 		var field: OptionButton = _fields[key]
 		field.select(field.get_item_index(draft[key]))
@@ -160,7 +253,15 @@ func _select_channel(key: String) -> void:
 	_refresh_colors()
 
 func _swatches() -> Dictionary:
-	return COMPLEXIONS if _channel in ["skin","hair"] else PALETTE
+	if _channel not in ["skin","hair"]: return PALETTE
+	var key := Look.lineage(_drafts[_cls])
+	if key=="human": return COMPLEXIONS
+	var style: Dictionary = Look.Lineages.LOOKS[key]
+	var samples := {"Piel natural":style.skin[0],"Piel alternativa":style.skin[1],
+		"Detalle natural":style.hair[0],"Detalle alternativo":style.hair[1]}
+	for label in ["Nieve","Trigo","Ámbar","Caoba","Nogal","Tinta","Canela","Arena"]:
+		samples[label] = COMPLEXIONS[label]
+	return samples
 
 func _sample(index: int) -> void:
 	_color(Color(_swatches().values()[index]))
@@ -184,7 +285,7 @@ func _refresh_colors() -> void:
 		chip.add_theme_stylebox_override("normal",chip_box)
 	var hex: String = colors[_channel]
 	var palette := _swatches()
-	var kind := "natural" if _channel in ["skin","hair"] else "cloth"
+	var kind := Look.lineage(_drafts[_cls]) if _channel in ["skin","hair"] else "cloth"
 	for i in _samples.size():
 		var swatch := _samples[i]
 		var tone: String = palette.values()[i]
@@ -197,5 +298,5 @@ func _refresh_colors() -> void:
 		for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
 			swatch.add_theme_color_override(state,Color.BLACK if fill.get_luminance()>.53 else Color.WHITE)
 	_palette_kind = kind
-	_tint_name.text = "%s  ·  #%s  ·  Mezclar" % [LABELS[_channel],hex.to_upper()]
+	_tint_name.text = "%s  ·  #%s  ·  Mezclar" % [_chips[_channel].text,hex.to_upper()]
 	if _picker.color.to_html(false)!=hex: _picker.color = Color(hex)

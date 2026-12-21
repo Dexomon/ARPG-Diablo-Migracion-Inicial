@@ -1,5 +1,7 @@
 # Linajes civiles de Edran
 
+> Actualización posterior del propietario. [Linajes jugables](ENCARGO-C-LINAJES-JUGABLES.md) incorpora los 18 al creador de personajes. La reserva de Tharun para NPC sólo corresponde a esta primera etapa.
+
 Primera implementación en los 25 pueblos de la partida normal. Hay 75 interlocutores estables y población de calle. Se pueden conocer los 18 linajes hablando con vecinos, incluso sin depender de a quién se vea caminar. Con E se lee el diálogo y con **Sobre este linaje** se despliega una nota. Los retratos son propuestas visuales de individuos, sin establecer apariencias obligatorias ni otorgar estadísticas.
 
 ![Muestras de los 18 linajes en Blender](lineages_c/linajes.jpg)
