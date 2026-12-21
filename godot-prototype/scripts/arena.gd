@@ -419,6 +419,10 @@ func _ready() -> void:
 				_toggle_menu(target)
 				if target.has_method("show_affixes"):target.show_affixes()
 			artisan_panel.open_gems = func(): _toggle_menu(workshop_panel)
+			artisan_panel.open_trade = func(role: String):
+				if role in ["herrero","armero"] and _vendor_nearby(role):
+					merchant_panel.vendor = role
+					_toggle_menu(merchant_panel)
 			add_child(artisan_panel)
 			merchant_panel=MerchantPanel.new()
 			merchant_panel.authority=workshop
@@ -2227,8 +2231,13 @@ func _campaign_snapshot() -> Dictionary:
 func _stash_contact()->bool:
 	return calibrated and in_refuge and interior_view==null and not _transitioning and is_instance_valid(player) and player.health.alive() and is_instance_valid(refuge_view) and refuge_view.nearby(player)=="stash"
 
+func _vendor_nearby(role: String) -> bool:
+	if not calibrated or _transitioning or _changing_class or not is_instance_valid(player) or not player.health.alive(): return false
+	if interior_view != null: return interior_view.nearby(player) == role
+	return role == "herrero" and in_refuge and is_instance_valid(refuge_view) and refuge_view.nearby(player) == "smith"
+
 func _merchant_contact() -> bool:
-	return calibrated and not _transitioning and not _changing_class and is_instance_valid(player) and player.health.alive() and interior_view!=null and interior_view.nearby(player)=="mercader"
+	return merchant_panel != null and _vendor_nearby(merchant_panel.vendor)
 
 func _campaign_action(intent: Dictionary) -> bool:
 	if campaign == null or campaign_panel == null or not campaign_panel.panel.visible or _transitioning or not player.health.alive(): return false
@@ -2249,6 +2258,7 @@ func _campaign_action(intent: Dictionary) -> bool:
 		if artisan_panel != null and service.kind in ["workshop","merchant"]:
 			var npc_id: String = _campaign_npc
 			if service.kind=="merchant" and npc_id=="mercader" and merchant_panel!=null:
+				merchant_panel.vendor = "mercader"
 				_toggle_menu(merchant_panel)
 			elif npc_id == "joyero": _toggle_menu(workshop_panel)
 			else:

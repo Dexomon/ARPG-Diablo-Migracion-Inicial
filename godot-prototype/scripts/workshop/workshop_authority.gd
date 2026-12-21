@@ -13,7 +13,10 @@ const MERCHANT_STOCK_LIMIT := 21
 const MERCHANT_PER_SLOT := 3
 const MERCHANT_BUYBACK_LIMIT := 24
 const MERCHANT_QUOTE_MS := 600000
+const Assortment = preload("res://scripts/merchant_core/assortment.gd")
 var _merchant_character := ""
+var _merchant_id := ""
+var _stalls := {}
 var _merchant_revision := 0
 var _merchant_expiry := 0
 var _merchant_stock := {}
@@ -524,33 +527,49 @@ func _merchant_price(wrapper: Dictionary, action: String) -> int:
 	var sell_price:=maxi(1,int(quote.gold))
 	return 150+6*sell_price if action=="buy" else sell_price
 
-func _merchant_start(character: String) -> bool:
-	if not ready() or _busy or character.strip_edges().is_empty(): return false
-	if not _merchant_character.is_empty(): return _merchant_character==character
+func _merchant_start(character: String, vendor: String) -> bool:
+	if not ready() or _busy or character.strip_edges().is_empty() or not Assortment.SLOTS.has(vendor): return false
+	if not _merchant_character.is_empty() and _merchant_character != character: return false
+	# Keep depleted stock and returns per seller. Only new levels renew offers.
+	var stall: Dictionary = _stalls.get(vendor,{})
+	if stall.get("level") != _inventory.level:
+		var fresh := _generate_stock(vendor)
+		if fresh.is_empty(): return false
+		stall = {"level":_inventory.level,"stock":fresh,"returns":stall.get("returns",{})}
+		_stalls[vendor] = stall
+	_merchant_character = character
+	_merchant_id = vendor
+	_merchant_stock = stall.stock
+	_merchant_buyback = stall.returns
+	return true
+
+func _generate_stock(vendor: String) -> Dictionary:
 	var loot:=LootBridge.new()
-	if not loot.enable(): return false
+	if not loot.enable(): return {}
 	var token:=Crypto.new().generate_random_bytes(16).hex_encode()
 	var seed:=randi()
 	var stock: Dictionary={}
 	var counts:Dictionary={}
+	var target := mini(MERCHANT_STOCK_LIMIT, Assortment.SLOTS[vendor].size()*MERCHANT_PER_SLOT)
 	for i in range(512):
 		var ctx:=_context().merged({"rewardId":"merchant-stock/"+token+"/"+str(i),"source":"normal"},true)
 		var piece:=loot.generate(ctx,seed,i)
-		if piece.is_empty() or not loot.can_equip(piece,_inventory.character_class,_inventory.level) or _inventory.owns(piece.id) or stock.has(piece.id): continue
-		if int(counts.get(piece.slot,0))>=MERCHANT_PER_SLOT:continue
+		if piece.is_empty() or int(counts.get(piece.slot,0)) >= MERCHANT_PER_SLOT: continue
+		if not Assortment.accepts(vendor,piece) or _inventory.owns(piece.id) or stock.has(piece.id): continue
+		if not loot.can_equip(piece,_inventory.character_class,_inventory.level): continue
 		var wrapper: Dictionary=_gems.socketed_item(piece)
 		if not _merchant_pristine(wrapper): continue
 		stock[piece.id]=wrapper
 		counts[piece.slot]=int(counts.get(piece.slot,0))+1
-		if stock.size()>=MERCHANT_STOCK_LIMIT: break
-	_merchant_stock=stock
-	_merchant_character=character
-	return true
+		if stock.size()>=target: break
+	return stock
 
 func _merchant_offer(wrapper: Dictionary, action: String, protected: bool) -> Dictionary:
 	var item: Dictionary=wrapper.original
 	var label: String=_inventory.label_for(item)
-	return {"id":action+":"+item.id,"itemId":item.id,"action":action,"name":label,"slot":item.slot,
+	if item.slot == "botas" and Assortment.armored(item):
+		label += " · Blindadas"
+	return {"id":action+":"+item.id,"itemId":item.id,"action":action,"name":label,"slot":item.slot,"rarity":item.rarity,
 		"description":_inventory.details_for(item)+("\nPieza protegida: no se puede vender en este piloto." if protected else ""),
 		"price":_merchant_price(wrapper,action),"stock":1,"expiresAt":_merchant_expiry,"protected":protected}
 
@@ -568,12 +587,12 @@ func _merchant_model() -> Dictionary:
 	var receipts: Array=[]
 	for receipt in _economy.receipts:
 		if str(receipt).begins_with("merchant/"): receipts.append(receipt)
-	return {"characterId":_merchant_character,"merchantId":"mercader","currency":"Oro","revision":_merchant_revision,
+	return {"characterId":_merchant_character,"merchantId":_merchant_id,"currency":"Oro","revision":_merchant_revision,
 		"balance":wallet_gold(),"freeSlots":maxi(0,_inventory.capacity-_inventory.bag_count()),
 		"fixture":false,"receipts":receipts,"offers":offers}
 
-func merchant_snapshot(character: String, now: int) -> Dictionary:
-	if now<0 or not _merchant_start(character): return {}
+func merchant_snapshot(character: String, now: int, vendor: String = "mercader") -> Dictionary:
+	if now<0 or not _merchant_start(character,vendor): return {}
 	_merchant_revision+=1
 	_merchant_expiry=now+MERCHANT_QUOTE_MS
 	_merchant_pending_receipt=""
@@ -641,6 +660,8 @@ func merchant_execute(character: String, request: Dictionary, now: int) -> Dicti
 	_cube=next_cube
 	_merchant_stock=next_stock
 	_merchant_buyback=next_buyback
+	_stalls[_merchant_id].stock=next_stock
+	_stalls[_merchant_id].returns=next_buyback
 	_invalidate_preview()
 	_merchant_revision+=1
 	_inventory.changed.emit()

@@ -44,10 +44,13 @@ func run():
 		await process_frame
 		await process_frame
 		check(v.confirm.get_global_rect().end.y<=size_px.y and v.details.get_global_rect().end.x<=size_px.x,"viewport")
-		v.offers.select(29)
-		v.offers.ensure_current_is_visible()
+		v.offers.custom_minimum_size.y=80
+		v.offers.wells.get_child(29).grab_focus()
 		await process_frame
-		check(v.offers.get_v_scroll_bar().value>0,"scroll")
+		check(v.offers.wells.get_child(29).has_focus() and v.offers.get_global_rect().intersects(v.offers.wells.get_child(29).get_global_rect()),"keyboard focus reaches last offer")
+		v._set_mode(1)
+		check(v.offers.item_count==0 and v.backpack.item_count==30,"gear tab excludes weapons and preserves bag")
+		v._set_mode(0)
 		v.search.text="Pieza 0"
 		v.search.text_changed.emit(v.search.text)
 		check(v.offers.item_count==1,"filter")

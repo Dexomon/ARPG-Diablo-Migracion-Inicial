@@ -66,7 +66,7 @@ func _run() -> void:
 	var before := model.duplicate(true)
 	_check(vendor.configure(model,func(): return 10,func(): return "unused"),"configure")
 	await process_frame
-	for i in Trade.ACTIONS.size():
+	for i in [0,2]:
 		vendor._set_mode(i)
 		_check(vendor.offers.item_count==11 and vendor.backpack.item_count==11,"all families")
 		for items in [vendor.offers,vendor.backpack]:
@@ -95,8 +95,8 @@ func _run() -> void:
 	vendor._select(0)
 	_check(not vendor._model_button.visible,"missing model not advertised")
 	vendor._set_mode(1)
-	_check(vendor.offers.get_item_icon(2)==load("res://assets/edran_items/unique_aurora_hacha.svg"),"unique has priority")
-	vendor._select(2)
+	_check(vendor.backpack.get_item_icon(2)==load("res://assets/edran_items/unique_aurora_hacha.svg"),"unique has priority")
+	vendor._select_bag(2)
 	_check(vendor.confirm.disabled,"protected item remains protected")
 	var sign := Node3D.new()
 	Signs.attach(sign,"mercader-shop",Vector3.ZERO,1.0)

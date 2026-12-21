@@ -7,7 +7,9 @@ const MerchantArt = preload("res://scripts/ui/obsidian/merchant_art.gd")
 const Service=preload("res://scripts/ui/service_layout.gd")
 const UX=preload("res://scripts/presentation_v2/merchant_ux/ux_model.gd")
 const UX_ART="res://assets/edran_merchant_ux_v2/"
-const TITLES := ["Comprar","Vender","Recomprar"]
+const TITLES := ["Armas","Equipamiento","Recomprar"]
+const ACTION_LABEL := {"sell":"Vender","buy":"Comprar","buyback":"Recomprar"}
+const Grid = preload("res://scripts/merchant_view_v2/trade_grid.gd")
 const ERRORS := {"expired":"Oferta vencida","empty":"Sin existencias","protected":"Pieza protegida","capacity":"Mochila llena","funds":"Saldo insuficiente","overflow":"Saldo fuera de rango"}
 var art := Art.new()
 var stock_source
@@ -19,15 +21,15 @@ var clock: Callable
 var receipt_provider: Callable
 var preview := {}
 var sent := false
-var mode := OptionButton.new()
+var tab := 0
 var search := LineEdit.new()
-var offers := ItemList.new()
+var offers := Grid.new()
 var details := Label.new()
 var balance := Label.new()
 var confirm := Button.new()
 var cancel := Button.new()
 var _tabs:Array[Button]=[]
-var backpack:=ItemList.new()
+var backpack:=Grid.new()
 var stock_label:Label
 var bag_label:Label
 var _ux_icons:Dictionary={}
@@ -36,122 +38,91 @@ var _bag_summary:Dictionary={}
 const SLOT_IDS=UX.SLOT_IDS
 const SLOT_LABELS=UX.SLOT_LABELS
 var _slot_index:=0
-var _slot_buttons:Array[Button]=[]
+var _filter := OptionButton.new()
 var compare_provider:Callable
 var comparison:=VBoxContainer.new()
 const Showpiece = preload("res://scripts/ui/obsidian/showpiece.gd")
 var _showpiece := Showpiece.new()
 
-func _ready():
+func _ready() -> void:
 	theme = Service.theme()
-	add_theme_stylebox_override("panel",Style.box(Color.TRANSPARENT,Color.TRANSPARENT,6,0))
-	clip_contents=true
+	add_theme_stylebox_override("panel",Style.box(Color.TRANSPARENT,Color.TRANSPARENT,4,0))
 	var frame := VBoxContainer.new()
-	frame.add_theme_constant_override("separation",5)
 	add_child(frame)
-	frame.add_child(balance)
-	balance.add_theme_font_size_override("font_size",20)
-	balance.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	balance.add_theme_color_override("font_color",Style.ACCENT)
-	_tabs=Service.tabs(frame,TITLES,_set_mode)
-	var types:=HFlowContainer.new()
-	frame.add_child(types)
-	var group:=ButtonGroup.new()
-	for i in SLOT_IDS.size():
-		var b:=Button.new()
-		b.text=SLOT_LABELS[i]
-		b.toggle_mode=true
-		b.button_group=group
-		b.set_pressed_no_signal(i==0)
-		b.icon=_ux_icon("all") if i==0 else art.illustration(SLOT_IDS[i])
-		b.add_theme_constant_override("icon_max_width",20)
-		b.pressed.connect(_set_slot.bind(i))
-		types.add_child(b)
-		_slot_buttons.append(b)
+	_tabs = Service.tabs(frame,TITLES,_set_mode)
 	var bar := HBoxContainer.new()
 	frame.add_child(bar)
-	bar.add_child(mode)
-	for title in TITLES: mode.add_item(title)
-	mode.hide()
 	bar.add_child(search)
-	search.placeholder_text = "Buscar pieza o ranura"
-	search.max_length=128
+	search.placeholder_text = "Buscar en la tienda"
+	search.max_length = 128
 	search.size_flags_horizontal = SIZE_EXPAND_FILL
+	bar.add_child(_filter)
+	for label in SLOT_LABELS: _filter.add_item(label)
+	_filter.item_selected.connect(_set_slot)
+	bar.add_child(balance)
+	balance.add_theme_color_override("font_color",Style.ACCENT)
 	var panels := HBoxContainer.new()
-	frame.add_child(panels)
 	panels.size_flags_vertical = SIZE_EXPAND_FILL
-	var left:=VBoxContainer.new()
-	left.size_flags_horizontal=SIZE_EXPAND_FILL
-	left.size_flags_stretch_ratio=1.7
-	panels.add_child(left)
-	var heading:=HBoxContainer.new()
-	left.add_child(heading)
-	stock_label=Style.label(heading,"Mercancía",Service.GOLD,18)
-	stock_label.size_flags_horizontal=SIZE_EXPAND_FILL
-	stock_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-	_model_button.text="Ver en 3D"
-	_model_button.toggle_mode=true
-	_model_button.hide()
-	_model_button.toggled.connect(_change_preview)
-	heading.add_child(_model_button)
-	left.add_child(offers)
-	_configure_list(offers)
-	panels.add_child(_showpiece)
-	var fit := func():
-		_showpiece.visible = size.x >= 950
-		_model_button.visible = _showpiece.visible and _illustrations.has(_selected_id)
-	resized.connect(fit)
-	fit.call()
-	var right:=VBoxContainer.new()
-	right.size_flags_horizontal=SIZE_EXPAND_FILL
-	right.size_flags_stretch_ratio=1.0
-	right.custom_minimum_size.x=220
-	panels.add_child(right)
-	bag_label=Style.label(right,"Mochila",Service.GOLD,16)
-	right.add_child(backpack)
-	_configure_list(backpack)
-	backpack.size_flags_stretch_ratio=.7
+	panels.size_flags_stretch_ratio = 2.0
+	frame.add_child(panels)
+	stock_label = _column(panels,offers,"Mercancía")
+	bag_label = _column(panels,backpack,"Mochila")
+	offers.receive_sales(_can_drop_sale,_drop_sale)
+	offers.item_selected.connect(_select)
 	backpack.item_selected.connect(_select_bag)
-	var scroll:=ScrollContainer.new()
-	scroll.size_flags_vertical=SIZE_EXPAND_FILL
-	scroll.size_flags_stretch_ratio=1.2
-	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
-	right.add_child(scroll)
-	var detail_body:=VBoxContainer.new()
-	detail_body.size_flags_horizontal=SIZE_EXPAND_FILL
+	backpack.quick_sale.connect(_quick_sell)
+	var lower := HBoxContainer.new()
+	lower.size_flags_vertical = SIZE_EXPAND_FILL
+	frame.add_child(lower)
+	lower.add_child(_showpiece)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lower.add_child(scroll)
+	var detail_body := HBoxContainer.new()
+	detail_body.size_flags_horizontal = SIZE_EXPAND_FILL
 	scroll.add_child(detail_body)
 	detail_body.add_child(details)
+	details.size_flags_horizontal = SIZE_EXPAND_FILL
+	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	detail_body.add_child(comparison)
-	details.size_flags_horizontal=SIZE_EXPAND_FILL
-	details.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	comparison.size_flags_horizontal = SIZE_EXPAND_FILL
 	var footer := HBoxContainer.new()
 	frame.add_child(footer)
-	footer.alignment=BoxContainer.ALIGNMENT_END
+	var hint := Style.label(footer,"Arrastrá a la tienda o usá Shift + clic izquierdo para vender.",Style.MUTED,14)
+	hint.size_flags_horizontal = SIZE_EXPAND_FILL
+	footer.add_child(_model_button)
+	_model_button.text = "Ver en 3D"
+	_model_button.toggle_mode = true
+	_model_button.toggled.connect(_change_preview)
 	footer.add_child(cancel)
 	cancel.text = "Deseleccionar"
 	footer.add_child(confirm)
-	confirm.text = "Confirmar"
-	confirm.custom_minimum_size=Vector2(180,40)
+	confirm.custom_minimum_size = Vector2(180,40)
 	Style.Jade.action(confirm)
-	confirm.disabled = true
 	cancel.pressed.connect(_clear)
 	confirm.pressed.connect(_confirm)
-	offers.item_selected.connect(_select)
 	search.text_changed.connect(func(_s): _list())
-	mode.item_selected.connect(_set_mode)
+	resized.connect(_fit)
+	_fit()
+	_clear()
 
-# Full-width rows, readable item and price; scroll only within each list.
-func _configure_list(items:ItemList)->void:
-	items.max_columns=1
-	items.fixed_icon_size=Vector2i(40,40)
-	items.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
-	items.icon_mode=ItemList.ICON_MODE_LEFT
-	items.max_text_lines=1
-	items.custom_minimum_size=Vector2(0,64)
-	items.size_flags_horizontal=SIZE_EXPAND_FILL
-	items.size_flags_vertical=SIZE_EXPAND_FILL
-	items.allow_reselect=true
-	items.clip_contents=true
+func _column(parent: Control, grid: Grid, caption: String) -> Label:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel",Style.box(Style.CARD,Style.BORDER,6,1))
+	panel.size_flags_horizontal = SIZE_EXPAND_FILL
+	parent.add_child(panel)
+	var body := VBoxContainer.new()
+	panel.add_child(body)
+	var label := Style.label(body,caption,Service.GOLD,17)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(grid)
+	return label
+
+func _fit() -> void:
+	_showpiece.visible = size.x >= 950 and size.y >= 520
+	_model_button.visible = _showpiece.visible and _illustrations.has(_selected_id)
 
 func configure(model: Dictionary, time_source: Callable, receipt_source: Callable) -> bool:
 	if not time_source.is_valid() or not receipt_source.is_valid() or not data.is_empty(): return false
@@ -162,14 +133,19 @@ func configure(model: Dictionary, time_source: Callable, receipt_source: Callabl
 func refresh(model: Dictionary) -> bool:
 	if not clock.is_valid() or not Trade.valid(model): return false
 	if not data.is_empty() and (model.characterId != data.characterId or model.merchantId != data.merchantId or model.revision <= data.revision): return false
+	if data.get("merchantId") != model.merchantId:
+		tab = 0
+		Service.select_tab(_tabs,tab)
+		_slot_index = 0
+		search.text = ""
 	data = model.duplicate(true)
 	_illustrations = MerchantArt.project(data,stock_source)
 	sent = false
-	balance.text = "Mercader%s   ·   Saldo: %d %s" % [" (simulación)" if data.fixture else "",data.balance,data.currency]
+	balance.text = ("Simulación · " if data.fixture else "")+"%d %s" % [data.balance,data.currency]
 	_list()
 	return true
 
-func _clear():
+func _clear() -> void:
 	_selected_id = ""
 	_model_button.hide()
 	_model_button.set_pressed_no_signal(false)
@@ -177,36 +153,56 @@ func _clear():
 	_showpiece.reset()
 	preview.clear()
 	confirm.disabled = true
-	confirm.text=TITLES[mode.selected] if mode.selected>=0 else "Confirmar"
+	confirm.text = "Confirmar"
 	offers.deselect_all()
-	details.text = "Elegí una pieza para comparar con tu equipo."
+	backpack.deselect_all()
+	details.text = "Elegí una pieza para ver el precio y comparar."
+	comparison.hide()
 	for child in comparison.get_children():
 		comparison.remove_child(child)
 		child.queue_free()
 
-func _set_mode(index:int)->void:
-	if index<0 or index>=TITLES.size():return
-	mode.select(index)
+func _set_mode(index: int) -> void:
+	if index < 0 or index >= TITLES.size(): return
+	tab = index
 	Service.select_tab(_tabs,index)
+	_slot_index = 0
+	search.text = ""
+	offers.scroll_vertical = 0
 	_list()
 
-func _set_slot(index:int)->void:
-	if index<0 or index>=SLOT_IDS.size():return
-	_slot_index=index
-	for i in _slot_buttons.size():_slot_buttons[i].set_pressed_no_signal(i==index)
+func _set_slot(index: int) -> void:
+	if index < 0 or index >= SLOT_IDS.size(): return
+	_slot_index = index
 	_list()
 
-func _slot_matches(row:Dictionary)->bool:
-	return _slot_index==0 or row.slot==SLOT_IDS[_slot_index]
+func _in_tab(row: Dictionary) -> bool:
+	if tab == 2: return row.action == "buyback"
+	return row.action == "buy" and (row.slot == "arma") == (tab == 0)
 
-func _select_bag(index:int)->void:
-	var id:String=backpack.get_item_metadata(index)
-	search.set_text("")
-	_set_mode(1)
-	for i in offers.item_count:
-		if offers.get_item_metadata(i)==id:
-			offers.select(i)
-			_select(i)
+func _select_bag(index: int) -> void:
+	_inspect(backpack,index)
+
+func _select(index: int) -> void:
+	_inspect(offers,index)
+
+func _can_drop_sale(_where: Vector2, payload: Variant) -> bool:
+	if sent or not payload is Dictionary or payload.get("bag") != backpack.get_instance_id(): return false
+	if payload.get("revision") != data.get("revision") or not payload.get("offer") is String: return false
+	for i in backpack.item_count:
+		if backpack.get_item_metadata(i) == payload.offer: return true
+	return false
+
+func _drop_sale(where: Vector2, payload: Variant) -> void:
+	if _can_drop_sale(where,payload):
+		_quick_sell(payload.offer,payload.revision)
+
+func _quick_sell(id: String, revision: int) -> void:
+	if sent or revision != data.get("revision"): return
+	for i in backpack.item_count:
+		if backpack.get_item_metadata(i) == id:
+			_select_bag(i)
+			if preview.get("action") == "sell": _confirm()
 			return
 
 func _ux_icon(key:String)->Texture2D:
@@ -232,58 +228,61 @@ func _change_preview(use_model: bool) -> void:
 		_model_button.text = "Ver icono" if use_model else "Ver en 3D"
 		return
 
-func _list():
+func _list() -> void:
+	if data.is_empty(): return
 	_clear()
-	offers.clear()
-	backpack.clear()
+	offers.reset(data.revision,false)
+	var refresh_bag: bool = backpack.displayed_revision != int(data.revision)
+	if refresh_bag: backpack.reset(data.revision,true)
 	_offer_counts.clear()
-	for key in SLOT_IDS:_offer_counts[key]=0
-	var bag_used:=0
-	var query:=search.text.strip_edges().to_lower()
-	var action:String=Trade.ACTIONS[mode.selected]
-	for row in data.get("offers",[]):
-		if row.action=="sell":
-			bag_used+=1
-			if _slot_matches(row):
-				var b:=backpack.add_item(("Protegido · " if row.protected else "")+row.name,_offer_icon(row))
-				backpack.set_item_metadata(b,row.id)
-				backpack.set_item_tooltip(b,row.name+("\nProtegido" if row.protected else "\nSeleccioná para vender"))
-		if row.action!=action:continue
-		_offer_counts[""]+=1
-		if _offer_counts.has(row.slot) and row.slot!="":_offer_counts[row.slot]+=1
-		if not _slot_matches(row):continue
-		if not query.is_empty() and not query in (row.name+" "+row.slot).to_lower():continue
-		var idx:=offers.add_item("%d %s  |  %s"%[row.price,data.currency,row.name],_offer_icon(row))
-		offers.set_item_metadata(idx,row.id)
-		offers.set_item_tooltip(idx,row.name+"\n"+row.get("description","")+"\n"+str(row.price)+" "+data.currency+("\nProtegido" if row.protected else ""))
+	for key in SLOT_IDS: _offer_counts[key] = 0
+	var query := search.text.strip_edges().to_lower()
+	for row in data.offers:
+		if row.action == "sell":
+			if refresh_bag: backpack.append_offer(row,_offer_icon(row),data.currency)
+			continue
+		if not _in_tab(row): continue
+		_offer_counts[""] += 1
+		if row.slot in SLOT_IDS: _offer_counts[row.slot] += 1
+		if _slot_index != 0 and row.slot != SLOT_IDS[_slot_index]: continue
+		if not query.is_empty() and not query in (row.name+" "+row.slot).to_lower(): continue
+		offers.append_offer(row,_offer_icon(row),data.currency)
 	for i in SLOT_IDS.size():
-		_slot_buttons[i].text="%s (%d)"%[SLOT_LABELS[i],_offer_counts[SLOT_IDS[i]]]
-	stock_label.text="%s · %d de %d"%[["Mercancía","Objetos para vender","Recompra de esta sesión"][mode.selected],offers.item_count,_offer_counts[SLOT_IDS[_slot_index]]]
-	# Each sell row corresponds to one bag item; freeSlots is supplied by authority.
-	_bag_summary=UX.bag_capacity(bag_used,bag_used+int(data.get("freeSlots",0)))
-	bag_label.text=str(_bag_summary.get("text","Mochila"))
-	if not _bag_summary.is_empty():bag_label.text+=" · %d libres"%_bag_summary.free
-	if offers.item_count==0:
-		details.text="No hay piezas en esta categoría o búsqueda." if not query.is_empty() or _slot_index!=0 else "No hay ofertas disponibles en esta pestaña."
+		var count: int = _offer_counts[SLOT_IDS[i]]
+		_filter.set_item_text(i,"%s (%d)" % [SLOT_LABELS[i],count])
+		_filter.set_item_disabled(i,i != 0 and count == 0)
+	_filter.select(_slot_index)
+	_filter.visible = tab != 0
+	stock_label.text = "%s · %d" % [TITLES[tab],offers.item_count]
+	_bag_summary = UX.bag_capacity(backpack.item_count,backpack.item_count+data.freeSlots)
+	bag_label.text = _bag_summary.get("text","Mochila")
+	var capacity: int = _bag_summary.get("capacity",60)
+	offers.pad(capacity)
+	if refresh_bag: backpack.pad(capacity)
+	if offers.item_count == 0:
+		details.text = "No hay coincidencias." if not query.is_empty() else ("No hay ventas para recomprar en este puesto." if tab == 2 else "No hay existencias.")
 
-func _select(index: int):
-	var id: String = offers.get_item_metadata(index)
-	for child in comparison.get_children():
-		comparison.remove_child(child)
-		child.queue_free()
+func _inspect(grid: Grid, index: int) -> void:
+	if index < 0 or index >= grid.item_count: return
+	_clear()
+	grid.select(index)
+	var id := grid.get_item_metadata(index)
 	preview = Trade.quote(data,id,clock.call())
 	for row in data.offers:
-		if row.id == id:
-			_selected_id = id
-			_model_button.set_pressed_no_signal(false)
-			_model_button.text = "Ver en 3D"
-			_model_button.visible = _showpiece.visible and _illustrations.has(id)
-			_showpiece.display(row.name,offers.get_item_icon(index))
-			details.text = "%s · %s\n%s\nExistencias: %d\n%s: %d %s" % [row.name,row.slot,row.get("description",""),row.stock,TITLES[mode.selected],row.price,data.currency]
-			if row.action in ["buy","buyback"] and compare_provider.is_valid():_show_compare(compare_provider.call(row.id,data.revision))
-	if preview.has("error"): details.text += "\n"+ERRORS.get(preview.error,"Oferta no disponible")
-	confirm.text=TITLES[mode.selected]+(" · %d %s"%[preview.price,data.currency] if not preview.has("error") else "")
-	confirm.disabled = sent or preview.has("error")
+		if row.id != id: continue
+		_selected_id = id
+		_model_button.visible = _showpiece.visible and _illustrations.has(id)
+		_showpiece.display(row.name,grid.get_item_icon(index))
+		var verb: String = ACTION_LABEL[row.action]
+		details.text = "%s · %s · %d %s\n%s" % [row.name,verb,row.price,data.currency,row.get("description","")]
+		if row.action != "sell" and compare_provider.is_valid():
+			comparison.show()
+			_show_compare(compare_provider.call(id,data.revision))
+		if preview.has("error"):
+			details.text = ERRORS.get(preview.error,"Oferta no disponible")+"\n"+details.text
+		confirm.text = verb+" · %d %s" % [row.price,data.currency]
+		confirm.disabled = sent or preview.has("error")
+		return
 
 func _confirm():
 	if sent or confirm.disabled: return
