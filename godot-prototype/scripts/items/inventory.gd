@@ -1,6 +1,7 @@
 extends RefCounted
 
 signal changed
+var condition_book = preload("res://scripts/integration_c/encargo_durability.gd").new()
 const Item = preload("res://scripts/items/item.gd")
 const Catalog = preload("res://scripts/items/catalog.gd")
 const LootBridge = preload("res://scripts/integration/loot_bridge.gd")
@@ -31,14 +32,18 @@ func label_for(item: Dictionary) -> String:
 		return LootBridge.label_from_view(_loot.view(item))
 	return Item.label(item) if Item.valid(item) else "Pieza no disponible"
 
+func condition_changed() -> void:
+	_revision += 1
+	changed.emit()
+
 func details_for(item: Dictionary) -> String:
 	if not _valid(item):
 		return "Pieza no disponible"
 	if _mode == MODE_LOOT2:
 		var base := Inspection.describe(item, _eligible(item))
 		if _details_provider.is_valid(): base += "\n" + str(_details_provider.call(item))
-		return base
-	return "%s\nNivel requerido %d · objeto de prueba" % [Item.label(item), item.required_level]
+		return base+"\n"+condition_book.describe(item)
+	return "%s\nNivel requerido %d · objeto de prueba\n%s" % [Item.label(item), item.required_level,condition_book.describe(item)]
 
 func _valid(item: Dictionary) -> bool:
 	if _mode == MODE_LOOT2:
