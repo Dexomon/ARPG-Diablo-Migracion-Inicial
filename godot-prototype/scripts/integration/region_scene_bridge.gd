@@ -30,6 +30,7 @@ func can_enter(destination: String, player_level: int) -> bool:
 var campaign # optional, actual campaign authority owned by Arena
 var _sites_found: Dictionary = {}
 var _site_results: Dictionary = {}
+var _blessing_used:Dictionary={}
 var _boss_reinforced:Dictionary={}
 var _random_event_started:Dictionary={}
 var _random_event_finished:Dictionary={}
@@ -75,8 +76,8 @@ static func eligible(destination: String, player_level: int) -> bool:
 	var meta := Catalog.get_region(destination)
 	return not meta.is_empty() and player_level >= meta.minLevel and player_level <= 70
 
-func prepare(destination: String, player_level: int, battle, admin_jump: bool = false) -> Dictionary:
-	var mode := "admin" if admin_jump else "gate"
+func prepare(destination: String, player_level: int, battle, admin_jump: bool = false, settlement_jump: bool = false) -> Dictionary:
+	var mode := "settlement" if settlement_jump else ("admin" if admin_jump else "gate")
 	if not _configured or (admin_jump and not _admin_travel) or not can_enter(destination,player_level) or not travel.can_travel(destination,mode) or not battle.ready(): return {}
 	var quote: Dictionary = travel.quote_travel(destination,mode,"visit:%d" % (travel.snapshot().revision+1))
 	if quote.is_empty(): return {}
@@ -129,7 +130,7 @@ func prepare(destination: String, player_level: int, battle, admin_jump: bool = 
 					data.profiles[member.id] = profile
 					data.creatures[member.id] = row.merged({"spawnId":member.id,"level":data.layout.level})
 			data["eliteOffer"] = offer
-	if admin_jump:
+	if admin_jump or settlement_jump:
 		return {"quote":quote,"promoted":promoted,"layout":data.layout.duplicate(true),"profiles":data.profiles.duplicate(true),"creatures":data.creatures.duplicate(true),"members":data.members.duplicate(true),"arrival":data.layout.entrance.duplicate(true),"eliteOffer":data.get("eliteOffer",{}).duplicate(true)}
 	var return_id: String = World.get_gate(zone(),destination).returnGateId
 	for gate in data.layout.gates:
@@ -141,7 +142,7 @@ func commit(preparation: Dictionary, player_level: int, battle) -> bool:
 	# Verify the entire prepared transition against current authoritative state.
 	if not preparation.has("quote") or not preparation.quote is Dictionary or not preparation.quote.get("toZone") is String: return false
 	var destination: String = preparation.quote.toZone
-	var expected := prepare(destination,player_level,battle,preparation.quote.get("mode")=="admin")
+	var expected := prepare(destination,player_level,battle,preparation.quote.get("mode")=="admin",preparation.quote.get("mode")=="settlement")
 	if expected.is_empty() or preparation != expected: return false
 	var bound := {}
 	if destination!="town" and _prepared.get(destination,{}).get("eliteOffer",{}).is_empty() and not expected.eliteOffer.is_empty():
@@ -207,6 +208,18 @@ func discover_site(id: String) -> bool:
 
 func discovered_sites() -> Dictionary:
 	return _sites_found.duplicate()
+
+# Blessing and event receipts are independent: activating a healing fountain
+# must not complete the shelter rescue, nor consume a hidden-site investigation.
+func blessing_claimed(id:String)->bool:
+	return _blessing_used.has(id)
+
+func claim_blessing(id:String)->bool:
+	var site:=Sites.get_site(id)
+	if site.is_empty() or site.zoneId!=zone() or site.kind not in ["shelter","secret"] or _blessing_used.has(id):return false
+	_blessing_used[id]=true
+	discover_site(id)
+	return true
 
 func site_result(id: String) -> String:
 	return _site_results.get(id,"")

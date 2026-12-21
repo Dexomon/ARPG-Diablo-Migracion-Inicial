@@ -35,6 +35,12 @@ func _run() -> void:
 		await physics_frame
 		verify(scene._interact(),"local offer "+kind)
 		var s: Dictionary = d.snapshot()
+		if s.is_empty():
+			verify(false,"missing event after physical interaction "+kind)
+			root.remove_child(scene)
+			scene.free()
+			await process_frame
+			continue
 		verify(d.action({"kind":"accept","eventId":s.eventId,"visitId":s.visitId,"siteId":s.siteId,"revision":s.revision}),"accept "+kind)
 		for step in range(16):
 			if d._state.status!="active": break

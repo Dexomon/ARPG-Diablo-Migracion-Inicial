@@ -1,0 +1,483 @@
+grupo,id,region,estado,prioridad,siguiente_accion,origen
+sitio,site/f0/camp,f0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f0/altar,f0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f0/tower,f0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f0/ruin,f0,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/f0/shelter,f0,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/f0/threshold,f0,RESUELTO_145A,P0,route,open_world_content
+sitio,site/f0/secret,f0,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/f0/enclave,f0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f0/trail,f0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f0/relic,f0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f0/outpost,f0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f0/rest,f0,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/c0/camp,c0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c0/altar,c0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c0/tower,c0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c0/ruin,c0,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/c0/shelter,c0,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/c0/threshold,c0,RESUELTO_145A,P0,route,open_world_content
+sitio,site/c0/secret,c0,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/c0/enclave,c0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h0/camp,h0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h0/altar,h0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h0/tower,h0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h0/ruin,h0,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/h0/shelter,h0,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/h0/threshold,h0,RESUELTO_145A,P0,route,open_world_content
+sitio,site/h0/secret,h0,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/h0/enclave,h0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l0/camp,l0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l0/altar,l0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l0/tower,l0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l0/ruin,l0,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/l0/shelter,l0,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/l0/threshold,l0,RESUELTO_145A,P0,route,open_world_content
+sitio,site/l0/secret,l0,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/l0/enclave,l0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r0/camp,r0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r0/altar,r0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r0/tower,r0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r0/ruin,r0,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/r0/shelter,r0,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/r0/threshold,r0,RESUELTO_145A,P0,route,open_world_content
+sitio,site/r0/secret,r0,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/r0/enclave,r0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m0/camp,m0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m0/altar,m0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m0/tower,m0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m0/ruin,m0,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/m0/shelter,m0,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/m0/threshold,m0,RESUELTO_145A,P0,route,open_world_content
+sitio,site/m0/secret,m0,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/m0/enclave,m0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s0/camp,s0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s0/altar,s0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s0/tower,s0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s0/ruin,s0,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/s0/shelter,s0,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/s0/threshold,s0,RESUELTO_145A,P0,route,open_world_content
+sitio,site/s0/secret,s0,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/s0/enclave,s0,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f1/camp,f1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f1/altar,f1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f1/tower,f1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f1/ruin,f1,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/f1/shelter,f1,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/f1/threshold,f1,RESUELTO_145A,P0,route,open_world_content
+sitio,site/f1/secret,f1,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/f1/enclave,f1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f1/trail,f1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f1/relic,f1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f1/outpost,f1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f1/rest,f1,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/c1/camp,c1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c1/altar,c1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c1/tower,c1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c1/ruin,c1,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/c1/shelter,c1,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/c1/threshold,c1,RESUELTO_145A,P0,route,open_world_content
+sitio,site/c1/secret,c1,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/c1/enclave,c1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h1/camp,h1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h1/altar,h1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h1/tower,h1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h1/ruin,h1,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/h1/shelter,h1,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/h1/threshold,h1,RESUELTO_145A,P0,route,open_world_content
+sitio,site/h1/secret,h1,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/h1/enclave,h1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l1/camp,l1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l1/altar,l1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l1/tower,l1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l1/ruin,l1,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/l1/shelter,l1,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/l1/threshold,l1,RESUELTO_145A,P0,route,open_world_content
+sitio,site/l1/secret,l1,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/l1/enclave,l1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r1/camp,r1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r1/altar,r1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r1/tower,r1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r1/ruin,r1,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/r1/shelter,r1,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/r1/threshold,r1,RESUELTO_145A,P0,route,open_world_content
+sitio,site/r1/secret,r1,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/r1/enclave,r1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m1/camp,m1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m1/altar,m1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m1/tower,m1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m1/ruin,m1,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/m1/shelter,m1,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/m1/threshold,m1,RESUELTO_145A,P0,route,open_world_content
+sitio,site/m1/secret,m1,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/m1/enclave,m1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s1/camp,s1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s1/altar,s1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s1/tower,s1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s1/ruin,s1,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/s1/shelter,s1,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/s1/threshold,s1,RESUELTO_145A,P0,route,open_world_content
+sitio,site/s1/secret,s1,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/s1/enclave,s1,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f2/camp,f2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f2/altar,f2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f2/tower,f2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f2/ruin,f2,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/f2/shelter,f2,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/f2/threshold,f2,RESUELTO_145A,P0,route,open_world_content
+sitio,site/f2/secret,f2,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/f2/enclave,f2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f2/trail,f2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f2/relic,f2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f2/outpost,f2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f2/rest,f2,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/c2/camp,c2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c2/altar,c2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c2/tower,c2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c2/ruin,c2,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/c2/shelter,c2,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/c2/threshold,c2,RESUELTO_145A,P0,route,open_world_content
+sitio,site/c2/secret,c2,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/c2/enclave,c2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h2/camp,h2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h2/altar,h2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h2/tower,h2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h2/ruin,h2,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/h2/shelter,h2,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/h2/threshold,h2,RESUELTO_145A,P0,route,open_world_content
+sitio,site/h2/secret,h2,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/h2/enclave,h2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l2/camp,l2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l2/altar,l2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l2/tower,l2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l2/ruin,l2,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/l2/shelter,l2,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/l2/threshold,l2,RESUELTO_145A,P0,route,open_world_content
+sitio,site/l2/secret,l2,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/l2/enclave,l2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r2/camp,r2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r2/altar,r2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r2/tower,r2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r2/ruin,r2,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/r2/shelter,r2,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/r2/threshold,r2,RESUELTO_145A,P0,route,open_world_content
+sitio,site/r2/secret,r2,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/r2/enclave,r2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m2/camp,m2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m2/altar,m2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m2/tower,m2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m2/ruin,m2,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/m2/shelter,m2,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/m2/threshold,m2,RESUELTO_145A,P0,route,open_world_content
+sitio,site/m2/secret,m2,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/m2/enclave,m2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s2/camp,s2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s2/altar,s2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s2/tower,s2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s2/ruin,s2,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/s2/shelter,s2,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/s2/threshold,s2,RESUELTO_145A,P0,route,open_world_content
+sitio,site/s2/secret,s2,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/s2/enclave,s2,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f3/camp,f3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f3/altar,f3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f3/tower,f3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f3/ruin,f3,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/f3/shelter,f3,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/f3/threshold,f3,RESUELTO_145A,P0,route,open_world_content
+sitio,site/f3/secret,f3,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/f3/enclave,f3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f3/trail,f3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f3/relic,f3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f3/outpost,f3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f3/rest,f3,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/c3/camp,c3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c3/altar,c3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c3/tower,c3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c3/ruin,c3,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/c3/shelter,c3,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/c3/threshold,c3,RESUELTO_145A,P0,route,open_world_content
+sitio,site/c3/secret,c3,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/c3/enclave,c3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h3/camp,h3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h3/altar,h3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h3/tower,h3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h3/ruin,h3,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/h3/shelter,h3,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/h3/threshold,h3,RESUELTO_145A,P0,route,open_world_content
+sitio,site/h3/secret,h3,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/h3/enclave,h3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l3/camp,l3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l3/altar,l3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l3/tower,l3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l3/ruin,l3,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/l3/shelter,l3,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/l3/threshold,l3,RESUELTO_145A,P0,route,open_world_content
+sitio,site/l3/secret,l3,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/l3/enclave,l3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r3/camp,r3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r3/altar,r3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r3/tower,r3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r3/ruin,r3,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/r3/shelter,r3,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/r3/threshold,r3,RESUELTO_145A,P0,route,open_world_content
+sitio,site/r3/secret,r3,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/r3/enclave,r3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m3/camp,m3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m3/altar,m3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m3/tower,m3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m3/ruin,m3,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/m3/shelter,m3,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/m3/threshold,m3,RESUELTO_145A,P0,route,open_world_content
+sitio,site/m3/secret,m3,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/m3/enclave,m3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s3/camp,s3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s3/altar,s3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s3/tower,s3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s3/ruin,s3,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/s3/shelter,s3,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/s3/threshold,s3,RESUELTO_145A,P0,route,open_world_content
+sitio,site/s3/secret,s3,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/s3/enclave,s3,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f4/camp,f4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f4/altar,f4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f4/tower,f4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f4/ruin,f4,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/f4/shelter,f4,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/f4/threshold,f4,RESUELTO_145A,P0,route,open_world_content
+sitio,site/f4/secret,f4,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/f4/enclave,f4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f4/trail,f4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f4/relic,f4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f4/outpost,f4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/f4/rest,f4,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/c4/camp,c4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c4/altar,c4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c4/tower,c4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/c4/ruin,c4,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/c4/shelter,c4,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/c4/threshold,c4,RESUELTO_145A,P0,route,open_world_content
+sitio,site/c4/secret,c4,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/c4/enclave,c4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h4/camp,h4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h4/altar,h4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h4/tower,h4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/h4/ruin,h4,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/h4/shelter,h4,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/h4/threshold,h4,RESUELTO_145A,P0,route,open_world_content
+sitio,site/h4/secret,h4,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/h4/enclave,h4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l4/camp,l4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l4/altar,l4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l4/tower,l4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/l4/ruin,l4,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/l4/shelter,l4,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/l4/threshold,l4,RESUELTO_145A,P0,route,open_world_content
+sitio,site/l4/secret,l4,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/l4/enclave,l4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r4/camp,r4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r4/altar,r4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r4/tower,r4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/r4/ruin,r4,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/r4/shelter,r4,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/r4/threshold,r4,RESUELTO_145A,P0,route,open_world_content
+sitio,site/r4/secret,r4,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/r4/enclave,r4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m4/camp,m4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m4/altar,m4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m4/tower,m4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/m4/ruin,m4,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/m4/shelter,m4,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/m4/threshold,m4,RESUELTO_145A,P0,route,open_world_content
+sitio,site/m4/secret,m4,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/m4/enclave,m4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s4/camp,s4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s4/altar,s4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s4/tower,s4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+sitio,site/s4/ruin,s4,RESUELTO_145A,P0,survey,open_world_content
+sitio,site/s4/shelter,s4,RESUELTO_145A,P0,rescue,open_world_content
+sitio,site/s4/threshold,s4,RESUELTO_145A,P0,route,open_world_content
+sitio,site/s4/secret,s4,RESUELTO_145A,P0,cipher,open_world_content
+sitio,site/s4/enclave,s4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
+actividad,search-rescue,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
+actividad,watch-defense,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
+actividad,ruin-research,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
+actividad,elite-watch,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
+actividad,elite-camp,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
+actividad,timed-signals,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
+actividad,timed-patrol,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
+variante,event-variant/f0/rescue,f0,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/c0/defense,c0,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/h0/research,h0,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/l0/escort,l0,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/r0/ambush,r0,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/m0/rescue,m0,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/s0/defense,s0,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/f1/escort,f1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/c1/ambush,c1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/h1/rescue,h1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/l1/defense,l1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/r1/research,r1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/m1/escort,m1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/s1/ambush,s1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/f2/defense,f2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/c2/research,c2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/h2/escort,h2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/l2/ambush,l2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/r2/rescue,r2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/m2/defense,m2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/s2/research,s2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/f3/ambush,f3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/c3/rescue,c3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/h3/defense,h3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/l3/research,l3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/r3/escort,r3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/m3/ambush,m3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/s3/rescue,s3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/f4/research,f4,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/c4/escort,c4,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/h4/ambush,h4,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/l4/rescue,l4,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/r4/defense,r4,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/m4/research,m4,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+variante,event-variant/s4/escort,s4,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
+cadena,event-chain/0/1,acto 1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/0/2,acto 1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/0/3,acto 1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/0/4,acto 1,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/1/5,acto 2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/1/6,acto 2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/1/7,acto 2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/1/8,acto 2,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/2/9,acto 3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/2/10,acto 3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/2/11,acto 3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/2/12,acto 3,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/3/13,acto 4,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/3/14,acto 4,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/3/15,acto 4,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/4/16,acto 5,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/4/17,acto 5,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+cadena,event-chain/4/18,acto 5,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/event_chains_chain_data.gd
+narrativa_quests,forest-v2/trail-register,f0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_quests,forest-v2/echoes,c0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_quests,forest-v2/willow-supplies,h0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_quests,forest-v2/lantern-path,r0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_quests,forest-v2/quarry-watch,m0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_quests,forest-v2/oath-mark,s0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_quests,forest-v2/silent-courts,l0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_events,forest-event/f0/shelter-rescue,f0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_events,forest-event/c0/camp-hunt,c0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_events,forest-event/h0/enclave-defense,h0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_events,forest-event/r0/trail-hunt,r0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_events,forest-event/m0/camp-hunt,m0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_events,forest-event/s0/relic-research,s0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_events,forest-event/l0/relic-research,l0,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/forest_content_data.gd
+narrativa_quests,regional-quest-v2/f1/survey,f1,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/c1/survey,c1,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/h1/survey,h1,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/r1/survey,r1,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/m1/survey,m1,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/s1/survey,s1,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/l1/survey,l1,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/f2/survey,f2,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/c2/survey,c2,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/h2/survey,h2,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/r2/survey,r2,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/m2/survey,m2,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/s2/survey,s2,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/l2/survey,l2,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/f3/survey,f3,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/c3/survey,c3,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/h3/survey,h3,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/r3/survey,r3,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/m3/survey,m3,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/s3/survey,s3,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/l3/survey,l3,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/f4/survey,f4,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/c4/survey,c4,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/h4/survey,h4,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/r4/survey,r4,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/m4/survey,m4,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/s4/survey,s4,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+narrativa_quests,regional-quest-v2/l4/survey,l4,PROPUESTA,P1,"Validación Z, prerrequisitos campaña, pasos reales, resultados únicos",scripts/quest_content_v2/acts_ii_v/act_content_data.gd
+hito,landmark/f0/ridge,f0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f0/quarter,f0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f0/market,f0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f0/bridge,f0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/c0/vault,c0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/c0/vein,c0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/h0/gallery,h0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/h0/court,h0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/l0/stele,l0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/l0/spires,l0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/r0/arch,r0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/r0/pillar,r0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/m0/terrace,m0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/m0/vein,m0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/s0/vault,s0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/s0/marker,s0,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f1/ridge,f1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f1/quarter,f1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f1/market,f1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f1/bridge,f1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/c1/vault,c1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/c1/vein,c1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/h1/gallery,h1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/h1/court,h1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/l1/stele,l1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/l1/spires,l1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/r1/arch,r1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/r1/pillar,r1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/m1/terrace,m1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/m1/vein,m1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/s1/vault,s1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/s1/marker,s1,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f2/ridge,f2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f2/quarter,f2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f2/market,f2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f2/bridge,f2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/c2/vault,c2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/c2/vein,c2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/h2/gallery,h2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/h2/court,h2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/l2/stele,l2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/l2/spires,l2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/r2/arch,r2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/r2/pillar,r2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/m2/terrace,m2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/m2/vein,m2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/s2/vault,s2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/s2/marker,s2,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f3/ridge,f3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f3/quarter,f3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f3/market,f3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f3/bridge,f3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/c3/vault,c3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/c3/vein,c3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/h3/gallery,h3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/h3/court,h3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/l3/stele,l3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/l3/spires,l3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/r3/arch,r3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/r3/pillar,r3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/m3/terrace,m3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/m3/vein,m3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/s3/vault,s3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/s3/marker,s3,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f4/ridge,f4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f4/quarter,f4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f4/market,f4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/f4/bridge,f4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/c4/vault,c4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/c4/vein,c4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/h4/gallery,h4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/h4/court,h4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/l4/stele,l4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/l4/spires,l4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/r4/arch,r4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/r4/pillar,r4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/m4/terrace,m4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/m4/vein,m4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/s4/vault,s4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd
+hito,landmark/s4/marker,s4,PROPUESTA_VISUAL,P2,Verificar colocación; clasificar paisaje o interacción; solo convertir si tiene sentido,landmark_core/catalog.gd

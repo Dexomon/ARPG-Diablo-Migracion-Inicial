@@ -76,7 +76,8 @@ for zone,plan in plans.items():
             doors.append((px+3.42*math.sin(a),pz+3.42*math.cos(a)))
     assert len(plan['locals'])==3
     names.update(row[0] for row in plan['locals'])
-    for goal in doors+[(0,19)]:
+    assert all(open_at((i*.25,19)) for i in range(21)),(zone,"transit side road")
+    for goal in doors+[(0,19),(5,19)]:
         assert min(math.dist(goal,p) for p in seen)<.5,(plan['name'],goal)
     print(plan['name'],len(plan['homes']),'homes, church and plaza reachable;',len(seen),'samples')
     lines.update(row[1] for row in plan['locals'])

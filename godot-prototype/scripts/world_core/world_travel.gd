@@ -14,6 +14,11 @@ var _discovered_set: Dictionary = {}
 var _revision := 0
 var _receipts: Dictionary = {}
 var _admin_travel := false
+var _settlement_destination := ""
+
+# Transient permit installed only after Arena verifies the discovered physical stop.
+func permit_settlement(destination:String)->void:
+	_settlement_destination=destination if _zone_id(destination) and Catalog.get_zone(destination).kind!="interior" else ""
 
 # Session-local authority; never exported or restored. Only Arena enables it.
 func enable_admin_travel() -> void:
@@ -44,6 +49,8 @@ func can_travel(to_id: String, mode: String) -> bool:
 		return false
 	if mode == "admin":
 		return _admin_travel and _zone_id(to_id) and Catalog.get_zone(to_id).kind != "interior"
+	if mode=="settlement":
+		return not _settlement_destination.is_empty() and to_id==_settlement_destination
 	if mode == "gate":
 		return not Catalog.get_gate(_current, to_id).is_empty()
 	if mode != "waypoint" or not _discovered_set.has(to_id):
@@ -84,6 +91,7 @@ func commit_travel(quote: Dictionary) -> bool:
 		_discovered_set[_current] = true
 	_receipts[expected.receiptId] = true
 	_revision += 1
+	if expected.mode=="settlement": _settlement_destination=""
 	return true
 
 
