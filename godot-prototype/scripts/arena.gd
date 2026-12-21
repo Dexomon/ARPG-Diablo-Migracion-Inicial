@@ -211,6 +211,11 @@ const PassiveAuthority = preload("res://scripts/integration/passive_authority.gd
 const PassivePanel = preload("res://scripts/ui/passive_panel.gd")
 var passive_authority
 var passive_panel
+const DefeatPanel = preload("res://scripts/integration_c/encargo_defeat.gd")
+var _defeat_panel: DefeatPanel
+var _defeat_offer := {}
+var _defeat_slot := Vector3.ZERO
+var _defeat_run := ""
 var _owns_menu_pause := false
 var _exiting := false
 var _last_activity := ""
@@ -551,6 +556,10 @@ func _ready() -> void:
 		codex = CodexView.new()
 		add_child(codex)
 		codex.configure(func(): return collection.snapshot(campaign))
+	inventory.condition_book.configure(profile_store.directory if _save_allowed and not _save_blocked else "",Profile.campaign_id(selected_class,character_id))
+	_defeat_panel = DefeatPanel.new()
+	add_child(_defeat_panel)
+	_defeat_panel.chosen.connect(_choose_revive)
 	_village_talk = Village.Dialogue.new()
 	add_child(_village_talk)
 	_traveler_panel = RoadDialogue.new()
@@ -869,7 +878,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,stash_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex,_traveler_panel,_village_talk].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,stash_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex,_traveler_panel,_village_talk,_defeat_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -1931,7 +1940,8 @@ func _interaction_prompt() -> Dictionary:
 		if id in ["i0","i1","i2","i3"]: return _prompt("Entrar · "+RefugeView.NAMES[id])
 		if id == "world": return _prompt("Elegir destino")
 		if id == "stash" and stash_panel!=null:return _prompt("Abrir alijo")
-		if id == "smith" and workshop_panel != null: return _prompt("Abrir herrería")
+		if id == "smith" and workshop_panel != null:
+			return _prompt("Reparar gratis y abrir herrería" if inventory.condition_book.worn(inventory) else "Abrir herrería")
 		if id == "cube" and cube_panel != null: return _prompt("Abrir Cubo")
 		if id in ["crypt","ruins","caverns"]:
 			var activity := DungeonBridge.Catalog.get_activity(id)
@@ -2011,6 +2021,12 @@ func _interact_impl() -> bool:
 			_toggle_menu(stash_panel)
 			return true
 		if id == "smith" and workshop_panel != null:
+			if inventory.condition_book.worn(inventory):
+				if inventory.condition_book.repair(inventory):
+					inventory.condition_changed()
+					hud.notice.text = "Equipo reparado sin coste"
+				else:
+					hud.notice.text = "No se pudo guardar la reparación."
 			if artisan_panel != null:
 				artisan_panel.configure("herrero")
 				_toggle_menu(artisan_panel)
@@ -2138,6 +2154,62 @@ func _tick_pickup_presentation(delta:float)->void:
 	_ground_view_next={}
 	if is_instance_valid(hud):hud.set_ground_loot(readout)
 
+func _present_defeat() -> void:
+	if _defeat_panel.panel.visible or _transitioning or _changing_class or _exiting:
+		return
+	_leave_village()
+	_close_panels()
+	_return_time = 0
+	_pending_region_gate = ""
+	kill_streak.reset()
+	hud.clear_ground_loot()
+	hud.set_interaction({})
+	_defeat_run = _run_id
+	_defeat_slot = player.global_position
+	_defeat_offer = inventory.condition_book.quote(inventory.equipment())
+	if in_refuge or interior_view!=null or not _defeat_slot.is_finite() or _defeat_slot.y < -1:
+		_defeat_offer = {"reason":"No hay un punto seguro donde caíste."}
+	_defeat_panel.present(_defeat_offer,calibrated and not admin_training)
+
+func _choose_revive(here: bool) -> void:
+	if not _defeat_panel.panel.visible or player.health.alive() or _transitioning or _defeat_run!=_run_id:
+		return
+	if here:
+		if not inventory.condition_book.pay(inventory.equipment(),_defeat_offer):
+			_defeat_panel.failed("No se pudo registrar el desgaste. No se cobró nada.")
+			return
+		_defeat_run = ""
+		player.reset_expedition(_defeat_slot)
+		if player.skill_runtime!=null:
+			player.skill_runtime.inv_time = 2.0
+		inventory.condition_changed()
+		hud.notice.text = "Volviste a la batalla · −%d de durabilidad"%_defeat_offer.cost
+	elif not calibrated or admin_training:
+		player.reset_expedition(Vector3(0,.1,4))
+		hud.notice.text = "De vuelta al entrenamiento"
+	else:
+		# Preserve the active character even when the checkpoint is unavailable.
+		# Only the explicit free action may leave a failed checkpoint in memory.
+		var stored := not _save_allowed or save_character()
+		if dungeon_run!=null:
+			_last_expedition_report = _expedition_report.finish(dungeon_run.snapshot(),"defeated",inventory.level)
+			_return_refuge = true
+			_last_activity = "De vuelta en el Refugio"
+			_return_to_arena()
+		else:
+			_transitioning = true
+			_dispose_world()
+			_fresh_run("refuge")
+			_build_refuge()
+			_transitioning = false
+		hud.notice.text = "Refugio · sin desgaste" if stored else "No se pudo guardar. Progreso solo en memoria · F6 para reintentar."
+	_defeat_run = ""
+	_defeat_offer = {}
+	_defeat_panel.panel.hide()
+	player.reset_physics_interpolation()
+	player.block_menu_click = true
+	_snap_camera()
+
 func _streak_eligible()->bool:
 	return calibrated and not in_refuge and (region_journey!=null or dungeon_run!=null) and not _transitioning and not get_tree().paused and is_instance_valid(player) and player.health.alive()
 
@@ -2149,12 +2221,16 @@ func _streak_strike(count:int)->void:
 
 func _process(delta: float) -> void:
 	if action_trace.enabled:action_trace.frame(Time.get_ticks_usec(),not get_tree().paused and not _transitioning and is_instance_valid(player) and player.health.alive())
+	if not player.health.alive():
+		_present_defeat()
+		return
+	if _defeat_panel.panel.visible:
+		_defeat_panel.panel.hide()
 	if is_instance_valid(_village):
 		_visit_tick(delta)
 		return
 	var menu_open := _handle_menus()
-	if not player.health.alive():kill_streak.reset()
-	elif not menu_open and _streak_eligible():kill_streak.advance(delta)
+	if not menu_open and _streak_eligible():kill_streak.advance(delta)
 	_tick_field_return(delta)
 	_update_audiovisual(delta)
 	if menu_open:
@@ -2183,17 +2259,13 @@ func _process(delta: float) -> void:
 			hud.notice.text = "Usá la salida del interior (E)."
 			return
 		if region_journey != null:
-			if not player.health.alive(): _leave_regions_after_defeat()
-			else: hud.notice.text = "Usá la puerta de regreso. Esc permite guardar y volver al menú."
+			hud.notice.text = "Usá la puerta de regreso. Esc permite guardar y volver al menú."
 			return
 		if in_refuge:
 			hud.notice.text = "Elegí una puerta del Refugio para comenzar una expedición."
 			return
 		if dungeon_run != null:
-			if not player.health.alive():
-				if not abandon_dungeon(): checkpoint_status = "No se pudo guardar; F6 para comprobar el checkpoint."
-			else:
-				_toggle_menu(dungeon_panel)
+			_toggle_menu(dungeon_panel)
 			return
 		# In calibrated mode R starts another expedition with the saved character.
 		if not calibrated or not _save_allowed or save_character():
@@ -2224,7 +2296,6 @@ func _process(delta: float) -> void:
 			hud.quest_label.get_parent().get_parent().visible = not discovery.hud_visible()
 		if is_instance_valid(blessings):blessings.advance(delta)
 		hud.set_quest("%s · %s" % [RegionBridge.World.display_name(region_layout.zoneId),campaign.hint()],campaign.guidance(region_layout.zoneId))
-		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
 		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
 	elif interior_view != null:
 		hud.set_quest(Interior.Catalog.get_interior(interior_view.layout.id).name + " · " + campaign.hint(),campaign.guidance(interior_view.layout.id))

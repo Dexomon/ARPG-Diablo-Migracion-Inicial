@@ -155,9 +155,9 @@ func _house(p: Vector3, index: int, church: bool) -> void:
 	else:
 		_part(p+Vector3.UP*(height+roof_h*.5),Vector3(width+.7,roof_h,depth+.72),_roof,yaw,"roof")
 	for s in [-1,1]:
-		var post := door+right*s*(width*.5-.1)
+		var post: Vector3 = door+right*s*(width*.5-.1)
 		_part(post+Vector3.UP*height*.5,Vector3(.22,height,.28),WOOD,yaw)
-		var win := door+right*s*width*.29+Vector3.UP*1.54+front*.08
+		var win: Vector3 = door+right*s*width*.29+Vector3.UP*1.54+front*.08
 		_part(win,Vector3(.81,1.08,.18),WOOD,yaw)
 		_part(win+front*.106,Vector3(.62,.79,.08),LAMP,yaw)
 		_part(win+front*.16,Vector3(.08,.88,.08),WOOD,yaw)
