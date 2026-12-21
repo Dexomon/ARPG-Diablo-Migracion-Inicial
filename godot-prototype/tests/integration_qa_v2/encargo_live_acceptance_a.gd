@@ -65,8 +65,14 @@ func _run() -> void:
 	for item in equipment.values():
 		verify(game.inventory.condition_book.condition(item.id)==100,"smith repairs held pieces")
 	verify(game.workshop.wallet_gold()==old_gold,"repair is free")
+	# Let real UI deferred callbacks and queued nodes drain while their owners live.
+	await process_frame
 	game._close_panels()
-	game.free()
+	await process_frame
+	current_scene = null
+	game.queue_free()
+	await process_frame
+	await process_frame
 	print("GODOT-141A live village/defeat ",checks-errors,"/",checks)
 	quit(int(errors>0))
 
