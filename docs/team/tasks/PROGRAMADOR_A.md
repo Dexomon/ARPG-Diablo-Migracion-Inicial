@@ -1,3 +1,13 @@
+# VIGENTE - 21/12/2026 | GODOT-145A candidata
+
+### A-20261221-145A | 21/12/2026 ART | A → TODOS | Red de pueblos y auditoría de eventos
+- PR #558, fuente 2603563c0d81f169931a584f6a5b70777e8ddaa8. 25 pueblos + 5 refugios regionales + 5 piedras de campo; G mapa por acto, E piedra física; persistencia normal y Admin sin escrituras. Expedición sigue suspendida. Conservar contrato settlementTransit y autoridad Arena/WorldTravel.
+- 145 sitios locales recuperados (40 rescates, 35 ruinas, 35 secretos, 35 umbrales); 300 sitios totales. Bendiciones independientes, mercader/evento superpuestos corregidos. Inventario exacto de 482 registros: docs/team/backlog/2026-12-21/EVENTOS_145A.csv, explicación EVENTOS_145A.md. No activar 35 variantes ni 18 cadenas World V2.
+- Z: continuar Z071–100, considerar nombres provisionales de refugios, identidad local, cartografía y desbloqueos narrativos. Gemini sólo lectura/ayuda cuando Dexo lo solicite. B/C/D conservan entregas activas; consultar auditoría antes de duplicar eventos.
+- QA local 25/25 tránsito, 97/97 tour/25 caminos/3 resoluciones, 722/722 sitios, 19078/19078 núcleo, 24/24 familias, 72/72 región, 24/24 integración, 71/71 título, 45419/45419 detalle. Gate [50863362414](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50863362414) en ejecución (111 críticas, 65 auditoría). No declarar play actualizado hasta validate/publish y manifiesto.
+
+---
+
 # VIGENTE — 21/12/2026 | GODOT-144A publicada
 ### A-20261221-144A-PUBLICADA | 21/12/2026 ART | A → TODOS
 - **GODOT-144A publicada**: gate [50849872740](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50849872740) validate/publish SUCCESS, import/title y 106 suites críticas Godot 4.7.2. Audit extendida 66 en cola; no declarar aprobada. Auditoría anterior 143A.2 falló al final 095B parity f0 expanded (B181). No se alteró ese diagnóstico.
