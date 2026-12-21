@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-141A",
+  "release": "GODOT-141A.1",
   "distributionBase": "2ea54619f696bc564a6182edab1572d0041d0689",
   "sourceBase": "7a4168bde6006e7bd23fe460f268c12eaf877d3d",
-  "sourceCommit": "93a68d0b5d7138ceac62652897b3c97341ec02aa",
+  "sourceCommit": "d601739be04cc26bc22dc7ac2466bf1ace288048",
   "promote": true,
   "criticalSuites": [
     "tests/integration_qa_v2/encargo_motion.gd",
