@@ -3,6 +3,7 @@ extends VBoxContainer
 signal class_changed(class_id:String)
 signal state_changed
 signal appearance_changed
+signal gesture_requested(clip: String)
 const Editor = preload("res://scripts/character_lobby/appearance_editor.gd")
 var _editor := Editor.new()
 var _customize: Button
@@ -68,6 +69,7 @@ func _ready() -> void:
 	_customize.toggle_mode = true
 	_form.add_child(_editor)
 	_editor.changed.connect(appearance_changed.emit)
+	_editor.gesture_requested.connect(gesture_requested.emit)
 	_form.add_child(HSeparator.new())
 	Style.label(_form,"3  ·  IDENTIDAD Y DIFICULTAD",14,Style.GOLD)
 	_name_edit=LineEdit.new()
@@ -193,9 +195,15 @@ func _toggle_customization() -> void:
 func _show_customization() -> void:
 	_customize.disabled = _class_id.is_empty() or _pending
 	_editor.visible = _customize.button_pressed and not _class_id.is_empty()
-	_customize.text = "2  ·  Listo, volver a identidad   ▴" if _editor.visible else "2  ·  Personalizar rasgos, ropa y tintes   ▾"
+	_customize.text = "2  ·  Listo, volver a identidad   ▴" if _editor.visible else "2  ·  Personalizar linaje, rasgos y ropa   ▾"
 	_description.visible = not _editor.visible
 	_skill_lines.visible = not _editor.visible
+
+func customizing() -> bool:
+	return _editor.visible and not is_reviewing()
+
+func allow_preview(enabled: bool) -> void:
+	_editor.allow_preview(enabled)
 
 func look() -> Dictionary:
 	return _editor.value() if not _class_id.is_empty() else {}
@@ -290,6 +298,7 @@ func _render() -> void:
 	_review_box.visible=review
 	if review:
 		_review_summary.text="Nombre: %s\nClase: %s\nDificultad: %s\nApariencia: %s"%[_review.name,Catalog.describe(_review.classId).name,DIFFICULTIES[_review.difficultyIndex],"de clase" if _review.appearance.is_empty() else "personalizada"]
+		_review_summary.text+="\nLinaje · "+str(Editor.Look.Lineages.LOOKS[Editor.Look.lineage(_review.appearance)].name)
 		_review_notice.text="Solicitud pendiente de respuesta del proveedor." if _pending else "Confirmá para enviar la solicitud. No se crea ni sobrescribe una partida desde esta vista."
 	_building=false
 

@@ -1,6 +1,8 @@
 extends Node3D
 ## A visit is an annex of the current region. No new world IDs or map unlocks.
-const Citizen = preload("res://scripts/towns_c/citizen.gd")
+const Citizen = preload("res://scripts/integration_c/encargo_citizen.gd")
+const Lineages = preload("res://scripts/integration_c/encargo_lineages.gd")
+const SURVEYOR_OFFSET := Vector3(-.5,0,-7.5)
 const Roster = preload("res://scripts/towns_c/roster.gd")
 const PLACES = preload("res://scripts/integration_c/encargo_settlements.gd").PLACES
 const Crafts = preload("res://scripts/integration_c/encargo_crafts.gd")
@@ -296,7 +298,8 @@ func _villager(rng: RandomNumberGenerator, pos: Vector3, route: Array, speaker: 
 	if speaker>=0:
 		profile[13] = _plan.colors[2] if speaker!=1 else _plan.colors[1]
 		profile[14] = _plan.colors[3]
-	actor.dress(profile)
+	var key := Lineages.local_key(_zone_id,speaker,_people.size())
+	actor.dress_local(profile,key,_people.size()+_act*5)
 	actor.position = pos
 	actor.rotation.y = atan2(_plaza.x-pos.x,_plaza.z-pos.z)
 	var row := {"actor":actor,"route":route,"index":0,"wait":rng.randf_range(.4,2.8),
@@ -311,8 +314,8 @@ func _villager(rng: RandomNumberGenerator, pos: Vector3, route: Array, speaker: 
 		label.text = _plan.locals[speaker][0]
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.font_size = 26
-		label.pixel_size = .009
-		label.position.y = 2.4
+		label.pixel_size = .009/actor.scale.y
+		label.position.y = actor.name_height
 		label.modulate = Color("ffe0a1")
 		actor.add_child(label)
 
@@ -368,6 +371,16 @@ func build(zone: String, hero: CharacterBody3D) -> void:
 		var angle := TAU*i/3+_act*.47
 		var dir := Vector3(sin(angle),0,cos(angle))
 		var tangent := Vector3(-dir.z,0,dir.x)
+		if Lineages.local_key(zone,i,0)=="tharun":
+			# Full-size surveyor clear of the stalls and both circular patrols.
+			var post := _plaza+SURVEYOR_OFFSET
+			_villager(rng,post,[],i)
+			for side in [-1,1]:
+				var pole: Vector3 = post+Vector3(side*2.2,0,-.72)
+				_part(pole+Vector3.UP*2.6,Vector3(.23,5.2,.23),WOOD)
+				for tick in 10:
+					_part(pole+Vector3.UP*(tick*.5+.46),Vector3(.32,.08,.32),_accent)
+			continue
 		var place := _plaza+dir*3.42
 		_villager(rng,place,[],i)
 		_villager(rng,place+tangent*1.25,[place+tangent*1.25,place+tangent*1.25+dir*.55])
@@ -418,7 +431,9 @@ func contact() -> int:
 	return found
 
 func line(index: int) -> Array:
-	return _plan.locals[index]
+	var row: Array = _plan.locals[index]
+	var key := Lineages.local_key(_zone_id,index,0)
+	return [row[0],row[1],Lineages.description(_zone_id,index),Lineages.NOTES[key]]
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_hero) or _hero.inventory_open or not _hero.health.alive():
@@ -484,7 +499,13 @@ class Dialogue extends CanvasLayer:
 			child.queue_free()
 		var section := Style.section(_content,place)
 		Style.label(section,row[0],Style.ACCENT,24)
+		if row.size()>2:
+			Style.label(section,"Linaje · "+str(row[2]),Style.INK,16)
 		Style.label(section,"«%s»"%row[1],Style.INK,20)
+		if row.size()>3:
+			var note := Style.label(section,row[3],Style.INK,16)
+			note.hide()
+			Style.button(section,"Sobre este linaje",func(): note.visible = not note.visible)
 		Style.label(section,"Memoria del pueblo",Style.ACCENT,18)
 		Style.label(section,memory,Style.INK,16)
 		Style.label(section,"Otros caminos del acto",Style.ACCENT,18)

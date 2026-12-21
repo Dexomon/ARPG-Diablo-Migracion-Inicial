@@ -2,6 +2,9 @@ extends "res://scripts/towns_c/citizen.gd"
 ## The lobby and the live character use the same mannequin and poses.
 const Look = preload("res://scripts/character/appearance.gd")
 const Motion = preload("res://scripts/hero_motion_c/rig.gd")
+const Form = preload("res://scripts/integration_c/encargo_hero_form.gd")
+const Accent = preload("res://scripts/integration_c/encargo_hero_motion.gd")
+var _form: Form
 var animator := AnimationPlayer.new()
 var motion := Motion.new()
 var _look := {}
@@ -55,12 +58,18 @@ func build(look: Dictionary, worn: Array = []) -> void:
 	enamel.metallic = .42
 	enamel.roughness = .32
 	_ring.material_override = enamel
+	var key := Look.lineage(look)
+	if key!="human":
+		_form = Form.new()
+		_form.install(self,key)
 	update_look(look,worn)
 	add_child(animator)
 	if not motion.install(self,animator,_id):
 		push_error("No se pudo animar el modelo de "+_id)
 		return
 	_add_defeat()
+	if _form!=null:
+		Accent.apply(animator,key,_form.tail)
 
 func _add_defeat() -> void:
 	# Reviving blends out of the fall, even if the last clip finished.
@@ -92,9 +101,12 @@ func update_look(look: Dictionary, worn: Array) -> void:
 	_ring.visible = worn.has("anillo")
 	var outfit := Look.outfit(look,worn)
 	scale.x = Roster.BUILD[look.build]*scale.y
+	if _form!=null and _form.tail!=null and outfit.accessory in [8,9]:
+		outfit.accessory = 4
 	for family in _pieces:
 		var mesh: Mesh = _parts[family+str(outfit[family])]
 		for piece in _pieces[family]: piece.mesh = mesh
+	if _form!=null: _form.fit(self,look,worn)
 	if repaint: _paint(look.colors)
 
 func _paint(c: Dictionary) -> void:

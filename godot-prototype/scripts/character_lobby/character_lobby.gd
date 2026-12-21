@@ -153,6 +153,10 @@ func _ready() -> void:
 	_body.add_child(_creation)
 	_creation.class_changed.connect(_on_creation_class)
 	_creation.appearance_changed.connect(_update_doll)
+	_creation.gesture_requested.connect(func(clip: String):
+		if _model.get("mode")=="create" and is_instance_valid(_stage):
+			_stage.preview_gesture(clip)
+	)
 	_creation.state_changed.connect(_update_buttons)
 	_creation.hide()
 	_status=Style.label(frame,"Esperando datos del proveedor…",14,Style.MUTED)
@@ -492,7 +496,10 @@ func _update_doll() -> void:
 	if not is_instance_valid(_stage) or _model.get("mode")!="create": return
 	var cls: String = _creation.selected_class()
 	var entries: Array = [] if cls.is_empty() else [{"id":cls,"classId":cls,"status":"preview","appearance":_creation.look(),"worn":_creation.preview_slots()}]
-	_stage.set_roster(entries,cls,_model.capabilities.get("reducedMotion",false),true)
+	var reduced: bool = _model.capabilities.get("reducedMotion",false)
+	_stage.set_roster(entries,cls,reduced,true)
+	_creation.allow_preview(not reduced)
+	if not _creation.customizing(): _stage.preview_gesture("idle")
 
 func _render_creation() -> void:
 	_title.text="EDRAN  /  TALLER DEL JURAMENTO"
@@ -524,6 +531,7 @@ func _render_creation() -> void:
 		_stage_host.hide()
 		_fallback.show()
 		_stage_help.text="Los tintes se ven en el modelo 3D y se guardan también desde este modo."
+		_creation.allow_preview(false)
 		_rotate_left.disabled=true
 		_rotate_right.disabled=true
 	var status:String=_model.status
