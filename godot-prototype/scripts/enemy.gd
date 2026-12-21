@@ -25,6 +25,8 @@ const BeastArt = preload("res://scripts/expeditions_c/beast_art.gd")
 const EnemyMotion = preload("res://scripts/expeditions_c/enemy_motion.gd")
 const EnemyFX = preload("res://scripts/expeditions_c/enemy_fx.gd")
 var _attack_art: EnemyFX
+const FieldMotion = preload("res://scripts/integration_c/encargo_motion.gd")
+var _motion_style := ""
 var _family := ""
 var _gesture := ""
 var _follow_through := 0.0
@@ -370,6 +372,7 @@ func _ready() -> void:
 	# markers from BeastArt and the entire prior look if art is unavailable.
 	asset = Bestiary.resolve(asset)
 	visual.setup(asset,tint,r,h,source_front_x)
+	_motion_style = FieldMotion.group(_family)
 	if is_instance_valid(visual.model): visual.model.scale*=model_scale
 	# Preserve imported models; an original lightweight silhouette replaces
 	# the generic capsule only for missing regular-creature art.
@@ -606,7 +609,7 @@ func _physics_process(delta: float) -> void:
 			elif not regional_pursuit(distance):
 				state = State.IDLE
 				desired = _idle_motion(delta)
-				visual.play("idle" if desired.is_zero_approx() else "walk")
+				FieldMotion.play(visual,_motion_style,not desired.is_zero_approx())
 			elif distance <= reach and Combat.clear_path(self, target):
 				_begin_attack()
 			else:
@@ -619,7 +622,7 @@ func _physics_process(delta: float) -> void:
 					pursuit = _open_approach(offset)
 				if pursuit.length_squared() > .0001: heading = pursuit.normalized()
 				desired = pursuit.normalized() * effective_move_speed() * (.4 if skill_slow>0 else 1.0)
-				visual.play("walk")
+				FieldMotion.play(visual,_motion_style,true)
 		State.WINDUP:
 			timer -= delta
 			if timer <= 0:
@@ -628,13 +631,13 @@ func _physics_process(delta: float) -> void:
 			var step := _recovery_motion()
 			if not step.is_zero_approx() and skill_stun <= 0:
 				desired = step * (.4 if skill_slow > 0 else 1.0)
-				visual.play("walk")
+				FieldMotion.play(visual,_motion_style,true)
 			elif visual.current_clip == "walk":
-				visual.play("idle")
+				FieldMotion.play(visual,_motion_style,false)
 			timer -= delta
 			if timer <= 0:
 				state = State.CHASE
-				visual.play("idle")
+				FieldMotion.play(visual,_motion_style,false)
 	if state == State.WINDUP or _follow_through>0 or _recoil>0 or skill_stun>0 or visual.rotation.x!=0 or visual.rotation.z!=0 or visual.position!=Vector3.ZERO or _crest!=null:
 		_pose(delta)
 	visual.rotation.y = lerp_angle(visual.rotation.y, atan2(heading.x, heading.z), minf(1, delta * 12))

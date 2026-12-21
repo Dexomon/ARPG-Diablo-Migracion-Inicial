@@ -159,6 +159,12 @@ var _campaign_context_revision := 0
 var _campaign_sent := {}
 var region_journey
 var region_view
+const Village = preload("res://scripts/integration_c/encargo_villages.gd")
+var _village: Village
+var _village_sign: Node3D
+var _village_talk: Village.Dialogue
+var _village_origin := Vector3.ZERO
+var _village_zoom := 13.0
 var _traveler_panel: RoadDialogue
 var _travelers := {}
 var _trip_salt := 0
@@ -205,6 +211,11 @@ const PassiveAuthority = preload("res://scripts/integration/passive_authority.gd
 const PassivePanel = preload("res://scripts/ui/passive_panel.gd")
 var passive_authority
 var passive_panel
+const DefeatPanel = preload("res://scripts/integration_c/encargo_defeat.gd")
+var _defeat_panel: DefeatPanel
+var _defeat_offer := {}
+var _defeat_slot := Vector3.ZERO
+var _defeat_run := ""
 var _owns_menu_pause := false
 var _exiting := false
 var _last_activity := ""
@@ -545,6 +556,12 @@ func _ready() -> void:
 		codex = CodexView.new()
 		add_child(codex)
 		codex.configure(func(): return collection.snapshot(campaign))
+	inventory.condition_book.configure(profile_store.directory if _save_allowed and not _save_blocked else "",Profile.campaign_id(selected_class,character_id))
+	_defeat_panel = DefeatPanel.new()
+	add_child(_defeat_panel)
+	_defeat_panel.chosen.connect(_choose_revive)
+	_village_talk = Village.Dialogue.new()
+	add_child(_village_talk)
 	_traveler_panel = RoadDialogue.new()
 	add_child(_traveler_panel)
 	for window in _menu_windows():
@@ -708,7 +725,11 @@ func _waypoint_intent(intent:Dictionary)->void:
 	waypoint_panel.refresh()
 
 func _return_safe() -> bool:
-	if region_journey == null or region_journey.zone() not in ["f0","f1","f2","f3","f4"] or interior_view != null or _transitioning or not player.health.alive() or player.attack_timer>0 or player.skill_timer>0 or player.dodge_timer>0: return false
+	return region_journey != null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and _road_safe()
+
+# Local visits check the same enemies and timers, without granting field travel.
+func _road_safe() -> bool:
+	if region_journey == null or interior_view != null or _transitioning or not player.health.alive() or player.attack_timer>0 or player.skill_timer>0 or player.dodge_timer>0: return false
 	for row in _region_spawn_pending:
 		if player.global_position.distance_squared_to(row.pos)<144.0: return false
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -716,6 +737,7 @@ func _return_safe() -> bool:
 	return true
 
 func _begin_field_return() -> bool:
+	if is_instance_valid(_village): return false
 	if region_journey!=null and region_journey.zone() not in ["f0","f1","f2","f3","f4"]:
 		hud.notice.text="El regreso rápido está habilitado desde los campos principales."
 		return false
@@ -807,6 +829,8 @@ func _clear_cursor_selection() -> void:
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
+	_leave_village()
+	_village_sign = null
 	_ground_selected=null
 	_ground_view_cache.clear()
 	_ground_view_next.clear()
@@ -858,7 +882,7 @@ func _fresh_run(prefix: String) -> void:
 	boss_spawned = false
 
 func _menu_windows() -> Array:
-	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,stash_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex,_traveler_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
+	return [inventory_panel,workshop_panel,legacy_inventory_panel,legacy_workshop_panel,artisan_panel,merchant_panel,stash_panel,paragon_panel,cube_panel,class_panel,dungeon_panel,pause_menu,region_panel,waypoint_panel,local_region_panel,passive_panel,character_sheet,skill_panel,campaign_panel,build_inspector,progression_view,codex,_traveler_panel,_village_talk,_defeat_panel].filter(func(w): return is_instance_valid(w) and is_instance_valid(w.panel))
 
 func _sync_menu_pause() -> void:
 	if _exiting or not is_inside_tree() or not is_instance_valid(player): return
@@ -924,8 +948,8 @@ func _pause_destinations() -> Dictionary:
 	for id in targets:
 		result[id]=is_instance_valid(targets[id])
 	result.activities=result.activities and region_journey==null and interior_view==null and not admin_training
-	result.world=result.world and not admin_training
-	result.local=result.local and region_journey!=null
+	result.world=result.world and not admin_training and not is_instance_valid(_village)
+	result.local=result.local and region_journey!=null and not is_instance_valid(_village)
 	return result
 
 func _navigate_pause(id: String) -> void:
@@ -1181,6 +1205,9 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 		waypoint_cell=Vector2i(stone.cell.x,stone.cell.y)
 		waypoint_guide=region_layout.zoneId not in waypoint_zones
 		_build_waypoint(view.position_for(stone.cell))
+	if Village.PLACES.has(region_layout.zoneId):
+		var access: Vector3 = view.position_for(stone.cell if not stone.is_empty() else preparation.arrival)
+		_village_sign = Village.signpost(view,access+Vector3(2.1 if stone.is_empty() else 3.25,0,0),"Camino a "+str(Village.PLACES[region_layout.zoneId].name))
 	var arrival: Vector3 = view.position_for(preparation.arrival)
 	if first: player.reset_expedition(arrival)
 	else:
@@ -1803,7 +1830,7 @@ func _on_progression_changed(result: Dictionary) -> void:
 	if changed_level and is_instance_valid(legacy_inventory_panel) and legacy_inventory_panel.panel.visible: legacy_inventory_panel.refresh()
 
 func _update_camera(delta: float) -> void:
-	var desired: Vector3 = player.global_position + Vector3(0, 10, 8.39)
+	var desired: Vector3 = player.global_position + Vector3(0, 10, 8.39)*(2.0 if is_instance_valid(_village) else 1.0)
 	camera.global_position = camera.global_position.lerp(desired, minf(delta * 7, 1))
 
 # Read-only targeting shared by the prompt and the actual E action, so a
@@ -1823,9 +1850,86 @@ func _nearest_interactable() -> Node3D:
 func _prompt(text: String, enabled: bool = true) -> Dictionary:
 	return {"text":text,"available":enabled}
 
+func _near_village() -> bool:
+	return is_instance_valid(_village_sign) and not is_instance_valid(_village) and region_journey!=null \
+		and player.global_position.distance_to(_village_sign.global_position)<1.85 and region_view.nearby(player).is_empty()
+
+func _enter_village() -> bool:
+	if not _near_village() or not _road_safe() or _return_time>0 or player.inventory_open:
+		return false
+	if player.skill_runtime!=null and player.skill_runtime.channeling():
+		return false
+	_village_origin = player.global_position
+	_village_zoom = camera.size
+	camera.size = 17.0
+	_clear_cursor_selection()
+	player.clear_basic_flights()
+	player.active = false
+	player.velocity = Vector3.ZERO
+	_zone.process_mode = Node.PROCESS_MODE_DISABLED
+	_zone.hide()
+	region_map.hide()
+	_village = Village.new()
+	_village.process_mode = Node.PROCESS_MODE_PAUSABLE
+	_village.position = Vector3(2048,0,2048)
+	add_child(_village)
+	_village.build(region_journey.zone(),player)
+	player.global_position = _village.to_global(Village.SPAWN)
+	player.reset_physics_interpolation()
+	_snap_camera()
+	hud.clear_ground_loot()
+	hud.set_return_available(false,0)
+	hud.notice.text = _village.caption()
+	return true
+
+func _leave_village() -> void:
+	if not is_instance_valid(_village):
+		return
+	_village.process_mode = Node.PROCESS_MODE_DISABLED
+	_village.queue_free()
+	_village = null
+	_zone.show()
+	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
+	region_map.show()
+	camera.size = _village_zoom
+	player.global_position = _village_origin
+	player.reset_physics_interpolation()
+	player.velocity = Vector3.ZERO
+	player.active = player.health.alive()
+	player.block_menu_click = true
+	_snap_camera()
+	hud.notice.text = "De vuelta en el camino"
+
+func _visit_tick(delta: float) -> void:
+	if Input.is_action_just_pressed("close_menu"):
+		if player.inventory_open:
+			_close_panels()
+		else:
+			_toggle_menu(pause_menu)
+		return
+	if player.inventory_open or get_tree().paused:
+		return
+	_update_camera(delta)
+	hud.set_quest(_village.caption(),"E · Hablar junto a los puestos   H · Volver al camino")
+	var index := _village.contact()
+	var prompt := {}
+	if index==-2:
+		prompt = _prompt("Regresar al camino")
+	elif index>=0:
+		prompt = _prompt("Hablar · "+str(_village.line(index)[0]))
+	hud.set_interaction(prompt)
+	if Input.is_action_just_pressed("refuge") or (index==-2 and Input.is_action_just_pressed("interact")):
+		_leave_village()
+	elif index>=0 and Input.is_action_just_pressed("interact"):
+		_village_talk.prepare(_village.caption(),_village.line(index),_village.history(),_village.roads())
+		_toggle_menu(_village_talk)
+
 func _interaction_prompt() -> Dictionary:
 	_ground_selected=null
 	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning: return {}
+	if _near_village() and not _near_waypoint():
+		var safe: bool = _road_safe() and _return_time<=0 and (player.skill_runtime==null or not player.skill_runtime.channeling())
+		return _prompt("Visitar "+str(Village.PLACES[region_layout.zoneId].name) if safe else "Despejá el camino para entrar",safe)
 	if _near_waypoint():
 		if region_journey!=null and not _return_safe():return _prompt("Despejá la zona para usar la piedra",false)
 		return _prompt("Piedra de tránsito · viajar" if in_refuge or region_journey.zone() in waypoint_zones else "Activar piedra de tránsito")
@@ -1840,7 +1944,8 @@ func _interaction_prompt() -> Dictionary:
 		if id in ["i0","i1","i2","i3"]: return _prompt("Entrar · "+RefugeView.NAMES[id])
 		if id == "world": return _prompt("Elegir destino")
 		if id == "stash" and stash_panel!=null:return _prompt("Abrir alijo")
-		if id == "smith" and workshop_panel != null: return _prompt("Abrir herrería")
+		if id == "smith" and workshop_panel != null:
+			return _prompt("Reparar gratis y abrir herrería" if inventory.condition_book.worn(inventory) else "Abrir herrería")
 		if id == "cube" and cube_panel != null: return _prompt("Abrir Cubo")
 		if id in ["crypt","ruins","caverns"]:
 			var activity := DungeonBridge.Catalog.get_activity(id)
@@ -1891,6 +1996,8 @@ func _interact() -> bool:
 func _interact_impl() -> bool:
 	if not player.health.alive() or player.inventory_open or get_tree().paused or _transitioning:
 		return false
+	if _near_village() and not _near_waypoint():
+		return _enter_village()
 	if _near_waypoint() and waypoint_panel!=null:
 		if region_journey!=null and not _return_safe():
 			hud.notice.text="Despejá la zona para activar la piedra.";return false
@@ -1918,6 +2025,12 @@ func _interact_impl() -> bool:
 			_toggle_menu(stash_panel)
 			return true
 		if id == "smith" and workshop_panel != null:
+			if inventory.condition_book.worn(inventory):
+				if inventory.condition_book.repair(inventory):
+					inventory.condition_changed()
+					hud.notice.text = "Equipo reparado sin coste"
+				else:
+					hud.notice.text = "No se pudo guardar la reparación."
 			if artisan_panel != null:
 				artisan_panel.configure("herrero")
 				_toggle_menu(artisan_panel)
@@ -2045,6 +2158,62 @@ func _tick_pickup_presentation(delta:float)->void:
 	_ground_view_next={}
 	if is_instance_valid(hud):hud.set_ground_loot(readout)
 
+func _present_defeat() -> void:
+	if _defeat_panel.panel.visible or _transitioning or _changing_class or _exiting:
+		return
+	_leave_village()
+	_close_panels()
+	_return_time = 0
+	_pending_region_gate = ""
+	kill_streak.reset()
+	hud.clear_ground_loot()
+	hud.set_interaction({})
+	_defeat_run = _run_id
+	_defeat_slot = player.global_position
+	_defeat_offer = inventory.condition_book.quote(inventory.equipment())
+	if in_refuge or interior_view!=null or not _defeat_slot.is_finite() or _defeat_slot.y < -1:
+		_defeat_offer = {"reason":"No hay un punto seguro donde caíste."}
+	_defeat_panel.present(_defeat_offer,calibrated and not admin_training)
+
+func _choose_revive(here: bool) -> void:
+	if not _defeat_panel.panel.visible or player.health.alive() or _transitioning or _defeat_run!=_run_id:
+		return
+	if here:
+		if not inventory.condition_book.pay(inventory.equipment(),_defeat_offer):
+			_defeat_panel.failed("No se pudo registrar el desgaste. No se cobró nada.")
+			return
+		_defeat_run = ""
+		player.reset_expedition(_defeat_slot)
+		if player.skill_runtime!=null:
+			player.skill_runtime.inv_time = 2.0
+		inventory.condition_changed()
+		hud.notice.text = "Volviste a la batalla · −%d de durabilidad"%_defeat_offer.cost
+	elif not calibrated or admin_training:
+		player.reset_expedition(Vector3(0,.1,4))
+		hud.notice.text = "De vuelta al entrenamiento"
+	else:
+		# Preserve the active character even when the checkpoint is unavailable.
+		# Only the explicit free action may leave a failed checkpoint in memory.
+		var stored := not _save_allowed or save_character()
+		if dungeon_run!=null:
+			_last_expedition_report = _expedition_report.finish(dungeon_run.snapshot(),"defeated",inventory.level)
+			_return_refuge = true
+			_last_activity = "De vuelta en el Refugio"
+			_return_to_arena()
+		else:
+			_transitioning = true
+			_dispose_world()
+			_fresh_run("refuge")
+			_build_refuge()
+			_transitioning = false
+		hud.notice.text = "Refugio · sin desgaste" if stored else "No se pudo guardar. Progreso solo en memoria · F6 para reintentar."
+	_defeat_run = ""
+	_defeat_offer = {}
+	_defeat_panel.panel.hide()
+	player.reset_physics_interpolation()
+	player.block_menu_click = true
+	_snap_camera()
+
 func _streak_eligible()->bool:
 	return calibrated and not in_refuge and (region_journey!=null or dungeon_run!=null) and not _transitioning and not get_tree().paused and is_instance_valid(player) and player.health.alive()
 
@@ -2056,9 +2225,16 @@ func _streak_strike(count:int)->void:
 
 func _process(delta: float) -> void:
 	if action_trace.enabled:action_trace.frame(Time.get_ticks_usec(),not get_tree().paused and not _transitioning and is_instance_valid(player) and player.health.alive())
+	if not player.health.alive():
+		_present_defeat()
+		return
+	if _defeat_panel.panel.visible:
+		_defeat_panel.panel.hide()
+	if is_instance_valid(_village):
+		_visit_tick(delta)
+		return
 	var menu_open := _handle_menus()
-	if not player.health.alive():kill_streak.reset()
-	elif not menu_open and _streak_eligible():kill_streak.advance(delta)
+	if not menu_open and _streak_eligible():kill_streak.advance(delta)
 	_tick_field_return(delta)
 	_update_audiovisual(delta)
 	if menu_open:
@@ -2087,17 +2263,13 @@ func _process(delta: float) -> void:
 			hud.notice.text = "Usá la salida del interior (E)."
 			return
 		if region_journey != null:
-			if not player.health.alive(): _leave_regions_after_defeat()
-			else: hud.notice.text = "Usá la puerta de regreso. Esc permite guardar y volver al menú."
+			hud.notice.text = "Usá la puerta de regreso. Esc permite guardar y volver al menú."
 			return
 		if in_refuge:
 			hud.notice.text = "Elegí una puerta del Refugio para comenzar una expedición."
 			return
 		if dungeon_run != null:
-			if not player.health.alive():
-				if not abandon_dungeon(): checkpoint_status = "No se pudo guardar; F6 para comprobar el checkpoint."
-			else:
-				_toggle_menu(dungeon_panel)
+			_toggle_menu(dungeon_panel)
 			return
 		# In calibrated mode R starts another expedition with the saved character.
 		if not calibrated or not _save_allowed or save_character():
@@ -2106,6 +2278,9 @@ func _process(delta: float) -> void:
 	_tick_region_population(delta)
 	if not player.inventory_open and Input.is_action_just_pressed("interact"):
 		_interact()
+		if is_instance_valid(_village):
+			# The annex has its own coordinates. Never reveal it on the regional map.
+			return
 	_update_camera(delta)
 	_refresh_hud(delta)
 	_tick_pickup_presentation(delta)
@@ -2128,7 +2303,6 @@ func _process(delta: float) -> void:
 			hud.quest_label.get_parent().get_parent().visible = not discovery.hud_visible()
 		if is_instance_valid(blessings):blessings.advance(delta)
 		hud.set_quest("%s · %s" % [RegionBridge.World.display_name(region_layout.zoneId),campaign.hint()],campaign.guidance(region_layout.zoneId))
-		if not player.health.alive(): hud.notice.text = "Derrotado. R para volver al Refugio."
 		if not _pending_region_gate.is_empty() and region_view.nearby(player) != _pending_region_gate: _pending_region_gate = ""
 	elif interior_view != null:
 		hud.set_quest(Interior.Catalog.get_interior(interior_view.layout.id).name + " · " + campaign.hint(),campaign.guidance(interior_view.layout.id))

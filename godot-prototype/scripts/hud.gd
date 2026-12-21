@@ -414,7 +414,7 @@ func refresh(player, session, remaining: int, loot_mode: String = "demo", worksh
 	if player.skill_runtime==null: skill_bar.text += "\n1 %s · 2 %s" % [first.name,second.name]
 	else: skill_bar.text += "\n1–6 · Grimorio (K)"
 	if not player.health.alive():
-		notice.text = "Derrotado · R para volver a intentar"
+		notice.text = "Has caído · Elegí dónde revivir"
 	elif remaining == 0 and not safe_zone:
 		notice.text = "Zona superada · R para repetir"
 
