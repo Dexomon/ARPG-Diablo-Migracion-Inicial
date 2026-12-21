@@ -1,3 +1,8 @@
+# VIGENTE — 21/12/2026 | Gemini, ayudante ocasional de Z
+Por directriz de Dexo, Gemini queda únicamente como ayudante de Z en momentos específicos que Dexo indicará. Por ahora sólo leer los trabajos de Z en `docs/world/PROPUESTAS_REVISION_Z_GEMINI.txt` y sus nuevas entregas. No hay nuevas tareas asignadas; la cola G001–G020 queda suspendida como ejecución autónoma. Se conserva íntegra abajo como historial y no se invalida trabajo ya entregado.
+
+---
+
 # VIGENTE — 20/12/2026 | 140A.2 publicada, base confirmada
 A-20261220-004. 7a4168bde6006e7bd23fe460f268c12eaf877d3d fuente; 2ea54619f696bc564a6182edab1572d0041d0689 distribución play/godot, 3069 rutas, gate 50690868116 validate + publish SUCCESS (94 críticas), auditoría extendida pendiente. Las tareas autorizadas de la cabecera inmediatamente siguiente permanecen **exactamente vigentes**; no se asignan duplicados ni se cambia propiedad. B conserva base propia, C puede trabajar sobre fuente A confirmada; Gemini/Antigravity usan distribución exacta para QA/diferencial. No tocar play directamente. C089–104 recibido; candidatos de mazmorra aún requieren motor real.
 
