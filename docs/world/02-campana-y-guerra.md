@@ -6,7 +6,7 @@
 
 Un navío de expedición descubre la columna de luz y desciende a la torre contando con recursos de exploración fantástica compatibles con la época. Los exploradores conocen a un erudito aparentemente confinado, reconocen escritura similar a la del libro conocido en la capital y reciben un modo de abrirlo. Regresan con registro, transcripciones, diario de navegación y testimonios. El prólogo no revela su identidad al jugador.
 
-El personaje empieza en el Refugio, elegido entre las siete clases. Es alguien formado en una práctica, no descendiente de un Titán o elegido por profecía. Una escolta de expedición necesita que sus testigos y evidencias lleguen al archivo real. El encargo introduce movimiento, combate, esquiva, amenazas naturales y humanas, equipo, talleres y retorno. Sus decisiones de protección, investigación y estilo de juego importan; no depende de que sea arcanista o paladín.
+El personaje empieza en el Refugio, elegido entre los 18 linajes y las siete clases. Es alguien formado en una práctica, no descendiente de un Titán o elegido por profecía. Una escolta de expedición necesita que sus testigos y evidencias lleguen al archivo real. El encargo introduce movimiento, combate, esquiva, amenazas naturales y humanas, equipo, talleres y retorno. Sus decisiones de protección, investigación y estilo de juego importan; no depende de que sea arcanista o paladín.
 
 ## Estructura candidata
 
@@ -37,10 +37,14 @@ El personaje no es conocido por Sárevan al inicio ni por estar en la segunda ex
 
 ### Conflictos heredados en la campaña
 
-La [historia política](03-historia-antigua-y-reinos.md) y las [rivalidades](04-rivalidades-y-alianzas.md) desarrollan guerras anteriores, neutralidades, pactos y decisiones locales. Integrar las consecuencias de forma gradual, sin convertir toda raza en facción. Los [Tharun](04-gigantes-tharun.md) serán sólo NPC, enemigos y personajes importantes; no se añaden a las opciones de jugador. Vhor es candidato a antagonista local tardío, no reemplaza ni modifica los cinco jefes del Veyr. Se postergan nuevas lecturas.
+La [historia política](03-historia-antigua-y-reinos.md) y las [rivalidades](04-rivalidades-y-alianzas.md) desarrollan guerras anteriores, neutralidades, pactos y decisiones locales. Integrar las consecuencias de forma gradual, sin convertir toda raza en facción. Los [Tharun](04-gigantes-tharun.md) pueden ser tanto NPC, aliados o adversarios concretos como protagonistas; su origen no predetermina su afiliación. Vhor es candidato a antagonista local tardío, no reemplaza ni modifica los cinco jefes del Veyr. Se postergan nuevas lecturas.
 
 ## El final y las campañas futuras
 
 Candidato temático: ningún ser, ni siquiera los cuatro liberados, adquiere derecho a diseñar toda la existencia. Tras detener el proyecto de Sárevan, algunos pueblos reconsideran sus pactos. Los cuatro dioses necesitan reconstruir relaciones con una época desconocida; la memoria cultural no se restaura de golpe. Los Titanes no tienen que levantarse todos y su historia puede continuar en expansiones. El destino final del rebelde —reconfinamiento, pérdida de autoridad, huida u otra resolución— se mantiene abierto hasta WORLD-006. No fijar múltiples finales incompatibles con el endgame sin diseñar persistencia.
 
 La jugabilidad sigue usando progresión de clase, equipo, economía, únicos, sets, Cubo y Atlas. Ninguna restitución da una facultad divina equipable ni modifica cap de potencia. La historia podrá conceder recibos finitos de campaña previstos por diseños de pasivas, sólo cuando se apruebe el contrato técnico y la fuente autorizada.
+
+## Puente con la campaña Godot
+
+La división de seis capítulos narrativos es un arco documental, no seis mapas físicos. Se conserva el grafo de cinco actos y 35 zonas técnicas. Los capítulos I–III (archivo, testigos, torre) necesitan escenas propias; la guerra y las restituciones usan las regiones existentes cuando proceda. No igualar el índice del acto técnico a la fecha de la fuga. Consultar [adaptación por territorio y estado](07-continuidad-godot.md#campaña-y-orden-de-revelaciones).

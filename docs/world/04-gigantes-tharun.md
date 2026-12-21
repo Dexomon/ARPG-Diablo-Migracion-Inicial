@@ -1,6 +1,6 @@
-# WORLD-004/005 — Tharun, gigantes no jugables
+# WORLD-004/005 — Tharun, gigantes del mundo y linaje jugable
 
-**Revisión 0.7 · Decisión explícita de Dexo.** Los gigantes (RAZ-013) son habitantes, NPC, enemigos y personajes importantes del mundo; **no son personajes jugables**. Se descarta la opción anterior de incorporarlos como raza seleccionable. No reducir tamaño para que encajen en un rig de jugador. La decisión no aprueba aún un sistema de selección de otras razas. No implica que todos los gigantes sean enemigos ni que toda criatura grande sea Tharun.
+**Revisión 0.9 · Decisión posterior de Dexo (21/12/2026, C-20261221-004).** RAZ-013 es elegible para las siete clases, como los otros 17 linajes. Se revoca la exclusión de v0.7, no su fisiología. Los adultos conservan el tamaño canónico; el avatar de #550 usa escala 1,38 por legibilidad y colisión común, no un encogimiento diegético. Garo en r2 conserva escala 3. No implica que todos los gigantes sean enemigos ni que toda criatura grande sea Tharun. La adaptación física definitiva del jugador queda por resolver.
 
 ## Pueblo e historia
 
@@ -25,4 +25,4 @@ FAC-017 Consejo de las Gradas mantiene infraestructura y refugios; FAC-018 Compa
 - Guardianes y soldados de varias afiliaciones: distinguir aliados y enemigos mediante conducta, atuendo y contexto. No atacar a todo Tharun por serlo.
 - Gigantes hostiles: guardia de peaje abusivo, mercenario, patrullero de la Compañía o jefe militar. Algunos existían antes; la guerra aumenta su actividad, no los crea.
 - Jefes futuros: Vhor puede defender un paso de interés, sin cambiar BO-001–005 ni requerir una palabra obligatoria del libro. Arena y ataques deben dar señales de peligro y rutas de salida claras. No fijar estadísticas, hitboxes o habilidades en la biblia.
-- Escala: comprobar puertas y caminos de NPC, cámara isométrica, navegación, alcance y sombras cuando se produzcan modelos. No crear aquí rigs, animaciones, escenarios ni combate. No incorporarlos como opción jugable, ni siquiera como transformación permanente o variante de clase. Se conservan siete clases y sus sistemas sin modificación.
+- Escala: comprobar puertas y caminos de NPC, cámara isométrica, navegación, alcance y sombras cuando se produzcan modelos. No crear aquí rigs, animaciones, escenarios ni combate. La selección no altera el alcance, colisión ni acceso a misiones esenciales. Preservar las siete clases. No declarar transformaciones, ventajas o penalizaciones raciales por la talla.

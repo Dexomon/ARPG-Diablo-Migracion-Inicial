@@ -50,3 +50,7 @@ Herreros, artesanos, encantadores, joyeros, comerciantes, navegantes, agricultor
 Balance 2.0, Loot 2.0, desmantelamiento, herrero, encantamiento, estrellas, reforja, fabricación dirigida, gemas, únicos, sets y Cubo conservan los contratos técnicos del código y sus especificaciones. No equipar el libro como arma ni permitir duplicar restituciones. Ancestral y primordial no implican edades históricas obligatorias; Atlas de pasivas no es mapa mundial; endgame/fisuras no repiten hechos únicos literalmente. Las tecnologías de pólvora, maquinaria, navegación y técnicas mágicas específicas se desarrollarán después. 
 
 Fuentes: [mundo y roles](../01H-mundo.md) · [capital y economía](../03-capital-economia-facciones.md) · [continuidad](../01-continuidad.md) · [Loot 2.0](../../LOOT_V2_SPEC.md) · [Balance](../../BALANCE_V2_SPEC.md) · [taller](../../ARPG-008C1.md).
+
+## Linaje, clase y derrota
+
+Las 126 combinaciones de 18 linajes × 7 clases son elegibles en #550. La clase conserva su entrenamiento, equipo, reglas y animaciones base. Los gestos de linaje son presentación; humano neutral en #552, demás afinidades aún fuera de combate. La recuperación local tras derrota cuesta condición de equipo; volver al Refugio y reparar son mecánicas de juego, no una prueba de inmortalidad o una restitución divina. [Detalles](../07-continuidad-godot.md#sistemas-y-estado).

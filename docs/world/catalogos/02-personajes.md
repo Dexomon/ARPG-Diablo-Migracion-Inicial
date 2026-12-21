@@ -4,7 +4,7 @@
 
 ## Protagonista (sin nombre ni linaje fijo)
 
-Personaje creado por el jugador entre las siete clases actuales. No se ha decidido un selector racial; Tharun no jugables. Inicia en el Refugio (AS-002) como colaborador de rutas. Primer objetivo: proteger testigos y evidencia hasta el archivo. Ayuda a evacuar durante la liberación sin ser individualizado por Sárevan. El rebelde lo identifica avanzada la campaña. Identidad no predestinada, arco de importancia ganada mediante acciones.
+Personaje creado por el jugador entre las siete clases actuales. El protagonista puede proceder de los 18 linajes, incluido Tharun, sin vínculo obligatorio con facción o clase. Inicia en el Refugio (AS-002) como colaborador de rutas. Primer objetivo: proteger testigos y evidencia hasta el archivo. Ayuda a evacuar durante la liberación sin ser individualizado por Sárevan. El rebelde lo identifica avanzada la campaña. Identidad no predestinada, arco de importancia ganada mediante acciones.
 
 ## Primera expedición: NPC-001–008
 
@@ -63,3 +63,7 @@ Naelia, Ceyr e Irden ya cuentan con NPC-003/006/004; no duplicar personajes por 
 ## Fuentes
 
 [Expedición](../04-expedicion-y-destinos.md) · [Tharun](../04-gigantes-tharun.md) · [Capital y roles](../03-capital-economia-facciones.md) · [Lecturas históricas conservadas](../03-libros-y-lecturas.md) · [Aliados y compañeros](07-companeros-y-aliados.md).
+
+## Habitantes locales de Godot
+
+[Registro de 100 contactos y 25 patios](../07-continuidad-godot.md#pueblos-y-personas). Se usa clave local de zona e índice; los NPC-009–019 siguen reservados. Tarek de Sal de Cobre (Khorai, soplador de vidrio) es homónimo, no el explorador NPC-002 ni una reaparición del mismo individuo. Garo es agrimensor Tharun del Paso del Doble Arco, no Ardan, Vhor, Mera ni Kaldor.

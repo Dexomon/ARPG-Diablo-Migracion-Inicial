@@ -1,6 +1,6 @@
 # Biblia del universo — Área de trabajo
 
-**Versión 0.8 · ARPG-WORLD-002/003/004/005/006 · 3 de diciembre de 2026.**  
+**Versión 0.9 · ARPG-WORLD-002/003/004/005/006 · 3 de diciembre de 2026.**  
 **Estado: H aprobada como dirección por Dexo; los cinco grandes dioses, cuatro sacrificios y salvaguarda de retorno son anclajes autorales. Nombres y detalles nuevos siguen en revisión.**  
 Base jugable: `main@5b748e820250fc0b28a6af8abdb89e662590e283` (PR #24 integrado). El PR #25 de pasivas es una rama separada en revisión y no constituye dependencia narrativa. Encargo: [WORLD_BIBLE_BRIEF](../WORLD_BIBLE_BRIEF.md).
 
@@ -44,10 +44,11 @@ Los diez catálogos temáticos reúnen historia, personajes, dioses, razas, ciud
 - [03 — Libros y lecturas diegéticas](03-libros-y-lecturas.md)
 - [04 — Ampliación de razas fantásticas](04-razas-fantasticas.md)
 - [04 — Rivalidades y alianzas de las 18 razas](04-rivalidades-y-alianzas.md)
-- [04 — Gigantes Tharun (no jugables)](04-gigantes-tharun.md)
+- [04 — Gigantes Tharun (también jugables)](04-gigantes-tharun.md)
 - [04 — Expedición y destinos de sus integrantes](04-expedicion-y-destinos.md)
 - [05 — Amenazas, demonios y la Hondura](05-amenazas-y-hondura.md)
 - [06 — Jefes y revelaciones del Veyr](06-bosses-y-revelaciones.md)
+- [07 — Continuidad Godot: mapas, habitantes, bestiario](07-continuidad-godot.md)
 - [Continuidad con el juego existente](01-continuidad.md)
 - [Registro de decisiones, evaluación y traspaso](01-decisiones.md)
 
@@ -68,7 +69,7 @@ Las alternativas A–G son mutuamente excluyentes como fundamento físico del mu
 
 La separación en archivos permite avanzar con el celular y revisar cambios de una IA sin sobrescribir el trabajo de otra. El posible nombre comercial, nombres definitivos y traducciones se deciden después de escoger la premisa. No se generan cientos de entidades ni se encarga arte de una alternativa descartada.
 
-**Prioridad 0.7:** historia base, instituciones y relaciones; aplazar la escritura de nuevos libros diegéticos. Los 16 textos existentes se conservan sin ampliarlos. Tharun no jugables, por decisión del propietario.
+**Prioridad 0.7:** historia base, instituciones y relaciones; aplazar la escritura de nuevos libros diegéticos. Los 16 textos existentes se conservan sin ampliarlos. La decisión del 21/12/2026 reemplaza la antigua restricción: los 18 linajes, incluido Tharun, son elegibles; humanos neutrales. No cambia la talla canónica.
 
 ## Convención de registro
 

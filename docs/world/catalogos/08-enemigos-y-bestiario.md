@@ -58,3 +58,7 @@ BIO y tyMod (líneas 406–416): arquetipos de combate, no cuatro especies biol�
 Los lobos, arañas, murciélagos y dragones mencionados son ejemplos de fauna/amenaza, no catálogo de especies terminado. La nigromancia no es necesariamente hostil. El Coloso de Magma es un guardián mineral, no Titán ni Tharun. Los Drakhen no se equiparan al Dragón Ancestral. Los Demares conscientes no son bestias por ascendencia. Enemigos mortales pueden pertenecer a cualquier linaje y facción concreta; seres míticos, monstruos, animales, flora y dominios infernales necesitan fichas posteriores.
 
 Fuentes: [amenazas y Hondura](../05-amenazas-y-hondura.md) · [jefes](../06-bosses-y-revelaciones.md) · [gigantes](../04-gigantes-tharun.md) · [código](../../../js/main.js).
+
+## Familias actuales en Godot
+
+El [inventario de continuidad](../07-continuidad-godot.md#bestiario-y-facciones) registra las 22 familias técnicas activas con propuestas de identidad. Conserva BO-001–005 y no convierte especies conscientes en facciones enemigas.

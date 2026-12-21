@@ -63,3 +63,5 @@ Los IDs no representan orden temporal. Las fechas posteriores a 0 son propuestas
 
 - [Cronología](../02-cronologia.md), [cosmología](../02-cosmologia.md), [libro y pacto](../02-libro-y-pacto.md), [campaña](../02-campana-y-guerra.md).
 - [Historia de las civilizaciones](../03-historia-antigua-y-reinos.md), [jefes y revelaciones](../06-bosses-y-revelaciones.md), [registro de decisiones](../01-decisiones.md).
+
+La [continuidad Godot v0.9](../07-continuidad-godot.md#campaña-y-orden-de-revelaciones) diferencia explícitamente los seis capítulos del relato de los cinco actos técnicos. La apertura, la fuga, recuperación del original, cuatro restituciones, letargo y reconocimiento tardío conservan su orden causal; no son desbloqueados por nivel, teletransporte, muertes repetibles ni modo Admin.

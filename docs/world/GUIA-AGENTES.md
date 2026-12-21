@@ -27,8 +27,10 @@ Revisar [008C1](../ARPG-008C1.md), catálogo de modelos, exportador, visor, prue
 
 ## Plantilla de continuación narrativa
 
-Cada entidad nueva tendrá ID único, nombre de trabajo, estado (aprobado, propuesta, pendiente o histórica), naturaleza/tipo, función, ubicación, época, relaciones, verdad de diseño separada de creencias, consecuencia en historia, alcance jugable futuro, fuentes y límites. Desarrollar por temas, no fijar datos de sistemas ni asignar ventajas raciales. Revisar contradicciones con la historia del libro y viajes, 700 años, cuatro restituciones, letargo, enemigos previos, reconocimiento tardío y no jugabilidad de Tharun. Mantener catálogos actualizados y priorizar historia base, sin generar libros nuevos.
+Cada entidad nueva tendrá ID único, nombre de trabajo, estado (aprobado, propuesta, pendiente o histórica), naturaleza/tipo, función, ubicación, época, relaciones, verdad de diseño separada de creencias, consecuencia en historia, alcance jugable futuro, fuentes y límites. Desarrollar por temas, no fijar datos de sistemas ni asignar ventajas raciales. Revisar contradicciones con la historia del libro y viajes, 700 años, cuatro restituciones, letargo, enemigos previos, reconocimiento tardío y jugabilidad aprobada de los 18 linajes sin alterar la talla Tharun. Mantener catálogos actualizados y priorizar historia base, sin generar libros nuevos.
 
 ## Cierre
 
 Registrar archivos, rama, base, decisiones, pruebas de enlaces e IDs, asuntos abiertos y siguiente tarea. No declarar gameplay probado si sólo hubo revisión textual. Mantener cambios en docs/world/ para lore. Para código, definir tareas y pruebas aparte.
+
+Consultar [continuidad Godot](07-continuidad-godot.md) antes de incorporar un pueblo, criatura o texto. No sobreescribir IDs editoriales; no confundir una presencia visual, un módulo candidato y una escena funcional. Las nuevas propuestas están marcadas como tales.

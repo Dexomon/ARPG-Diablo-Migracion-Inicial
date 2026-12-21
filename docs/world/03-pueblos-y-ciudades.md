@@ -18,7 +18,7 @@
 | RAZ-010 | Mavari (felinos humanoides) | Bipedismo, rostro felino, pelaje, orejas móviles, cola y garras; grandes variantes de pelaje y constitución | Pueblos de sabana, selva y ciudades de muchos pisos; viven también fuera de esos ambientes |
 | RAZ-011 | Drakhen (dragones humanoides) | 1,80–2,60 m, cráneo dracónico, escamas, cuernos y cola; crestas o vestigios alares en algunas poblaciones | Ciudades de altura, comunidades mercantiles y custodias religiosas; no son descendientes demostrados de todos los dragones ni necesariamente magos |
 | RAZ-012 | Durgan (enanos) | 0,95–1,35 m, torso ancho, manos robustas; barbas variables, centros de gravedad bajos | Pueblos de montaña, campos templados, talleres navales, archivistas y comerciantes; distintos de los Orvel |
-| RAZ-013 | Tharun (gigantes antropomorfos) | Adultos alrededor de tres veces la altura de un humano adulto: referencia 5,1–5,7 m, variación individual; aspecto humano | Comunidades de valles abiertos, estepas y costas; recursos, arquitectura y transporte a su escala. No son Titanes ni personajes jugables |
+| RAZ-013 | Tharun (gigantes antropomorfos) | Adultos alrededor de tres veces la altura de un humano adulto: referencia 5,1–5,7 m, variación individual; aspecto humano | Comunidades de valles abiertos, estepas y costas; recursos, arquitectura y transporte a su escala. No son Titanes; también son elegibles como personajes |
 | RAZ-014 | Zareth (lagartos humanoides) | Escamas continuas, hocico, cola larga, crestas en algunas poblaciones; adaptación térmica variable, algunos semiacuáticos | Ciudades fluviales, sabanas, oasis y territorios fríos adaptados mediante técnicas; distintos de Khorai y Sairen |
 | RAZ-015 | Grivak (goblins) | 0,80–1,25 m, extremidades delgadas, orejas largas, rasgos faciales diversos | Barrios densos, aldeas, granjas, comerciantes y cooperativas; ningún oficio, moral o inteligencia predeterminado |
 | RAZ-016 | Vaelun (cérvidos humanoides) | Rasgos faciales de cérvido, orejas grandes, patas adaptadas a terreno irregular, cornamenta variable | Pueblos de bosques, tundra y llanuras, agricultores y comunidades urbanas; no todos poseen astas |
@@ -27,9 +27,9 @@
 
 Los ocho linajes originales conservan sus IDs, nombres y características. Dexo incorpora razas clásicas de fantasía; las diez fichas nuevas y la fisiología/estatura propuesta siguen revisables. Véase [ampliación de razas](04-razas-fantasticas.md) para diferencias, orígenes, infraestructura y cultura.
 
-No se afirma compatibilidad biológica de todos los linajes; los Tharun no son jugables por decisión del propietario, y no se establece selección para las otras razas. Familias mixtas pueden existir por adopción, convivencia, matrimonio o descendencia cuando su biología sea compatible; esa regla se define en WORLD-004. No añadir bonificaciones raciales ni modificar siete clases. Las ciudades mixtas pueden contener poblaciones de varias especies y culturas, dioses menores y visitantes. La mezcla cultural no elimina lenguas, prácticas o disputas.
+No se afirma compatibilidad biológica de todos los linajes; los 18 linajes son elegibles con las siete clases conforme a la decisión del 21/12/2026. Familias mixtas pueden existir por adopción, convivencia, matrimonio o descendencia cuando su biología sea compatible; esa regla se define en WORLD-004. No añadir bonificaciones raciales ni modificar siete clases. Las ciudades mixtas pueden contener poblaciones de varias especies y culturas, dioses menores y visitantes. La mezcla cultural no elimina lenguas, prácticas o disputas.
 
-[Historia política](03-historia-antigua-y-reinos.md) y [rivalidades](04-rivalidades-y-alianzas.md) explican disputas y alianzas anteriores al retorno. [Tharun](04-gigantes-tharun.md) documenta la decisión de no jugabilidad y funciones de NPC y enemigos.
+[Historia política](03-historia-antigua-y-reinos.md) y [rivalidades](04-rivalidades-y-alianzas.md) explican disputas y alianzas anteriores al retorno. [Tharun](04-gigantes-tharun.md) documenta la selección posterior, su talla canónica y funciones de NPC y enemigos.
 
 ## 2. Políticas de acceso y representación
 
@@ -38,7 +38,7 @@ No se afirma compatibilidad biológica de todos los linajes; los Tharun no son j
 - **Dos pueblos:** ciudadanía y vida pública formadas por dos grupos principales; otras personas pueden ser huéspedes o residentes según ley.
 - **Recinto exclusivo:** una comunidad o ciudad admite sólo determinado linaje para residencia/entrada por una carta histórica, adaptación física o conflicto local; distinguir lo que dice su ley de su efecto real. No legitimar la exclusión por supuesta inferioridad innata.
 - **Restricción política / de seguridad:** prohibición de entrada de ciertos linajes o afiliaciones, con historia, excepciones, voces disidentes y consecuencias; la narrativa no equipara una ascendencia a una facción. Las barreras injustas son conflictos que se pueden discutir y cambiar.
-- **Accesibilidad jugable:** no bloquear historia principal, herrero, reparación, entrada a zona de objetivo o recompensas por raza/clase elegida. Si una ciudad excluye, proveer puesto exterior, interlocutor, ruta legal de visitante o resolución narrativa con el mismo acceso crítico. No representar grupos completos como enemigos. Ningún texto introduce una regla implementada de selección de raza todavía.
+- **Accesibilidad jugable:** no bloquear historia principal, herrero, reparación, entrada a zona de objetivo o recompensas por raza/clase elegida. Si una ciudad excluye, proveer puesto exterior, interlocutor, ruta legal de visitante o resolución narrativa con el mismo acceso crítico. No representar grupos completos como enemigos. El selector de linaje de #550 no implementa cartas de exclusión. Los servicios esenciales y la campaña deben continuar accesibles.
 
 ## 3. Catálogo de asentamientos (38 propuestas)
 
@@ -119,3 +119,7 @@ Las seis ciudades son candidatas a desarrollo gradual y no corresponden automát
 Cada AS deberá tener ficha ampliada: emblema, material dominante, arquitectura, clima, oficios, poblaciones, dos personajes con objetivos incompatibles, festividad o rutina, conflicto previo, trato a visitantes y escena de cambio tras la guerra. Los libros registran versiones internas, no una descripción racial única. Un puesto exterior permite que el jugador conozca una ciudad cerrada sin romper su carta de acceso. No añadir nuevas restricciones de guardado. Las identidades no equivalen a 32 mapas completos en una versión inicial.
 
 Consultar [tratados](03-guerras-y-pactos.md), [libros](03-libros-y-lecturas.md), [atlas](03-atlas-mundial.md). Queda pendiente ampliar aldeas, pueblos no urbanos, clanes, religiones y personajes en WORLD-004.
+
+## 5. Pueblos locales incorporados en Godot
+
+El [registro de continuidad](07-continuidad-godot.md#pueblos-y-personas) incorpora 25 localidades, 100 voces y 25 patios de oficio de los encargos C. Son enclaves adicionales a los 38 AS, no sustitutos ni duplicados; sus vínculos REG/AS/PAC/DIM orientan memoria local y no constituyen nuevas coordenadas. No asignar censos con pesos de peatones.

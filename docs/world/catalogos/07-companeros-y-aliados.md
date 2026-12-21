@@ -30,6 +30,6 @@ En esta base, la tienda ofrecía mascotas y compañeros mediante adopt, y allyTi
 | NPC-022 | Mera la de los Caminos, constructora Tharun | Independiente, protege a trabajadores y ayuda a abrir rutas. NPC de taller, interlocutora y posible aliada. |
 | NPC-023 | Kaldor del Paso Roto, exguardia Tharun | Rechaza a Sárevan pero entra en conflicto con el Consejo por normas de tránsito. Puede protagonizar misión de rescate, mediación o duelo de prueba; desenlace por diseñar. |
 
-Tarek fallece; sus notas pueden ayudar, no se vuelve compañero vivo. Irden y Mael son rivales tras la fuga. Vhor es antagonista candidato. Ceyr sólo está disponible después del rescate. Un aliado narrativo puede guiar, comerciar, aportar información, colaborar o aparecer en una misión sin seguir al jugador en combate. Los Tharun siguen no jugables, aun como NPC; ningún gigante es compañero permanente aprobado. 
+Tarek fallece; sus notas pueden ayudar, no se vuelve compañero vivo. Irden y Mael son rivales tras la fuga. Vhor es antagonista candidato. Ceyr sólo está disponible después del rescate. Un aliado narrativo puede guiar, comerciar, aportar información, colaborar o aparecer en una misión sin seguir al jugador en combate. Tharun elegible como protagonista no implica que se haya aprobado un gigante compañero permanente. 
 
 [Personajes](02-personajes.md) · [expedición](../04-expedicion-y-destinos.md) · [gigantes](../04-gigantes-tharun.md) · [código fuente histórico](../../../js/main.js).

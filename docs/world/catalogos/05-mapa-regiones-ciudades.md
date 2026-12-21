@@ -108,6 +108,6 @@
 
 ## Escala y uso
 
-Primer arco centrado en Nárvena y la torre. Otros continentes e islas podrán ser explorados por etapas, no hace falta construir todos en un parche. La Hondura es dimensión distinta. Se conservan nombres técnicos de las cinco zonas del prototipo, con correspondencias candidatas en [enemigos](08-enemigos-y-bestiario.md). Pueblos rurales adicionales, fronteras, aldeas y población exacta pendientes. Arquitectura y economía deben reflejar sus pueblos; no convertir la geografía conceptual en coordenadas definitivas. 
+Primer arco centrado en Nárvena y la torre. Otros continentes e islas podrán ser explorados por etapas, no hace falta construir todos en un parche. La Hondura es dimensión distinta. Se conservan nombres técnicos de las cinco zonas del prototipo, con correspondencias candidatas en [enemigos](08-enemigos-y-bestiario.md). Se registran 25 pueblos rurales locales y sus patios en el [anexo Godot](../07-continuidad-godot.md#pueblos-y-personas); fronteras y población exacta pendientes. Arquitectura y economía deben reflejar sus pueblos; no convertir la geografía conceptual en coordenadas definitivas. 
 
 Fuentes: [atlas](../03-atlas-mundial.md) · [geografía inicial](../03-geografia-candidata.md) · [asentamientos](../03-pueblos-y-ciudades.md) · [capital, abastecimiento](../03-capital-economia-facciones.md).
