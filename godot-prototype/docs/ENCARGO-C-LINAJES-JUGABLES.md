@@ -37,13 +37,13 @@ Cada variante parte de los gestos de la clase humana. Se aplican pequeñas rotac
 
 ## Afinidades para decidir con el propietario
 
-**Propuesta inactiva.** Las ventajas y costes se pueden consultar en Afinidades. Ninguno se guarda ni alimenta Balance, Loot o el combate. La propuesta humana representa entrenamiento adaptable, sin atribuir una facultad biológica universal. Se podría mantener al humano neutral como referencia. Conviene decidirlo antes de probar el balance.
+**Propuesta inactiva.** Las ventajas y costes se pueden consultar en Afinidades. Ninguno se guarda ni alimenta Balance, Loot o el combate. El humano es neutral por decisión del propietario, tanto en el menú como en la simulación. Los otros 17 linajes mantienen 102 propuestas.
 
 Cada porcentaje es relativo al valor inicial. En un crítico con 50 % adicional, una mejora del 4 % daría 52 % adicional. El índice de esquiva tampoco equivale a probabilidad directa. Menor gasto y menor tiempo de recarga son favorables. El daño básico se propone sólo para el golpe generador y el de habilidad para acciones activas distintas del básico. Una acción no debería recibir ambos. El gasto al correr presupone una regla de gasto que deberá verificarse para cada clase.
 
 | Linaje | Tres ventajas | Tres contrapartidas |
 |---|---|---|
-| Humanos | Recurso generado +5% · Curación de poción +5% · Tiempo de recarga -2% | Armadura -6% · Resistencia -6% · Daño crítico adicional -4% |
+| Humanos | Neutral | Sin penalizaciones |
 | Orvel | Armadura +6% · Vida máxima +3% · Daño básico +3% | Ataques por segundo -2% · Índice de esquiva -6% · Gasto al correr +5% |
 | Lethari | Daño crítico adicional +4% · Índice de esquiva +6% · Tiempo de recarga -2% | Vida máxima -3% · Armadura -6% · Curación de poción -5% |
 | Sairen | Resistencia +6% · Recurso generado +5% · Gasto al correr -5% | Armadura -6% · Daño básico -3% · Daño crítico adicional -4% |
@@ -66,7 +66,7 @@ Cada porcentaje es relativo al valor inicial. En un crítico con 50 % adicional,
 
 - Comparar las 126 parejas con y sin afinidades, al principio, a mitad de campaña y a nivel máximo. Medir el tiempo de eliminación, daño recibido, segundos sin recurso y distancia recorrida entre dos grupos. Mantener iguales equipo, habilidades, acciones y semilla.
 - Contrastar en particular la combinación de velocidad, esquiva y crítico de Mavari con las rotaciones de Asesino. Comparar a Gharok y Tharun con ataques básicos del Guerrero. Revisar el coste, la recarga y la velocidad de Grivak con habilidades de canalización. Una ventaja acumulativa puede resultar dominante aunque sus tres números sean pequeños.
-- Evitar costes ficticios si una clase no consume un recurso o ya alcanzó un tope. Si una afinidad no tiene un atributo verificable, rediseñarla antes de habilitarla. Acordar la política para personajes antiguos antes de atribuirles bonificaciones humanas.
+- Evitar costes ficticios si una clase no consume un recurso o ya alcanzó un tope. Si una afinidad no tiene un atributo verificable, rediseñarla antes de habilitarla. Mantener neutrales a los personajes humanos anteriores.
 - Mantener fuera de la elección las tasas de XP, oro, botín, acceso a misiones y presupuesto del Atlas. No hay resultados de balance jugable en esta entrega.
 
 [Integración, comprobaciones y pruebas pendientes](../contracts/ENCARGO-C-LINAJES-JUGABLES.md)

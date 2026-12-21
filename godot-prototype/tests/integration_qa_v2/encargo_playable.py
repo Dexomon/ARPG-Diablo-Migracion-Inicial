@@ -43,6 +43,9 @@ assert set(gestures)==set(re.findall(r'"(\w+)":\[', takes)) | {'idle','walk','ru
 assert len(gestures)==17
 assert {'vaelunPlain','durganPlain','vaelunHoof','drakhenTail','zarethTail','mavariTail'} <= kin
 for key, row in proposals.items():
+    if key=="human":
+        assert row==[]
+        continue
     assert len(row)==len(set(row))==6 and notes[key]
     for i, metric in enumerate(row):
         _, percent, sense = metrics[metric]
@@ -50,8 +53,6 @@ for key, row in proposals.items():
         assert 0<percent<=6
         delta = percent*sense*(1 if i<3 else -1)
         assert (delta*sense>0)==(i<3)
-    if key=='human':
-        continue
     assert key+'Head' in kin
     for ch in ('skin','hair'):
         assert len(names[key][ch])==2 and all(re.fullmatch('[0-9a-f]{6}',v) for v in names[key][ch])
@@ -75,4 +76,4 @@ for cls,key,mask,helmet in product(classes,names,range(1<<len(slots)),[False,Tru
     assert {part+str(index) for part,index in parts.items()} <= kit, (cls,key,mask)
     count += 1
 assert count==16128
-print('126 class/lineage combinations,',count,'mesh projections, 17 gesture names, 108 proposals')
+print('126 class/lineage combinations,',count,'mesh projections, 17 gesture names, 102 proposals and a neutral human')

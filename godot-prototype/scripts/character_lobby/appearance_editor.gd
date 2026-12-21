@@ -216,6 +216,8 @@ func _refresh() -> void:
 	_pros.text = "Ventajas propuestas\n"+Affinities.describe(race,true)
 	_cons.text = "Desventajas propuestas\n"+Affinities.describe(race,false)
 	var human := race=="human"
+	if human: _pros.text = "Neutral · sin ventajas ni penalizaciones."
+	_cons.visible = not human
 	_demo.visible = _can_preview and not human
 	_gesture.select(0)
 	var face_label := "Sin astas" if race=="vaelun" else ("Sin barba" if race=="durgan" else "Anguloso")

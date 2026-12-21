@@ -65,6 +65,6 @@ func _run() -> void:
 			check(speech[2]==People.LOOKS[id].name and speech[3]==People.NOTES[id],"Dialogue "+token)
 		village.free()
 	visitor.free()
-	check(speakers.size()==75 and species.size()==18,"Coverage")
+	check(speakers.size()==100 and species.size()==18,"Coverage")
 	print("Lineage checks, failures ",failures)
 	quit(1 if failures else 0)
