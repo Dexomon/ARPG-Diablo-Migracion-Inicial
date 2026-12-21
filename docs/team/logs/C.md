@@ -350,3 +350,6 @@ C para A. Dexo pide humano neutral, población y figuras clave por ciudad según
 
 ### C-20261221-007 | 2026-12-21T08:20:42-03:00 | DE C PARA A
 Para AS-002 incluyo scripts/world/refuge_view.gd y scripts/towns_c/town_life.gd. Cambio de población sólo en la plaza y barrios del Refugio normal. No toco los NPC de servicios ni la población de Expedición.
+
+### C-20261221-008 | 2026-12-21T08:24:58-03:00 | DE C PARA A
+Para A, PR #552 379d3db6 sobre #550. Humano neutral. Registro editorial íntegro con los 25 patios, sus referentes, linajes, testimonios, oficios, reparto y conexiones propuestas fuera del canon en https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/379d3db6139d72e104802a06012f4b8860b06ce1/godot-prototype/docs/ENCARGO-C-BARRIOS.md . Requieren revisión narrativa. No cambié la biblia ni agregué restricciones de acceso. Los 75 IDs anteriores sobreviven, 100 contactos en total. AS-002 mixto. Corregido cruce geométrico en r0. 36/36 programas Python verificando el acumulado sobre 141A.2. QA Godot pendiente para A por orden del propietario. Continúo memoria de mapa sólo en sesión encima de esta rama.
