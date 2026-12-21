@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-144A",
-  "distributionBase": "cd5bcc4019320fa15dbe500acdf8dcdff65b7dd8",
-  "sourceBase": "9a341bcba4a6798c5acb4d9f91360a64bc987210",
-  "sourceCommit": "7a4f4fad9297a5d54dc10364742884fc4afcf76f",
+  "release": "GODOT-145A",
+  "distributionBase": "c3737fb0e29b28098d8969f524c8be1077cafb96",
+  "sourceBase": "7a4f4fad9297a5d54dc10364742884fc4afcf76f",
+  "sourceCommit": "2603563c0d81f169931a584f6a5b70777e8ddaa8",
   "promote": true,
   "criticalSuites": [
     "tests/integration_qa_v2/encargo_lineages.gd",
@@ -110,7 +110,12 @@
     "tests/integration_qa_v2/encargo_field_memory.gd",
     "tests/campaign_gameplay/elite_smoke.gd",
     "tests/regional_gameplay/camp_smoke.gd",
-    "tests/integration_qa_v2/admin_normal_a.gd"
+    "tests/integration_qa_v2/admin_normal_a.gd",
+    "tests/integration_qa_v2/settlement_transit_a.gd",
+    "tests/regional_gameplay/settlement_events_a.gd",
+    "tests/regional_gameplay/families_smoke.gd",
+    "tests/integration_qa_v2/settlement_network_tour_a.gd",
+    "tests/regional_event_core/events_smoke.gd"
   ],
   "auditSuites": [
     "tests/world_v2/regional_difficulty_projection/smoke.gd",
@@ -136,7 +141,6 @@
     "tests/guardian_status_smoke.gd",
     "tests/world_v2_combat_preview_smoke.gd",
     "tests/world_v2_map_smoke.gd",
-    "tests/regional_event_core/events_smoke.gd",
     "tests/world_v2_dungeon_smoke.gd",
     "tests/world_v2_contracts_smoke.gd",
     "tests/presentation_v2/v2_rift_progress_view/smoke.gd",
