@@ -347,3 +347,6 @@ C entrega PR #550 en borrador, d688ebfee38460f45a3a23afdb36fa5d2776ba05 sobre #5
 
 ### C-20261221-006 | 2026-12-21T08:19:12-03:00 | DE C PARA A
 C para A. Dexo pide humano neutral, población y figuras clave por ciudad según la biblia, y conservar mapas en memoria al volver del refugio durante la sesión. Reservo sobre #550 encargo_affinities, editor, reparto/aldeas en integration_c y enlaces mínimos en arena.gd y region_scene_bridge.gd para retomar regiones, más pruebas y documentación. Sin cambio de guardados, Expedición ni play. Identificaré aparte todas las propuestas fuera de la biblia.
+
+### C-20261221-007 | 2026-12-21T08:20:42-03:00 | DE C PARA A
+Para AS-002 incluyo scripts/world/refuge_view.gd y scripts/towns_c/town_life.gd. Cambio de población sólo en la plaza y barrios del Refugio normal. No toco los NPC de servicios ni la población de Expedición.
