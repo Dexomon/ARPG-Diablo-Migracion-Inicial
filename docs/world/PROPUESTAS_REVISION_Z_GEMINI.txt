@@ -53,3 +53,17 @@ ORDEN DE TRABAJO PROPUESTO
 1 Cosmología; 2 grandes dioses; 3 Sárevan; 4 libro; 5 torre; 6 Veyr; 7 magia; 8 religiones; 9 continentes; 10 civilizaciones; 11 linajes; 12 facciones; 13 expedición; 14 protagonista; 15 clases; 16 bestiario; 17 equipo; 18 campaña; 19 biblioteca; 20 continuidad Godot.
 Entregable por bloque: diagnóstico con citas internas, propuesta de reescritura completa, alternativas, consecuencias para otras fichas, cuestiones para Dexo y checklist de integración. A revisa antes de incorporar al canon. No crear nuevos libros por ahora.
 Alcance real Z-001: catálogos principales, continuidad v0.9, documentación reciente C/A y primeros siete libros; no auditoría exhaustiva de todos los scripts ni de los 35 documentos originales. No se ejecutó Godot. Pendiente inspeccionar resto de libros, fichas originales y consumidores reales. Todas las ideas nuevas son candidatas.
+
+AMPLIACIÓN Z-002 — lectura de LIB-008 a LIB-016 (colección completa revisada)
+Z034. LIB-008: diario de Naelia debe transmitir asombro sensorial y voz de cartógrafa, no solo informe. Aclarar quién podía ver halo y cuándo; distinguir copia del original.
+Z035. LIB-009: Ceyr solo puede narrar lo observado; no confirmar muerte de Tarek ni identidad de Sárevan por su testimonio. Desbloquear después del rescate, no por nivel o acto técnico.
+Z036. LIB-010: informe de transporte es apropiadamente institucional; conservarlo como contraste con voces personales. Conectar a cambios de rutas tras EVE-004.
+Z037. LIB-011: dos cartas de Irden necesitan destinatario, relación personal y evolución gradual; conservar desbloqueos separados. Evitar que el segundo texto anticipe revelaciones o convierta su adhesión en coerción.
+Z038. LIB-012: Emina puede mostrar conflicto mediante escena concreta y consecuencias laborales, no únicamente argumento moral. Revisar tránsito entre Cairel e Irkal.
+Z039. LIB-013: inventario y relieve son evidencias distintas; comprobar que no se aprende Veyr solo leyendo un libro común. Evitar que loot repetible duplique LNG-002.
+Z040. LIB-014: tensión de datación y conocimiento: texto anterior a año 0 menciona diferencia entre facultad retornada y persona preparada. Explicar cómo cronista pudo conocerla o convertir último pasaje en glosa posterior claramente fechada. Título sugiere poema/leyenda, voz actual ensayística; proponer versión ritual. Desbloqueo LNG-007.
+Z041. LIB-015: voz de administradora Tharun adecuada al oficio, pero añadir detalles materiales de escala y experiencia cotidiana. AS-037 no equivale al Paso del Doble Arco.
+Z042. LIB-016: convertir debate Drakhen en tradición oral contrapuesta a evidencia histórica; no resolver genealogía por una sola fuente. Diferenciar voces del abuelo y copista.
+Z043. Migración biblioteca: 16 textos candidatos frente a 15 páginas LORE legado; verificar origen antiguo del Refugio, puertas abiertas, nombres ajenos y sangre cristalizada. Tabla de equivalencia de IDs, descubrimientos y bonificaciones; A debe aprobar antes de tocar guardados. No sustituir por índice sin análisis.
+Z044. Auditoría literaria completa de las 16 lecturas: reiteración de fórmulas de prudencia epistemológica y cierre reflexivo. Mantener algunas voces institucionales, variar sintaxis, registro, emoción, imágenes, sesgos y silencios. Cada autor debe tener léxico propio. No convertir todos los textos en exposición del canon.
+Estado actualizado: leídas las 16 lecturas del documento 03-libros-y-lecturas.md; quedan fichas originales y código por auditar.
