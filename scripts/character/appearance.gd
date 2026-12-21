@@ -1,6 +1,8 @@
 extends RefCounted
 ## Persist only cosmetic choices. Geometry, worn slots and materials are derived.
+const Lineages = preload("res://scripts/integration_c/encargo_lineages.gd")
 const VERSION := "edran-look-1"
+const LINEAGE_VERSION := "edran-look-2"
 const SHAPES := {
 	"face":[0,1,2,3,4,5], "haircut":[0,1,2,3,4,5,6],
 	"build":[0,1,2], "top":[0,3,4,6], "lower":[0,1,4,5], "shoe":[0,1,3]
@@ -34,10 +36,35 @@ static func defaults(cls: String) -> Dictionary:
 	return {"version":VERSION,"cls":cls,"face":p[0],"haircut":p[1],"build":p[2],
 		"top":p[3],"lower":p[4],"shoe":p[8],"helmet":true,"colors":colors}
 
+static func lineage(look: Dictionary) -> String:
+	return look.get("lineage","human")
+
+static func for_lineage(cls: String, key: String) -> Dictionary:
+	if not Lineages.LOOKS.has(key) or not STYLES.has(cls):
+		return {}
+	var result := defaults(cls)
+	if key=="human":
+		return result
+	var style: Dictionary = Lineages.LOOKS[key]
+	result.version = LINEAGE_VERSION
+	result.lineage = key
+	result.face = 0
+	result.haircut = 0
+	result.build = style.build
+	result.colors.skin = style.skin[0]
+	result.colors.hair = style.hair[0]
+	return result
+
 static func valid(cls: String, value: Variant) -> bool:
 	if not STYLES.has(cls) or not value is Dictionary: return false
 	if value.is_empty(): return true # pre-077C character
-	if value.size()!=SHAPES.size()+4 or value.get("version")!=VERSION or value.get("cls")!=cls: return false
+	if value.get("cls")!=cls: return false
+	if value.get("version")==LINEAGE_VERSION:
+		var key: Variant = value.get("lineage")
+		if not key is String or key=="human" or not Lineages.LOOKS.has(key): return false
+		if value.size()!=SHAPES.size()+5: return false
+	elif value.get("version")!=VERSION or value.size()!=SHAPES.size()+4:
+		return false
 	if not value.get("helmet") is bool or not value.get("colors") is Dictionary: return false
 	if value.colors.size()!=CHANNELS.size(): return false
 	for channel in CHANNELS:
@@ -48,6 +75,7 @@ static func valid(cls: String, value: Variant) -> bool:
 	for key in SHAPES:
 		var n: Variant = value.get(key)
 		if not (n is int or n is float) or not is_finite(n) or n<0 or n>9 or floor(n)!=n or not SHAPES[key].has(int(n)): return false
+	if value.version==LINEAGE_VERSION and (value.face>1 or value.haircut>2): return false
 	return true
 
 static func normalized(cls: String, value: Variant) -> Dictionary:

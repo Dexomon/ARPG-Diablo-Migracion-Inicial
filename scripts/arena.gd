@@ -157,6 +157,12 @@ var _campaign_npc := ""
 var _campaign_dialogue := {}
 var _campaign_context_revision := 0
 var _campaign_sent := {}
+# The active region is null in the refuge. Its data lives until Arena exits.
+const FieldMemory = preload("res://scripts/integration_c/encargo_field_memory.gd")
+var _field_memory := FieldMemory.new()
+var _world_session: RegionBridge
+var _world_rewards
+var _world_run_id := ""
 var region_journey
 var region_view
 const Village = preload("res://scripts/integration_c/encargo_villages.gd")
@@ -482,6 +488,9 @@ func _ready() -> void:
 		dungeon_minimap.hide()
 	if calibrated:
 		campaign = restored.campaign if not restored.is_empty() else CampaignSession.new()
+		if not restored.is_empty():
+			# Old checkpoints may include pending reservations from a previous world.
+			campaign.elites.bindings = FieldMemory.claimed(campaign.elites.bindings)
 		if restored.is_empty() and not campaign.configure(Profile.campaign_id(selected_class,character_id)):
 			_save_allowed = false
 			checkpoint_status = "Diario no disponible; guardado suspendido."
@@ -599,6 +608,7 @@ func _fit_minimaps() -> void:
 
 func _build_refuge() -> void:
 	interior_view = null
+	if region_journey!=null: region_journey.park_at_refuge()
 	region_journey = null
 	region_view = null
 	region_layout = {}
@@ -697,8 +707,8 @@ func _waypoint_snapshot()->Dictionary:
 	var zone:String=region_journey.zone() if region_journey!=null else ("town" if in_refuge and interior_view==null else "arena")
 	var discovered:Array=["town"]
 	for z in waypoint_zones:discovered.append(z)
-	if region_journey!=null:
-		for z in region_journey.travel.snapshot().discovered:
+	if _world_session!=null:
+		for z in _world_session.visited():
 			if z not in discovered:discovered.append(z)
 	var unlocked:Array=["waypoint/town"]
 	for z in waypoint_zones:unlocked.append("waypoint/"+z)
@@ -751,7 +761,7 @@ func _begin_field_return() -> bool:
 	_return_time=3.0
 	_return_origin=player.global_position
 	_return_health=player.health.current
-	hud.notice.text="Regreso al Refugio · no te muevas (3 s). El botín del suelo queda atrás."
+	hud.notice.text="Regreso al Refugio · no te muevas (3 s). El mapa y el botín se conservan en esta sesión."
 	return true
 
 func _tick_field_return(delta:float) -> void:
@@ -773,7 +783,7 @@ func _tick_field_return(delta:float) -> void:
 	_build_refuge()
 	_snap_camera()
 	_transitioning=false
-	hud.notice.text="Regresaste al Refugio."
+	hud.notice.text="Regresaste al Refugio. La exploración se conserva hasta cerrar la sesión."
 
 func _go_refuge() -> bool:
 	if admin_training: return false
@@ -830,6 +840,8 @@ func _clear_cursor_selection() -> void:
 
 func _dispose_world() -> void:
 	_leave_village()
+	if region_journey!=null and is_instance_valid(_zone) and _zone==region_view and not region_layout.is_empty():
+		_field_memory.leave(region_layout.zoneId,_zone)
 	_village_sign = null
 	_ground_selected=null
 	_ground_view_cache.clear()
@@ -931,7 +943,7 @@ func _toggle_menu(window) -> void:
 			window.configure(region_layout,region_journey.exploration(),region_view.cell_at(player.global_position),inventory.level,region_view.dimensions_m(),region_view.site_placements,region_journey.discovered_sites(),waypoint_cell,region_journey.zone() in waypoint_zones,region_view.tile_size,waypoint_guide,_return_safe())
 		if window == region_panel:
 			var current: String = region_journey.zone() if region_journey != null else "town"
-			var discovered: Array = region_journey.travel.snapshot().discovered if region_journey != null else ["town"]
+			var discovered: Array = _world_session.visited() if _world_session!=null else ["town"]
 			window.configure(inventory.level,current,discovered,in_refuge and refuge_view.nearby(player) == "world","" if in_refuge or region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento"))
 		window.toggle()
 	_sync_menu_pause()
@@ -1150,11 +1162,17 @@ func _start_region(destination: String, seed: int = -1, via_waypoint:bool=false)
 	if via_waypoint:
 		if destination not in waypoint_zones or not _near_waypoint():return false
 	elif refuge_view.nearby(player) != "world":return false
-	var journey = RegionBridge.new()
+	if seed < -1 or seed > 4294967295 or next_difficulty not in [0,1,2,3]: return false
+	var journey := _world_session
+	if journey==null:
+		journey = RegionBridge.new()
+		var world_seed: int = randi() if seed == -1 else seed
+		var id := "world:" + Crypto.new().generate_random_bytes(16).hex_encode()
+		if not journey.configure(id,world_seed,next_difficulty): return false
+	# Created regions retain their encounter difficulty. Choose the setting for
+	# unvisited layouts only, even if the player has changed level or equipment.
+	journey.difficulty = next_difficulty
 	journey.campaign = campaign
-	var world_seed: int = randi() if seed == -1 else seed
-	var id := "world:" + Crypto.new().generate_random_bytes(16).hex_encode()
-	if not journey.configure(id,world_seed,next_difficulty): return false
 	var preparation: Dictionary = journey.prepare(destination,inventory.level,battle)
 	if preparation.is_empty(): return false
 	var view = RegionView.new()
@@ -1167,28 +1185,31 @@ func _start_region(destination: String, seed: int = -1, via_waypoint:bool=false)
 	if not journey.commit(preparation,inventory.level,battle):
 		view.free()
 		return false
+	_forget_promoted(preparation)
 	_transitioning = true
 	_close_panels()
 	region_journey = journey
 	_fresh_run("region")
-	_enter_region(preparation,view,true)
-	if via_waypoint and is_instance_valid(waypoint_node):
-		player.global_position=waypoint_node.global_position+Vector3(0,.1,0)
-		_tick_region_population(0.0,true)
-		_snap_camera()
+	if _world_session==null:
+		_world_session = journey
+		_trip_salt = Time.get_ticks_usec()
+		_world_rewards = reward_issuer
+		_world_run_id = _run_id
+	else:
+		# Preserve issuance cadence and receipt identity through shopping trips.
+		reward_issuer = _world_rewards
+		_run_id = _world_run_id
+	_enter_region(preparation,view,true,via_waypoint)
 	_transitioning = false
 	return true
 
-func _enter_region(preparation: Dictionary, view, first: bool) -> void:
+func _enter_region(preparation: Dictionary, view, first: bool, via_waypoint: bool = false) -> void:
 	_dispose_world()
 	in_refuge = false
 	refuge_view = null
 	refuge_map.hide()
 	region_view = view
 	region_layout = preparation.layout
-	if first:
-		_travelers.clear()
-		_trip_salt = Time.get_ticks_usec()
 	view.travelers_seed = _trip_salt
 	view.live_members = preparation.members
 	view.live_creatures = preparation.creatures
@@ -1209,14 +1230,17 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 		var access: Vector3 = view.position_for(stone.cell if not stone.is_empty() else preparation.arrival)
 		_village_sign = Village.signpost(view,access+Vector3(2.1 if stone.is_empty() else 3.25,0,0),"Camino a "+str(Village.PLACES[region_layout.zoneId].name))
 	var arrival: Vector3 = view.position_for(preparation.arrival)
+	if via_waypoint and is_instance_valid(waypoint_node):
+		arrival = waypoint_node.global_position+Vector3(0,.1,0)
 	if first: player.reset_expedition(arrival)
 	else:
 		# In a continuous expedition, no free heal or cooldown reset.
 		player.global_position = arrival
 		player.velocity = Vector3.ZERO
+	_field_memory.restore_ground(region_layout.zoneId,view,arrival)
 	for spawn in preparation.members:
 		if region_journey.defeated(spawn.id): continue
-		var pos: Vector3 = view.position_for_member(spawn)
+		var pos: Vector3 = _field_memory.position_for(region_layout.zoneId,spawn.id,view.position_for_member(spawn))
 		if "/roam/" in spawn.id:
 			_region_spawn_pending.append({"pos":pos,"spawn":spawn,"profile":preparation.profiles[spawn.id],"creature":preparation.creatures[spawn.id]})
 			remaining+=1
@@ -1249,6 +1273,12 @@ func _enter_region(preparation: Dictionary, view, first: bool) -> void:
 	_snap_camera()
 	hud.notice.text = "Seguí la ruta celeste del minimapa hasta la piedra · Tab." if waypoint_guide else "Tab mapa local · G tránsito · H regreso."
 
+func _forget_promoted(preparation: Dictionary) -> void:
+	# A newly promoted campaign elite replaces an ordinary enemy's stat block.
+	for row in preparation.get("promoted",[]):
+		_field_memory.forget(preparation.layout.zoneId,row)
+		_regional_shields.erase(row)
+
 func _travel_region(destination: String) -> bool:
 	if region_journey == null or _transitioning or player.inventory_open or not player.health.alive(): return false
 	if region_view.nearby(player) != destination or destination.is_empty(): return false
@@ -1260,7 +1290,7 @@ func _travel_region(destination: String) -> bool:
 	var has_loot := get_tree().get_nodes_in_group("interactables").any(func(n): return n is Pickup and n.available())
 	if has_loot and _pending_region_gate != destination:
 		_pending_region_gate = destination
-		hud.notice.text = "E otra vez para viajar. El botín sin recoger queda atrás."
+		hud.notice.text = "E otra vez para viajar. El botín queda en esta zona durante la sesión."
 		return false
 	var view
 	if destination != "town":
@@ -1275,6 +1305,7 @@ func _travel_region(destination: String) -> bool:
 	if not region_journey.commit(preparation,inventory.level,battle):
 		if is_instance_valid(view): view.free()
 		return false
+	_forget_promoted(preparation)
 	_transitioning = true
 	if destination == "town":
 		_dispose_world()
@@ -1282,7 +1313,7 @@ func _travel_region(destination: String) -> bool:
 		_build_refuge()
 		player.global_position = RefugeView.LOCATIONS.world + Vector3(0,.1,0)
 		_snap_camera()
-		hud.notice.text = "Expedición finalizada. Se conserva tu progreso y botín recogido."
+		hud.notice.text = "De vuelta en el Refugio. El mapa sigue disponible durante esta sesión."
 	else:
 		_enter_region(preparation,view,false)
 	_transitioning = false
@@ -1507,6 +1538,8 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	enemy.defeated.connect(_on_enemy_defeated)
 	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
+	if region_journey!=null and not spawn_id.is_empty():
+		_field_memory.restore_actor(region_layout.zoneId,spawn_id,enemy)
 	remaining += 1
 
 # At most one group scan per roaming pack per zone visit. No cross-pack
@@ -1873,7 +1906,7 @@ func _enter_village() -> bool:
 	_village.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_village.position = Vector3(2048,0,2048)
 	add_child(_village)
-	_village.build(region_journey.zone(),player)
+	_village.build(region_journey.zone(),player,region_journey.seed)
 	player.global_position = _village.to_global(Village.SPAWN)
 	player.reset_physics_interpolation()
 	_snap_camera()
@@ -1974,7 +2007,7 @@ func _interaction_prompt() -> Dictionary:
 				return _prompt("Esperá a terminar la acción",false)
 			var has_loot := get_tree().get_nodes_in_group("interactables").any(func(n): return n is Pickup and n.available())
 			if has_loot:
-				return _prompt("Confirmar viaje · perder botín sin recoger" if _pending_region_gate == destination else "Viajar · queda botín sin recoger")
+				return _prompt("Confirmar · el botín queda en este mapa" if _pending_region_gate == destination else "Viajar · queda botín sin recoger")
 			return _prompt("Viajar · "+name_text)
 		if is_instance_valid(discovery):
 			var hint: String = discovery.nearby_hint()
@@ -2085,6 +2118,7 @@ func _save_character_impl() -> bool:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
 	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name,character_id,waypoint_zones,player.appearance)
+	FieldMemory.journal_only(profile)
 	# Revalidate before writing, including all generated originals and histories.
 	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class,character_id).is_empty():
 		checkpoint_status = "Estado inválido: no se guardó."
@@ -2093,7 +2127,7 @@ func _save_character_impl() -> bool:
 		checkpoint_status = "No se pudo guardar; punto anterior conservado."
 		return false
 	_profile_slot = profile_store.candidates()[0].slot
-	checkpoint_status = "Personaje y diario guardados · próxima expedición: " + DIFFICULTIES[next_difficulty]
+	checkpoint_status = "Personaje y diario guardados · próxima salida a zonas nuevas · " + DIFFICULTIES[next_difficulty]
 	return true
 
 func _has_class_checkpoint(cls: String) -> bool:
@@ -2384,7 +2418,7 @@ func _refresh_hud_impl(delta: float = -1.0) -> void:
 	if not in_refuge and not _transitioning:
 		_pack_labels.update(_zone,camera,focus,delta)
 	if region_journey != null and remaining == 0 and player.health.alive() and _return_time<=0 and not _pending_region_gate.is_empty():
-		hud.notice.text = "E otra vez para viajar; botín no recogido."
+		hud.notice.text = "E para confirmar · el botín te espera en esta zona."
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
 N personajes · M expediciones · P Paragon

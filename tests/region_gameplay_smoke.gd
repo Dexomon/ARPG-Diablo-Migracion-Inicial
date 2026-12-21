@@ -256,10 +256,14 @@ func _run() -> void:
 	print("REGION_SCALE: ",field_sizes," ; members ",population_count," vs ",canonical_count," ; largest pack ",largest_pack)
 	player.global_position = scene.region_view.position_for(gate)
 	await physics_frame
-	verify(scene._travel_region("town") and scene.in_refuge and scene.region_journey == null and scene.refuge_map.visible,"return to refuge ends expedition")
+	var retained_journey = scene.region_journey
+	var returned: bool = scene._travel_region("town")
+	if not returned and scene._pending_region_gate=="town":
+		returned=scene._travel_region("town")
+	verify(returned and scene.in_refuge and scene.region_journey == null and scene._world_session==retained_journey and scene.refuge_map.visible,"return to refuge parks active region, keeps session")
 	verify(player.progression.snapshot().totalXp >= xp and scene.inventory == inv,"XP/inventory retained")
 	player.global_position = scene.RefugeView.LOCATIONS.world+Vector3(0,.1,0)
-	verify(scene._start_region("f0",713),"new expedition starts")
+	verify(scene._start_region("f0",713) and scene.region_journey==retained_journey,"same session resumes")
 	for mob in get_nodes_in_group("enemies"): mob.set_physics_process(false)
 	player.health.damage(player.health.current)
 	verify(scene._leave_regions_after_defeat() and scene.in_refuge and player.health.alive(),"defeat returns safely without reward replay")
