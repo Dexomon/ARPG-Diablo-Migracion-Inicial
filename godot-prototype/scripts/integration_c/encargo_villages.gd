@@ -1,35 +1,12 @@
 extends Node3D
-## A visit is an annex of the current field. No new world IDs or map unlocks.
+## A visit is an annex of the current region. No new world IDs or map unlocks.
 const Citizen = preload("res://scripts/towns_c/citizen.gd")
 const Roster = preload("res://scripts/towns_c/roster.gd")
-# Settlement, landmark, earth, wall, roof, accent, plaza, church, homes, residents.
-const PLACES := {
-	"f0":["Saucebruma","Plaza del Aljibe","526542","b69468","44684c","d3ad58",[-2,0],[-3,-13],
-		[[-14,-8],[-15,2],[-11,12],[9,-11],[13,-1],[10,10]],[
-		["Lina, aguadora","El pozo canta cuando las raíces beben. Escuchalo al anochecer."],
-		["Roel, cestero","Marcaba con cintas el sendero del sauce. Esta mañana faltaban tres."],
-		["Ema, sacristana","Las campanas llaman a la plaza cuando alguien vuelve del bosque."]]],
-	"f1":["Calderroja","Lonja de los Hornos","604434","ae6645","583b34","f78b37",[3,-2],[15,-7],
-		[[-14,-12],[-5,-13],[5,-14],[-10,-3],[-10,6],[14,4],[11,13]],[
-		["Dara, fundidora","La fragua calienta la plaza entera. Acá nadie cena a solas."],
-		["Nilo, carretero","En la última caravana llegó un carro vacío con los ejes aún calientes."],
-		["Bel, campanero","El bronce de esta iglesia viene de herramientas que ya no tenían arreglo."]]],
-	"f2":["Nevaclara","Patio de las Agujas","a5b5be","807575","d8e7e7","56b8cc",[0,2],[-13,-5],
-		[[-14,6],[-11,15],[-3,-12],[6,-10],[14,-4],[15,6],[11,14]],[
-		["Inés, vidriera","Las agujas azules no se derriten. Nacen de nuevo después de cada tormenta."],
-		["Udo, rastreador","Ayer vi huellas sobre el lago. Llegaban al centro y ahí se terminaban."],
-		["Sol, farolera","Dejamos una lámpara junto a cada casa para guiar a los viajeros."]]],
-	"f3":["Broncealto","Foro del Meridiano","666153","b5a280","396365","d5a149",[-3,-3],[-12,-13],
-		[[-16,-2],[-16,7],[-9,13],[0,-15],[10,-15],[10,-6],[11,3],[11,12]],[
-		["Ciro, relojero","Cuando la sombra toca la raya de cobre abren los puestos del mercado."],
-		["Alba, escribana","Alguien arrancó del registro los nombres de toda una calle."],
-		["Teo, centinela","Antes hacíamos la ronda por arriba. Hoy cuidamos las puertas a pie."]]],
-	"f4":["Veloquieto","Atrio de las Órbitas","443950","82748e","363148","85dcbb",[1,-1],[8,-14],
-		[[-6,-14],[-15,-5],[-13,5],[-8,14],[15,-5],[13,5],[8,14]],[
-		["Ada, astrónoma","El aro de cobre sigue una estrella que ya no se ve desde aquí."],
-		["Silo, lapidario","Si oís tu nombre en el cristal, esperá a que lo repita otra voz."],
-		["Nara, cantora","La iglesia tiene dos coros. Uno canta y el otro escucha cómo responde el valle."]]]
-}
+const PLACES = preload("res://scripts/integration_c/encargo_settlements.gd").PLACES
+const Crafts = preload("res://scripts/integration_c/encargo_crafts.gd")
+const World = preload("res://scripts/world_core/world_catalog.gd")
+const ROUTES := "fhcrm"
+var _zone_id: String
 const EXIT := Vector3(0,0,19)
 const SPAWN := Vector3(0,.1,16)
 const WOOD := Color("513627")
@@ -37,7 +14,7 @@ const LAMP := Color("ffca6c")
 var _groups := {}
 var _people: Array[Dictionary] = []
 var _plaza: Vector3
-var _plan: Array
+var _plan: Dictionary
 var _wall: Color
 var _roof: Color
 var _accent: Color
@@ -75,10 +52,10 @@ static func signpost(parent: Node3D, at: Vector3, caption: String) -> Node3D:
 	marker.add_child(label)
 	return marker
 
-func _part(at: Vector3, size: Vector3, tint: Color, yaw: float = 0.0, shape: String = "box") -> void:
+func _part(at: Vector3, size: Vector3, tint: Color, yaw: float = 0.0, shape: String = "box", roll: float = 0.0) -> void:
 	if not _groups.has(shape):
 		_groups[shape] = []
-	_groups[shape].append([Transform3D(Basis(Vector3.UP,yaw)*Basis.from_scale(size),at),tint])
+	_groups[shape].append([Transform3D(Basis(Vector3.UP,yaw)*Basis(Vector3.BACK,roll)*Basis.from_scale(size),at),tint])
 
 func _batch() -> void:
 	var mat := StandardMaterial3D.new()
@@ -136,6 +113,55 @@ func _street(a: Vector3, b: Vector3) -> void:
 		for side in [-1,1]:
 			_part(p+edge*side*.58+Vector3.UP*.02,Vector3(1.11,.03,d.length()/count-.03),paving.darkened(.03*((i+side+5)%5)),yaw)
 
+func _horizon(p: Vector3, height: float, n: int) -> void:
+	match _act:
+		0: # Lúvara, canopy and dark trunks
+			_part(p+Vector3.UP*1.45,Vector3(.52,3,.52),WOOD)
+			for j in 3:
+				var w := 4.2-j
+				_part(p+Vector3.UP*(height*.48+j*1.14),Vector3(w,3.26,w),_roof.lightened(.06*j),0,"spire")
+		1: # Neral, horizontally layered red sandstone
+			for j in 3:
+				var w := 4.45-j*.81
+				_part(p+Vector3.UP*(height*(j+.5)/3),Vector3(w,height/3+.01,w),_wall.darkened(.35-.1*j),.35,"round")
+		2: # Snow crust on the highest ridges
+			_part(p+Vector3.UP*height*.72,Vector3(4.4,height*1.44,4.4),_roof,0,"spire")
+			_part(p+Vector3.UP*height*1.2,Vector3(1.65,height*.52,1.65),Color("e5f6ff"),0,"spire")
+		3: # Broken courses along the old citadel
+			_part(p+Vector3.UP*height*.5,Vector3(2.5,height,2.5),_wall.darkened(.47))
+			if n%3==0:
+				_part(p+Vector3.UP*height,Vector3(3.07,.55,3.07),_roof)
+				for x in [-1,1]:
+					_part(p+Vector3(x,height+.48,0),Vector3(.44,.78,2.7),_wall)
+		4: # Obsidian and veins at the edge of the breach
+			_part(p+Vector3.UP*height*.6,Vector3(2.45,height*1.28,2.45),_roof.darkened(.39),.48,"spire",.23*sin(n))
+			if n%3==0:
+				_part(p+Vector3.UP*height*.47,Vector3(2.74,.09,2.74),_accent,.48,"round")
+
+func _yard(p: Vector3, right: Vector3, front: Vector3, yaw: float, index: int) -> void:
+	# Keep the opening and the direct walkway clear.
+	var side := 1.0 if index%2==0 else -1.0
+	var at := p+right*side*1.63+front*.56
+	match _act:
+		0:
+			_part(at+Vector3.UP*.25,Vector3(1.08,.5,.7),WOOD,yaw)
+			for k in 4:
+				_part(at+right*(k-1.5)*.23+Vector3.UP*.69,Vector3(.32,.49,.42),_accent if k==2 else _roof,yaw,"spire")
+		1:
+			_part(at+Vector3.UP*.41,Vector3(.78,.82,.78),_roof,0,"round")
+			_part(at+Vector3.UP*.84,Vector3(.56,.16,.56),_accent,0,"round")
+		2:
+			for k in 3:
+				_part(at+Vector3.UP*(.15+k*.25),Vector3(1.05,.21,.55),WOOD,yaw)
+			_part(at+Vector3.UP*.8,Vector3(1.09,.12,.6),Color("e2f0fb"),yaw)
+		3:
+			for k in 2:
+				_part(at+Vector3.UP*(.26+k*.52),Vector3(.87,.51,.82),WOOD,yaw)
+				_part(at+Vector3.UP*(.26+k*.52),Vector3(.88,.09,.84),_accent,yaw)
+		4:
+			_part(at+Vector3.UP*.55,Vector3(.46,1.1,.46),_wall,yaw)
+			_part(at+Vector3.UP*1.31,Vector3(.34,.52,.34),_accent,0,"spire")
+
 func _house(p: Vector3, index: int, church: bool) -> void:
 	var front := (_plaza-p).normalized()
 	var right := Vector3(front.z,0,-front.x)
@@ -150,7 +176,17 @@ func _house(p: Vector3, index: int, church: bool) -> void:
 	_part(p+Vector3.UP*height*.5,Vector3(width,height,depth),wall,yaw)
 	_part(p+Vector3.UP*.29,Vector3(width+.18,.58,depth+.18),wall.darkened(.46),yaw)
 	var roof_h := 2.65 if _act==2 else 1.58
-	if _act==4 and not church:
+	if _act==1 and not church:
+		# Flat parapets and rain collectors above the limewashed courtyard.
+		_part(p+Vector3.UP*height,Vector3(width+.3,.34,depth+.3),_roof,yaw)
+		for side in [-1,1]:
+			_part(p+Vector3.UP*(height+.26)+right*side*(width*.5-.13),Vector3(.24,.5,depth),wall,yaw)
+		_part(p-right*.85+Vector3.UP*(height+.55),Vector3(1.5,.76,1.5),_accent.darkened(.25),0,"round")
+	elif _act==3 and not church:
+		_part(p+Vector3.UP*height,Vector3(width+.38,.46,depth+.36),_roof,yaw)
+		for j in 4:
+			_part(p+right*(j-1.5)*width*.26+front*1.68+Vector3.UP*(height+.58),Vector3(.66,.76,.65),wall,yaw)
+	elif _act==4 and not church:
 		_part(p+Vector3.UP*(height+1.2),Vector3(width*1.5,2.5,depth*1.5),_roof,yaw,"spire")
 	else:
 		_part(p+Vector3.UP*(height+roof_h*.5),Vector3(width+.7,roof_h,depth+.72),_roof,yaw,"roof")
@@ -166,6 +202,22 @@ func _house(p: Vector3, index: int, church: bool) -> void:
 	_part(door+Vector3.UP*2.16,Vector3(width,.19,.25),WOOD,yaw)
 	_part(door+Vector3.UP*.1+front*.36,Vector3(1.62,.2,.66),wall,yaw)
 	_part(door+Vector3.UP*1.03+front*.24+right*.35,Vector3.ONE*.12,_accent)
+	if not church:
+		_yard(door,right,front,yaw,index)
+		# The street profile echoes the trade of the route.
+		match _zone_id.left(1):
+			"h":
+				for i in 7:
+					_part(door+front*.33+right*(i-3)*.5+Vector3.UP*2.42,Vector3(.48,.16,1.25),_roof if i%2 else _accent,yaw)
+			"c":
+				for side in [-1,1]:
+					_part(door+right*side*1.55+front*.19+Vector3.UP,Vector3(.45,2.35,.46),wall.darkened(.3),yaw)
+			"r":
+				_part(door+front*.2+right*.77+Vector3.UP*1.55,Vector3(.38,1.6,.09),_accent,yaw)
+				_part(door+front*.25+right*.77+Vector3.UP*1.9,Vector3(.21,.18,.09),_roof,yaw)
+			"m":
+				for i in 4:
+					_part(p+Vector3.UP*(height+.8+i*.39)-right*1.23,Vector3(.91,.4,.94),wall if i%2 else _roof,yaw)
 	if church:
 		# Portico, rose window and either bell tower, battlements or twin spires.
 		_part(door+Vector3.UP*3.32+front*.09,Vector3(1,1,.15),_accent,yaw+PI/4)
@@ -185,7 +237,7 @@ func _house(p: Vector3, index: int, church: bool) -> void:
 				_part(pylon+Vector3.UP*11,Vector3.ONE*.38,_accent)
 	else:
 		_part(p+right*1.18+Vector3.UP*(height+1.05),Vector3(.64,2.45,.64),wall.darkened(.38),yaw)
-		if index%2==0 or _act==1:
+		if (index%2==0 or _act==1) and _zone_id.left(1) in ["f","m"]:
 			for j in 5:
 				_part(door+front*.62+right*(j-2)*.46+Vector3.UP*2.26,Vector3(.465,.12,1.38),_accent if j%2 else wall.lightened(.4),yaw)
 
@@ -197,26 +249,29 @@ func _centerpiece() -> void:
 		_part(p+Vector3(sin(yaw)*4.85,.079,cos(yaw)*4.85),Vector3(1.2,.025,.34),_accent,yaw)
 	_solid(p+Vector3.UP,Vector3(2.65,2,2.65))
 	_part(p+Vector3.UP*.26,Vector3(3.4,.52,3.4),_wall,0,"round")
-	match _act:
-		0:
+	if not _zone_id.begins_with("f"):
+		Crafts.new().build(_part,_plan.landmark,p,_wall,_roof,_accent)
+		return
+	match _plan.landmark:
+		"well":
 			_part(p+Vector3.UP*.52,Vector3(2.89,.14,2.89),Color("4da9ae"),0,"round")
 			for s in [-1,1]:
 				_part(p+Vector3(s*1.21,1.48,0),Vector3(.23,2.9,.23),WOOD)
 			_part(p+Vector3.UP*3.16,Vector3(3.5,1.15,2.2),_roof,PI/2,"roof")
 			_part(p+Vector3.UP*2,Vector3(2.6,.22,.22),WOOD)
 			_part(p+Vector3.UP*1.42,Vector3(.048,1.25,.048),Color("d1ac73"))
-		1:
+		"kiln":
 			_part(p+Vector3.UP*1.1,Vector3(2.74,1.62,2.74),_roof,0,"round")
 			for i in 9:
 				_part(p+Vector3(sin(i*2.4)*.68,2.13,cos(i*2.4)*.68),Vector3(.7,1.21+(i%4)*.32,.69),LAMP if i%2 else _accent,0,"spire")
-		2:
+		"ice":
 			for i in 7:
 				_part(p+Vector3(sin(i*2.4)*.71,1.68,cos(i*2.4)*.71),Vector3(.97,2.8+i*.36,.97),_accent.lightened(.09*i),0,"spire")
-		3:
+		"meridian":
 			_part(p+Vector3.UP*1.94,Vector3(1.2,3.65,1.2),_wall.darkened(.36),0,"round")
 			_part(p+Vector3.UP*3.97,Vector3(2.92,.5,2.92),_accent,0,"round")
 			_part(p+Vector3.UP*4.81,Vector3(.46,1.23,.46),_roof,0,"spire")
-		4:
+		"rings":
 			_spin = Node3D.new()
 			add_child(_spin)
 			_spin.position = p+Vector3.UP*2.32
@@ -237,7 +292,11 @@ func _centerpiece() -> void:
 func _villager(rng: RandomNumberGenerator, pos: Vector3, route: Array, speaker: int = -1) -> void:
 	var actor := Citizen.new()
 	add_child(actor)
-	actor.dress(Roster.resident(rng))
+	var profile := Roster.resident(rng)
+	if speaker>=0:
+		profile[13] = _plan.colors[2] if speaker!=1 else _plan.colors[1]
+		profile[14] = _plan.colors[3]
+	actor.dress(profile)
 	actor.position = pos
 	actor.rotation.y = atan2(_plaza.x-pos.x,_plaza.z-pos.z)
 	var row := {"actor":actor,"route":route,"index":0,"wait":rng.randf_range(.4,2.8),
@@ -245,9 +304,11 @@ func _villager(rng: RandomNumberGenerator, pos: Vector3, route: Array, speaker: 
 	_people.append(row)
 	if speaker>=0:
 		actor.name = "Resident%d"%speaker
-		actor.set_meta("resident_id","village/%d/%d"%[_act,speaker])
+		# Preserve the first five villages' dialogue IDs for future quest references.
+		var locality := str(_act) if _zone_id.begins_with("f") else _zone_id
+		actor.set_meta("resident_id","village/%s/%d"%[locality,speaker])
 		var label := Label3D.new()
-		label.text = _plan[9][speaker][0]
+		label.text = _plan.locals[speaker][0]
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.font_size = 26
 		label.pixel_size = .009
@@ -257,15 +318,23 @@ func _villager(rng: RandomNumberGenerator, pos: Vector3, route: Array, speaker: 
 
 func build(zone: String, hero: CharacterBody3D) -> void:
 	_hero = hero
+	_zone_id = zone
 	_plan = PLACES[zone]
 	_act = int(zone.right(1))
-	_wall = Color(_plan[3])
-	_roof = Color(_plan[4])
-	_accent = Color(_plan[5])
-	_plaza = point(_plan[6])
+	_wall = Color(_plan.colors[1])
+	_roof = Color(_plan.colors[2])
+	_accent = Color(_plan.colors[3])
+	_plaza = point(_plan.center)
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 8017+_act*117
-	_part(Vector3(0,-.14,0),Vector3(66,.28,66),Color(_plan[2]))
+	rng.seed = 8017+_act*117+ROUTES.find(zone.left(1))*541
+	_part(Vector3(0,-.14,0),Vector3(66,.28,66),Color(_plan.colors[0]))
+	# Seed ground detail independently so changes never reshuffle the residents.
+	var grit := RandomNumberGenerator.new()
+	grit.seed = rng.seed+97
+	for i in 340:
+		var patch := Vector3(grit.randf_range(-21,21),.003,grit.randf_range(-21,21))
+		var width := grit.randf_range(.11,.64)
+		_part(patch,Vector3(width,.005,width*.47),Color(_plan.colors[0]).lightened(grit.randf_range(.025,.11)),grit.randf()*TAU,"round")
 	_solid(Vector3(0,-.25,0),Vector3(46,.5,46))
 	for side in [-1,1]:
 		for axis in [Vector3.RIGHT,Vector3.BACK]:
@@ -278,10 +347,10 @@ func build(zone: String, hero: CharacterBody3D) -> void:
 				var p: Vector3 = middle+along*j
 				_part(p+Vector3.UP*.87,Vector3(.69,1.74,.69),WOOD)
 				var height := rng.randf_range(2,6)
-				_part(p+axis*side*2.7+Vector3.UP*height*.4,Vector3(3,height,3),_roof.darkened(rng.randf()*.33),0,"spire")
+				_horizon(p+axis*side*3.3,height,j)
 	_street(_plaza,EXIT)
-	_house(point(_plan[7]),0,true)
-	var homes: Array = _plan[8]
+	_house(point(_plan.church),0,true)
+	var homes: Array = _plan.homes
 	for i in homes.size():
 		var p := point(homes[i])
 		_house(p,i+1,false)
@@ -310,17 +379,28 @@ func build(zone: String, hero: CharacterBody3D) -> void:
 	for i in 2:
 		var loop: Array[Vector3] = []
 		for j in 12:
-			var a := TAU*j/12.0
+			var a := TAU*j/12.0+PI*i
 			loop.append(_plaza+Vector3(sin(a),0,cos(a))*5.3)
 		if i==1:
 			loop.reverse()
 		_villager(rng,loop[0],loop)
 	_batch()
 	signpost(self,EXIT,"Regresar al camino")
-	signpost(self,point(_plan[7]).move_toward(_plaza,4.1),"Iglesia de "+str(_plan[0]))
+	signpost(self,point(_plan.church).move_toward(_plaza,4.1),"Iglesia de "+str(_plan.name))
 
 func caption() -> String:
-	return str(_plan[0])+" · "+str(_plan[1])
+	return str(_plan.name)+" · "+str(_plan.square)
+
+func history() -> String:
+	return _plan.memory
+
+func roads() -> String:
+	var rows := PackedStringArray()
+	for prefix in ROUTES:
+		var id: String = prefix+str(_act)
+		if id!=_zone_id:
+			rows.append("%s  ·  %s"%[World.display_name(id),PLACES[id].name])
+	return "\n".join(rows)
 
 func contact() -> int:
 	var local: Vector3 = to_local(_hero.global_position)
@@ -338,7 +418,7 @@ func contact() -> int:
 	return found
 
 func line(index: int) -> Array:
-	return _plan[9][index]
+	return _plan.locals[index]
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_hero) or _hero.inventory_open or not _hero.health.alive():
@@ -397,13 +477,17 @@ class Dialogue extends CanvasLayer:
 		_content = Style.stack(panel,"Voces de la plaza","Esc · Despedirse","")
 		panel.hide()
 
-	func prepare(place: String, row: Array) -> void:
+	func prepare(place: String, row: Array, memory: String, paths: String) -> void:
 		for child in _content.get_children():
 			_content.remove_child(child)
 			child.queue_free()
 		var section := Style.section(_content,place)
 		Style.label(section,row[0],Style.ACCENT,24)
 		Style.label(section,"«%s»"%row[1],Style.INK,20)
+		Style.label(section,"Memoria del pueblo",Style.ACCENT,18)
+		Style.label(section,memory,Style.INK,16)
+		Style.label(section,"Otros caminos del acto",Style.ACCENT,18)
+		Style.label(section,paths,Style.INK,16)
 		var button := Style.button(section,"Despedirse",panel.hide)
 		button.grab_focus.call_deferred()
 
