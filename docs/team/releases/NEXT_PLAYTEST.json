@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-143A.2",
-  "distributionBase": "1a9509caf33273dd8f07ee4ea0f194005a480413",
-  "sourceBase": "83a3ae8fb0b80d753ab576c6312a440b7ca90b7c",
-  "sourceCommit": "9a341bcba4a6798c5acb4d9f91360a64bc987210",
+  "release": "GODOT-144A",
+  "distributionBase": "cd5bcc4019320fa15dbe500acdf8dcdff65b7dd8",
+  "sourceBase": "9a341bcba4a6798c5acb4d9f91360a64bc987210",
+  "sourceCommit": "7a4f4fad9297a5d54dc10364742884fc4afcf76f",
   "promote": true,
   "criticalSuites": [
     "tests/integration_qa_v2/encargo_lineages.gd",
@@ -109,7 +109,8 @@
     "tests/ui/skill_gameplay_smoke.gd",
     "tests/integration_qa_v2/encargo_field_memory.gd",
     "tests/campaign_gameplay/elite_smoke.gd",
-    "tests/regional_gameplay/camp_smoke.gd"
+    "tests/regional_gameplay/camp_smoke.gd",
+    "tests/integration_qa_v2/admin_normal_a.gd"
   ],
   "auditSuites": [
     "tests/world_v2/regional_difficulty_projection/smoke.gd",
