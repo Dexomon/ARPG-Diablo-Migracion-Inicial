@@ -51,7 +51,10 @@ func _neighbors(group_name: String, circuits: Array) -> void:
 	var routes := []
 	for line in circuits:
 		routes.append([line[0],Streets.stops(line,Vector3.UP*.017)])
-	life.populate(routes)
+	var pool := ["human","orvel","sairen","human","lethari","mavari","durgan","grivak","avarim"]
+	if group_name=="QuarterLife":
+		pool = ["human","khorai","vaelun","nethren","drakhen","gharok","zareth","kireth","elyndar","demares"]
+	life.populate(routes,-1,pool)
 
 func _gate(id: String, pos: Vector3) -> void:
 	var is_dungeon := id in ["crypt","ruins","caverns"]

@@ -1873,7 +1873,7 @@ func _enter_village() -> bool:
 	_village.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_village.position = Vector3(2048,0,2048)
 	add_child(_village)
-	_village.build(region_journey.zone(),player)
+	_village.build(region_journey.zone(),player,region_journey.seed)
 	player.global_position = _village.to_global(Village.SPAWN)
 	player.reset_physics_interpolation()
 	_snap_camera()

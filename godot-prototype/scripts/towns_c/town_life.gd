@@ -1,6 +1,7 @@
 extends Node3D
 ## One owner per loaded refuge. No colliders, interactables, saved state or shared RNG.
 const Citizen = preload("res://scripts/towns_c/citizen.gd")
+const Local = preload("res://scripts/integration_c/encargo_citizen.gd")
 const Roster = preload("res://scripts/towns_c/roster.gd")
 const Streets = preload("res://scripts/towns_c/streets.gd")
 const SPACING := [
@@ -24,13 +25,14 @@ var _random := RandomNumberGenerator.new()
 var _looks := {}
 var _hero: Node3D
 
-func populate(routes: Array, visit_seed: int = -1) -> void:
+func populate(routes: Array, visit_seed: int = -1, pool: Array = []) -> void:
 	if not _groups.is_empty():
 		return
 	if visit_seed < 0:
 		_random.randomize()
 	else:
 		_random.seed = visit_seed
+	var ordinal := 0
 	for row in routes:
 		var group := Company.new()
 		group.path = row[1].duplicate()
@@ -39,14 +41,18 @@ func populate(routes: Array, visit_seed: int = -1) -> void:
 		group.center = group.path[0]
 		group.speed = _random.randf_range(1.12,1.72)
 		for i in row[0]:
-			var actor := Citizen.new()
+			var actor: Citizen = Citizen.new() if pool.is_empty() else Local.new()
 			var profile := Roster.resident(_random)
 			for attempt in 12:
 				if not _looks.has(profile.slice(0,10)):
 					break
 				profile = Roster.resident(_random)
 			_looks[profile.slice(0,10)] = true
-			actor.dress(profile)
+			if actor is Local:
+				(actor as Local).dress_local(profile,pool[ordinal%pool.size()],_random.randi_range(0,23))
+				ordinal += 1
+			else:
+				actor.dress(profile)
 			var offset: Vector3 = SPACING[row[0]-1][i]
 			actor.position = group.center + offset
 			actor.rotation.y = atan2(-offset.x,-offset.z)

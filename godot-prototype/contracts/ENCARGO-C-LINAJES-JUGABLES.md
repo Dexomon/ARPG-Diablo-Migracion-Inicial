@@ -14,7 +14,7 @@ El esquema raíz y los archivos previos quedan intactos. Los clientes anteriores
 
 ## Evidencia y protocolo
 
-- Se aplicó la diferencia acumulada desde 83a3ae8f, incluidos los recursos de #549, sobre un archivo temporal de play/godot 1a9509ca. Pasaron los 35 programas Python de tests/integration_qa_v2. El nuevo análisis estático de tablas y GLB cubre 126 pares, 16.128 proyecciones de mallas (64 máscaras de equipo y dos estados de casco por pareja), 17 nombres de gestos y 108 entradas de afinidad. No ejecuta GDScript. Se comprobó también git diff --check.
+- Se aplicó la diferencia acumulada desde 83a3ae8f, incluidos los recursos de #549, sobre un archivo temporal de play/godot 1a9509ca. Pasaron los 35 programas Python de tests/integration_qa_v2. El nuevo análisis estático de tablas y GLB cubre 126 pares, 16.128 proyecciones de mallas (64 máscaras de equipo y dos estados de casco por pareja), 17 nombres de gestos y 108 entradas de afinidad en #550 (ahora 102 y humano neutral). No ejecuta GDScript. Se comprobó también git diff --check.
 - No se ejecutó Godot a pedido del propietario. Las pruebas de ejecución y la aprobación del aspecto siguen a cargo de A. La copia temporal no incluye ramas paralelas posteriores a 141A.2.
 
 Desde el directorio del proyecto ensamblado se puede repetir la parte estática con el siguiente bloque.
