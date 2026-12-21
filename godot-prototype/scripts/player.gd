@@ -479,6 +479,26 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 	changed.emit()
 
+# Admin level changes invalidate committed attack/skill snapshots. No movement,
+# healing, potion recharge or new character is needed.
+func cancel_test_combat() -> void:
+	_dodge_until=-1
+	clear_basic_flights()
+	clear_cursor_target()
+	if skill_runtime!=null: skill_runtime.reset()
+	attack_timer=0.0
+	skill_timer=0.0
+	dodge_timer=0.0
+	did_hit=true
+	_attack_snapshot.clear()
+	_attack_target_id=0
+	health.invulnerable=false
+	effects.clear()
+	velocity=Vector3.ZERO
+	resonance_context_changed.emit()
+	visual.play("idle",true)
+	changed.emit()
+
 # New local expedition; preserve the character/progression authority.
 func reset_expedition(destination: Vector3) -> void:
 	_dodge_until = -1

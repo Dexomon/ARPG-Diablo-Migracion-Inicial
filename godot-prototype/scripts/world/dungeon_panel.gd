@@ -17,13 +17,13 @@ var _pending := ""
 func _ready() -> void:
 	layer = 10
 	panel = Style.panel(self)
-	var stack := Style.stack(panel, "Expediciones de Edran", "M · cerrar", "Elegí un destino, revisá sus requisitos y confirmá antes de viajar.")
+	var stack := Style.stack(panel, "Mazmorras de Edran", "M · cerrar", "Elegí un destino, revisá sus requisitos y confirmá antes de viajar.")
 	var columns := HBoxContainer.new()
 	stack.add_child(columns)
 	var cards := Style.section(columns, "Destinos")
 	options = Style.list(cards, 1, 244, 330)
 	options.item_selected.connect(func(_index): _pending = ""; refresh_info())
-	var detail := Style.section(columns, "Detalles de expedición")
+	var detail := Style.section(columns, "Detalles de mazmorra")
 	detail.custom_minimum_size.x = 360
 	info = Style.label(detail, "", Style.INK, 18)
 	button = Style.button(detail, "Entrar en mazmorra", confirm)
@@ -45,7 +45,7 @@ func configure(player_level: int, next_difficulty: int, current_id: String) -> v
 	options.clear()
 	for choice in Catalog.list_activities():
 		var locked: bool = level < choice.minLevel or not active_id.is_empty()
-		var reason := "Expedición activa" if not active_id.is_empty() else ("Requiere nivel %d" % choice.minLevel if locked else "Disponible")
+		var reason := "Mazmorra activa" if not active_id.is_empty() else ("Requiere nivel %d" % choice.minLevel if locked else "Disponible")
 		var index := options.add_item("%s · Nv. %d · %s" % [choice.name,choice.minLevel,reason])
 		Style.decorate(options, index, reason + "\n%d salas" % choice.roomCount)
 		Style.marker(options, index, Style.MUTED if locked else Style.ACCENT)
@@ -61,8 +61,8 @@ func configure(player_level: int, next_difficulty: int, current_id: String) -> v
 func refresh_info() -> void:
 	_refresh_report()
 	if not active_id.is_empty():
-		info.text = "Expedición activa. Abandonar vuelve a la arena, conserva lo recogido y no entrega premio de finalización."
-		button.text = "Abandonar expedición"
+		info.text = "Mazmorra activa. Abandonar vuelve a la arena, conserva lo recogido y no entrega premio de finalización."
+		button.text = "Abandonar mazmorra"
 		button.disabled = false
 		return
 	button.text = "Entrar en mazmorra"
@@ -90,7 +90,7 @@ func confirm() -> void:
 		if leave.is_valid(): ok = leave.call()
 	elif prepare.is_valid(): ok = prepare.call(action)
 	refresh_info()
-	if not ok: info.text = "No se pudo cambiar de expedición. Se conservó el estado actual."
+	if not ok: info.text = "No se pudo cambiar de mazmorra. Se conservó el estado actual."
 
 func toggle() -> bool:
 	panel.visible = not panel.visible
@@ -111,4 +111,4 @@ func _refresh_report() -> void:
 		var n: int=r.materials.get(key,0)
 		if n>0: materials.append("%s %d"%[names[key],n])
 	report_label.text="%s · %s · %s\nEnemigos: %d/%d · Tiempo activo: %d:%02d · Nv. %d → %d\nXP: %s · Oro obtenido: %d · Piezas recogidas: %d\n%s\nRecompensas de bajas ya acreditadas. Sin premio extra por finalizar."%[
-		"Expedición actual" if r.status=="active" else "Última expedición",activity.get("name",r.activityId),status,r.defeated,r.total,seconds/60,seconds%60,r.startLevel,r.endLevel,String.num(r.xp,2),r.gold,r.collected," · ".join(materials)]
+		"Mazmorra actual" if r.status=="active" else "Última mazmorra",activity.get("name",r.activityId),status,r.defeated,r.total,seconds/60,seconds%60,r.startLevel,r.endLevel,String.num(r.xp,2),r.gold,r.collected," · ".join(materials)]

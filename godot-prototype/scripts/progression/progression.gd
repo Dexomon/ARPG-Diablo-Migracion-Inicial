@@ -15,6 +15,7 @@ var _xp: float = 0
 var _total: float = 0
 var _receipts: Dictionary = {}
 var _emitting: bool = false
+var _test_level_enabled := false
 
 func _init(curve: Callable = Callable()) -> void:
 	_curve = curve if curve.is_valid() else Reference.required
@@ -118,4 +119,35 @@ func restore_state(input: Dictionary) -> bool:
 	_xp = float(xp_value)
 	_total = float(total)
 	_receipts = seen
+	return true
+
+## Only Admin's isolated, non-saving in-game session invokes this.
+## Recompute from the existing curve, never fake stats or ordinary kill receipts.
+func test_level_total(target: int) -> float:
+	if target < 1 or target > MAX_LEVEL or _emitting: return NAN
+	var total := 0.0
+	for l in range(1,target):
+		var needed := _required(l,0)
+		if not is_finite(needed) or total+needed>MAX_SAFE: return NAN
+		total += needed
+	return total
+
+func enable_test_level() -> void:
+	_test_level_enabled=true
+
+func set_test_level(target: int) -> bool:
+	if not _test_level_enabled: return false
+	if target==_level: return true
+	var total := test_level_total(target)
+	if not is_finite(total): return false
+	var old := _level
+	var old_rank := _rank
+	# Keep historical IDs spent; the modified session is never serialized.
+	_level = target
+	_rank = 0
+	_xp = 0.0
+	_total = total
+	_emitting = true
+	changed.emit({"eventId":"admin/test-level","amount":0.0,"levelUps":target-old,"paragonUps":-old_rank,"state":snapshot()})
+	_emitting = false
 	return true

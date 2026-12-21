@@ -43,3 +43,11 @@ func select_rune(id: String,index: int,revision: int) -> bool:
 	return true
 func quote(slot: int,context: Dictionary) -> Dictionary:
 	return Rules.quote_cast(_state,slot,authority(),context)
+
+func trim_test_runes(level: int) -> void:
+	var next := _state.duplicate(true)
+	for id in next.runes.keys():
+		if Catalog.get_rune(id,next.runes[id]).get("unlockLevel",71)>level: next.runes.erase(id)
+	if next.runes!=_state.runes:
+		next.revision+=1
+		_state=next

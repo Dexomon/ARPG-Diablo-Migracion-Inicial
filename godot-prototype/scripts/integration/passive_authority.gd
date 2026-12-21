@@ -113,3 +113,19 @@ func effect_snapshot() -> Dictionary:
 	var nodes: Array[Dictionary]=[]
 	for node in graph().nodes: nodes.append(effect_for_node(node.id))
 	return {"characterId":_profile.characterId,"cls":_profile.cls,"revision":_profile.revision,"ruleset":"atlas-live-pilot-1","contributions":contributions(),"nodes":nodes}
+
+## Preview a valid blank allocation for a deliberate temporary level reduction.
+func test_lower_candidate(level: int) -> Dictionary:
+	if not ready() or level<1 or level>70: return {}
+	var a := _authority()
+	var earned: Array[String] = []
+	for n in range(1,level+1): earned.append("nivel/%d"%n)
+	a.earned=earned
+	var next: Dictionary = _atlas.empty(_cls,a)
+	if not next.is_empty(): next.revision=_profile.revision+1
+	return next
+
+func install_test_lower(candidate: Dictionary) -> void:
+	# Arena preflights this before lowering. Do not emit a half-updated snapshot.
+	_profile=candidate.duplicate(true)
+	_effect_sources=Effects.contributions(_profile)

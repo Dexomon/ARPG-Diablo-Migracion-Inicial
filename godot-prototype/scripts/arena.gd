@@ -95,6 +95,11 @@ var _profile_slot := -1
 var _save_blocked := false
 var checkpoint_status := ""
 var _save_allowed := false
+# Admin is a test overlay on this exact Arena, not a different scene.
+var _admin_active := false
+var _admin_unlock := false
+var _admin_granted_waypoints: Array[String] = []
+var _admin_jumping := false
 const DIFFICULTIES := ["Normal","Difícil","Experto","Maestro"]
 
 
@@ -282,7 +287,7 @@ func _ready() -> void:
 			restored = Profile.reconstruct(entry.profile,loot_bridge,equipment_stats,_run_id,selected_class,character_id)
 			if not restored.is_empty():
 				_profile_slot = entry.slot
-				checkpoint_status = "Personaje cargado · expedición nueva"
+				checkpoint_status = "Personaje cargado · sesión nueva"
 				break
 		if restored.is_empty() and profile_store.has_files():
 			_save_blocked = true
@@ -543,9 +548,9 @@ func _ready() -> void:
 	pause_menu.resume = _close_panels
 	pause_menu.save = save_character
 	pause_menu.return_title = _return_title
-	if calibrated:
-		pause_menu.admin_maps = _open_admin_maps
-		pause_menu.admin_warning = "Guardar personaje y abrir Admin" if _save_allowed else "Descartar sesión temporal y abrir Admin"
+	if calibrated and not admin_training:
+		pause_menu.admin_snapshot = _admin_snapshot
+		pause_menu.admin_apply = _admin_request
 	pause_menu.context = _pause_context
 	pause_menu.navigate = _navigate_pause
 	pause_menu.destinations = _pause_destinations
@@ -596,6 +601,14 @@ func _ready() -> void:
 	_refresh_hud()
 	hud.set_quest("Refugio · explorá y acercate a una entrada." if in_refuge else journal.description("arena_training"))
 	if admin_training: hud.notice.text="Laboratorio · sin guardado · Esc para salir"
+	var open_admin:bool=ProjectSettings.get_setting("edran/open_admin_on_entry",false)
+	ProjectSettings.set_setting("edran/open_admin_on_entry",false)
+	if open_admin and calibrated and not admin_training: _open_admin_on_entry.call_deferred()
+
+func _open_admin_on_entry() -> void:
+	if not is_instance_valid(pause_menu) or not is_instance_valid(pause_menu._admin): return
+	_toggle_menu(pause_menu)
+	pause_menu._open_admin()
 
 func _fit_minimaps() -> void:
 	var width:=get_viewport().get_visible_rect().size.x
@@ -717,7 +730,7 @@ func _waypoint_snapshot()->Dictionary:
 	var reasons:Dictionary={}
 	if zone=="town" and not at.is_empty():
 		for z in waypoint_zones:
-			if RegionBridge.eligible(z,inventory.level):available.append("waypoint/"+z)
+			if _admin_unlock or RegionBridge.eligible(z,inventory.level):available.append("waypoint/"+z)
 			else:reasons["waypoint/"+z]="Requiere mayor nivel."
 	var safe:bool=region_journey!=null and _return_safe()
 	return {"characterId":Profile.campaign_id(selected_class,character_id),"revision":waypoint_revision,"currentZone":zone,"discoveredZoneIds":discovered,"unlockedWaypointIds":unlocked,"availableWaypointIds":available,"destinationReasons":reasons,"atWaypointId":at,"actorAlive":player.health.alive(),"inCombat":region_journey!=null and not safe,"travelBlocked":zone=="arena" or admin_training,"canReturn":safe and zone in ["f0","f1","f2","f3","f4"],"returnReason":"Regreso no disponible","channelState":"idle","channelRemainingMs":0,"channelReason":""}
@@ -944,7 +957,7 @@ func _toggle_menu(window) -> void:
 		if window == region_panel:
 			var current: String = region_journey.zone() if region_journey != null else "town"
 			var discovered: Array = _world_session.visited() if _world_session!=null else ["town"]
-			window.configure(inventory.level,current,discovered,in_refuge and refuge_view.nearby(player) == "world","" if in_refuge or region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento"))
+			window.configure(70 if _admin_unlock else inventory.level,current,discovered,in_refuge and refuge_view.nearby(player) == "world","" if in_refuge or region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento"))
 		window.toggle()
 	_sync_menu_pause()
 
@@ -970,21 +983,168 @@ func _navigate_pause(id: String) -> void:
 
 func _pause_context() -> Dictionary:
 	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else ("Refugio" if in_refuge else (RegionBridge.World.display_name(region_layout.zoneId) if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
-	var warning := "Se guardará el personaje. La expedición actual y el botín sin recoger se perderán." if _save_allowed else "Modo sin guardado: el personaje y la expedición se descartarán."
+	var warning := "Se guardará el personaje. La sesión de mapas y el botín sin recoger se perderán." if _save_allowed else ("ADMIN: se descartarán las modificaciones de prueba y se conservará tu perfil previo." if _admin_active else "Modo sin guardado: el personaje y la sesión se descartarán.")
 	if campaign != null: warning += " El diario se guardará con el personaje." if _save_allowed else " El diario de campaña no se conservará."
 	if _save_allowed and _save_blocked: warning = "El checkpoint está bloqueado; no se podrá regresar guardando."
-	return {"canSave":_save_allowed and not _save_blocked,"description":"%s · %s · Nivel %d" % [location,Classes.definition(selected_class).name,inventory.level],"warning":warning}
+	return {"canSave":_save_allowed and not _save_blocked,"description":"%s · %s · Nivel %d%s" % [location,Classes.definition(selected_class).name,inventory.level," · ADMIN sin guardado" if _admin_active else ""],"warning":warning}
 
-func _open_admin_maps() -> bool:
-	if _transitioning or _changing_class or not pause_menu.panel.visible or _save_blocked: return false
-	var trial := load("res://scenes/admin_exploration.tscn") as PackedScene
-	if trial == null or (_save_allowed and not save_character()): return false
-	_transitioning = true
+func _admin_snapshot() -> Dictionary:
+	var here:String=region_journey.zone() if region_journey!=null else "town"
+	return {"level":inventory.level,"difficulty":next_difficulty,"unlock":_admin_unlock,
+		"seed":_world_session.seed if _world_session!=null else 42,"hasWorld":_world_session!=null,
+		"location":RegionBridge.World.display_name(here),"zone":here,"active":_admin_active,
+		"canApply":_admin_ready(),"canTravel":_admin_ready() and _admin_can_travel()}
+
+func _admin_ready() -> bool:
+	return calibrated and not admin_training and not _transitioning and not _changing_class and not _save_blocked and is_instance_valid(player) and player.health.alive()
+
+func _admin_can_travel() -> bool:
+	return not is_instance_valid(_village) and interior_view==null and dungeon_run==null and (in_refuge or region_journey!=null)
+
+func _admin_result(ok:bool,message:String) -> Dictionary:
+	return {"ok":ok,"message":message}
+
+func _activate_admin() -> bool:
+	if _admin_active: return true
+	# Freeze the last ordinary checkpoint before mutating anything. Do not
+	# touch disk afterward, including the separate durability ledger.
+	if _save_allowed and not save_character(): return false
+	_save_allowed=false
+	_admin_active=true
+	player.progression.enable_test_level()
+	inventory.condition_book.detach_for_test()
+	if is_instance_valid(pause_menu): pause_menu._save.disabled=true
+	if is_instance_valid(class_panel): class_panel.saving_enabled=false
+	if _world_session!=null: _world_session.enable_admin(_admin_unlock)
+	checkpoint_status="ADMIN · cambios de prueba sin guardado"
+	return true
+
+func _admin_request(req:Dictionary) -> Dictionary:
+	if not _admin_ready() or not is_instance_valid(pause_menu._admin) or not pause_menu.panel.visible or not pause_menu._admin.visible or not get_tree().paused:
+		return _admin_result(false,"Abrí Admin desde la pausa de la partida normal.")
+	match req.get("kind"):
+		"settings":
+			if req.size()!=4 or not req.get("level") is int or not req.get("difficulty") is int or not req.get("unlock") is bool:
+				return _admin_result(false,"Controles inválidos.")
+			return _admin_settings(req.level,req.difficulty,req.unlock)
+		"travel":
+			if req.size()!=4 or not req.get("zone") is String or not req.get("seed") is int or not req.get("reset") is bool:
+				return _admin_result(false,"Destino inválido.")
+			return _admin_travel(req.zone,req.seed,req.reset)
+	return _admin_result(false,"Acción desconocida.")
+
+func _admin_settings(target:int,diff:int,unlock:bool) -> Dictionary:
+	if target<1 or target>70 or diff not in [0,1,2,3] or not is_finite(player.progression.test_level_total(target)):
+		return _admin_result(false,"Nivel o dificultad inválidos.")
+	var lower:bool=target<inventory.level
+	var unequip:Array[String]=[]
+	var atlas:Dictionary={}
+	if lower:
+		if passive_authority==null or player.skill_authority==null:
+			return _admin_result(false,"No se pudo validar Atlas y habilidades.")
+		atlas=passive_authority.test_lower_candidate(target)
+		if atlas.is_empty(): return _admin_result(false,"No se pudo recalcular el Atlas.")
+		for slot in inventory.equipment():
+			if not loot_bridge.can_equip(inventory.equipment()[slot],selected_class,target): unequip.append(slot)
+		if inventory.bag_count()+unequip.size()>inventory.capacity:
+			return _admin_result(false,"Liberá espacio en la mochila para las piezas que se desequiparán.")
+	if target==inventory.level and diff==next_difficulty and unlock==_admin_unlock:
+		return _admin_result(true,"No hay cambios pendientes.")
+	if not _activate_admin(): return _admin_result(false,"No se pudo preservar el perfil anterior. No se aplicaron cambios.")
+	if lower:
+		for slot in unequip: inventory.unequip(slot)
+		paragon.reset()
+		player.skill_authority.trim_test_runes(target)
+		passive_authority.install_test_lower(atlas)
+	if target!=inventory.level:
+		if not player.progression.set_test_level(target):
+			return _admin_result(false,"Nivel rechazado por la curva.")
+		if lower: passive_authority.changed.emit()
+		player.cancel_test_combat()
+	next_difficulty=diff
+	_admin_unlock=unlock
+	if unlock:
+		for zone in ["f0","f1","f2","f3","f4"]:
+			if zone not in waypoint_zones:
+				waypoint_zones.append(zone)
+				_admin_granted_waypoints.append(zone)
+	else:
+		for zone in _admin_granted_waypoints: waypoint_zones.erase(zone)
+		_admin_granted_waypoints.clear()
+	if _world_session!=null: _world_session.enable_admin(unlock)
+	if is_instance_valid(region_view): region_view.update_level(70 if unlock else inventory.level)
+	_update_waypoint_appearance()
+	_update_waypoint_maps()
+	_refresh_hud()
+	return _admin_result(true,"Aplicado · nivel %d · próximas regiones %s. Los mapas ya generados se conservan."%[inventory.level,DIFFICULTIES[next_difficulty]])
+
+func _admin_travel(destination:String,seed:int,reset_world:bool) -> Dictionary:
+	if not _admin_can_travel(): return _admin_result(false,"Salí del pueblo, interior o mazmorra antes de viajar.")
+	if seed<0 or seed>4294967295 or (destination!="town" and RegionBridge.Catalog.get_region(destination).is_empty()):
+		return _admin_result(false,"Destino o semilla inválidos.")
+	var here:String=region_journey.zone() if region_journey!=null else "town"
+	if destination=="town" and reset_world: return _admin_result(false,"Elegí una región para regenerar el mundo.")
+	if destination==here and not reset_world: return _admin_result(false,"Ya estás en ese lugar.")
+	if not _admin_unlock and not RegionBridge.eligible(destination,inventory.level):
+		return _admin_result(false,"Subí de nivel o habilitá todos los accesos en Admin.")
+	if _world_session!=null and seed!=_world_session.seed and not reset_world:
+		return _admin_result(false,"Para cambiar la semilla marcá la confirmación de regenerar el mundo.")
+	if not _activate_admin(): return _admin_result(false,"No se pudo preservar el perfil anterior.")
+	var fresh:bool=reset_world or _world_session==null
+	var journey:RegionBridge=_world_session
+	var old_bindings:Array=[]
+	if fresh:
+		journey=RegionBridge.new()
+		if not journey.configure("world:"+Crypto.new().generate_random_bytes(16).hex_encode(),seed,next_difficulty):
+			return _admin_result(false,"No se pudo preparar el mundo.")
+		if campaign!=null:
+			old_bindings=campaign.elites.bindings.duplicate(true)
+			campaign.elites.bindings=FieldMemory.claimed(campaign.elites.bindings)
+	journey.enable_admin(_admin_unlock)
+	journey.difficulty=next_difficulty
+	journey.campaign=campaign
+	var prep:Dictionary=journey.prepare(destination,inventory.level,battle,true)
+	var view
+	if not prep.is_empty() and destination!="town":
+		view=RegionView.new()
+		if not view.configure(prep.layout):
+			view.free()
+			view=null
+			prep={}
+	if prep.is_empty() or not journey.commit(prep,inventory.level,battle):
+		if is_instance_valid(view): view.free()
+		if fresh and campaign!=null: campaign.elites.bindings=old_bindings
+		return _admin_result(false,"No se pudo preparar el destino. El mapa actual se conserva.")
+	_transitioning=true
+	_admin_jumping=true
 	_close_panels()
-	if get_tree().change_scene_to_packed(trial) == OK: return true
-	_transitioning = false
-	pause_menu.toggle()
-	return false
+	if fresh:
+		_dispose_world()
+		_field_memory=FieldMemory.new()
+		_travelers.clear()
+		_regional_shields.clear()
+		_world_session=journey
+		_fresh_run("region")
+		_world_rewards=reward_issuer
+		_world_run_id=_run_id
+		_trip_salt=Time.get_ticks_usec()
+	elif in_refuge and destination!="town":
+		_fresh_run("region")
+		reward_issuer=_world_rewards
+		_run_id=_world_run_id
+	region_journey=journey
+	_forget_promoted(prep)
+	if destination=="town":
+		_dispose_world()
+		_fresh_run("refuge")
+		_build_refuge()
+		_snap_camera()
+	else:
+		_enter_region(prep,view,here=="town",false)
+	_admin_jumping=false
+	_transitioning=false
+	hud.notice.text="ADMIN · "+RegionBridge.World.display_name(destination)+" · sin guardado"
+	return _admin_result(true,"Viaje realizado en la partida normal.")
 
 func _return_title() -> bool:
 	if _transitioning or _changing_class or not is_instance_valid(pause_menu) or not pause_menu.panel.visible: return false
@@ -1044,11 +1204,11 @@ func _handle_menus() -> bool:
 		if entry[1] == null or not Input.is_action_just_pressed(entry[0]): continue
 		if admin_training and entry[1] in [class_panel,dungeon_panel,region_panel,waypoint_panel]: return true
 		if (region_journey != null or interior_view != null) and entry[1] in [class_panel,dungeon_panel]:
-			hud.notice.text = "Regresá al Refugio para cambiar de personaje o abrir expedición."
+			hud.notice.text = "Regresá al Refugio para cambiar de personaje o abrir mazmorra."
 		elif entry[1] == class_panel and dungeon_run != null:
 			checkpoint_status = "Volvé a la arena antes de cambiar de personaje."
 			hud.notice.text = checkpoint_status
-		elif entry[1] == class_panel and _save_allowed and "--legacy-ui" not in OS.get_cmdline_user_args():
+		elif entry[1] == class_panel and (_admin_active or _save_allowed and "--legacy-ui" not in OS.get_cmdline_user_args()):
 			_toggle_menu(pause_menu)
 			hud.notice.text = "Elegí Volver al menú principal para cambiar de personaje."
 		else:
@@ -1172,6 +1332,7 @@ func _start_region(destination: String, seed: int = -1, via_waypoint:bool=false)
 	# Created regions retain their encounter difficulty. Choose the setting for
 	# unvisited layouts only, even if the player has changed level or equipment.
 	journey.difficulty = next_difficulty
+	if _admin_active: journey.enable_admin(_admin_unlock)
 	journey.campaign = campaign
 	var preparation: Dictionary = journey.prepare(destination,inventory.level,battle)
 	if preparation.is_empty(): return false
@@ -1247,7 +1408,7 @@ func _enter_region(preparation: Dictionary, view, first: bool, via_waypoint: boo
 		else:
 			_spawn(pos,spawn.archetype == "jefe",preparation.profiles[spawn.id],spawn.id,preparation.creatures[spawn.id],spawn.get("campaignEliteId",""))
 	_tick_region_population(0.0,true)
-	view.update_level(inventory.level)
+	view.update_level(70 if _admin_unlock else inventory.level)
 	discovery = Discovery.new()
 	view.add_child(discovery)
 	discovery.configure(region_journey,view,player,func(): return inventory.level)
@@ -1611,7 +1772,7 @@ func _record_enemy_defeat(enemy) -> void:
 			if matches and obj.id != "camp-0-elites" and not enemy.has_meta("campaign_elite_id"):
 				campaign.record("defeat",target,region_layout.zoneId,_run_id+"/"+str(enemy.get_meta("region_spawn_id","")))
 	if is_instance_valid(discovery) and discovery.record_defeat(enemy) and discovery._state.status == "success":
-		hud.notice.text = "Encargo completado · bajas registradas en esta expedición."
+		hud.notice.text = "Encargo completado · bajas registradas en esta sesión."
 	remaining -= 1
 	var event_id := "defeat:%d" % enemy.get_instance_id()
 	var reward_id := str(enemy.get_meta("reward_id"))
@@ -1856,7 +2017,7 @@ func _on_progression_changed(result: Dictionary) -> void:
 	inventory.level = result.state.level
 	if changed_level and passive_authority != null: passive_authority.sync()
 	if changed_level:
-		if is_instance_valid(region_view): region_view.update_level(inventory.level)
+		if is_instance_valid(region_view): region_view.update_level(70 if _admin_unlock else inventory.level)
 		if is_instance_valid(refuge_view): refuge_view.update_level(inventory.level)
 	if changed_level or result.get("paragonUps",0)>0: _refresh_equipped_stats()
 	if changed_level and inventory_panel.bag_list!=null and inventory_panel.panel.visible: inventory_panel.refresh()
@@ -1935,6 +2096,7 @@ func _leave_village() -> void:
 
 func _visit_tick(delta: float) -> void:
 	if Input.is_action_just_pressed("close_menu"):
+		if is_instance_valid(pause_menu) and pause_menu.back_to_pause(): return
 		if player.inventory_open:
 			_close_panels()
 		else:
@@ -2001,7 +2163,7 @@ func _interaction_prompt() -> Dictionary:
 		var destination: String = region_view.nearby(player)
 		if not destination.is_empty():
 			var name_text: String = RegionBridge.World.display_name(destination)
-			if not RegionBridge.eligible(destination,inventory.level):
+			if not region_journey.can_enter(destination,inventory.level):
 				return _prompt("%s · requiere Nv. %d"%[name_text,RegionBridge.Catalog.get_region(destination).get("minLevel",1)],false)
 			if player.attack_timer > 0 or player.skill_timer > 0 or player.dodge_timer > 0:
 				return _prompt("Esperá a terminar la acción",false)
@@ -2139,6 +2301,7 @@ func _has_class_checkpoint(cls: String) -> bool:
 # Explicit selector action only. Separate one-slot-per-class checkpoint paths;
 # never change the class of the live character or overwrite a different profile.
 func switch_character(cls: String) -> bool:
+	if _admin_active: return false
 	if _save_allowed and "--legacy-ui" not in OS.get_cmdline_user_args(): return false
 	if interior_view != null: return false
 	if not calibrated or dungeon_run != null or region_journey != null or _transitioning or _changing_class or not Classes.valid(cls) or cls == selected_class: return false
@@ -2300,7 +2463,7 @@ func _process(delta: float) -> void:
 			hud.notice.text = "Usá la puerta de regreso. Esc permite guardar y volver al menú."
 			return
 		if in_refuge:
-			hud.notice.text = "Elegí una puerta del Refugio para comenzar una expedición."
+			hud.notice.text = "Elegí una puerta del Refugio para explorar."
 			return
 		if dungeon_run != null:
 			_toggle_menu(dungeon_panel)
@@ -2395,6 +2558,7 @@ func _refresh_hud_impl(delta: float = -1.0) -> void:
 	hud.refresh(player,session,remaining,inventory.mode(),wallet,in_refuge or region_journey != null or interior_view != null,delta)
 	hud.set_return_available(region_journey!=null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and interior_view==null, _return_time)
 	if admin_training: hud.status.text="Laboratorio · sin guardado"
+	elif _admin_active: hud.status.text="ADMIN · Sin guardado"
 	var focus = null
 	var hovered: Node3D = null
 	if not in_refuge and not player.inventory_open and not _transitioning and player.health.alive() and player.cursor_target_id != 0:
@@ -2421,9 +2585,9 @@ func _refresh_hud_impl(delta: float = -1.0) -> void:
 		hud.notice.text = "E para confirmar · el botín te espera en esta zona."
 	if calibrated:
 		hud.set_expedition("Dificultad: %s · próxima: %s
-N personajes · M expediciones · P Paragon
+N personajes · M mazmorras · P Paragon
 F3 combate: %s · H regreso\nJ diario · B códice (sesión) · F2 progresión
-F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
+F6 guardar · F9 cargar\nF7/F8 dificultad · Esc Admin
 %s" % [DIFFICULTIES[difficulty],DIFFICULTIES[next_difficulty],["Clásico","Manual móvil","Automático móvil"][player.attack_mode],checkpoint_status])
 	elif not checkpoint_status.is_empty():
 		hud.set_expedition(checkpoint_status)
@@ -2434,7 +2598,7 @@ F6 guardar · F9 cargar\nF7/F8 dificultad · R nueva expedición
 # Campaign pilot: physical contacts and committed transitions are the sole sources.
 # The profile v4 checkpoint couples progress with its validated event ledger.
 func _campaign_visit(zone: String) -> void:
-	if campaign == null: return
+	if campaign == null or _admin_jumping: return
 	collection.visit(zone)
 	campaign.record("discover",zone,zone,_run_id+"/visit/"+zone+"/"+str(campaign._state.revision))
 

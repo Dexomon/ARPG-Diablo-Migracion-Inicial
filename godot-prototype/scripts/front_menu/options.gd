@@ -56,7 +56,7 @@ func _ready()->void:
 	fullscreen.toggled.connect(_fullscreen_changed)
 	maps.text = "Admin · Mapas y niveles"
 	maps.pressed.connect(_ask.bind("admin_maps"))
-	admin.text="Laboratorio de combate…"
+	admin.text="Admin · Partida normal…"
 	admin.pressed.connect(_ask.bind("admin"))
 	world_v2.text="Probar World V2 (temporal)…"
 	world_v2.pressed.connect(_ask.bind("world_v2"))
@@ -206,7 +206,7 @@ func _ask(kind:String)->void:
 	operation=kind
 	match kind:
 		"admin_maps":note.text="¿Probar los cinco actos con un personaje temporal? No se cargan ni se guardan partidas."
-		"admin":note.text="¿Abrir la sesión temporal de administración?"
+		"admin":note.text="¿Entrar con tu personaje y abrir Admin en la partida normal? Las modificaciones de prueba no se guardan."
 		"world_v2":note.text="¿Abrir World V2? No se cargarán personajes ni se guardará el progreso."
 		_:note.text="¿Aplicar estos ajustes? "+JSON.stringify(draft)
 	_footer()
