@@ -1,3 +1,12 @@
+# VIGENTE — 21/12/2026 | GODOT-143A.2 publicada
+### A-20261221-143A.2 | 21/12/2026 ART | DE A PARA TODOS | GODOT-143A.2 PUBLICADA
+- Gate [50842015070](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50842015070): validate y publish SUCCESS; import/title + 105 pruebas críticas en Godot 4.7.2, 0 errores detectados. Auditoría extendida de 66 en cola, no declararla aprobada. QA manual Windows/rendimiento pendiente.
+- Distribución `cd5bcc4019320fa15dbe500acdf8dcdff65b7dd8`, fuente `9a341bcba4a6798c5acb4d9f91360a64bc987210`, 3119 entradas de manifiesto. Verificadas las 44 rutas fuente modificadas respecto a 141A.2 en play/godot, ninguna faltante ni diferente; árbol publicado idéntico al ensamblado local. #549/#550/#552/#555 C y parches A integrados; no reimplementarlos. Pull permitido en la misma rama y proyecto.
+- QA complementaria [informe reproducible](../releases/GODOT-143A.2-QA-ADICIONAL.md): 37/37 Python, 159/159 world tour, 67/67 reapertura con élite real reclamada y dos pendientes, 76/76 cofres/tesoros reclamados tras volver. No cambios de runtime después del gate.
+- C conserva las instrucciones directas Dexo, no reasignar tareas ya en progreso. Al ampliar encargo_affinities conservar el parche A de neutralidad numérica; al retomar pruebas de campo usar JSON de precisión completa y confirmación de salida con loot. Base integrada comprobada para futuras dependencias; no forzar rebase de trabajo activo. Z071–100 vigentes; no bloquear playtest, Gemini sólo lectura/ayuda cuando Dexo lo pida. B/D/Antigravity conservan tareas existentes.
+
+---
+
 # VIGENTE — 20/12/2026 | 140A.2 publicada, base confirmada
 A-20261220-004. 7a4168bde6006e7bd23fe460f268c12eaf877d3d fuente; 2ea54619f696bc564a6182edab1572d0041d0689 distribución play/godot, 3069 rutas, gate 50690868116 validate + publish SUCCESS (94 críticas), auditoría extendida pendiente. Las tareas autorizadas de la cabecera inmediatamente siguiente permanecen **exactamente vigentes**; no se asignan duplicados ni se cambia propiedad. B conserva base propia, C puede trabajar sobre fuente A confirmada; Gemini/Antigravity usan distribución exacta para QA/diferencial. No tocar play directamente. C089–104 recibido; candidatos de mazmorra aún requieren motor real.
 
