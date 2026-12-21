@@ -1,5 +1,5 @@
 extends Node3D
-## Reuses reserved inactive POIs; no extra world collision or reward authority.
+## Reuses reserved POIs; blessing consumption is independent of regional event results.
 const Sites=preload("res://scripts/open_world_content/catalog.gd")
 const Combat=preload("res://scripts/combat.gd")
 const CONTACT:=1.6
@@ -33,7 +33,7 @@ func configure(journey,view,actor,layout:Dictionary)->void:
 	_journey=journey
 	_player=actor
 	for row in plan(layout,view.site_placements):
-		if journey.site_result(row.siteId)!="":continue
+		if journey.blessing_claimed(row.siteId):continue
 		var marker:=Node3D.new()
 		marker.position=view.position_for(row)
 		add_child(marker)
@@ -80,11 +80,10 @@ func advance(delta:float)->void:
 		if not Combat.clear_path(_player,marker):continue
 		if entry.kind=="healing" and _player.health.current>=_player.health.maximum:continue
 		if entry.kind=="power" and _player.skill_runtime==null:continue
-		if _journey.site_result(id)!="":
+		if _journey.blessing_claimed(id):
 			marker.hide()
 			continue
-		_journey.discover_site(id)
-		if not _journey.finish_site(id,"success"):continue
+		if not _journey.claim_blessing(id):continue
 		if entry.kind=="healing":
 			_player.health.heal(_player.health.maximum)
 			activated.emit("Fuente curativa · vida restaurada")

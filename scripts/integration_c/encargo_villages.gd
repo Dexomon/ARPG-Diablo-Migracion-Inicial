@@ -14,6 +14,7 @@ const ROUTES := "fhcrm"
 var _zone_id: String
 const EXIT := Vector3(0,0,19)
 const SPAWN := Vector3(0,.1,16)
+const TRANSIT := Vector3(5,0,19)
 const WOOD := Color("513627")
 const LAMP := Color("ffca6c")
 var _groups := {}
@@ -405,6 +406,7 @@ func build(zone: String, hero: CharacterBody3D, session_seed: int = 0) -> void:
 				var height := rng.randf_range(2,6)
 				_horizon(p+axis*side*3.3,height,j)
 	_street(_plaza,EXIT)
+	_street(EXIT,TRANSIT)
 	_house(point(_plan.church),0,true)
 	var homes: Array = _plan.homes
 	for i in homes.size():
@@ -453,6 +455,26 @@ func build(zone: String, hero: CharacterBody3D, session_seed: int = 0) -> void:
 	_workyard(rng)
 	_batch()
 	signpost(self,EXIT,"Regresar al camino")
+	signpost(self,TRANSIT,"Piedra de viaje rápido · E")
+	var ring:=MeshInstance3D.new()
+	var torus:=TorusMesh.new()
+	torus.inner_radius=.9
+	torus.outer_radius=1.08
+	var glow:=StandardMaterial3D.new()
+	glow.albedo_color=Color("#61daef")
+	glow.emission_enabled=true
+	glow.emission=glow.albedo_color
+	torus.material=glow
+	ring.mesh=torus
+	ring.position=TRANSIT+Vector3(0,.13,0)
+	add_child(ring)
+	var obelisk:=MeshInstance3D.new()
+	var crystal:=PrismMesh.new()
+	crystal.size=Vector3(.65,1.6,.65)
+	crystal.material=glow
+	obelisk.mesh=crystal
+	obelisk.position=TRANSIT+Vector3(0,1.,0)
+	add_child(obelisk)
 	signpost(self,point(_plan.church).move_toward(_plaza,4.1),"Iglesia de "+str(_plan.name))
 
 func caption() -> String:

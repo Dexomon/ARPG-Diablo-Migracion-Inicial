@@ -15,10 +15,14 @@ const NAMES := {"crypt":"Cripta","ruins":"Ruinas","caverns":"Cavernas","world":"
 var _labels := {}
 var _rings := {}
 var _level := 1
+var _act:=0
+const Transit=preload("res://scripts/integration/settlement/transit_catalog.gd")
+const BANNERS=[Color("#688c64"),Color("#b87747"),Color("#81b8c7"),Color("#b39b6b"),Color("#8f76b4")]
 var detailed_objects := 0
 
-func configure(level: int) -> void:
+func configure(level: int,act:int=0) -> void:
 	_level = level
+	_act=clampi(act,0,4)
 
 func _ready() -> void:
 	var district := District.new()
@@ -27,13 +31,15 @@ func _ready() -> void:
 	district.install(City,Plan.TOWN,EXTENT*2,EXTENT*2)
 	for row in Plan.TOWN.buildings:
 		if district.find_child(row[0],true,false) is MeshInstance3D: detailed_objects += 1
+	var biome:String=["forest","ash","frost","citadel","abyss"][_act]
+	var prop:String=Detail.KIT[biome][0]
 	for point in Plan.TOWN.trees:
 		var tree := MeshInstance3D.new()
-		tree.mesh = Detail.model_mesh("forest_oak")
+		tree.mesh = Detail.model_mesh(prop)
 		if tree.mesh==null:
 			tree.free()
 			continue
-		tree.material_override = Detail.prop_material("forest_oak","forest")
+		tree.material_override = Detail.prop_material(prop,biome)
 		tree.position = Vector3(point[0],0,point[1])
 		tree.scale = Vector3.ONE*.78
 		add_child(tree)
@@ -43,6 +49,27 @@ func _ready() -> void:
 	_neighbors("StreetLife",Streets.REFUGE)
 	_neighbors("QuarterLife",Streets.QUARTERS)
 	update_level(_level)
+	# Regional identity and service hub; preserve established walkable layout.
+	var label:=Label3D.new()
+	label.text=Transit.REFUGES[_act]
+	label.position=Vector3(0,4.3,0)
+	label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	label.font_size=52
+	label.outline_size=9
+	label.modulate=BANNERS[_act].lightened(.35)
+	add_child(label)
+	for x in [-3.0,3.0]:
+		var flag:=MeshInstance3D.new()
+		var mesh:=PlaneMesh.new()
+		mesh.size=Vector2(1.0,2.7)
+		mesh.orientation=PlaneMesh.FACE_Z
+		var mat:=StandardMaterial3D.new()
+		mat.albedo_color=BANNERS[_act]
+		mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+		mesh.material=mat
+		flag.mesh=mesh
+		flag.position=Vector3(x,2.7,-1.2)
+		add_child(flag)
 
 func _neighbors(group_name: String, circuits: Array) -> void:
 	var life := TownLife.new()

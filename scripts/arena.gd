@@ -146,6 +146,10 @@ var waypoint_guide:=false
 var _waypoint_material:StandardMaterial3D
 var _waypoint_sign:Label3D
 var waypoint_zones:Array=[]
+const Transit=preload("res://scripts/integration/settlement/transit_catalog.gd")
+var settlement_transit:Array=[]
+var _refuge_act:=0
+var _network_revision:=0
 var waypoint_revision:=0
 
 const RegionPanel = preload("res://scripts/world/region_panel.gd")
@@ -296,6 +300,7 @@ func _ready() -> void:
 		display_name = restored.displayName
 		appearance = restored.appearance
 		waypoint_zones=restored.waypointZones
+		settlement_transit=restored.get("settlementTransit",[])
 		inventory = restored.inventory
 		workshop = restored.workshop
 		difficulty = restored.difficulty
@@ -521,6 +526,8 @@ func _ready() -> void:
 		waypoint_panel=WaypointPanel.new()
 		waypoint_panel.snapshot=_waypoint_snapshot
 		waypoint_panel.request=_waypoint_intent
+		waypoint_panel.network_snapshot=_network_snapshot
+		waypoint_panel.network_request=_network_request
 		add_child(waypoint_panel)
 		local_region_panel = LocalRegionPanel.new()
 		local_region_panel.toggle_route=func(value:bool):
@@ -619,7 +626,9 @@ func _fit_minimaps() -> void:
 		map.offset_top=-side-8
 		map.queue_redraw()
 
-func _build_refuge() -> void:
+func _build_refuge(act:int=-1,preserve_vitals:bool=false) -> void:
+	if act>=0:_refuge_act=clampi(act,0,4)
+	elif not region_layout.is_empty():_refuge_act=clampi(int(RegionBridge.Catalog.get_region(region_layout.get("zoneId","")).get("actIndex",_refuge_act)),0,4)
 	interior_view = null
 	if region_journey!=null: region_journey.park_at_refuge()
 	region_journey = null
@@ -632,15 +641,20 @@ func _build_refuge() -> void:
 	_refuge_pending = false
 	remaining = 0
 	refuge_view = RefugeView.new()
-	refuge_view.configure(inventory.level)
+	refuge_view.configure(inventory.level,_refuge_act)
+	if _refuge_act>0:_world_env.environment=RegionView.Presentation.make_environment(["forest","ash","frost","citadel","abyss"][_refuge_act])
 	_zone = refuge_view
 	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_zone)
 	_build_waypoint(Vector3.ZERO)
-	player.reset_expedition(RefugeView.SPAWN)
+	if preserve_vitals:
+		player.global_position=RefugeView.SPAWN
+		player.velocity=Vector3.ZERO
+		player.active=true
+	else:player.reset_expedition(RefugeView.SPAWN)
 	refuge_map.show()
 	refuge_map.update_marker(player.global_position,inventory.level)
-	hud.notice.text = "Acercate a una puerta · E"
+	hud.notice.text = Transit.REFUGES[_refuge_act]+" · Acercate a una puerta · E"
 	_campaign_visit("town")
 
 var _return_time:=0.0
@@ -746,6 +760,140 @@ func _waypoint_intent(intent:Dictionary)->void:
 		_begin_field_return()
 		return
 	waypoint_panel.refresh()
+
+func _network_current()->String:
+	if is_instance_valid(_village) and region_journey!=null:return "village/"+region_journey.zone()
+	if in_refuge and interior_view==null:return Transit.hub(_refuge_act)
+	if region_journey!=null:return region_journey.zone()
+	return ""
+
+func _network_contact()->bool:
+	if not calibrated or admin_training or _transitioning or _save_blocked or not player.health.alive() or interior_view!=null or dungeon_run!=null or _return_time>0:return false
+	if is_instance_valid(_village):
+		return player.global_position.distance_to(_village.to_global(Village.TRANSIT))<2.4
+	if in_refuge:return _near_waypoint()
+	return region_journey!=null and not _network_current().is_empty() and _near_waypoint() and _road_safe() and _network_current() in waypoint_zones
+
+func _network_snapshot()->Dictionary:
+	_network_revision+=1
+	var current:=_network_current()
+	var meta:=Transit.get_stop(current)
+	var rows:Array=[]
+	var contact:=_network_contact()
+	var source_open:=Transit.unlocked(current,waypoint_zones,settlement_transit,_admin_unlock)
+	for act in range(5):
+		for stop in Transit.stops(act):
+			var unlocked:=Transit.unlocked(stop.id,waypoint_zones,settlement_transit,_admin_unlock)
+			var allowed:bool=unlocked and contact and source_open and stop.id!=current and (_admin_unlock or inventory.level>=stop.level)
+			var reason:="Viaje disponible" if allowed else ("Estás aquí" if stop.id==current else ("Visitá y activá su piedra" if not unlocked else ("Requiere nivel %d"%stop.level if inventory.level<stop.level and not _admin_unlock else "Acercate a una piedra activa")))
+			rows.append(stop.merged({"unlocked":unlocked,"here":stop.id==current,"allowed":allowed,"reason":reason}))
+	return {"revision":_network_revision,"act":int(meta.get("act",RegionBridge.Catalog.get_region(region_layout.get("zoneId","")).get("actIndex",_refuge_act))),"location":meta.get("name",RegionBridge.World.display_name(current)),"notice":"Piedra en contacto" if contact else "Mapa de consulta · viaje desde una piedra","stops":rows}
+
+func _activate_settlement(id:String)->bool:
+	if id=="town" or id in settlement_transit:return true
+	if not Transit.valid_discoveries(settlement_transit+[id]):return false
+	settlement_transit.append(id)
+	if _save_allowed and not save_character():
+		settlement_transit.pop_back()
+		return false
+	return true
+
+func _network_request(intent:Dictionary)->Dictionary:
+	if intent.size()!=2 or intent.get("revision")!=_network_revision or not intent.get("id") is String or not waypoint_panel.panel.visible or not get_tree().paused:
+		return _admin_result(false,"Solicitud de tránsito vencida.")
+	var id:String=intent.id
+	var current:=_network_current()
+	var target:=Transit.get_stop(id)
+	if target.is_empty() or current==id or not _network_contact() or not Transit.unlocked(current,waypoint_zones,settlement_transit,_admin_unlock) or not Transit.unlocked(id,waypoint_zones,settlement_transit,_admin_unlock):
+		return _admin_result(false,"Piedra no disponible o destino sin descubrir.")
+	if not _admin_unlock and inventory.level<target.level:return _admin_result(false,"Requiere mayor nivel.")
+	if _network_travel(target):return _admin_result(true,"Viaje realizado.")
+	return _admin_result(false,"No se pudo preparar el viaje. Se conserva la ubicación.")
+
+func _network_travel(target:Dictionary)->bool:
+	var destination:String=target.anchor
+	var current_anchor:String=region_journey.zone() if region_journey!=null else "town"
+	# Same region: move between the annex and its physical stone without
+	# replacing the regional map or replaying any reward.
+	if destination==current_anchor and destination!="town":
+		if _save_allowed and not save_character():return false
+		_close_panels()
+		if target.kind=="village" and not is_instance_valid(_village):return _enter_village_from_transit()
+		if target.kind=="field" and is_instance_valid(_village):
+			_leave_village()
+			if is_instance_valid(waypoint_node):
+				player.global_position=waypoint_node.global_position+Vector3(0,.1,0)
+				_snap_camera()
+				return true
+		return false
+	var journey:RegionBridge=_world_session
+	var fresh:=journey==null
+	if fresh and destination!="town":
+		journey=RegionBridge.new()
+		if not journey.configure("world:"+Crypto.new().generate_random_bytes(16).hex_encode(),randi(),next_difficulty):return false
+	journey=journey if destination!="town" or current_anchor!="town" else null
+	var prep:Dictionary={}
+	var view
+	# No separate mode or map graph is installed; the existing route attests a
+	# one-time, validated destination. Preparation is side-effect free.
+	if journey!=null:
+		journey.difficulty=next_difficulty
+		journey.campaign=campaign
+		if _admin_active:journey.enable_admin(_admin_unlock)
+		journey.travel.permit_settlement(destination)
+		prep=journey.prepare(destination,inventory.level,battle,false,true)
+		if not prep.is_empty() and destination!="town":
+			view=RegionView.new()
+			if not view.configure(prep.layout):
+				view.free()
+				view=null
+				prep={}
+		if prep.is_empty():
+			journey.travel.permit_settlement("")
+			return false
+	if _save_allowed and not save_character():
+		if is_instance_valid(view):view.free()
+		if journey!=null:journey.travel.permit_settlement("")
+		return false
+	if journey!=null and is_instance_valid(discovery):discovery.cancel()
+	if journey!=null and not journey.commit(prep,inventory.level,battle):
+		if is_instance_valid(view):view.free()
+		journey.travel.permit_settlement("")
+		return false
+	_transitioning=true
+	_close_panels()
+	if destination=="town":
+		_dispose_world()
+		_fresh_run("refuge")
+		_build_refuge(target.act,true)
+		player.global_position=Vector3(0,.1,0)
+		_snap_camera()
+	else:
+		_forget_promoted(prep)
+		region_journey=journey
+		if fresh:
+			_world_session=journey
+			_trip_salt=Time.get_ticks_usec()
+			_fresh_run("region")
+			_world_rewards=reward_issuer
+			_world_run_id=_run_id
+		elif in_refuge:
+			_fresh_run("region")
+			reward_issuer=_world_rewards
+			_run_id=_world_run_id
+		_enter_region(prep,view,false,target.kind=="field")
+		if target.kind=="village":_enter_village_from_transit()
+	_transitioning=false
+	hud.notice.text="Viaje rápido · "+str(target.name)
+	return true
+
+func _enter_village_from_transit()->bool:
+	if not is_instance_valid(_village_sign) or is_instance_valid(_village) or region_journey==null:return false
+	# The anchor map is loaded normally; the safe annex remains the destination.
+	player.global_position=_village_sign.global_position+Vector3(0,.1,0)
+	_open_village(true)
+	return true
+
 
 func _return_safe() -> bool:
 	return region_journey != null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and _road_safe()
@@ -973,7 +1121,7 @@ func _pause_destinations() -> Dictionary:
 	for id in targets:
 		result[id]=is_instance_valid(targets[id])
 	result.activities=result.activities and region_journey==null and interior_view==null and not admin_training
-	result.world=result.world and not admin_training and not is_instance_valid(_village)
+	result.world=result.world and not admin_training
 	result.local=result.local and region_journey!=null and not is_instance_valid(_village)
 	return result
 
@@ -982,7 +1130,7 @@ func _navigate_pause(id: String) -> void:
 	_toggle_menu(_pause_targets()[id])
 
 func _pause_context() -> Dictionary:
-	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else ("Refugio" if in_refuge else (RegionBridge.World.display_name(region_layout.zoneId) if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
+	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else (Transit.REFUGES[_refuge_act] if in_refuge else (_village.caption() if is_instance_valid(_village) else RegionBridge.World.display_name(region_layout.zoneId) if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
 	var warning := "Se guardará el personaje. La sesión de mapas y el botín sin recoger se perderán." if _save_allowed else ("ADMIN: se descartarán las modificaciones de prueba y se conservará tu perfil previo." if _admin_active else "Modo sin guardado: el personaje y la sesión se descartarán.")
 	if campaign != null: warning += " El diario se guardará con el personaje." if _save_allowed else " El diario de campaña no se conservará."
 	if _save_allowed and _save_blocked: warning = "El checkpoint está bloqueado; no se podrá regresar guardando."
@@ -2053,6 +2201,10 @@ func _enter_village() -> bool:
 		return false
 	if player.skill_runtime!=null and player.skill_runtime.channeling():
 		return false
+	_open_village(false)
+	return true
+
+func _open_village(via_transit:bool) -> void:
 	_village_origin = player.global_position
 	_village_zoom = camera.size
 	camera.size = 17.0
@@ -2063,18 +2215,18 @@ func _enter_village() -> bool:
 	_zone.process_mode = Node.PROCESS_MODE_DISABLED
 	_zone.hide()
 	region_map.hide()
+	if is_instance_valid(discovery):discovery.suspend_view()
 	_village = Village.new()
 	_village.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_village.position = Vector3(2048,0,2048)
 	add_child(_village)
 	_village.build(region_journey.zone(),player,region_journey.seed)
-	player.global_position = _village.to_global(Village.SPAWN)
+	player.global_position = _village.to_global(Village.TRANSIT+Vector3(0,.1,0) if via_transit else Village.SPAWN)
 	player.reset_physics_interpolation()
 	_snap_camera()
 	hud.clear_ground_loot()
 	hud.set_return_available(false,0)
 	hud.notice.text = _village.caption()
-	return true
 
 func _leave_village() -> void:
 	if not is_instance_valid(_village):
@@ -2094,6 +2246,14 @@ func _leave_village() -> void:
 	_snap_camera()
 	hud.notice.text = "De vuelta en el camino"
 
+func _interact_village_stone()->bool:
+	if not is_instance_valid(_village) or not _network_contact() or player.inventory_open or get_tree().paused:return false
+	var stop:String="village/"+str(region_journey.zone())
+	if not _activate_settlement(stop):return false
+	if is_instance_valid(waypoint_panel.tabs):waypoint_panel.tabs.current_tab=0
+	_toggle_menu(waypoint_panel)
+	return true
+
 func _visit_tick(delta: float) -> void:
 	if Input.is_action_just_pressed("close_menu"):
 		if is_instance_valid(pause_menu) and pause_menu.back_to_pause(): return
@@ -2105,7 +2265,17 @@ func _visit_tick(delta: float) -> void:
 	if player.inventory_open or get_tree().paused:
 		return
 	_update_camera(delta)
-	hud.set_quest(_village.caption(),"E · Hablar junto a los puestos   H · Volver al camino")
+	hud.set_quest(_village.caption(),"E · Hablar o piedra de viaje  G · Mapa de Edran  H · Camino")
+	if Input.is_action_just_pressed("world_map"):
+		_toggle_menu(waypoint_panel)
+		return
+	if _network_contact():
+		var stop:String="village/"+str(region_journey.zone())
+		hud.set_interaction(_prompt("Piedra · viajar" if Transit.unlocked(stop,waypoint_zones,settlement_transit,_admin_unlock) else "Activar piedra de "+str(Village.PLACES[region_journey.zone()].name)))
+		if Input.is_action_just_pressed("interact"):
+			_interact_village_stone()
+		if Input.is_action_just_pressed("refuge"):_leave_village()
+		return
 	var index := _village.contact()
 	var prompt := {}
 	if index==-2:
@@ -2118,6 +2288,18 @@ func _visit_tick(delta: float) -> void:
 	elif index>=0 and Input.is_action_just_pressed("interact"):
 		_village_talk.prepare(_village.caption(),_village.line(index),_village.history(),_village.roads())
 		_toggle_menu(_village_talk)
+
+func _event_contact_wins(nearest:Node3D)->bool:
+	if region_journey==null or not is_instance_valid(discovery) or not is_instance_valid(nearest):return false
+	return discovery.interaction_distance()<=player.global_position.distance_to(nearest.global_position)+.04
+
+func _interact_discovery()->bool:
+	if not is_instance_valid(discovery):return false
+	var message:String=discovery.interact()
+	if message.is_empty():return false
+	hud.notice.text=message
+	region_map.set_sites(region_view.site_placements,region_journey.discovered_sites())
+	return true
 
 func _interaction_prompt() -> Dictionary:
 	_ground_selected=null
@@ -2148,6 +2330,7 @@ func _interaction_prompt() -> Dictionary:
 			return _prompt("Entrar · "+RefugeView.NAMES[id])
 		return {}
 	var nearest := _nearest_interactable()
+	if _event_contact_wins(nearest):return _prompt("Examinar · "+discovery.nearby_hint().trim_prefix("E · "))
 	if nearest is Pickup:
 		_ground_selected=nearest
 		if inventory.bag_count() >= inventory.capacity: return _prompt("Inventario lleno",false)
@@ -2194,6 +2377,7 @@ func _interact_impl() -> bool:
 	if _near_village() and not _near_waypoint():
 		return _enter_village()
 	if _near_waypoint() and waypoint_panel!=null:
+		if in_refuge and not _activate_settlement(Transit.hub(_refuge_act)):return false
 		if region_journey!=null and not _return_safe():
 			hud.notice.text="Despejá la zona para activar la piedra.";return false
 		if region_journey!=null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and region_journey.zone() not in waypoint_zones:
@@ -2241,6 +2425,7 @@ func _interact_impl() -> bool:
 			return true
 		return false
 	var nearest := _nearest_interactable()
+	if _event_contact_wins(nearest) and _interact_discovery():return true
 	if nearest != null and nearest.interact(inventory,player.global_position):
 		if nearest is Pickup:
 			audiovisual.collected_item(nearest.payload)
@@ -2251,12 +2436,7 @@ func _interact_impl() -> bool:
 	if region_journey != null:
 		var destination: String = region_view.nearby(player)
 		if not destination.is_empty(): return _travel_region(destination)
-		if is_instance_valid(discovery):
-			var message: String = discovery.interact()
-			if not message.is_empty():
-				hud.notice.text = message
-				region_map.set_sites(region_view.site_placements,region_journey.discovered_sites())
-				return true
+		if _interact_discovery():return true
 		if is_instance_valid(region_view.encounters):
 			var visit: Dictionary = region_view.encounters.interact()
 			if not visit.is_empty():
@@ -2279,7 +2459,7 @@ func _save_character_impl() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
-	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name,character_id,waypoint_zones,player.appearance)
+	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name,character_id,waypoint_zones,player.appearance,settlement_transit)
 	FieldMemory.journal_only(profile)
 	# Revalidate before writing, including all generated originals and histories.
 	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class,character_id).is_empty():
@@ -2506,7 +2686,7 @@ func _process(delta: float) -> void:
 	elif in_refuge:
 		refuge_map.set_objective(campaign.refuge_marker())
 		refuge_map.update_marker(player.global_position,inventory.level)
-		hud.set_quest("REFUGIO · " + campaign.hint(),campaign.guidance("town"))
+		hud.set_quest(str(Transit.REFUGES[_refuge_act])+" · "+campaign.hint(),campaign.guidance("town"))
 	else:
 		hud.set_quest(journal.description("arena_training"))
 

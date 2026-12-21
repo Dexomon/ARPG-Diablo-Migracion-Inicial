@@ -8,7 +8,10 @@ const FAMILIES:=[
 	["clear","camp","combat",[["scout","inspect",1,30],["clear","defeat",8,90]]],
 	["rescue","shelter","rescue",[["locate","inspect",1,40],["escort","rescue",3,80],["return","interact",1,35]]],
 	["relic","shrine","research",[["read","inspect",2,50],["study","inspect",3,60],["seal","interact",1,30]]],
-	["roaming","watchtower","encounter",[["trail","inspect",2,45],["meet","defeat",4,65],["signal","interact",1,30]]]]
+	["roaming","watchtower","encounter",[["trail","inspect",2,45],["meet","defeat",4,65],["signal","interact",1,30]]],
+	["survey","ruin","research",[["survey","inspect",2,45],["register","interact",1,35]]],
+	["cipher","secret","research",[["clues","inspect",2,50],["decode","interact",1,35]]],
+	["route","entrance","exploration",[["survey","inspect",2,45],["signpost","interact",1,35]]]]
 static func _make(act:int,row:Array)->Dictionary:
 	var zones:Array[String]=[]
 	for region in Regions.list_regions():

@@ -1,4 +1,5 @@
 extends RefCounted
+const Transit=preload("res://scripts/integration/settlement/transit_catalog.gd")
 const Look = preload("res://scripts/character/appearance.gd")
 ## Validation and reconstruction happen on new authorities before Arena attaches
 ## a single signal. No partial loading to a running character.
@@ -17,7 +18,7 @@ const Skills = preload("res://scripts/integration/skill_authority.gd")
 const CORE_BASE := "loot-2.0-007D.1/gems-2.0-007E.1/economy-2.0-007F.1"
 const CORE := CORE_BASE + "/resonance-2.0-007G3.1"
 
-static func capture(progression, inventory, workshop, difficulty: int, paragon, passive = null, skills = null, campaign = null, display_name: String = "", character_id: String = "", waypoints: Array = [], appearance: Dictionary = {}) -> Dictionary:
+static func capture(progression, inventory, workshop, difficulty: int, paragon, passive = null, skills = null, campaign = null, display_name: String = "", character_id: String = "", waypoints: Array = [], appearance: Dictionary = {}, settlements: Array = []) -> Dictionary:
 	if not workshop.ready() or inventory.mode() != "loot2" or difficulty not in [0,1,2,3] or not Classes.valid(inventory.character_class): return {}
 	var authority = passive
 	if authority == null:
@@ -41,6 +42,8 @@ static func capture(progression, inventory, workshop, difficulty: int, paragon, 
 	if not display_name.is_empty(): result.displayName = display_name
 	if not character_id.is_empty(): result.characterId=character_id
 	if not waypoints.is_empty():result.waypointZones=waypoints.duplicate()
+	if not Transit.valid_discoveries(settlements): return {}
+	if not settlements.is_empty(): result.settlementTransit=settlements.duplicate()
 	if not Look.valid(inventory.character_class,appearance): return {}
 	if not appearance.is_empty(): result.appearance=Look.normalized(inventory.character_class,appearance)
 	var favorites: Array=workshop.favorite_ids()
@@ -75,6 +78,8 @@ static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expe
 	if input.schema == SCHEMA and (not input.get("campaign") is Dictionary or input.campaign.is_empty()): return {}
 	var waypoints:Variant=input.get("waypointZones",[])
 	if not waypoints is Array or waypoints.size()>5:return {}
+	var settlements:Variant=input.get("settlementTransit",[])
+	if not Transit.valid_discoveries(settlements) or (input.schema!=SCHEMA and input.has("settlementTransit")):return {}
 	var seen:Dictionary={}
 	for z in waypoints:
 		if not z is String or z not in ["f0","f1","f2","f3","f4"] or seen.has(z):return {}
@@ -98,4 +103,4 @@ static func reconstruct(input: Dictionary, loot, equipment, run_id: String, expe
 	if not passive.configure(input.cls,progress,input.get("passiveAtlas",""),character_id): return {}
 	var skills=Skills.new()
 	if not skills.configure(input.cls,progress,input.get("skillLoadout"),character_id): return {}
-	return {"appearance":Look.normalized(input.cls,input.get("appearance",{})),"waypointZones":waypoints.duplicate(),"displayName":input.get("displayName",""),"campaign":campaign,"skills":skills,"passive":passive,"progression":progress,"paragon":paragon,"inventory":inv,"workshop":workshop,"difficulty":int(difficulty)}
+	return {"appearance":Look.normalized(input.cls,input.get("appearance",{})),"waypointZones":waypoints.duplicate(),"settlementTransit":settlements.duplicate(),"displayName":input.get("displayName",""),"campaign":campaign,"skills":skills,"passive":passive,"progression":progress,"paragon":paragon,"inventory":inv,"workshop":workshop,"difficulty":int(difficulty)}

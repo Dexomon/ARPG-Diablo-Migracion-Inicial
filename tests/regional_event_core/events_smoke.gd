@@ -32,7 +32,7 @@ func _initialize()->void:
 	var ids:={}
 	for region in Regions.list_regions():
 		var events:=Cat.list_for_zone(region.zoneId)
-		check(events.size()==5,"families")
+		check(events.size()==8,"families")
 		for spec in events:
 			ids[spec.id]=true
 			check(spec==Cat.get_event(spec.id) and spec.minLevel==region.minLevel,"lookup")
@@ -51,7 +51,7 @@ func _initialize()->void:
 			check(State.apply(s,e,bad).is_empty(),"level")
 			bad=a.duplicate(true);bad.visitId="other"
 			check(State.apply(s,e,bad).is_empty(),"visit isolation")
-			bad=a.duplicate(true);bad.occurrences[e.id].siteId="site/f0/secret"
+			bad=a.duplicate(true);bad.occurrences[e.id].siteId="site/f0/unknown"
 			check(State.apply(s,e,bad).is_empty(),"proof site")
 			s=step(s,a,e)
 			check(s.status=="active","active")
@@ -96,7 +96,7 @@ func _initialize()->void:
 			check(State.apply(s,e,a).is_empty(),"clock rewind")
 			e=make_event(s,a,"abandon",0,100);s=step(s,a,e)
 			check(s.status=="failure","exit cancellation")
-	check(ids.size()==25 and Cat.list_for_zone("town").is_empty(),"25 events")
+	check(ids.size()==40 and Cat.list_for_zone("town").is_empty(),"40 events")
 	check(State.empty("fake","visit","site/f0/camp").is_empty(),"unknown")
 	check(State.empty("event/forest/clear","visit","site/f1/camp").is_empty(),"cross biome")
 	print("REGIONAL_EVENTS: ",checks-failed,"/",checks," | ",ids.size()," events")
