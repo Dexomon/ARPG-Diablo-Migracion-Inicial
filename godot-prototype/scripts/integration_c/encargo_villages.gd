@@ -469,6 +469,7 @@ class Dialogue extends CanvasLayer:
 	const Style = preload("res://scripts/ui/obsidian/menu.gd")
 	var panel: PanelContainer
 	var _content: VBoxContainer
+	var _close_button: Button
 
 	func _ready() -> void:
 		layer = 15
@@ -488,8 +489,14 @@ class Dialogue extends CanvasLayer:
 		Style.label(section,memory,Style.INK,16)
 		Style.label(section,"Otros caminos del acto",Style.ACCENT,18)
 		Style.label(section,paths,Style.INK,16)
-		var button := Style.button(section,"Despedirse",panel.hide)
-		button.grab_focus.call_deferred()
+		_close_button = Style.button(section,"Despedirse",panel.hide)
+		_focus_latest.call_deferred()
+
+	# Rebuilding a conversation can detach the previous button before the
+	# deferred call executes. Focus only the current, visible control.
+	func _focus_latest() -> void:
+		if is_instance_valid(_close_button) and _close_button.is_inside_tree() and panel.visible:
+			_close_button.grab_focus()
 
 	func toggle() -> void:
 		panel.visible = not panel.visible
