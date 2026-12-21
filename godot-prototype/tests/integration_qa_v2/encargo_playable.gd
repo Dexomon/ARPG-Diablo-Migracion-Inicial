@@ -79,6 +79,7 @@ func _run() -> void:
 			{"cls":"monje"},{"face":2},{"haircut":3},{"bonus":1}]:
 		_check(not Look.valid("guerrero",sample.merged(patch,true)),"bad lineage "+str(patch))
 	var source := {"life":100,"speed":100,"restore":100}
+	_check(Affinities.changes("human").is_empty() and Affinities.preview("human",source)==source,"neutral")
 	var after := Affinities.preview("tharun",source)
 	_check(after=={"life":103.0,"speed":98.0,"restore":100.0} and source.life==100,"sandbox")
 	_check(Affinities.preview("orvel",{"life":INF}).is_empty(),"infinite")

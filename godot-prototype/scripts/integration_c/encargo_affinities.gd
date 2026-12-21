@@ -18,7 +18,7 @@ const METRICS := {
 }
 ## First three strengths, last three tradeoffs. No permanent penalties to XP or loot.
 const PROPOSALS := {
-	"human":["restore","heal","recovery","armor","resist","crit"],
+	"human":[],
 	"orvel":["armor","life","hit","speed","dodge","sprint"],
 	"lethari":["crit","dodge","recovery","life","armor","heal"],
 	"sairen":["resist","restore","sprint","armor","hit","crit"],
@@ -42,7 +42,7 @@ static func changes(key: String) -> Dictionary:
 	if not PROPOSALS.has(key):
 		return {}
 	var result := {}
-	for i in 6:
+	for i in PROPOSALS[key].size():
 		var id: String = PROPOSALS[key][i]
 		var metric: Array = METRICS[id]
 		result[id] = int(metric[1])*int(metric[2])*(1 if i<3 else -1)
@@ -51,7 +51,7 @@ static func changes(key: String) -> Dictionary:
 static func preview(key: String, reference: Dictionary) -> Dictionary:
 	# Fractions are relative, including critical damage. No rounding or caps here.
 	var percentages := changes(key)
-	if percentages.is_empty() or reference.is_empty():
+	if not PROPOSALS.has(key) or reference.is_empty():
 		return {}
 	var values := {}
 	for id in reference:
@@ -68,6 +68,7 @@ static func describe(key: String, strengths: bool) -> String:
 	var rows := PackedStringArray()
 	if not PROPOSALS.has(key):
 		return ""
+	if key=="human": return ""
 	var start := 0 if strengths else 3
 	var percentages := changes(key)
 	for i in range(start,start+3):

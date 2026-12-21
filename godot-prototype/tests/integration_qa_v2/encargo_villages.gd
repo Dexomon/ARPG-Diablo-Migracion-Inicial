@@ -36,4 +36,4 @@ func _check() -> void:
 		scene.free()
 	dialogue.free()
 	visitor.free()
-	quit(0 if residents.size()==75 and Village.PLACES.size()==25 else 1)
+	quit(0 if residents.size()==100 and Village.PLACES.size()==25 else 1)

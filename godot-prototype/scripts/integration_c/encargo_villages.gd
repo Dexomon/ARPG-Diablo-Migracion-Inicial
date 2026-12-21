@@ -1,6 +1,9 @@
 extends Node3D
 ## A visit is an annex of the current region. No new world IDs or map unlocks.
 const Citizen = preload("res://scripts/integration_c/encargo_citizen.gd")
+const Districts = preload("res://scripts/integration_c/encargo_districts.gd")
+var _wardrobe := RandomNumberGenerator.new()
+var _street_index := 0
 const Lineages = preload("res://scripts/integration_c/encargo_lineages.gd")
 const SURVEYOR_OFFSET := Vector3(-.5,0,-7.5)
 const Roster = preload("res://scripts/towns_c/roster.gd")
@@ -298,8 +301,18 @@ func _villager(rng: RandomNumberGenerator, pos: Vector3, route: Array, speaker: 
 	if speaker>=0:
 		profile[13] = _plan.colors[2] if speaker!=1 else _plan.colors[1]
 		profile[14] = _plan.colors[3]
-	var key := Lineages.local_key(_zone_id,speaker,_people.size())
-	actor.dress_local(profile,key,_people.size()+_act*5)
+	var key: String
+	var variation := _people.size()+_act*5
+	if speaker==3:
+		key = Districts.WORKS[_zone_id].key
+	else:
+		key = Lineages.local_key(_zone_id,speaker,_street_index)
+	if speaker<0:
+		# Keep consuming the historic RNG above so the first three contacts never change.
+		_street_index += 1
+		profile = Roster.resident(_wardrobe)
+		variation = _wardrobe.randi_range(0,23)
+	actor.dress_local(profile,key,variation)
 	actor.position = pos
 	actor.rotation.y = atan2(_plaza.x-pos.x,_plaza.z-pos.z)
 	var row := {"actor":actor,"route":route,"index":0,"wait":rng.randf_range(.4,2.8),
@@ -311,7 +324,7 @@ func _villager(rng: RandomNumberGenerator, pos: Vector3, route: Array, speaker: 
 		var locality := str(_act) if _zone_id.begins_with("f") else _zone_id
 		actor.set_meta("resident_id","village/%s/%d"%[locality,speaker])
 		var label := Label3D.new()
-		label.text = _plan.locals[speaker][0]
+		label.text = line(speaker)[0]
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.font_size = 26
 		label.pixel_size = .009/actor.scale.y
@@ -319,7 +332,46 @@ func _villager(rng: RandomNumberGenerator, pos: Vector3, route: Array, speaker: 
 		label.modulate = Color("ffe0a1")
 		actor.add_child(label)
 
-func build(zone: String, hero: CharacterBody3D) -> void:
+func _workyard(rng: RandomNumberGenerator) -> void:
+	var yard: Dictionary = Districts.WORKS[_zone_id]
+	var yaw := deg_to_rad(float(yard.angle))
+	var out := Vector3(sin(yaw),0,cos(yaw))
+	var side := Vector3(out.z,0,-out.x)
+	var post := _plaza+out*8
+	var bench := post+out*1.25
+	_street(_plaza,post)
+	_villager(rng,post,[],3)
+	for signum in [-1,1]:
+		var end: Vector3 = post+side*(1.6*signum)-out*.4
+		_villager(rng,end,[end,end-out*1.3])
+		_part(bench+side*(1.18*signum)+Vector3.UP*1.18,Vector3(.13,2.36,.13),WOOD,yaw)
+	_part(bench+Vector3.UP*2.38,Vector3(2.86,.16,1.56),_roof,yaw)
+	_part(bench+Vector3.UP*2.1+out*.04,Vector3(2.28,.28,.07),_accent,yaw)
+	_part(bench+Vector3.UP*.41,Vector3(2.15,.82,.8),WOOD,yaw)
+	_part(bench+Vector3.UP*.87,Vector3(2.36,.11,.91),_wall,yaw)
+	for i in 3:
+		var p := bench+side*((i-1)*.63)+Vector3.UP*.93
+		match yard.craft:
+			"signals":
+				_part(p+Vector3.UP*.36,Vector3(.07,.72,.07),WOOD)
+				_part(p+Vector3.UP*(.54+.1*i),Vector3(.39,.26,.39),LAMP,yaw,"round")
+			"trees":
+				_part(p+Vector3.UP*.14,Vector3(.5,.28,.5),_roof,yaw,"round")
+				_part(p+Vector3.UP*.47,Vector3(.49,.53+i*.12,.49),Color("608344"),yaw,"spire")
+			"water":
+				_part(p+Vector3.UP*.18,Vector3(.57,.36,.57),_wall,yaw,"round")
+				_part(p+Vector3.UP*.37,Vector3(.46,.03,.46),Color("458999"),yaw,"round")
+			"archive":
+				for j in range(i+2):
+					_part(p+Vector3.UP*(.06+j*.12),Vector3(.5,.11,.42),_accent if j%2 else _roof,yaw+j*.09)
+			"kiln":
+				_part(p+Vector3.UP*.21,Vector3(.54,.42,.54),Color("a34d32"),yaw,"round")
+				_part(p+Vector3.UP*.46,Vector3(.37,.16,.37),Color("ed9646"),yaw,"round")
+			"stores":
+				_part(p+Vector3.UP*.29,Vector3(.51,.58,.52),_wall,yaw)
+				_part(p+Vector3.UP*.29,Vector3(.54,.1,.55),_accent,yaw)
+
+func build(zone: String, hero: CharacterBody3D, session_seed: int = 0) -> void:
 	_hero = hero
 	_zone_id = zone
 	_plan = PLACES[zone]
@@ -332,6 +384,7 @@ func build(zone: String, hero: CharacterBody3D) -> void:
 	rng.seed = 8017+_act*117+ROUTES.find(zone.left(1))*541
 	_part(Vector3(0,-.14,0),Vector3(66,.28,66),Color(_plan.colors[0]))
 	# Seed ground detail independently so changes never reshuffle the residents.
+	_wardrobe.seed = session_seed ^ rng.seed
 	var grit := RandomNumberGenerator.new()
 	grit.seed = rng.seed+97
 	for i in 340:
@@ -397,6 +450,7 @@ func build(zone: String, hero: CharacterBody3D) -> void:
 		if i==1:
 			loop.reverse()
 		_villager(rng,loop[0],loop)
+	_workyard(rng)
 	_batch()
 	signpost(self,EXIT,"Regresar al camino")
 	signpost(self,point(_plan.church).move_toward(_plaza,4.1),"Iglesia de "+str(_plan.name))
@@ -405,7 +459,8 @@ func caption() -> String:
 	return str(_plan.name)+" · "+str(_plan.square)
 
 func history() -> String:
-	return _plan.memory
+	var yard: Dictionary = Districts.WORKS[_zone_id]
+	return _plan.memory+"\n"+str(yard.name)+" · "+str(yard.person)
 
 func roads() -> String:
 	var rows := PackedStringArray()
@@ -431,6 +486,9 @@ func contact() -> int:
 	return found
 
 func line(index: int) -> Array:
+	if index==3:
+		var yard: Dictionary = Districts.WORKS[_zone_id]
+		return [yard.person,yard.line,Lineages.LOOKS[yard.key].name,Lineages.NOTES[yard.key]]
 	var row: Array = _plan.locals[index]
 	var key := Lineages.local_key(_zone_id,index,0)
 	return [row[0],row[1],Lineages.description(_zone_id,index),Lineages.NOTES[key]]
