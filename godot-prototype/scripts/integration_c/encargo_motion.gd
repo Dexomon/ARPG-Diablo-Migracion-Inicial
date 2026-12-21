@@ -53,6 +53,13 @@ static func accent(part: String, style: String, run: bool, phase: float) -> Vect
 			"blade": return Vector3(.32*lift if run else .14*second_beat,.12*side*beat,.18*side*lift)
 	return Vector3.ZERO
 
+static func _fixed_track(part: String) -> bool:
+	var name := part.to_lower()
+	for prefix in ["root","pelvis","hips","leg","thigh","shin","knee","foot","ankle","heel","toe","paw"]:
+		if name.begins_with(prefix):
+			return true
+	return false
+
 static func _build(source: Animation, style: String, run: bool) -> Animation:
 	var out := source.duplicate() as Animation
 	out.loop_mode = Animation.LOOP_LINEAR
@@ -63,8 +70,15 @@ static func _build(source: Animation, style: String, run: bool) -> Animation:
 		var path := source.track_get_path(track)
 		var part := str(path.get_subname(0)) if path.get_subname_count()>0 else str(path.get_name(path.get_name_count()-1))
 		var gel := style=="gel" and mode==Animation.TYPE_SCALE_3D and part=="body"
-		if not gel and (mode!=Animation.TYPE_ROTATION_3D or part.begins_with("leg") or part in ["root","shinL","shinR"]):
+		if not gel and (mode!=Animation.TYPE_ROTATION_3D or _fixed_track(part)):
 			continue
+		var accents: Array[Vector3] = []
+		if not gel:
+			for i in 25:
+				accents.append(accent(part,style,run,float(i)/24.0))
+			# Keep authored tracks exactly when this style adds no gesture.
+			if accents.all(func(value: Vector3): return value.is_zero_approx()):
+				continue
 		for k in range(out.track_get_key_count(track)-1,-1,-1):
 			out.track_remove_key(track,k)
 		for i in 25:
@@ -76,7 +90,7 @@ static func _build(source: Animation, style: String, run: bool) -> Animation:
 				out.scale_track_insert_key(track,stamp,scale_at*Vector3(width,1.0/(width*width),width))
 			else:
 				var q := source.rotation_track_interpolate(track,stamp)
-				var extra := Quaternion.from_euler(accent(part,style,run,phase))
+				var extra := Quaternion.from_euler(accents[i])
 				out.rotation_track_insert_key(track,stamp,(q*extra).normalized())
 	return out
 
