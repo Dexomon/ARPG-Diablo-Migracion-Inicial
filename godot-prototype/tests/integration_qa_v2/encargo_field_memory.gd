@@ -115,7 +115,7 @@ func _run() -> void:
 		game.paragon,game.passive_authority,game.player.skill_authority,game.campaign,game.display_name,
 		game.character_id,game.waypoint_zones,game.player.appearance)
 	Memory.journal_only(profile)
-	var restored := Profile.reconstruct(JSON.parse_string(JSON.stringify(profile)),game.loot_bridge,
+	var restored := Profile.reconstruct(JSON.parse_string(JSON.stringify(profile,"",false,true)),game.loot_bridge,
 		game.equipment_stats,"qa:restore",game.selected_class,game.character_id)
 	check(restored.get("waypointZones",[])==["f0"] and not profile.has("exploration"),"only transit in map save")
 	var journal := {"campaign":{"eliteBindings":[{"receiptId":""},{"receiptId":"proof"}]}}
