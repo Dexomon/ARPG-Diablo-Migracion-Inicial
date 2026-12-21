@@ -1,10 +1,14 @@
 {
-  "release": "GODOT-141A.2",
-  "distributionBase": "2ea54619f696bc564a6182edab1572d0041d0689",
-  "sourceBase": "7a4168bde6006e7bd23fe460f268c12eaf877d3d",
-  "sourceCommit": "83a3ae8fb0b80d753ab576c6312a440b7ca90b7c",
+  "release": "GODOT-143A.2",
+  "distributionBase": "1a9509caf33273dd8f07ee4ea0f194005a480413",
+  "sourceBase": "83a3ae8fb0b80d753ab576c6312a440b7ca90b7c",
+  "sourceCommit": "9a341bcba4a6798c5acb4d9f91360a64bc987210",
   "promote": true,
   "criticalSuites": [
+    "tests/integration_qa_v2/encargo_lineages.gd",
+    "tests/integration_qa_v2/encargo_playable.gd",
+    "tests/integration_qa_v2/encargo_durability_profile_a.gd",
+    "tests/integration_qa_v2/encargo_village_route_geometry_a.gd",
     "tests/integration_qa_v2/encargo_motion.gd",
     "tests/integration_qa_v2/encargo_villages.gd",
     "tests/integration_qa_v2/encargo_defeat.gd",
@@ -102,7 +106,10 @@
     "tests/skill_execution_core/gameplay.gd",
     "tests/skill_execution_core/advanced_gameplay.gd",
     "tests/skill_execution_core/effects_gameplay.gd",
-    "tests/ui/skill_gameplay_smoke.gd"
+    "tests/ui/skill_gameplay_smoke.gd",
+    "tests/integration_qa_v2/encargo_field_memory.gd",
+    "tests/campaign_gameplay/elite_smoke.gd",
+    "tests/regional_gameplay/camp_smoke.gd"
   ],
   "auditSuites": [
     "tests/world_v2/regional_difficulty_projection/smoke.gd",
