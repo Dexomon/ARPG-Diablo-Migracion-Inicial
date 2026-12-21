@@ -50,7 +50,7 @@ const PLACES := {
 		"memory": "Lúvara · En esta escuela de escucha, las tablillas de la Carta de las Dos Ventanas marcan las horas en que se puede talar."
 	},
 	"r0": {
-		"name": "Junco de Sileva",
+		"name": "Junco de Lúvara",
 		"square": "Plaza de la Compuerta",
 		"colors": [ "425e54", "a78f65", "375559", "8ecfc3" ],
 		"center": [ 0.0, -3.0 ],
@@ -58,7 +58,7 @@ const PLACES := {
 		"homes": [ [  7,  6 ], [  15,  3 ], [  10,  -6 ], [  10,  -15 ], [  -1,  -14 ], [  -10,  -15 ], [  -10,  -7 ], [  -6,  6 ] ],
 		"locals": [
 			["Dalma, herbolaria", "Con dos dedos menos de agua podríamos recoger la segunda cosecha."],
-			["Suil, redero", "Si ves una boya verde, dejala. Ahí descansan los buzos Sairen."],
+			["Suil, redero", "Si ves una boya verde, dejala. Ahí salimos a respirar los que tendemos las redes."],
 			["Ibon, guardadique", "Mi madre me dejó la palanca del dique y las quejas de todo el valle."]
 		],
 		"landmark": "sluice",
@@ -73,7 +73,7 @@ const PLACES := {
 		"church": [ 2, -14 ],
 		"homes": [ [  8,  8 ], [  16,  -1 ], [  12,  -13 ], [  -9,  -12 ], [  -13,  0 ], [  -5,  8 ] ],
 		"locals": [
-			["Aina, injertadora", "Un vecino Elyndar me enseñó a escuchar si hay agua bajo la corteza."],
+			["Aina, injertadora", "Apoyo mis raíces en la tierra. Si hay agua, siento el frescor antes de que broten las hojas."],
 			["Nes, cantero", "Clavá el pico en la veta gris y hasta las hojas tiemblan."],
 			["Milo, rastreador", "Los Vaelun pidieron que dejemos el paso del arroyo sin carros. Ya vuelven las crías."]
 		],
@@ -154,7 +154,7 @@ const PLACES := {
 		"homes": [ [  5,  8 ], [  15,  3 ], [  10,  -7 ], [  7,  -16 ], [  -5,  -11 ], [  -15,  -8 ], [  -10,  11 ] ],
 		"locals": [
 			["Sima, salinera", "La sal roja raya el cristal. Nos pagan por llevar cada cosa en una alforja."],
-			["Navir, soplador", "Los hornos se apagan al cambiar de turno. Es la única hora en que oímos los grillos."],
+			["Navir, soplador", "Tomo el turno de noche. A esta hora el vidrio rojo se distingue hasta en el fondo del horno."],
 			["Vera, pesadora", "Los sellos de los dos barrios encajan como las mitades de una nuez."]
 		],
 		"landmark": "glass",
@@ -210,14 +210,14 @@ const PLACES := {
 		"memory": "Montes del Umbral · Viajeros de Halm de Nieve enseñaron a levantar graneros sobre el hielo y a calentar varias casas con una caldera."
 	},
 	"r2": {
-		"name": "Paso de las Gradas",
+		"name": "Paso del Doble Arco",
 		"square": "Plaza de las Cargas",
 		"colors": [ "879693", "b9aba1", "594139", "c78447" ],
 		"center": [ -3.0, 0.0 ],
 		"church": [ -10, 12 ],
 		"homes": [ [  5,  12 ], [  10,  2 ], [  9,  -7 ], [  1,  -13 ], [  -7,  -13 ], [  -15,  -6 ], [  -17,  4 ] ],
 		"locals": [
-			["Garo, aparejador", "La marca de arriba es para los carros Tharun. La de abajo, para nuestras mulas."],
+			["Garo, aparejador", "La marca de arriba es para nuestros carros. La de abajo, para las mulas de los valles."],
 			["Fara, cordelera", "Cada baranda lleva dos cuerdas. Mi padre sabía trenzarlas sin mirar."],
 			["Luan, veedor", "El puente lo pagamos entre todos. Ni una leva figura en la Carta de las Gradas."]
 		],
@@ -233,7 +233,7 @@ const PLACES := {
 		"church": [ -14, 5 ],
 		"homes": [ [  7,  13 ], [  12,  4 ], [  12,  -4 ], [  9,  -13 ], [  -2,  -13 ], [  -12,  -13 ], [  -14,  -5 ], [  -9,  13 ] ],
 		"locals": [
-			["Pela, fundidora", "Los moldes Durgan caben bajo un banco. Los de la compuerta ocupan toda la nave."],
+			["Pela, fundidora", "En Durgal fundía ruedas de reloj. Ahora hago moldes que ocupan toda la nave."],
 			["Ruy, capataz", "La cuadrilla Orvel dejó tres lámparas encendidas. Aún queda gente abajo."],
 			["Alia, aprendiz", "El reloj adelanta cuando abren la galería sur. Voy a revisar el eje."]
 		],
@@ -345,7 +345,7 @@ const PLACES := {
 		"church": [ 12, 6 ],
 		"homes": [ [  8,  14 ], [  12,  -5 ], [  3,  -12 ], [  -8,  -12 ], [  -14,  -6 ], [  -14,  4 ], [  -9,  14 ] ],
 		"locals": [
-			["Elia, intérprete", "Una familia demar me recibió cuando se cerró el paso. Hoy me toca poner la mesa."],
+			["Elia, intérprete", "Una familia de los Demares me recibió cuando se cerró el paso. Hoy me toca poner la mesa."],
 			["Tilo, farolero", "Dos luces encendidas significan que hay sitio. Una sola pide mantas."],
 			["Darael, piloto", "Vine desde Cairel siguiendo las señales de auxilio. Mi tripulación se quedó a ayudar."]
 		],

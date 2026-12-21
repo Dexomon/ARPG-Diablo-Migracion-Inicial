@@ -166,7 +166,8 @@ func set_roster(rows:Array, selected:String, reduced_motion:bool, creation:bool=
 	for row in rows.slice(0,CAP):
 		visible_rows[row.id] = row
 		# Only load the D catalog's own canonical paths, never profile paths.
-		signature.append([row.id,row.classId,row.status,row.get("appearance",{}).is_empty()])
+		var look: Dictionary = row.get("appearance",{})
+		signature.append([row.id,row.classId,row.status,look.is_empty(),Doll.Look.lineage(look)])
 	if signature!=_signature or creation!=_create or _slots.is_empty():
 		_clear_actors()
 		_signature=signature.duplicate(true)
@@ -191,6 +192,21 @@ func set_roster(rows:Array, selected:String, reduced_motion:bool, creation:bool=
 	if _reduced: _snap()
 	set_process(not _reduced)
 
+func preview_gesture(clip: String) -> bool:
+	if not _create or _reduced or _slots.size()!=1 or not _slots[0].has("doll"):
+		return false
+	var doll: Doll = _slots[0].doll
+	if Doll.Look.lineage(doll._look)=="human": return false
+	var player := doll.animator
+	var name_in_bank := "defeat" if clip=="defeat" else "edran_c/"+clip
+	if not player.has_animation(name_in_bank): return false
+	player.clear_queue()
+	player.stop(true)
+	player.play(name_in_bank,.1)
+	if player.get_animation(name_in_bank).loop_mode==Animation.LOOP_NONE:
+		player.queue("edran_c/idle")
+	return true
+
 func _make_slot(i:int,total:int,row:Dictionary) -> void:
 	var pivot:=Node3D.new()
 	pivot.position=Vector3((i-(total-1)*0.5)*STEP,0,0)
@@ -214,8 +230,12 @@ func _make_slot(i:int,total:int,row:Dictionary) -> void:
 			slot.doll = doll
 			slot.player = doll.animator
 			slot.clip = "edran_c/idle"
-			container.scale = Vector3.ONE * (HEIGHT/1.96)
-			slot.height = _bounds(doll,container).size.y*container.scale.y
+			var bounds := _bounds(doll,container)
+			var zoom := HEIGHT/1.96
+			if Doll.Look.lineage(look)!="human" and bounds.has_volume():
+				zoom = minf(HEIGHT/bounds.size.y,1.48/bounds.size.x)
+			container.scale = Vector3.ONE*zoom
+			slot.height = bounds.size.y*zoom
 			slot.player.play(slot.clip)
 			slot.player.advance(0.0)
 			if _reduced: slot.player.pause()

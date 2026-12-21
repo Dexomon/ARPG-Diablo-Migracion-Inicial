@@ -1,0 +1,5 @@
+# GODOT-142A — QA adicional de pueblos y durabilidad
+Base candidata 141A.2 83a3ae8fb0b80d753ab576c6312a440b7ca90b7c, PR #547; no promover hasta verificar su gate.
+- Test encargo_village_route_geometry_a.gd: 750 layouts (25 zonas del catálogo C × 30 seeds), 1890 endpoints de acceso, cero campos sin piedra, cero errores. Ejecutado en Godot 4.8.stable en copia mínima de scripts canónicos V1 (qa140); sólo geometría y alcance de puertas/piedras, no escena completa ni colisiones visuales.
+- Test encargo_durability_profile_a.gd: un perfil real y aislado por carpeta, verificar que un checkpoint anterior no deshace desgaste de 10/100, reparación gratis persiste al volver sin nuevo checkpoint, identidad y equipo inalterados, y modo temporal no escribe archivo auxiliar. Pendiente gate Godot 4.7.2 completo; no afirmar aprobado. Si hay fallo corregir en A sin tocar ramas C. No nuevos sistemas o guardados reales.
+- Integrar estos dos tests en próximo gate A acumulativo; si C trae otro HEAD, aplicar sólo estos archivos y no fusionar ramas incompatibles. No alterar producción ni ampliar alcance de tareas C.
