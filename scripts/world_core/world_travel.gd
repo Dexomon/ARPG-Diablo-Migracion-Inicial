@@ -13,6 +13,11 @@ var _discovered: Array[String] = []
 var _discovered_set: Dictionary = {}
 var _revision := 0
 var _receipts: Dictionary = {}
+var _admin_travel := false
+
+# Session-local authority; never exported or restored. Only Arena enables it.
+func enable_admin_travel() -> void:
+	_admin_travel = true
 
 
 func configure(character_id: String) -> bool:
@@ -37,6 +42,8 @@ func snapshot() -> Dictionary:
 func can_travel(to_id: String, mode: String) -> bool:
 	if _character_id.is_empty() or _revision >= MAX_RECEIPTS or _current == to_id:
 		return false
+	if mode == "admin":
+		return _admin_travel and _zone_id(to_id) and Catalog.get_zone(to_id).kind != "interior"
 	if mode == "gate":
 		return not Catalog.get_gate(_current, to_id).is_empty()
 	if mode != "waypoint" or not _discovered_set.has(to_id):

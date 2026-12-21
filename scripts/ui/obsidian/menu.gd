@@ -35,7 +35,7 @@ static func stack(p: PanelContainer, heading: String, shortcut: String, subtitle
 	Jade.heading(title)
 	var key: String = {"Cubo de resonancias":"cube","Mapa de Edran":"world","Paragon":"paragon",
 		"Taller de Edran":"workshop","Herrero":"workshop","Gemas legendarias":"atlas",
-		"Alijo del Refugio":"inventory","Expediciones de Edran":"activities","Menú de aventura":"resume"}.get(heading,"")
+		"Alijo del Refugio":"inventory","Expediciones de Edran":"activities","Mazmorras de Edran":"activities","Menú de aventura":"resume"}.get(heading,"")
 	Jade.close(header.get_child(1) as Button)
 	header.get_child(1).name = "Dismiss"
 	if not key.is_empty():

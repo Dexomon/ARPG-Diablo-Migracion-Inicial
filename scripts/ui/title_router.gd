@@ -16,6 +16,7 @@ const DIFFICULTIES=["Normal","Difícil","Experto","Maestro"]
 const CLASS_SETTING="edran/session_class"
 const PLAY_SCENE="res://scenes/refuge_start.tscn"
 const ADMIN_SCENE="res://scenes/admin_training.tscn"
+const ExpeditionAvailability=preload("res://scripts/integration/expedition_availability.gd")
 const EXPEDITION_SCENE="res://tools/world_v2/expedition.tscn"
 const WORLD_V2_SCENE="res://tools/world_v2/combat_preview.tscn"
 var profile_root:String
@@ -150,7 +151,7 @@ func _launch(id:String,admin:bool=false)->bool:
 	return true
 
 func _world_v2_available()->bool:
-	return _core and ResourceLoader.exists(WORLD_V2_SCENE) and ResourceLoader.exists("res://balance/encounter.gd") and ResourceLoader.exists("res://balance/character.gd")
+	return ExpeditionAvailability.ENABLED and _core and ResourceLoader.exists(WORLD_V2_SCENE) and ResourceLoader.exists("res://balance/encounter.gd") and ResourceLoader.exists("res://balance/character.gd")
 
 func _launch_world_v2(scene:String=WORLD_V2_SCENE)->bool:
 	if _launching or not _world_v2_available():return false
@@ -186,7 +187,14 @@ func _handle(req:Dictionary)->void:
 	if page in ["options","help","credits"]:
 		if kind=="back": _sound("close"); _show("cover")
 		elif page=="options" and kind=="admin_maps": _launch_world_v2("res://scenes/admin_exploration.tscn")
-		elif page=="options" and kind=="admin": _launch(selected if summaries.has(selected) else Classes.DEFAULT,true)
+		elif page=="options" and kind=="admin":
+			_scan()
+			if summaries.get(selected,{}).get("status")=="saved":
+				ProjectSettings.set_setting("edran/open_admin_on_entry",true)
+				if not _launch(selected):
+					ProjectSettings.set_setting("edran/open_admin_on_entry",false)
+			else:
+				_show("select","Elegí o creá un personaje. Admin está dentro de la partida normal (Esc).")
 		elif page=="options" and kind=="world_v2": _launch_world_v2()
 		elif page=="options" and kind=="apply_options":
 			var v:Variant=req.get("values")

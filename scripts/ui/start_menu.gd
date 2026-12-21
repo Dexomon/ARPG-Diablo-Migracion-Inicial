@@ -9,6 +9,7 @@ const SkillCatalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const STORE = preload("res://scripts/character/profile_store.gd")
 const ADMIN_SCENE := "res://scenes/admin_training.tscn"
 const PLAY_SCENE := "res://scenes/refuge_start.tscn"
+const ExpeditionAvailability = preload("res://scripts/integration/expedition_availability.gd")
 const WORLD_V2_SCENE := "res://tools/world_v2/combat_preview.tscn"
 const CLASS_SETTING := "edran/session_class"
 const DIFFICULTIES := ["Normal","Difícil","Experto","Maestro"]
@@ -207,9 +208,11 @@ func _ready() -> void:
 		_fullscreen.button_pressed = Settings.DEFAULTS.fullscreen
 		feedback.text = "Valores iniciales; presioná Aplicar para confirmar.")
 	var admin := Style.section(setup,"Administración · desarrollo")
-	Style.label(admin,"Laboratorio de combate. Usa un personaje temporal; no lee ni guarda perfiles.",Style.MUTED,14)
-	Style.button(admin,"Abrir laboratorio de combate",func(): launch_training())
-	if ResourceLoader.exists(WORLD_V2_SCENE) and ResourceLoader.exists("res://balance/encounter.gd"):
+	Style.label(admin,"Admin está dentro de la partida normal (Esc). Los cambios de prueba no se guardan.",Style.MUTED,14)
+	Style.button(admin,"Entrar al Refugio y abrir Admin",func():
+		ProjectSettings.set_setting("edran/open_admin_on_entry",true)
+		if not launch(): ProjectSettings.set_setting("edran/open_admin_on_entry",false))
+	if ExpeditionAvailability.ENABLED and ResourceLoader.exists(WORLD_V2_SCENE) and ResourceLoader.exists("res://balance/encounter.gd"):
 		Style.button(admin,"Probar World V2 (temporal)",func():launch_world_v2())
 	var help := _page("Cómo jugar")
 	Style.label(help,"PRIMEROS PASOS",Style.ACCENT,20)
@@ -223,9 +226,9 @@ func _ready() -> void:
 	systems.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	help_columns.add_child(systems)
 	_help_section(basics,"Movimiento y combate",[["WASD","Moverte"],["Shift","Correr"],["Espacio","Esquivar"],["F / clic izq.","Ataque básico"],["1–6","Habilidades desbloqueadas"],["Q","Poción"],["E","Interactuar / recoger botín"]])
-	_help_section(basics,"Exploración",[["G","Mapa del mundo"],["Tab","Mapa de la región"],["J","Diario"],["B","Códice (sesión)"],["M","Expediciones"]])
+	_help_section(basics,"Exploración",[["G","Mapa del mundo"],["Tab","Mapa de la región"],["J","Diario"],["B","Códice (sesión)"],["M","Mazmorras"]])
 	_help_section(systems,"Personaje",[["Esc","Menú y pausa"],["I","Inventario"],["K","Habilidades"],["N","Personajes"],["F1 / F2","Ficha / progresión"],["L / P","Disciplinas / Paragon"],["T / C","Taller / Cubo"]])
-	_help_section(systems,"Partida",[["F6 / F9","Guardar / cargar"],["F7 / F8","Próxima dificultad"],["R","Reintentar expedición"],["H","Regresar al Refugio"]])
+	_help_section(systems,"Partida",[["F6 / F9","Guardar / cargar"],["F7 / F8","Próxima dificultad"],["R","Reintentar actividad"],["H","Regresar al Refugio"]])
 	Style.label(frame,"7 clases · Partidas separadas · Versión de desarrollo",Style.MUTED,13)
 	_select(selected)
 	_cards[selected].grab_focus()
@@ -306,6 +309,7 @@ func launch_training() -> bool:
 	return true
 
 func launch_world_v2()->bool:
+	if not ExpeditionAvailability.ENABLED: return false
 	if _launching or not ResourceLoader.exists(WORLD_V2_SCENE):return false
 	_launching=true
 	if get_tree().change_scene_to_file(WORLD_V2_SCENE)!=OK:

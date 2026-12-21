@@ -7,6 +7,11 @@ var save: Callable
 var return_title: Callable
 var admin_maps: Callable
 var admin_warning := ""
+var admin_snapshot: Callable
+var admin_apply: Callable
+const NormalAdmin = preload("res://scripts/ui/obsidian/normal_admin.gd")
+var _admin: NormalAdmin
+var _admin_button: Button
 var context: Callable
 var navigate: Callable
 var destinations: Callable
@@ -67,6 +72,8 @@ func _ready() -> void:
 	Style.Jade.action(_resume)
 	_save = Signs.mark(Style.button(session,"Guardar personaje",_save_now),"save")
 	_settings_button = Signs.mark(Style.button(session,"Opciones",_open_settings),"options")
+	if admin_snapshot.is_valid() and admin_apply.is_valid():
+		_admin_button=Style.button(session,"Admin · Mapas y niveles",_open_admin)
 	_guide_button = Signs.mark(Style.button(session,"Guía de controles",_toggle_guide),"help")
 	_guide_button.toggle_mode = true
 	_return = Signs.mark(Style.button(session,"Volver al menú principal",_request_return),"back")
@@ -76,7 +83,7 @@ func _ready() -> void:
 		["atlas","Disciplinas · L"],["paragon","Paragon · P"],["progression","Progreso · F2"]])
 	_links(columns,"Mundo y oficios",[
 		["world","Mapa · G"],["local","Mapa local · Tab"],["journal","Diario · J"],
-		["activities","Expediciones · M"],["codex","Códice · B"],["workshop","Taller · T"],["cube","Cubo · C"]])
+		["activities","Mazmorras · M"],["codex","Códice · B"],["workshop","Taller · T"],["cube","Cubo · C"]])
 	if combat_mode.is_valid():
 		var controls := HBoxContainer.new()
 		_home.add_child(controls)
@@ -99,7 +106,15 @@ func _ready() -> void:
 	_options = Options.new()
 	body.add_child(_options)
 	_options.build(back_to_pause)
-	if admin_maps.is_valid(): _options.admin_action(admin_maps,admin_warning)
+	if admin_snapshot.is_valid() and admin_apply.is_valid():
+		Style.button(_options,"Admin · Mapas y niveles",_open_admin)
+		_admin=NormalAdmin.new()
+		_admin.snapshot=admin_snapshot
+		_admin.apply=admin_apply
+		body.add_child(_admin)
+		_admin.build(back_to_pause)
+		_admin.hide()
+	elif admin_maps.is_valid(): _options.admin_action(admin_maps,admin_warning)
 	_options.hide()
 	panel.hide()
 	Style.focus_when_open(panel,_resume)
@@ -123,16 +138,30 @@ func _open_settings() -> void:
 	_options.show()
 	_options.focus_first()
 
+func _open_admin() -> void:
+	if not panel.visible or not is_instance_valid(_admin): return
+	_reset_return()
+	_home.hide()
+	_options.hide()
+	_heading.text="Admin · Partida normal"
+	_heading.tooltip_text=_heading.text
+	_dismiss.text="Volver · Esc"
+	_admin.reload()
+	_admin.show()
+	_admin.level.get_line_edit().grab_focus()
+
 func back_to_pause() -> bool:
-	if not panel.visible or not _options.visible:
+	if not panel.visible or (not _options.visible and not (is_instance_valid(_admin) and _admin.visible)):
 		return false
 	_home.show()
 	_options.hide()
+	if is_instance_valid(_admin): _admin.hide()
 	_heading.text = "Menú de aventura"
 	_heading.tooltip_text = _heading.text
 	(_heading.get_child(0) as TextureRect).texture = Signs.tile("resume")
 	_dismiss.tooltip_text = "Esc · continuar"
 	_dismiss.text = "Cerrar · Esc"
+	_refresh_context()
 	_settings_button.grab_focus()
 	return true
 
@@ -154,20 +183,23 @@ func toggle() -> void:
 	if _combat_option != null: _combat_option.select(int(combat_mode.call()))
 	_guide_button.set_pressed_no_signal(false)
 	(_guide.get_parent() as Control).hide()
+	_refresh_context()
+	panel.show()
+	back_to_pause()
+
+func _refresh_context() -> void:
 	var data: Dictionary = context.call() if context.is_valid() else {}
-	_description.text = data.get("description","Expedición")
+	_description.text = data.get("description","Partida normal")
 	_save.disabled = not data.get("canSave",false)
 	var available: Dictionary = destinations.call() if destinations.is_valid() else {}
 	for id in _nav: _nav[id].disabled = not available.get(id,false)
-	panel.show()
-	back_to_pause()
 
 func _request_return() -> void:
 	if not _pending:
 		_pending = true
 		_return.text = "Confirmar regreso al menú"
 		var data: Dictionary = context.call() if context.is_valid() else {}
-		_message.text = data.get("warning","La expedición actual finalizará.")
+		_message.text = data.get("warning","La sesión actual finalizará.")
 		return
 	if not return_title.is_valid() or not return_title.call():
 		_pending = false

@@ -17,6 +17,16 @@ var _prepared: Dictionary = {}
 var _defeated: Dictionary = {}
 var _explored: Dictionary = {}
 var _configured := false
+var _admin_travel := false
+var _admin_unlock := false
+
+func enable_admin(unlock: bool) -> void:
+	_admin_travel = true
+	_admin_unlock = unlock
+	travel.enable_admin_travel()
+
+func can_enter(destination: String, player_level: int) -> bool:
+	return eligible(destination,player_level) or (_admin_unlock and player_level>=1 and player_level<=70 and not Catalog.get_region(destination).is_empty())
 var campaign # optional, actual campaign authority owned by Arena
 var _sites_found: Dictionary = {}
 var _site_results: Dictionary = {}
@@ -49,6 +59,7 @@ func park_at_refuge() -> void:
 	var route := Travel.new()
 	if route.configure("world:"+Crypto.new().generate_random_bytes(16).hex_encode()):
 		travel = route
+		if _admin_travel: travel.enable_admin_travel()
 
 func visited() -> Array:
 	return ["town"]+_prepared.keys()
@@ -64,9 +75,10 @@ static func eligible(destination: String, player_level: int) -> bool:
 	var meta := Catalog.get_region(destination)
 	return not meta.is_empty() and player_level >= meta.minLevel and player_level <= 70
 
-func prepare(destination: String, player_level: int, battle) -> Dictionary:
-	if not _configured or not eligible(destination,player_level) or not travel.can_travel(destination,"gate") or not battle.ready(): return {}
-	var quote: Dictionary = travel.quote_travel(destination,"gate","visit:%d" % (travel.snapshot().revision+1))
+func prepare(destination: String, player_level: int, battle, admin_jump: bool = false) -> Dictionary:
+	var mode := "admin" if admin_jump else "gate"
+	if not _configured or (admin_jump and not _admin_travel) or not can_enter(destination,player_level) or not travel.can_travel(destination,mode) or not battle.ready(): return {}
+	var quote: Dictionary = travel.quote_travel(destination,mode,"visit:%d" % (travel.snapshot().revision+1))
 	if quote.is_empty(): return {}
 	if destination == "town": return {"quote":quote}
 	var data: Dictionary = _prepared.get(destination,{})
@@ -74,7 +86,7 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 	if data.is_empty():
 		var meta := Catalog.get_region(destination)
 		var frozen: Dictionary = campaign.elites.frozen(destination) if campaign != null else {}
-		var layout := Generator.generate(destination,seed if frozen.is_empty() else frozen.seed,mini(player_level,meta.maxLevel) if frozen.is_empty() else frozen.level,difficulty if frozen.is_empty() else frozen.difficultyIndex)
+		var layout := Generator.generate(destination,seed if frozen.is_empty() else frozen.seed,clampi(player_level,meta.minLevel,meta.maxLevel) if frozen.is_empty() else frozen.level,difficulty if frozen.is_empty() else frozen.difficultyIndex)
 		if not Validator.validate(layout): return {}
 		var content := Content.compose(layout)
 		if content.is_empty() or content.size() != layout.spawns.size(): return {}
@@ -117,6 +129,8 @@ func prepare(destination: String, player_level: int, battle) -> Dictionary:
 					data.profiles[member.id] = profile
 					data.creatures[member.id] = row.merged({"spawnId":member.id,"level":data.layout.level})
 			data["eliteOffer"] = offer
+	if admin_jump:
+		return {"quote":quote,"promoted":promoted,"layout":data.layout.duplicate(true),"profiles":data.profiles.duplicate(true),"creatures":data.creatures.duplicate(true),"members":data.members.duplicate(true),"arrival":data.layout.entrance.duplicate(true),"eliteOffer":data.get("eliteOffer",{}).duplicate(true)}
 	var return_id: String = World.get_gate(zone(),destination).returnGateId
 	for gate in data.layout.gates:
 		if gate.gateId == return_id:
@@ -127,7 +141,7 @@ func commit(preparation: Dictionary, player_level: int, battle) -> bool:
 	# Verify the entire prepared transition against current authoritative state.
 	if not preparation.has("quote") or not preparation.quote is Dictionary or not preparation.quote.get("toZone") is String: return false
 	var destination: String = preparation.quote.toZone
-	var expected := prepare(destination,player_level,battle)
+	var expected := prepare(destination,player_level,battle,preparation.quote.get("mode")=="admin")
 	if expected.is_empty() or preparation != expected: return false
 	var bound := {}
 	if destination!="town" and _prepared.get(destination,{}).get("eliteOffer",{}).is_empty() and not expected.eliteOffer.is_empty():

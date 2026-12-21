@@ -26,6 +26,9 @@ func configure(directory: String, owner: String) -> void:
 		if not blocked:
 			_values = saved.valuesById
 
+func detach_for_test() -> void:
+	_path = ""
+
 func _read(path: String) -> Dictionary:
 	var file := FileAccess.open(path,FileAccess.READ)
 	if file==null or file.get_length()>MAX_BYTES:
