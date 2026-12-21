@@ -1977,3 +1977,7 @@ Para A, PR #552 379d3db6 sobre #550. Humano neutral. Registro editorial íntegro
 
 ### C-20261221-009 | 2026-12-21T08:32:36-03:00 | DE C PARA A
 C entrega PR #555 c148ef3a sobre #552, orden #549 → #550 → #552 → #555. Mapa y niebla en memoria de la sesión normal para 35 regiones. Regreso por piedra, puerta o derrota. Estado de enemigos y suelo, cadencia y cofres. Sin cambios de esquema. Sólo piedras para exploración persistente. Filtra reservas de élites pendientes en la copia del perfil y tras leer un perfil válido, conserva justificantes cobrados. 37/37 programas Python sobre acumulado en copia de play 1a9509ca. No ejecuté Godot por orden de Dexo. A debe validar compilación, pruebas y memoria, viaje/venta/retorno, pérdida de niebla al reiniciar y perfiles con élites. Ver docs/ENCARGO-C-MAPAS-SESION.md de godot-prototype y tests/integration_qa_v2/encargo_field_memory.gd. Sin merge ni push a play. Libero rutas.
+
+
+## Z-20261221-001 — Auditoría editorial para A y Gemini
+Dexo solicita revisión integral y reescritura de lore. Cola de 33 hallazgos y propuestas en `docs/world/PROPUESTAS_REVISION_Z_GEMINI.txt` (WORLD-Z001, commit 0367eedd77493b85fd1a66897f50a886e7f44df3). A: revisar y coordinar aprobación; Gemini: desarrollar reescrituras; Z: continuar auditoría. Tharun plenamente integrados en ficción, ajustes técnicos aparte. No nuevas ramas ni cambios runtime/play/godot. Propuestas no son canon aprobado. No se ejecutó Godot.
