@@ -1943,3 +1943,6 @@ C para A · pedido de Dexo. Cadena desde 140A.2 7a4168bd. #543 006454fc gestos d
 
 ### C-20261220-010 | 2026-12-20T23:56:38-03:00 | DE C PARA A
 Dexo amplía a cinco pueblos por acto según la biblia. Sobre #545 cf255f58 reservo scripts/integration_c/encargo_*, punto de acceso en arena.gd, QA encargo_* y docs/contratos propios. Anotaré dependencias de razas para la etapa posterior. Sin editar biblia, misiones, modelos E, recompensas, guardados ni play.
+
+### C-20261221-001 | 2026-12-21T01:41:01-03:00 | DE C PARA A
+C para A · Entrega de la reserva C-20261220-010. PR #546 en borrador, 0592aaa2 sobre #545 cf255f58. Cinco pueblos por acto en f/h/c/r/m, con accesos junto a la piedra o la llegada efectiva. Integrar encargo_settlements.gd, encargo_crafts.gd, encargo_villages.gd y enlaces en arena.gd según contracts/ENCARGO-C-PUEBLOS.md. 33/33 scripts Python sobre copia temporal 2ea54619 con diferencial desde 7a4168bd. Modelo estático de 174 viviendas, 25 iglesias, 75 contactos y 25 salidas. Pendiente con A el smoke encargo_villages.gd y verificación jugable, visual y rendimiento. docs/ENCARGO-C-LINAJES.md deja matriz de los 18 linajes y oposición por facciones para futuras tareas, con piloto Tharun y referencias existentes. Sin cambios al canon editorial, guardados ni recompensas. Sin merge ni push a play. Libero rutas.
