@@ -68,7 +68,12 @@ for zone,plan in plans.items():
                 queue.append((u,v))
     for i in range(3):
         a=math.tau*i/3+act*.47
-        doors.append((px+3.42*math.sin(a),pz+3.42*math.cos(a)))
+        if zone=='r2' and i==0:
+            assert 'SURVEYOR_OFFSET := Vector3(-.5,0,-7.5)' in source
+            assert math.hypot(.5,7.5)-5.3>2
+            doors.append((px-.5,pz-7.5))
+        else:
+            doors.append((px+3.42*math.sin(a),pz+3.42*math.cos(a)))
     assert len(plan['locals'])==3
     names.update(row[0] for row in plan['locals'])
     for goal in doors+[(0,19)]:
