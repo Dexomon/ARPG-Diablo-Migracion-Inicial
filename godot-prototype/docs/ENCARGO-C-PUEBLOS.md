@@ -13,7 +13,7 @@ Cada campo comunica con h, c y r. Desde c se llega a m. Buscá el cartel a la de
 | f0 · Sendero de las Raíces | Saucebruma | Plaza del Aljibe | AS-005, PAC-003, REG-006 |
 | h0 · Aldea de los Sauces | Saucedal de Cal | Patio de la Molienda | AS-006, REG-006 |
 | c0 · Catacumbas de la Hiedra | Umbría de Alderoc | Patio de las Esporas | AS-005, PAC-003, REG-006 |
-| r0 · Pantano de los Faroles | Junco de Sileva | Plaza de la Compuerta | AS-011, REG-006 |
+| r0 · Pantano de los Faroles | Junco de Lúvara | Plaza de la Compuerta | AS-011, REG-006 |
 | m0 · Cantera de Niebla | Corteza Hueca | Ronda de los Injertos | PAC-020, REG-006 |
 
 ### II · Neral
@@ -33,7 +33,7 @@ Cada campo comunica con h, c y r. Desde c se llega a m. Buscá el cartel a la de
 | f2 · Paso de los Vientos | Nevaclara | Patio de las Agujas | REG-005, PAC-002 |
 | h2 · Fortaleza del Viento Norte | Patio de Oltar | Balanza de la Linde | REG-005, AS-007, PAC-002 |
 | c2 · Glaciar de los Susurros | Techos de Lana | Patio de las Calderas | REG-005, AS-020 |
-| r2 · Viaducto de Escarcha | Paso de las Gradas | Plaza de las Cargas | REG-005, AS-037, PAC-012 |
+| r2 · Viaducto de Escarcha | Paso del Doble Arco | Plaza de las Cargas | REG-005, AS-037, PAC-012 |
 | m2 · Forja de la Montaña Hueca | Torno de Durgal | Reloj de las Galerías | REG-005, AS-036, AS-004, PAC-011 |
 
 ### IV · Frontera central
@@ -67,4 +67,4 @@ La correspondencia geográfica sigue [el atlas, apartado 5](../../docs/world/03-
 - Desde godot-prototype, ejecutar `python3 -B tests/integration_qa_v2/encargo_villages.py`. El catálogo dio 25 planos, 25 hitos y 75 contactos con nombres y líneas distintos. La simulación de recorridos a 0,5 m con margen de 40 cm alcanzó 174 fachadas de viviendas, 25 de iglesias, los contactos y las salidas. También comprueba puntos de paso peatonal. Es un modelo de obstáculos estáticos, sin físicas ni oclusión de cámara.
 - El diferencial acumulado desde 7a4168bd aplicó en una copia temporal de la distribución 2ea54619. En esa raíz, 33 de 33 scripts Python correctos con `for t in tests/integration_qa_v2/*.py; do python3 -B "$t" || exit 1; done`. El control de referencias a docs/world se ejecuta en la fuente, donde existe la biblia.
 - Pendiente con A en Godot, ejecutar `godot --headless --path . --script res://tests/integration_qa_v2/encargo_villages.gd`. Después recorrer f → h, f → r y f → c → m en los cinco actos. Revisar llegada por diferentes puertas, prioridad del tránsito, bloqueo con enemigos, lectura a baja resolución, edificios y cámara. Verificar que H conserva vida, botín, enemigos y posición, y que no habilita viaje rápido desde las zonas secundarias.
-- Las viviendas e iglesias son exteriores. Los personajes usan los modelos civiles existentes. Ver [plan de linajes y facciones](ENCARGO-C-LINAJES.md) para los próximos lotes.
+- Las viviendas e iglesias son exteriores. El [primer lote de linajes civiles](ENCARGO-C-LINAJES.md) amplía los modelos y actualiza dos topónimos. Las facciones hostiles siguen pendientes.
