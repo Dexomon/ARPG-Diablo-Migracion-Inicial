@@ -519,9 +519,9 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_hero) or _hero.inventory_open or not _hero.health.alive():
 		return
 	# Safe walk: no casting, restorative ticks or interaction with the frozen field.
-	var axis := Input.get_vector("move_left","move_right","move_forward","move_backward")
+	var axis: Vector2 = _hero.movement_input() if _hero.has_method("movement_input") else Input.get_vector("move_left","move_right","move_forward","move_backward")
 	var direction := Vector3(axis.x,0,axis.y)
-	var run := Input.is_action_pressed("run")
+	var run: bool = _hero.action_down("run") if _hero.has_method("action_down") else Input.is_action_pressed("run")
 	_hero.velocity = direction*(6.0 if run else 4.0)
 	_hero.move_and_slide()
 	if direction.length_squared()>.01:

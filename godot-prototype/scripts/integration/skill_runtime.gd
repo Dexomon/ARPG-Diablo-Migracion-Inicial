@@ -110,7 +110,7 @@ func _cast_impl(slot: int) -> bool:
 	var aimed:Dictionary=player.cursor_aim() if player.has_method("cursor_aim") else {}
 	if not aimed.is_empty():player.heading=aimed.aim
 	_execute(plan,false,aimed)
-	if plan.legacyParams.get("ch",0) and Input.is_action_pressed("skill_%d"%(slot+1)):
+	if plan.legacyParams.get("ch",0) and _held("skill_%d"%(slot+1)):
 		_channel={"look":_ink.style,"slot":slot,"id":q.skillId,"rune":q.runeIndex,"plan":plan,"cost":q.cost/3.0,"cooldown":q.cooldownSeconds,"next":_clock+.3}
 	player.visual.cast_motion(plan.kind,.35,not _channel.is_empty())
 	return true
@@ -125,11 +125,14 @@ func stop_channel()->void:
 
 func channeling()->bool: return not _channel.is_empty()
 
+func _held(action: String) -> bool:
+	return player.action_down(action) if player.has_method("action_down") else Input.is_action_pressed(action)
+
 func _tick_channel()->void:
 	if _channel.is_empty(): return
 	var action:="skill_%d"%(_channel.slot+1)
 	var state:Dictionary=loadout.snapshot()
-	if not Input.is_action_pressed(action) or player.inventory_open or not player.active or player.dodge_timer>0 or Input.is_action_just_pressed("dodge") or state.slots[_channel.slot]!=_channel.id or state.runes.get(_channel.id,-1)!=_channel.rune:
+	if not _held(action) or player.inventory_open or not player.active or player.dodge_timer>0 or Input.is_action_just_pressed("dodge") or state.slots[_channel.slot]!=_channel.id or state.runes.get(_channel.id,-1)!=_channel.rune:
 		stop_channel()
 		return
 	while not _channel.is_empty() and _channel.next<=_clock:

@@ -118,6 +118,8 @@ var potion_cooldown := 0.0
 var attack_timer: float = 0.0
 # 0: clásico (quieto); 1: manual móvil; 2: automático móvil.
 var attack_mode: int = 1
+const TouchPad = preload("res://scripts/integration_c/encargo_touch_input.gd")
+var touch_pad: TouchPad
 var cooldown: float = 0.0
 var dodge_timer: float = 0.0
 var did_hit: bool = false
@@ -337,10 +339,28 @@ func clear_cursor_target() -> void:
 	cursor_target_id=0
 	_cursor_refresh_left=0.0
 
+func movement_input() -> Vector2:
+	if touch_pad!=null and touch_pad.held("move"): return touch_pad.axis
+	return Input.get_vector("move_left","move_right","move_forward","move_backward")
+
+func action_down(action: String) -> bool:
+	if touch_pad!=null:
+		if action=="run" and touch_pad.held("move"): return touch_pad.sprint
+		if touch_pad.held(action): return true
+	return Input.is_action_pressed(action)
+
+func _pressed(action: String) -> bool:
+	return (touch_pad!=null and touch_pad.take(action)) or Input.is_action_just_pressed(action)
+
 func cursor_aim(max_range:float=10.0)->Dictionary:
 	if DisplayServer.get_name()=="headless" or not is_inside_tree() or inventory_open:return {}
 	var viewport:=get_viewport()
 	if viewport==null:return {}
+	if touch_pad!=null:
+		# Only taps on the world supply an aim point. Empty aim invokes the
+		# normal skill targeting policy instead of aiming at an emulated mouse.
+		if Time.get_ticks_msec()>touch_pad.aim_until: return {}
+		return aim_at_screen(viewport.get_camera_3d(),touch_pad.aim_point,max_range)
 	var mouse:=viewport.get_mouse_position()
 	if not viewport.get_visible_rect().has_point(mouse):return {}
 	return aim_at_screen(viewport.get_camera_3d(),mouse,max_range)
@@ -353,13 +373,15 @@ func _try_manual_legacy(id:String)->bool:
 
 func _wants_basic_attack() -> bool:
 	_attack_target_id=0
-	if Input.is_action_pressed("attack") or (not block_menu_click and Input.is_action_pressed("attack_mouse")):
+	var manual := (touch_pad!=null and touch_pad.take("attack")) or action_down("attack")
+	if manual or (touch_pad==null and not block_menu_click and Input.is_action_pressed("attack_mouse")):
 		var aimed:=cursor_aim(float(_class_spec.reach))
 		if not aimed.is_empty():
 			heading=aimed.aim
 			_attack_target_id=aimed.targetId
-		return true
-	if attack_mode != 2: return false
+			return true
+		if touch_pad==null: return true
+	if not manual and attack_mode != 2: return false
 	var closest: Node3D = null
 	var best := minf(float(_class_spec.reach)*.9,18.0) if _class_spec.shape=="single" else float(_class_spec.reach)*.9
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -368,7 +390,7 @@ func _wants_basic_attack() -> bool:
 		if distance < best and Combat.clear_path(self,enemy):
 			best=distance
 			closest=enemy
-	if closest == null: return false
+	if closest == null: return manual
 	var offset := closest.global_position-global_position
 	offset.y=0
 	if offset.length_squared()>.001: heading=offset.normalized()
@@ -390,7 +412,7 @@ func _physics_process(delta: float) -> void:
 		var aimed := cursor_aim()
 		cursor_target_id = int(aimed.get("targetId",0))
 	abilities.tick(delta)
-	var dodge_pressed := Input.is_action_just_pressed("dodge") and not inventory_open
+	var dodge_pressed := _pressed("dodge") and not inventory_open
 	var now := Time.get_ticks_msec()
 	if dodge_pressed and attack_timer > 0 and attack_timer <= DODGE_BUFFER_MS*.001 and stamina >= DODGE_COST:
 		# The basic attack timer is decremented after input evaluation.
@@ -407,9 +429,9 @@ func _physics_process(delta: float) -> void:
 	cooldown = maxf(0, cooldown - delta)
 	potion_cooldown = maxf(0.0,potion_cooldown-delta)
 	if not Input.is_action_pressed("attack_mouse"): block_menu_click = false
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	var input := movement_input()
 	var direction := Vector3.ZERO if inventory_open else Vector3(input.x, 0, input.y)
-	if not inventory_open and Input.is_action_just_pressed("heal"):
+	if not inventory_open and _pressed("heal"):
 		try_heal()
 	if dodge_timer <= 0 and attack_timer <= 0 and skill_timer <= 0:
 		if direction.length_squared() > 0.001:
@@ -417,14 +439,14 @@ func _physics_process(delta: float) -> void:
 		var casted := false
 		if skill_runtime != null:
 			for slot in 6:
-				if Input.is_action_just_pressed("skill_%d" % (slot+1)):
+				if _pressed("skill_%d" % (slot+1)):
 					casted = skill_runtime.cast(slot)
 					break
 		if casted:
 			pass
-		elif skill_runtime == null and Input.is_action_just_pressed("skill_1") and _try_manual_legacy(skill_ids[0]):
+		elif skill_runtime == null and _pressed("skill_1") and _try_manual_legacy(skill_ids[0]):
 			pass
-		elif skill_runtime == null and Input.is_action_just_pressed("skill_2") and _try_manual_legacy(skill_ids[1]):
+		elif skill_runtime == null and _pressed("skill_2") and _try_manual_legacy(skill_ids[1]):
 			pass
 		elif not inventory_open and (dodge_pressed or now <= _dodge_until) and stamina >= DODGE_COST:
 			_dodge_until = -1
@@ -467,7 +489,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				_report_strike(Combat.hit_targets(self, _attack_heading, get_tree().get_nodes_in_group("enemies"), _class_spec.reach, 28,resolver))
 	elif skill_timer <= 0:
-		var running := _tick_sprint(Input.is_action_pressed("run"),direction.length_squared()>0.001,delta)
+		var running := _tick_sprint(action_down("run"),direction.length_squared()>0.001,delta)
 		desired = direction * (7.0 if running else 4.0)*(skill_runtime.movement_multiplier() if skill_runtime!=null else 1.0)
 		visual.play("idle" if desired.length_squared() < 0.001 else ("run" if running else "walk"))
 	velocity.x = move_toward(velocity.x, desired.x, 35 * delta)
