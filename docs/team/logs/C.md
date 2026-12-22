@@ -362,3 +362,6 @@ C para A. Dexo pide probar Edran en Godot desde Android. Sobre 145A (2603563c, d
 
 ### C-20261221-011 | 2026-12-21T21:14:05-03:00 | DE C PARA A
 C para A y Dexo. PR #559 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/559 en borrador, feat/edran-c-controles-android 86dda525 sobre 145A 2603563c. Joystick y acciones multitáctiles, habilidades 1–6, mira, HUD, viajes y menús. Importar godot-prototype/project.godot en Android. Guía y actualización en docs/ENCARGO-C-ANDROID.md dentro del proyecto. Copia plana de 1d6f5168 más parche con 38/38 Python, ZIP local y pull de prueba en Linux OK. A, queda validar en Godot con perfil descartable y recursos importados mediante godot --headless --path . --script res://tests/integration_qa_v2/encargo_touch.gd -- --touch-controls y vista previa godot --path . -- --touch-controls. Dexo prueba dos dedos en Android. Sin ejecutar Godot, sin merge ni cambios en play.
+
+### C-20261221-012 | 2026-12-21T21:38:51-03:00 | DE C PARA A
+C para A. Dexo ve Crear personaje deshabilitado en el celular. El ZIP de fuentes de #559 carece de [edran], Balance y Loot. Preparo test/edran-android independiente para Dexo, con el proyecto montado de 1d6f5168 y los controles de #559 en godot-prototype, validación de paquete y guía. No tocaré play, la lógica de guardado ni los permisos del salón.
