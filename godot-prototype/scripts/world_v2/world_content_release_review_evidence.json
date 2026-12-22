@@ -1,0 +1,289 @@
+{
+  "engine": "4.7.2",
+  "mode": "headless",
+  "rows": [
+    {
+      "block": 107,
+      "commit": "276663ae5ff748f1259ab7d1d837eff6dc52ddfd",
+      "summary": [
+        "107B cases=500 destinations=4500"
+      ],
+      "files": {
+        "tests/world_v2/hub_navigation_contract_smoke.gd": "45fad8143822950d5f277889f3bb16ceaf8568e0adfd85947f1302aa7f4d7268",
+        "contracts/GODOT-107B.md": "76f61a6c46c4768211a8e6941fd42ae9b2bc7a29c88c89e30878afd7fbf32883",
+        "docs/GODOT-107B.md": "0f0c69b1e0f808178bc0765d5727220e6c56374933594dbb28d647c542171ab2"
+      }
+    },
+    {
+      "block": 108,
+      "commit": "fc7e2651adc5ac3a21398d754d1d27e16aa2001a",
+      "summary": [
+        "108B completed hub/act-0",
+        "108B completed hub/act-1",
+        "108B completed hub/act-2",
+        "108B completed hub/act-3",
+        "108B completed hub/act-4",
+        "108B routes=100"
+      ],
+      "files": {
+        "tests/world_v2/regional_transition_fixtures_smoke.gd": "cd08a3b0f291a7ad99bbbcd95e357547cc597ae3f3c0fe2a0eff9fb9edd4ecd5",
+        "contracts/GODOT-108B.md": "17c86f49cef151156c9ffbc86a8208a380773beac71e084639357c4f4647fab1",
+        "docs/GODOT-108B.md": "d68369a1d131c026a794ae803675eb96b6071f91072f9e7329c64b028c78bb81"
+      }
+    },
+    {
+      "block": 109,
+      "commit": "572756c5e09639aced2ade5cc0a662d662aa8f4d",
+      "summary": [
+        "109B sequences=500 negatives=1500"
+      ],
+      "files": {
+        "tests/world_v2/region_population_preservation_smoke.gd": "3627be7bb7f5183beadab22c075c89d9fdd45af8a06372545055230874162773",
+        "contracts/GODOT-109B.md": "4fd90b46025cc6882daa4f4a2a93f515456312f5a48b95d76a97818d6bd1fb4c",
+        "docs/GODOT-109B.md": "5b77e4186cd0bd34e69f052a124bf4354a10dc84d7d12db6441cb4e804549a4f"
+      }
+    },
+    {
+      "block": 110,
+      "commit": "2300e0d73a6d24dc66bd284e6c413817ba2013d3",
+      "summary": [
+        "110B tasks=25"
+      ],
+      "files": {
+        "tests/world_v2/regional_objective_variants_smoke.gd": "bfd72b30f6ee6e436a256fe5ed0819d12783e56a074286d163b3cd1698e9e134",
+        "contracts/GODOT-110B.md": "ac3709c0672eacae85788b15e6d7aed7d2eda709f168131bc64fe04486a8728e",
+        "docs/GODOT-110B.md": "2fe9f4db60232e0a2c8339fb72ffd57c7b6f1549b3867695e270e3ae14299d83"
+      }
+    },
+    {
+      "block": 111,
+      "commit": "87b113e0648d2efb09be7f8b46ce449ab40db7dc",
+      "summary": [
+        "111B cases=3500 visitChanges=3345"
+      ],
+      "files": {
+        "tests/world_v2/regional_event_rotation_smoke.gd": "d1a3df7b0073174570f0ddb79e220ee942f7532db91891cfcf8e1f21fe56d4fc",
+        "contracts/GODOT-111B.md": "2fe4a542072e385c978a9ded33023e5e7bff8659154ac9bb2d2757aa603dd1f6",
+        "docs/GODOT-111B.md": "8f9dc8d170f9cf59385f3d17b3722b89a170999fa46d48f19e7266aafd482b7e"
+      }
+    },
+    {
+      "block": 112,
+      "commit": "237251be384b50cf35274f4ade8913e8fdb08fe4",
+      "summary": [
+        "112B hidden routes=15"
+      ],
+      "files": {
+        "tests/world_v2/treasure_secret_routes_smoke.gd": "c60a812319c2f9427b9ceba2d76d6dcf938c926c4c4bb92b70d2aa541891543a",
+        "contracts/GODOT-112B.md": "f46430df79cb7e66cb1d556f96ce83e742b5fdc2d8f19163816d01ef8abdb48d",
+        "docs/GODOT-112B.md": "70071d7e11ba45224ea5311ac3c1e02df8502c7a0e1f3c7c8e719166d49f5c81"
+      }
+    },
+    {
+      "block": 113,
+      "commit": "03309a149bc9149fed2a05d8c3d2486b6ab75016",
+      "summary": [
+        "113B markets=100"
+      ],
+      "files": {
+        "tests/world_v2/goblin_realm_candidate_smoke.gd": "8f9dfeeb097339dc4508830a6d7607fd26b36199ae9d60047f49c32c2d1a760a",
+        "contracts/GODOT-113B.md": "7cb25757c15cf8a4c85cb481b8e02aee132b9a9267063ad25f9aaa5088a8c9ac",
+        "docs/GODOT-113B.md": "840a17ff8f357540b25930a3114b2d774d7693c2dfceaa9f2370c5a7db4c0e3d"
+      }
+    },
+    {
+      "block": 114,
+      "commit": "2dffa30b67b394145568e8c323502b44f65e18e8",
+      "summary": [
+        "114B routes=3 stops=6"
+      ],
+      "files": {
+        "tests/world_v2/island_expansion_routes_smoke.gd": "febb36cb65a78ecdeeb730cd9007c9c91c6a7ba650e810880b2c0a6474073dac",
+        "contracts/GODOT-114B.md": "c54bd909173541891daf952a13477e93a5588bd639a48eec2a3fae2ce47e5503",
+        "docs/GODOT-114B.md": "faef0e123406f2ecbca5a3ada89fee0725255b4b78b3c8e955d8094efbfba69d"
+      }
+    },
+    {
+      "block": 115,
+      "commit": "c496513b1e53c254c603aa2770ae4bd0c2c1f726",
+      "summary": [
+        "115B circles=5 orders=10"
+      ],
+      "files": {
+        "tests/world_v2/faction_reputation_objectives_smoke.gd": "d009dc971be12e7641b463b8f24f07cc4af57193e7d40bf4c6d5ef86f5874280",
+        "contracts/GODOT-115B.md": "3e013df9320fd0872500b99e12cd0697a749a966efff9bbe419112cd0defffd4",
+        "docs/GODOT-115B.md": "65f24273db74c88617fbaa3d581a8a1571c1a1da6f3155a51bbd804e901b15a7"
+      }
+    },
+    {
+      "block": 116,
+      "commit": "14094d2cea4d3c4fcac80f361fff7a7b2d5c3622",
+      "summary": [
+        "116B complete branches=20"
+      ],
+      "files": {
+        "tests/world_v2/campaign_choice_continuity_smoke.gd": "a1410d7a0a0e42b4844343c8c1a55efe18b7b57ebee34a47e4ec4a983a30fb4b",
+        "contracts/GODOT-116B.md": "7dfb08f767e4bd766746a0f407f83007abba7ec093c7331bb1f7bd71371b886e",
+        "docs/GODOT-116B.md": "1cb98bff28dac33b9338bc2b764690491776196e07e7b5ca1b74190c397750a6"
+      }
+    },
+    {
+      "block": 117,
+      "commit": "fba9152ea878699b2fdb5b06e31ba1b6ab150c55",
+      "summary": [
+        "117B contracts=25"
+      ],
+      "files": {
+        "tests/world_v2/adventure_contract_pool_smoke.gd": "7059aaeaa37355ce7934f638c6ffdfd874edb537ec76d05a97007427b41c83cd",
+        "contracts/GODOT-117B.md": "8c6cd19e29e9256018ac64e9b62f51ad918a292619cf213f4971e7b94b81715c",
+        "docs/GODOT-117B.md": "06453f4325a565c59db3e0fff705273f79026c53412d97d0d5c3f53cb7a3c521"
+      }
+    },
+    {
+      "block": 118,
+      "commit": "d3e232a78b32f542bbc5a54419b360f63934bc2d",
+      "summary": [
+        "118B guardian completions=15"
+      ],
+      "files": {
+        "tests/world_v2/rift_stage_candidates_smoke.gd": "8e9f51e360a269a3ba6c29d4a76c061341d2b8f449b97c18e1e3d7dbef991050",
+        "contracts/GODOT-118B.md": "3817dba06203812906e31328a6f286cfb77f17add5987f1a4f79b7bce09538e8",
+        "docs/GODOT-118B.md": "17553bdcbea3fb98ea60be9fd2d52170d24ab06533c1466c0506b3c5f29e80c8"
+      }
+    },
+    {
+      "block": 119,
+      "commit": "721976334e2f69ad623ffb71bcaeec4b34cd8f77",
+      "summary": [
+        "119B guardians=5 arenas=100"
+      ],
+      "files": {
+        "tests/world_v2/rift_guardian_pool_smoke.gd": "55128f9d306477ea07da60d8320381e83db10b8fe99e74043908a2ea814d8457",
+        "contracts/GODOT-119B.md": "d715aefc5b66a730879aff0b79f26b1a3ca8d94d169dbcb39a3e7ef87152ff4c",
+        "docs/GODOT-119B.md": "6f34ae1da7359cc4ac54e0dbad969ecfc58fc3dac10e600e952b84467b3e1e57"
+      }
+    },
+    {
+      "block": 120,
+      "commit": "7cfbe2eec3d4e451528d87e6366613e463ea788b",
+      "summary": [
+        "120B cases=360 extra=7718 modifiers=9"
+      ],
+      "files": {
+        "tests/world_v2/endgame_route_modifiers_smoke.gd": "7cbae310656b363d7e0fab30cf718d79ed3ff226792d735aa0cb75139e5d2ea0",
+        "contracts/GODOT-120B.md": "9cf199c800e614775ba5cde9d169a190044d46c3f0671a7ea5a257da4d819cee",
+        "docs/GODOT-120B.md": "d9ef76fda803cff863205ba1bbe51dc16d863441782815662c9a4b9a0436cc38"
+      }
+    },
+    {
+      "block": 121,
+      "commit": "29913f40e917d7a0bda149b21e7c4e4e6fff6b14",
+      "summary": [
+        "121B contract matched=73",
+        "121B rift matched=65",
+        "121B extreme_rift matched=65"
+      ],
+      "files": {
+        "tests/world_v2/endgame_activity_dependencies_smoke.gd": "e4ef75c02f0eff4d3fc2782f6b11815f932ecf4f28c3e2b06084e3d738330fa6",
+        "contracts/GODOT-121B.md": "9afcdaf27556d22e4ddd2feb22ffe29530c97a7f2988676e61bc32d3b64ed01b",
+        "docs/GODOT-121B.md": "5cc20ee3a13b95f390d11add4148f1f6da59f027972f4c81e6da656ed8f2ea02"
+      }
+    },
+    {
+      "block": 122,
+      "commit": "6bac748d23067625d7e47e1ab8ec34b94b36bc41",
+      "summary": [
+        "122B refs=33 browserOnly=37"
+      ],
+      "files": {
+        "tests/world_v2/season_objective_compatibility_smoke.gd": "d0c16848abacf93c911d2d183bacb1a1ff566a2d4b89d00d2a1ccea34c55c1ae",
+        "contracts/GODOT-122B.md": "9acd26189d3b2747fc48f1644a948507e537ac7bef53198072fff20fb9e8b248",
+        "docs/GODOT-122B.md": "9c25eed274136b96cab2086d4c8a71fc419d3a9412c6ec6c51e017f402cfdee7"
+      }
+    },
+    {
+      "block": 123,
+      "commit": "6a1d94833660bd7577e83bd26fcbc10ffe1b18d0",
+      "summary": [
+        "123B reference cases=189"
+      ],
+      "files": {
+        "tests/world_v2/rebirth_reference_compatibility_smoke.gd": "01545fd018c66e0e2fed7295ec7124cf3800d4e87a495e5849054e7711d15bed",
+        "contracts/GODOT-123B.md": "953c124566ea1dab3befd6351362defb800949c5d5fa4aaffe919b332e48a362",
+        "docs/GODOT-123B.md": "597e371950d8ca850614477110bb024552b31e3654979b57ab45ad6407250948"
+      }
+    },
+    {
+      "block": 124,
+      "commit": "52060438562b7623d8a8a138f89dfb1983a9d4ee",
+      "summary": [
+        "124B geometry=4 refused=20 combat contexts=24"
+      ],
+      "files": {
+        "tests/world_v2/world_difficulty_coverage_smoke.gd": "838640a2ae1d7f7c5ff4d9292f39d2ca4f7738e028b61d8745bd7b450ab248c1",
+        "contracts/GODOT-124B.md": "b0a72d180bfe34b42c95ab76b53ede0de52e0d8adbca41bcc058ef24d5492b26",
+        "docs/GODOT-124B.md": "5ca362004837ab5113f1d960db5bfd7198a7400a0c1e5614ce6e6c337a890c3f"
+      }
+    },
+    {
+      "block": 125,
+      "commit": "202e5b3368c7de1a16daa5d33c65c4fa4712b80b",
+      "summary": [
+        "125B roundtrips=1000 rejected=1000"
+      ],
+      "files": {
+        "tests/world_v2/region_revisit_stress_fixtures_smoke.gd": "2b0abfb1f903a702f874b579ee4981ef0da5a7df41b28f6baf8ec9a26f89b42f",
+        "contracts/GODOT-125B.md": "de16f6a18e269faa0cf4cbdb2efc99bbee1ff3aa7e0064eb7eb3019925905cbe",
+        "docs/GODOT-125B.md": "563c6b8ac63af060df1d23f6de746abc554a32115471756f4a5bc9f4d4048c16"
+      }
+    },
+    {
+      "block": 126,
+      "commit": "4334a0f5051224ebe4f0b911607ef23a33227cb0",
+      "summary": [
+        "126B zones=35 biomes=5"
+      ],
+      "files": {
+        "tests/world_v2/world_content_density_audit_smoke.gd": "40cad983da7705eb0294ff84a053b743779d82a101a866164c23e844fbce0b8b",
+        "contracts/GODOT-126B.md": "47179c0bd1462244098668d567291b109aecef4c9de01731d2105690ed612e4a",
+        "docs/GODOT-126B.md": "23efeb73a31adcb5c944a1e5461b21748076b49a49bf07b94bc1daad75e62949"
+      }
+    },
+    {
+      "block": 127,
+      "commit": "121190e633dca76d286584facad4bea0616c4cf9",
+      "summary": [
+        "127B groups=6 files={ \"match\": 67, \"absent\": 36, \"review\": 4 }"
+      ],
+      "files": {
+        "tests/world_v2/regional_content_import_manifest_smoke.gd": "723b30f165dba671da5aed749ab3ac31084bcdd29a0278376faf9b2acf08ad13",
+        "contracts/GODOT-127B.md": "cd99b7b0575c4a029a0468122979cabc2346e65f8859d98ad7433038eb2cccb2",
+        "docs/GODOT-127B.md": "c14a2a4b534abfe65e016e4e1b0a1f6915a9f3c0c252a2fddd31aeef993150e6"
+      }
+    },
+    {
+      "block": 128,
+      "commit": "998cf1c9c2a05fa9e0a32aa0daaa5ddbac1a0a42",
+      "summary": [
+        "128B levels=70 acts=5 activities=2 checks=12"
+      ],
+      "files": {
+        "tests/world_v2/campaign_to_endgame_acceptance_smoke.gd": "6bf56fea4dea414792266bc2a6ac8e955a0ae57dbca95cd6303f3088fbb972ea",
+        "contracts/GODOT-128B.md": "9148aad6c28365255ca911f38afc75fd5b880b3a4a99b8209227087b2bfe31ce",
+        "docs/GODOT-128B.md": "ea8d7dcb107561cf3dcd7e56f4f4c825fd0c32953da07e893dcbf3bbc9f5eab7"
+      }
+    },
+    {
+      "block": 129,
+      "commit": "2d42935b9bf8c7967289384ab25157c89f861395",
+      "summary": [
+        "129B contracts=40"
+      ],
+      "files": {
+        "tests/world_v2/world_v2_contract_consolidation_smoke.gd": "4ded638b3c4fcd83bac6ef50267a20a20313e018876a1a1e12f1be05d92e1bc4",
+        "contracts/GODOT-129B.md": "798208636160e25f4ce90f296d4abe0b40fe0638969b782edc0a9a5ee30f05f5",
+        "docs/GODOT-129B.md": "fb8ed3645adb3a834ec13c7416bf35f8a998e1fbeb17238a5e83f81a02edc6c1"
+      }
+    }
+  ]
+}

@@ -1,5 +1,20 @@
-## GODOT-031A — campaña piloto
-J abre diario. E en Herrería, Tienda, Gremio o Templo (Refugio); E en NPC/salida. Seguí los objetivos en orden. Avance técnico hasta élites Acto I (bloqueo de catálogo; no campaña completa). Diario sólo sesión; perfil v3 intacto. QA y oráculo de Resonancia: [GODOT-031A](docs/GODOT-031A.md).
+## GODOT-031A — Campaña piloto y servicios
+J para diario de campaña. E cerca de las cuatro puertas (Herrería, Tienda, Gremio, Templo), NPC y salida; seguí los objetivos en orden. Diez de los trece objetivos técnicos del Acto I son alcanzables, hasta el bloqueo de élites que aún no existen en el catálogo de ese acto. Nueve NPC y consultas descriptivas, no compras ni buffs. El diario dura la sesión y no se conserva al recargar; los guardados v3 de personaje están intactos. [Detalle y QA](docs/GODOT-031A.md).
+
+## GODOT-030A
+Usar play/godot completo. Para montaje manual desde fuente, copiar primero scripts/{open_world_content,regional_event_core,discovery_view,interior_entrance_view}/ con contratos y UIDs B, luego scripts/integration/regional/, region_scene_bridge.gd, world_detail/detail.gd, world/{region_view,region_minimap,local_region_panel}.gd y arena.gd. Añadir tests/regional_gameplay/ y tests B correspondientes. Mantener GLB 029A y Balance/Loot existentes. Pruebas con --calibrated --no-save; ver docs/GODOT-030A.md.
+
+# Distribución directa GODOT-029A
+Fetch/Pull en play/godot, abrir project.godot y F5. Nuevos caminos, 12 modelos Blender (gólem de hielo con rig), casas del Refugio, arte por bioma. Ver docs/GODOT-029A.md y auditoría. No hay dependencia Blender ni cambio de guardados.
+
+# Distribución directa GODOT-028A
+Cerrá Godot y hacé Fetch/Pull en play/godot. Tab mapa local, G actos, E entradas. Campos 9 m/celda, secundarios 6 m/celda; grupos, decoración y niebla. Guardados de personaje v3 intactos. Ver docs/GODOT-028A.md.
+
+# Distribución directa GODOT-025A
+
+Cerrá Godot y usá Fetch/Pull en play/godot. No copiar scripts ni ensamblar. K Grimorio, 1–6, dos cargas en 1–2, mantener tecla para canalizar tres skills, 7 definitivas nivel 70. Ver docs/GODOT-025A.md. Guardados v3 intactos.
+
+---
 
 # GODOT-025A — las 140 habilidades y 700 variantes de runas
 
@@ -175,12 +190,3 @@ node godot-prototype/tools/progression-reference.mjs
 git diff --exit-code -- godot-prototype/scripts/progression/reference_data.gd
 ```
 - En copia de integración que contenga también `balance/` de #31, añadir `-- --require-balance` al comando Godot. No copiar `balance/` a esta rama ni sustituir los módulos de Codex. Ver detalles en `docs/GODOT-004A.md`.
-
-## GODOT-028A
-Usar distribución play/godot completa. Si se ensambla manualmente: copiar world_presentation_view, world_presentation_core y sus contratos; integration/region_population.gd y region_scene_bridge.gd; world/region_view.gd, region_minimap.gd, local_region_panel.gd; versiones de enemy.gd, input_actions.gd, arena.gd y todos .uid. Las vistas campaign_view, collection_view, boss_view también se incluyen sin modificar (conexión posterior). Ejecutar region_gameplay_smoke, region_world_tour_smoke y encounter_gameplay_smoke con --calibrated --no-save. No alterar layout canónico. Ver contracts/REGION_EXPANSION_API.md.
-
-## GODOT-029A (arte y verificación)
-Distribución completa play/godot: copiar assets/edran_world_detail/ (12 GLB y manifiestos), scripts/world_detail/ (detail.gd, terrain.gdshader y UIDs) antes de scripts/world/{refuge_view,region_view,region_minimap}.gd y enemy.gd. Tests/world_detail, tools/world_detail, docs/ y contrato WORLD_DETAIL_API. Godot importa los GLB al abrir. Blender sólo para regenerar; no dependencia del jugador. Ver docs/GODOT-029A.md. Requiere QA de GPU Windows.
-
-## GODOT-030A
-Usar play/godot completo. Para montaje manual desde fuente, copiar primero scripts/{open_world_content,regional_event_core,discovery_view,interior_entrance_view}/ con contratos y UIDs B, luego scripts/integration/regional/, region_scene_bridge.gd, world_detail/detail.gd, world/{region_view,region_minimap,local_region_panel}.gd y arena.gd. Añadir tests/regional_gameplay/ y tests B correspondientes. Mantener GLB 029A y Balance/Loot existentes. Pruebas con --calibrated --no-save; ver docs/GODOT-030A.md.

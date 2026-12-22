@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Arena pending 2087 -> 1997 live 183 dormant 131
+first waits={"pack-v2/f0/1":{"key":"pack-v2/f0/1","members":13,"meters":0.0,"ticks":0},"pack-v2/f0/11":{"key":"pack-v2/f0/11","members":10,"meters":36.0,"ticks":1},"pack-v2/f0/73":{"key":"pack-v2/f0/73","members":12,"meters":25.4558441227157,"ticks":1},"pack-v2/f0/74":{"key":"pack-v2/f0/74","members":15,"meters":20.1246117974981,"ticks":0}} missing=0 pendingMap=1220
+return waits={"pack-v2/f0/1":{"key":"pack-v2/f0/1","members":12,"meters":1.57080320975294,"ticks":0},"pack-v2/f0/11":{"key":"pack-v2/f0/11","members":10,"meters":33.7250160709283,"ticks":1},"pack-v2/f0/73":{"key":"pack-v2/f0/73","members":12,"meters":27.4828337757181,"ticks":1},"pack-v2/f0/74":{"key":"pack-v2/f0/74","members":15,"meters":27.0456281756954,"ticks":0}} missing=0 pendingMap=1231
+180B failures=0

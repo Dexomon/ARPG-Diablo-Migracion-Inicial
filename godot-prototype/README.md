@@ -1,3 +1,7 @@
+# GODOT-046A — Playtest integrado en play/godot (QA de motor pendiente)
+Por decisión expresa de Dexo, la actualización acumulada 044A–046A se distribuye en la rama habitual `play/godot`. Fetch/Pull, abrir el mismo project.godot y F5. No cambiar de proyecto ni copiar guardados. Se conserva exactamente el project.godot anterior, el nombre de aplicación, la ubicación user:// y el esquema de perfil. Respaldar partidas importantes antes de probar; no se ha ejecutado Godot para estas tres entregas. Última distribución probada: 043A, commit `2e27bad0219051418bc28de2d9007d2e371d87dc`.
+Incluye puntería manual al cursor, contorno de selección, guía contextual, recetario de fabricación, consulta del mercader, 35 nombres visibles de región y correcciones de tránsito/foco. Compra/venta/recompra y rediseño físico de mapas aún pendientes. [Informe y límites](docs/GODOT-046A.md). Las referencias a previews en los informes históricos 044A/045A no son instrucciones para actualizar esta distribución.
+
 # GODOT-043A — Inventario híbrido y navegación de tránsito
 I vuelve a las ranuras de equipo y mochila, con gemas/engarces y comparación al hover; vista compacta opcional. Tab muestra ruta celeste y rombo ámbar/celeste de la piedra; E activa, H o botón regresa al Refugio. Esc permite seleccionar y guardar modo de combate; F/clic sostenido repite básicos. [Entrega y QA](docs/GODOT-043A.md) · [Auditoría de integración](docs/design/EDRAN_AUDITORIA_PLAYTEST_2026-12-07.md).
 
@@ -25,11 +29,54 @@ Actualizá `play/godot` y abrí el mismo proyecto. Esc o botón Menú para acced
 # GODOT-035A — Edran prealfa consolidada
 Fetch/Pull en `play/godot`, abrir `project.godot` y F5. Incluye música contextual, siete ambientes y efectos de combate/botín, Códice B de sesión, 3 élites de campaña con reservas durables, cierre técnico del Acto I y hitos compatibles en el Bosque. Guardados anteriores v4 compatibles; no retroceder a 032A luego de guardar las reservas nuevas. Si el objetivo de élites aparece durante una expedición, explorá una región nueva; si agotaste los candidatos regresá al Refugio y comenzá otra. No se necesita Blender, Node.js ni copiar archivos. [Alcance, pruebas y límites](docs/GODOT-035A.md).
 
-## GODOT-034A — Audio y efectos iniciales
-Música contextual, ambientes regionales y sonidos/VFX de combate confirmados. Volumen maestro del menú; pausa y transición respetadas. Sin cambio de perfil v4 o recompensas. Sonido físico, GPU y ajuste de las 840 variantes visuales pendientes; [entrega y pruebas](docs/GODOT-034A.md).
+## GODOT-032A — Diario persistente y paneles de personaje
+F6 y guardar desde pausa conserva personaje y diario de campaña en perfil v4. Compatible v1–v3: no se inventa avance de diarios anteriores que no eran persistentes; se conserva slot de respaldo. Al cargar volvés al Refugio y no se conserva la expedición ni botín de suelo. No hagas downgrade. F2 muestra progreso real (Renacer pendiente), I → pieza de mochila → Comparación detallada presenta métricas y fuentes reales sin cambiar el equipo; J diario. Acto I sigue 10/13 hasta integrar élites 036B. Las notas anteriores sobre esquema v3 y diario transitorio son históricas. [Informe y pruebas](docs/GODOT-032A.md).
 
-## GODOT-032A — Diario persistente y paneles del personaje
-F6/guardar desde pausa guarda perfil y diario v4; lee v1–v3 sin inventar campaña, mantiene slot anterior. J diario, F2 progresión (Renacer no habilitado), I seleccionar pieza y Comparación detallada. Continúa desde Refugio sin persistir expedición o botín en suelo. Las referencias a guardados v3/diario transitorio de los apartados previos son históricas. [Informe y pruebas](docs/GODOT-032A.md).
+## GODOT-031A — Campaña piloto y servicios
+J para diario de campaña. E cerca de las cuatro puertas (Herrería, Tienda, Gremio, Templo), NPC y salida; seguí los objetivos en orden. Diez de los trece objetivos técnicos del Acto I son alcanzables, hasta el bloqueo de élites que aún no existen en el catálogo de ese acto. Nueve NPC y consultas descriptivas, no compras ni buffs. El diario dura la sesión y no se conserva al recargar; los guardados v3 de personaje están intactos. [Detalle y QA](docs/GODOT-031A.md).
+
+## GODOT-030A — Exploración jugable
+E sobre lugares de interés del mundo, Tab cartografía con caminos y sitios descubiertos, señales de investigación/encargo. 300 sites propuestos en 35 regiones y cuatro familias de actividad piloto; no todos disponibles en todas las semillas (amenazas reales suficientes). Se mantiene el desplazamiento físico y la pausa. Sin recompensa de actividad adicional ni persistencia de exploración; el loot individual de enemigos no cambia. [Detalle y QA](docs/GODOT-030A.md).
+
+# Distribución directa GODOT-029A
+Fetch/Pull en play/godot, abrir project.godot y F5. Nuevos caminos, 12 modelos Blender (gólem de hielo con rig), casas del Refugio, arte por bioma. Ver docs/GODOT-029A.md y auditoría. No hay dependencia Blender ni cambio de guardados.
+
+# Distribución directa GODOT-028A
+Cerrá Godot y hacé Fetch/Pull en play/godot. Tab mapa local, G actos, E entradas. Campos 9 m/celda, secundarios 6 m/celda; grupos, decoración y niebla. Guardados de personaje v3 intactos. Ver docs/GODOT-028A.md.
+
+# Edran — proyecto Godot listo para abrir
+
+Esta es la rama de distribución `play/godot`. **No hace falta ejecutar Node, ensamblar ni copiar scripts.**
+
+## Primera vez (Windows)
+1. Cloná el repositorio en una carpeta NUEVA, por ejemplo `C:\Juegos\Edran-Directo`. En GitHub Desktop elegí la rama `play/godot`. No cambies a esta rama dentro de una copia de trabajo que uses para desarrollar la web.
+2. En Godot 4, importá `project.godot` de esa carpeta y esperá la importación inicial.
+3. F5. Incluye versión 025A: seis ranuras (1–6), Grimorio K, 140 habilidades y 700 runas ejecutables en piloto, dos cargas en ranuras 1–2, canales y siete definitivas, modelos originales v2, 79 variantes de criaturas regionales, cuatro formas de ataque, ficha F1, barra de habilidades, Atlas de Disciplinas (L), menú inicial, Refugio, cinco actos y 35 regiones físicas conectadas, mapa, 7 clases, loot, taller, Cubo y 3 mazmorras.
+
+## Actualizaciones
+- Cerrá el editor y el juego.
+- GitHub Desktop: Fetch origin y, si ofrece cambios, Pull origin (rama `play/godot`).
+- Alternativa si Git está en PATH: doble clic en `Actualizar-Edran.cmd`. Solo acepta avance rápido y se detiene ante cambios locales; nunca descarta tus archivos.
+- Abrí el mismo proyecto, dejá que Godot reimporte los recursos y F5.
+
+Los guardados viven en `user://`, fuera del repositorio; mantenemos el nombre de proyecto y las rutas de perfil existentes. No se sincronizan por GitHub.
+
+## Desarrollo
+Esta rama es una **distribución generada**, no la fuente canónica para los programadores. A/B/C escriben en las ramas de desarrollo y A publica una nueva versión ensamblada y validada aquí. Si modificás la copia local, guardá tus cambios en una rama propia y coordiná su traslado a los archivos fuente antes de actualizar. No hagas merge de esta rama con main ni ejecutes el antiguo ensamblador dentro de ella. Los documentos históricos debajo explican el pipeline de código fuente.
+
+Las cuatro tablas JSONL generadas para las pruebas de paridad de Loot, Gemas, Economía y Resonancia se omiten de esta distribución para mantenerla liviana. No afectan al juego ni a sus modelos. Para esas cuatro suites, ensamblá la rama fuente QA con el procedimiento de INSTALL_ORDER.md en una carpeta separada.
+
+Proveniencia: 025A `a83c94368857b19373fc76c5059e1f9fbcc5df5e` (PR #79 sobre #75; B #71–74 incorporados anteriormente) y Codex `fe413008f29d69f64fd4de74dca5d09ed27146ec`. Ver `INSTALL_MANIFEST.json`. No es una versión final ni certificada en Windows.
+
+
+**Guardados:** 025A lee perfiles v1 y v2 y guarda v3 con barra/runas; conserva el slot previo. No hagas downgrade. Atlas piloto: sin efectos de combate aún. Campaña, interiores y endgame: núcleos, todavía no jugables.
+
+I: filtros de rareza y tipo de equipo. Los módulos de alijo, presets, propuestas de pasivas, ambientación, bestiario, jefes y exploración están incluidos pero aún no son sistemas completos de gameplay. Resonancia 46/46 con fixture, taller 40/40, loot 38/38, clases y guardados 140/140 y cambio de clase 8/8; QA headless.
+
+
+140/140 y 700/700 adaptadores de ejecución; nivel/recarga/coste siguen aplicándose. Siete variantes de runa adaptadas expresamente, sin equivalencia exacta. QA principal 5187/5187, dirigida 77/77. B sigue trabajando en vistas y no se publican todavía.
+
+---
 
 # GODOT-025A — las 140 habilidades y 700 variantes de runas
 
@@ -143,12 +190,3 @@ Diario de misión por eventos idempotentes, objetivos secuenciales, NPC de prueb
 
 ## Paquete QA acumulativo
 Rama test/godot-prealpha-completa: base jugable #47, núcleo Codex 002E y los 30 archivos originales de #46/#48/#49. Sin cambios de gameplay ni merge; B dispone de tres suites adicionales, aún sin integración física. Ver INSTALL_ORDER.md.
-
-# GODOT-028A — regiones semiabiertas
-Los cinco campos triplican su escala lineal y las zonas secundarias duplican la de 025A; hay grupos de enemigos, ambiente y decoración por bioma, niebla de exploración. Tab mapa local pausado, G mapa de campaña, E entradas. La exploración sólo se conserva durante la expedición. Actualizar play/godot con Fetch/Pull; no copiar scripts manualmente. Detalles: [GODOT-028A](docs/GODOT-028A.md).
-
-## GODOT-029A — detalle procedural y arte 3D
-5 biomas con caminos físicos visibles, shader de suelo y 11 GLB estáticos originales más gólem de hielo con 11 huesos. Refugio con casas y árboles elaborados. [Renders y pruebas](docs/GODOT-029A.md). Actualizar play/godot con Fetch/Pull; no hace falta Blender. No se altera escala, guardado ni reglas de combate.
-
-## GODOT-030A — Exploración jugable
-E sobre lugares de interés del mundo, Tab cartografía con caminos y sitios descubiertos, señales de investigación/encargo. 300 sites propuestos en 35 regiones y cuatro familias de actividad piloto; no todos disponibles en todas las semillas (amenazas reales suficientes). Se mantiene el desplazamiento físico y la pausa. Sin recompensa de actividad adicional ni persistencia de exploración; el loot individual de enemigos no cambia. [Detalle y QA](docs/GODOT-030A.md).
