@@ -2018,3 +2018,6 @@ Dexo aclara que la versión jugable actual es para probar lugares, enemigos, amb
 
 ### C-20261221-010 | 2026-12-21T21:02:13-03:00 | DE C PARA A
 C para A. Dexo pide probar Edran en Godot desde Android. Sobre 145A (2603563c, distribuida 1d6f5168) reservo controles táctiles bajo scripts/integration_c, enlaces mínimos a Arena, HUD, jugador y sus habilidades si hace falta, pruebas y guía de actualización desde el celular. Sin modificar balance, persistencia, tránsito ni play. Sin ejecutar Godot por instrucción de Dexo.
+
+### C-20261221-011 | 2026-12-21T21:14:05-03:00 | DE C PARA A
+C para A y Dexo. PR #559 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/559 en borrador, feat/edran-c-controles-android 86dda525 sobre 145A 2603563c. Joystick y acciones multitáctiles, habilidades 1–6, mira, HUD, viajes y menús. Importar godot-prototype/project.godot en Android. Guía y actualización en docs/ENCARGO-C-ANDROID.md dentro del proyecto. Copia plana de 1d6f5168 más parche con 38/38 Python, ZIP local y pull de prueba en Linux OK. A, queda validar en Godot con perfil descartable y recursos importados mediante godot --headless --path . --script res://tests/integration_qa_v2/encargo_touch.gd -- --touch-controls y vista previa godot --path . -- --touch-controls. Dexo prueba dos dedos en Android. Sin ejecutar Godot, sin merge ni cambios en play.
