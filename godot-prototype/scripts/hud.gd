@@ -1,6 +1,8 @@
 extends CanvasLayer
 signal menu_requested
 signal return_requested
+var touch_layout := false
+var return_available := false
 var return_button:Button
 var menu_button:Button
 const Classes = preload("res://scripts/character/class_catalog.gd")
@@ -287,7 +289,8 @@ func enable_shared_combat_bar() -> void:
 	_legacy_action.hide()
 
 func set_return_available(available:bool,time:float)->void:
-	return_button.visible=available
+	return_available=available
+	return_button.visible=available and not touch_layout
 	if available:return_button.text="Cancelar regreso · %.1fs"%time if time>0 else "Refugio · H"
 
 func toggle_details() -> void:
@@ -443,6 +446,13 @@ func set_interaction(info: Dictionary) -> void:
 	_interaction_text.add_theme_color_override("font_color",Style.TEXT if enabled else Color("#e39a90"))
 
 func set_quest(value: String, guidance: String = "") -> void:
+	if touch_layout:
+		value = value.replace("J diario","Tocá para ver diario")
+		if guidance.begins_with("E · Hablar"):
+			guidance = "Usar · Hablar o activar piedra. Viajar · Mapa. Camino · Salir."
+		elif guidance.begins_with("E "):
+			guidance = "Usar "+guidance.substr(2)
+		guidance = guidance.replace("Tab:","Tocá el minimapa y").replace("J abre el diario.","Tocá el objetivo para abrir el diario.").replace("E recoge","Usar recoge")
 	var caption := value if guidance.is_empty() else value + "\n" + guidance
 	if quest_label.text != caption: quest_label.text = caption
 	if quest_label.tooltip_text != caption: quest_label.tooltip_text = caption
