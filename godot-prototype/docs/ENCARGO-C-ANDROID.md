@@ -1,10 +1,25 @@
 # Edran en el editor de Godot para Android
 
-Base GODOT-145A (`2603563c`). Rama de prueba `feat/edran-c-controles-android`. No hace falta exportar un APK. Usá el editor estándar Godot 4 para Android en horizontal y un personaje descartable. El proyecto usa GL Compatibility. Esta versión no cambia el formato ni la ubicación de las partidas. Dos copias del proyecto pueden compartir datos.
+Base GODOT-145A (`2603563c`). Rama de prueba `test/edran-android`. No hace falta exportar un APK. Usá el editor estándar Godot 4 para Android en horizontal y un personaje descartable. El proyecto usa GL Compatibility. Esta versión no cambia el formato ni la ubicación de las partidas. Dos copias del proyecto pueden compartir datos.
+
+## Corrección del salón vacío
+
+El ZIP de fuentes de `feat/edran-c-controles-android` deja oscuro **Crear personaje** porque le faltan los módulos y la configuración de la distribución. La comprobación inicial de geometría se hizo sobre una copia montada. El ZIP anterior solo se verificó por integridad y presencia de recursos táctiles. En adelante se debe verificar el archivo descargable con `python3 tools/verify-android-zip.py Edran.zip` antes de compartirlo.
+
+Si ya clonaste esa rama en Termux, cerrá el editor y cambiá una sola vez al paquete completo.
+
+```sh
+cd ~/storage/shared/Documents/EdranTouch
+git remote set-branches --add origin test/edran-android
+git fetch origin test/edran-android
+git switch --track origin/test/edran-android
+```
+
+Si hay ediciones locales incompatibles, conservá tu carpeta y descargá el ZIP aparte. No borres datos del editor. En el salón vacío debe habilitarse **Crear personaje**. Seleccioná una clase, escribí un nombre y tocá **Revisar creación** y **Confirmar creación**. Al volver al salón, elegí el personaje y pulsá **Entrar al Refugio**.
 
 ## Prueba rápida sin Git
 
-1. Abrí el [ZIP de la rama](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/archive/refs/heads/feat/edran-c-controles-android.zip) en el navegador con tu sesión de GitHub. Extraelo en Documentos. Dale al editor acceso a los archivos si te lo pide.
+1. Abrí el [ZIP de la rama](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/archive/refs/heads/test/edran-android.zip) en el navegador con tu sesión de GitHub. Extraelo en Documentos. Dale al editor acceso a los archivos si te lo pide.
 2. En Godot elegí Importar, abrí `godot-prototype/project.godot` dentro de lo extraído y esperá que termine la importación.
 3. Ejecutá el proyecto con ▶. Empezá desde la portada. El mando aparece al entrar al mundo. El ZIP se actualiza descargando otra copia en una carpeta nueva.
 
@@ -22,7 +37,7 @@ Aceptá el permiso de archivos. Guardá los metadatos de Git en el espacio priva
 ```sh
 mkdir -p ~/storage/shared/Documents
 cd ~/storage/shared/Documents
-git clone --depth 1 --single-branch -b feat/edran-c-controles-android --separate-git-dir="$HOME/edran-touch.git" https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial.git EdranTouch
+git clone --depth 1 --single-branch -b test/edran-android --separate-git-dir="$HOME/edran-touch.git" https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial.git EdranTouch
 ```
 
 Importá `Documents/EdranTouch/godot-prototype/project.godot`. Si el repositorio pide autenticación, usá tu usuario y un token de lectura autorizado cuando Git solicite la contraseña. No lo pegues en la URL ni en el chat.
