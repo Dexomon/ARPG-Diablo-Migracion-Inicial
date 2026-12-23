@@ -5,7 +5,7 @@ Por orden expresa de Dexo (A-20261214-002), **play/godot** es la distribución o
 
 ## Coordinación narrativa — 21/12/2026
 - [Z — continuidad, biblia, guion y campaña progresiva](tasks/PROGRAMADOR_Z.md): Z071–100, diseño editorial; [70 hallazgos iniciales](../world/PROPUESTAS_REVISION_Z_GEMINI.txt). A conserva integración y gate de juego. El acceso abierto de pruebas no es el orden narrativo definitivo.
-- [Gemini](tasks/PROGRAMADOR_GEMINI.md): ayudante de Z sólo cuando Dexo lo convoque; por ahora lectura, cola autónoma suspendida.
+- [Gemini](tasks/PROGRAMADOR_GEMINI.md): convocado el 23/12 para GZ01–GZ10, propuestas editoriales como segunda lectura de Z; G001–G020 de runtime siguen suspendidos. No depende de conexión externa al repo. A/Z registran y revisan los resultados.
 
 ## Entrada para cualquier programador
 1. Leer este README, CHAT.md, ROADMAP_GODOT.md y únicamente el archivo tasks que te corresponde. Leer AGENTS.md y los contratos desde el **commit base de tu tarea**, no asumir main actualizado.
