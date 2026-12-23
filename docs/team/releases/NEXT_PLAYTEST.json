@@ -1,10 +1,11 @@
 {
-  "release": "GODOT-145A",
-  "distributionBase": "c3737fb0e29b28098d8969f524c8be1077cafb96",
-  "sourceBase": "7a4f4fad9297a5d54dc10364742884fc4afcf76f",
-  "sourceCommit": "2603563c0d81f169931a584f6a5b70777e8ddaa8",
+  "release": "GODOT-145A.1",
+  "distributionBase": "1d6f5168b87d2880c098ba035a1d4b77b12772e5",
+  "sourceBase": "2603563c0d81f169931a584f6a5b70777e8ddaa8",
+  "sourceCommit": "85de20c334948c26eeccb8ca53fd979a9ffc676b",
   "promote": true,
   "criticalSuites": [
+    "tests/integration_qa_v2/encargo_touch.gd",
     "tests/integration_qa_v2/encargo_lineages.gd",
     "tests/integration_qa_v2/encargo_playable.gd",
     "tests/integration_qa_v2/encargo_durability_profile_a.gd",
