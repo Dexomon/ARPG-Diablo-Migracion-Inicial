@@ -111,6 +111,8 @@ var inventory = Inventory.new()
 var inventory_panel = InventoryPanel.new()
 var session = Session.new()
 var hud = Hud.new()
+const TouchDeck = preload("res://scripts/integration_c/encargo_touch_deck.gd")
+var _touch: TouchDeck
 var remaining: int = 0
 # Pending roaming actors are logical members of the current expedition.
 const PackActivation=preload("res://scripts/integration/region_pack_activation.gd")
@@ -395,7 +397,11 @@ func _ready() -> void:
 	camera.current = true
 	_update_camera(1.0)
 	add_child(hud)
-	if calibrated and not admin_training and "--legacy-ui" not in args:
+	if _touch == null and TouchDeck.enabled():
+		_touch = TouchDeck.new()
+	if _touch != null:
+		_touch.mount(self)
+	elif calibrated and not admin_training and "--legacy-ui" not in args:
 		hud.enable_shared_combat_bar()
 	hud.return_requested.connect(func():
 		if not player.inventory_open and region_journey!=null:
@@ -622,6 +628,15 @@ func _fit_minimaps() -> void:
 	var side:=clampf((width-650.0)*.5-20.0,80.0,200.0)
 	for map in [refuge_map,region_map,dungeon_minimap]:
 		if not is_instance_valid(map): continue
+		if _touch!=null:
+			var unit := minf(width/1280.0,get_viewport().get_visible_rect().size.y/720.0)
+			map.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+			map.offset_left = -196*unit
+			map.offset_top = 151*unit
+			map.offset_bottom = 327*unit
+			map.offset_right = -20*unit
+			map.queue_redraw()
+			continue
 		map.offset_left=-side-8
 		map.offset_top=-side-8
 		map.queue_redraw()
@@ -1000,6 +1015,7 @@ func _clear_cursor_selection() -> void:
 	if is_instance_valid(player): player.clear_cursor_target()
 
 func _dispose_world() -> void:
+	if _touch!=null: _touch.pad.reset()
 	_leave_village()
 	if region_journey!=null and is_instance_valid(_zone) and _zone==region_view and not region_layout.is_empty():
 		_field_memory.leave(region_layout.zoneId,_zone)
@@ -1073,6 +1089,7 @@ func _sync_menu_pause() -> void:
 		_owns_menu_pause = false
 		get_tree().paused = false
 		player.block_menu_click = true
+	if _touch!=null and player.inventory_open!=open: _touch.pad.reset()
 	player.inventory_open = open
 	if open: _clear_cursor_selection()
 	if campaign_panel != null and not campaign_panel.panel.visible and not _campaign_npc.is_empty(): _clear_campaign_context()
@@ -1318,8 +1335,11 @@ func _exit_tree() -> void:
 		get_tree().paused = false
 		_owns_menu_pause = false
 
+func _pressed(action: String) -> bool:
+	return (_touch!=null and _touch.pad.take(action)) or Input.is_action_just_pressed(action)
+
 func _handle_menus() -> bool:
-	if Input.is_action_just_pressed("close_menu"):
+	if _pressed("close_menu"):
 		if is_instance_valid(pause_menu) and pause_menu.back_to_pause(): return true
 		if player.inventory_open: _close_panels()
 		else: _toggle_menu(pause_menu)
@@ -1327,7 +1347,7 @@ func _handle_menus() -> bool:
 	# Text search must not interpret typed shortcuts as gameplay commands.
 	var focused:=get_viewport().gui_get_focus_owner()
 	if player.inventory_open and (focused is LineEdit or focused is TextEdit): return true
-	if Input.is_action_just_pressed("local_map") and region_journey != null:
+	if _pressed("local_map") and region_journey != null:
 		_toggle_menu(local_region_panel)
 		return true
 	if Input.is_action_just_pressed("collection_codex") and codex != null:
@@ -1336,20 +1356,20 @@ func _handle_menus() -> bool:
 	if Input.is_action_just_pressed("progression_details") and progression_view != null:
 		_toggle_menu(progression_view)
 		return true
-	if Input.is_action_just_pressed("hud_details"):
+	if _pressed("hud_details"):
 		_toggle_menu(character_sheet)
 		return true
-	if Input.is_action_just_pressed("skills_menu") and skill_panel!=null:
+	if _pressed("skills_menu") and skill_panel!=null:
 		_toggle_menu(skill_panel)
 		return true
-	if Input.is_action_just_pressed("campaign_journal") and campaign_panel != null:
+	if _pressed("campaign_journal") and campaign_panel != null:
 		_toggle_menu(campaign_panel)
 		return true
-	if Input.is_action_just_pressed("inventory"):
+	if _pressed("inventory"):
 		_toggle_menu(inventory_panel)
 		return true
 	for entry in [["workshop",workshop_panel],["paragon",paragon_panel],["cube",cube_panel],["character_select",class_panel],["dungeon_select",dungeon_panel],["world_map",waypoint_panel if waypoint_panel!=null else region_panel],["passive_atlas",passive_panel]]:
-		if entry[1] == null or not Input.is_action_just_pressed(entry[0]): continue
+		if entry[1] == null or not _pressed(entry[0]): continue
 		if admin_training and entry[1] in [class_panel,dungeon_panel,region_panel,waypoint_panel]: return true
 		if (region_journey != null or interior_view != null) and entry[1] in [class_panel,dungeon_panel]:
 			hud.notice.text = "Regresá al Refugio para cambiar de personaje o abrir mazmorra."
@@ -2210,6 +2230,7 @@ func _open_village(via_transit:bool) -> void:
 	camera.size = 17.0
 	_clear_cursor_selection()
 	player.clear_basic_flights()
+	if _touch!=null: _touch.pad.reset()
 	player.active = false
 	player.velocity = Vector3.ZERO
 	_zone.process_mode = Node.PROCESS_MODE_DISABLED
@@ -2241,6 +2262,7 @@ func _leave_village() -> void:
 	player.global_position = _village_origin
 	player.reset_physics_interpolation()
 	player.velocity = Vector3.ZERO
+	if _touch!=null: _touch.pad.reset()
 	player.active = player.health.alive()
 	player.block_menu_click = true
 	_snap_camera()
@@ -2255,7 +2277,7 @@ func _interact_village_stone()->bool:
 	return true
 
 func _visit_tick(delta: float) -> void:
-	if Input.is_action_just_pressed("close_menu"):
+	if _pressed("close_menu"):
 		if is_instance_valid(pause_menu) and pause_menu.back_to_pause(): return
 		if player.inventory_open:
 			_close_panels()
@@ -2266,15 +2288,15 @@ func _visit_tick(delta: float) -> void:
 		return
 	_update_camera(delta)
 	hud.set_quest(_village.caption(),"E · Hablar o piedra de viaje  G · Mapa de Edran  H · Camino")
-	if Input.is_action_just_pressed("world_map"):
+	if _pressed("world_map"):
 		_toggle_menu(waypoint_panel)
 		return
 	if _network_contact():
 		var stop:String="village/"+str(region_journey.zone())
 		hud.set_interaction(_prompt("Piedra · viajar" if Transit.unlocked(stop,waypoint_zones,settlement_transit,_admin_unlock) else "Activar piedra de "+str(Village.PLACES[region_journey.zone()].name)))
-		if Input.is_action_just_pressed("interact"):
+		if _pressed("interact"):
 			_interact_village_stone()
-		if Input.is_action_just_pressed("refuge"):_leave_village()
+		if _pressed("refuge"):_leave_village()
 		return
 	var index := _village.contact()
 	var prompt := {}
@@ -2283,9 +2305,9 @@ func _visit_tick(delta: float) -> void:
 	elif index>=0:
 		prompt = _prompt("Hablar · "+str(_village.line(index)[0]))
 	hud.set_interaction(prompt)
-	if Input.is_action_just_pressed("refuge") or (index==-2 and Input.is_action_just_pressed("interact")):
+	if _pressed("refuge") or (index==-2 and _pressed("interact")):
 		_leave_village()
-	elif index>=0 and Input.is_action_just_pressed("interact"):
+	elif index>=0 and _pressed("interact"):
 		_village_talk.prepare(_village.caption(),_village.line(index),_village.history(),_village.roads())
 		_toggle_menu(_village_talk)
 
@@ -2538,6 +2560,7 @@ func _tick_pickup_presentation(delta:float)->void:
 func _present_defeat() -> void:
 	if _defeat_panel.panel.visible or _transitioning or _changing_class or _exiting:
 		return
+	if _touch!=null: _touch.pad.reset()
 	_leave_village()
 	_close_panels()
 	_return_time = 0
@@ -2631,7 +2654,7 @@ func _process(delta: float) -> void:
 		elif Input.is_action_just_pressed("load_character") and _save_allowed and not _save_blocked and not profile_store.candidates().is_empty():
 			get_tree().reload_current_scene()
 			return
-	if calibrated and Input.is_action_just_pressed("refuge"):
+	if calibrated and _pressed("refuge"):
 		if region_journey != null: _begin_field_return()
 		else: _go_refuge()
 		return
@@ -2653,7 +2676,7 @@ func _process(delta: float) -> void:
 			get_tree().reload_current_scene()
 		return
 	_tick_region_population(delta)
-	if not player.inventory_open and Input.is_action_just_pressed("interact"):
+	if not player.inventory_open and _pressed("interact"):
 		_interact()
 		if is_instance_valid(_village):
 			# The annex has its own coordinates. Never reveal it on the regional map.
