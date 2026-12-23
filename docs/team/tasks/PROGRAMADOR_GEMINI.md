@@ -1,3 +1,30 @@
+# VIGENTE — 23/12/2026 | GZ: colaboración editorial por convocatoria de Dexo
+
+A-20261223-001. Dexo convoca a Gemini para colaborar con Edran. Se activa exclusivamente la tanda editorial GZ01–GZ10 como segunda lectura de Z; **G001–G020 de runtime siguen suspendidos**. Z mantiene responsabilidad por Z071–100 y biblia; GZ no sustituye su cola. La colaboración editorial puede realizarse en el chat de texto de Gemini cuando esté disponible para la cuenta. La función de importación directa de GitHub de Gemini exige 18 años: esta tanda no requiere acceso al repositorio desde ese servicio ni debe intentar sortear restricciones. A registra en GitHub las propuestas recibidas y revisadas; los textos que no estén disponibles se declaran NO VISTO. No solicitar secretos, cambiar permisos, publicar el repo ni usar cuentas ajenas.
+
+## Contexto comprobado
+- 145A distribuida: play/godot HEAD 1d6f5168b87d2880c098ba035a1d4b77b12772e5; INSTALL_MANIFEST.json declara fuente 2603563c0d81f169931a584f6a5b70777e8ddaa8, PR #558. No confundir estado de PR (borrador abierto) con publicación real. Gate y auditoría extendida deben consultarse por separado.
+- 35 destinos (25 pueblos, cinco refugios regionales, cinco piedras de campo), 300 sitios, 145 recuperados, 482 registros de auditoría. 18 linajes y 7 clases, humano neutral, afinidades propuestas. 100 contactos civiles incluidos patios de oficio según #552. Nombres de refugios son de trabajo. El mapa técnico no fija canon.
+- #559 Android es entrega C, aún no figura en play; no es tarea GZ. Expedición/World V2 suspendida. Admin se ejecuta en partida normal sin persistir cambios de prueba. No reactivar ni fechar la campaña a partir de los actos de prueba.
+- Z001–070 son la auditoría anterior; Z071–100 desarrollan propuesta. No repetir la auditoría ni inventar fuentes. Premisas: cinco dioses antiguos (Sárevan incluido), cuatro sacrificios, prisión titánica; libro hallado año 0, trama 700 años después; la liberación accidental da inicio a las consecuencias; Sárevan reconoce al jugador recién tras Ithrel. Los Tharun participan plenamente en ficción; técnica independiente. H único fundamento físico; A–G archivados.
+
+## Entregables GZ (texto, no código, propuestas no canon)
+Cada bloque entrega un ID, afirmación verificable o SUPUESTO, material visto, texto candidato breve, dos alternativas si es decisión de autor, impacto en Z, y prueba narrativa de aceptación. Trabajar sólo con información efectivamente disponible. No escribir directamente en Github: la revisión editorial y registro corresponden a A/Z. No reclamar ejecución del motor.
+- GZ01 P0 — Lectura crítica de la campaña progresiva. Señalar tres posibles saltos causales entre hallazgo, apertura, fuga, guerra, libro original y retornos. Para cada uno, proponer una escena-puente y su condición; no reescribir cronología Z072.
+- GZ02 P0 — Motivos de ruta. Idear cinco alternativas narrativas a puertas cerradas por nivel: permiso, auxilio, transporte interrumpido, evidencia, reparación. Explicar quién comunica el obstáculo, pista, alternativa no aleatoria y retorno. Z073 decide las 35 filas.
+- GZ03 P0 — Piloto Saucebruma. Proponer tres diálogos/escenas alternativas de vida cotidiana → noticia → necesidad de auxilio → consecuencia. Usar referentes existentes cuando consten; no inventar IDs. Contrastar antes y después, llegada tardía y regreso. Z076 elige el storyboard.
+- GZ04 P0 — Cinco refugios. Proponer una identidad cultural/material y motivo de uso para cada refugio técnico; no fijar fronteras, nombres definitivos, capitales ni servicios nuevos. Revisar qué distingue El Refugio histórico de puestos regionales. Z077/Z088 revisan.
+- GZ05 P1 — Progresión sin spoilers. Proponer ejemplos de conversación por etapa con diferentes perspectivas (civil, artesano, guardia, viajero). Señalar qué información no se conoce todavía y por qué; evitar narradores omniscientes. Z075/Z096 reciben alternativas.
+- GZ06 P1 — Siete actividades pendientes. Para ruin-research, search-rescue, watch-defense, timed-signals, elite-watch, elite-camp, timed-patrol, redactar motivo local, oferta de NPC, frase de objetivo, resultado/fallo y retoma; usar la semántica existente de 146A, no cambiar temporizadores ni premios. Z095 valida coherencia, A implementa.
+- GZ07 P1 — Identidad de pueblos. Diseñar ejemplos de rutas comerciales, oficios, materiales y problemas civiles distintos; sugerir cómo evitar que todos los pueblos se sientan iguales. No reasignar 25 poblaciones ni sustituir contactos; Z089/Z093 poseen matrices.
+- GZ08 P1 — Cinco jefes, cuatro restituciones. Proponer una forma de introducir la evidencia de cada encuentro sin confundir baja con interpretación. Revisar alternativas Odrava/Mairen y consecuencias de regresar; no alterar canon o final aprobado. Z080 decide.
+- GZ09 P1 — Antagonismo y puntos de vista. Contrastar dos versiones declaradas de un mismo incidente (testimonio, rumor, hecho corroborado); probar que Sárevan no conoce al jugador prematuramente. Z086/Z097 verifican.
+- GZ10 P2 — Informe de lectura adversarial. Enumerar hasta diez contradicciones concretas o preguntas realmente abiertas, con fuente disponible, gravedad, solución mínima y qué decisión compete a Dexo. Si ya está resuelta, cerrar con referencia en vez de repetir Z001–070.
+
+Secuencia: GZ01–04 primero; luego GZ05–10 independientes según información disponible. Si falta una fuente, no simular su lectura. Los borradores de GZ son alternativas y casos de aceptación para Z/A, no una segunda biblia. A conserva el acceso libre de prueba, integración, compatibilidad y publicación por gate.
+
+---
+
 # VIGENTE — 21/12/2026 | Gemini, ayudante ocasional de Z
 Por directriz de Dexo, Gemini queda únicamente como ayudante de Z en momentos específicos que Dexo indicará. Por ahora sólo leer los trabajos de Z en `docs/world/PROPUESTAS_REVISION_Z_GEMINI.txt` y sus nuevas entregas. No hay nuevas tareas asignadas; la cola G001–G020 queda suspendida como ejecución autónoma. Se conserva íntegra abajo como historial y no se invalida trabajo ya entregado.
 
