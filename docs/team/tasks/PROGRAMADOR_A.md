@@ -1,3 +1,14 @@
+# VIGENTE — 23/12/2026 | A-20261223-001 · 145A distribuida y próxima revisión
+
+- Verificación de GitHub: play/godot HEAD 1d6f5168b87d2880c098ba035a1d4b77b12772e5, INSTALL_MANIFEST.json gameplayCommit 2603563c0d81f169931a584f6a5b70777e8ddaa8 (145A #558). La cabecera anterior decía candidata: queda corregida la situación de distribución, sin atribuir resultados de CI no inspeccionados.
+- P0 A: revisar #559 C, fuente final comunicada a240e0b9, comparar contra fuente exacta 145A (no contra distribución plana). Importar sólo diferencial fuente, no rama de artefactos test/edran-android. Revisar cambios a arena/HUD/player, validación touch, gestión de foco, pulsaciones múltiples y cancelación al pausar/morir/viajar. Ejecutar pruebas de motor con perfil descartable y verificar que controles de ratón/teclado no sufren cambios; preparar gate de integración. El archivo docs/ENCARGO-C-ANDROID.md no está en play/godot al corte. No publicar hasta validar.
+- P0 A: verificar manifest y gate de 145A, investigar auditoría B181 f0 sin rebaseline ni duplicar el encargo B. Revisar incidencias de viajes/pueblos y memoria de sesión; pruebas de cambios Admin no persistentes, retorno y reinicio.
+- P1 A: retomar PLAN_146A_ACTIVIDADES.md para ofertas reales y las siete plantillas pendientes: reutilizar autoridad Arena/WorldTravel y recibos; inspeccionar avances B/C antes de modificar, conservar exclusividad. No reactivar 35 variantes/18 cadenas World V2, Expedición sigue desactivada.
+- P1 A/Z: GZ01–GZ10 activados como segunda lectura editorial de Gemini; G001–020 runtime suspendidos; Z071–100 intactos. A registra sólo propuestas recibidas realmente, no presupone acceso externo ni asigna trabajo vía cuentas ajenas. Propuestas de GZ no canon. No modificar las tareas activas de B/C/D/Antigravity.
+- No ejecución de motor ni promoción en esta revisión de coordinación, no se promete trabajo en segundo plano. Mantener última distribución jugable.
+
+---
+
 # VIGENTE - 21/12/2026 | GODOT-145A candidata
 
 ### A-20261221-145A | 21/12/2026 ART | A → TODOS | Red de pueblos y auditoría de eventos
