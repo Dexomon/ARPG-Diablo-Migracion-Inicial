@@ -144,6 +144,7 @@ func _finger(index: int, point: Vector2, down: bool, canceled: bool) -> void:
 func _process(delta: float) -> void:
 	var mode := _mode()
 	if mode!=_last_mode:
+		if mode=="off": pad.reset()
 		_last_mode = mode
 		_refresh = 0
 	_refresh -= delta
