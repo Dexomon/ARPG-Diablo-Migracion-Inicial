@@ -397,8 +397,9 @@ func _ready() -> void:
 	camera.current = true
 	_update_camera(1.0)
 	add_child(hud)
-	if TouchDeck.enabled():
+	if _touch == null and TouchDeck.enabled():
 		_touch = TouchDeck.new()
+	if _touch != null:
 		_touch.mount(self)
 	elif calibrated and not admin_training and "--legacy-ui" not in args:
 		hud.enable_shared_combat_bar()
