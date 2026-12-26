@@ -189,6 +189,7 @@ var region_map
 var region_panel
 const LocalRegionPanel = preload("res://scripts/world/local_region_panel.gd")
 var local_region_panel
+const Radiance = preload("res://scripts/landscapes_c/radiance.gd")
 var _world_env: WorldEnvironment
 var _base_environment: Environment
 var _last_region_cell := Vector2i(-1,-1)
@@ -320,6 +321,7 @@ func _ready() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("#bcc9db")
 	env.ambient_light_energy = 0.55
+	Radiance.configure(env)
 	world.environment = env
 	_world_env = world
 	_base_environment = env
@@ -641,6 +643,14 @@ func _fit_minimaps() -> void:
 		map.offset_top=-side-8
 		map.queue_redraw()
 
+func _set_region_environment(biome: String) -> void:
+	var env := RegionView.Presentation.make_environment(biome)
+	if env == null:
+		_world_env.environment = _base_environment
+		return
+	Radiance.configure(env,biome)
+	_world_env.environment = env
+
 func _build_refuge(act:int=-1,preserve_vitals:bool=false) -> void:
 	if act>=0:_refuge_act=clampi(act,0,4)
 	elif not region_layout.is_empty():_refuge_act=clampi(int(RegionBridge.Catalog.get_region(region_layout.get("zoneId","")).get("actIndex",_refuge_act)),0,4)
@@ -657,7 +667,7 @@ func _build_refuge(act:int=-1,preserve_vitals:bool=false) -> void:
 	remaining = 0
 	refuge_view = RefugeView.new()
 	refuge_view.configure(inventory.level,_refuge_act)
-	if _refuge_act>0:_world_env.environment=RegionView.Presentation.make_environment(["forest","ash","frost","citadel","abyss"][_refuge_act])
+	if _refuge_act>0: _set_region_environment(["forest","ash","frost","citadel","abyss"][_refuge_act])
 	_zone = refuge_view
 	_zone.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_zone)
@@ -695,7 +705,6 @@ func _build_waypoint(pos:Vector3)->void:
 	waypoint_node.add_child(stone)
 	_waypoint_material=StandardMaterial3D.new()
 	_waypoint_material.emission_enabled=true
-	_waypoint_material.emission_energy_multiplier=1.8
 	var ring:=MeshInstance3D.new()
 	var torus:=TorusMesh.new()
 	torus.inner_radius=1.03
@@ -734,6 +743,7 @@ func _update_waypoint_appearance()->void:
 	var color:=Color("#61daef") if activated else Color("#efb74d")
 	_waypoint_material.albedo_color=color.darkened(.3)
 	_waypoint_material.emission=color
+	_waypoint_material.emission_energy_multiplier=2.05 if activated else 1.12
 	_waypoint_sign.modulate=color
 	_waypoint_sign.text="TRÁNSITO ACTIVO · E" if activated else "PIEDRA SIN ACTIVAR · E"
 
@@ -1589,7 +1599,7 @@ func _enter_region(preparation: Dictionary, view, first: bool, via_waypoint: boo
 		view.encounters.bind_session(player,_travelers,_camp_left)
 		view.encounters.attach_map(region_map)
 		view.encounters.attach_map(local_region_panel.chart())
-	_world_env.environment = RegionView.Presentation.make_environment(region_layout.paletteId)
+	_set_region_environment(region_layout.paletteId)
 	camera.size = 18
 	_last_region_cell = view.cell_at(player.global_position)
 	region_journey.reveal(_last_region_cell)

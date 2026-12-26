@@ -464,6 +464,7 @@ func build(zone: String, hero: CharacterBody3D, session_seed: int = 0) -> void:
 	glow.albedo_color=Color("#61daef")
 	glow.emission_enabled=true
 	glow.emission=glow.albedo_color
+	glow.emission_energy_multiplier = 1.85
 	torus.material=glow
 	ring.mesh=torus
 	ring.position=TRANSIT+Vector3(0,.13,0)

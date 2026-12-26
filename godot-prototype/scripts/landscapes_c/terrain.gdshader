@@ -488,6 +488,9 @@ void fragment() {
 	METALLIC = mix(orm.b,0.88,hardware);
 	float dry = clamp(orm.g+joint*0.14-0.065*rock.b,0.24,0.98);
 	ROUGHNESS = mix(mix(dry,0.31+grit*0.13,hardware),0.15+grit*0.08,wet);
-	EMISSION = shine;
+	// Preserve the coloured edges of veins. Only their hot cores radiate.
+	float peak = max(shine.r,max(shine.g,shine.b));
+	float ember = (foundry || province==4) ? smoothstep(0.085,0.45,peak) : 0.0;
+	EMISSION = shine*(1.0+2.65*ember);
 	SPECULAR = mix(0.46,0.35,wet);
 }
