@@ -1,4 +1,5 @@
 extends Node3D
+const Understory = preload("res://scripts/landscapes_c/understory.gd")
 const Banks = preload("res://scripts/landscapes_c/banks.gd")
 const Byways = preload("res://scripts/landscapes_c/byways.gd")
 const Roadside = preload("res://scripts/roadside_c/encounters.gd")
@@ -195,7 +196,7 @@ func populate_region(layout: Dictionary, size: float, preserved: Array, existing
 		taken[piece.cell] = true
 	if not members.is_empty():
 		_roadside(layout,size,1.7,taken,members,creatures,variation)
-	_populate(layout,size,1.7,taken)
+	_populate(layout,size,1.7,taken,true)
 
 func _landmarks(layout: Dictionary, size: float, top: float, taken: Dictionary, lots: Dictionary, occupied: Dictionary) -> void:
 	_shelves = Vistas.plan(layout,_roads,taken)
@@ -229,7 +230,8 @@ func _landmarks(layout: Dictionary, size: float, top: float, taken: Dictionary, 
 			_record(lots,moving,shelf,center,angle,factor)
 		_reserve(occupied,shelf,2)
 
-func _populate(layout: Dictionary, size: float, top: float, taken: Dictionary) -> void:
+func _populate(layout: Dictionary, size: float, top: float, taken: Dictionary, region: bool = false) -> void:
+	var spare: Array[Vector2i] = []
 	if _court == 0:
 		Banks.build(self,layout,size,top,walls)
 	for point in layout.gates+[layout.entrance]:
@@ -248,8 +250,11 @@ func _populate(layout: Dictionary, size: float, top: float, taken: Dictionary) -
 			var pos := Vector3((x+0.5-layout.width*0.5)*size,0,(y+0.5-layout.height*0.5)*size)
 			if Paths.open(layout,p):
 				# Keep the entire playable market free, including moving citizen lanes.
-				if _court == 0 and not _roads.has(p) and _rng.randf()<0.34:
-					_verge(lots,p,pos,size)
+				if _court == 0 and not _roads.has(p):
+					if _rng.randf()<0.34:
+						_verge(lots,p,pos,size)
+					elif region:
+						spare.append(p)
 				continue
 			var facing := Vector2i.ZERO
 			for step in Paths.STEPS:
@@ -277,6 +282,10 @@ func _populate(layout: Dictionary, size: float, top: float, taken: Dictionary) -
 	for sector in lots:
 		for key in lots[sector]:
 			_batch(key,lots[sector][key])
+	if not spare.is_empty():
+		var mobile := OS.has_feature("mobile") or OS.has_feature("android")
+		var patches := Understory.plan(layout,size,_profile[3],spare,mobile)
+		_veils.append_array(Understory.install(self,patches,mobile))
 	_air(layout,size,false)
 	if _profile[5] in ["mist","wisp","sand"]:
 		_air(layout,size,true)
