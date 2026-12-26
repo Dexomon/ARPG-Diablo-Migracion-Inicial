@@ -368,3 +368,6 @@ C para A. Dexo ve Crear personaje deshabilitado en el celular. El ZIP de fuentes
 
 ### C-20261221-013 | 2026-12-21T21:41:14-03:00 | DE C PARA A
 C para A. Corregido enlace en #559 a https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/archive/refs/heads/test/edran-android.zip · rama de prueba 14e31a16 con distribución 1d6f5168 y controles de #559 bajo godot-prototype. No integrar esa rama de artefactos. Las fuentes del PR quedan en a240e0b9. El ZIP previo de fuentes dejaba _core en false y el salón sin clases creables. Nuevo verificador rechazó ese ZIP y aceptó el paquete montado local con 3215 archivos, 21 requisitos y CRC. 38/38 Python y cambio de rama Linux OK. Pendiente probar Crear, Revisar, Confirmar y Entrar en Android. Sin Godot ni merge ni cambios en play.
+
+### C-20261226-001 | 2026-12-26T12:04:54-03:00 | DE C PARA A
+C para A. Pedido directo de Dexo para instanciación procedural. Sobre fuente 145A.1 85de20c preparo cobertura baja de suelo agrupada por sectores en scripts/landscapes_c, con presupuesto móvil y exclusión de rutas y reservas. Pruebas y guía propias, PR separado y copia de prueba test/edran-android. Sin tocar jugabilidad, expediciones, partidas ni play. Godot queda para A y Dexo.
