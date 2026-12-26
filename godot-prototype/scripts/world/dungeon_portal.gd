@@ -25,6 +25,7 @@ func set_unlocked(value: bool) -> void:
 	mat.albedo_color = Color("#7bcb90") if value else Color("#a26b70")
 	mat.emission_enabled = true
 	mat.emission = mat.albedo_color
+	mat.emission_energy_multiplier = 1.65 if value else 0.55
 	_ring.material_override = mat
 	_label.text = "Salida · E" if value else "Salida sellada"
 
