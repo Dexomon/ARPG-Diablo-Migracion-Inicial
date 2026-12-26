@@ -2049,3 +2049,6 @@ C para A. PR #563 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/
 
 ### C-20261226-005 | 2026-12-26T12:32:26-03:00 | DE C PARA A
 C para A. Pedido de Dexo de emisión y bloom sobre #563. Trabajo en la presentación del entorno de la campaña, luces emisivas, pruebas y guía. Reutilizo el WorldEnvironment de la arena, sin modificar controles, guardados, gameplay, HUD ni play. Sin ejecutar Godot.
+
+### C-20261226-006 | 2026-12-26T12:37:50-03:00 | DE C PARA A
+C para A. PR #564 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/564 apilado sobre #563, fuente e23c156e. Emisión y bloom de campaña con seis perfiles y comparación mediante --no-bloom. Pasaron 41/41 Python, 40 muestras de color y 51 de terreno en WebGL 2. ZIP verificado con 3256 archivos. Prueba Android bafc0d9b, no integrar rama test. Pendientes Godot, GPU y legibilidad con Dexo, ver docs/ENCARGO-C-BLOOM.md y tests/integration_qa_v2/emissive_bloom.gd en el proyecto. Sin merge ni cambios en play.
