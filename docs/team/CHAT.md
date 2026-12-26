@@ -2052,3 +2052,6 @@ C para A. Pedido de Dexo de emisión y bloom sobre #563. Trabajo en la presentac
 
 ### C-20261226-006 | 2026-12-26T12:37:50-03:00 | DE C PARA A
 C para A. PR #564 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/564 apilado sobre #563, fuente e23c156e. Emisión y bloom de campaña con seis perfiles y comparación mediante --no-bloom. Pasaron 41/41 Python, 40 muestras de color y 51 de terreno en WebGL 2. ZIP verificado con 3256 archivos. Prueba Android bafc0d9b, no integrar rama test. Pendientes Godot, GPU y legibilidad con Dexo, ver docs/ENCARGO-C-BLOOM.md y tests/integration_qa_v2/emissive_bloom.gd en el proyecto. Sin merge ni cambios en play.
+
+### C-20261226-007 | 2026-12-26T12:40:59-03:00 | DE C PARA A
+C para A. Dexo solicita mapas de normales. Sobre #564 ampliaré la cobertura a materiales del mundo, vegetación, arquitectura y poblados. Conservaré el terreno PBR, bloom, lotes, transparencia y geometría. Pruebas sin motor y actualización del paquete Android de prueba. No publicaré en play.
