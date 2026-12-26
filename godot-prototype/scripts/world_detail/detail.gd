@@ -1,4 +1,5 @@
 extends RefCounted
+const Graphics = preload("res://scripts/landscapes_c/graphics.gd")
 ## Runtime projection only; no collider, travel, spawn or reward changes.
 const Architecture = preload("res://scripts/world_detail/architecture.gd")
 const PropSurface=preload("res://scripts/world_detail/prop_surface.gdshader")
@@ -55,6 +56,7 @@ static func material(layout: Dictionary, size: float, ground: Color, accent: Col
 		img.set_pixelv(cell,Color(float(bits&1),float((bits>>1)&1),float((bits>>2)&1),float((bits>>3)&1)))
 	var mat := ShaderMaterial.new()
 	mat.shader = Terrain
+	Graphics.watch(mat)
 	mat.set_shader_parameter("grid_size",Vector2(layout.width,layout.height))
 	mat.set_shader_parameter("tile_size",size)
 	mat.set_shader_parameter("ground_color",ground)
@@ -101,6 +103,7 @@ static func prop_material(id:String,biome:String)->ShaderMaterial:
 	var surfaces:Array=["bark","leaves","wood"] if style==1 else (["plaster","roof","wood"] if style==2 else ["stone","stone","stone"])
 	var mat:=ShaderMaterial.new()
 	mat.shader=PropSurface
+	Graphics.watch(mat)
 	mat.set_shader_parameter("style",style)
 	var spans:=Vector3.ONE
 	var relief:=true

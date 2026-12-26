@@ -190,6 +190,9 @@ var region_panel
 const LocalRegionPanel = preload("res://scripts/world/local_region_panel.gd")
 var local_region_panel
 const Radiance = preload("res://scripts/landscapes_c/radiance.gd")
+const Graphics = preload("res://scripts/landscapes_c/graphics.gd")
+var _sun: DirectionalLight3D
+var _visual: Dictionary
 var _world_env: WorldEnvironment
 var _base_environment: Environment
 var _last_region_cell := Vector2i(-1,-1)
@@ -312,6 +315,7 @@ func _ready() -> void:
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-55, -35, 0)
 	light.light_energy = 1.4
+	_sun = light
 	light.shadow_enabled = true
 	add_child(light)
 	var world := WorldEnvironment.new()
@@ -326,6 +330,8 @@ func _ready() -> void:
 	_world_env = world
 	_base_environment = env
 	add_child(world)
+	add_to_group(Graphics.GROUP)
+	apply_graphics(MenuSettings.read_visual())
 	player = Player.new()
 	player.attack_mode = MenuSettings.read_combat_mode() if _save_allowed else clampi(int(ProjectSettings.get_setting("edran/attack_mode",1)),0,2)
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -643,12 +649,20 @@ func _fit_minimaps() -> void:
 		map.offset_top=-side-8
 		map.queue_redraw()
 
+func apply_graphics(values: Dictionary) -> void:
+	_visual = values.duplicate()
+	_sun.shadow_enabled = _visual.shadows
+	Graphics.environment(_base_environment,_visual)
+	if _world_env.environment != _base_environment:
+		Graphics.environment(_world_env.environment,_visual)
+
 func _set_region_environment(biome: String) -> void:
 	var env := RegionView.Presentation.make_environment(biome)
 	if env == null:
 		_world_env.environment = _base_environment
 		return
 	Radiance.configure(env,biome)
+	Graphics.environment(env,_visual)
 	_world_env.environment = env
 
 func _build_refuge(act:int=-1,preserve_vitals:bool=false) -> void:

@@ -63,6 +63,7 @@ def webgl():
             }`));
             gl.attachShader(p,compile(gl.FRAGMENT_SHADER,`
               uniform vec4 COLOR;
+              uniform float flash_gain;
               uniform bool OUTPUT_IS_SRGB;
               float TIME=0.; vec3 point=vec3(0.);
               vec3 ALBEDO, EMISSION=vec3(0.);float ALPHA=1., ROUGHNESS;
@@ -73,7 +74,8 @@ def webgl():
             gl.linkProgram(p);
             if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
             gl.useProgram(p);
-            return (rgb,a,srgb=false)=>{
+            return (rgb,a,srgb=false,gain=1)=>{
+              gl.uniform1f(gl.getUniformLocation(p,'flash_gain'),gain);
               gl.uniform4f(gl.getUniformLocation(p,'COLOR'),...rgb,a);
               gl.uniform1i(gl.getUniformLocation(p,'OUTPUT_IS_SRGB'),+srgb);
               gl.drawArrays(gl.TRIANGLES,0,3);
@@ -84,17 +86,19 @@ def webgl():
             };
           }
           const test=sample(skill);
-          const spells=colors.map(rgb=>[test(rgb,.97),test(rgb,.105)]);
+          const spells=colors.map(rgb=>[test(rgb,.97),test(rgb,.105),test(rgb,.97,false,0),test(rgb,.97,false,.5)]);
           const light=sample(deco);
           return [spells,[true,false].map(s=>[light([1,.63,.18],1,s),light([.31,.94,.71],1,s),light([.86,.89,.96],1,s)])];
         }""", [stroke,scenic,[[x/255 for x in bytes.fromhex(v[1][1:])] for v in colors.values()]])
         browser.close()
-    for (peak,alpha),(edge,veil) in values[0]:
+    for (peak,alpha),(edge,veil),(base,a0),(half,a1) in values[0]:
+        assert base < half < peak and abs((base+peak)*.5-half) < .02
+        assert a0 == a1 == alpha
         assert 1.70<peak<1.81 and edge<1.02
         assert abs(alpha-.97)<.005 and abs(veil-.105)<.005
     for lamp,gem,snow in values[1]:
         assert lamp[0]>2 and gem[0]>1.2 and snow[0]<1.02
-    print('WebGL2: 34 stroke samples + 6 scenery samples OK. Native glow pending.')
+    print('WebGL2: 68 stroke samples + 6 scenery samples OK. Native glow pending.')
 
 
 if '--webgl' in sys.argv:
