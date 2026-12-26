@@ -2,6 +2,7 @@ extends Control
 signal action_requested(request:Dictionary)
 const Style=preload("../ui/secondary_menu_style.gd")
 const Settings=preload("../ui/menu_settings.gd")
+const GraphicsPanel=preload("../ui/graphics_panel.gd")
 const PAGES:=["options","help","credits"]
 var model:Dictionary={}
 var draft:Dictionary={}
@@ -72,21 +73,25 @@ func configure(v:Dictionary)->bool:
 
 func refresh(v:Dictionary)->bool:
 	if not model.is_empty() and v.get("revision") is int and v.revision<model.revision:return false
+	var applied:bool=sent_revision==model.get("revision",-2) and v.get("status")=="ready" and v.get("page")=="options" and draft==v.get("options")
 	var valid:=_valid(v)
 	model=v.duplicate(true) if valid else {}
 	draft.clear()
 	if valid:
-		for key in ["master","fullscreen"]:
+		for key in ["master","fullscreen","graphics"]:
 			if _cap(key):draft[key]=model.options[key]
 	operation=""
-	if is_node_ready():_render()
+	if is_node_ready():
+		_render()
+		if applied and valid:note.text="Opciones guardadas en este dispositivo."
 	return valid
 
 func _valid(v:Dictionary)->bool:
 	if not v.get("revision") is int or v.revision<0 or v.get("page") not in PAGES or not v.get("options") is Dictionary or not v.get("capabilities") is Dictionary or v.get("status") not in ["ready","loading","disabled","error"]:return false
 	if v.has("errorMessage") and (not v.errorMessage is String or v.errorMessage.length()>200):return false
-	for key in ["master","fullscreen","admin","worldV2"]:
+	for key in ["master","fullscreen","admin","worldV2","graphics"]:
 		if not v.capabilities.get(key,false) is bool:return false
+	if v.capabilities.get("graphics",false) and not Settings.valid_visual(v.options.get("graphics")):return false
 	if v.capabilities.get("master",false):
 		var value:Variant=v.options.get("master")
 		if not value is int or value<0 or value>100:return false
@@ -115,6 +120,7 @@ func _label(parent:Control,text:String)->void:
 	parent.add_child(label)
 
 func _render()->void:
+	var previous_tab:=tabs.current_tab
 	for control in [volume,volume_label,fullscreen,admin,world_v2,maps]:
 		if control.get_parent():control.get_parent().remove_child(control)
 	for child in tabs.get_children():
@@ -137,10 +143,16 @@ func _render()->void:
 		fullscreen.set_pressed_no_signal(draft.get("fullscreen",false))
 		fullscreen.text="Pantalla completa" if _cap("fullscreen") else "Pantalla completa · No disponible"
 		_label(display,"Escala de interfaz · No disponible")
+		if _cap("graphics"):
+			var graphics:=GraphicsPanel.new()
+			_section("Gráficos").add_child(graphics)
+			graphics.build(draft.graphics,_ready_for_edits())
+			graphics.edited.connect(_graphics_changed)
 		var controls:=_section("Controles")
 		_label(controls,"Reasignación de teclas y configuración del mando · No disponible")
 		var access:=_section("Accesibilidad")
-		_label(access,"Movimiento reducido y ajuste de destellos · No disponible")
+		_label(access,"Movimiento reducido · No disponible")
+		if _cap("graphics"):_label(access,"En Gráficos podés reducir los destellos de habilidades y el resplandor.")
 		if _cap("admin") or _cap("worldV2"):
 			var tools:=_section("Administración")
 			if _cap("admin") and _cap("worldV2"): tools.add_child(maps)
@@ -154,6 +166,7 @@ func _render()->void:
 		_label(_section("Personaje"),"I  Inventario     K  Habilidades\nL  Atlas     P  Paragon\nEsc  Cerrar el menú")
 	else:
 		_label(_section("Edran"),"Proyecto Edran\nIlustración del Refugio, emblema y letras de portada creados para Edran.")
+	if previous_tab>=0 and previous_tab<tabs.get_tab_count():tabs.current_tab=previous_tab
 	note.text={"error":model.get("errorMessage","La autoridad rechazó la operación."),"loading":"Cargando…","disabled":"No disponible"}.get(model.get("status","disabled"),"")
 	_footer()
 	if is_visible_in_tree():back.grab_focus()
@@ -165,6 +178,11 @@ func _volume_changed(value:float)->void:
 	if _ready_for_edits() and _cap("master") and operation.is_empty():
 		draft.master=int(value)
 		_volume_caption()
+		_footer()
+
+func _graphics_changed(values:Dictionary)->void:
+	if _ready_for_edits() and _cap("graphics") and operation.is_empty():
+		draft.graphics=values
 		_footer()
 
 func _fullscreen_changed(value:bool)->void:
@@ -191,6 +209,7 @@ func _footer()->void:
 
 func _defaults()->void:
 	if not _ready_for_edits() or not operation.is_empty():return
+	if draft.has("graphics"):draft.graphics=Settings.visual_defaults()
 	if draft.has("master"):draft.master=Settings.DEFAULTS.volume
 	if draft.has("fullscreen"):draft.fullscreen=Settings.DEFAULTS.fullscreen
 	_render()
@@ -208,7 +227,7 @@ func _ask(kind:String)->void:
 		"admin_maps":note.text="¿Probar los cinco actos con un personaje temporal? No se cargan ni se guardan partidas."
 		"admin":note.text="¿Entrar con tu personaje y abrir Admin en la partida normal? Las modificaciones de prueba no se guardan."
 		"world_v2":note.text="¿Abrir World V2? No se cargarán personajes ni se guardará el progreso."
-		_:note.text="¿Aplicar estos ajustes? "+JSON.stringify(draft)
+		_:note.text="¿Aplicar y guardar estos ajustes en este dispositivo?"
 	_footer()
 	cancel.grab_focus()
 

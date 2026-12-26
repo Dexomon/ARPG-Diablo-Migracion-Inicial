@@ -1,6 +1,7 @@
 extends MultiMeshInstance3D
 ## A single transparent batch of double-ended faceted strokes in world space.
 ## No billboards, dynamic lights, timers or individual particle nodes.
+const Graphics = preload("res://scripts/landscapes_c/graphics.gd")
 const RadiantStroke = preload("res://scripts/expeditions_c/skills/radiant_stroke.gdshader")
 const LIMIT := 2048
 const UP := Vector3.UP
@@ -12,10 +13,16 @@ var view_x := Vector3.RIGHT
 var view_y := Vector3.UP
 
 func _ready() -> void:
+	add_to_group(Graphics.GROUP)
 	top_level = true
 	global_transform = Transform3D.IDENTITY
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	hide()
+
+func apply_graphics(values: Dictionary) -> void:
+	var dye := material_override as ShaderMaterial
+	if dye != null:
+		dye.set_shader_parameter("flash_gain",float(values.flashes)/100.0)
 
 func _allocate() -> void:
 	var shape := SurfaceTool.new()
@@ -45,6 +52,7 @@ func _allocate() -> void:
 					shape.add_vertex(vertex)
 	var dye := ShaderMaterial.new()
 	dye.shader = RadiantStroke
+	dye.set_shader_parameter("flash_gain",Graphics.flash_gain)
 	material_override = dye
 	var batch := MultiMesh.new()
 	batch.transform_format = MultiMesh.TRANSFORM_3D

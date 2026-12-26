@@ -1,4 +1,5 @@
 extends RefCounted
+const Graphics = preload("res://scripts/landscapes_c/graphics.gd")
 ## Vertex-painted structures. Cache by biome and finish, never by instance.
 const Palette = preload("res://scripts/world_texture_presentation/world_materials.gd")
 const Finish = preload("res://scripts/world_detail/architecture.gdshader")
@@ -26,6 +27,7 @@ static func material(kind: int, act: int = 0) -> ShaderMaterial:
 			available = false
 	mat.set_shader_parameter("tile_metres",spans)
 	mat.set_shader_parameter("relief_enabled",available)
+	Graphics.watch(mat)
 	_finishes[key] = mat
 	return mat
 

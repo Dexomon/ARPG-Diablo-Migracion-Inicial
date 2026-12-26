@@ -86,7 +86,8 @@ with sync_playwright() as runtime:
             for(let mode of modes)for(let f of [[1,0,0],[0,1,0],[0,0,1],[-1,0,0],[.6,.8,0]]){
                 gl.uniform3fv(loc("face"),f);
                 gl.uniform1i(loc('kind')||loc('style'),mode);
-                for(let enabled of [0,1]){
+                for(let [enabled,flat] of [[0,0],[1,0],[1,1]]){
+                    gl.uniform1i(loc('flat_detail'),flat);
                     gl.uniform1i(loc('relief_enabled'),enabled);
                     gl.drawArrays(gl.TRIANGLES,0,3);
                     let buf=new Uint8Array(128*128*4), changed=0;
@@ -98,7 +99,7 @@ with sync_playwright() as runtime:
                             throw Error('invalid normal');
                         if(v.some((x,j)=>Math.abs(x-f[j])>.02))changed++;
                     }
-                    if(enabled && (mode||!loc("kind")) ? changed<100 : changed!==0)
+                    if(enabled && !flat && (mode||!loc("kind")) ? changed<100 : changed!==0)
                         throw Error('unexpected relief '+[mode,f,enabled,changed]);
                     runs++;
                 }

@@ -6,6 +6,7 @@ uniform sampler2D stone_map : hint_normal, repeat_enable, filter_linear_mipmap_a
 uniform sampler2D wood_map : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D roof_map : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform vec3 tile_metres = vec3(1.0);
+uniform bool flat_detail;
 uniform bool relief_enabled = false;
 uniform int kind = 0;
 varying vec3 p;
@@ -30,7 +31,7 @@ void fragment() {
 	vec3 base = normalize(n);
 	vec3 w = projection_weights(base);
 	vec3 delta = vec3(0.0);
-	if (relief_enabled && finish_id > 0.5) {
+	if (!flat_detail && relief_enabled && finish_id > 0.5) {
 		if (finish_id < 1.5) {
 			delta = tile_relief(stone_map, p / tile_metres.x, w);
 		} else if (finish_id < 2.5) {
