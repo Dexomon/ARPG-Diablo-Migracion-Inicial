@@ -84,6 +84,8 @@ void fragment() {
 		float crystal = abs(p.x)+abs(p.y);
 		halo *= 0.64+0.36*(1.0-smoothstep(0.19,0.31,crystal));
 	}
-	ALBEDO = tone;
+	// Emissive centres only on embers and wisps, never snow or fog.
+	float spark = (sky==2 || sky==3) ? smoothstep(0.46,0.94,halo) : 0.0;
+	ALBEDO = tone*(1.0+1.36*spark);
 	ALPHA = fade*halo;
 }

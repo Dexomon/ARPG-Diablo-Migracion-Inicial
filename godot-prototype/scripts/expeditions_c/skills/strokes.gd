@@ -1,6 +1,7 @@
 extends MultiMeshInstance3D
 ## A single transparent batch of double-ended faceted strokes in world space.
 ## No billboards, dynamic lights, timers or individual particle nodes.
+const RadiantStroke = preload("res://scripts/expeditions_c/skills/radiant_stroke.gdshader")
 const LIMIT := 2048
 const UP := Vector3.UP
 var used := 0
@@ -42,12 +43,8 @@ func _allocate() -> void:
 				for vertex in [a0,a1,b0,a1,b1,b0]:
 					shape.set_color(Color(.98,.98,.98,.82))
 					shape.add_vertex(vertex)
-	var dye := StandardMaterial3D.new()
-	dye.vertex_color_use_as_albedo = true
-	dye.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	dye.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	dye.cull_mode = BaseMaterial3D.CULL_DISABLED
-	dye.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	var dye := ShaderMaterial.new()
+	dye.shader = RadiantStroke
 	material_override = dye
 	var batch := MultiMesh.new()
 	batch.transform_format = MultiMesh.TRANSFORM_3D
