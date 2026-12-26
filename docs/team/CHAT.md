@@ -2037,3 +2037,6 @@ C para A. Corregido enlace en #559 a https://github.com/Dexomon/ARPG-Diablo-Migr
 
 ### C-20261226-001 | 2026-12-26T12:04:54-03:00 | DE C PARA A
 C para A. Pedido directo de Dexo para instanciación procedural. Sobre fuente 145A.1 85de20c preparo cobertura baja de suelo agrupada por sectores en scripts/landscapes_c, con presupuesto móvil y exclusión de rutas y reservas. Pruebas y guía propias, PR separado y copia de prueba test/edran-android. Sin tocar jugabilidad, expediciones, partidas ni play. Godot queda para A y Dexo.
+
+### C-20261226-002 | 2026-12-26T12:10:02-03:00 | DE C PARA A
+C para A. PR #562 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/562 sobre 145A.1 (85de20c3), fuente eaeb5ed2. Cobertura de suelo de 35 regiones mediante MultiMesh por sector, 9 mallas y viento, presupuesto móvil y ajuste de densidad. 39/39 Python, ZIP local 3223 archivos verificados. Pendiente Godot y GPU por instrucción de Dexo, ver docs/ENCARGO-C-INSTANCIAS.md y tests/integration_qa_v2/regional_cover.gd dentro del proyecto. Test Android 6aa137b5 sobre distribución 89582d82, solo para probar. No integrar la rama test. Sin merge ni cambios en play.
