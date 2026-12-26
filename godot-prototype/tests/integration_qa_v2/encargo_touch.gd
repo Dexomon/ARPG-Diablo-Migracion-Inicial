@@ -1,5 +1,5 @@
 extends SceneTree
-## Run with -- --touch-controls. Disposable arena, no checkpoint IO.
+## Runs with or without --touch-controls. Disposable arena, no checkpoint IO.
 const Pad = preload("res://scripts/integration_c/encargo_touch_input.gd")
 var errors := 0
 var game
@@ -62,12 +62,15 @@ func _run() -> void:
 	_pad_cases()
 	game = load("res://scenes/refuge_start.tscn").instantiate()
 	game.checkpoints_enabled = false
+	if not game.TouchDeck.enabled():
+		check(game._touch == null,"desktop starts without a pad")
+		game._touch = game.TouchDeck.new()
 	root.add_child(game)
 	current_scene = game
 	await physics_frame
 	game.player.global_position = game.RefugeView.LOCATIONS.world+Vector3.UP*.1
 	if game._touch==null or not game._start_region("f0",713):
-		push_error("Use -- --touch-controls and a clean test profile")
+		push_error("Failed to mount touch controls or start f0")
 		quit(1)
 		return
 	for enemy in get_nodes_in_group("enemies"):
@@ -93,6 +96,17 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	check(not game.player.inventory_open and not paused,"resume")
+	_touch(0,pad.base+Vector2.RIGHT*95*pad.scale,true)
+	_touch(1,pad.buttons.attack.get_center(),true)
+	check(pad.held("move") and pad.held("attack"),"simultaneous hold")
+	game._touch.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	check(pad.contacts.is_empty() and pad.axis.is_zero_approx() and not pad.take("attack"),"focus release")
+	_touch(0,pad.base+Vector2.RIGHT*95*pad.scale,true)
+	paused = true
+	await process_frame
+	await process_frame
+	check(pad.contacts.is_empty() and not pad.sprint,"external pause releases stick")
+	paused = false
 	game.queue_free()
 	await process_frame
 	print("Touch controls failures: ",errors)
