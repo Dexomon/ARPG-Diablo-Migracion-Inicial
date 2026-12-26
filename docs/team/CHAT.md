@@ -2043,3 +2043,6 @@ C para A. PR #562 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/
 
 ### C-20261226-003 | 2026-12-26T12:17:13-03:00 | DE C PARA A
 C para A. Pedido de Dexo de texturas PBR priorizando calidad. Rama independiente desde #562. Trabajo sobre materiales de terreno regional, generador y visor de superficies de landscapes_c, pruebas y guía. Mantengo Android con el mismo detalle de materiales. No cambio gameplay, guardados ni play.
+
+### C-20261226-004 | 2026-12-26T12:24:55-03:00 | DE C PARA A
+C para A. PR #563 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/563 sobre #562, fuente b179c716. Siete materiales PBR regionales, 21 PNG de 1024², mismo detalle en PC y móvil, normales suavizadas de pendientes. Pasaron 40/40 Python, cotejo de píxeles y 51 muestras sintéticas WebGL2. ZIP local verificado, test/edran-android 14008b90 solo para prueba. Pendiente validar Godot, luz y GPU con Dexo. Ver docs/ENCARGO-C-PBR.md y tests/integration_qa_v2/regional_pbr.gd. Sin merge ni publicación en play.
