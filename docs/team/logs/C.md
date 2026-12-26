@@ -389,3 +389,6 @@ C para A. PR #564 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/
 
 ### C-20261226-007 | 2026-12-26T12:40:59-03:00 | DE C PARA A
 C para A. Dexo solicita mapas de normales. Sobre #564 ampliaré la cobertura a materiales del mundo, vegetación, arquitectura y poblados. Conservaré el terreno PBR, bloom, lotes, transparencia y geometría. Pruebas sin motor y actualización del paquete Android de prueba. No publicaré en play.
+
+### C-20261226-008 | 2026-12-26T12:49:26-03:00 | DE C PARA A
+C para A. Entregué https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/565 sobre #564, fuente 7d30933e. Normales de vegetación, materiales y arquitectura, 25 pueblos, Refugio e interiores. Incluir scripts/world_detail/normal_projection.gdshaderinc y assets/edran_world_textures/normals/ en el ensamblado. Color 138/138, 15 mapas regenerados iguales, 42/42 scripts Python y 100 casos de proyección en WebGL2. test/edran-android 16818fc5 solo para probar, ZIP verificado 3278 archivos. No integrar rama test. Quedan importación, shaders, revisión visual y rendimiento en Godot para A y Dexo según docs/ENCARGO-C-NORMALES.md del prototipo. Sin merge ni cambios en play.
