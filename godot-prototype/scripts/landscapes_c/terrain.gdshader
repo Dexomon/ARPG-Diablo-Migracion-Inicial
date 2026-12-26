@@ -21,6 +21,14 @@ uniform bool foundry;
 uniform bool undercroft;
 uniform bool canyon;
 uniform sampler2D grain : source_color, repeat_enable, filter_linear_mipmap;
+// Only pigments are in sRGB. The other maps store linear data.
+uniform sampler2D bed_albedo : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D bed_normal : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D bed_orm : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D track_albedo : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D track_normal : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D track_orm : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform vec2 pbr_span;
 uniform float span;
 uniform sampler2D atlas : filter_nearest, repeat_disable;
 uniform vec2 grid_size;
@@ -100,27 +108,33 @@ vec3 plaza(vec3 under, vec2 p, float stone) {
 	return mix(under,stonework,1.0-smoothstep(scale-0.26,scale,shape));
 }
 
+// Distances to the adjoining open squares, in metres. The same profile
+// drives displacement and the smooth shading normal on both sides of a seam.
+float bank_at(vec2 offset, vec2 site, vec4 free_side, vec4 free_corner) {
+	vec4 d = max(vec4(0.0),tile_size*0.5+vec4(offset.y,-offset.x,-offset.y,offset.x));
+	vec4 sides = d+(1.0-free_side)*tile_size;
+	vec4 corners = sqrt(d*d+d.wxyz*d.wxyz)+(1.0-free_corner)*tile_size;
+	vec4 near_edge = min(sides,corners);
+	float distance_m = min(min(near_edge.x,near_edge.y),min(near_edge.z,near_edge.w));
+	float crest = field(site*0.31);
+	float roll = smoothstep(0.19,0.77,0.52*field(site*0.88)+0.48*crest);
+	float toe = 0.82*smoothstep(0.24,0.79,crest);
+	float slope = smoothstep(toe,1.10+1.61*roll,distance_m);
+	return mix(-0.038,bank_height,slope)+slope*(1.0-slope)*(roll-0.5)*1.18;
+}
+
 void vertex() {
-	// Packed open neighbours in NESW, NW NE SE SW order. Measure distance
-	// to open *squares*, not their centres. Adjacent tiles agree even where
-	// only a corner touches the path. Interior quads stay at full height.
 	if (wall_surface && bank_height>0.0) {
 		float bits = floor(INSTANCE_CUSTOM.x*255.0+0.5);
-		vec4 free_side = flags(bits);
-		vec4 free_corner = flags(floor(bits/16.0));
-		vec4 d = tile_size*0.5+vec4(VERTEX.z,-VERTEX.x,-VERTEX.z,VERTEX.x);
-		vec4 sides = d + (1.0-free_side)*tile_size;
-		vec4 corners = sqrt(d*d+d.wxyz*d.wxyz)+(1.0-free_corner)*tile_size;
-		vec4 near_edge = min(sides,corners);
-		float distance_m = min(min(near_edge.x,near_edge.y),min(near_edge.z,near_edge.w));
+		vec4 sides = flags(bits);
+		vec4 corners = flags(floor(bits/16.0));
 		vec2 site = (MODEL_MATRIX*vec4(VERTEX,1.0)).xz+shift;
-		// Use longer folds as well as fine erosion. The toe may retreat
-		// into the bank, never into a walkable tile.
-		float crest = field(site*0.31);
-		float roll = smoothstep(0.19,0.77,0.52*field(site*0.88)+0.48*crest);
-		float toe = 0.82*smoothstep(0.24,0.79,crest);
-		float slope = smoothstep(toe,1.10+1.61*roll,distance_m);
-		VERTEX.y = mix(-0.038,bank_height,slope)+slope*(1.0-slope)*(roll-0.5)*1.18;
+		vec2 cell = VERTEX.xz;
+		VERTEX.y = bank_at(cell,site,sides,corners);
+		vec2 h = vec2(0.32,0.0);
+		float rise_x = bank_at(cell+h,site+h,sides,corners)-bank_at(cell-h,site-h,sides,corners);
+		float rise_z = bank_at(cell+h.yx,site+h.yx,sides,corners)-bank_at(cell-h.yx,site-h.yx,sides,corners);
+		NORMAL = normalize(vec3(-rise_x,2.0*h.x,-rise_z));
 	}
 	world_pos = (MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	world_normal = normalize(MODEL_NORMAL_MATRIX*NORMAL);
@@ -128,7 +142,7 @@ void vertex() {
 
 void fragment() {
 	vec2 p = world_pos.xz;
-	bool upright = wall_surface && abs(world_normal.y)<0.6;
+	bool upright = wall_surface && bank_height<=0.0 && abs(world_normal.y)<0.6;
 	if (upright) {
 		p = vec2(world_pos.x+world_pos.z,world_pos.y);
 	}
@@ -150,6 +164,10 @@ void fragment() {
 	vec2 flag_pos = trail==5 ? spin*p : p;
 	float stone = cobble(flag_pos+vec2(0.055,0.064)*(moss-0.5),flag_size,erosion);
 	float wet = 0.0;
+	float tread_mix = 0.0;
+	float hardware = 0.0;
+	float joint = 0.0;
+	bool across_grain = false;
 	// RGB data, no gamma conversion. Warp the same seamless texture with
 	// world-scale fields to break repetition between adjacent pieces of ground.
 	vec3 soil = texture(strata,(q+(moss-0.5)*0.18+cloud*0.57)/12.8).rgb;
@@ -158,15 +176,17 @@ void fragment() {
 	// metres so the texture crosses cell seams without resetting at corners.
 	vec3 rock = texture(relief,(q+vec2(cloud,moss)*0.26)/9.2).rgb;
 	vec3 flora = texture(patina,(spin*q+0.39*cloud)/10.8).rgb;
-	float facets = dot(rock.rg-vec2(0.502),vec2(-0.73,-0.81));
-	float strata_light = clamp(1.0+facets,0.42,1.59);
+	// The relief map stores slopes. Lighting is evaluated by the renderer.
+	vec2 shale = rock.rg-vec2(0.502);
 	float rough = smoothstep(0.29,0.56,regions+rock.b*0.13);
 	float relief_amount = 0.73;
 	vec3 shine = vec3(0.0);
 	bool hillside = wall_surface && bank_height>0.0;
 	if (wall_surface && !hillside) {
 		if (masonry) {
-			albedo *= cobble(p,vec2(1.56,0.52),erosion);
+			float bricks = cobble(p,vec2(1.56,0.52),erosion);
+			joint = 1.0-smoothstep(0.54,0.91,bricks);
+			albedo *= bricks;
 		} else {
 			float vein = sin(p.y*9.6+cloud*15.0+moss*4.7+grit);
 			albedo *= 0.72+0.34*smoothstep(-0.9,0.3,vein);
@@ -224,6 +244,7 @@ void fragment() {
 		float path = (1.0-smoothstep(half_width-0.14,half_width+(trail==0 ? 0.55 : 0.1),d+scatter))
 			*step(0.5,dot(roads,vec4(1.0)));
 		if (masonry) {
+			joint = 1.0-smoothstep(0.54,0.91,stone);
 			albedo *= mix(1.0,stone,0.82);
 		}
 		if (damp>0.0) {
@@ -233,6 +254,7 @@ void fragment() {
 			vec3 water = vec3(0.044,0.141,0.153)*(0.83+0.24*cloud);
 			albedo = mix(albedo,water+0.061*smoothstep(0.89,1.0,wave)*damp,wet*0.82*damp);
 		}
+		tread_mix = path;
 		vec3 road = paving.rgb;
 		float wild = 1.0-path;
 		float rim = 1.0-smoothstep(0.05,0.91,abs(d-half_width));
@@ -323,6 +345,7 @@ void fragment() {
 			if (trail==0) {
 				road *= 0.67+grit*0.64-0.19*line_at(d+0.23*(moss-0.5),0.85,0.09);
 			} else if (trail==2 || trail==4) {
+				across_grain = !horizontal;
 				float boards = cobble(track+vec2(0.0,2.0),vec2(0.46,4.0),0.0);
 				float rivet = line_at(abs(track.y),1.12,0.035)*line_at(fract(track.x/0.46),0.5,0.058);
 				if (trail==2) {
@@ -330,11 +353,15 @@ void fragment() {
 					road *= boards*(0.58+0.81*grain_line);
 					relief_amount *= 1.0-path*0.82;
 					road = mix(road,inlay.rgb,rivet*0.74);
+					joint = mix(joint,1.0-smoothstep(0.51,0.87,boards),path);
+					hardware = rivet*path;
 				} else {
 					float sleeper = texture(patina,track/vec2(13.76,3.28)).b;
 					road *= mix(0.41,1.1,sleeper);
 					road *= 1.0-0.43*step(0.62,fract(track.x/0.86));
-					road = mix(road,vec3(0.095,0.088,0.078),line_at(abs(track.y),0.84,0.068));
+					float rail = line_at(abs(track.y),0.84,0.068);
+					road = mix(road,vec3(0.22,0.20,0.17),rail);
+					hardware = rail*path;
 				}
 			} else {
 				road *= stone;
@@ -386,6 +413,9 @@ void fragment() {
 				shine += inlay.rgb*worn*fracture*0.34;
 			}
 			float wear = worn*(1.0-path);
+			if (trail!=2 && trail!=4) {
+				tread_mix += wear;
+			}
 			albedo = mix(albedo,tread,wear*0.86);
 			relief_amount *= 1.0-0.52*wear;
 			wet *= 1.0-wear;
@@ -425,9 +455,39 @@ void fragment() {
 	}
 	// Dappled shade, slow and independent of the gameplay clock.
 	float shade = field(q*0.14+TIME*vec2(0.027,0.019));
-	albedo *= mix(1.0,strata_light,relief_amount);
-	ALBEDO = albedo*fleck*(0.82+0.21*shade+0.14*grit);
-	ROUGHNESS = 0.92-0.59*wet-0.14*rock.b;
+	// Derivatives are evaluated outside the varying road branches. UVs stay
+	// in metres across chunk boundaries. Board grain turns with the walkway.
+	vec2 ground_uv = (q+0.12*vec2(cloud,moss))/pbr_span.x;
+	vec2 road_uv = (across_grain ? p.yx : p)/pbr_span.y;
+	vec3 dye = mix(texture(bed_albedo,ground_uv).rgb,texture(track_albedo,road_uv).rgb,tread_mix);
+	vec3 orm = mix(texture(bed_orm,ground_uv).rgb,texture(track_orm,road_uv).rgb,tread_mix);
+	vec2 bed_xy = texture(bed_normal,ground_uv).rg*2.0-1.0;
+	vec2 wood_xy = texture(track_normal,road_uv).rg*2.0-1.0;
+	vec2 slope = mix(bed_xy,across_grain ? wood_xy.yx : wood_xy,tread_mix);
+	slope += shale*relief_amount*0.75*(1.0-tread_mix);
+	slope *= (1.0-0.93*wet)*(1.0-0.78*hardware);
+
+	// Use the interpolated bank gradient instead of the triangle normal. Orient the
+	// texture normal in world space before converting to Godot view space.
+	vec3 dx = dFdx(world_pos);
+	vec3 dy = dFdy(world_pos);
+	vec3 n = normalize(world_normal);
+	vec3 perturb = upright ? vec3(slope.x,slope.y,slope.x) : vec3(slope.x,0.0,slope.y);
+	perturb -= n*dot(n,perturb);
+	// The bevel follows the very same joints used to colour the masonry.
+	vec3 side_x = cross(dy,n);
+	vec3 side_y = cross(n,dx);
+	float area = dot(dx,side_x);
+	vec3 bevel = (dFdx(joint)*side_x+dFdy(joint)*side_y)*sign(area)*0.016/max(abs(area),0.0000001);
+	NORMAL = normalize(mat3(VIEW_MATRIX)*(n+perturb+bevel/max(1.0,2.6*length(bevel))));
+
+	vec3 tint = dye/(OUTPUT_IS_SRGB ? 0.73 : 0.50);
+	albedo *= mix(vec3(1.0),tint,(1.0-0.85*wet)*(1.0-hardware)*0.81);
+	ALBEDO = clamp(albedo*fleck*(0.82+0.21*shade+0.14*grit),vec3(0.0),vec3(1.0));
+	AO = mix(orm.r*(1.0-0.33*joint),1.0,wet);
+	METALLIC = mix(orm.b,0.88,hardware);
+	float dry = clamp(orm.g+joint*0.14-0.065*rock.b,0.24,0.98);
+	ROUGHNESS = mix(mix(dry,0.31+grit*0.13,hardware),0.15+grit*0.08,wet);
 	EMISSION = shine;
-	SPECULAR = 0.24+0.38*wet;
+	SPECULAR = mix(0.46,0.35,wet);
 }
