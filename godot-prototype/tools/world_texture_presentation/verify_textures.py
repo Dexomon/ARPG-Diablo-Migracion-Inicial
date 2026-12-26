@@ -6,20 +6,20 @@ import struct
 import zlib
 from generate_textures import ROOT, N, ROWS, generate
 
-def decode(blob):
+def decode(blob, size=N):
     assert blob[:8]==b"\x89PNG\r\n\x1a\n"
     pos, data = 8, bytearray()
     while pos<len(blob):
         n,tag=struct.unpack(">I4s",blob[pos:pos+8])
         content=blob[pos+8:pos+8+n]
         assert zlib.crc32(tag+content)==struct.unpack(">I",blob[pos+8+n:pos+12+n])[0]
-        if tag==b"IHDR": assert struct.unpack(">IIBBBBB",content)==(N,N,8,2,0,0,0)
+        if tag==b"IHDR": assert struct.unpack(">IIBBBBB",content)==(size,size,8,2,0,0,0)
         if tag==b"IDAT": data.extend(content)
         pos+=12+n
     raw=zlib.decompress(data)
-    assert len(raw)==N*(N*3+1)
-    assert all(raw[i*(N*3+1)]==0 for i in range(N))
-    return [raw[i*(N*3+1)+1:(i+1)*(N*3+1)] for i in range(N)]
+    assert len(raw)==size*(size*3+1)
+    assert all(raw[i*(size*3+1)]==0 for i in range(size))
+    return [raw[i*(size*3+1)+1:(i+1)*(size*3+1)] for i in range(size)]
 
 def main():
     manifest=json.loads((ROOT/"manifest.json").read_text())

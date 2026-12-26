@@ -21,6 +21,7 @@ const ROWS := {
 	"abyss_stone":["#4b4048",.9,2.4]
 }
 var _textures:Dictionary={}
+var _normals:Dictionary={}
 var _shared:Dictionary={}
 static func describe(surface:Variant,biome:Variant)->Dictionary:
 	if not surface is String or not biome is String or surface not in SURFACES or biome not in BIOMES: return {}
@@ -33,20 +34,21 @@ static func all()->Array[Dictionary]:
 	for surface in SURFACES:
 		for biome in BIOMES: out.append(describe(surface,biome))
 	return out
-func _texture(row:Dictionary)->Texture2D:
-	if _textures.has(row.id): return _textures[row.id]
+func _texture(row:Dictionary,normal_map:bool=false)->Texture2D:
+	var cache:Dictionary=_normals if normal_map else _textures
+	if cache.has(row.id): return cache[row.id]
+	var path:String=ROOT+"normals/"+row.id+".png" if normal_map else row.path
 	var tex:Texture2D=null
-	if ResourceLoader.exists(row.path):
-		tex=load(row.path) as Texture2D
+	if ResourceLoader.exists(path):
+		tex=load(path) as Texture2D
 		if tex!=null:
-			# Dynamic PNGs may be imported by Godot without mipmaps. Generate
-			# once per ID if needed, not per mesh or frame.
+			# Dynamically loaded PNGs may lack mip levels. Renormalize vectors
+			# during downsampling, once per tile rather than once per mesh.
 			var im:=tex.get_image()
 			if im!=null and not im.has_mipmaps():
-				if im.is_compressed(): im.decompress()
-				if im.generate_mipmaps()==OK: tex=ImageTexture.create_from_image(im)
-	# Cache misses too; clear() after an explicit asset reload.
-	_textures[row.id]=tex
+				if not im.is_compressed() or im.decompress()==OK:
+					if im.generate_mipmaps(normal_map)==OK: tex=ImageTexture.create_from_image(im)
+	cache[row.id]=tex
 	return tex
 func _build(row:Dictionary,detail:bool)->StandardMaterial3D:
 	var mat:=StandardMaterial3D.new()
@@ -60,6 +62,11 @@ func _build(row:Dictionary,detail:bool)->StandardMaterial3D:
 		if tex!=null:
 			mat.albedo_texture=tex
 			mat.albedo_color=Color.WHITE
+			var relief:=_texture(row,true)
+			if relief!=null:
+				mat.normal_enabled=true
+				mat.normal_texture=relief
+				mat.normal_scale=.78
 	return mat
 func resolve(surface:Variant,biome:Variant,detail:bool=true)->Dictionary:
 	var row:=describe(surface,biome)
@@ -83,6 +90,7 @@ func material_for_span(surface:Variant,biome:Variant,span_meters:Vector2,detail:
 	return row
 func clear()->void:
 	_textures.clear()
+	_normals.clear()
 	_shared.clear()
 func inspection()->Dictionary:
-	return {"textures":_textures.size(),"materials":_shared.size(),"textureCap":ROWS.size(),"materialCap":ROWS.size()*2}
+	return {"normals":_normals.size(),"textures":_textures.size(),"materials":_shared.size(),"textureCap":ROWS.size(),"materialCap":ROWS.size()*2}

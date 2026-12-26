@@ -1,5 +1,6 @@
 extends Node3D
 ## Shared presentation and physical footprint for the Refugio and its four rooms.
+const Architecture = preload("res://scripts/world_detail/architecture.gd")
 var terrain := StaticBody3D.new()
 var _cutaways: Array[MeshInstance3D] = []
 var _smoke := {}
@@ -33,6 +34,7 @@ func install(scene: PackedScene, plan: Dictionary, width: float, depth: float) -
 	for child in art.find_children("*","MeshInstance3D",true,false):
 		var part := child as MeshInstance3D
 		var key := str(part.name)
+		Architecture.finish_part(part)
 		if plan.has("occluders"):
 			if key in plan.occluders or key.begins_with("Wall") or key.begins_with("Watch") or key in ["South","ruins","crypt","caverns"]:
 				_cutaways.append(part)
