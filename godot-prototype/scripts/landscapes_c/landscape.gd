@@ -9,6 +9,7 @@ const Profiles = preload("res://scripts/landscapes_c/profiles.gd")
 const Vistas = preload("res://scripts/landscapes_c/vistas.gd")
 const Paths = preload("res://scripts/landscapes_c/paths.gd")
 const Surfaces = preload("res://scripts/world_texture_presentation/world_materials.gd")
+const PBR = preload("res://scripts/landscapes_c/pbr.gd")
 const Terrain = preload("res://scripts/landscapes_c/terrain.gdshader")
 const Scenic = preload("res://scripts/landscapes_c/scenic.gdshader")
 const Strata = preload("res://assets/edran_landscapes_c/strata.png")
@@ -68,6 +69,7 @@ func _surface(layout: Dictionary, size: float, wall: bool) -> ShaderMaterial:
 	var detail := _textures.resolve("stone" if wall and _court>0 else "ground",layout.paletteId)
 	var stone: bool = _profile[0] in [1,3,5] or _court > 0
 	mat.shader = Terrain
+	PBR.bind(mat,layout.zoneId,layout.paletteId,_profile[0],_court>0)
 	mat.set_shader_parameter("wall_surface",wall)
 	mat.set_shader_parameter("earth",Color(tones[0]))
 	mat.set_shader_parameter("masonry",stone)
