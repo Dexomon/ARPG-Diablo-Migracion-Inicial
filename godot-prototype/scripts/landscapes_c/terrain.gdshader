@@ -10,6 +10,7 @@ uniform int trail;
 uniform int court;
 uniform bool masonry;
 uniform bool wall_surface;
+uniform bool flat_detail;
 uniform float bank_height;
 uniform vec4 earth : source_color;
 uniform bool has_grain;
@@ -479,7 +480,7 @@ void fragment() {
 	vec3 side_y = cross(n,dx);
 	float area = dot(dx,side_x);
 	vec3 bevel = (dFdx(joint)*side_x+dFdy(joint)*side_y)*sign(area)*0.016/max(abs(area),0.0000001);
-	NORMAL = normalize(mat3(VIEW_MATRIX)*(n+perturb+bevel/max(1.0,2.6*length(bevel))));
+	NORMAL = normalize(mat3(VIEW_MATRIX)*(flat_detail ? n : n+perturb+bevel/max(1.0,2.6*length(bevel))));
 
 	vec3 tint = dye/(OUTPUT_IS_SRGB ? 0.73 : 0.50);
 	albedo *= mix(vec3(1.0),tint,(1.0-0.85*wet)*(1.0-hardware)*0.81);

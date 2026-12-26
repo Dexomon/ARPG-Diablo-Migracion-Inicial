@@ -1,4 +1,5 @@
 extends RefCounted
+const Graphics = preload("res://scripts/landscapes_c/graphics.gd")
 ## Read-only world presentation adapter. No mesh, layout, collision or gameplay mutation.
 const ROOT := "res://assets/edran_world_textures/"
 const BIOMES := ["forest","ash","frost","citadel","abyss"]
@@ -66,7 +67,7 @@ func _build(row:Dictionary,detail:bool)->StandardMaterial3D:
 			if relief!=null:
 				mat.normal_enabled=true
 				mat.normal_texture=relief
-				mat.normal_scale=.78
+				Graphics.watch(mat)
 	return mat
 func resolve(surface:Variant,biome:Variant,detail:bool=true)->Dictionary:
 	var row:=describe(surface,biome)
@@ -84,6 +85,7 @@ func material_for_span(surface:Variant,biome:Variant,span_meters:Vector2,detail:
 	# Per-span duplicate only when needed. Own/reuse this material, don't mutate shared one.
 	var mat:StandardMaterial3D=row.material.duplicate()
 	var uv:Vector2=span_meters/float(row.tileMeters)
+	if mat.normal_enabled: Graphics.watch(mat)
 	mat.uv1_scale=Vector3(uv.x,uv.y,1)
 	row.material=mat
 	row.uvScale=uv

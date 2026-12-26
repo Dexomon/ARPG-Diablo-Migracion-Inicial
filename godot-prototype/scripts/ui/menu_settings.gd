@@ -1,5 +1,6 @@
 extends RefCounted
 ## Preferences are independent from character saves. Invalid values fall back.
+const Graphics = preload("res://scripts/landscapes_c/graphics.gd")
 const PATH := "user://edran-settings.cfg"
 const DEFAULTS := {"volume":80,"fullscreen":false}
 
@@ -25,8 +26,7 @@ static func apply(settings: Dictionary) -> void:
 static func write(settings: Dictionary, path: String = PATH) -> bool:
 	return _write(settings,{},path)
 
-# The title keeps its two-field contract. A single save covers all five values
-# when the in-game form is applied. Never overwrite unreadable configuration.
+# Older callers keep their two- and five-field contracts. Each write preserves unrelated sections.
 const CAPS := [0,30,60,90,120,144]
 const DENSITIES := [0,25,50,100]
 const DISPLAY_DEFAULTS := {"fps":0,"vsync":true,"density":100}
@@ -63,14 +63,53 @@ static func apply_display(tree: SceneTree, display: Dictionary) -> void:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if display.vsync else DisplayServer.VSYNC_DISABLED)
 	tree.call_group(WEATHER_GROUP,&"set_ambient_density",display.density)
 
-static func restore_display(tree: SceneTree) -> void:
+static func visual_defaults() -> Dictionary:
+	return Graphics.DEFAULTS.merged(DISPLAY_DEFAULTS)
+
+static func read_visual(path: String = PATH) -> Dictionary:
+	var values := Graphics.DEFAULTS.merged(read_display(path))
+	var cfg := ConfigFile.new()
+	if cfg.load(path) == OK:
+		for key in Graphics.DEFAULTS:
+			var value: Variant = cfg.get_value("graphics",key,values[key])
+			if Graphics.supports(key,value):
+				values[key] = value
+	return values
+
+static func valid_visual(values: Variant) -> bool:
+	if not values is Dictionary or values.size() != Graphics.DEFAULTS.size()+DISPLAY_DEFAULTS.size():
+		return false
+	for key in Graphics.DEFAULTS:
+		if not Graphics.supports(key,values.get(key)): return false
+	for key in DISPLAY_DEFAULTS:
+		if not _supported(key,values.get(key)): return false
+	return true
+
+static func write_visual(basic: Dictionary, values: Dictionary, path: String = PATH) -> bool:
+	if not valid_visual(values): return false
+	var display := {}
+	for key in DISPLAY_DEFAULTS:
+		display[key] = values[key]
+	return _write(basic,display,path,values)
+
+static func apply_visual(tree: SceneTree, values: Dictionary) -> void:
+	if not valid_visual(values): return
+	apply_display(tree,values)
+	Graphics.apply(tree,values)
+
+static func restore_display(tree: SceneTree, path: String = PATH, restore_basic: bool = true) -> void:
 	# Leave project defaults / command-line overrides alone until first use.
 	var cfg := ConfigFile.new()
-	if cfg.load(PATH) == OK and _supported("fps",cfg.get_value("display","fps",-1)):
-		apply(read())
-		apply_display(tree,read_display())
+	if cfg.load(path) != OK: return
+	if cfg.has_section("graphics"):
+		apply_visual(tree,read_visual(path))
+	elif _supported("fps",cfg.get_value("display","fps",-1)):
+		apply_display(tree,read_display(path))
+	else:
+		return
+	if restore_basic: apply(read(path))
 
-static func _write(settings: Dictionary, display: Dictionary, path: String) -> bool:
+static func _write(settings: Dictionary, display: Dictionary, path: String, visual: Dictionary = {}) -> bool:
 	var volume: Variant = settings.get("volume")
 	var fullscreen: Variant = settings.get("fullscreen")
 	if settings.size() != 2 or not volume is int or volume < 0 or volume > 100 or not fullscreen is bool: return false
@@ -79,9 +118,13 @@ static func _write(settings: Dictionary, display: Dictionary, path: String) -> b
 	if err != OK and err != ERR_FILE_NOT_FOUND: return false
 	for key in display:
 		cfg.set_value("display",key,display[key])
+	if not visual.is_empty():
+		for key in Graphics.DEFAULTS:
+			cfg.set_value("graphics",key,visual[key])
 	cfg.set_value("audio","master",volume)
 	cfg.set_value("display","fullscreen",fullscreen)
 	if cfg.save(path) != OK: return false
+	if not visual.is_empty() and read_visual(path) != visual: return false
 	return read(path) == settings and (display.is_empty() or read_display(path) == display)
 
 
