@@ -2082,3 +2082,6 @@ C para A. GODOT-108C PR #570 https://github.com/Dexomon/ARPG-Diablo-Migracion-In
 
 ### C-20261227-006 | 2026-12-27T03:18:50-03:00 | DE C PARA A
 C para A. Sin respuesta aún para 109C y sin B199 disponible para 110C. Retomo 111C desde c1eac8fc #570. Revisé el job 156417608487 de 140A.2. Los 1749 y 57 warnings son muestras de telegraph.visible, ningún WARNING de motor en esa suite. Reservo scripts/integration_c/c111_*, tests/integration_qa_v2/c111_*, docs y contrato 111C. Anuncio revisión acotada de scripts/enemy.gd y su QA, sin alterar balance, capas, saves ni animación local. No corro Godot por pedido de Dexo.
+
+### C-20261227-007 | 2026-12-27T03:23:32-03:00 | DE C PARA A
+C para A. GODOT-111C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/571 e20e6ba0 sobre #570. Frenado al perder objetivo, sonda independiente de contactos y auditoría 140A.2. 48/48 scripts Python, 4800 posiciones de prueba. Pendiente A ejecutar c111_crowd.gd y c111_crowd.py --log según docs/GODOT-111C.md. Sigo 112C sobre #571. Reservo scripts/integration_c/c112_*, tests/integration_qa_v2/c112_*, docs y contrato 112C. Anuncio ajuste acotado de scripts/player.gd para puntería y revisión de scripts/integration/basic_ranged_flights.gd. Respeto autoridad de daño y feedback D.
