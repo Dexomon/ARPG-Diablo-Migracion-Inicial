@@ -214,6 +214,7 @@ var _ground_view_cache:Dictionary={}
 var _ground_view_next:Dictionary={}
 const PICKUP_PRESENTATION_INTERVAL:=0.20
 var dungeon_run
+var _dungeon_goal
 var dungeon_view
 var dungeon_portal
 var dungeon_panel
@@ -1427,6 +1428,7 @@ func start_dungeon(activity_id: String, seed: int = -1, forest: bool = false) ->
 	var run_id := "dungeon:" + Crypto.new().generate_random_bytes(16).hex_encode()
 	var prepared: Dictionary
 	var view: DungeonView
+	var goal = null
 	if forest:
 		if activity_id != "crypt" or not _forest_available(): return false
 		var pilot = load(FOREST_VISIT)
@@ -1434,6 +1436,14 @@ func start_dungeon(activity_id: String, seed: int = -1, forest: bool = false) ->
 		var candidate = pilot.new()
 		prepared = candidate.open_visit(chosen_seed,inventory.level,next_difficulty,run_id,battle)
 		if prepared.is_empty():
+			candidate.free()
+			return false
+		var objective = load("res://scripts/integration_c/c108_objective.gd")
+		if not objective is Script or not objective.can_instantiate():
+			candidate.free()
+			return false
+		goal = objective.new()
+		if not goal.configure(pilot.Forest.PILOT,run_id,prepared.run,prepared.profiles,candidate):
 			candidate.free()
 			return false
 		view = candidate
@@ -1460,6 +1470,7 @@ func start_dungeon(activity_id: String, seed: int = -1, forest: bool = false) ->
 	reward_issuer = RewardIssuer.new(loot_bridge,_run_id,chosen_seed)
 	dungeon_layout = prepared.layout
 	dungeon_run = prepared.run
+	_dungeon_goal = goal
 	_expedition_report=ExpeditionReport.new()
 	_expedition_report.configure(run_id,activity_id,dungeon_layout.spawns.size(),int(dungeon_layout.difficultyIndex),inventory.level)
 	dungeon_view = view
@@ -1513,6 +1524,7 @@ func _return_to_arena() -> void:
 	_close_panels()
 	_dispose_world()
 	dungeon_run = null
+	_dungeon_goal = null
 	dungeon_layout = {}
 	dungeon_view = null
 	dungeon_portal = null
@@ -1915,6 +1927,8 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	enemy.defeated.connect(_on_enemy_defeated)
 	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
+	if _dungeon_goal != null:
+		_dungeon_goal.register_actor(enemy,spawn_id)
 	if region_journey!=null and not spawn_id.is_empty():
 		_field_memory.restore_actor(region_layout.zoneId,spawn_id,enemy)
 	remaining += 1
@@ -1952,7 +1966,10 @@ func _record_enemy_defeat(enemy) -> void:
 		return
 	if dungeon_run != null:
 		if enemy.get_meta("dungeon_run_id","") != _run_id: return
-		if not dungeon_run.record_defeat(str(enemy.get_meta("dungeon_spawn_id",""))): return
+		var dungeon_id := str(enemy.get_meta("dungeon_spawn_id",""))
+		if _dungeon_goal != null and not _dungeon_goal.accepts(enemy,dungeon_id,dungeon_run): return
+		if not dungeon_run.record_defeat(dungeon_id): return
+		if _dungeon_goal != null: _dungeon_goal.observe(enemy,dungeon_id,dungeon_run)
 	if region_journey != null:
 		var spawn_id: String = enemy.get_meta("region_spawn_id","")
 		if enemy.get_meta("region_run_id","") != _run_id or region_journey.defeated(spawn_id) or session.awarded.has(enemy.get_instance_id()): return
@@ -2735,10 +2752,13 @@ func _process(delta: float) -> void:
 	if dungeon_run != null:
 		_expedition_report.advance(delta)
 		dungeon_minimap.update_marker(dungeon_view.cell_at(player.global_position),dungeon_run.can_exit())
-		hud.set_quest("%s · %d/%d derrotados · %s" % [
-			"Cripta de las raíces" if dungeon_view.has_method("configure_forest") else DungeonBridge.Catalog.get_activity(dungeon_layout.activityId).name,
-			dungeon_layout.spawns.size()-remaining,dungeon_layout.spawns.size(),
-			"Salida abierta (E)" if dungeon_run.can_exit() else "Salida sellada"])
+		if _dungeon_goal != null:
+			hud.set_quest(_dungeon_goal.headline,_dungeon_goal.guidance)
+		else:
+			hud.set_quest("%s · %d/%d derrotados · %s" % [
+				DungeonBridge.Catalog.get_activity(dungeon_layout.activityId).name,
+				dungeon_layout.spawns.size()-remaining,dungeon_layout.spawns.size(),
+				"Salida abierta (E)" if dungeon_run.can_exit() else "Salida sellada"])
 		if dungeon_run.can_exit() and player.health.alive(): hud.notice.text = "Recogé tu botín y alcanzá la salida verde."
 	elif region_journey != null:
 		var cell: Vector2i = region_view.cell_at(player.global_position)
