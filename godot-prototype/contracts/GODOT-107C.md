@@ -1,0 +1,9 @@
+# GODOT-107C · Resolución del manifiesto
+
+`scripts/integration_c/c107_catalog.gd` es un consumidor opcional del montaje A. Requiere los módulos de B en sus rutas ensambladas, incluidos dungeon_layout_variants.gd y dungeon_room_encounters.gd. C mantiene esta interfaz, A valida la promoción. No se crea ninguna escena ni se escribe estado.
+
+- `catalog() -> Array[Dictionary]` devuelve las 15 filas cruzadas con el mundo y la ficha original. Una incompatibilidad estructural invalida el conjunto. Cada fila incorpora nombre, bioma, objetivo, origen, razón y promoted.
+- `inspect(id: String, origin: String, seed: int, level: int, difficulty: int) -> Dictionary` acepta el hub de origen real del llamador. Responde con row, candidate y population. El candidato y las referencias de población son datos de diagnóstico. No conceden permisos sobre puertas, recompensas ni especies.
+- `prepare(id: String, origin: String, seed: int, level: int, difficulty: int, run_id: String, battle: CombatBridge) -> Dictionary` devuelve layout, run, profiles, origin, variantId, projected y reason. El llamador proporciona nivel, dificultad, origen e identidad de visita desde las autoridades activas. La vista aún debe validar la geometría que recibe. El llamador libera referencias al salir.
+- Contexto inválido, actividad desconocida, hub incorrecto, nivel insuficiente o error del puente devuelven {} sin viajar. En un contexto válido se conserva la ruta V1 por material ausente, proyección incompatible, protocolo de reliquia pendiente o validación nativa pendiente. El origen de retorno siempre es el que se autorizó al entrar.
+- La lista de promoción es interna y está vacía. Para habilitar una variante hace falta una revisión de A con evidencia de su versión y consumidor visual. La selección opcional del laboratorio 106C es independiente.
