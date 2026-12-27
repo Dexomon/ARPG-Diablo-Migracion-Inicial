@@ -2,6 +2,7 @@ extends Node
 ## A's pilot adapters for source mechanics; unsupported variants never spend.
 const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const Specs=preload("res://scripts/skill_execution_core/execution_spec.gd")
+const Trajectory = preload("res://scripts/integration_c/c112_trajectory.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Stage = preload("res://scripts/expeditions_c/skills/stage.gd")
 const PIXELS_PER_METER := 32.0
@@ -679,16 +680,13 @@ func _tick_slice(delta:float)->void:
 		_ink.resume_anchor(f.mesh)
 		var from:Vector3=f.mesh.global_position
 		var to:Vector3=from+f.direction*(360.0/PIXELS_PER_METER)*minf(delta,f.life)
-		var query:=PhysicsRayQueryParameters3D.create(from,to,5)
-		query.exclude=f.excluded
-		var impact:Dictionary=player.get_world_3d().direct_space_state.intersect_ray(query)
 		var expired:=false
-		if not impact.is_empty():
+		var space: PhysicsDirectSpaceState3D = player.get_world_3d().direct_space_state
+		for impact in Trajectory.sweep(space, from, to, f.pierce, f.excluded):
 			var mob=impact.collider
 			if is_instance_valid(mob) and mob.is_in_group("enemies") and mob.health.alive():
 				if f.pierce:
 					_hit(mob,f.coeff,f.stats)
-					f.excluded.append(mob.get_rid())
 				else:
 					if f.radius>0:
 						_area(impact.position,f.radius,f.coeff,f.stats,false)
@@ -698,6 +696,9 @@ func _tick_slice(delta:float)->void:
 			else:
 				_ink.pulse("wall",impact.position,.34,.17)
 				expired=true
+			if expired:
+				to = impact.position
+				break
 		f.mesh.global_position=to
 		f.life-=delta
 		if expired or f.life<=0:
