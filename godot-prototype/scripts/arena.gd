@@ -567,6 +567,7 @@ func _ready() -> void:
 	if calibrated and passive_authority != null:
 		passive_panel = PassivePanel.new()
 		passive_panel.authority = passive_authority
+		passive_panel.evaluate_sources = _preview_atlas
 		add_child(passive_panel)
 	pause_menu = PauseMenu.new()
 	pause_menu.resume = _close_panels
@@ -2217,10 +2218,13 @@ func _combat_snapshot(extra: Dictionary = {}) -> Dictionary:
 	return result
 
 func _combat_snapshot_impl(extra: Dictionary = {}) -> Dictionary:
+	return _preview_atlas(_atlas_sources(), extra)
+
+func _preview_atlas(sources: Array, extra: Dictionary = {}) -> Dictionary:
 	if not workshop.ready(): return {}
 	var flags := extra.duplicate()
 	if workshop.cube_ready(): flags.guard = player.effects.remaining("guard") > 0
-	return workshop.preview(inventory.character_class,player.progression.snapshot(),flags,paragon.snapshot() if calibrated else {},_atlas_sources())
+	return workshop.preview(inventory.character_class,player.progression.snapshot(),flags,paragon.snapshot() if calibrated else {},sources)
 
 func _refresh_equipped_stats() -> void:
 	var next: Dictionary = {}
