@@ -134,7 +134,8 @@ var boss_spawned: bool = false
 const DungeonBridge = preload("res://scripts/integration/dungeon_scene_bridge.gd")
 const DungeonView = preload("res://scripts/world/dungeon_view.gd")
 const DungeonPortal = preload("res://scripts/world/dungeon_portal.gd")
-const DungeonPanel = preload("res://scripts/world/dungeon_panel.gd")
+const DungeonPanel = preload("res://scripts/integration_c/c106_panel.gd")
+const FOREST_VISIT := "res://scripts/integration_c/c106_crypt.gd"
 const DungeonMap = preload("res://scripts/world/dungeon_minimap.gd")
 const RegionBridge = preload("res://scripts/integration/region_scene_bridge.gd")
 const RegionView = preload("res://scripts/world/region_view.gd")
@@ -213,6 +214,7 @@ var _ground_view_cache:Dictionary={}
 var _ground_view_next:Dictionary={}
 const PICKUP_PRESENTATION_INTERVAL:=0.20
 var dungeon_run
+var _dungeon_goal
 var dungeon_view
 var dungeon_portal
 var dungeon_panel
@@ -497,7 +499,8 @@ func _ready() -> void:
 		add_child(class_panel)
 	if calibrated:
 		dungeon_panel = DungeonPanel.new()
-		dungeon_panel.prepare = start_dungeon
+		dungeon_panel.can_visit = _forest_available
+		dungeon_panel.prepare = _selected_dungeon
 		dungeon_panel.leave = abandon_dungeon
 		dungeon_panel.report_provider = expedition_report_snapshot
 		add_child(dungeon_panel)
@@ -1408,18 +1411,49 @@ func _handle_menus() -> bool:
 		return true
 	return player.inventory_open or get_tree().paused
 
-func start_dungeon(activity_id: String, seed: int = -1) -> bool:
+func _forest_available() -> bool:
+	return in_refuge and _refuge_act == 0 and interior_view == null and not admin_training \
+		and "--no-forest-crypt" not in OS.get_cmdline_user_args() \
+		and ResourceLoader.exists("res://scripts/world_v2/dungeon_layout_variants.gd") \
+		and ResourceLoader.exists(FOREST_VISIT)
+
+func _selected_dungeon(activity_id: String) -> bool:
+	return start_dungeon(activity_id,-1,activity_id=="crypt" and dungeon_panel.forest.button_pressed)
+
+func start_dungeon(activity_id: String, seed: int = -1, forest: bool = false) -> bool:
 	if admin_training: return false
 	if interior_view != null: return false
 	if not calibrated or _transitioning or dungeon_run != null or region_journey != null or _changing_class or not player.health.alive(): return false
 	var chosen_seed: int = randi() if seed == -1 else seed
 	var run_id := "dungeon:" + Crypto.new().generate_random_bytes(16).hex_encode()
-	var prepared := DungeonBridge.prepare(activity_id,chosen_seed,inventory.level,next_difficulty,run_id,battle)
-	if prepared.is_empty(): return false
-	var view = DungeonView.new()
-	if not view.configure(prepared.layout):
-		view.free()
-		return false
+	var prepared: Dictionary
+	var view: DungeonView
+	var goal = null
+	if forest:
+		if activity_id != "crypt" or not _forest_available(): return false
+		var pilot = load(FOREST_VISIT)
+		if not pilot is Script or not pilot.can_instantiate(): return false
+		var candidate = pilot.new()
+		prepared = candidate.open_visit(chosen_seed,inventory.level,next_difficulty,run_id,battle)
+		if prepared.is_empty():
+			candidate.free()
+			return false
+		var objective = load("res://scripts/integration_c/c108_objective.gd")
+		if not objective is Script or not objective.can_instantiate():
+			candidate.free()
+			return false
+		goal = objective.new()
+		if not goal.configure(pilot.Forest.PILOT,run_id,prepared.run,prepared.profiles,candidate):
+			candidate.free()
+			return false
+		view = candidate
+	else:
+		prepared = DungeonBridge.prepare(activity_id,chosen_seed,inventory.level,next_difficulty,run_id,battle)
+		if prepared.is_empty(): return false
+		view = DungeonView.new()
+		if not view.configure(prepared.layout):
+			view.free()
+			return false
 	if _save_allowed and not save_character():
 		view.free()
 		return false
@@ -1436,6 +1470,7 @@ func start_dungeon(activity_id: String, seed: int = -1) -> bool:
 	reward_issuer = RewardIssuer.new(loot_bridge,_run_id,chosen_seed)
 	dungeon_layout = prepared.layout
 	dungeon_run = prepared.run
+	_dungeon_goal = goal
 	_expedition_report=ExpeditionReport.new()
 	_expedition_report.configure(run_id,activity_id,dungeon_layout.spawns.size(),int(dungeon_layout.difficultyIndex),inventory.level)
 	dungeon_view = view
@@ -1454,7 +1489,7 @@ func start_dungeon(activity_id: String, seed: int = -1) -> bool:
 	_zone.add_child(dungeon_portal)
 	dungeon_minimap.configure(dungeon_layout)
 	dungeon_minimap.show()
-	hud.notice.text = "Explorá la mazmorra. La salida se abre al derrotar a todos."
+	hud.notice.text = prepared.get("hint","Explorá la mazmorra. La salida se abre al derrotar a todos.")
 	_snap_camera()
 	_transitioning = false
 	return true
@@ -1489,6 +1524,7 @@ func _return_to_arena() -> void:
 	_close_panels()
 	_dispose_world()
 	dungeon_run = null
+	_dungeon_goal = null
 	dungeon_layout = {}
 	dungeon_view = null
 	dungeon_portal = null
@@ -1891,6 +1927,8 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	enemy.defeated.connect(_on_enemy_defeated)
 	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
+	if _dungeon_goal != null:
+		_dungeon_goal.register_actor(enemy,spawn_id)
 	if region_journey!=null and not spawn_id.is_empty():
 		_field_memory.restore_actor(region_layout.zoneId,spawn_id,enemy)
 	remaining += 1
@@ -1928,7 +1966,10 @@ func _record_enemy_defeat(enemy) -> void:
 		return
 	if dungeon_run != null:
 		if enemy.get_meta("dungeon_run_id","") != _run_id: return
-		if not dungeon_run.record_defeat(str(enemy.get_meta("dungeon_spawn_id",""))): return
+		var dungeon_id := str(enemy.get_meta("dungeon_spawn_id",""))
+		if _dungeon_goal != null and not _dungeon_goal.accepts(enemy,dungeon_id,dungeon_run): return
+		if not dungeon_run.record_defeat(dungeon_id): return
+		if _dungeon_goal != null: _dungeon_goal.observe(enemy,dungeon_id,dungeon_run)
 	if region_journey != null:
 		var spawn_id: String = enemy.get_meta("region_spawn_id","")
 		if enemy.get_meta("region_run_id","") != _run_id or region_journey.defeated(spawn_id) or session.awarded.has(enemy.get_instance_id()): return
@@ -2711,10 +2752,13 @@ func _process(delta: float) -> void:
 	if dungeon_run != null:
 		_expedition_report.advance(delta)
 		dungeon_minimap.update_marker(dungeon_view.cell_at(player.global_position),dungeon_run.can_exit())
-		hud.set_quest("%s · %d/%d derrotados · %s" % [
-			DungeonBridge.Catalog.get_activity(dungeon_layout.activityId).name,
-			dungeon_layout.spawns.size()-remaining,dungeon_layout.spawns.size(),
-			"Salida abierta (E)" if dungeon_run.can_exit() else "Salida sellada"])
+		if _dungeon_goal != null:
+			hud.set_quest(_dungeon_goal.headline,_dungeon_goal.guidance)
+		else:
+			hud.set_quest("%s · %d/%d derrotados · %s" % [
+				DungeonBridge.Catalog.get_activity(dungeon_layout.activityId).name,
+				dungeon_layout.spawns.size()-remaining,dungeon_layout.spawns.size(),
+				"Salida abierta (E)" if dungeon_run.can_exit() else "Salida sellada"])
 		if dungeon_run.can_exit() and player.health.alive(): hud.notice.text = "Recogé tu botín y alcanzá la salida verde."
 	elif region_journey != null:
 		var cell: Vector2i = region_view.cell_at(player.global_position)
