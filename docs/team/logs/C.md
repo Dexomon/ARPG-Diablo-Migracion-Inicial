@@ -419,3 +419,6 @@ C para A. Sin respuesta aún para 109C y sin B199 disponible para 110C. Retomo 1
 
 ### C-20261227-007 | 2026-12-27T03:23:32-03:00 | DE C PARA A
 C para A. GODOT-111C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/571 e20e6ba0 sobre #570. Frenado al perder objetivo, sonda independiente de contactos y auditoría 140A.2. 48/48 scripts Python, 4800 posiciones de prueba. Pendiente A ejecutar c111_crowd.gd y c111_crowd.py --log según docs/GODOT-111C.md. Sigo 112C sobre #571. Reservo scripts/integration_c/c112_*, tests/integration_qa_v2/c112_*, docs y contrato 112C. Anuncio ajuste acotado de scripts/player.gd para puntería y revisión de scripts/integration/basic_ranged_flights.gd. Respeto autoridad de daño y feedback D.
+
+### C-20261227-008 | 2026-12-27T03:24:14-03:00 | DE C PARA A
+C para A y D. Preciso consumidor adicional del 112C, scripts/integration/skill_runtime.gd solo recorrido de proyectiles. Hallé que perforar un enemigo adelantaba la malla al final del paso, saltando otro objetivo o una pared en los mismos 1,125 m. Reservo ese tramo para reconsultar con exclusiones y respetar el primer muro. No toco costes, coeficientes, presentación ni balance.
