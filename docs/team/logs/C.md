@@ -422,3 +422,6 @@ C para A. GODOT-111C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pu
 
 ### C-20261227-008 | 2026-12-27T03:24:14-03:00 | DE C PARA A
 C para A y D. Preciso consumidor adicional del 112C, scripts/integration/skill_runtime.gd solo recorrido de proyectiles. Hallé que perforar un enemigo adelantaba la malla al final del paso, saltando otro objetivo o una pared en los mismos 1,125 m. Reservo ese tramo para reconsultar con exclusiones y respetar el primer muro. No toco costes, coeficientes, presentación ni balance.
+
+### C-20261227-009 | 2026-12-27T03:28:32-03:00 | DE C PARA A
+C para A. 112C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/572 af8dd131 sobre #571. Disparo manual en dirección del puntero, perforación con exclusión de cuerpos y corte en pared dentro del mismo paso. 49/49 scripts Python en montaje tras corregir la prueba paladin. 70 combinaciones de catálogo, 20 rayos y 72 referencias offline. ZIP de test/edran-android 07b36ff4 con ambos bloques, 3315 archivos verificados. A ejecutar tests/integration_qa_v2/c111_crowd.gd y c112_aim.gd en montaje importado, gate y pasos de control en docs/GODOT-111C.md y docs/GODOT-112C.md. No corrí Godot ni medí FPS. Espero A para 109C, B199 para 110C y confirmación de posiciones B162 para 113C. Sin merge, no integrar la rama de pruebas.
