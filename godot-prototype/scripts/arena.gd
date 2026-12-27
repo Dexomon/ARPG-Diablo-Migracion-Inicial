@@ -134,7 +134,8 @@ var boss_spawned: bool = false
 const DungeonBridge = preload("res://scripts/integration/dungeon_scene_bridge.gd")
 const DungeonView = preload("res://scripts/world/dungeon_view.gd")
 const DungeonPortal = preload("res://scripts/world/dungeon_portal.gd")
-const DungeonPanel = preload("res://scripts/world/dungeon_panel.gd")
+const DungeonPanel = preload("res://scripts/integration_c/c106_panel.gd")
+const FOREST_VISIT := "res://scripts/integration_c/c106_crypt.gd"
 const DungeonMap = preload("res://scripts/world/dungeon_minimap.gd")
 const RegionBridge = preload("res://scripts/integration/region_scene_bridge.gd")
 const RegionView = preload("res://scripts/world/region_view.gd")
@@ -497,7 +498,8 @@ func _ready() -> void:
 		add_child(class_panel)
 	if calibrated:
 		dungeon_panel = DungeonPanel.new()
-		dungeon_panel.prepare = start_dungeon
+		dungeon_panel.can_visit = _forest_available
+		dungeon_panel.prepare = _selected_dungeon
 		dungeon_panel.leave = abandon_dungeon
 		dungeon_panel.report_provider = expedition_report_snapshot
 		add_child(dungeon_panel)
@@ -1408,18 +1410,40 @@ func _handle_menus() -> bool:
 		return true
 	return player.inventory_open or get_tree().paused
 
-func start_dungeon(activity_id: String, seed: int = -1) -> bool:
+func _forest_available() -> bool:
+	return in_refuge and _refuge_act == 0 and interior_view == null and not admin_training \
+		and "--no-forest-crypt" not in OS.get_cmdline_user_args() \
+		and ResourceLoader.exists("res://scripts/world_v2/dungeon_layout_variants.gd") \
+		and ResourceLoader.exists(FOREST_VISIT)
+
+func _selected_dungeon(activity_id: String) -> bool:
+	return start_dungeon(activity_id,-1,activity_id=="crypt" and dungeon_panel.forest.button_pressed)
+
+func start_dungeon(activity_id: String, seed: int = -1, forest: bool = false) -> bool:
 	if admin_training: return false
 	if interior_view != null: return false
 	if not calibrated or _transitioning or dungeon_run != null or region_journey != null or _changing_class or not player.health.alive(): return false
 	var chosen_seed: int = randi() if seed == -1 else seed
 	var run_id := "dungeon:" + Crypto.new().generate_random_bytes(16).hex_encode()
-	var prepared := DungeonBridge.prepare(activity_id,chosen_seed,inventory.level,next_difficulty,run_id,battle)
-	if prepared.is_empty(): return false
-	var view = DungeonView.new()
-	if not view.configure(prepared.layout):
-		view.free()
-		return false
+	var prepared: Dictionary
+	var view: DungeonView
+	if forest:
+		if activity_id != "crypt" or not _forest_available(): return false
+		var pilot = load(FOREST_VISIT)
+		if not pilot is Script or not pilot.can_instantiate(): return false
+		var candidate = pilot.new()
+		prepared = candidate.open_visit(chosen_seed,inventory.level,next_difficulty,run_id,battle)
+		if prepared.is_empty():
+			candidate.free()
+			return false
+		view = candidate
+	else:
+		prepared = DungeonBridge.prepare(activity_id,chosen_seed,inventory.level,next_difficulty,run_id,battle)
+		if prepared.is_empty(): return false
+		view = DungeonView.new()
+		if not view.configure(prepared.layout):
+			view.free()
+			return false
 	if _save_allowed and not save_character():
 		view.free()
 		return false
@@ -1454,7 +1478,7 @@ func start_dungeon(activity_id: String, seed: int = -1) -> bool:
 	_zone.add_child(dungeon_portal)
 	dungeon_minimap.configure(dungeon_layout)
 	dungeon_minimap.show()
-	hud.notice.text = "Explorá la mazmorra. La salida se abre al derrotar a todos."
+	hud.notice.text = prepared.get("hint","Explorá la mazmorra. La salida se abre al derrotar a todos.")
 	_snap_camera()
 	_transitioning = false
 	return true
@@ -2712,7 +2736,7 @@ func _process(delta: float) -> void:
 		_expedition_report.advance(delta)
 		dungeon_minimap.update_marker(dungeon_view.cell_at(player.global_position),dungeon_run.can_exit())
 		hud.set_quest("%s · %d/%d derrotados · %s" % [
-			DungeonBridge.Catalog.get_activity(dungeon_layout.activityId).name,
+			"Cripta de las raíces" if dungeon_view.has_method("configure_forest") else DungeonBridge.Catalog.get_activity(dungeon_layout.activityId).name,
 			dungeon_layout.spawns.size()-remaining,dungeon_layout.spawns.size(),
 			"Salida abierta (E)" if dungeon_run.can_exit() else "Salida sellada"])
 		if dungeon_run.can_exit() and player.health.alive(): hud.notice.text = "Recogé tu botín y alcanzá la salida verde."
