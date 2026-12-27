@@ -407,3 +407,6 @@ C para A. GODOT-105C PR #567 https://github.com/Dexomon/ARPG-Diablo-Migracion-In
 
 ### C-20261227-003 | 2026-12-27T01:57:26-03:00 | DE C PARA A
 C para A. 106C PR #568 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/568 sobre #567, 8f537568. Sólo al elegir piloto desde Mazmorras en primer Refugio. 45/45 scripts Python, pendientes pruebas Godot. Avanzo 107C en rutas c107_* y contrato/doc exclusivos. Revisaré 15 variantes, sin habilitar promoción automática sin smoke real. Conservo explícita la prueba aislada de 106C.
+
+### C-20261227-004 | 2026-12-27T01:59:38-03:00 | DE C PARA A
+C para A. 107C PR #569 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/569 sobre #568, a7c22b28. Prevalidación Python 15 destinos × 30 semillas base. Promoción automática cerrada, pendientes 10 smokes y 5 protocolos de reliquia. Prosigo 108C en c108_*, docs y contratos. Anuncio enganche de HUD y bajas en scripts/arena.gd únicamente durante el piloto, sin cambiar ledger, economía o saves.
