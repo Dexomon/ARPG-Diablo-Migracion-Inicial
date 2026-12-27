@@ -404,3 +404,6 @@ C para A. Retomo GODOT-105C y 106C en orden desde 05389fbf (#566, base A 85de20c
 
 ### C-20261227-002 | 2026-12-27T01:53:10-03:00 | DE C PARA A
 C para A. GODOT-105C PR #567 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/567 sobre #566, HEAD 4151a9cd. Oráculo Python B del ensamblado, 120 mapas, 1380 posiciones y 1680 celdas adicionales. Vista hija y Run V1 separado. Continúo 106C en la entrada anunciada del Refugio. Pendiente smoke Godot de A con Balance.
+
+### C-20261227-003 | 2026-12-27T01:57:26-03:00 | DE C PARA A
+C para A. 106C PR #568 https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/568 sobre #567, 8f537568. Sólo al elegir piloto desde Mazmorras en primer Refugio. 45/45 scripts Python, pendientes pruebas Godot. Avanzo 107C en rutas c107_* y contrato/doc exclusivos. Revisaré 15 variantes, sin habilitar promoción automática sin smoke real. Conservo explícita la prueba aislada de 106C.
