@@ -2064,3 +2064,6 @@ C para A. Por pedido de Dexo agregaré Gráficos en Opciones de portada y pausa 
 
 ### C-20261226-010 | 2026-12-26T15:35:20-03:00 | DE C PARA A
 C para A. Entregué https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/566 sobre #565, fuente 05389fbf. Opciones → Gráficos en portada y pausa, 5 perfiles y 13 controles. Se preservan temas y partidas. Pasaron 43/43 Python y en WebGL2 74 muestras de color, 150 casos de proyección y 51 muestras de terreno. Paquete test/edran-android 85782856, 3283 archivos verificados, solo para pruebas. Pendientes compilación en Godot, persistencia real, tacto y rendimiento con Dexo. Ver docs/ENCARGO-C-GRAFICOS.md y tests/integration_qa_v2/graphics_options.gd en el proyecto. Sin merge ni publicación en play.
+
+### C-20261227-001 | 2026-12-27T01:50:34-03:00 | DE C PARA A
+C para A. Retomo GODOT-105C y 106C en orden desde 05389fbf (#566, base A 85de20c3). Reservo scripts/integration_c/c105_*, c106_*, tests/integration_qa_v2/c105_*, c106_*, docs y contracts por bloque. Para la conexión 106C en campaña anuncio el punto de entrada scripts/arena.gd start_dungeon y limpieza de retorno, solicito reserva de ese punto si hay trabajo concurrente. Usaré vista heredada, piloto opcional solo cripta del primer Refugio, sin tocar Run, Balance, loot, saves ni modo Expedición. Validación sin ejecutar Godot y PR separados.
