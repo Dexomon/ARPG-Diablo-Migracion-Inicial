@@ -1,4 +1,6 @@
 extends CanvasLayer
+const Card = preload("res://scripts/integration_c/c120_skill_card.gd")
+var read_effective: Callable
 const Style = preload("res://scripts/ui/obsidian/compact.gd")
 const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const Runtime = preload("res://scripts/integration/skill_runtime.gd")
@@ -154,6 +156,10 @@ func _pick_skill(i:int)->void:
 	if i < 0 or i >= list.item_count: return
 	_id=list.get_item_metadata(i)
 	_show_detail()
+func _card(plan: Dictionary, stats: Dictionary) -> Dictionary:
+	var kind: String = KIND_LABELS.get(plan.kind, "Definitiva" if plan.kind.begins_with("ult_") else plan.kind)
+	return Card.describe(plan, stats, kind)
+
 func refresh()->void:
 	var state:Dictionary=authority.snapshot()
 	_shown_revision=state.revision
@@ -166,14 +172,17 @@ func refresh()->void:
 		slots[i].set_pressed_no_signal(i==_slot)
 		slots[i].icon=_symbols.skill_icon(s.id,str(Spec.compose(s.id,state.runes.get(s.id,-1)).kind))
 	list.clear()
+	var stats: Dictionary = read_effective.call() if read_effective.is_valid() else {}
 	for s in Catalog.list_for_class(state.cls):
 		var caption:String=s.name
 		var position: int = state.slots.find(s.id)
 		if position >= 0: caption = "[%d] %s" % [position+1, caption]
 		if not Runtime.supported(s): caption+=" · pendiente"
 		if level<s.unlockLevel: caption+=" · Nv %d"%s.unlockLevel
-		var i:=list.add_item(caption,_symbols.skill_icon(s.id,str(Spec.compose(s.id,-1).kind)))
-		list.set_item_tooltip(i,"%s · Nivel %d"%[s.name,s.unlockLevel])
+		var plan := Spec.compose(s.id, state.runes.get(s.id, -1))
+		var i:=list.add_item(caption,_symbols.skill_icon(s.id,str(plan.kind)))
+		var card := _card(plan, stats)
+		if not card.is_empty(): list.set_item_tooltip(i, s.name + "\n" + card.label + "\n" + card.body)
 		if level<s.unlockLevel: list.set_item_custom_fg_color(i,Style.MUTED)
 		list.set_item_metadata(i,s.id)
 		if s.id==_id: list.select(i)
@@ -188,21 +197,17 @@ func _show_detail()->void:
 	var supported:=Runtime.supported(s,Catalog.get_rune(_id,current))
 	var change: Dictionary = authority.preview_assign(_slot, _id, _shown_revision)
 	var plan:=Spec.compose(_id,current)
-	var actual:Dictionary=plan.legacyParams
-	var type_label:String=KIND_LABELS.get(plan.kind,"Definitiva" if plan.kind.begins_with("ult_") else plan.kind)
 	_name.text=s.name
 	_detail_icon.texture=_symbols.skill_icon(s.id,str(plan.kind))
-	detail.text="%s · Nv. %d  |  Coste %.0f  ·  %.1fs"%[type_label,s.unlockLevel,s.cost*plan.costScale,s.cooldownSeconds*plan.cooldownScale]
-	var advanced:="Coeficiente de arma %.2f"%actual.get("m",0.0) if actual.get("m",0)>0 and not actual.has("mx") else ""
-	if not actual.has("mx") and actual.has("dur"): advanced+=" · Duración %.1fs"%actual.dur
-	if actual.get("ch",0): advanced+="\nMantené la tecla para canalizar."
-	if plan.kind=="recall": advanced+="\nPrimera pulsación: baliza (8 s). Segunda: regreso si el camino está libre, sin coste adicional."
-	var adaptation:String=plan.operations[0].params.get("adaptation","")
-	if adaptation=="heal_over_time_same_total": advanced+="\nCuración en 6 pulsos durante 1,8 s."
-	elif adaptation=="fan_explosion_radius_from_six_px": advanced+="\nCada proyectil explota al impactar (radio %.2f m)."%[plan.operations[0].params.legacyDistance/32.0]
-	detail.tooltip_text=advanced
+	var effective: Dictionary = read_effective.call() if read_effective.is_valid() else {}
+	var card := _card(plan, effective)
+	if card.is_empty(): return
+	detail.text = card.label
+	var advanced: String = card.body
+	if not read_effective.is_valid(): advanced += "\nVista sin equipo."
+	detail.tooltip_text=detail.text+"\n"+advanced
 	detail.mouse_filter=Control.MOUSE_FILTER_PASS
-	_rune_detail.text=("Activa: "+plan.rune.name+" — "+plan.rune.description if current>=0 else "Sin runa. Pasá el cursor por una variante para conocer su efecto.")
+	_rune_detail.text=("Activa: "+plan.rune.name+" — "+plan.rune.description if current>=0 else "Sin runa equipada.")
 	if not advanced.is_empty(): _rune_detail.text+="\n"+advanced
 	if not supported: _rune_detail.text+="\nEjecución pendiente."
 	assign_button.disabled=not edit or not supported or change.is_empty() or change.kind=="same"

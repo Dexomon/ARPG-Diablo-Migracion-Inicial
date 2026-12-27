@@ -589,6 +589,7 @@ func _ready() -> void:
 	if player.skill_authority!=null:
 		skill_panel=SkillPanel.new()
 		skill_panel.authority=player.skill_authority
+		skill_panel.read_effective=func(): return player.stat_preview.get("effective", {})
 		skill_panel.can_edit=func(): return (in_refuge or admin_training) and player.health.alive() and not _transitioning
 		add_child(skill_panel)
 	if campaign != null:
