@@ -20,6 +20,7 @@ var assign_button:Button
 var remove_button:Button
 var message:Label
 var _slot:=0
+var _shown_revision := -1
 var _id:=""
 func _ready()->void:
 	layer=23
@@ -145,24 +146,30 @@ func toggle()->bool:
 		list.grab_focus()
 	return panel.visible
 func _pick_slot(i:int)->void:
+	if i < 0 or i >= slots.size(): return
 	_slot=i
 	_id=authority.snapshot().slots[i]
 	refresh()
 func _pick_skill(i:int)->void:
+	if i < 0 or i >= list.item_count: return
 	_id=list.get_item_metadata(i)
 	_show_detail()
 func refresh()->void:
 	var state:Dictionary=authority.snapshot()
+	_shown_revision=state.revision
 	var level:int=authority.authority().level
 	for i in 6:
 		var s:=Catalog.get_skill(state.slots[i])
 		slots[i].text="%s%d · %s"%(["▸ " if i==_slot else "",i+1,s.name])
-		slots[i].tooltip_text=s.name
+		if level < s.unlockLevel: slots[i].text += " · Nv %d" % s.unlockLevel
+		slots[i].tooltip_text=slots[i].text + (" · Dos cargas" if i < 2 else "")
 		slots[i].set_pressed_no_signal(i==_slot)
 		slots[i].icon=_symbols.skill_icon(s.id,str(Spec.compose(s.id,state.runes.get(s.id,-1)).kind))
 	list.clear()
 	for s in Catalog.list_for_class(state.cls):
 		var caption:String=s.name
+		var position: int = state.slots.find(s.id)
+		if position >= 0: caption = "[%d] %s" % [position+1, caption]
 		if not Runtime.supported(s): caption+=" · pendiente"
 		if level<s.unlockLevel: caption+=" · Nv %d"%s.unlockLevel
 		var i:=list.add_item(caption,_symbols.skill_icon(s.id,str(Spec.compose(s.id,-1).kind)))
@@ -177,8 +184,9 @@ func _show_detail()->void:
 	var s:=Catalog.get_skill(_id)
 	if s.is_empty(): return
 	var edit:bool=can_edit.call()
-	var supported:=Runtime.supported(s)
 	var current:int=state.runes.get(_id,-1)
+	var supported:=Runtime.supported(s,Catalog.get_rune(_id,current))
+	var change: Dictionary = authority.preview_assign(_slot, _id, _shown_revision)
 	var plan:=Spec.compose(_id,current)
 	var actual:Dictionary=plan.legacyParams
 	var type_label:String=KIND_LABELS.get(plan.kind,"Definitiva" if plan.kind.begins_with("ult_") else plan.kind)
@@ -197,8 +205,8 @@ func _show_detail()->void:
 	_rune_detail.text=("Activa: "+plan.rune.name+" — "+plan.rune.description if current>=0 else "Sin runa. Pasá el cursor por una variante para conocer su efecto.")
 	if not advanced.is_empty(): _rune_detail.text+="\n"+advanced
 	if not supported: _rune_detail.text+="\nEjecución pendiente."
-	assign_button.disabled=not edit or level<s.unlockLevel or not supported
-	assign_button.text="Equipar · %d"%(_slot+1)
+	assign_button.disabled=not edit or not supported or change.is_empty() or change.kind=="same"
+	assign_button.text=change.get("action", "Equipar en %d" % (_slot + 1))
 	remove_button.disabled=not edit or current==-1
 	remove_button.set_pressed_no_signal(current==-1)
 	for i in 5:
@@ -208,13 +216,21 @@ func _show_detail()->void:
 		rune_buttons[i].tooltip_text="%s · Nv %d\n%s%s"%[r.name,r.unlockLevel,r.description,"" if usable else " · efecto pendiente"]
 		rune_buttons[i].set_pressed_no_signal(current==i)
 		rune_buttons[i].disabled=not edit or level<r.unlockLevel or not usable
-	message.text="Elegí una habilidad y equipala." if edit else "Solo consulta · editá en el Refugio o laboratorio."
-	if level<s.unlockLevel: message.text="Se desbloquea al nivel %d."%s.unlockLevel
-func _assign()->void:
-	if not can_edit.call() or not Runtime.supported(Catalog.get_skill(_id)): return
-	authority.assign(_slot,_id,authority.snapshot().revision)
+	message.text=change.get("hint", "Elegí una habilidad.")
+	if not edit: message.text="Solo consulta · editá en el Refugio o laboratorio."
+	elif level<s.unlockLevel: message.text="Se desbloquea al nivel %d."%s.unlockLevel
+	elif not supported: message.text="Esa variante aún no se puede usar."
+	elif _shown_revision != state.revision: message.text="La barra cambió. Volvé a elegir la ranura."
+
+func _finish_edit(ok: bool)->void:
 	refresh()
+	if not ok: message.text="No se aplicó el cambio. Revisá la barra actualizada."
+
+func _assign()->void:
+	if not can_edit.call() or assign_button.disabled: return
+	_finish_edit(authority.assign(_slot, _id, _shown_revision))
+
 func _rune(i:int)->void:
-	if not can_edit.call() or (i>=0 and not Runtime.supported(Catalog.get_skill(_id),Catalog.get_rune(_id,i))): return
-	authority.select_rune(_id,i,authority.snapshot().revision)
-	_show_detail()
+	if not can_edit.call() or i < -1 or i >= rune_buttons.size(): return
+	if (i == -1 and remove_button.disabled) or (i >= 0 and rune_buttons[i].disabled): return
+	_finish_edit(authority.select_rune(_id, i, _shown_revision))
