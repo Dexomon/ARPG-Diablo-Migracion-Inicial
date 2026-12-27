@@ -52,6 +52,8 @@ func configure(actor, authority) -> void:
 	loadout=authority
 
 func inspection(slot: int) -> Dictionary:
+	if slot < 0 or slot >= 6 or loadout == null or player == null:
+		return {"allowed":false, "reason":"invalid"}
 	var state: Dictionary=loadout.snapshot()
 	var id: String=state.slots[slot]
 	var stats: Dictionary=player.stat_preview.get("effective",{})
