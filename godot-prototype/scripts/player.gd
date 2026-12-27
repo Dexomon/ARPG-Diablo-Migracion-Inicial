@@ -32,6 +32,7 @@ var estimated_dps := 0.0
 var _attack_snapshot: Dictionary = {}
 var _attack_heading := Vector3.FORWARD
 var _attack_target_id := 0
+var _attack_has_point := false
 var cursor_target_id := 0
 var _cursor_refresh_left := 0.0
 
@@ -373,11 +374,13 @@ func _try_manual_legacy(id:String)->bool:
 
 func _wants_basic_attack() -> bool:
 	_attack_target_id=0
+	_attack_has_point=false
 	var manual := (touch_pad!=null and touch_pad.take("attack")) or action_down("attack")
 	if manual or (touch_pad==null and not block_menu_click and Input.is_action_pressed("attack_mouse")):
 		var aimed:=cursor_aim(float(_class_spec.reach))
 		if not aimed.is_empty():
 			heading=aimed.aim
+			_attack_has_point=true
 			_attack_target_id=aimed.targetId
 			return true
 		if touch_pad==null: return true
@@ -514,6 +517,7 @@ func cancel_test_combat() -> void:
 	did_hit=true
 	_attack_snapshot.clear()
 	_attack_target_id=0
+	_attack_has_point=false
 	health.invulnerable=false
 	effects.clear()
 	velocity=Vector3.ZERO
@@ -542,6 +546,7 @@ func reset_expedition(destination: Vector3) -> void:
 	did_hit = true
 	_attack_snapshot.clear()
 	_attack_target_id=0
+	_attack_has_point=false
 	cursor_target_id=0
 	_cursor_refresh_left=0.0
 	_attack_heading=heading
@@ -559,17 +564,21 @@ func reset_expedition(destination: Vector3) -> void:
 # Damage is applied exclusively when the visible flight contacts an enemy.
 func _release_basic_ranged(resolver:Callable=Callable())->bool:
 	if not is_instance_valid(basic_flights) or not active or inventory_open:return false
-	var chosen:Array[Node3D]=[]
-	var capture:=func(actor:Node3D)->bool:
-		chosen.append(actor)
-		return true
-	Targeting.resolve(self,_attack_heading,get_tree().get_nodes_in_group("enemies"),{"shape":"single","reach":float(_class_spec.reach) if _attack_target_id!=0 else 10.0,"damage":28},capture,_attack_target_id)
 	var forward:=_attack_heading
-	# Long-range cursor shots follow the aim unless an explicit or nearby assisted target is selected.
-	if not chosen.is_empty() and (_attack_target_id==0 or chosen[0].get_instance_id()==_attack_target_id):
-		forward=chosen[0].global_position-global_position
-		forward.y=0.0
-		if forward.length_squared()<.00001:forward=_attack_heading
+	# Ground taps and clicks commit to a ray. An empty or occluded point
+	# must not silently select another actor in the 65 degree assist cone.
+	if not _attack_has_point or _attack_target_id != 0:
+		var chosen:Array[Node3D]=[]
+		var capture:=func(actor:Node3D)->bool:
+			chosen.append(actor)
+			return true
+		var reach := float(_class_spec.reach) if _attack_target_id != 0 else 10.0
+		Targeting.resolve(self, _attack_heading, get_tree().get_nodes_in_group("enemies"),
+			{"shape":"single", "reach":reach, "damage":28}, capture, _attack_target_id)
+		if not chosen.is_empty() and (_attack_target_id==0 or chosen[0].get_instance_id()==_attack_target_id):
+			forward=chosen[0].global_position-global_position
+			forward.y=0.0
+			if forward.length_squared()<.00001:forward=_attack_heading
 	var hit_resolver:Callable=resolver if resolver.is_valid() else func(mob):return mob.receive_hit(28)
 	var launched:=basic_flights.launch(global_position,forward,hit_resolver,_report_strike)
 	if not launched:_report_strike(0)
