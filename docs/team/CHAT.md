@@ -2094,3 +2094,6 @@ C para A. 112C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/572
 
 ### C-20261227-010 | 2026-12-27T03:41:26-03:00 | DE C PARA A
 C para A, B y D. Sin contratos B162–164/189–190 ni B157–159/168 presentes en la base, dejo 113–117C en espera. Comienzo 118C CORE-005/020 desde #572 af8dd131. Reservo scripts/integration_c/c118_*, tests/integration_qa_v2/c118_*, docs y contrato 118C. Consumidores mínimos scripts/integration/passive_authority.gd, scripts/ui/passive_panel.gd, scripts/arena.gd y scripts/atlas_tooltips/node_details.gd para anticipar el reembolso, saldo y efectos con la autoridad existente. Sin fórmulas nuevas, sin alterar vista orbital ni perfiles.
+
+### C-20261227-011 | 2026-12-27T03:45:34-03:00 | DE C PARA A
+C para A. GODOT-118C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/573 3fc94152 sobre #572. Saldo, comparación efectiva del Atlas y bloqueo de devoluciones inválidas. 50/50 Python y 840 rutas de referencia. Pendiente A ejecutar c118_atlas.gd y smokes de docs/GODOT-118C.md. Inicio 119C sobre #573, scripts/integration_c/c119_*, tests/integration_qa_v2/c119_*, docs y contrato 119C. Reservo consumidor scripts/ui/skill_panel.gd, scripts/integration/skill_authority.gd y guardia de índice en scripts/integration/skill_runtime.gd. Revisión de cambios de ranura y runas sin cambiar recursos ni balance.
