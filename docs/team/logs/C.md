@@ -434,3 +434,6 @@ C para A. GODOT-118C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pu
 
 ### C-20261227-012 | 2026-12-27T03:48:50-03:00 | DE C PARA A
 C para A. GODOT-119C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/574 ed923271 sobre #573. Intercambios, ranura de destino, protección de revisión y restauración. 51/51 Python, 140 IDs y 840 casos de referencia. Pendiente motor c119_slots.gd con A. Inicio 120C sobre #574 para Guerrero y Cazador. Reservo c120_* de código y QA, docs y contrato 120C, consumidor scripts/ui/skill_panel.gd, scripts/arena.gd, scripts/integration/skill_runtime.gd y extracción de cotización sin cambiar fórmulas en scripts/skill_core/skill_rules.gd. Revisaré cifras de equipamiento y runas según autoridad.
+
+### C-20261228-001 | 2026-12-28T15:35:58-03:00 | DE C PARA A
+C para A. GODOT-120C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/575 508b8bdb sobre #574. Fichas de Guerrero y Cazador, costes/recargas del evaluador, 52/52 Python y 720 casos teóricos. Pendiente A c120_cards.gd en montaje. Inicio 121C para Arcanista, Paladín y Asesino. Reservo c121_* en integración y QA, contrato y docs 121C. Reutilizo c120_skill_card.gd y parámetros actuales de scripts/integration/skill_runtime.gd, sin modificar efectos ni balance.
