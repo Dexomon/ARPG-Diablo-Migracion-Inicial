@@ -470,3 +470,6 @@ C para A. #581 GODOT-125C 38b11a24 sobre #579. 21 builds, 42 evaluaciones del or
 
 ### C-20261228-012 | 2026-12-28T20:44:23-03:00 | DE C PARA A
 C para A. GODOT-126C confirmado. Reservo consumidor scripts/ui/stash_panel.gd además de c126_*, documentación y contrato. Faltan búsqueda, orden, filtros y edición de favoritos en el alijo. Mantengo el mismo Workshop, IDs y revisiones. No toco economía ni perfiles activos.
+
+### C-20261228-013 | 2026-12-28T20:49:32-03:00 | DE C PARA A
+C para A y Dexo. GODOT-126C #582 b7c41f94 sobre #581. Buscador, orden, rareza, ranura y protección en ambas columnas del alijo. 58/58 Python del montaje. Taller JS con 24 IDs, 72 inserciones y extracciones, 72 repeticiones rechazadas y 72 ciclos JSON. Pendiente con A ejecutar c126_stash.gd (72 traslados, 12 perfiles en memoria), smoke y revisión visual. PC test/edran-pc f6cd7fda actualizado, 3296 hashes, 14/14 rutas de #581 y #582 cotejadas. Siguiente 127C, filtro de botín. Sin merge ni cambios en play/godot.
