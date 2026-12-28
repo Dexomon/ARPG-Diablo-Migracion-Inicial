@@ -1,5 +1,6 @@
 extends RefCounted
 ## Numeric descriptions from the same execution plan and cast terms as gameplay.
+const Notes = preload("res://scripts/integration_c/c122_field_notes.gd")
 const Context = preload("res://scripts/integration_c/c121_context.gd")
 const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const Rules = preload("res://scripts/skill_core/skill_rules.gd")
@@ -53,7 +54,8 @@ static func _range_lines(plan: Dictionary) -> PackedStringArray:
 	elif kind in ["heal", "buff", "shield"] or kind.begins_with("ult_"):
 		lines.append("Sobre tu personaje")
 	if info.get("durationMs", 0) > 0:
-		lines.append("Duración " + String.num(info.durationMs / 1000.0, 3) + " s")
+		var timer := "Mejora personal " if kind == "buff" else "Duración "
+		lines.append(timer + String.num(info.durationMs / 1000.0, 3) + " s")
 	if info.get("channel", false): lines.append("Mantené pulsado para canalizar.")
 	if info.get("follow", false): lines.append("El área se desplaza con vos.")
 	if plan.legacyParams.get("slow", 0): lines.append("Ralentiza a los objetivos.")
@@ -75,6 +77,7 @@ static func describe(plan: Dictionary, stats: Dictionary, kind_label: String, le
 	var label := "%s · Nv. %d · Coste %d %s · Recarga %s s" % [kind_label, s.unlockLevel, terms.cost, resource, String.num(terms.cooldownSeconds, 4)]
 	var lines := _range_lines(plan)
 	lines.append_array(Context.lines(plan, level))
+	lines.append_array(Notes.lines(plan))
 	if s.cost != terms.cost or not is_equal_approx(s.cooldownSeconds, terms.cooldownSeconds):
 		lines.append("Base sin runa ni equipo · %d %s · %s s" % [s.cost, resource, String.num(s.cooldownSeconds, 4)])
 	return {"label":label, "body":"\n".join(lines), "terms":terms}
