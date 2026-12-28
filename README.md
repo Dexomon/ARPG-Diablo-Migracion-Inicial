@@ -1,3 +1,43 @@
+# Edran · Prueba acumulada para PC
+
+Usá la rama `test/edran-pc`. Conserva la estructura de la instalación de
+`play/godot` 145A.1 y suma los cambios hasta el PR #578. Abrí el proyecto
+de la raíz con Godot 4.7.2, esperá la importación y pulsá F5. El control
+predeterminado en PC es teclado y mouse. No hace falta cambiar de proyecto.
+
+Con Godot cerrado y sin cambios locales, en la instalación Git existente
+podés seleccionar la rama en GitHub Desktop con **Fetch origin** y **Current
+branch → test/edran-pc**. Si usás terminal y tu clon solo sigue play/godot,
+ejecutá una vez lo siguiente.
+
+```sh
+git remote set-branches --add origin test/edran-pc
+git fetch origin
+git switch test/edran-pc
+git pull --ff-only
+```
+
+Para actualizar después usá `Actualizar-Edran.cmd` o `git pull --ff-only` en
+esta rama. Si querés volver a la publicación estable, cerrá Godot y ejecutá
+`git switch play/godot`. No combines las ramas. Si descargaste el ZIP,
+extraelo por separado y abrí el project.godot de la carpeta extraída.
+
+## Recorrido sugerido
+
+1. Usá un personaje descartable. Esta prueba comparte la ubicación de guardado
+   de la instalación habitual. Conservá una copia de tus partidas importantes.
+2. Revisá Gráficos en Opciones. Entrá al Refugio y abrí Disciplinas con L.
+   Revisá saldo, vista previa, asignación y devolución.
+3. Con K compará runas sin equiparlas. Verificá el intercambio entre dos ranuras.
+4. En el campo probá la puntería con el mouse y la cobertura de una pared.
+   Revisá la cripta opcional y el regreso al Refugio.
+
+Se verificaron los archivos y 55 scripts de Python. Queda pendiente comprobar
+esta revisión en Godot y Windows. El historial de versiones que sigue corresponde
+a la distribución base.
+
+---
+
 # GODOT-046A — Playtest integrado en play/godot (QA de motor pendiente)
 Por decisión expresa de Dexo, la actualización acumulada 044A–046A se distribuye en la rama habitual `play/godot`. Fetch/Pull, abrir el mismo project.godot y F5. No cambiar de proyecto ni copiar guardados. Se conserva exactamente el project.godot anterior, el nombre de aplicación, la ubicación user:// y el esquema de perfil. Respaldar partidas importantes antes de probar; no se ha ejecutado Godot para estas tres entregas. Última distribución probada: 043A, commit `2e27bad0219051418bc28de2d9007d2e371d87dc`.
 Incluye puntería manual al cursor, contorno de selección, guía contextual, recetario de fabricación, consulta del mercader, 35 nombres visibles de región y correcciones de tránsito/foco. Compra/venta/recompra y rediseño físico de mapas aún pendientes. [Informe y límites](docs/GODOT-046A.md). Las referencias a previews en los informes históricos 044A/045A no son instrucciones para actualizar esta distribución.

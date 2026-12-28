@@ -115,6 +115,7 @@ func update_level(level: int) -> void:
 		mat.albedo_color = Color("#9b676b") if locked else Color("#83c4b0")
 		mat.emission_enabled = true
 		mat.emission = mat.albedo_color
+		mat.emission_energy_multiplier = 1.65 if not locked else 0.55
 		_rings[id].material_override = mat
 		_labels[id].text = NAMES[id] + (" · Nv. %d" % entry.minLevel if locked else " · E")
 

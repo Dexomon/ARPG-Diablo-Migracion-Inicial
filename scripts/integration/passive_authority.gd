@@ -76,17 +76,31 @@ func _accept(next: Dictionary) -> bool:
 	changed.emit()
 	return true
 
-func allocate_route(target: String, revision: int) -> bool:
-	if not ready() or revision != _profile.revision: return false
-	var authority := _authority()
+func _route_candidate(target: String, authority: Dictionary) -> Dictionary:
 	var route: Dictionary = _atlas.quote(_profile,target,authority)
-	if route.is_empty() or not route.affordable or route.path.is_empty(): return false
+	if route.is_empty() or not route.affordable or route.path.is_empty(): return {}
 	var candidate := _profile
 	for id in route.path:
 		candidate = _atlas.allocate(candidate,id,authority)
-		# All-or-nothing if any requirement/path step fails.
-		if candidate.is_empty(): return false
-	return _accept(candidate)
+		if candidate.is_empty(): return {}
+	return candidate
+
+# Simulate the exact operation. Never accept a candidate supplied by the view.
+func preview_change(target: String, revision: int, operation: String) -> Dictionary:
+	if not ready() or revision != _profile.revision: return {}
+	var authority := _authority()
+	var candidate: Dictionary
+	match operation:
+		"route": candidate = _route_candidate(target, authority)
+		"refund": candidate = _atlas.refund(_profile, target, authority)
+		"reset": candidate = _atlas.reset(_profile, authority)
+		_: return {}
+	if candidate.is_empty(): return {}
+	return {"balance":_atlas.balance(candidate, authority), "sources":Effects.contributions(candidate)}
+
+func allocate_route(target: String, revision: int) -> bool:
+	if not ready() or revision != _profile.revision: return false
+	return _accept(_route_candidate(target, _authority()))
 
 func refund(target: String, revision: int) -> bool:
 	return ready() and revision == _profile.revision and _accept(_atlas.refund(_profile,target,_authority()))

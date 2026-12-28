@@ -208,6 +208,7 @@ func update_level(level: int) -> void:
 		material.albedo_color = Color("#75c9a4") if allowed else Color("#c77b72")
 		material.emission_enabled = true
 		material.emission = material.albedo_color
+		material.emission_energy_multiplier = 1.65 if allowed else 0.55
 		var name_text: String = World.display_name(id)
 		_gate_labels[id].text = name_text + (" · E" if allowed else " · Nv. %d" % Bridge.Catalog.get_region(id).minLevel)
 

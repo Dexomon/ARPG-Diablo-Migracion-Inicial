@@ -3,7 +3,10 @@ const NodeDetails=preload("res://scripts/atlas_tooltips/node_details.gd")
 var _node_details=NodeDetails.new()
 const Style = preload("res://scripts/ui/obsidian/menu.gd")
 const Graph = preload("res://scripts/ui/passive_graph_view.gd")
+const Delta = preload("res://scripts/integration_c/c118_atlas_delta.gd")
 var authority
+var evaluate_sources: Callable
+var _comparison: Label
 var panel: PanelContainer
 var _graph_view
 var _nodes: Dictionary = {}
@@ -96,6 +99,8 @@ func _ready() -> void:
 	details.add_child(right)
 	_detail = Style.label(right,"",Style.INK,17)
 	_route = Style.label(right,"",Style.MUTED,14)
+	_comparison = Style.label(right,"",Style.GOOD,14)
+	_comparison.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_allocate = Style.button(right,"Asignar ruta",_buy)
 	Style.Jade.action(_allocate)
 	_refund = Style.button(right,"Reembolsar nodo",_remove)
@@ -165,13 +170,18 @@ func _select(id: String) -> void:
 	_refresh()
 
 func _refresh_if_visible() -> void:
-	if panel.visible: _refresh()
+	if panel.visible:
+		_reset_pending = false
+		_reset.text = "Reiniciar asignaciones"
+		_message.text = ""
+		_refresh()
 
 func _refresh() -> void:
 	var state: Dictionary = authority.snapshot()
 	_revision = state.revision
 	var funds: Dictionary = authority.balance()
 	_balance.text = "%d puntos disponibles  ·  %d usados  ·  %d obtenidos" % [funds.remaining,funds.spent,state.earned.size()]
+	_balance.tooltip_text = "Un punto por nivel, incluido el primero. Paragón se asigna por separado."
 	var node: Dictionary = _nodes[_target]
 	var owned: bool = _target in state.allocated
 	var root: bool = node.has("root")
@@ -181,18 +191,27 @@ func _refresh() -> void:
 	_detail.text = "%s\n%s · %s\nCoste: %d" % [node.label,node.discipline,node.kind,node.cost]
 	var info:Dictionary=_node_details.describe(_target)
 	if not info.is_empty():_detail.text+="\n"+info.effects+"\n"+info.requirement
+	var preview := {}
+	if owned or quote.get("affordable", false):
+		preview = authority.preview_change(_target, _revision, "refund" if owned else "route")
+	_comparison.text = ""
+	_comparison.visible = not preview.is_empty()
+	if _comparison.visible:
+		_comparison.text = _summary(preview, "Al reembolsar" if owned else "Al asignar la ruta")
 	_route.tooltip_text=""
 	if root: _route.text = "Tu raíz gratuita." if node.root == state.cls else "Raíz de otra clase. No se compra."
-	elif owned: _route.text = "Asignado. Se puede reembolsar si no desconecta otras compras."
+	elif owned:
+		_route.text = "Asignado." if not preview.is_empty() else "Necesario para otra asignación o maestría. Retirala primero."
 	elif quote.is_empty(): _route.text = "Sin ruta válida."
 	else:
 		var names: Array = path.map(func(id):return _nodes[id].label)
 		_route.text = "Ruta · %d puntos%s"%[quote.cost," (faltan puntos)" if not quote.affordable else ""]
 		_route.tooltip_text=" → ".join(names)
 		_route.mouse_filter=Control.MOUSE_FILTER_PASS
-	_allocate.disabled = root or owned or path.is_empty() or not quote.get("affordable",false)
+	_allocate.disabled = root or owned or preview.is_empty()
 	_allocate.text = "Asignar ruta (%d)" % quote.cost if not quote.is_empty() else "Asignar ruta"
-	_refund.disabled = not owned
+	_refund.disabled = not owned or preview.is_empty()
+	_reset.disabled = state.allocated.is_empty()
 	_plan.disabled = root
 	_plan.text = "Quitar objetivo" if _target in state.plan else "Marcar objetivo"
 	for child in _masteries.get_children():
@@ -211,6 +230,13 @@ func _refresh() -> void:
 			b.disabled = not ready
 		if not chosen.is_empty(): Style.button(_masteries,"Retirar elección",func():_choose(null))
 
+func _summary(preview: Dictionary, title: String) -> String:
+	var line := "%s · saldo %d" % [title, preview.balance.remaining]
+	if not evaluate_sources.is_valid(): return line
+	var before: Dictionary = evaluate_sources.call(authority.contributions())
+	var after: Dictionary = evaluate_sources.call(preview.sources)
+	return line + "\n" + Delta.compare(before, after)
+
 func _result(ok: bool, success: String) -> void:
 	_reset_pending = false
 	_reset.text = "Reiniciar asignaciones"
@@ -227,6 +253,10 @@ func _choose(choice: Variant) -> void:
 	_result(authority.choose_mastery(_target,choice,_revision),"Maestría actualizada.")
 func _request_reset() -> void:
 	if not _reset_pending:
+		var preview: Dictionary = authority.preview_change("", _revision, "reset")
+		if preview.is_empty(): return
+		_comparison.visible = true
+		_comparison.text = _summary(preview, "Al reiniciar")
 		_reset_pending = true
 		_reset.text = "Confirmar reinicio"
 		_message.text = "Reembolsa todas las compras y elecciones; conserva puntos y objetivos."

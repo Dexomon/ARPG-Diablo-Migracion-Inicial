@@ -12,8 +12,8 @@ git rev-parse --is-inside-work-tree >nul 2>&1
 if errorlevel 1 goto :fail
 set "BRANCH="
 for /f "delims=" %%B in ('git branch --show-current') do set "BRANCH=%%B"
-if not "%BRANCH%"=="play/godot" (
-  echo Rama inesperada. Actualiza solo la rama play/godot desde GitHub Desktop.
+if not "%BRANCH%"=="test/edran-pc" (
+  echo Rama inesperada. Actualiza solo la rama test/edran-pc desde GitHub Desktop.
   goto :end
 )
 git status --porcelain >nul
@@ -23,7 +23,7 @@ for /f "delims=" %%S in ('git status --porcelain') do (
   echo Revisa los cambios en GitHub Desktop antes de actualizar.
   goto :end
 )
-git pull --ff-only origin play/godot
+git pull --ff-only origin test/edran-pc
 if errorlevel 1 goto :fail
 echo.
 echo Actualizacion descargada. Abre el mismo proyecto en Godot y pulsa F5.
