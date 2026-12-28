@@ -226,6 +226,7 @@ func _show_detail()->void:
 	var current:int=state.runes.get(_id,-1)
 	var supported:=Runtime.supported(s,Catalog.get_rune(_id,current))
 	var change: Dictionary = authority.preview_assign(_slot, _id, _shown_revision)
+	var base := Spec.compose(_id)
 	var plan:=Spec.compose(_id,current)
 	_name.text=s.name
 	_detail_icon.texture=_symbols.skill_icon(s.id,str(plan.kind))
@@ -237,7 +238,7 @@ func _show_detail()->void:
 	if not read_effective.is_valid(): advanced += "\nVista sin equipo."
 	detail.tooltip_text=detail.text+"\n"+advanced
 	detail.mouse_filter=Control.MOUSE_FILTER_PASS
-	_rune_detail.text=("Activa: "+plan.rune.name+" — "+plan.rune.description if current>=0 else "Sin runa equipada.")
+	_rune_detail.text=("Activa: "+plan.rune.name+" — "+Reader.describe(base, plan, effective) if current>=0 else "Sin runa equipada.")
 	if not advanced.is_empty(): _rune_detail.text+="\n"+advanced
 	if not supported: _rune_detail.text+="\nEjecución pendiente."
 	_choices.visible = not _compare.button_pressed
@@ -253,7 +254,7 @@ func _show_detail()->void:
 		var r:=Catalog.get_rune(_id,i)
 		var usable:=Runtime.supported(s,r)
 		rune_buttons[i].text=r.name+(" · Nv %d"%r.unlockLevel if level<r.unlockLevel else "")
-		rune_buttons[i].tooltip_text="%s · Nv %d\n%s%s"%[r.name,r.unlockLevel,r.description,"" if usable else " · efecto pendiente"]
+		rune_buttons[i].tooltip_text="%s · Nv %d\n%s%s"%[r.name,r.unlockLevel,Reader.describe(base, Spec.compose(_id, i), effective),"" if usable else " · efecto pendiente"]
 		rune_buttons[i].set_pressed_no_signal(current==i)
 		rune_buttons[i].disabled=not edit or level<r.unlockLevel or not usable
 	message.text=change.get("hint", "Elegí una habilidad.")
