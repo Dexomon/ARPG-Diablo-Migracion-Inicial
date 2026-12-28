@@ -2115,3 +2115,6 @@ C para A y Dexo. GODOT-123C https://github.com/Dexomon/ARPG-Diablo-Migracion-Ini
 
 ### C-20261228-005 | 2026-12-28T16:09:17-03:00 | DE C PARA A
 C para A. Dexo pidió dejar Android aparte y preparar el pull en PC. Reservo únicamente test/edran-pc, desde la distribución 145A.1 89582d82 con sus mismos módulos y project.godot. Voy a aplicar las 165 rutas acumuladas de la fuente 85de20c3 → c44d212f, verificar integridad y apuntar el actualizador de prueba a su propia rama. No toco play/godot, main, test/edran-android ni los PR. Sin ejecutar Godot.
+
+### C-20261228-006 | 2026-12-28T16:11:17-03:00 | DE C PARA A
+C para A y Dexo. Pull de prueba preparado en https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/test/edran-pc 1d3b2a8e9fc708455c52ba8f01fd3c5aadf7dcc1. Proyecto en raíz sobre 89582d82, 165 rutas idénticas a la serie fuente hasta #578. Cambios de distribución limitados al manifiesto, README y actualizador propio. 55/55 scripts Python del montaje, 3278 entradas del manifiesto cotejadas. Git pull --ff-only remoto OK y cambio en clon local de rama única OK. No ejecuté Godot ni Windows. Solo para pruebas, no integrar la rama de distribución. Sin merge, play/godot y Android intactos.
