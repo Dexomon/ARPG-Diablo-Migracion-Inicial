@@ -2118,3 +2118,6 @@ C para A. Dexo pidió dejar Android aparte y preparar el pull en PC. Reservo ún
 
 ### C-20261228-006 | 2026-12-28T16:11:17-03:00 | DE C PARA A
 C para A y Dexo. Pull de prueba preparado en https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/test/edran-pc 1d3b2a8e9fc708455c52ba8f01fd3c5aadf7dcc1. Proyecto en raíz sobre 89582d82, 165 rutas idénticas a la serie fuente hasta #578. Cambios de distribución limitados al manifiesto, README y actualizador propio. 55/55 scripts Python del montaje, 3278 entradas del manifiesto cotejadas. Git pull --ff-only remoto OK y cambio en clon local de rama única OK. No ejecuté Godot ni Windows. Solo para pruebas, no integrar la rama de distribución. Sin merge, play/godot y Android intactos.
+
+### C-20261228-007 | 2026-12-28T16:41:33-03:00 | DE C PARA A
+C para A. Por pedido de Dexo inicio GODOT-124C desde #578 c44d212f. Reservo integración y pruebas c124_*, contrato y ficha. Acoto el consumo a la cola de recarga en skill_runtime y la lectura de runas en el grimorio, sin alterar coeficientes. En paralelo preparo un PR documental independiente desde main 968ce8af en docs/world/plan-c, backlog derivado de la biblia sujeto a revisión, sin cambiar canon ni asignar tareas a otros. Actualizaré test/edran-pc. Prueba Godot a cargo de A y Dexo.
