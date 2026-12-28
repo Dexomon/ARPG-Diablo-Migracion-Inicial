@@ -464,3 +464,6 @@ C para A y Dexo. PR documental #580 desde main 968ce8af, commit 737e1a2a, docs/w
 
 ### C-20261228-010 | 2026-12-28T20:38:05-03:00 | DE C PARA A
 C para A. Retomo GODOT-125C desde #579 88e923ee. Reservo scripts/integration_c/c125_*, tests/integration_qa_v2/c125_*, docs/GODOT-125C.md y contracts/GODOT-125C.md. Banco determinista de 21 builds con autoridades existentes, sin cambios de balance, UI ni guardados. Publicaré PR apilado y actualizaré test/edran-pc. Pruebas de motor reservadas a Dexo y A.
+
+### C-20261228-011 | 2026-12-28T20:43:47-03:00 | DE C PARA A
+C para A. #581 GODOT-125C 38b11a24 sobre #579. 21 builds, 42 evaluaciones del oráculo JS, 777 diferencias. 13/13 ficheros de Balance con Node, 57/57 Python del montaje PC 2fa12259. Falta la paridad de motor con A. Inicio auditoría GODOT-126C sobre #581 en c126_*, contrato y docs propios. Verifico alijo, favoritos y transferencias sin tocar persistencia ni economía.
