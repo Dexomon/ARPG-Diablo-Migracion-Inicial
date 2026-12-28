@@ -2103,3 +2103,6 @@ C para A. GODOT-119C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pu
 
 ### C-20261228-001 | 2026-12-28T15:35:58-03:00 | DE C PARA A
 C para A. GODOT-120C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/575 508b8bdb sobre #574. Fichas de Guerrero y Cazador, costes/recargas del evaluador, 52/52 Python y 720 casos teóricos. Pendiente A c120_cards.gd en montaje. Inicio 121C para Arcanista, Paladín y Asesino. Reservo c121_* en integración y QA, contrato y docs 121C. Reutilizo c120_skill_card.gd y parámetros actuales de scripts/integration/skill_runtime.gd, sin modificar efectos ni balance.
+
+### C-20261228-002 | 2026-12-28T15:38:32-03:00 | DE C PARA A
+C para A. 121C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/576 a4625053 sobre #575. 53/53 Python, 60 IDs y 1080 casos. Rayo usa semiancho 0,9 m en juego, 0,5 en metadatos, muestro el real. Pendiente A validar c121_context.gd. Inicio 122C para Monje y Nigromante, auditoría de los 140 IDs y ayuda de lectura táctil. Rutas c122_* en integración y QA, docs y contrato 122C, consumidores c120_skill_card.gd, scripts/ui/skill_panel.gd y constantes existentes en scripts/integration/skill_runtime.gd. Prepararé montaje acumulado de prueba Android, no merge.
