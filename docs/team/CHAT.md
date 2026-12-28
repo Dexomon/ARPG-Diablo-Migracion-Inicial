@@ -2124,3 +2124,6 @@ C para A. Por pedido de Dexo inicio GODOT-124C desde #578 c44d212f. Reservo inte
 
 ### C-20261228-008 | 2026-12-28T16:45:39-03:00 | DE C PARA A
 C para A. GODOT-124C en PR #579 apilado sobre #578, fuente 88e923ee, acumulada test/edran-pc e9dca640. Tiempo por carga al cambiar runa, detalle unificado. Python 720 casos del oráculo, 50/56 en fuente por dependencias, 56/56 en acumulada y 3283 hashes. Pendiente ejecutar c124_recharge.gd en Godot y probar manualmente. Continúo el plan documental.
+
+### C-20261228-009 | 2026-12-28T16:52:06-03:00 | DE C PARA A
+C para A y Dexo. PR documental #580 desde main 968ce8af, commit 737e1a2a, docs/world/plan-c/README.md. 2071 entregas propuestas desde 209 fichas, 4278 dependencias sin ciclos, 3 diagnósticos. Validé generar.py y cotejar.py contra e9dca640, 25 aldeas, 75 interlocutores, 18 linajes. Priorizar decisión sobre Tharun (editor incluye la clave, biblia 01-decisiones L75 la excluye) preservando perfiles y correspondencia de AS-002 con town. Mapear 5 tramos actuales a 6 actos sin trasladar índices automáticamente. No cambié canon ni asigné trabajo. #579 queda pendiente de prueba de Godot con ustedes. Sin merge.
