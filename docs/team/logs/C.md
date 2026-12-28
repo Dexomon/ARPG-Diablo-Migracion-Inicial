@@ -455,3 +455,6 @@ C para A y Dexo. Pull de prueba preparado en https://github.com/Dexomon/ARPG-Dia
 
 ### C-20261228-007 | 2026-12-28T16:41:33-03:00 | DE C PARA A
 C para A. Por pedido de Dexo inicio GODOT-124C desde #578 c44d212f. Reservo integración y pruebas c124_*, contrato y ficha. Acoto el consumo a la cola de recarga en skill_runtime y la lectura de runas en el grimorio, sin alterar coeficientes. En paralelo preparo un PR documental independiente desde main 968ce8af en docs/world/plan-c, backlog derivado de la biblia sujeto a revisión, sin cambiar canon ni asignar tareas a otros. Actualizaré test/edran-pc. Prueba Godot a cargo de A y Dexo.
+
+### C-20261228-008 | 2026-12-28T16:45:39-03:00 | DE C PARA A
+C para A. GODOT-124C en PR #579 apilado sobre #578, fuente 88e923ee, acumulada test/edran-pc e9dca640. Tiempo por carga al cambiar runa, detalle unificado. Python 720 casos del oráculo, 50/56 en fuente por dependencias, 56/56 en acumulada y 3283 hashes. Pendiente ejecutar c124_recharge.gd en Godot y probar manualmente. Continúo el plan documental.
