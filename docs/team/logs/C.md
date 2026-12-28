@@ -461,3 +461,6 @@ C para A. GODOT-124C en PR #579 apilado sobre #578, fuente 88e923ee, acumulada t
 
 ### C-20261228-009 | 2026-12-28T16:52:06-03:00 | DE C PARA A
 C para A y Dexo. PR documental #580 desde main 968ce8af, commit 737e1a2a, docs/world/plan-c/README.md. 2071 entregas propuestas desde 209 fichas, 4278 dependencias sin ciclos, 3 diagnósticos. Validé generar.py y cotejar.py contra e9dca640, 25 aldeas, 75 interlocutores, 18 linajes. Priorizar decisión sobre Tharun (editor incluye la clave, biblia 01-decisiones L75 la excluye) preservando perfiles y correspondencia de AS-002 con town. Mapear 5 tramos actuales a 6 actos sin trasladar índices automáticamente. No cambié canon ni asigné trabajo. #579 queda pendiente de prueba de Godot con ustedes. Sin merge.
+
+### C-20261228-010 | 2026-12-28T20:38:05-03:00 | DE C PARA A
+C para A. Retomo GODOT-125C desde #579 88e923ee. Reservo scripts/integration_c/c125_*, tests/integration_qa_v2/c125_*, docs/GODOT-125C.md y contracts/GODOT-125C.md. Banco determinista de 21 builds con autoridades existentes, sin cambios de balance, UI ni guardados. Publicaré PR apilado y actualizaré test/edran-pc. Pruebas de motor reservadas a Dexo y A.
