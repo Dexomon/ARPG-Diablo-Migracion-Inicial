@@ -1,6 +1,6 @@
 {
   "schema": "edran-assembly-1",
-  "gameplayCommit": "88e923eef2f6ae8f6bbd01b00fb211e19bc625eb",
+  "gameplayCommit": "38b11a2437a512f1e11a0764a96f8940e02a493e",
   "coreCommit": "fe413008f29d69f64fd4de74dca5d09ed27146ec",
   "lootCoreCommit": "cd0330d55d4757230e53c990bb5510072c55538e",
   "dungeonCoreCommit": "fea99bdcb1dbdbfa32238c4bd0fdd3d7d01f231a",
@@ -18,7 +18,7 @@
     ".gitignore": "64028443a9fd52deef7f431460faf5355c48e1fe70f1ecfcc9875da21beceb79",
     "Actualizar-Edran.cmd": "7fa14d6b8edd6f1f5ba303c4754bd62a36508038e859c87e9e49537c3ad939a0",
     "INSTALL_ORDER.md": "1e69e396625bd6e01dd5bda192f75dce7cff1de5ac48dcd4455cca3a6700b3d4",
-    "README.md": "70ebd9d3dd87bb2eea61047665e5473b5915e608f12b0d6f46c8f376e00001c7",
+    "README.md": "f9737bec5ef4230e811686fbc809c7720007e9aa1973df5bcb32af848d8ed731",
     "assets/edran_arsenal_c/arco_0.glb": "85c06e13e13434dfce30bcdcc652f57fb12b2e04f5d9e7bb9c759a63eee8cf15",
     "assets/edran_arsenal_c/arco_1.glb": "c4eb83806bc3b0c2f569c7816e97543dbcf88c4fdecaec8c7e78b6709f36bf9e",
     "assets/edran_arsenal_c/arco_2.glb": "d453f58aac08cf02c73164ca9bcba1cc7fd0c048fcd000f1ec6f879808e929c5",
@@ -955,6 +955,7 @@
     "contracts/GODOT-124C.md": "bef5a6bb319cd64418dbb28e248cb3270deff72e001859b82f223f4abfdb782a",
     "contracts/GODOT-124D.md": "c49d6870f5bb8a9cba4051cf7ba70c605c5cf7c220e5f7bf8b6d22d6a78bcea5",
     "contracts/GODOT-125B.md": "de16f6a18e269faa0cf4cbdb2efc99bbee1ff3aa7e0064eb7eb3019925905cbe",
+    "contracts/GODOT-125C.md": "e50868ef92e810968c7b0ca36aec384224ea633419de98de039342e4d883f477",
     "contracts/GODOT-125D.md": "8ede45db92f9449049607a10cfa41f9376e5ddd14361fc878978fd292c352ad5",
     "contracts/GODOT-126B.md": "47179c0bd1462244098668d567291b109aecef4c9de01731d2105690ed612e4a",
     "contracts/GODOT-127B.md": "cd99b7b0575c4a029a0468122979cabc2346e65f8859d98ad7433038eb2cccb2",
@@ -1377,6 +1378,7 @@
     "docs/GODOT-124D.md": "634763cae1d4f133d31f8a5e13b390b71eb7e3239dea5f3512301e5f4e666315",
     "docs/GODOT-125A.md": "020b3c8670b432673e4e53310d1043b9da1050cbf1085f52a5c2ec0b60b54e6c",
     "docs/GODOT-125B.md": "563c6b8ac63af060df1d23f6de746abc554a32115471756f4a5bc9f4d4048c16",
+    "docs/GODOT-125C.md": "0db6d73f2e0a35aa0a3316e5eee067e640211248cd083a32c84e5c54bd4055ee",
     "docs/GODOT-125D.md": "4130ca7a5156f337a37a8336ac1bf799cbef6804397bca86dd9f0b459c61ac80",
     "docs/GODOT-126A.md": "18803ae2f3965b853c26ec884c80b72fcc63c44bff892f026aa98156b5482430",
     "docs/GODOT-126B.md": "23efeb73a31adcb5c944a1e5461b21748076b49a49bf07b94bc1daad75e62949",
@@ -1932,6 +1934,7 @@
     "scripts/integration_c/c122_rune_reader.gd": "62c358378302ed363c1a4b201b02a98ebf9e096c99cb4838e5d970de71bfacbf",
     "scripts/integration_c/c123_rune_contract.gd": "abd147ec1a668a07280ce224e2aacc246c2d48f3d148a8a13b7b608b0af9ad88",
     "scripts/integration_c/c124_recharge.gd": "13712b6485e171efc60f4891d3fe0cd307c66cd08c468afbc37d9269c082bc02",
+    "scripts/integration_c/c125_build_bench.gd": "40e5c968a6e9b7a99e025d4de3872fe90d44b2299f2cbccfbe1b027225205af2",
     "scripts/integration_c/encargo_affinities.gd": "06eeeb3b162dd3f1465d327df0a6884e80e38b93733e23d6e678297d7114e12f",
     "scripts/integration_c/encargo_citizen.gd": "52d5cb4ebc204825ed92a577dade71a69b4d9ef75845af90005d1f2171aebc30",
     "scripts/integration_c/encargo_crafts.gd": "42a08de1ce57fec79468f2e54098a0a4a91507f9fb3091fb4ec0cea39a066b72",
@@ -2659,6 +2662,10 @@
     "tests/integration_qa_v2/c123_runes.py": "7dec4146fbed12a42b670f08ae44dfd27e4bb0d0a52437652dbb4d93ccc7b7dd",
     "tests/integration_qa_v2/c124_recharge.gd": "5d4b1dc84abddab4256522f5945349c9c6cb4d03f34bc13c18583bb55c11ab81",
     "tests/integration_qa_v2/c124_recharge.py": "e1b364fa3e6cee0a7033089c329fbdec3cfd8858acb412848c4be75e07f85408",
+    "tests/integration_qa_v2/c125_builds.gd": "369d191f9405e68a529333058e40d429c6f4b8fd23bc842e1aae7fffeaa19dbb",
+    "tests/integration_qa_v2/c125_builds.py": "d7cf315043d47fbc7701159eb2ebfb974cbbddd432ce67a93958fa0cb48ed569",
+    "tests/integration_qa_v2/c125_expected.json.txt": "4e0328b99bad514bce2f7b74f6c4298f65e05570cb4a8833a439ad0d234da7cb",
+    "tests/integration_qa_v2/c125_oracle.mjs": "aad55c380c57070ba10952d0ae9c3baca73fa850a6e9c23cf9b4db14d2963238",
     "tests/integration_qa_v2/checkpoint_integrity.gd": "ee46d33e623693901b6d205e734b61d6b7fd078e638fea7be8b66ee6d26eeef9",
     "tests/integration_qa_v2/contract_hint_panel.gd": "6e19760ef828c24fdf36d1d21ac47617d90968529998b3d5c3bb41677e43c3fc",
     "tests/integration_qa_v2/contract_routes.py": "a59d2db447ccdf7a7beb843e458cdb8a902821b055d83b827c73d6ea447b9b2f",
@@ -3381,13 +3388,13 @@
   "lastUserPlaytestedDistribution": "88bd674f1f30d0702d34b80c657306cb7ffbd62d",
   "regionPopulation": "distributed_mixed_hordes_proximity_activation_and_dormancy",
   "creatureArt": "021D_missing_family_models_LOD1_roaming",
-  "previousDistribution": "1d3b2a8e9fc708455c52ba8f01fd3c5aadf7dcc1",
+  "previousDistribution": "e9dca640674d7f1660525c71c3d7cf6d1b1a02f3",
   "merchantPlayable": "transactional_common_uncommon_session_stock",
   "pcTest": {
     "branch": "test/edran-pc",
     "baseGameplay": "85de20c334948c26eeccb8ca53fd979a9ffc676b",
-    "sourceDelta": 170,
+    "sourceDelta": 177,
     "engineValidation": "pending",
-    "pythonChecksPassed": 56
+    "pythonChecksPassed": 57
   }
 }
