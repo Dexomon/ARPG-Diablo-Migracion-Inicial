@@ -1,5 +1,6 @@
 extends RefCounted
 ## Numeric descriptions from the same execution plan and cast terms as gameplay.
+const Context = preload("res://scripts/integration_c/c121_context.gd")
 const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const Rules = preload("res://scripts/skill_core/skill_rules.gd")
 const Runtime = preload("res://scripts/integration/skill_runtime.gd")
@@ -65,7 +66,7 @@ static func _range_lines(plan: Dictionary) -> PackedStringArray:
 		lines.append("Coeficiente de arma ×" + String.num(info.coefficient, 4))
 	return lines
 
-static func describe(plan: Dictionary, stats: Dictionary, kind_label: String) -> Dictionary:
+static func describe(plan: Dictionary, stats: Dictionary, kind_label: String, level: int = 0) -> Dictionary:
 	if plan.is_empty(): return {}
 	var s: Dictionary = plan.skill
 	var terms := Rules.cast_terms(s, plan.rune, stats.get("resourceCost", 0.0), stats.get("cooldown", 0.0))
@@ -73,6 +74,7 @@ static func describe(plan: Dictionary, stats: Dictionary, kind_label: String) ->
 	var resource: String = Catalog.resource(s.cls).name
 	var label := "%s · Nv. %d · Coste %d %s · Recarga %s s" % [kind_label, s.unlockLevel, terms.cost, resource, String.num(terms.cooldownSeconds, 4)]
 	var lines := _range_lines(plan)
+	lines.append_array(Context.lines(plan, level))
 	if s.cost != terms.cost or not is_equal_approx(s.cooldownSeconds, terms.cooldownSeconds):
 		lines.append("Base sin runa ni equipo · %d %s · %s s" % [s.cost, resource, String.num(s.cooldownSeconds, 4)])
 	return {"label":label, "body":"\n".join(lines), "terms":terms}

@@ -7,6 +7,11 @@ const Combat = preload("res://scripts/combat.gd")
 const Stage = preload("res://scripts/expeditions_c/skills/stage.gd")
 const PIXELS_PER_METER := 32.0
 const MAX_FLIGHTS := 64
+const SUMMON_SECONDS := 12
+const SUMMON_RANGE_PX := 150.0
+const METEOR_RADIUS_PX := 70.0
+const BLINK_RADIUS_PX := 70.0
+const BEAM_HALF_WIDTH := .9
 const FLIGHT_SECONDS := 1.2
 const FLIGHT_SPEED_PX := 360.0
 const CHAIN_RADIUS_PX := 140.0
@@ -182,7 +187,10 @@ func _context(kind:String,aimed:Dictionary={})->Dictionary:
 	var contextual:Dictionary=player.combat_stats_provider.call({"area":true} if kind not in ["proj","beam"] else {"singleTarget":true}) if player.combat_stats_provider.is_valid() else {}
 	if not contextual.is_empty(): stats=contextual.effective.duplicate(true)
 	var level:int=player.progression.snapshot().level
-	return {"origin":origin,"target":target,"aim":aim,"stats":stats,"power":1.0+.6*log(1.0+level/30.0)/log(2.0)}
+	return {"origin":origin,"target":target,"aim":aim,"stats":stats,"power":level_power(level)}
+
+static func level_power(level: int) -> float:
+	return 1.0+.6*log(1.0+level/30.0)/log(2.0)
 
 func _execute(plan:Dictionary,echo:bool=false,aimed:Dictionary={})->void:
 	var p:Dictionary=plan.legacyParams
@@ -300,7 +308,7 @@ func _effect(kind:String,c:Dictionary,power:float)->void:
 		"heal": _heal(.12*minf(power,2))
 		"ward": inv_time=maxf(inv_time,1+minf(power,2))
 		"haste": buff_time=maxf(buff_time,4+power)
-		"summon": _ally(origin,.7*power,12,150.0/PIXELS_PER_METER,1,false,s)
+		"summon": _ally(origin,.7*power,SUMMON_SECONDS,SUMMON_RANGE_PX/PIXELS_PER_METER,1,false,s)
 		"curse":
 			_ink.pulse("curse",center,120.0/PIXELS_PER_METER,.54)
 			for mob in _targets(center,120.0/PIXELS_PER_METER):
@@ -343,8 +351,8 @@ func _effect(kind:String,c:Dictionary,power:float)->void:
 		"ring": _ring(c,1.4*power)
 		"explosion": _burst(center,80.0/PIXELS_PER_METER,2.5*power,s,"",false,true,"explosion")
 		"meteor":
-			_ink.pulse("meteor",center,70.0/PIXELS_PER_METER,1.0)
-			_schedule(1,"burst",{"center":center,"radius":70.0/PIXELS_PER_METER,"coeff":4*power,"stats":s,"element":""})
+			_ink.pulse("meteor",center,METEOR_RADIUS_PX/PIXELS_PER_METER,1.0)
+			_schedule(1,"burst",{"center":center,"radius":METEOR_RADIUS_PX/PIXELS_PER_METER,"coeff":4*power,"stats":s,"element":""})
 		"blackhole":
 			_ink.pulse("well",center,WELL_PULL_PX/PIXELS_PER_METER,1.0)
 			_schedule(1,"blackhole",{"center":center,"power":power,"stats":s})
@@ -353,7 +361,7 @@ func _effect(kind:String,c:Dictionary,power:float)->void:
 			delta.y=0
 			if delta.length()>20.0/PIXELS_PER_METER: player.move_and_collide(delta.normalized()*(delta.length()-20.0/PIXELS_PER_METER))
 			_ink.link("blink",origin,player.global_position,.46)
-			_burst(player.global_position,70.0/PIXELS_PER_METER,2*power,s)
+			_burst(player.global_position,BLINK_RADIUS_PX/PIXELS_PER_METER,2*power,s)
 
 func _special(kind:String,c:Dictionary,power:float,p:Dictionary)->void:
 	var s:Dictionary=c.stats
@@ -417,7 +425,7 @@ func _special(kind:String,c:Dictionary,power:float,p:Dictionary)->void:
 				var v:Vector3=mob.global_position-origin
 				v.y=0
 				var along:float=v.dot(c.aim)
-				if along>0 and along<320.0/PIXELS_PER_METER and (v-c.aim*along).length()<.9:
+				if along>0 and along<320.0/PIXELS_PER_METER and (v-c.aim*along).length()<BEAM_HALF_WIDTH:
 					_hit(mob,3.5*power,s,element)
 		"overload":
 			var res:float=player.abilities.resource
@@ -472,8 +480,8 @@ func _job(job:Dictionary)->void:
 				_ink.pulse("strike",center,.5,.21)
 				_burst(center,46.0/PIXELS_PER_METER,1.2*d.power,d.stats,"",false,false)
 			else:
-				_ink.pulse("meteor",center,70.0/PIXELS_PER_METER,1.0)
-				_schedule(1,"burst",{"center":center,"radius":70.0/PIXELS_PER_METER,"coeff":3.6*d.power,"stats":d.stats,"element":"fire"})
+				_ink.pulse("meteor",center,METEOR_RADIUS_PX/PIXELS_PER_METER,1.0)
+				_schedule(1,"burst",{"center":center,"radius":METEOR_RADIUS_PX/PIXELS_PER_METER,"coeff":3.6*d.power,"stats":d.stats,"element":"fire"})
 		"echo":
 			var aimed:Dictionary=d.get("aimed",{})
 			if not aimed.is_empty():
