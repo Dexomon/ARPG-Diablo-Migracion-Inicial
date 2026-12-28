@@ -158,7 +158,7 @@ func _pick_skill(i:int)->void:
 	_show_detail()
 func _card(plan: Dictionary, stats: Dictionary) -> Dictionary:
 	var kind: String = KIND_LABELS.get(plan.kind, "Definitiva" if plan.kind.begins_with("ult_") else plan.kind)
-	return Card.describe(plan, stats, kind)
+	return Card.describe(plan, stats, kind, authority.authority().level)
 
 func refresh()->void:
 	var state:Dictionary=authority.snapshot()
