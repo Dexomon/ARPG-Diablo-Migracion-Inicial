@@ -29,7 +29,7 @@ func describe(id: String) -> Dictionary:
 	var route_text := ""
 	if root:
 		assigned = "Raíz de clase" if node.root == state.cls else "Raíz de otra clase"
-		route_text = "Raíz gratuita"
+		route_text = "Raíz gratuita" if node.root == state.cls else "No disponible para tu clase"
 	elif owned: route_text = "Ruta asignada"
 	else:
 		var quote: Dictionary = authority.quote(id)
@@ -49,7 +49,7 @@ func describe(id: String) -> Dictionary:
 			effects=PackedStringArray(["Efecto en combate: activo (balance piloto)."])
 			for source in live.sources:
 				var mod: Dictionary=proposal.options.get(source.choice,proposal)
-				effects.append(_amount(mod))
+				effects.append(_amount(mod.merged({"value":source.value}, true)))
 		elif live.get("status")=="jewel_pending":
 			effects.append("Engarce pendiente: no concede estadísticas.")
 		else:

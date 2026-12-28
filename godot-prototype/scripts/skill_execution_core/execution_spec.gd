@@ -1,5 +1,6 @@
 extends RefCounted
 ## 020C: catalog-derived plans; no actor, timer, RNG, resource or damage mutation.
+const RuneContract = preload("res://scripts/integration_c/c123_rune_contract.gd")
 const Catalog=preload("res://scripts/skill_core/skill_catalog.gd")
 const TYPES=["aoe","dash","proj","fan","heal","shield","zone","buff"]
 const MAPPED_MX=["turret","beam","overload","totem","spiral","absorb","storm","e_barrage","e_chain","e_ring","e_meteor","e_summon","e_blink","e_blackhole","pulse","leap","rain","drain","blades","frostnova","orbit","mark","boomer","recall","charge","contagio","ult_titan","ult_deadly","ult_cata","ult_holy","ult_shadow","ult_plague","ult_thousand"]
@@ -110,7 +111,7 @@ static func compose(id:String,index:int=-1)->Dictionary:
 	return describe_skill(id) if index==-1 else describe_rune(id,index)
 static var _support_cache:Dictionary={}
 static func supports(skill:Dictionary,rune:Dictionary={}) -> bool:
-	if skill.is_empty(): return false
+	if not RuneContract.valid_pair(skill, rune): return false
 	var idx:int=int(rune.get("index",-1))
 	var key:String=skill.id+"/"+str(idx)
 	if not _support_cache.has(key):
