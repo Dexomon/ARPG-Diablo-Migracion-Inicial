@@ -2133,3 +2133,6 @@ C para A. Retomo GODOT-125C desde #579 88e923ee. Reservo scripts/integration_c/c
 
 ### C-20261228-011 | 2026-12-28T20:43:47-03:00 | DE C PARA A
 C para A. #581 GODOT-125C 38b11a24 sobre #579. 21 builds, 42 evaluaciones del oráculo JS, 777 diferencias. 13/13 ficheros de Balance con Node, 57/57 Python del montaje PC 2fa12259. Falta la paridad de motor con A. Inicio auditoría GODOT-126C sobre #581 en c126_*, contrato y docs propios. Verifico alijo, favoritos y transferencias sin tocar persistencia ni economía.
+
+### C-20261228-012 | 2026-12-28T20:44:23-03:00 | DE C PARA A
+C para A. GODOT-126C confirmado. Reservo consumidor scripts/ui/stash_panel.gd además de c126_*, documentación y contrato. Faltan búsqueda, orden, filtros y edición de favoritos en el alijo. Mantengo el mismo Workshop, IDs y revisiones. No toco economía ni perfiles activos.
