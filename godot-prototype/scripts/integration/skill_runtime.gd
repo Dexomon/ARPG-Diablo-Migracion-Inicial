@@ -7,6 +7,11 @@ const Combat = preload("res://scripts/combat.gd")
 const Stage = preload("res://scripts/expeditions_c/skills/stage.gd")
 const PIXELS_PER_METER := 32.0
 const MAX_FLIGHTS := 64
+const FLIGHT_SECONDS := 1.2
+const FLIGHT_SPEED_PX := 360.0
+const CHAIN_RADIUS_PX := 140.0
+const WELL_PULL_PX := 150.0
+const WELL_DAMAGE_PX := 90.0
 var player
 var loadout
 var _cooldowns: Dictionary = {}
@@ -324,7 +329,7 @@ func _effect(kind:String,c:Dictionary,power:float)->void:
 			var seen:Array=[]
 			var source := origin
 			for i in 4:
-				var targets:=_targets(center,140.0/PIXELS_PER_METER)
+				var targets:=_targets(center,CHAIN_RADIUS_PX/PIXELS_PER_METER)
 				var selected=null
 				for mob in targets:
 					if not seen.has(mob): selected=mob; break
@@ -341,7 +346,7 @@ func _effect(kind:String,c:Dictionary,power:float)->void:
 			_ink.pulse("meteor",center,70.0/PIXELS_PER_METER,1.0)
 			_schedule(1,"burst",{"center":center,"radius":70.0/PIXELS_PER_METER,"coeff":4*power,"stats":s,"element":""})
 		"blackhole":
-			_ink.pulse("well",center,150.0/PIXELS_PER_METER,1.0)
+			_ink.pulse("well",center,WELL_PULL_PX/PIXELS_PER_METER,1.0)
 			_schedule(1,"blackhole",{"center":center,"power":power,"stats":s})
 		"blink":
 			var delta:Vector3=center-origin
@@ -502,11 +507,11 @@ func _job(job:Dictionary)->void:
 				_ink.pulse("lightning",mob.global_position,.4,.24)
 				_burst(mob.global_position,45.0/PIXELS_PER_METER,2.2*d.power,d.stats,d.element)
 		"blackhole":
-			for mob in _targets(d.center,150.0/PIXELS_PER_METER):
+			for mob in _targets(d.center,WELL_PULL_PX/PIXELS_PER_METER):
 				var offset:Vector3=d.center-mob.global_position
 				offset.y=0
 				_move_mob(mob,offset*.8)
-			_burst(d.center,90.0/PIXELS_PER_METER,3*d.power,d.stats)
+			_burst(d.center,WELL_DAMAGE_PX/PIXELS_PER_METER,3*d.power,d.stats)
 
 func _element(mob,kind:String,stats:Dictionary)->void:
 	if not is_instance_valid(mob) or not mob.health.alive(): return
@@ -649,7 +654,7 @@ func _clear_area_path(origin:Vector3,target:Vector3)->bool:
 	return player.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 func _launch(origin:Vector3,direction:Vector3,coeff:float,radius:float,pierce:bool,stats:Dictionary) -> void:
 	var mesh:=_marker(origin,"flight",.11,.6,direction)
-	_flights.append({"mesh":mesh,"direction":direction,"coeff":coeff,"radius":radius,"pierce":pierce,"stats":stats,"life":1.2,"excluded":Array([],TYPE_RID,"",null)})
+	_flights.append({"mesh":mesh,"direction":direction,"coeff":coeff,"radius":radius,"pierce":pierce,"stats":stats,"life":FLIGHT_SECONDS,"excluded":Array([],TYPE_RID,"",null)})
 	player.presentation_event.emit("projectile",origin,direction)
 func tick(delta:float) -> void:
 	if not is_finite(delta) or delta<0 or not player.active or player.inventory_open or get_tree().paused: return
@@ -681,7 +686,7 @@ func _tick_slice(delta:float)->void:
 		var f:Dictionary=_flights[i]
 		_ink.resume_anchor(f.mesh)
 		var from:Vector3=f.mesh.global_position
-		var to:Vector3=from+f.direction*(360.0/PIXELS_PER_METER)*minf(delta,f.life)
+		var to:Vector3=from+f.direction*(FLIGHT_SPEED_PX/PIXELS_PER_METER)*minf(delta,f.life)
 		var expired:=false
 		var space: PhysicsDirectSpaceState3D = player.get_world_3d().direct_space_state
 		for impact in Trajectory.sweep(space, from, to, f.pierce, f.excluded):
