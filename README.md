@@ -1,7 +1,7 @@
 # Edran · Prueba acumulada para PC
 
 Usá la rama `test/edran-pc`. Conserva la estructura de la instalación de
-`play/godot` 145A.1 y suma los cambios hasta el PR #578. Abrí el proyecto
+`play/godot` 145A.1 y suma los cambios hasta el PR #579. Abrí el proyecto
 de la raíz con Godot 4.7.2, esperá la importación y pulsá F5. El control
 predeterminado en PC es teclado y mouse. No hace falta cambiar de proyecto.
 
@@ -32,7 +32,9 @@ extraelo por separado y abrí el project.godot de la carpeta extraída.
 4. En el campo probá la puntería con el mouse y la cobertura de una pared.
    Revisá la cripta opcional y el regreso al Refugio.
 
-Se verificaron los archivos y 55 scripts de Python. Queda pendiente comprobar
+Para probar el cambio de runas, seguí [GODOT-124C](docs/GODOT-124C.md).
+
+Se verificaron los archivos y 56 scripts de Python. Queda pendiente comprobar
 esta revisión en Godot y Windows. El historial de versiones que sigue corresponde
 a la distribución base.
 

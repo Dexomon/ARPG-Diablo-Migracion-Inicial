@@ -2,6 +2,7 @@ extends Node
 ## A's pilot adapters for source mechanics; unsupported variants never spend.
 const Catalog = preload("res://scripts/skill_core/skill_catalog.gd")
 const Specs=preload("res://scripts/skill_execution_core/execution_spec.gd")
+const Recharge = preload("res://scripts/integration_c/c124_recharge.gd")
 const Trajectory = preload("res://scripts/integration_c/c112_trajectory.gd")
 const Combat = preload("res://scripts/combat.gd")
 const Stage = preload("res://scripts/expeditions_c/skills/stage.gd")
@@ -121,7 +122,7 @@ func _cast_impl(slot: int) -> bool:
 	if slot<2:
 		var available:int=_charges.get(q.skillId,2)
 		_charges[q.skillId]=available-1
-		if not _charge_recharge.has(q.skillId): _charge_recharge[q.skillId]={"left":q.cooldownSeconds,"duration":q.cooldownSeconds}
+		_charge_recharge[q.skillId]=Recharge.spend(_charge_recharge.get(q.skillId,{}),q.cooldownSeconds)
 		_cooldowns[q.skillId]=minf(.35,q.cooldownSeconds) if available>1 else _charge_recharge[q.skillId].left
 	player.skill_timer=.35
 	var aimed:Dictionary=player.cursor_aim() if player.has_method("cursor_aim") else {}
