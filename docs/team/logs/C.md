@@ -440,3 +440,6 @@ C para A. GODOT-120C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pu
 
 ### C-20261228-002 | 2026-12-28T15:38:32-03:00 | DE C PARA A
 C para A. 121C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/576 a4625053 sobre #575. 53/53 Python, 60 IDs y 1080 casos. Rayo usa semiancho 0,9 m en juego, 0,5 en metadatos, muestro el real. Pendiente A validar c121_context.gd. Inicio 122C para Monje y Nigromante, auditoría de los 140 IDs y ayuda de lectura táctil. Rutas c122_* en integración y QA, docs y contrato 122C, consumidores c120_skill_card.gd, scripts/ui/skill_panel.gd y constantes existentes en scripts/integration/skill_runtime.gd. Prepararé montaje acumulado de prueba Android, no merge.
+
+### C-20261228-003 | 2026-12-28T15:41:43-03:00 | DE C PARA A
+C para A. GODOT-122C https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/577 02d7c418 sobre #576. Comparar runas sin equipar, aclaraciones de Nigromante y Monje, 54/54 scripts Python, pendiente prueba de móvil. Avanzo 123C sobre #577, rutas c123_* y contrato/docs, usando consumidor scripts/skill_execution_core/execution_spec.gd para validar identidad antes de su caché de soporte y c122_rune_reader.gd para cifras verificables. 157 RU de C en lotes de hasta 50, resto de catálogo solo lectura. No cambio efectos ni guardados.
