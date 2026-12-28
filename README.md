@@ -1,7 +1,7 @@
 # Edran · Prueba acumulada para PC
 
 Usá la rama `test/edran-pc`. Conserva la estructura de la instalación de
-`play/godot` 145A.1 y suma los cambios hasta el PR #581. Abrí el proyecto
+`play/godot` 145A.1 y suma los cambios hasta el PR #582. Abrí el proyecto
 de la raíz con Godot 4.7.2, esperá la importación y pulsá F5. El control
 predeterminado en PC es teclado y mouse. No hace falta cambiar de proyecto.
 
@@ -36,7 +36,9 @@ Para probar el cambio de runas, seguí [GODOT-124C](docs/GODOT-124C.md).
 
 Para consultar el banco de las siete clases, seguí [GODOT-125C](docs/GODOT-125C.md).
 
-Se verificaron los archivos y 57 scripts de Python. Queda pendiente comprobar
+Para probar filtros y favoritos del alijo, seguí [GODOT-126C](docs/GODOT-126C.md).
+
+Se verificaron los archivos y 58 scripts de Python. Queda pendiente comprobar
 esta revisión en Godot y Windows. El historial de versiones que sigue corresponde
 a la distribución base.
 
