@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Reader = preload("res://scripts/integration_c/c122_rune_reader.gd")
 const Card = preload("res://scripts/integration_c/c120_skill_card.gd")
 var read_effective: Callable
 const Style = preload("res://scripts/ui/obsidian/compact.gd")
@@ -11,6 +12,9 @@ var _symbols=Symbols.new()
 var _name:Label
 var _detail_icon:TextureRect
 var _rune_detail:Label
+var _compare: Button
+var _choices: GridContainer
+var _read_scroll: ScrollContainer
 var authority
 var can_edit: Callable
 var panel: PanelContainer
@@ -95,8 +99,20 @@ func _ready()->void:
 	detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	right.add_child(detail)
 	right.add_child(HSeparator.new())
-	right.add_child(Style.label("RUNAS",14,Style.BRONZE))
+	var tools := HBoxContainer.new()
+	right.add_child(tools)
+	var caption := Style.label("RUNAS",14,Style.BRONZE)
+	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tools.add_child(caption)
+	_compare = Button.new()
+	_compare.text = "Comparar runas"
+	_compare.toggle_mode = true
+	_compare.custom_minimum_size.y = 36
+	_compare.tooltip_text = "Consultá coste, recarga y nivel sin equipar una runa."
+	_compare.toggled.connect(_reading)
+	tools.add_child(_compare)
 	var runes:=GridContainer.new()
+	_choices = runes
 	runes.columns=2
 	right.add_child(runes)
 	remove_button=Button.new()
@@ -115,6 +131,10 @@ func _ready()->void:
 		runes.add_child(button)
 		rune_buttons.append(button)
 	var scroll:=ScrollContainer.new()
+	_read_scroll = scroll
+	scroll.follow_focus = true
+	scroll.focus_mode = Control.FOCUS_ALL
+	scroll.gui_input.connect(_scroll_keys)
 	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	right.add_child(scroll)
@@ -137,11 +157,21 @@ func _ready()->void:
 	get_viewport().size_changed.connect(_fit)
 	_fit()
 	panel.hide()
+func _reading(_enabled: bool) -> void:
+	_show_detail()
+
+func _scroll_keys(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode in [KEY_PAGEUP, KEY_PAGEDOWN]:
+		var step := maxi(1, int(_read_scroll.size.y) - 20)
+		_read_scroll.scroll_vertical += step if event.keycode == KEY_PAGEDOWN else -step
+		_read_scroll.accept_event()
+
 func _fit()->void:
 	Style.fit_centered(panel,Vector2(910,590))
 func toggle()->bool:
 	if panel.visible: panel.hide()
 	else:
+		_compare.set_pressed_no_signal(false)
 		_id=authority.snapshot().slots[_slot]
 		refresh()
 		panel.show()
@@ -210,7 +240,12 @@ func _show_detail()->void:
 	_rune_detail.text=("Activa: "+plan.rune.name+" — "+plan.rune.description if current>=0 else "Sin runa equipada.")
 	if not advanced.is_empty(): _rune_detail.text+="\n"+advanced
 	if not supported: _rune_detail.text+="\nEjecución pendiente."
-	assign_button.disabled=not edit or not supported or change.is_empty() or change.kind=="same"
+	_choices.visible = not _compare.button_pressed
+	_compare.text = "Volver a la ficha" if _compare.button_pressed else "Comparar runas"
+	if _compare.button_pressed:
+		_rune_detail.text = Reader.compare(_id, current, level, effective)
+	_read_scroll.scroll_vertical = 0
+	assign_button.disabled=_compare.button_pressed or not edit or not supported or change.is_empty() or change.kind=="same"
 	assign_button.text=change.get("action", "Equipar en %d" % (_slot + 1))
 	remove_button.disabled=not edit or current==-1
 	remove_button.set_pressed_no_signal(current==-1)
@@ -226,6 +261,7 @@ func _show_detail()->void:
 	elif level<s.unlockLevel: message.text="Se desbloquea al nivel %d."%s.unlockLevel
 	elif not supported: message.text="Esa variante aún no se puede usar."
 	elif _shown_revision != state.revision: message.text="La barra cambió. Volvé a elegir la ranura."
+	if _compare.button_pressed: message.text="Solo consulta · volvé a la ficha para editar."
 
 func _finish_edit(ok: bool)->void:
 	refresh()
@@ -236,6 +272,6 @@ func _assign()->void:
 	_finish_edit(authority.assign(_slot, _id, _shown_revision))
 
 func _rune(i:int)->void:
-	if not can_edit.call() or i < -1 or i >= rune_buttons.size(): return
+	if _compare.button_pressed or not can_edit.call() or i < -1 or i >= rune_buttons.size(): return
 	if (i == -1 and remove_button.disabled) or (i >= 0 and rune_buttons[i].disabled): return
 	_finish_edit(authority.select_rune(_id, i, _shown_revision))

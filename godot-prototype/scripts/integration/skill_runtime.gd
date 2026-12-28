@@ -8,6 +8,10 @@ const Stage = preload("res://scripts/expeditions_c/skills/stage.gd")
 const PIXELS_PER_METER := 32.0
 const MAX_FLIGHTS := 64
 const SUMMON_SECONDS := 12
+const CURSE_SECONDS := 6
+const SIPHON_HEAL := .025
+const BUFF_DAMAGE := 1.4
+const BUFF_SPEED := 1.3
 const SUMMON_RANGE_PX := 150.0
 const METEOR_RADIUS_PX := 70.0
 const BLINK_RADIUS_PX := 70.0
@@ -238,9 +242,9 @@ func _execute(plan:Dictionary,echo:bool=false,aimed:Dictionary={})->void:
 			for mob in _targets(c.target,110.0/PIXELS_PER_METER): _element(mob,plan.element,c.stats)
 
 func damage_multiplier()->float:
-	return (1.4 if buff_time>0 else 1.0)*(1.0+float(_ultimate.get("damage",0)))
+	return (BUFF_DAMAGE if buff_time>0 else 1.0)*(1.0+float(_ultimate.get("damage",0)))
 func attack_speed_multiplier()->float:
-	return (1.3 if buff_time>0 else 1.0)*(1.0+float(_ultimate.get("speed",0)))
+	return (BUFF_SPEED if buff_time>0 else 1.0)*(1.0+float(_ultimate.get("speed",0)))
 func movement_multiplier()->float: return 1.0+float(_ultimate.get("move",0))
 func defense_multiplier()->float: return 1.0-float(_ultimate.get("reduction",0))
 func crit_bonus()->float: return float(_ultimate.get("crit",0))
@@ -312,7 +316,7 @@ func _effect(kind:String,c:Dictionary,power:float)->void:
 		"curse":
 			_ink.pulse("curse",center,120.0/PIXELS_PER_METER,.54)
 			for mob in _targets(center,120.0/PIXELS_PER_METER):
-				mob.skill_mark=6
+				mob.skill_mark=CURSE_SECONDS
 				_ink.track_status(mob)
 		"siphon":
 			var hits:=0
@@ -320,7 +324,7 @@ func _effect(kind:String,c:Dictionary,power:float)->void:
 				if _hit(mob,.9*power,s):
 					hits+=1
 					_ink.link("drain",mob.global_position,origin,.44)
-			if hits>0: _heal(.025*hits)
+			if hits>0: _heal(SIPHON_HEAL*hits)
 		"knock":
 			for mob in _targets(origin,130.0/PIXELS_PER_METER):
 				var vector:Vector3=mob.global_position-origin
