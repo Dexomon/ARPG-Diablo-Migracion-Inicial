@@ -8,6 +8,7 @@ var apply: Callable
 var level:=SpinBox.new()
 var difficulty:=OptionButton.new()
 var unlock:=CheckButton.new()
+var all_stops:=CheckButton.new()
 var act:=OptionButton.new()
 var destination:=OptionButton.new()
 var seed:=SpinBox.new()
@@ -36,9 +37,14 @@ func build(back: Callable) -> void:
 	config.add_child(difficulty)
 	unlock.text="Abrir todos los actos, rutas y piedras principales"
 	config.add_child(unlock)
+	all_stops.text="Teletransportador · todos los destinos"
+	all_stops.tooltip_text="Desde una piedra podés viajar a los 25 pueblos, 5 refugios y 35 regiones sin requisitos de nivel o exploración. Solo durante esta sesión."
+	config.add_child(all_stops)
+	unlock.toggled.connect(func(enabled:bool):all_stops.button_pressed=enabled)
 	Style.button(config,"Nivel 70 · abrir todos los mapas",func():
 		level.value=70
-		unlock.button_pressed=true)
+		unlock.button_pressed=true
+		all_stops.button_pressed=true)
 	Style.label(config,"Bajar nivel reinicia las asignaciones del Atlas y Paragon, retira runas no válidas y desequipa las piezas que ya no podés usar. No se borra equipo.",Style.MUTED,14)
 	_apply_button=Style.button(config,"Aplicar en esta partida",_apply)
 	var travel:=Style.section(columns,"Viajar dentro del mundo normal")
@@ -68,7 +74,8 @@ func reload() -> void:
 	var data:Dictionary=snapshot.call()
 	level.value=data.level
 	difficulty.select(data.difficulty)
-	unlock.button_pressed=data.unlock
+	unlock.set_pressed_no_signal(data.unlock)
+	all_stops.set_pressed_no_signal(data.get("allStops",data.unlock))
 	seed.value=data.seed
 	reset_world.button_pressed=false
 	_where.text=data.location+" · Nivel %d"%data.level+(" · ADMIN (sin guardado)" if data.active else "")
@@ -105,7 +112,7 @@ func _show_hint(index:int) -> void:
 
 func _apply() -> void:
 	level.apply()
-	var result:Dictionary=apply.call({"kind":"settings","level":int(level.value),"difficulty":difficulty.selected,"unlock":unlock.button_pressed})
+	var result:Dictionary=apply.call({"kind":"settings","level":int(level.value),"difficulty":difficulty.selected,"unlock":unlock.button_pressed,"allStops":all_stops.button_pressed})
 	var text:String=result.get("message","Acción rechazada.")
 	if result.get("ok",false): reload()
 	Style.set_feedback(_status,text,result.get("ok",false),not result.get("ok",false))

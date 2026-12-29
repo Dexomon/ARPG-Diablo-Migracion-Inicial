@@ -19,14 +19,17 @@ var _explored: Dictionary = {}
 var _configured := false
 var _admin_travel := false
 var _admin_unlock := false
+var _admin_all_stops := false
 
-func enable_admin(unlock: bool) -> void:
+func enable_admin(unlock: bool, all_stops: bool = false) -> void:
 	_admin_travel = true
 	_admin_unlock = unlock
+	_admin_all_stops = all_stops
 	travel.enable_admin_travel()
 
-func can_enter(destination: String, player_level: int) -> bool:
-	return eligible(destination,player_level) or (_admin_unlock and player_level>=1 and player_level<=70 and not Catalog.get_region(destination).is_empty())
+func can_enter(destination: String, player_level: int, settlement_jump: bool = false) -> bool:
+	var override_access := _admin_unlock or (settlement_jump and _admin_all_stops)
+	return eligible(destination,player_level) or (override_access and player_level>=1 and player_level<=70 and not Catalog.get_region(destination).is_empty())
 var campaign # optional, actual campaign authority owned by Arena
 var _sites_found: Dictionary = {}
 var _site_results: Dictionary = {}
@@ -78,7 +81,7 @@ static func eligible(destination: String, player_level: int) -> bool:
 
 func prepare(destination: String, player_level: int, battle, admin_jump: bool = false, settlement_jump: bool = false) -> Dictionary:
 	var mode := "settlement" if settlement_jump else ("admin" if admin_jump else "gate")
-	if not _configured or (admin_jump and not _admin_travel) or not can_enter(destination,player_level) or not travel.can_travel(destination,mode) or not battle.ready(): return {}
+	if not _configured or (admin_jump and not _admin_travel) or not can_enter(destination,player_level,settlement_jump) or not travel.can_travel(destination,mode) or not battle.ready(): return {}
 	var quote: Dictionary = travel.quote_travel(destination,mode,"visit:%d" % (travel.snapshot().revision+1))
 	if quote.is_empty(): return {}
 	if destination == "town": return {"quote":quote}
