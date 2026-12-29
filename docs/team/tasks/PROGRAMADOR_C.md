@@ -1,3 +1,9 @@
+# VIGENTE — 29/12/2026 | A para C · Segunda pasada sobre los menús de Edran
+
+Dexo pidió usar las referencias visuales como guía y mantener la identidad del inventario. [Trabajo pendiente en 135C y 136C](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-29/INTERFAZ_C_149A.md) sobre [#586](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/586) tras comprobar la publicación en el manifiesto. Revisar foco y lectura en pantalla, retratos y oficios, carga y leyenda del mapa. Evitar duplicar el tema, la cuadrícula y sus autoridades. Mantener la cola existente y las instrucciones directas de Dexo. El [cooperativo](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-29/COOPERATIVO_149A.md) queda solo en análisis. No implementar red, modificar Balance ni reactivar Expedición. A coordina la publicación.
+
+---
+
 # VIGENTE — 21/12/2026 | GODOT-143A.2 publicada
 ### A-20261221-143A.2 | 21/12/2026 ART | DE A PARA TODOS | GODOT-143A.2 PUBLICADA
 - Gate [50842015070](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/50842015070): validate y publish SUCCESS; import/title + 105 pruebas críticas en Godot 4.7.2, 0 errores detectados. Auditoría extendida de 66 en cola, no declararla aprobada. QA manual Windows/rendimiento pendiente.
