@@ -55,6 +55,13 @@ func _pair(player, id: String, first: int, second: int, label: String) -> void:
 			var state: Dictionary = runtime.inspection(0)
 			check(state.charges == 0 and is_equal_approx(state.remaining, left), label + " deadline")
 			player.skill_timer = 0
+			# Recall consumes its active beacon for free, never a third charge.
+			if plan.kind == "recall":
+				check(state.reason == "return" and state.cost == 0, label + " beacon")
+				check(runtime.cast(0) and is_equal_approx(player.abilities.resource, expected), label + " return")
+				var returned: Dictionary = runtime.inspection(0)
+				check(returned.charges == 0 and is_equal_approx(returned.rechargeRemaining, left), label + " still recharging")
+				player.skill_timer = 0
 			check(not runtime.cast(0) and is_equal_approx(player.abilities.resource, expected), label + " blocked")
 			_advance(runtime, left + .01)
 			state = runtime.inspection(0)
@@ -94,7 +101,10 @@ func _run() -> void:
 			var idx: int = row[3].to_int()
 			if not check(auth.assign(0, id, auth.snapshot().revision), row[1] + " assign"): continue
 			var detail := Reader.describe(Spec.compose(id), Spec.compose(id, idx), {})
-			check(detail.contains("Recarga %s → %s s" % [row[9], row[10]]), row[1] + " text")
+			# The CSV may spell an integral duration as either 6 or 6.0.
+			var from_time := String.num(row[9].to_float(), 4)
+			var to_time := String.num(row[10].to_float(), 4)
+			check(row[9].is_valid_float() and row[10].is_valid_float() and detail.contains("Recarga %s → %s s por uso" % [from_time, to_time]), row[1] + " text: " + detail)
 			_pair(player, id, -1, idx, row[1] + " equip")
 			_pair(player, id, idx, -1, row[1] + " remove")
 			await process_frame
