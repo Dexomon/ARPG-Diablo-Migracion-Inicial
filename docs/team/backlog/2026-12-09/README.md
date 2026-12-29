@@ -1,4 +1,11 @@
 # Backlog maestro Edran — 2026-12-09
+
+## Estado al 29 de diciembre de 2026
+
+La [revisión de 148A](../2026-12-29/REVISION_148A.md) cuenta 2.216 filas tras las diez incorporaciones de 145A. Hay 21 referencias P0, 610 P1, 1.581 P2 y cuatro P3. Algunas tareas históricas con estado pendiente ya tienen entregas. Contrastar los PR, las pruebas y la cabecera vigente de cada rol antes de repetir trabajo. El recuento se puede verificar con [revisar_cola.py](../revisar_cola.py).
+
+## Registro original del 9 de diciembre
+
 **2206 tareas propuestas, 140 habilidades, 700 runas, 35 zonas, 22 familias de criaturas.** Todas pendientes; no se autoriza ejecutar masivamente. Son unidades de implementación/arte/QA por entidad, no 2206 sistemas nuevos. Base: GODOT-043A estable + PR #146/#147 draft.
 ## Reparto y prioridad
 - A: 869 tareas (docs/team/backlog/2026-12-09/BACKLOG_A.csv)

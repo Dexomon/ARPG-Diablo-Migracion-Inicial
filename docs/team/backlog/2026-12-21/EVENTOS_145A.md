@@ -1,6 +1,13 @@
 # Auditoría de eventos y pueblos — A / 145A
 
-Inventario trazable por ID en `GODOT-145A-EVENTOS-INVENTARIO.csv`: separa los eventos locales físicos de candidatos de sistemas no conectados. No sumar sus conteos como si todos fueran eventos jugables distintos: variantes, cadenas y misiones pueden referenciar el mismo sitio.
+## Actualización del 29 de diciembre
+
+Las siete plantillas se conectaron en la partida normal en [#585](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/585). Ver [revisión, pruebas y dificultades](../2026-12-29/REVISION_148A.md) y [pueblos y caminos](../2026-12-29/PUEBLOS_Y_CAMINOS.md). La curación y el cierre único se aplican al sitio en el mundo actual. Sigue pendiente cualquier premio económico persistente. Las variantes y cadenas de Expedición siguen suspendidas.
+
+## Estado histórico del 21 de diciembre
+
+
+Inventario trazable por ID en `EVENTOS_145A.csv`: separa los eventos locales físicos de candidatos de sistemas no conectados. No sumar sus conteos como si todos fueran eventos jugables distintos: variantes, cadenas y misiones pueden referenciar el mismo sitio.
 
 ## P0 — sitios existentes recuperados en este bloque
 

@@ -299,13 +299,13 @@ sitio,site/s4/shelter,s4,RESUELTO_145A,P0,rescue,open_world_content
 sitio,site/s4/threshold,s4,RESUELTO_145A,P0,route,open_world_content
 sitio,site/s4/secret,s4,RESUELTO_145A,P0,cipher,open_world_content
 sitio,site/s4/enclave,s4,ACTIVO_PREVIO,QA,regresión de actividad existente,open_world_content
-actividad,search-rescue,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
-actividad,watch-defense,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
-actividad,ruin-research,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
-actividad,elite-watch,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
-actividad,elite-camp,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
-actividad,timed-signals,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
-actividad,timed-patrol,variable,PENDIENTE,P1,Vincular oferta/objetivos/autoridad/recibo normal; no confundir con evento local,regional_activity_content/catalog.gd
+actividad,search-rescue,variable,INTEGRADO_148A,P1,Probar HUD y movimiento en Windows con la dificultad indicada en REVISION_148A.md,integration/regional/site_challenge_a.gd
+actividad,watch-defense,variable,INTEGRADO_148A,P1,Probar HUD y movimiento en Windows con la dificultad indicada en REVISION_148A.md,integration/regional/site_challenge_a.gd
+actividad,ruin-research,variable,INTEGRADO_148A,P1,Probar HUD y movimiento en Windows con la dificultad indicada en REVISION_148A.md,integration/regional/site_challenge_a.gd
+actividad,elite-watch,variable,INTEGRADO_148A,P1,Probar HUD y movimiento en Windows con la dificultad indicada en REVISION_148A.md,integration/regional/site_challenge_a.gd
+actividad,elite-camp,variable,INTEGRADO_148A,P1,Probar HUD y movimiento en Windows con la dificultad indicada en REVISION_148A.md,integration/regional/site_challenge_a.gd
+actividad,timed-signals,variable,INTEGRADO_148A,P1,Probar HUD y movimiento en Windows con la dificultad indicada en REVISION_148A.md,integration/regional/site_challenge_a.gd
+actividad,timed-patrol,variable,INTEGRADO_148A,P1,Probar HUD y movimiento en Windows con la dificultad indicada en REVISION_148A.md,integration/regional/site_challenge_a.gd
 variante,event-variant/f0/rescue,f0,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
 variante,event-variant/c0/defense,c0,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd
 variante,event-variant/h0/research,h0,SUSPENDIDO_WORLD_V2,P2,Revisar diseño y dependencias; no activar hasta autorización,scripts/world_v2/regional_event_variants/event_data.gd

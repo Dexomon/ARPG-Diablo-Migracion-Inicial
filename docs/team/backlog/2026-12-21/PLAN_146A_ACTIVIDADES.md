@@ -1,5 +1,12 @@
 # GODOT-146A propuesta de continuación — eventos normales con ofertas
 
+## Actualización del 29 de diciembre
+
+Las siete plantillas se conectaron en la partida normal en [#585](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/585). Ver [revisión, pruebas y dificultades](../2026-12-29/REVISION_148A.md) y [pueblos y caminos](../2026-12-29/PUEBLOS_Y_CAMINOS.md). La curación y el cierre único se aplican al sitio en el mundo actual. Sigue pendiente cualquier premio económico persistente. Las variantes y cadenas de Expedición siguen suspendidas.
+
+## Estado histórico del 21 de diciembre
+
+
 Estado: diseño técnico para próximo bloque; no afirmar implementado. Base prevista 145A validada, nunca Expedición. A conserva autoridad, B/C/D entregas vigentes; primero comprobar ramas nuevas y evitar duplicar. Gemini no recibe tareas.
 
 ## 1. Oferta regional: adaptador de autoridad
