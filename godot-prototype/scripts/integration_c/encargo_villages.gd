@@ -578,7 +578,7 @@ class Dialogue extends CanvasLayer:
 	func _ready() -> void:
 		layer = 15
 		process_mode = Node.PROCESS_MODE_ALWAYS
-		panel = Style.panel(self)
+		panel = Style.dialogue(self)
 		_content = Style.stack(panel,"Voces de la plaza","Esc · Despedirse","")
 		panel.hide()
 
@@ -590,7 +590,7 @@ class Dialogue extends CanvasLayer:
 		Style.label(section,row[0],Style.ACCENT,24)
 		if row.size()>2:
 			Style.label(section,"Linaje · "+str(row[2]),Style.INK,16)
-		Style.label(section,"«%s»"%row[1],Style.INK,20)
+		Style.speech(section,row[1])
 		if row.size()>3:
 			var note := Style.label(section,row[3],Style.INK,16)
 			note.hide()
@@ -600,6 +600,7 @@ class Dialogue extends CanvasLayer:
 		Style.label(section,"Otros caminos del acto",Style.ACCENT,18)
 		Style.label(section,paths,Style.INK,16)
 		_close_button = Style.button(section,"Despedirse",panel.hide)
+		Style.Jade.action(_close_button)
 		_focus_latest.call_deferred()
 
 	# Rebuilding a conversation can detach the previous button before the

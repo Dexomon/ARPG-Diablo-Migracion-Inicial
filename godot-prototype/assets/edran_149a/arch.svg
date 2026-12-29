@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="48" viewBox="0 0 224 48">
+<defs>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#091310"/><stop offset=".17" stop-color="#21392e"/><stop offset=".55" stop-color="#14241f"/><stop offset=".86" stop-color="#0a1412"/><stop offset="1" stop-color="#344236"/></linearGradient>
+ <linearGradient id="wire" x2="0" y2="1"><stop stop-color="#645134"/><stop offset=".25" stop-color="#ffe2a1"/><stop offset=".5" stop-color="#856842"/><stop offset=".88" stop-color="#dcae61"/><stop offset="1" stop-color="#625439"/></linearGradient>
+ <g id="leaf">
+  <path d="M0 24 13 20 27 24 13 28Z M23 24 59 6 48 20 33 24 48 28 59 42Z" fill="#091611" stroke="url(#wire)"/>
+  <path d="M14 24Q36 14 55 7L40 19 26 24 40 29 55 41Q36 34 14 24Z" fill="url(#wire)"/>
+  <path d="M37 24Q54 19 66 10L60 19 76 24 60 29 66 38Q54 29 37 24Z" fill="#101f19" stroke="#9a8151"/>
+  <path d="M48 24 61 21 72 24 61 27Z" fill="#73c8a5"/>
+  <path d="M4 24 13 16 22 24 13 32Z" fill="#0b1612" stroke="url(#wire)" stroke-width="2"/>
+  <path d="M8 24 13 19 18 24 13 29Z" fill="#349377"/><path d="M8 24 13 19 18 24Z" fill="#b6ffdd"/>
+ </g>
+</defs>
+<path d="M13 24 49 3H175L211 24 175 45H49Z" fill="url(#stone)" stroke="#040907" stroke-width="3"/>
+<path d="M13 24 49 3H175L211 24 175 45H49Z" stroke="url(#wire)" fill="none"/>
+<path d="M52 6H172 M52 42H172" stroke="#bea567" opacity=".53"/>
+<use href="#leaf" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#leaf"/>
+<use transform="translate(224 0) scale(-1 1)" href="#leaf" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#leaf"/>
+</svg>

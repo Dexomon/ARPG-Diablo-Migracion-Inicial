@@ -110,12 +110,13 @@ func _ready() -> void:
 
 func _column(parent: Control, grid: Grid, caption: String) -> Label:
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel",Style.box(Style.CARD,Style.BORDER,6,1))
+	panel.add_theme_stylebox_override("panel",Style.box(Color("#071310e8"),Color("#987d50"),6,1))
 	panel.size_flags_horizontal = SIZE_EXPAND_FILL
 	parent.add_child(panel)
 	var body := VBoxContainer.new()
 	panel.add_child(body)
 	var label := Style.label(body,caption,Service.GOLD,17)
+	label.add_theme_font_override("font",Style.Jade.DISPLAY)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(grid)
 	return label

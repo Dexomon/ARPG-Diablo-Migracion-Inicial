@@ -62,8 +62,11 @@ func _ready() -> void:
 		if not back_to_pause(): panel.hide())
 	_home = VBoxContainer.new()
 	body.add_child(_home)
-	_description = Style.label(_home,"",Style.ACCENT,17)
+	_description = Style.label(_home,"",Style.MUTED,17)
+	_description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_description.add_theme_font_override("font",Style.Jade.DISPLAY)
 	var columns := GridContainer.new()
+	columns.add_theme_constant_override("h_separation",14)
 	_home.add_child(columns)
 	columns.resized.connect(func(): columns.columns = 3 if columns.size.x >= 766 else 1)
 	var session := Style.section(columns,"Partida")
@@ -73,7 +76,7 @@ func _ready() -> void:
 	_save = Signs.mark(Style.button(session,"Guardar personaje",_save_now),"save")
 	_settings_button = Signs.mark(Style.button(session,"Opciones",_open_settings),"options")
 	if admin_snapshot.is_valid() and admin_apply.is_valid():
-		_admin_button=Style.button(session,"Admin · Mapas y niveles",_open_admin)
+		_admin_button=Signs.mark(Style.button(session,"Admin · Mapas y niveles",_open_admin),"world")
 	_guide_button = Signs.mark(Style.button(session,"Guía de controles",_toggle_guide),"help")
 	_guide_button.toggle_mode = true
 	_return = Signs.mark(Style.button(session,"Volver al menú principal",_request_return),"back")

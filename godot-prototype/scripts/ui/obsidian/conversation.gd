@@ -24,7 +24,7 @@ static func speaker(parent: Control, npc: String, caption: String, fallback: Str
 	if info.get("texture") != null:
 		var surround := PanelContainer.new()
 		surround.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		surround.add_theme_stylebox_override("panel",Style.box(Style.BACK,Style.ACCENT,4))
+		surround.add_theme_stylebox_override("panel",Style.box(Style.BACK,Style.ACCENT,8))
 		row.add_child(surround)
 		var face := TextureRect.new()
 		face.texture = info.texture
@@ -32,6 +32,7 @@ static func speaker(parent: Control, npc: String, caption: String, fallback: Str
 		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		face.custom_minimum_size = Vector2.ONE * 118
 		surround.add_child(face)
+		surround.draw.connect(Style.Jade.frame.bind(surround))
 	var text := VBoxContainer.new()
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(text)
@@ -41,7 +42,8 @@ static func speaker(parent: Control, npc: String, caption: String, fallback: Str
 		Style.Jade.Signs.illustration(line,Gear.tile(Trade.MOTIFS[npc]),32)
 	var title := Style.label(line,info.get("name",fallback),Style.INK,24)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	Style.label(text,caption,Style.ACCENT,15)
+	title.add_theme_color_override("font_color",Style.ACCENT)
+	Style.label(text,caption,Style.MUTED,15)
 	text.add_child(HSeparator.new())
 	return text
 
@@ -51,6 +53,6 @@ static func entry(parent: Control, record: Dictionary) -> VBoxContainer:
 	parent.add_child(card)
 	var content := VBoxContainer.new()
 	card.add_child(content)
-	Style.label(content,record.name,Style.INK,18)
+	Style.label(content,record.name,Style.ACCENT,18).add_theme_font_override("font",Style.Jade.DISPLAY)
 	Style.label(content,record.description,Style.MUTED,15)
 	return content

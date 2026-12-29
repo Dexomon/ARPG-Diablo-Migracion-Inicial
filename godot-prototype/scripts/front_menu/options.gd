@@ -1,6 +1,6 @@
 extends Control
 signal action_requested(request:Dictionary)
-const Style=preload("../ui/secondary_menu_style.gd")
+const Style=preload("../ui/obsidian/menu.gd")
 const Settings=preload("../ui/menu_settings.gd")
 const GraphicsPanel=preload("../ui/graphics_panel.gd")
 const PAGES:=["options","help","credits"]
@@ -27,7 +27,7 @@ var confirm:=Button.new()
 var cancel:=Button.new()
 
 func _ready()->void:
-	theme=Style.theme()
+	Style.Jade.mount(panel,18,true)
 	add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	panel.offset_left=24
@@ -36,7 +36,10 @@ func _ready()->void:
 	panel.offset_bottom=-18
 	panel.add_child(stack)
 	stack.add_child(title)
-	title.add_theme_font_size_override("font_size",26)
+	Style.Jade.plaque(title,32)
+	Style.Jade.action(apply)
+	Style.Jade.close(back)
+	foot.alignment=BoxContainer.ALIGNMENT_CENTER
 	stack.add_child(tabs)
 	tabs.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	stack.add_child(note)
@@ -146,7 +149,7 @@ func _render()->void:
 		if _cap("graphics"):
 			var graphics:=GraphicsPanel.new()
 			_section("Gráficos").add_child(graphics)
-			graphics.build(draft.graphics,_ready_for_edits())
+			graphics.build(draft.graphics,_ready_for_edits(),Style)
 			graphics.edited.connect(_graphics_changed)
 		var controls:=_section("Controles")
 		_label(controls,"Reasignación de teclas y configuración del mando · No disponible")

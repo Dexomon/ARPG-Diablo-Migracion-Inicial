@@ -60,6 +60,7 @@ func _ready() -> void:
 	theme=Style.theme()
 	var background:=ColorRect.new()
 	background.color=Style.BG
+	background.draw.connect(Style.Jade.landscape.bind(background))
 	background.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -71,6 +72,7 @@ func _ready() -> void:
 	frame.add_theme_constant_override("separation",8)
 	margin.add_child(frame)
 	_title=Style.label(frame,"EDRAN  /  EL SALÓN DEL JURAMENTO",24,Style.GOLD)
+	Style.Jade.plaque(_title,24)
 	_subtitle=Style.label(frame,"Tus aventureros · Cada pedestal pertenece a una partida real.",14,Style.MUTED)
 	frame.add_child(HSeparator.new())
 	_body=HBoxContainer.new()

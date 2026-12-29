@@ -82,7 +82,7 @@ func _ensure() -> void:
 	_emblem = Obsidian.Signs.emblem(head,"journal",38)
 	var title := _label("Diario de campaña",24)
 	_heading = title
-	Obsidian.heading(title)
+	Obsidian.plaque(title,32)
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	_close=Button.new()
@@ -96,6 +96,7 @@ func _ensure() -> void:
 	head.add_child(_close)
 	Obsidian.close(_close)
 	_close.pressed.connect(func(): toggle())
+	Obsidian.tab(_journal)
 	_act=OptionButton.new()
 	_act.name="Acts"
 	for act in Campaign.list_acts():
@@ -212,6 +213,12 @@ func _render() -> void:
 		if q.status=="active": active+=1
 		box.get_parent().visible = show_tasks and (q.status=="active" or _history.button_pressed)
 		box.name="Quest_"+obj.id
+		var accent := Obsidian.JADE if q.status=="completed" else (Obsidian.GOLD if q.status=="active" else Obsidian.SOFT)
+		var card := box.get_parent() as PanelContainer
+		var edge := Obsidian.box(Color("#071410df"),Color(accent,.75),12,0)
+		edge.border_width_left = 3
+		card.add_theme_stylebox_override("panel",edge)
+		(box.get_child(0) as Label).add_theme_color_override("font_color",accent)
 		box.add_child(_label(obj.description,15))
 		var progress := ProgressBar.new()
 		progress.max_value=obj.count
@@ -236,7 +243,10 @@ func _render() -> void:
 		_sheet.move_child(box.get_parent(),0)
 		var talk := Conversation.speaker(box,record.npcId,"Mensaje de campaña",Campaign.npc(record.npcId).name)
 		for line in record.lines:
-			talk.add_child(_label(line.speaker+" · "+line.text,17))
+			var words := _label(line.speaker+" · "+line.text,19)
+			words.add_theme_font_override("font",Obsidian.DISPLAY)
+			words.add_theme_constant_override("line_spacing",3)
+			talk.add_child(words)
 		var choice := "close" if record.nextId.is_empty() else "next"
 		_add_action(box,"Cerrar diálogo" if choice=="close" else "Continuar",{"kind":"dialogue","id":d.id,"choice":choice,"revision":d.revision})
 	if not _snapshot.services.is_empty():
@@ -268,7 +278,8 @@ func _section(title: String) -> VBoxContainer:
 	_sheet.add_child(frame)
 	var box := VBoxContainer.new()
 	frame.add_child(box)
-	var label := _label(title,18)
+	var label := _label(title,20)
+	label.add_theme_font_override("font",Obsidian.DISPLAY)
 	label.add_theme_color_override("font_color",BRONZE)
 	box.add_child(label)
 	return box

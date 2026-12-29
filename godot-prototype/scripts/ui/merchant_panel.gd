@@ -37,7 +37,7 @@ func _ready() -> void:
 	badge.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	header.add_child(badge)
 	_title=Style.label(header,"Mercader",Service.GOLD,22)
-	Style.Jade.heading(_title)
+	Style.Jade.plaque(_title,32)
 	_title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	var close:=Button.new()
 	close.text="Cerrar · Esc"
