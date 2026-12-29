@@ -32,6 +32,15 @@ func _open(id:String)->bool:
 		return false
 	var item:Dictionary=c.choices[index]
 	check(not c.accept(item.id,item.revision-1),"revisión ajena")
+	check(not c.accept(item.id+"/inventado",item.revision),"candidato inexistente")
+	if id=="elite-watch":
+		var still_alive:Array=[]
+		for actor in c._available(site).values():
+			if actor.encounter_profile.archetype=="élite":
+				still_alive.append(actor)
+				actor.set_meta("campaign_elite_id","reservado-qa")
+		check(not still_alive.is_empty() and not c.accept(item.id,item.revision),"revalidar élites reservadas después de abrir la oferta")
+		for actor in still_alive:actor.remove_meta("campaign_elite_id")
 	var pos:Vector3=arena.player.global_position
 	arena.player.global_position+=Vector3.RIGHT*9
 	check(not c.accept(item.id,item.revision),"oferta sin contacto")

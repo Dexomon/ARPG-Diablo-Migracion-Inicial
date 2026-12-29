@@ -21,6 +21,8 @@ var _reserved:Dictionary={}
 var _fraction:=0.0
 var _markers:Dictionary={}
 var _walking:Dictionary={}
+# Solo descripciones del mapa inmutable. Nunca guardar disponibilidad ni permisos.
+var _descriptions:Dictionary={}
 var choices:Array=[]
 var result:Dictionary={}
 var _phase:Dictionary={}
@@ -67,16 +69,21 @@ func preview(site:String)->void:
 	choices.clear()
 	if not _valid_site(site):return
 	var kind:String=Sites.get_site(site).kind
+	if not TYPES.has(kind):return
+	if _descriptions.is_empty():
+		for row in Catalog.list_for_zone(_layout.zoneId,_layout.seed,_layout.level,_layout.difficultyIndex):
+			if row.source=="proposal":_descriptions[row.id]=row
 	var alive:Dictionary={}
 	if kind in ["camp","watchtower"] and _layout.difficultyIndex>0:alive=_available(site)
-	for template in TYPES.get(kind,[]):
-		if Catalog.get_template(template).minDifficultyIndex>_layout.difficultyIndex:continue
-		var selection:=Offers.select(_layout,_context(site,template,alive))
-		if selection.get("offers",[]).is_empty():continue
-		var entry:Dictionary=selection.offers[0]
-		var row:Dictionary=entry.candidate
-		choices.append({"id":entry.offerId,"template":template,"revision":_revision,"site":site,
-			"title":row.title,"steps":row.steps,"level":int(_host._level.call())})
+	var archetypes:Dictionary={}
+	for spawn in _layout.spawns:archetypes[spawn.id]=spawn.archetype
+	var level:=int(_host._level.call())
+	for template in TYPES[kind]:
+		var key:="regional/%s/%s"%[template,site]
+		var row:Dictionary=_descriptions.get(key,{})
+		if row.is_empty() or level<row.minLevel or not Offers._sufficient(row,alive.keys(),archetypes):continue
+		choices.append({"id":key,"template":template,"revision":_revision,"site":site,
+			"title":row.title,"steps":row.steps.duplicate(true),"level":level})
 
 func accept(id:String,revision:int)->bool:
 	if active() or revision!=_revision or _host._state.get("status")!="locked":return false
@@ -88,9 +95,7 @@ func accept(id:String,revision:int)->bool:
 	if choice.is_empty() or choice.level!=int(_host._level.call()):return false
 	var alive:=_available(site) if Sites.get_site(site).kind in ["camp","watchtower"] else {}
 	var auth:=_context(site,choice.template,alive)
-	var selection:=Offers.select(_layout,auth)
-	if selection.get("offers",[]).is_empty() or selection.offers[0].offerId!=id:return false
-	var row:Dictionary=selection.offers[0].candidate
+	var row:Dictionary=_descriptions[id]
 	var targets:Dictionary={}
 	var reserved:Dictionary={}
 	for step in row.steps:
@@ -106,7 +111,7 @@ func accept(id:String,revision:int)->bool:
 			for i in step.count:ids.append(step.id+"/"+str(i))
 		targets[step.id]=ids
 	var candidate:=Run.new()
-	if not candidate.start(_layout,auth,selection,id,targets):return false
+	if not candidate.start_contact(_layout,auth,id,targets):return false
 	_run=candidate
 	_row=row
 	_ids=targets

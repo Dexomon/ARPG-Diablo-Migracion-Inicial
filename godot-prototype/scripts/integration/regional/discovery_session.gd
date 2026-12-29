@@ -21,6 +21,7 @@ var _clock := 0.0
 var _refresh_at := 0
 var _state: Dictionary = {}
 var _proofs: Dictionary = {}
+var _event_spec: Dictionary = {}
 var _frozen_level := 1
 var _targets: Dictionary = {}
 var _hud
@@ -98,9 +99,9 @@ func interact() -> String:
 	if not _state.is_empty() and _state.status == "active":
 		for id in _targets:
 			if _valid_contact(_targets[id],.85):
-				var phase: Dictionary = Events.get_event(_state.eventId).phases[_state.phaseIndex]
+				var phase: Dictionary = _event_spec.phases[_state.phaseIndex]
 				var selected: Array = []
-				var phases: Array = Events.get_event(_state.eventId).phases
+				var phases: Array = _event_spec.phases
 				var next_index: int = _state.phaseIndex+1
 				if _state.progress+1 == phase.targetCount and next_index < phases.size() and phases[next_index].kind == "defeat":
 					var needed: int = phases[next_index].targetCount
@@ -124,13 +125,14 @@ func interact() -> String:
 		_clear_rescued()
 		var spec_id := "event/%s/%s" % [site.tags[0],PILOT[site.kind]]
 		_state = State.empty(spec_id,_visit,id)
+		_event_spec = Events.get_event(spec_id)
 		_proofs = {}
 		_frozen_level = int(_level.call())
 		_terminal = false
 	if _state.status=="locked":challenges.preview(id)
 	_hud.refresh()
-	var needed := _combat_count()
 	if not challenges.choices.is_empty():return site.name+" · Elegí un encargo o un desafío."
+	var needed := _combat_count()
 	if needed > 0 and _eligible_enemies(id,needed).size() < needed: return site.name + " · No hay suficientes amenazas vivas cercanas."
 	return site.name + " · Aceptá el encargo en el panel."
 
@@ -141,7 +143,7 @@ func snapshot() -> Dictionary:
 	for key in ["eventId","visitId","siteId","status","phaseIndex","progress","revision","deadlineMs"]:
 		s[key] = _state[key]
 	s["nowMs"] = int(_clock)
-	s["canAccept"] = _state.status == "locked" and _valid_contact(_site_nodes.get(_state.siteId)) and int(_level.call()) >= int(Events.get_event(_state.eventId).minLevel) and _journey.site_result(_state.siteId) == ""
+	s["canAccept"] = _state.status == "locked" and _valid_contact(_site_nodes.get(_state.siteId)) and int(_level.call()) >= int(_event_spec.minLevel) and _journey.site_result(_state.siteId) == ""
 	if s.canAccept:
 		var needed := _combat_count()
 		if needed > 0: s["canAccept"] = _eligible_enemies(_state.siteId,needed).size() >= needed
@@ -167,7 +169,7 @@ func action(intent: Dictionary) -> bool:
 
 func _emit(kind: String, count: int, occurrence: String) -> bool:
 	if _state.is_empty(): return false
-	var spec := Events.get_event(_state.eventId)
+	var spec := _event_spec
 	var id := "receipt:%d" % (_state.revision+1)
 	var event := {"id":id,"kind":kind,"phaseId":spec.phases[_state.phaseIndex].id,"targetId":_state.siteId,"count":count,"nowMs":int(_clock)}
 	var candidate := _proofs.duplicate(true)
@@ -191,7 +193,7 @@ func _sync_targets() -> void:
 	if _state.status != "active":
 		_clear_combat_targets()
 		return
-	var phase: Dictionary = Events.get_event(_state.eventId).phases[_state.phaseIndex]
+	var phase: Dictionary = _event_spec.phases[_state.phaseIndex]
 	if phase.kind == "defeat": return
 	_marker_root = Node3D.new()
 	add_child(_marker_root)
@@ -298,7 +300,7 @@ func hud_visible() -> bool:
 
 ## Real encounter members only. Path distance from the camp bounds the objective.
 func _combat_count() -> int:
-	for phase in Events.get_event(_state.eventId).phases:
+	for phase in _event_spec.phases:
 		if phase.kind == "defeat": return phase.targetCount
 	return 0
 
@@ -341,7 +343,7 @@ func _clear_combat_targets() -> void:
 ## Called only after arena validates and records the actual defeated actor.
 func record_defeat(enemy: Node3D) -> bool:
 	if challenges.active():return challenges.defeat(enemy)
-	if _state.is_empty() or _state.status != "active" or Events.get_event(_state.eventId).phases[_state.phaseIndex].kind != "defeat": return false
+	if _state.is_empty() or _state.status != "active" or _event_spec.phases[_state.phaseIndex].kind != "defeat": return false
 	if not is_instance_valid(enemy) or enemy.get_parent()!=_view or enemy.health.alive() or get_tree().paused: return false
 	var id: String = enemy.get_meta("region_spawn_id","")
 	if not _combat_targets.has(id) or _combat_targets[id] != enemy or not _journey.defeated(id): return false
