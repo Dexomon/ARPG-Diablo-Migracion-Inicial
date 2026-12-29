@@ -1651,7 +1651,8 @@ func _enter_region(preparation: Dictionary, view, first: bool, via_waypoint: boo
 	view.update_level(70 if _admin_unlock else inventory.level)
 	discovery = Discovery.new()
 	view.add_child(discovery)
-	discovery.configure(region_journey,view,player,func(): return inventory.level)
+	discovery.configure(region_journey,view,player,func(): return inventory.level,region_layout)
+	discovery.challenges.notice.connect(func(message:String):hud.notice.text=message)
 	blessings=Blessings.new()
 	view.add_child(blessings)
 	blessings.configure(region_journey,view,player,region_layout)
@@ -2016,7 +2017,7 @@ func _record_enemy_defeat(enemy) -> void:
 			var matches: bool = (target == region_layout.zoneId and archetype != "jefe") or (target == "élite" and archetype == "élite") or (enemy.boss and archetype == "jefe" and target == enemy.creature_content.get("creatureId",""))
 			if matches and obj.id != "camp-0-elites" and not enemy.has_meta("campaign_elite_id"):
 				campaign.record("defeat",target,region_layout.zoneId,_run_id+"/"+str(enemy.get_meta("region_spawn_id","")))
-	if is_instance_valid(discovery) and discovery.record_defeat(enemy) and discovery._state.status == "success":
+	if is_instance_valid(discovery) and discovery.record_defeat(enemy) and discovery._state.get("status") == "success":
 		hud.notice.text = "Encargo completado · bajas registradas en esta sesión."
 	remaining -= 1
 	var event_id := "defeat:%d" % enemy.get_instance_id()
@@ -2642,6 +2643,7 @@ func _present_defeat() -> void:
 	if _defeat_panel.panel.visible or _transitioning or _changing_class or _exiting:
 		return
 	if _touch!=null: _touch.pad.reset()
+	if is_instance_valid(discovery):discovery.challenges.cancel("death")
 	_leave_village()
 	_close_panels()
 	_return_time = 0
