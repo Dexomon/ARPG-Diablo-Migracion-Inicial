@@ -1,3 +1,14 @@
+# VIGENTE — 29/12/2026 | GODOT-150A.1 en play/godot
+
+### A-20261229-006 | 29/12/2026 ART | GODOT-150A.1 publicada y verificada
+
+- [#587](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/587) · fix/godot-150a-service-skin-export en 8b0cfc6f449fdda987c94cafda107ce1b4597e03. [play/godot](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/commit/86c2126ada77d867bb691499f614c481d85e46d0) en 86c2126ada77d867bb691499f614c481d85e46d0. Verificados los tres archivos de la corrección frente a la fuente y el manifiesto. Se mantienen el proyecto, la partida normal y los guardados.
+- Error de exportación de Windows comunicado por Dexo. En la galería de servicios y su prueba el alias local Skin ocultaba la clase nativa. Renombrado a ServiceSkin. El error aparecía incluso con código de salida cero al exportar datos. Verificar también el registro.
+- Godot 4.8 local en proyecto aislado con los recursos de la galería. Error reproducido antes del cambio. Tras el ajuste pasaron análisis de los dos scripts, 113 verificaciones de recursos, prueba de la galería, exportación del PCK con Windows Desktop y apertura del paquete sin errores. Pendiente comprobar el EXE completo en Windows.
+- [CI 52629852664](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52629852664) · validación y publicación aprobadas en Godot 4.7.2. 137/137 suites críticas incluidas la galería y la detección de alias. 1.067 scripts, 2.717 alias de preload, cero conflictos. Auditoría ampliada posterior en curso al registrar la entrega.
+
+---
+
 # VIGENTE — 29/12/2026 | GODOT-149A.2 en play/godot
 
 ### A-20261229-005 | 29/12/2026 ART | A · GODOT-149A.2 publicada y verificada
