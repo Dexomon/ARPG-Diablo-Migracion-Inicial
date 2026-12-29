@@ -22,6 +22,20 @@ func start(layout: Dictionary, authority: Dictionary, selection: Dictionary,
 		offer_id: String, targets: Dictionary, limit: int = Offers.MAX_OFFERS) -> bool:
 	if _state != "idle" or not Offers.validate_selection(layout, authority, selection, limit):
 		return false
+	return _activate(layout,authority,selection,offer_id,targets)
+
+# Para un contacto directo, la selección se genera aquí una sola vez con
+# los actores presentes. No acepta una tarjeta ni una fase enviadas por la UI.
+func start_contact(layout: Dictionary, authority: Dictionary, candidate_id: String, targets: Dictionary) -> bool:
+	if _state != "idle": return false
+	var current:=Offers.select(layout,authority)
+	for entry in current.get("offers",[]):
+		if entry.candidate.id==candidate_id:
+			return _activate(layout,authority,current,entry.offerId,targets)
+	return false
+
+func _activate(layout: Dictionary, authority: Dictionary, selection: Dictionary,
+		offer_id: String, targets: Dictionary) -> bool:
 	var row := {}
 	for entry in selection.offers:
 		if entry.offerId == offer_id:

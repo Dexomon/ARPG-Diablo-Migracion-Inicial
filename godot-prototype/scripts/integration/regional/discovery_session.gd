@@ -3,7 +3,9 @@ extends Node3D
 const Sites = preload("res://scripts/open_world_content/catalog.gd")
 const Events = preload("res://scripts/regional_event_core/event_catalog.gd")
 const State = preload("res://scripts/regional_event_core/event_state.gd")
-const Hud = preload("res://scripts/discovery_view/event_hud.gd")
+const Hud = preload("res://scripts/integration/regional/challenge_hud_a.gd")
+const Challenge = preload("res://scripts/integration/regional/site_challenge_a.gd")
+var challenges:=Challenge.new()
 const Combat = preload("res://scripts/combat.gd")
 const CONTACT := 1.6
 const TARGET_RADIUS := 2.05
@@ -19,6 +21,7 @@ var _clock := 0.0
 var _refresh_at := 0
 var _state: Dictionary = {}
 var _proofs: Dictionary = {}
+var _event_spec: Dictionary = {}
 var _frozen_level := 1
 var _targets: Dictionary = {}
 var _hud
@@ -29,7 +32,7 @@ var _combat_targets: Dictionary = {}
 var _combat_labels: Dictionary = {}
 var _rescued:Array[Node3D]=[]
 
-func configure(journey, view, actor, level_provider: Callable) -> void:
+func configure(journey, view, actor, level_provider: Callable, layout:Dictionary={}) -> void:
 	_journey = journey
 	_view = view
 	_player = actor
@@ -40,7 +43,10 @@ func configure(journey, view, actor, level_provider: Callable) -> void:
 		n.position = view.position_for(placement)
 		add_child(n)
 		_site_nodes[placement.siteId] = n
+	add_child(challenges)
+	challenges.configure(self,layout)
 	_hud = Hud.new()
+	_hud.challenges=challenges
 	add_child(_hud)
 	_hud.configure(snapshot, action)
 	_hud.panel.offset_left = -350
@@ -66,6 +72,7 @@ func nearest_site() -> String:
 # Terminal sites yield to loot. Explicit active objectives have priority at
 # their own marker, not merely anywhere in the surrounding cell.
 func interaction_distance()->float:
+	if challenges.active():return challenges.distance()
 	if not _state.is_empty() and _state.status=="active":
 		for id in _targets:
 			if _valid_contact(_targets[id],.85):return _player.global_position.distance_to(_targets[id].global_position)
@@ -77,6 +84,7 @@ func interaction_distance()->float:
 	return _player.global_position.distance_to(_site_nodes[id].global_position)
 
 func nearby_hint() -> String:
+	if challenges.active():return challenges.hint()
 	if not _state.is_empty() and _state.status == "active":
 		for id in _targets:
 			if _valid_contact(_targets[id],.85):
@@ -87,12 +95,13 @@ func nearby_hint() -> String:
 
 func interact() -> String:
 	if get_tree().paused or not _player.health.alive() or _player.inventory_open: return ""
+	if challenges.active():return challenges.interact()
 	if not _state.is_empty() and _state.status == "active":
 		for id in _targets:
 			if _valid_contact(_targets[id],.85):
-				var phase: Dictionary = Events.get_event(_state.eventId).phases[_state.phaseIndex]
+				var phase: Dictionary = _event_spec.phases[_state.phaseIndex]
 				var selected: Array = []
-				var phases: Array = Events.get_event(_state.eventId).phases
+				var phases: Array = _event_spec.phases
 				var next_index: int = _state.phaseIndex+1
 				if _state.progress+1 == phase.targetCount and next_index < phases.size() and phases[next_index].kind == "defeat":
 					var needed: int = phases[next_index].targetCount
@@ -116,10 +125,13 @@ func interact() -> String:
 		_clear_rescued()
 		var spec_id := "event/%s/%s" % [site.tags[0],PILOT[site.kind]]
 		_state = State.empty(spec_id,_visit,id)
+		_event_spec = Events.get_event(spec_id)
 		_proofs = {}
 		_frozen_level = int(_level.call())
 		_terminal = false
+	if _state.status=="locked":challenges.preview(id)
 	_hud.refresh()
+	if not challenges.choices.is_empty():return site.name+" · Elegí un encargo o un desafío."
 	var needed := _combat_count()
 	if needed > 0 and _eligible_enemies(id,needed).size() < needed: return site.name + " · No hay suficientes amenazas vivas cercanas."
 	return site.name + " · Aceptá el encargo en el panel."
@@ -130,12 +142,12 @@ func snapshot() -> Dictionary:
 	var s := {}
 	for key in ["eventId","visitId","siteId","status","phaseIndex","progress","revision","deadlineMs"]:
 		s[key] = _state[key]
-	s.nowMs = int(_clock)
-	s.canAccept = _state.status == "locked" and _valid_contact(_site_nodes.get(_state.siteId)) and int(_level.call()) >= int(Events.get_event(_state.eventId).minLevel) and _journey.site_result(_state.siteId) == ""
+	s["nowMs"] = int(_clock)
+	s["canAccept"] = _state.status == "locked" and _valid_contact(_site_nodes.get(_state.siteId)) and int(_level.call()) >= int(_event_spec.minLevel) and _journey.site_result(_state.siteId) == ""
 	if s.canAccept:
 		var needed := _combat_count()
-		if needed > 0: s.canAccept = _eligible_enemies(_state.siteId,needed).size() >= needed
-	s.canAbandon = _state.status == "active"
+		if needed > 0: s["canAccept"] = _eligible_enemies(_state.siteId,needed).size() >= needed
+	s["canAbandon"] = _state.status == "active"
 	return s
 
 func action(intent: Dictionary) -> bool:
@@ -157,7 +169,7 @@ func action(intent: Dictionary) -> bool:
 
 func _emit(kind: String, count: int, occurrence: String) -> bool:
 	if _state.is_empty(): return false
-	var spec := Events.get_event(_state.eventId)
+	var spec := _event_spec
 	var id := "receipt:%d" % (_state.revision+1)
 	var event := {"id":id,"kind":kind,"phaseId":spec.phases[_state.phaseIndex].id,"targetId":_state.siteId,"count":count,"nowMs":int(_clock)}
 	var candidate := _proofs.duplicate(true)
@@ -181,7 +193,7 @@ func _sync_targets() -> void:
 	if _state.status != "active":
 		_clear_combat_targets()
 		return
-	var phase: Dictionary = Events.get_event(_state.eventId).phases[_state.phaseIndex]
+	var phase: Dictionary = _event_spec.phases[_state.phaseIndex]
 	if phase.kind == "defeat": return
 	_marker_root = Node3D.new()
 	add_child(_marker_root)
@@ -266,6 +278,7 @@ func advance(delta: float) -> void:
 	if get_tree().paused or _player.inventory_open: 
 		_hud.panel.hide()
 		return
+	challenges.advance(delta)
 	_clock += maxf(0,delta)*1000.0
 	if not _state.is_empty() and _state.status == "active":
 		if not _player.health.alive():
@@ -277,6 +290,7 @@ func advance(delta: float) -> void:
 		_hud.refresh()
 
 func cancel() -> void:
+	challenges.cancel("travel")
 	if not _state.is_empty() and _state.status == "active":
 		if _emit("abandon",0,"abandon"): _sync_targets()
 
@@ -286,7 +300,7 @@ func hud_visible() -> bool:
 
 ## Real encounter members only. Path distance from the camp bounds the objective.
 func _combat_count() -> int:
-	for phase in Events.get_event(_state.eventId).phases:
+	for phase in _event_spec.phases:
 		if phase.kind == "defeat": return phase.targetCount
 	return 0
 
@@ -328,7 +342,8 @@ func _clear_combat_targets() -> void:
 
 ## Called only after arena validates and records the actual defeated actor.
 func record_defeat(enemy: Node3D) -> bool:
-	if _state.is_empty() or _state.status != "active" or Events.get_event(_state.eventId).phases[_state.phaseIndex].kind != "defeat": return false
+	if challenges.active():return challenges.defeat(enemy)
+	if _state.is_empty() or _state.status != "active" or _event_spec.phases[_state.phaseIndex].kind != "defeat": return false
 	if not is_instance_valid(enemy) or enemy.get_parent()!=_view or enemy.health.alive() or get_tree().paused: return false
 	var id: String = enemy.get_meta("region_spawn_id","")
 	if not _combat_targets.has(id) or _combat_targets[id] != enemy or not _journey.defeated(id): return false
