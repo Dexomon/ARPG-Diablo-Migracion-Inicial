@@ -51,11 +51,11 @@ func _niche(cell: Vector2i, wood: Material, ember: Material) -> void:
 	var roots := SurfaceTool.new()
 	roots.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for side in [-1,1]:
-		var previous := at + tangent*side*rng.randf_range(.61,.97)
+		var previous: Vector3 = at + tangent*side*rng.randf_range(.61,.97)
 		for i in range(1,8):
 			var t := i/7.0
 			var gap := .26+.52*absf(2.0*t-1.0)
-			var point := at+tangent*side*(gap+rng.randf_range(-.08,.08))+Vector3.UP*(t*1.96)
+			var point: Vector3 = at+tangent*side*(gap+rng.randf_range(-.08,.08))+Vector3.UP*(t*1.96)
 			var width := .14-.06*t
 			for edge in 6:
 				var a := tangent.rotated(Vector3.UP,edge*TAU/6.0)*width
