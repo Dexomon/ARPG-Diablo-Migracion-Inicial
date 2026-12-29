@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-148A.1",
-  "distributionBase": "9bb1b1e48835a67f2d586691958407f399beb116",
-  "sourceBase": "4f897ffe0fe9f64d9d9e377b60605ae8e922abe5",
-  "sourceCommit": "59a7f52cbea376efe2ec99fe476d601736ac8f61",
+  "release": "GODOT-148A.2",
+  "distributionBase": "49b83299131fb6b6deb0e44caac3cecb6c13c9da",
+  "sourceBase": "59a7f52cbea376efe2ec99fe476d601736ac8f61",
+  "sourceCommit": "fbed59291ff128a60aee88dcf3e651bf24e82c74",
   "promote": true,
   "criticalSuites": [
     "tests/regional_gameplay/live_challenges_a.gd",
