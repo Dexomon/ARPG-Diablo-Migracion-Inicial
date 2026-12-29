@@ -60,7 +60,7 @@ func _density(count: int) -> void:
 		start.append(mob.position)
 	for cycle in CYCLES:
 		var probe := Probe.new()
-		var before := start.duplicate()
+		var before: Array[Vector3] = start.duplicate()
 		var through := {}
 		var prior_failures := failures
 		for bait in baits:
@@ -83,7 +83,7 @@ func _density(count: int) -> void:
 				var lane := i / PACK
 				_sample(mob)
 				probe.observe(mob, mob.visual.position.y, mob.telegraph.visible)
-				var a := before[i] - offsets[lane]
+				var a: Vector3 = before[i] - offsets[lane]
 				var b := mob.position - offsets[lane]
 				for rect: Rect2 in SOLIDS:
 					_check(not Probe.crosses(a, b, rect), "solid crossed")
