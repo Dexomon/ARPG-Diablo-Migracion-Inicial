@@ -574,7 +574,9 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD: return
 	_ground_body()
 	if not is_instance_valid(target) or not target.health.alive():
-		if not _gesture.is_empty():
+		# An interrupted chase can lose the target before the first gesture.
+		velocity = Vector3.ZERO
+		if state != State.IDLE or not _gesture.is_empty() or not visual.position.is_zero_approx():
 			_reset_strike()
 			visual.play("idle")
 		_vamp_elapsed=0.0

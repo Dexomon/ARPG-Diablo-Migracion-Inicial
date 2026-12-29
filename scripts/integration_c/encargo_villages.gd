@@ -1,5 +1,6 @@
 extends Node3D
 ## A visit is an annex of the current region. No new world IDs or map unlocks.
+const Architecture = preload("res://scripts/world_detail/architecture.gd")
 const Citizen = preload("res://scripts/integration_c/encargo_citizen.gd")
 const Districts = preload("res://scripts/integration_c/encargo_districts.gd")
 var _wardrobe := RandomNumberGenerator.new()
@@ -61,12 +62,17 @@ static func signpost(parent: Node3D, at: Vector3, caption: String) -> Node3D:
 func _part(at: Vector3, size: Vector3, tint: Color, yaw: float = 0.0, shape: String = "box", roll: float = 0.0) -> void:
 	if not _groups.has(shape):
 		_groups[shape] = []
-	_groups[shape].append([Transform3D(Basis(Vector3.UP,yaw)*Basis(Vector3.BACK,roll)*Basis.from_scale(size),at),tint])
+	var finish := Architecture.Kind.STONE
+	if tint == LAMP or tint == _accent:
+		finish = Architecture.Kind.FLAT
+	elif tint == WOOD:
+		finish = Architecture.Kind.WOOD
+	elif shape == "roof" or tint == _roof:
+		finish = Architecture.Kind.ROOF
+	_groups[shape].append([Transform3D(Basis(Vector3.UP,yaw)*Basis(Vector3.BACK,roll)*Basis.from_scale(size),at),tint,finish])
 
 func _batch() -> void:
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.roughness = .86
+	var mat := Architecture.material(Architecture.Kind.INSTANCED,_act)
 	for key in _groups:
 		var mesh: PrimitiveMesh
 		if key=="box":
@@ -86,11 +92,13 @@ func _batch() -> void:
 		var batch := MultiMesh.new()
 		batch.transform_format = MultiMesh.TRANSFORM_3D
 		batch.use_colors = true
+		batch.use_custom_data = true
 		batch.mesh = mesh
 		batch.instance_count = _groups[key].size()
 		for i in batch.instance_count:
 			batch.set_instance_transform(i,_groups[key][i][0])
 			batch.set_instance_color(i,_groups[key][i][1])
+			batch.set_instance_custom_data(i,Color(float(_groups[key][i][2])/3.0,0,0,1))
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = batch
 		add_child(node)
@@ -464,6 +472,7 @@ func build(zone: String, hero: CharacterBody3D, session_seed: int = 0) -> void:
 	glow.albedo_color=Color("#61daef")
 	glow.emission_enabled=true
 	glow.emission=glow.albedo_color
+	glow.emission_energy_multiplier = 1.85
 	torus.material=glow
 	ring.mesh=torus
 	ring.position=TRANSIT+Vector3(0,.13,0)

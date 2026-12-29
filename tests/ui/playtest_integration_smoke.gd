@@ -51,12 +51,16 @@ func run()->void:
 	var gem:String=model.gems[0].id
 	var choices:Array=model.targets.call(gem)
 	check(not choices.is_empty(),"gem-first real quote")
+	var row:Dictionary={}
 	if not choices.is_empty():
-		var row:Dictionary=choices[0]
+		row=choices[0]
 		socket._request({"revision":socket.revision,"type":"insert","gemId":gem,"itemId":row.itemId,"index":row.index,"cost":row.cost})
 		check(arena.workshop.snapshot().shop.items.any(func(w):return w.original.id==row.itemId and w.sockets[row.index]!=null and w.sockets[row.index].id==gem),"live insertion")
 	arena._toggle_menu(arena.inventory_panel)
-	check(arena.inventory_panel._socket_rows[item.id].any(func(g):return g is Dictionary and g.id==gem),"hybrid shows newly inserted gem")
+	# A gem-first quote can target starter gear as well as the newly equipped item.
+	var shown:Array=arena.inventory_panel._socket_rows.get(row.get("itemId",""),[])
+	var slot:int=row.get("index",-1)
+	check(slot>=0 and slot<shown.size() and shown[slot] is Dictionary and shown[slot].id==gem,"hybrid shows newly inserted gem in the quoted socket")
 	arena._close_panels()
 	arena.player.global_position=arena.refuge_view.LOCATIONS.world+Vector3.UP*.1
 	check(arena.refuge_view.nearby(arena.player)=="world","south world threshold")

@@ -24,8 +24,13 @@ void vertex() {
 
 void fragment() {
 	// Street lamps, warm windows and cool gems are painted into the mesh.
-	float bright = smoothstep(0.96,1.0,max(COLOR.r,max(COLOR.g,COLOR.b)));
-	float glow = bright*(0.74+0.1*sin(TIME*3.3+point.x)+0.05*cos(TIME*6.8+point.z));
+	float peak = max(COLOR.r,max(COLOR.g,COLOR.b));
+	float chroma = peak-min(COLOR.r,min(COLOR.g,COLOR.b));
+	// Keep pale snow and limestone below the luminous paint mask.
+	float bright = smoothstep(0.91,0.99,peak)*smoothstep(0.14,0.38,chroma);
+	float warmth = smoothstep(0.03,0.37,COLOR.r-COLOR.b);
+	float flicker = 0.09*sin(TIME*3.3+point.x)+0.05*cos(TIME*6.8+point.z);
+	float glow = bright*(1.48+warmth*flicker);
 	vec3 paint = COLOR.rgb;
 	if (OUTPUT_IS_SRGB) {
 		paint = pow(paint,vec3(0.454545));

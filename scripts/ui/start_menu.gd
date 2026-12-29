@@ -1,4 +1,5 @@
 extends Control
+const GraphicsPanel = preload("res://scripts/ui/graphics_panel.gd")
 const Router = preload("res://scripts/ui/title_router.gd")
 const Style = preload("res://scripts/ui/secondary_menu_style.gd")
 const Classes = preload("res://scripts/character/class_catalog.gd")
@@ -56,6 +57,7 @@ func _ready() -> void:
 	theme = Style.theme()
 	settings = Settings.read(settings_path)
 	Settings.apply(settings)
+	Settings.restore_display(get_tree(),settings_path,false)
 	_legacy_mode = "--demo" in args or "--training" in args
 	summaries = Summary.inspect(profile_root,"--no-save" not in args and not _legacy_mode,not _legacy_mode and (ProjectSettings.get_setting("edran/calibrated_combat",false) or "--calibrated" in args))
 	var remembered: Variant = ProjectSettings.get_setting(CLASS_SETTING,Classes.DEFAULT)
@@ -198,14 +200,23 @@ func _ready() -> void:
 	_fullscreen.button_pressed = settings.fullscreen
 	_fullscreen.custom_minimum_size.y = 44
 	box.add_child(_fullscreen)
+	var graphics := GraphicsPanel.new()
+	box.add_child(graphics)
+	graphics.build(Settings.read_visual(settings_path))
 	var feedback := Style.label(box,"Los ajustes no modifican los personajes.",Style.MUTED)
 	_apply_settings = Style.button(box,"Aplicar y guardar opciones",func():
-		settings = {"volume":int(_volume.value),"fullscreen":_fullscreen.button_pressed}
+		var basic := {"volume":int(_volume.value),"fullscreen":_fullscreen.button_pressed}
+		if not Settings.write_visual(basic,graphics.values(),settings_path):
+			feedback.text = "No se pudieron guardar las opciones."
+			return
+		settings = basic
 		Settings.apply(settings)
-		feedback.text = "Opciones guardadas." if Settings.write(settings,settings_path) else "Opciones aplicadas; no pudieron guardarse.")
+		Settings.apply_visual(get_tree(),graphics.values())
+		feedback.text = "Opciones guardadas.")
 	Style.button(box,"Restaurar valores iniciales",func():
 		_volume.value = Settings.DEFAULTS.volume
 		_fullscreen.button_pressed = Settings.DEFAULTS.fullscreen
+		graphics.load_values(Settings.visual_defaults())
 		feedback.text = "Valores iniciales; presioná Aplicar para confirmar.")
 	var admin := Style.section(setup,"Administración · desarrollo")
 	Style.label(admin,"Admin está dentro de la partida normal (Esc). Los cambios de prueba no se guardan.",Style.MUTED,14)

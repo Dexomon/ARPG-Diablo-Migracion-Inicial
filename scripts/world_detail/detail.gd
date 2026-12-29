@@ -1,8 +1,9 @@
 extends RefCounted
+const Graphics = preload("res://scripts/landscapes_c/graphics.gd")
 ## Runtime projection only; no collider, travel, spawn or reward changes.
-const Textures=preload("res://scripts/world_texture_presentation/world_materials.gd")
+const Architecture = preload("res://scripts/world_detail/architecture.gd")
 const PropSurface=preload("res://scripts/world_detail/prop_surface.gdshader")
-static var _surfaces=Textures.new()
+static var _surfaces := Architecture.palette
 static var _prop_materials:Dictionary={}
 const Terrain = preload("res://scripts/world_detail/terrain.gdshader")
 const Validator = preload("res://scripts/region_core/region_validator.gd")
@@ -55,6 +56,7 @@ static func material(layout: Dictionary, size: float, ground: Color, accent: Col
 		img.set_pixelv(cell,Color(float(bits&1),float((bits>>1)&1),float((bits>>2)&1),float((bits>>3)&1)))
 	var mat := ShaderMaterial.new()
 	mat.shader = Terrain
+	Graphics.watch(mat)
 	mat.set_shader_parameter("grid_size",Vector2(layout.width,layout.height))
 	mat.set_shader_parameter("tile_size",size)
 	mat.set_shader_parameter("ground_color",ground)
@@ -67,6 +69,9 @@ static func material(layout: Dictionary, size: float, ground: Color, accent: Col
 		mat.set_shader_parameter("detail_texture_available",true)
 		mat.set_shader_parameter("surface_tex",surface.material.albedo_texture)
 		mat.set_shader_parameter("texture_span",surface.tileMeters)
+		if surface.material.normal_enabled:
+			mat.set_shader_parameter("surface_normal",surface.material.normal_texture)
+			mat.set_shader_parameter("relief_enabled",true)
 	return mat
 
 static func _find_mesh(node: Node) -> Mesh:
@@ -98,11 +103,21 @@ static func prop_material(id:String,biome:String)->ShaderMaterial:
 	var surfaces:Array=["bark","leaves","wood"] if style==1 else (["plaster","roof","wood"] if style==2 else ["stone","stone","stone"])
 	var mat:=ShaderMaterial.new()
 	mat.shader=PropSurface
+	Graphics.watch(mat)
 	mat.set_shader_parameter("style",style)
+	var spans:=Vector3.ONE
+	var relief:=true
 	for i in 3:
 		var row:=_surfaces.resolve(surfaces[i],biome)
 		if not row.get("textured",false):return null
 		mat.set_shader_parameter(["surface_a","surface_b","surface_c"][i],row.material.albedo_texture)
+		spans[i]=row.tileMeters
+		if row.material.normal_enabled:
+			mat.set_shader_parameter(["normal_a","normal_b","normal_c"][i],row.material.normal_texture)
+		else:
+			relief=false
+	mat.set_shader_parameter("tile_metres",spans)
+	mat.set_shader_parameter("relief_enabled",relief)
 	_prop_materials[key]=mat
 	return mat
 
