@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-149A.1",
+  "release": "GODOT-149A.2",
   "distributionBase": "82b7de7334c72f74e241371eab13ee1ec46c31a3",
   "sourceBase": "fbed59291ff128a60aee88dcf3e651bf24e82c74",
-  "sourceCommit": "3851fa96a6325757719faedaf844febb35be7a95",
+  "sourceCommit": "0498b758cb3e39a1e6c514e47d1ea36f7db96164",
   "promote": true,
   "criticalSuites": [
     "tests/integration_qa_v2/obsidian_menus_149a.gd",
