@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="40">
+<defs>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#07140f"/><stop offset=".08" stop-color="#304439"/><stop offset=".2" stop-color="#1e3129"/><stop offset=".73" stop-color="#10211c"/><stop offset=".94" stop-color="#1d3024"/><stop offset="1" stop-color="#050806"/></linearGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#9b8559"/><stop offset=".09" stop-color="#65553b"/><stop offset=".33" stop-color="#c2a46a"/><stop offset=".66" stop-color="#514531"/><stop offset=".94" stop-color="#967643"/><stop offset="1" stop-color="#534435"/></linearGradient>
+</defs>
+<path d="M1 6 6 1H84L89 6V34L84 39H6L1 34Z" stroke="#050a09" stroke-width="2" fill="url(#stone)"/>
+<path d="M1.5 6 6 1.5H84L88.5 6V34L84 38.5H6L1.5 34Z" stroke="url(#rim)" fill="none"/>
+<path d="M4 12 4 7 8 4H82L86 7V12 M4 28V33L8 36H82L86 33V28" stroke="#dabe88" opacity=".29" fill="none"/>
+<path d="M2 11 7 6 15 2 7 3 3 7Z M88 11 83 6 75 2 83 3 87 7Z M2 29 7 34 15 38 7 37 3 33Z M88 29 83 34 75 38 83 37 87 33Z" fill="url(#rim)"/>
+</svg>

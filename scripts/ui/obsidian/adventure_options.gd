@@ -42,6 +42,7 @@ func build(back: Callable) -> void:
 	_general_tab = Style.button(nav,"General",_page.bind(false))
 	_graphics_tab = Style.button(nav,"Gráficos",_page.bind(true))
 	for tab in [_general_tab,_graphics_tab]:
+		Style.Jade.tab(tab)
 		tab.toggle_mode = true
 		tab.custom_minimum_size.y = 44
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL

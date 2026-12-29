@@ -1,7 +1,7 @@
 extends Control
 
 signal action_requested(request: Dictionary)
-const Style = preload("../ui/secondary_menu_style.gd")
+const Style = preload("../ui/obsidian/menu.gd")
 const Classes = preload("../character/class_catalog.gd")
 const BACKDROP = preload("../../assets/edran_front_menu/refugio.svg")
 const MARK = preload("../../assets/edran_front_menu/edran.svg")
@@ -17,7 +17,7 @@ var quit_revision := -1
 var return_kind := "continue"
 
 func _ready()->void:
-	theme=Style.theme()
+	theme=Style.Jade.theme(true)
 	var background:=TextureRect.new()
 	background.texture=BACKDROP
 	background.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
@@ -42,6 +42,9 @@ func _ready()->void:
 	logo.custom_minimum_size.y=72
 	column.add_child(logo)
 	column.add_child(summary)
+	summary.add_theme_color_override("font_color",Style.ACCENT)
+	summary.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	summary.add_theme_font_override("font",Style.Jade.DISPLAY)
 	summary.custom_minimum_size.y=48
 	summary.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	summary.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
@@ -50,8 +53,11 @@ func _ready()->void:
 	for kind in ACTIONS:
 		var b:=Button.new()
 		b.text=ACTIONS[kind]
+		b.custom_minimum_size.y=40
+		b.add_theme_font_override("font",Style.Jade.DISPLAY)
+		b.add_theme_font_size_override("font_size",18)
 		if kind=="continue":
-			b.add_theme_stylebox_override("normal",Style.box(Color("#61462f"),Style.ACCENT,9))
+			Style.Jade.action(b)
 		elif kind=="expedition":
 			b.add_theme_stylebox_override("normal",Style.box(Color("#233e3e"),Color("#80b8a5"),10))
 			b.tooltip_text="Siete clases · Botín y habilidades · Guardado separado de la campaña"

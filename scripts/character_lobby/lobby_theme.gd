@@ -1,27 +1,28 @@
 extends RefCounted
-const INK:=Color("#eee5d5")
-const MUTED:=Color("#b5c1c9")
-const GOLD:=Color("#dec18c")
-const BG:=Color("#101820")
-const PANEL:=Color("#202b34")
-const LINE:=Color("#455660")
+const Jade=preload("res://scripts/ui/obsidian/skin.gd")
+const INK:=Jade.WHITE
+const MUTED:=Jade.SOFT
+const GOLD:=Jade.GOLD
+const BG:=Jade.INK
+const PANEL:=Jade.TILE
+const LINE:=Color("#9e8055")
 
 static func box(fill:Color,edge:Color,width:int=1,pad:int=8) -> StyleBoxFlat:
 	var s:=StyleBoxFlat.new()
 	s.bg_color=fill
 	s.border_color=edge
 	s.set_border_width_all(width)
-	s.set_corner_radius_all(7)
+	s.set_corner_radius_all(2)
 	s.set_content_margin_all(pad)
 	return s
 
 static func theme() -> Theme:
-	var t:=Theme.new()
+	var t:=Jade.theme(true).duplicate() as Theme
 	t.default_font_size=15
 	t.set_color("font_color","Label",INK)
 	for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]: t.set_color(state,"Button",INK)
 	t.set_color("font_disabled_color","Button",Color("#89949b"))
-	t.set_stylebox("normal","Button",box(PANEL,LINE,1,6))
+	t.set_stylebox("normal","Button",Jade.plate(Jade.KEY,15,9,6))
 	t.set_stylebox("hover","Button",box(Color("#293b45"),GOLD,1,6))
 	t.set_stylebox("pressed","Button",box(Color("#384443"),GOLD,2,6))
 	t.set_stylebox("disabled","Button",box(Color("#17212a"),Color("#34424b"),1,6))

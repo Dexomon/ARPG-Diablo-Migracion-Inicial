@@ -40,7 +40,7 @@ func _ready()->void:
 	var top:=HBoxContainer.new()
 	body.add_child(top)
 	var title:=Style.label("Habilidades",23,Style.BRONZE)
-	Style.Jade.heading(title,30)
+	Style.Jade.plaque(title,30)
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	top.add_child(title)
 	var close:=Button.new()

@@ -35,7 +35,7 @@ func _ready() -> void:
 	var top := HBoxContainer.new()
 	stack.add_child(top)
 	heading = Style.label("FICHA DEL PERSONAJE",21,Style.BRONZE)
-	Style.Jade.heading(heading,30)
+	Style.Jade.plaque(heading,28)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(heading)
 	close_button = Button.new()
@@ -51,13 +51,18 @@ func _ready() -> void:
 	stack.add_child(summary)
 	for row in [["dps","DAÑO / S EST."],["hp","VIDA ACTUAL"],["armor","ARMADURA"],["resistance","RESISTENCIA"]]:
 		var card := PanelContainer.new()
-		card.add_theme_stylebox_override("panel",Style.frame(Style.INK,Style.Jade.LINE,8))
+		card.add_theme_stylebox_override("panel",Style.frame(Color("#091b17ed"),Color("#977a4e"),8))
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		summary.add_child(card)
 		var body := VBoxContainer.new()
 		card.add_child(body)
-		body.add_child(Style.label(row[1],12,Style.MUTED))
+		var caption := Style.label(row[1],13,Style.BRONZE)
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caption.add_theme_font_override("font",Style.Jade.DISPLAY)
+		body.add_child(caption)
 		var value := Style.label("—",21,Style.TEXT)
+		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		value.add_theme_color_override("font_color",Style.Jade.JADE if row[0]=="hp" else Style.TEXT)
 		body.add_child(value)
 		cards[row[0]] = value
 	scroll = ScrollContainer.new()
@@ -95,14 +100,19 @@ func _ready() -> void:
 			page.add_child(section)
 		var rows := VBoxContainer.new()
 		section.add_child(rows)
-		rows.add_child(Style.label(group[0],15,Style.BRONZE))
+		var subtitle := Style.label(group[0],17,Style.BRONZE)
+		subtitle.add_theme_font_override("font",Style.Jade.DISPLAY)
+		rows.add_child(subtitle)
+		rows.add_child(HSeparator.new())
 		for row in group[1]:
 			var line := HBoxContainer.new()
 			rows.add_child(line)
+			if rows.get_child_count() % 2 == 1:
+				line.draw.connect(_stripe.bind(line))
 			var label := Style.label(row[1],13)
 			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			line.add_child(label)
-			var value := Style.label("—",14)
+			var value := Style.label("—",14,Style.Jade.JADE)
 			value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			line.add_child(value)
 			values[row[0]] = value
@@ -115,6 +125,9 @@ func _ready() -> void:
 	panel.hide()
 	get_viewport().size_changed.connect(_fit)
 	_fit()
+
+static func _stripe(line: Control) -> void:
+	line.draw_rect(Rect2(Vector2(-4,-2),line.size+Vector2(8,4)),Color("#91edbf10"))
 
 func _fit() -> void:
 	Style.fit_centered(panel,Vector2(850,510))

@@ -15,6 +15,10 @@ const GLASS := Color("#081412ab")
 const LINE := Color("#829c9370")
 const SELECTED := Color("#344534")
 const CLEAR := Color.TRANSPARENT
+const RIM = preload("res://assets/edran_149a/rim.svg")
+const ARCH = preload("res://assets/edran_149a/arch.svg")
+const KEY = preload("res://assets/edran_149a/key.svg")
+static var _rim: StyleBoxTexture
 static var _themes := {}
 static var _veil: GradientTexture2D
 
@@ -51,11 +55,51 @@ static func _gold_button(stops: PackedColorArray) -> StyleBoxTexture:
 	face.content_margin_right = 18
 	return face
 
+# El corte de las esquinas no altera el área mínima ni la zona que recibe clics.
+static func plate(texture: Texture2D, side: int, cap: int, pad: int, tint: Color = Color.WHITE) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = texture
+	style.modulate_color = tint
+	style.set_texture_margin(SIDE_LEFT,side)
+	style.set_texture_margin(SIDE_RIGHT,side)
+	style.set_texture_margin(SIDE_TOP,cap)
+	style.set_texture_margin(SIDE_BOTTOM,cap)
+	style.set_content_margin_all(pad)
+	return style
+
+static func frame(surface: Control) -> void:
+	if _rim == null:
+		_rim = plate(RIM,74,74,0)
+		_rim.draw_center = false
+	_rim.draw(surface.get_canvas_item(),Rect2(Vector2.ZERO,surface.size))
+
+static func plaque(title: Label, pixels: int = 30) -> void:
+	heading(title,pixels)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.clip_text = true
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.add_theme_color_override("font_color",GOLD)
+	title.add_theme_stylebox_override("normal",plate(ARCH,80,7,0))
+	title.resized.connect(_fit_title.bind(title))
+	_fit_title(title)
+
+static func _fit_title(title: Label) -> void:
+	# No comprimir las alas sobre títulos largos o traducidos.
+	var style := title.get_theme_stylebox("normal") as StyleBoxTexture
+	if style == null: return
+	var glyphs := title.get_theme_font("font").get_string_size(title.text,HORIZONTAL_ALIGNMENT_LEFT,-1,title.get_theme_font_size("font_size")).x
+	var wings := clampi(int((title.size.x-glyphs)*.5)-6,0,80)
+	style.texture = ARCH if wings >= 80 else KEY
+	var margin := 80 if wings >= 80 else 15
+	style.set_texture_margin(SIDE_LEFT,margin)
+	style.set_texture_margin(SIDE_RIGHT,margin)
+
 static func _buttons(t: Theme, pad: int) -> void:
 	for kind in ["Button", "OptionButton", "CheckButton", "CheckBox"]:
 		var plain: bool = kind in ["CheckButton","CheckBox"]
-		t.set_stylebox("normal", kind, box(CLEAR if plain else TILE, CLEAR if plain else LINE, pad))
-		t.set_stylebox("hover", kind, _band(Color("#1b3630"), GOLD, pad))
+		t.set_stylebox("normal", kind, box(CLEAR,CLEAR,pad) if plain else plate(KEY,15,9,pad))
+		t.set_stylebox("hover", kind, plate(KEY,15,9,pad,Color(1.55,1.55,1.35)))
 		t.set_stylebox("pressed", kind, _band(SELECTED, GOLD, pad))
 		t.set_stylebox("hover_pressed", kind, _band(SELECTED, GOLD, pad, 3))
 		t.set_stylebox("disabled", kind, box(Color("#0b1514c9"), Color("#34413c"), pad))
@@ -80,13 +124,14 @@ static func _buttons(t: Theme, pad: int) -> void:
 	for key in ["font_color","font_focus_color","font_hover_color","font_pressed_color","font_hover_pressed_color"]:
 		t.set_color(key,"ObsidianAction",INK)
 	t.set_type_variation("ObsidianTab","Button")
-	t.set_stylebox("normal","ObsidianTab",_band(CLEAR, LINE, 8, 1))
+	t.set_stylebox("normal","ObsidianTab",plate(KEY,15,9,8,Color("#b1bcae")))
 	t.set_stylebox("hover","ObsidianTab",_band(GLASS, WHITE, 8))
-	t.set_stylebox("pressed","ObsidianTab",_band(GLASS, GOLD, 8, 3))
-	t.set_stylebox("hover_pressed","ObsidianTab",_band(GLASS, GOLD, 8, 3))
+	t.set_stylebox("pressed","ObsidianTab",_band(SELECTED, GOLD, 8, 3))
+	t.set_stylebox("hover_pressed","ObsidianTab",_band(SELECTED, GOLD, 8, 3))
 	t.set_color("font_color","ObsidianTab",SOFT)
 	t.set_type_variation("ObsidianClose","Button")
-	t.set_stylebox("normal","ObsidianClose",box(CLEAR,CLEAR,8,0))
+	t.set_stylebox("normal","ObsidianClose",box(Color("#361f1b"),Color("#ae804b"),8))
+	t.set_stylebox("hover","ObsidianClose",box(Color("#593126"),GOLD,8))
 
 static func theme(compact: bool = false) -> Theme:
 	if _themes.has(compact):
@@ -98,7 +143,7 @@ static func theme(compact: bool = false) -> Theme:
 	for kind in ["HScrollBar","VScrollBar"]:
 		t.set_stylebox("scroll",kind,box(INK,LINE,5))
 		t.set_stylebox("scroll_focus",kind,box(INK,GOLD,5))
-		t.set_stylebox("grabber",kind,box(Color("#437564"),SOFT,5))
+		t.set_stylebox("grabber",kind,box(Color("#876a43"),Color("#c9a568"),5))
 		t.set_stylebox("grabber_highlight",kind,box(SELECTED,GOLD,5))
 		t.set_stylebox("grabber_pressed",kind,box(GOLD,WHITE,5))
 	t.set_stylebox("slider","HSlider",box(INK,LINE,4))
@@ -145,8 +190,8 @@ static func theme(compact: bool = false) -> Theme:
 	t.set_constant("icon_margin","ItemList",6)
 	t.set_stylebox("panel","TabContainer",box(GLASS,CLEAR,10,0))
 	for kind in ["TabBar","TabContainer"]:
-		t.set_stylebox("tab_selected",kind,_band(GLASS,GOLD,9,3))
-		t.set_stylebox("tab_unselected",kind,_band(CLEAR,LINE,9,1))
+		t.set_stylebox("tab_selected",kind,_band(SELECTED,GOLD,9,3))
+		t.set_stylebox("tab_unselected",kind,plate(KEY,15,9,9,Color("#bec8ba")))
 		t.set_stylebox("tab_hovered",kind,_band(GLASS,WHITE,9))
 		t.set_color("font_selected_color",kind,GOLD)
 		t.set_color("font_unselected_color",kind,SOFT)
@@ -175,7 +220,7 @@ static func landscape(surface: Control) -> void:
 		_veil = _gradient(PackedColorArray([
 			Color("#020b09ad"),Color("#03100c98"),Color("#020a09a3")]),false)
 	surface.draw_texture_rect(_veil,Rect2(Vector2.ZERO,area),false)
-	surface.draw_rect(Rect2(Vector2.ZERO,area),LINE,false,1.0)
+	frame(surface)
 
 static func mount(surface: PanelContainer, padding: int = 18, compact: bool = false) -> void:
 	surface.theme = theme(compact)

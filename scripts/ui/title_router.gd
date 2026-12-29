@@ -1,6 +1,7 @@
 extends Control
 const Look = preload("res://scripts/character/appearance.gd")
 ## Owns actual navigation, settings and creation. Views never write files.
+const Arrival=preload("res://scripts/ui/obsidian/arrival.gd")
 const Cover=preload("res://scenes/front_menu/cover.tscn")
 const Options=preload("res://scenes/front_menu/options.tscn")
 const Lobby=preload("res://scenes/character_lobby/character_lobby.tscn")
@@ -146,7 +147,23 @@ func _launch(id:String,admin:bool=false)->bool:
 	ProjectSettings.set_setting(CLASS_SETTING,cls)
 	ProjectSettings.set_setting("edran/session_character_id",id if not admin and _saving else "")
 	if not admin: ProjectSettings.set_setting("edran/last_title_session",true)
+	var arrival := Arrival.new()
+	add_child(arrival)
+	# La carga sincrónica debe empezar después de que se vea el panel.
+	# En headless no hay imagen que presentar.
+	if DisplayServer.get_name()=="headless":
+		return _enter_scene(admin,arrival)
+	RenderingServer.frame_post_draw.connect(_after_draw.bind(admin,arrival),CONNECT_ONE_SHOT)
+	return true
+
+func _after_draw(admin:bool,arrival:Control)->void:
+	_enter_scene.call_deferred(admin,arrival)
+
+func _enter_scene(admin:bool,arrival:Control)->bool:
+	if not is_inside_tree(): return false
 	if get_tree().change_scene_to_file(ADMIN_SCENE if admin else PLAY_SCENE)!=OK:
+		arrival.queue_free()
+		ProjectSettings.set_setting("edran/open_admin_on_entry",false)
 		_launching=false
 		ProjectSettings.set_setting("edran/temporary_character",{})
 		_show(page,"No se pudo iniciar la escena.")
