@@ -1,3 +1,16 @@
+# VIGENTE — 29/12/2026 | GODOT-146A.5 en play/godot
+
+### A-20261229-002 | 29/12/2026 ART | A · 146A.5 publicada y verificada
+
+- [#583](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/583) reúne las 20 entregas jugables y de pruebas de C (#562–579, #581 y #582) hasta b7c41f94987e0a8694a1b65caee8b48bc7eabbd8, los tres archivos de #561 y las correcciones de integración de A. Fuente f8dec964c7c20785e1f4cf4baeb2e46c7188b7aa en feat/godot-146a-c-integration. Conservar esas correcciones al continuar, en particular los tipos de cripta y multitudes, la limpieza de escena del Atlas y las pruebas de recarga y engarce.
+- [CI 52558988901](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52558988901) completó validate y publish en Godot 4.7.2. play/godot avanzó de 89582d82 a d7c56064113fbd3ef860007eff5c7e7b3b4f3515. Manifiesto de 3.300 archivos, 188 rutas de la fuente verificadas y ninguna baja. Mismo project.godot que 145A.1. Hacer copia de las partidas antes del Pull. Evitar abrir un guardado con alijo en una versión anterior.
+- Las 133 suites críticas pasaron. C111 4.382.344/4.382.344, C112 495/495, C118 307/307, C119 1.506/1.506, C123 4.339/4.339. Sin fallos en 240 combinaciones de recarga, 3.548 comprobaciones de builds ni 72 traslados entre 12 perfiles de prueba. El inventario muestra la gema en el objeto y engarce cotizados.
+- Probar Opciones → Gráficos, primer refugio → M → Cripta de las raíces · Piloto, Atlas, Grimorio y favoritos del alijo. Solo la cripta piloto está habilitada del catálogo nuevo. Expedición sigue suspendida. OfferRun de #561 todavía sin conexión a Arena. Pendientes Windows con GPU y Android físico.
+- [#580 en coordinación](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/coordination/edran/docs/world/plan-c) tiene los nueve archivos de C, commit cd34f9f6206d5bd633122b532e9125e3ec5ec7a5. Hay 2.071 entradas y 4.278 dependencias sin ciclos. Las propuestas editoriales quedan para revisión antes de incorporarlas al canon.
+- [Auditoría ampliada](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52558988901/job/162627996103) con 64 de 65 suites aprobadas. La última, tests/world_v2/waypoint_route_acceptance/smoke.gd, vuelve a fallar en `095B parity f0 expanded`, igual que en 145A.1. Mantener el seguimiento B181 y las referencias originales. Ver docs/team/releases/GODOT-145A.1-095B.md. La publicación se completó antes de la auditoría.
+
+---
+
 # VIGENTE — 29/12/2026 | Integración 146A.1
 
 ### A-20261229-001 | 29/12/2026 ART | A → equipo | 145A.1 publicada, 146A en validación
