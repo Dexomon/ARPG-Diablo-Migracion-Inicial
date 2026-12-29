@@ -1,8 +1,8 @@
 {
-  "release": "GODOT-146A.1",
+  "release": "GODOT-146A.2",
   "distributionBase": "89582d82a5e5ace02ab30b625b05a6f7b6cadd32",
   "sourceBase": "85de20c334948c26eeccb8ca53fd979a9ffc676b",
-  "sourceCommit": "43f719694da61fa64fcca4a3370c4dbd93c0e838",
+  "sourceCommit": "c9f4dad314f6d16c56f2858b8483f06d46348ce1",
   "promote": true,
   "criticalSuites": [
     "tests/integration_qa_v2/c105_forest.gd",
