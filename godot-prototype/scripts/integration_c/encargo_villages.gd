@@ -578,7 +578,9 @@ class Dialogue extends CanvasLayer:
 	func _ready() -> void:
 		layer = 15
 		process_mode = Node.PROCESS_MODE_ALWAYS
-		panel = Style.dialogue(self)
+		panel = Style.panel(self)
+		get_viewport().size_changed.connect(_fit_dialogue)
+		_fit_dialogue()
 		_content = Style.stack(panel,"Voces de la plaza","Esc · Despedirse","")
 		panel.hide()
 
@@ -608,6 +610,9 @@ class Dialogue extends CanvasLayer:
 	func _focus_latest() -> void:
 		if is_instance_valid(_close_button) and _close_button.is_inside_tree() and panel.visible:
 			_close_button.grab_focus()
+
+	func _fit_dialogue() -> void:
+		Style.fit_dialogue(panel)
 
 	func toggle() -> void:
 		panel.visible = not panel.visible

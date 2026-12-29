@@ -6,7 +6,9 @@ var _body: VBoxContainer
 
 func _ready() -> void:
 	layer = 14
-	panel = Style.dialogue(self)
+	panel = Style.panel(self)
+	get_viewport().size_changed.connect(_fit_dialogue)
+	_fit_dialogue()
 	panel.hide()
 	_body = Style.stack(panel,"Encuentros del camino","Esc · Volver al camino","")
 
@@ -15,6 +17,9 @@ func configure(data: Dictionary) -> void:
 		_body.remove_child(child)
 		child.queue_free()
 	present(_body,data,panel.hide)
+
+func _fit_dialogue() -> void:
+	Style.fit_dialogue(panel)
 
 func toggle() -> void:
 	panel.visible = not panel.visible

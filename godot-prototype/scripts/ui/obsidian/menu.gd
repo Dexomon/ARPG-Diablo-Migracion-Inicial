@@ -25,14 +25,7 @@ static func panel(owner: CanvasLayer) -> PanelContainer:
 
 # Conversaciones secundarias dejan visible el entorno. El cuerpo conserva
 # el scroll de stack y la salida permanece fuera del área desplazable.
-static func dialogue(owner: CanvasLayer) -> PanelContainer:
-	var p := panel(owner)
-	var fit := _fit_dialogue.bind(p)
-	owner.get_viewport().size_changed.connect(fit)
-	fit.call()
-	return p
-
-static func _fit_dialogue(p: PanelContainer) -> void:
+static func fit_dialogue(p: PanelContainer) -> void:
 	var screen := p.get_viewport_rect().size
 	var inset := maxf(14,(screen.x-940)*.5)
 	p.offset_left = inset

@@ -24,6 +24,8 @@ func run() -> void:
 	var pause := Pause.new()
 	var sheet := Sheet.new()
 	var talk := Talk.new()
+	var other := Talk.new()
+	root.add_child(other)
 	var arrival := Arrival.new()
 	for view in [pause,sheet,talk,arrival]:
 		root.add_child(view)
@@ -59,10 +61,13 @@ func run() -> void:
 		await settle()
 		var close := talk.panel.find_child("Dismiss",true,false) as Button
 		check(bounds.encloses(talk.panel.get_global_rect()),"Diálogo dentro de la ventana")
+		check(other.panel.get_global_rect()==talk.panel.get_global_rect(),"Dos ventanas independientes")
 		check(talk.panel.size.x<=940 and talk.panel.position.y>0,"Encuadre inferior")
 		check(bounds.encloses(close.get_global_rect()),"Salir incluso con diálogo largo")
 		close.pressed.emit()
 		check(not talk.panel.visible,"Cerrar la charla")
-	for view in [pause,sheet,talk,arrival]: view.free()
+	for view in [pause,sheet,talk,arrival,other]: view.free()
+	root.size = Vector2i(960,540)
+	await settle()
 	print("149A menús ",checks-failed,"/",checks)
 	quit(int(failed>0))
