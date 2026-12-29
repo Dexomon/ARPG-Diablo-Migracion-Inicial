@@ -8,6 +8,7 @@ var menu_button:Button
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const Skills = preload("res://scripts/abilities/catalog.gd")
 const GroundLootLabel = preload("res://scripts/presentation_v2/loot_pickup_readability/ground_label.gd")
+const Jade = preload("res://scripts/ui/obsidian/skin.gd")
 const Style = preload("res://scripts/ui/hud_theme.gd")
 const FieldHUD = preload("res://scripts/expeditions_c/field_hud.gd")
 var shared_combat_bar: FieldHUD
@@ -110,8 +111,17 @@ func _ready() -> void:
 	identity.add_child(return_button)
 	return_button.hide()
 	var objective := _frame(_root,Control.PRESET_TOP_RIGHT,Vector4(-310,16,-16,98))
-	objective.add_child(Style.label("OBJETIVO",14,Style.BRONZE))
-	quest_label = Style.label("",15)
+	var parchment := Jade.box(Color("#04110dd6"),Color("#bc995c"),10,0)
+	parchment.border_width_right = 2
+	(objective.get_parent() as PanelContainer).add_theme_stylebox_override("panel",parchment)
+	var quest_title := Style.label("OBJETIVO",15,Jade.GOLD)
+	quest_title.add_theme_font_override("font",Jade.DISPLAY)
+	quest_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	objective.add_child(quest_title)
+	quest_label = Style.label("",15,Jade.WHITE)
+	quest_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	quest_label.add_theme_color_override("font_shadow_color",Color.BLACK)
+	quest_label.add_theme_constant_override("shadow_offset_y",1)
 	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	quest_label.max_lines_visible=3
 	quest_label.mouse_filter=Control.MOUSE_FILTER_PASS

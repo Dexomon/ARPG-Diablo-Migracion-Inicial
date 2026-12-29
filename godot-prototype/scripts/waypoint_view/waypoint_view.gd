@@ -71,7 +71,7 @@ func _build()->void:
 	var header:=HBoxContainer.new();main.add_child(header)
 	Obsidian.Signs.emblem(header,"travel",34)
 	var heading:=_label(header,"Title","Piedras de tránsito",24,GOLD);heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	Obsidian.heading(heading,30)
+	Obsidian.plaque(heading,30)
 	Obsidian.close(_button(header,"Close","Cerrar · Esc",func()->void:close_requested.emit()))
 	_context=_label(main,"Context","",15,MUTED)
 	_context.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS

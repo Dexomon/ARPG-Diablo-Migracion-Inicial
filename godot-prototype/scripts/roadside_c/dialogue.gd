@@ -7,6 +7,8 @@ var _body: VBoxContainer
 func _ready() -> void:
 	layer = 14
 	panel = Style.panel(self)
+	get_viewport().size_changed.connect(_fit_dialogue)
+	_fit_dialogue()
 	panel.hide()
 	_body = Style.stack(panel,"Encuentros del camino","Esc · Volver al camino","")
 
@@ -16,13 +18,16 @@ func configure(data: Dictionary) -> void:
 		child.queue_free()
 	present(_body,data,panel.hide)
 
+func _fit_dialogue() -> void:
+	Style.fit_dialogue(panel)
+
 func toggle() -> void:
 	panel.visible = not panel.visible
 
 static func present(parent: VBoxContainer, data: Dictionary, back: Callable) -> void:
 	var story := Style.section(parent,data.speaker,false)
 	Style.label(story,data.title,Style.ACCENT,24)
-	Style.label(story,"«%s»"%data.text,Style.INK,19)
+	Style.speech(story,data.text)
 	if data.phase == "camp":
 		var fire := Style.section(parent,"Junto al fuego · "+data.place,false)
 		var reply := Style.label(fire,"",Style.GOOD,18)
