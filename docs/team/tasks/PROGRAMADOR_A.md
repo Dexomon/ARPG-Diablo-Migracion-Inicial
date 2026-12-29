@@ -1,3 +1,15 @@
+# VIGENTE — 29/12/2026 | GODOT-147A.1 en play/godot
+
+### A-20261229-003 | 29/12/2026 ART | A · 147A.1 publicada y verificada
+
+- [#584](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/584) desde 146A.5. Fuente 4f897ffe0fe9f64d9d9e377b60605ae8e922abe5 en feat/godot-147a-admin-skills-transit. [play/godot](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/commit/9bb1b1e48835a67f2d586691958407f399beb116) avanzó de d7c56064 a 9bb1b1e48835a67f2d586691958407f399beb116. Siete archivos coincidentes con la fuente, mismo project.godot y ninguna baja del manifiesto.
+- El Grimorio del mapa normal consultaba solo refugio y laboratorio. Ahora el Admin activo permite equipar habilidades y cambiar runas en la misma escena. Se conservan nivel, revisión de barra, restricciones de transición y modo de consulta normal.
+- Pausa → Admin → Teletransportador · todos los destinos → Aplicar en esta partida. Acercarse a una piedra y elegir el acto en Pueblos y refugios. Activar Regiones para ver los siete mapas del acto. Son 25 pueblos, cinco refugios y 35 regiones. El acceso se puede aplicar solo a la red, sin modificar el nivel ni los requisitos de puertas normales. La sesión de Admin no guarda cambios. Expedición sigue desactivada.
+- [Godot 4.7.2 en CI](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52565034112) con 133/133 suites críticas. Admin 55/55 con cambios 1 → 70 → 1 → 70 en campo y perfil anterior intacto. Recorrido de la red 113/113 y tránsito 25/25. Godot 4.8 local con paneles aislados y datos de prueba verificó 266 asignaciones y 266 bloqueos por nivel en las siete clases. El mapa permitió seleccionar los 65 destinos en 960×540, 1280×720 y 1920×1080. Pendiente prueba visual en Windows.
+- [Auditoría ampliada](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52565034112/job/162650073969) con 64/65. Persiste la diferencia de firmas de geometría en `095B parity f0 expanded` de World V2 observada en 145A.1 y 146A.5. Conservar el seguimiento B181. Las pruebas de viaje de la partida normal pasaron.
+
+---
+
 # VIGENTE — 29/12/2026 | GODOT-146A.5 en play/godot
 
 ### A-20261229-002 | 29/12/2026 ART | A · 146A.5 publicada y verificada
