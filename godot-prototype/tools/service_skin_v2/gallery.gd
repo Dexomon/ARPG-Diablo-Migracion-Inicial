@@ -1,13 +1,13 @@
 extends Control
 ## Visual fixture only, never creates gameplay actions or accesses inventory.
-const Skin=preload("res://scripts/presentation_v2/service_skin/service_skin.gd")
+const ServiceSkin=preload("res://scripts/presentation_v2/service_skin/service_skin.gd")
 const PAGES=[
 	["Mercader",["Comprar","Vender","Recomprar"],["buy","sell","buyback"]],
 	["Herrero",["Fabricar","Reciclar","Mejorar"],["craft","salvage","upgrade"]],
 	["Joyero",["Engarzar","Combinar","Extraer","Añadir hueco"],["insert","combine","remove","socket"]],
 	["Alijo",["Alijo"],["stash"]],
 	["Cubo",["Cubo"],["cube"]]]
-var skin:=Skin.new()
+var skin:=ServiceSkin.new()
 var scale_factor:=1.0
 var pages:Array[Button]=[]
 var tabs:Array[Button]=[]
