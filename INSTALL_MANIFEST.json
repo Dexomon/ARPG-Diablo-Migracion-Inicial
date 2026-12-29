@@ -1,6 +1,6 @@
 {
   "schema": "edran-assembly-1",
-  "gameplayCommit": "0498b758cb3e39a1e6c514e47d1ea36f7db96164",
+  "gameplayCommit": "8b0cfc6f449fdda987c94cafda107ce1b4597e03",
   "coreCommit": "fe413008f29d69f64fd4de74dca5d09ed27146ec",
   "lootCoreCommit": "cd0330d55d4757230e53c990bb5510072c55538e",
   "dungeonCoreCommit": "fea99bdcb1dbdbfa32238c4bd0fdd3d7d01f231a",
@@ -1512,6 +1512,7 @@
     "docs/PLAYTEST_GODOT-148A.1.md": "b0cd2f71cad2995d7554c2ccd65bdc0726cd2b53690d794177e5126d5eb34e9d",
     "docs/PLAYTEST_GODOT-148A.2.md": "3e0d768e26629a51f00eb936ac45b97ce9a23eff06785803c599e0ce5b65c46d",
     "docs/PLAYTEST_GODOT-149A.2.md": "c583d7f29b0cfd97957a06e46e450b7deb918d396cf5955179269ca87207f3d3",
+    "docs/PLAYTEST_GODOT-150A.1.md": "49c6a0cbd9b1b7ec8440ba5fcbc62f00fc7c527f23fae1bd68b6daa2f932bb94",
     "docs/arsenal_c/clases.jpg": "9221ccc8c7a42bf4783527d53366cf2393d3e56cba5727ca5ef64b33be5672cc",
     "docs/arsenal_c/criaturas.jpg": "1ab04585f615a8aaa5dcc4f77e6055309e291fb84222464147f1e17b32ff9c4f",
     "docs/arsenal_c/galeria.jpg": "7d23c00d544a2c3d74c011eaae4a46863d153c55a02030dd40b8e97cbe1caa83",
@@ -2716,6 +2717,7 @@
     "tests/integration_qa_v2/enemy_grounding.gd": "45eaa7553805d3dd012aa0db476757b2e048e22218f41ea407b977d246058381",
     "tests/integration_qa_v2/enemy_grounding.py": "f63eae6f6bc5e9d804412e6472b998f5bc7389860b6cc8d77f59b7d54bc84168",
     "tests/integration_qa_v2/enemy_models.gd": "1b418b570a555038eb0a70dfe3457a2e1e62d3f6c2f0c3f98afe268fcf8b2a12",
+    "tests/integration_qa_v2/export_aliases_150a.gd": "98559a523819d736102cad20025cf5175b0a04d9b14c4d4a00c2bd1844a2b022",
     "tests/integration_qa_v2/gem_drop_oracle.mjs": "c8a2e24a617bb2ec5355b277e822fd62d4faf6afbfaf9cf564676f8bfa60884e",
     "tests/integration_qa_v2/gem_drops.gd": "3ad75112f7b66c40a1d8779e00f3131390bb462a657c652ed5d20a2e9ec75229",
     "tests/integration_qa_v2/graphics_options.gd": "2685a83d1d91a82b9a6c20a1c7f1ee5dd46f6a55c3b8b9262a7f7140d49d8f90",
@@ -2854,7 +2856,7 @@
     "tests/presentation_v2/rig_extension/rig_extension_smoke.gd": "5c9b2317be22160f870eef7dddb71779f583e66b6158d0dd2a9c717b3b23eecf",
     "tests/presentation_v2/rigs/rig_oracle.mjs": "e49168d2c8c4b964b674bd23e5f199b4ba42c4f5b3c1eaf690982a313a89f56f",
     "tests/presentation_v2/rigs/rig_smoke.gd": "caa4e8bf74c07ff2a2d92a4274ea63bd187da6266feb3a848774fc4c7146406e",
-    "tests/presentation_v2/service_skin/skin_smoke.gd": "4e7a06965f22a8c1aaa0c6bcf55ea62a4b81bc4fcbbbc272a51b37a53a2ddbbe",
+    "tests/presentation_v2/service_skin/skin_smoke.gd": "c9dff4ed445a4202c3a5dcbc6dbab80fbb7198d8e037b80e843c189882c45800",
     "tests/presentation_v2/services/horde_fixture.json": "303b93b8659dc7c2af3f4b7b25f0c081153b7f2776af5919d1f7b2d087b97e03",
     "tests/presentation_v2/services/service_smoke.gd": "047dada4ae648baa560eec39bf40a6c4f3d948dc3b01bea6fb38265294f021cc",
     "tests/presentation_v2/skills/skill_oracle.mjs": "43a9f7ba236295fde94ec1e169a471d3db6649359188a7daeda5a5bed6b991a2",
@@ -3296,7 +3298,7 @@
     "tools/refuge_c/kit.py": "8854992965577af535da2cf6255ccf5c794d51e709a88b79288dd6067f4bb545",
     "tools/refuge_c/rooms.py": "aa0077f6daa9f81dbefa30ac15e7a78a9277dbd4464b635d4ace5d7397ad309f",
     "tools/rig_extension_v2/convert.mjs": "6918a29f8a6b6ffa4f3568902c63d71d2e6098c4314e6e3beec7a7b4b9e53c49",
-    "tools/service_skin_v2/gallery.gd": "d804163ddfe7f204a75e68ac55612281adcfa5d2105d883cc8b88dcd6a944c52",
+    "tools/service_skin_v2/gallery.gd": "02bd729747c47202bd3186cfc441ab35d18d0874dac8a917c28f8fba4af58509",
     "tools/service_skin_v2/gallery.tscn": "cb5f8ef59550c5aa83bb4842cd80d71ae92afc65aaaceccc66447b431eac5e07",
     "tools/service_skin_v2/oracle.mjs": "f2d01b4a0ecb64313a1b834fb463d09f6e26a772dd9b5221a32c1cfcc25d9857",
     "tools/skill_presentation_v2/gallery.gd": "88d1311e90342dccebbf2f3395b2d6caab44d33fa9f878de395d13b1d0fe3c85",
@@ -3328,7 +3330,7 @@
     "tools/world_v2/verify_import.mjs": "f60a6daf9e1dcc6ac912b2184427e28d038fa8521d0094b524dc0f060fa58611"
   },
   "distribution": "play/godot",
-  "gameplayRelease": "GODOT-149A.2",
+  "gameplayRelease": "GODOT-150A.1",
   "skillBaseSupported": 140,
   "skillRuneSupported": 700,
   "skillCorePlayable": "all_catalog_pilot",
@@ -3410,6 +3412,6 @@
   "lastUserPlaytestedDistribution": "88bd674f1f30d0702d34b80c657306cb7ffbd62d",
   "regionPopulation": "distributed_mixed_hordes_proximity_activation_and_dormancy",
   "creatureArt": "021D_missing_family_models_LOD1_roaming",
-  "previousDistribution": "82b7de7334c72f74e241371eab13ee1ec46c31a3",
+  "previousDistribution": "2826cf5a173f04830cf94ee1cdaac6297cb74bf1",
   "merchantPlayable": "transactional_common_uncommon_session_stock"
 }

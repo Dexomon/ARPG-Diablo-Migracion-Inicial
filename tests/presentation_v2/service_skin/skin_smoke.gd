@@ -1,5 +1,5 @@
 extends SceneTree
-const Skin=preload("res://scripts/presentation_v2/service_skin/service_skin.gd")
+const ServiceSkin=preload("res://scripts/presentation_v2/service_skin/service_skin.gd")
 const Gallery=preload("res://tools/service_skin_v2/gallery.gd")
 var failures:=0
 func check(ok:bool,message:String)->void:
@@ -9,7 +9,7 @@ func check(ok:bool,message:String)->void:
 func _initialize()->void:
 	call_deferred("run")
 func run()->void:
-	var skin:=Skin.new()
+	var skin:=ServiceSkin.new()
 	check(skin.warmup(),"resources")
 	for id in skin.ICONS: check(skin.icon(id)!=null,id)
 	check(skin.icon("unknown_fake")==null,"unknown")
