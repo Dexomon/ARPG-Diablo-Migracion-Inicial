@@ -1,16 +1,10 @@
 {
-  "release": "GODOT-146A.2",
+  "release": "GODOT-146A.3",
   "distributionBase": "89582d82a5e5ace02ab30b625b05a6f7b6cadd32",
   "sourceBase": "85de20c334948c26eeccb8ca53fd979a9ffc676b",
-  "sourceCommit": "c9f4dad314f6d16c56f2858b8483f06d46348ce1",
+  "sourceCommit": "06d02c7cd11d37cdc3d6eb5df2291b3c3f0c3bc2",
   "promote": true,
   "criticalSuites": [
-    "tests/integration_qa_v2/c105_forest.gd",
-    "tests/integration_qa_v2/c106_visit.gd",
-    "tests/integration_qa_v2/c107_catalog.gd",
-    "tests/integration_qa_v2/c108_receipts.gd",
-    "tests/integration_qa_v2/c111_crowd.gd",
-    "tests/integration_qa_v2/c112_aim.gd",
     "tests/integration_qa_v2/c118_atlas.gd",
     "tests/integration_qa_v2/c119_slots.gd",
     "tests/integration_qa_v2/c120_cards.gd",
@@ -20,6 +14,11 @@
     "tests/integration_qa_v2/c124_recharge.gd",
     "tests/integration_qa_v2/c125_builds.gd",
     "tests/integration_qa_v2/c126_stash.gd",
+    "tests/integration_qa_v2/c105_forest.gd",
+    "tests/integration_qa_v2/c106_visit.gd",
+    "tests/integration_qa_v2/c107_catalog.gd",
+    "tests/integration_qa_v2/c108_receipts.gd",
+    "tests/integration_qa_v2/c112_aim.gd",
     "tests/integration_qa_v2/emissive_bloom.gd",
     "tests/integration_qa_v2/graphics_options.gd",
     "tests/integration_qa_v2/regional_cover.gd",
@@ -137,7 +136,8 @@
     "tests/regional_gameplay/settlement_events_a.gd",
     "tests/regional_gameplay/families_smoke.gd",
     "tests/integration_qa_v2/settlement_network_tour_a.gd",
-    "tests/regional_event_core/events_smoke.gd"
+    "tests/regional_event_core/events_smoke.gd",
+    "tests/integration_qa_v2/c111_crowd.gd"
   ],
   "auditSuites": [
     "tests/world_v2/regional_difficulty_projection/smoke.gd",
