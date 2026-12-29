@@ -1,5 +1,9 @@
 shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+#include "res://scripts/world_detail/normal_projection.gdshaderinc"
+uniform sampler2D surface_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform bool flat_detail;
+uniform bool relief_enabled = false;
 uniform vec4 ground_color : source_color = vec4(.2,.25,.2,1.);
 uniform vec4 accent_color : source_color = vec4(.4,.45,.3,1.);
 uniform vec4 road_color : source_color = vec4(.4,.35,.26,1.);
@@ -48,7 +52,15 @@ void fragment() {
 		float strata=sin(p.y*10.+noise2(p*1.8)*4.);
 		col*=.85+.15*smoothstep(-.7,.4,strata);
 	}
-	if(detail_texture_available){col *= mix(vec3(1.), texture(surface_tex,p/texture_span).rgb*1.7,.42);}
+	if (detail_texture_available) {
+		vec3 base = normalize(world_normal);
+		vec3 w = projection_weights(base);
+		vec3 coords = world_pos / texture_span;
+		col *= mix(vec3(1.0), tile_color(surface_tex, coords, w) * 1.7, 0.42);
+		if (!flat_detail && relief_enabled) {
+			NORMAL = mat3(VIEW_MATRIX) * raised_normal(base, tile_relief(surface_normal, coords, w), 0.65);
+		}
+	}
 	ALBEDO=col;
 	ROUGHNESS=.92;
 }

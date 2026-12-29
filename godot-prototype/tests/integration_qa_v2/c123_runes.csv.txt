@@ -1,0 +1,158 @@
+batch,task,skill,index,level,name,modifiers,baseCost,cost,baseCooldown,cooldown
+1,RU-guerrero-0-3,guerrero/0,3,23,Expansivo,"{""cost"":1.15,""r"":1.45}",15,17,4,4
+1,RU-guerrero-1-2,guerrero/1,2,19,Fantasma,"{""cd"":0.8,""inv"":0.8}",20,20,6,4.8
+1,RU-guerrero-2-0,guerrero/2,0,10,Prolongada,"{""dur"":1.8}",25,25,12,12
+1,RU-guerrero-2-1,guerrero/2,1,16,Rápida,"{""cd"":0.6}",25,25,12,7.2
+1,RU-guerrero-3-0,guerrero/3,0,14,Duradera,"{""dur"":1.8}",30,30,9,9
+1,RU-guerrero-4-3,guerrero/4,3,38,Expansivo,"{""cost"":1.15,""r"":1.45}",40,46,11,11
+1,RU-guerrero-5-0,guerrero/5,0,28,Prolongada,"{""dur"":1.8}",35,35,18,18
+1,RU-guerrero-5-1,guerrero/5,1,34,Rápida,"{""cd"":0.6}",35,35,18,10.8
+1,RU-guerrero-6-2,guerrero/6,2,24,Veloz de Cuchillas,"{""cd"":0.6}",25,25,12,7.2
+1,RU-guerrero-7-4,guerrero/7,4,42,Veloz de Marca,"{""cd"":0.6}",20,20,9,5.4
+1,RU-guerrero-9-0,guerrero/9,0,32,Ardua de Rugido,"{""cd"":1.25,""pw"":1.8}",30,30,16,20.0
+1,RU-guerrero-9-1,guerrero/9,1,38,Ligera de Rugido,"{""cd"":0.45,""pw"":0.8}",30,30,16,7.2
+1,RU-guerrero-11-2,guerrero/11,2,60,Veloz de Piel,"{""cd"":0.6}",35,35,20,12.0
+1,RU-guerrero-12-1,guerrero/12,1,62,Ligera de Salto,"{""cd"":0.45,""pw"":0.8}",25,25,10,4.5
+1,RU-guerrero-12-2,guerrero/12,2,68,Veloz de Salto,"{""cd"":0.6}",25,25,10,6.0
+1,RU-guerrero-13-4,guerrero/13,4,70,Veloz de Lluvia,"{""cd"":0.6}",30,30,12,7.2
+1,RU-guerrero-14-0,guerrero/14,0,70,Veloz de Onda,"{""cd"":0.6}",25,25,10,6.0
+1,RU-guerrero-15-0,guerrero/15,0,70,Veloz de Titanes,"{""cd"":0.6}",40,40,90,54.0
+1,RU-guerrero-16-1,guerrero/16,1,64,Ligera de Estampida,"{""cd"":0.45,""pw"":0.8}",30,30,11,4.95
+1,RU-guerrero-17-0,guerrero/17,0,61,Ligera de Aullido,"{""cd"":0.45,""pw"":0.8}",25,25,9,4.05
+1,RU-guerrero-17-2,guerrero/17,2,70,Veloz de Aullido,"{""cd"":0.6}",25,25,9,5.4
+1,RU-guerrero-18-4,guerrero/18,4,70,Veloz de Tormenta,"{""cd"":0.6}",30,30,12,7.2
+1,RU-guerrero-19-0,guerrero/19,0,70,Veloz de Lanzas,"{""cd"":0.6}",25,25,8,4.8
+1,RU-cazador-0-3,cazador/0,3,23,Expansivo,"{""cost"":1.15,""r"":1.45}",15,17,5,5
+1,RU-cazador-1-2,cazador/1,2,19,Fantasma,"{""cd"":0.8,""inv"":0.8}",20,20,6,4.8
+1,RU-cazador-2-0,cazador/2,0,10,Perforante,"{""m"":1.1,""pierce"":1}",20,20,3,3
+1,RU-cazador-3-0,cazador/3,0,14,Duradera,"{""dur"":1.8}",25,25,8,8
+1,RU-cazador-4-0,cazador/4,0,20,Perforante,"{""m"":1.1,""pierce"":1}",30,30,5,5
+1,RU-cazador-5-0,cazador/5,0,28,Prolongada,"{""dur"":1.8}",35,35,14,14
+1,RU-cazador-5-1,cazador/5,1,34,Rápida,"{""cd"":0.6}",35,35,14,8.4
+1,RU-cazador-6-0,cazador/6,0,9,Ardua de Búmeran,"{""cd"":1.25,""pw"":1.8}",15,15,5,6.25
+1,RU-cazador-7-0,cazador/7,0,16,Ardua de Torreta,"{""cd"":1.25,""pw"":1.8}",30,30,16,20.0
+1,RU-cazador-7-4,cazador/7,4,40,Veloz de Torreta,"{""cd"":0.6}",30,30,16,9.6
+1,RU-cazador-8-4,cazador/8,4,48,Ligera de Rayo,"{""cd"":0.45,""pw"":0.8}",25,25,7,3.15
+1,RU-cazador-9-0,cazador/9,0,32,Veloz de Baliza,"{""cd"":0.6}",20,20,10,6.0
+1,RU-cazador-10-0,cazador/10,0,40,Veloz de Flechas,"{""cd"":0.6}",30,30,9,5.4
+1,RU-cazador-10-3,cazador/10,3,58,Ardua de Flechas,"{""cd"":1.25,""pw"":1.8}",30,30,9,11.25
+1,RU-cazador-11-0,cazador/11,0,48,Ardua de Plaga,"{""cd"":1.25,""pw"":1.8}",30,30,14,17.5
+1,RU-cazador-12-0,cazador/12,0,56,Veloz de Tormenta,"{""cd"":0.6}",30,30,12,7.2
+1,RU-cazador-12-1,cazador/12,1,62,Ardua de Tormenta,"{""cd"":1.25,""pw"":1.8}",30,30,12,15.0
+1,RU-cazador-13-0,cazador/13,0,64,Veloz de Disparo,"{""cd"":0.6}",20,20,6,3.6
+1,RU-cazador-14-0,cazador/14,0,70,Ligera de Anillo,"{""cd"":0.45,""pw"":0.8}",25,25,8,3.6
+1,RU-cazador-15-2,cazador/15,2,70,Veloz de Lluvia,"{""cd"":0.6}",40,40,90,54.0
+1,RU-cazador-15-3,cazador/15,3,70,Ardua de Lluvia,"{""cd"":1.25,""pw"":1.8}",40,40,90,112.5
+1,RU-cazador-16-0,cazador/16,0,58,Veloz de Salva,"{""cd"":0.6}",30,30,10,6.0
+1,RU-cazador-16-2,cazador/16,2,70,Ligera de Salva,"{""cd"":0.45,""pw"":0.8}",30,30,10,4.5
+1,RU-cazador-17-4,cazador/17,4,70,Veloz de Flecha,"{""cd"":0.6}",22,22,6,3.6
+1,RU-cazador-19-0,cazador/19,0,70,Ligera de Aguacero,"{""cd"":0.45,""pw"":0.8}",30,30,12,5.4
+1,RU-arcanista-0-3,arcanista/0,3,23,Expansivo,"{""cost"":1.15,""r"":1.45}",20,23,4,4
+1,RU-arcanista-1-0,arcanista/1,0,7,Perforante,"{""m"":1.1,""pierce"":1}",25,25,2.5,2.5
+2,RU-arcanista-2-0,arcanista/2,0,10,Prolongada,"{""dur"":1.8}",30,30,12,12
+2,RU-arcanista-2-1,arcanista/2,1,16,Rápida,"{""cd"":0.6}",30,30,12,7.2
+2,RU-arcanista-3-0,arcanista/3,0,14,Duradera,"{""dur"":1.8}",35,35,10,10
+2,RU-arcanista-4-0,arcanista/4,0,20,Perforante,"{""m"":1.1,""pierce"":1}",30,30,5,5
+2,RU-arcanista-5-0,arcanista/5,0,28,Prolongada,"{""dur"":1.8}",30,30,16,16
+2,RU-arcanista-5-1,arcanista/5,1,34,Rápida,"{""cd"":0.6}",30,30,16,9.6
+2,RU-arcanista-6-0,arcanista/6,0,10,Veloz de Orbes,"{""cd"":0.6}",25,25,12,7.2
+2,RU-arcanista-7-0,arcanista/7,0,18,Veloz de Marca,"{""cd"":0.6}",20,20,9,5.4
+2,RU-arcanista-8-0,arcanista/8,0,26,Veloz de Rayo,"{""cd"":0.6}",25,25,7,4.2
+2,RU-arcanista-8-1,arcanista/8,1,32,Ardua de Rayo,"{""cd"":1.25,""pw"":1.8}",25,25,7,8.75
+2,RU-arcanista-10-1,arcanista/10,1,48,Ardua de Salto,"{""cd"":1.25,""pw"":1.8}",20,20,10,12.5
+2,RU-arcanista-10-4,arcanista/10,4,66,Veloz de Salto,"{""cd"":0.6}",20,20,10,6.0
+2,RU-arcanista-11-2,arcanista/11,2,64,Veloz de Tormenta,"{""cd"":0.6}",35,35,18,10.8
+2,RU-arcanista-13-0,arcanista/13,0,64,Veloz de Prisión,"{""cd"":0.6}",30,30,12,7.2
+2,RU-arcanista-13-1,arcanista/13,1,70,Ligera de Prisión,"{""cd"":0.45,""pw"":0.8}",30,30,12,5.4
+2,RU-arcanista-14-0,arcanista/14,0,70,Veloz de Cadena,"{""cd"":0.6}",20,20,6,3.6
+2,RU-arcanista-15-2,arcanista/15,2,70,Ligera de Cataclismo,"{""cd"":0.45,""pw"":0.8}",40,40,90,40.5
+2,RU-arcanista-16-4,arcanista/16,4,70,Ardua de Lluvia,"{""cd"":1.25,""pw"":1.8}",30,30,12,15.0
+2,RU-arcanista-18-0,arcanista/18,0,67,Veloz de Cometa,"{""cd"":0.6}",35,35,14,8.4
+2,RU-arcanista-18-1,arcanista/18,1,70,Ligera de Cometa,"{""cd"":0.45,""pw"":0.8}",35,35,14,6.3
+2,RU-arcanista-18-3,arcanista/18,3,70,Ardua de Cometa,"{""cd"":1.25,""pw"":1.8}",35,35,14,17.5
+2,RU-arcanista-19-0,arcanista/19,0,70,Veloz de Vórtice,"{""cd"":0.6}",35,35,16,9.6
+2,RU-arcanista-19-3,arcanista/19,3,70,Ardua de Vórtice,"{""cd"":1.25,""pw"":1.8}",35,35,16,20.0
+2,RU-paladin-0-0,paladin/0,0,5,Perforante,"{""m"":1.1,""pierce"":1}",15,15,3,3
+2,RU-paladin-1-0,paladin/1,0,7,Prolongada,"{""dur"":1.8}",25,25,8,8
+2,RU-paladin-1-1,paladin/1,1,13,Rápida,"{""cd"":0.6}",25,25,8,4.8
+2,RU-paladin-2-0,paladin/2,0,10,Duradera,"{""dur"":1.8}",25,25,9,9
+2,RU-paladin-3-0,paladin/3,0,14,Prolongada,"{""dur"":1.8}",30,30,14,14
+2,RU-paladin-3-1,paladin/3,1,20,Rápida,"{""cd"":0.6}",30,30,14,8.4
+2,RU-paladin-4-3,paladin/4,3,38,Expansivo,"{""cost"":1.15,""r"":1.45}",35,40,7,7
+2,RU-paladin-5-3,paladin/5,3,46,Expansivo,"{""cost"":1.15,""r"":1.45}",60,69,20,20
+2,RU-paladin-6-2,paladin/6,2,23,Veloz de Martillos,"{""cd"":0.6}",25,25,12,7.2
+2,RU-paladin-8-0,paladin/8,0,27,Ligera de Cruzada,"{""cd"":0.45,""pw"":0.8}",25,25,8,3.6
+2,RU-paladin-9-0,paladin/9,0,35,Veloz de Santuario,"{""cd"":0.6}",30,30,18,10.8
+2,RU-paladin-10-2,paladin/10,2,55,Ligera de Barrera,"{""cd"":0.45,""pw"":0.8}",35,35,20,9.0
+2,RU-paladin-11-0,paladin/11,0,51,Veloz de Rayo,"{""cd"":0.6}",25,25,7,4.2
+2,RU-paladin-11-2,paladin/11,2,63,Ardua de Rayo,"{""cd"":1.25,""pw"":1.8}",25,25,7,8.75
+2,RU-paladin-12-2,paladin/12,2,68,Ligera de Juicio,"{""cd"":0.45,""pw"":0.8}",30,30,10,4.5
+2,RU-paladin-13-0,paladin/13,0,64,Veloz de Convocar,"{""cd"":0.6}",35,35,20,12.0
+2,RU-paladin-14-0,paladin/14,0,70,Veloz de Anillo,"{""cd"":0.6}",25,25,8,4.8
+2,RU-paladin-18-2,paladin/18,2,70,Ligera de Círculo,"{""cd"":0.45,""pw"":0.8}",25,25,9,4.05
+2,RU-asesino-0-2,asesino/0,2,17,Fantasma,"{""cd"":0.8,""inv"":0.8}",15,15,2,1.6
+2,RU-asesino-1-2,asesino/1,2,19,Fantasma,"{""cd"":0.8,""inv"":0.8}",20,20,6,4.8
+2,RU-asesino-2-0,asesino/2,0,10,Perforante,"{""m"":1.1,""pierce"":1}",20,20,5,5
+2,RU-asesino-3-0,asesino/3,0,14,Duradera,"{""dur"":1.8}",25,25,8,8
+2,RU-asesino-4-0,asesino/4,0,20,Prolongada,"{""dur"":1.8}",30,30,14,14
+2,RU-asesino-4-1,asesino/4,1,26,Rápida,"{""cd"":0.6}",30,30,14,8.4
+2,RU-asesino-5-3,asesino/5,3,46,Expansivo,"{""cost"":1.15,""r"":1.45}",60,69,18,18
+2,RU-asesino-6-0,asesino/6,0,10,Veloz de Cuchillas,"{""cd"":0.6}",15,15,5,3.0
+2,RU-asesino-6-2,asesino/6,2,22,Ligera de Cuchillas,"{""cd"":0.45,""pw"":0.8}",15,15,5,2.25
+3,RU-asesino-7-2,asesino/7,2,30,Veloz de Marca,"{""cd"":0.6}",20,20,9,5.4
+3,RU-asesino-8-0,asesino/8,0,26,Ligera de Trampa,"{""cd"":0.45,""pw"":0.8}",30,30,16,7.2
+3,RU-asesino-8-3,asesino/8,3,44,Ardua de Trampa,"{""cd"":1.25,""pw"":1.8}",30,30,16,20.0
+3,RU-asesino-9-0,asesino/9,0,34,Ardua de Salto,"{""cd"":1.25,""pw"":1.8}",20,20,10,12.5
+3,RU-asesino-10-4,asesino/10,4,66,Veloz de Danza,"{""cd"":0.6}",30,30,9,5.4
+3,RU-asesino-11-2,asesino/11,2,62,Veloz de Veneno,"{""cd"":0.6}",30,30,14,8.4
+3,RU-asesino-11-3,asesino/11,3,68,Ardua de Veneno,"{""cd"":1.25,""pw"":1.8}",30,30,14,17.5
+3,RU-asesino-12-4,asesino/12,4,70,Ligera de Torbellino,"{""cd"":0.45,""pw"":0.8}",25,25,10,4.5
+3,RU-asesino-13-0,asesino/13,0,64,Ardua de Paso,"{""cd"":1.25,""pw"":1.8}",20,20,8,10.0
+3,RU-asesino-13-1,asesino/13,1,70,Ligera de Paso,"{""cd"":0.45,""pw"":0.8}",20,20,8,3.6
+3,RU-asesino-14-0,asesino/14,0,70,Veloz de Tormenta,"{""cd"":0.6}",30,30,12,7.2
+3,RU-asesino-15-2,asesino/15,2,70,Veloz de Danza,"{""cd"":0.6}",40,40,90,54.0
+3,RU-asesino-15-3,asesino/15,3,70,Ligera de Danza,"{""cd"":0.45,""pw"":0.8}",40,40,90,40.5
+3,RU-asesino-16-0,asesino/16,0,58,Veloz de Salto,"{""cd"":0.6}",25,25,10,6.0
+3,RU-asesino-18-2,asesino/18,2,70,Ligera de Sombra,"{""cd"":0.45,""pw"":0.8}",35,35,20,9.0
+3,RU-asesino-19-2,asesino/19,2,70,Veloz de Cortes,"{""cd"":0.6}",28,28,10,6.0
+3,RU-nigromante-0-0,nigromante/0,0,5,Perforante,"{""m"":1.1,""pierce"":1}",15,15,2.5,2.5
+3,RU-nigromante-1-3,nigromante/1,3,25,Expansivo,"{""cost"":1.15,""r"":1.45}",25,29,6,6
+3,RU-nigromante-2-0,nigromante/2,0,10,Prolongada,"{""dur"":1.8}",25,25,12,12
+3,RU-nigromante-2-1,nigromante/2,1,16,Rápida,"{""cd"":0.6}",25,25,12,7.2
+3,RU-nigromante-3-0,nigromante/3,0,14,Duradera,"{""dur"":1.8}",30,30,10,10
+3,RU-nigromante-4-0,nigromante/4,0,20,Prolongada,"{""dur"":1.8}",35,35,14,14
+3,RU-nigromante-4-1,nigromante/4,1,26,Rápida,"{""cd"":0.6}",35,35,14,8.4
+3,RU-nigromante-5-0,nigromante/5,0,28,Prolongada,"{""dur"":1.8}",60,60,25,25
+3,RU-nigromante-5-1,nigromante/5,1,34,Rápida,"{""cd"":0.6}",60,60,25,15.0
+3,RU-nigromante-6-0,nigromante/6,0,10,Ligera de Calaveras,"{""cd"":0.45,""pw"":0.8}",25,25,12,5.4
+3,RU-nigromante-6-2,nigromante/6,2,22,Veloz de Calaveras,"{""cd"":0.6}",25,25,12,7.2
+3,RU-nigromante-7-0,nigromante/7,0,18,Veloz de Maldición,"{""cd"":0.6}",20,20,9,5.4
+3,RU-nigromante-7-1,nigromante/7,1,24,Ligera de Maldición,"{""cd"":0.45,""pw"":0.8}",20,20,9,4.05
+3,RU-nigromante-8-2,nigromante/8,2,38,Veloz de Rayo,"{""cd"":0.6}",25,25,7,4.2
+3,RU-nigromante-9-0,nigromante/9,0,34,Veloz de Altar,"{""cd"":0.6}",30,30,18,10.8
+3,RU-nigromante-9-1,nigromante/9,1,40,Ligera de Altar,"{""cd"":0.45,""pw"":0.8}",30,30,18,8.1
+3,RU-nigromante-10-0,nigromante/10,0,42,Veloz de Plaga,"{""cd"":0.6}",30,30,14,8.4
+3,RU-nigromante-11-2,nigromante/11,2,62,Veloz de Torre,"{""cd"":0.6}",30,30,16,9.6
+3,RU-nigromante-13-0,nigromante/13,0,64,Veloz de Agujero,"{""cd"":0.6}",35,35,16,9.6
+3,RU-nigromante-13-1,nigromante/13,1,70,Ligera de Agujero,"{""cd"":0.45,""pw"":0.8}",35,35,16,7.2
+3,RU-nigromante-15-4,nigromante/15,4,70,Veloz de Plaga,"{""cd"":0.6}",40,40,90,54.0
+3,RU-nigromante-18-1,nigromante/18,1,70,Ardua de Nova,"{""cd"":1.25,""pw"":1.8}",25,25,9,11.25
+3,RU-nigromante-19-0,nigromante/19,0,70,Veloz de Pozo,"{""cd"":0.6}",35,35,16,9.6
+3,RU-monje-0-0,monje/0,0,5,Perforante,"{""m"":1.1,""pierce"":1}",10,10,2,2
+3,RU-monje-1-3,monje/1,3,25,Expansivo,"{""cost"":1.15,""r"":1.45}",20,23,6,6
+3,RU-monje-2-0,monje/2,0,10,Perforante,"{""m"":1.1,""pierce"":1}",20,20,4,4
+3,RU-monje-3-0,monje/3,0,14,Prolongada,"{""dur"":1.8}",25,25,16,16
+3,RU-monje-3-1,monje/3,1,20,Rápida,"{""cd"":0.6}",25,25,16,9.6
+3,RU-monje-4-2,monje/4,2,32,Fantasma,"{""cd"":0.8,""inv"":0.8}",30,30,9,7.2
+3,RU-monje-5-0,monje/5,0,28,Duradera,"{""dur"":1.8}",60,60,20,20
+3,RU-monje-6-0,monje/6,0,10,Veloz de Esferas,"{""cd"":0.6}",25,25,12,7.2
+3,RU-monje-7-4,monje/7,4,42,Ligera de Palma,"{""cd"":0.45,""pw"":0.8}",20,20,9,4.05
+3,RU-monje-9-0,monje/9,0,34,Veloz de Rayo,"{""cd"":0.6}",25,25,7,4.2
+3,RU-monje-10-2,monje/10,2,54,Veloz de Mantra,"{""cd"":0.6}",30,30,16,9.6
+4,RU-monje-11-0,monje/11,0,50,Ardua de Tormenta,"{""cd"":1.25,""pw"":1.8}",35,35,18,22.5
+4,RU-monje-13-4,monje/13,4,70,Veloz de Torbellino,"{""cd"":0.6}",30,30,10,6.0
+4,RU-monje-14-2,monje/14,2,70,Veloz de Meteoro,"{""cd"":0.6}",35,35,14,8.4
+4,RU-monje-15-2,monje/15,2,70,Ligera de Puños,"{""cd"":0.45,""pw"":0.8}",40,40,90,40.5
+4,RU-monje-16-2,monje/16,2,70,Veloz de Puño,"{""cd"":0.6}",22,22,6,3.6
+4,RU-monje-17-0,monje/17,0,61,Ardua de Patada,"{""cd"":1.25,""pw"":1.8}",25,25,10,12.5
+4,RU-monje-19-2,monje/19,2,70,Ardua de Lluvia,"{""cd"":1.25,""pw"":1.8}",28,28,12,15.0

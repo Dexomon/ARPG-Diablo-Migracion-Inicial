@@ -42,6 +42,7 @@ func _ready()->void:
 	_core=ProjectSettings.get_setting("edran/calibrated_combat",false) or "--calibrated" in args
 	settings=Settings.read(settings_path)
 	Settings.apply(settings)
+	Settings.restore_display(get_tree(),settings_path,false)
 	feedback=Feedback.new()
 	feedback.simulate_playback=DisplayServer.get_name()=="headless"
 	add_child(feedback)
@@ -108,6 +109,9 @@ func _model(message:String="")->Dictionary:
 			last={"id":row.id,"name":row.name,"classId":row.classId,"level":row.level,"difficultyLabel":row.difficultyLabel}
 	var status:String="ready" if not last.is_empty() else ("blocked" if _rows().any(func(r):return r.status=="blocked") else "empty")
 	var m={"revision":revision,"canContinue":not last.is_empty(),"lastCharacter":last,"options":{"master":settings.volume,"fullscreen":settings.fullscreen},"capabilities":{"master":true,"fullscreen":true,"admin":true,"worldV2":_world_v2_available()},"status":status}
+	if page=="options":
+		m.capabilities.graphics=true
+		m.options.graphics=Settings.read_visual(settings_path)
 	if page!="cover":
 		m.page=page
 		m.status="error" if not message.is_empty() else "ready"
@@ -198,11 +202,17 @@ func _handle(req:Dictionary)->void:
 		elif page=="options" and kind=="world_v2": _launch_world_v2()
 		elif page=="options" and kind=="apply_options":
 			var v:Variant=req.get("values")
-			if v is Dictionary and v.size()==2 and v.get("master") is int and v.master>=0 and v.master<=100 and v.get("fullscreen") is bool:
+			if v is Dictionary and v.size()==(3 if v.has("graphics") else 2) and v.get("master") is int and v.master>=0 and v.master<=100 and v.get("fullscreen") is bool:
 				var next={"volume":v.master,"fullscreen":v.fullscreen}
-				if Settings.write(next,settings_path):
+				var saved:=false
+				if not v.has("graphics"):
+					saved=Settings.write(next,settings_path)
+				elif Settings.valid_visual(v.graphics):
+					saved=Settings.write_visual(next,v.graphics,settings_path)
+				if saved:
 					settings=next
 					Settings.apply(settings)
+					if v.has("graphics"):Settings.apply_visual(get_tree(),v.graphics)
 					_sound("confirm")
 					_show(page)
 					return

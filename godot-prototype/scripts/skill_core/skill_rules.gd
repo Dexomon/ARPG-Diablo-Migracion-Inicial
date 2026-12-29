@@ -14,11 +14,12 @@ static func quote_cast(state: Dictionary, slot: int, authority: Dictionary, cont
 	var skill := Catalog.get_skill(state.slots[slot])
 	var i: int = state.runes.get(skill.id,-1)
 	var rune := Catalog.get_rune(skill.id,i)
-	var mods: Dictionary = rune.get("modifiers",{})
+	var terms := cast_terms(skill, rune, context.costReduction, context.cooldownReduction)
+	if terms.is_empty(): return quote
 	quote.skillId = skill.id
 	quote.runeIndex = i
-	quote.cost = floori(skill.cost * mods.get("cost",1.0) * (1.0 - minf(0.5,context.costReduction)) + 0.5)
-	quote.cooldownSeconds = skill.cooldownSeconds * mods.get("cd",1.0) * (1.0 - minf(0.75,context.cooldownReduction))
+	quote.cost = terms.cost
+	quote.cooldownSeconds = terms.cooldownSeconds
 	quote.effectSpec = {"skill":skill,"rune":rune}
 	if authority.level < skill.unlockLevel:
 		quote.reason = "locked"
@@ -30,3 +31,14 @@ static func quote_cast(state: Dictionary, slot: int, authority: Dictionary, cont
 		quote.reason = "ok"
 		quote.allowed = true
 	return quote
+
+# Shared with the book for locked and unequipped skills. Does not authorize a cast.
+static func cast_terms(skill: Dictionary, rune: Dictionary, cost_reduction: float, cooldown_reduction: float) -> Dictionary:
+	if skill.is_empty() or (not rune.is_empty() and rune.get("skillId") != skill.id): return {}
+	if not is_finite(cost_reduction) or not is_finite(cooldown_reduction): return {}
+	if cost_reduction < 0 or cost_reduction > 1 or cooldown_reduction < 0 or cooldown_reduction > 1: return {}
+	var mods: Dictionary = rune.get("modifiers",{})
+	return {
+		"cost":floori(skill.cost * mods.get("cost",1.0) * (1.0 - minf(0.5,cost_reduction)) + 0.5),
+		"cooldownSeconds":skill.cooldownSeconds * mods.get("cd",1.0) * (1.0 - minf(0.75,cooldown_reduction))
+	}

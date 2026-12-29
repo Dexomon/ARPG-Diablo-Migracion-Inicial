@@ -64,11 +64,13 @@ def chunk(tag, data):
     return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag+data))
 
 
-def png(rows):
-    return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR", struct.pack(">IIBBBBB", N, N, 8, 2, 0, 0, 0))+chunk(b"IDAT", zlib.compress(b"".join(b"\0"+row for row in rows), 9))+chunk(b"IEND", b"")
+def png(rows, size=N):
+    return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))+chunk(b"IDAT", zlib.compress(b"".join(b"\0"+row for row in rows), 9))+chunk(b"IEND", b"")
 
 
-def generate(row):
+def generate(row, *, height_size=None):
+    """Sample the same seeded motifs for paint or unlit, periodic relief."""
+    size = N if height_size is None else height_size
     ident, motif, low, mid, high, roughness, metres = row
     seed = int.from_bytes(hashlib.sha256(("EDRAN-014D/"+ident).encode()).digest()[:8], "big")
     rng = random.Random(seed)
@@ -78,11 +80,11 @@ def generate(row):
     sites = [[(rng.uniform(.18,.82),rng.uniform(.18,.82),rng.random()) for _ in range(6)] for _ in range(6)]
     palette = [color(v) for v in (low, mid, high)]
     rows = []
-    for j in range(N):
-        y = j/(N-1)
-        pixels = bytearray()
-        for i in range(N):
-            x = i/(N-1)
+    for j in range(size):
+        y = j/(size-1) if height_size is None else j/size
+        pixels = bytearray() if height_size is None else []
+        for i in range(size):
+            x = i/(size-1) if height_size is None else i/size
             b, m, f, g = broad.at(x,y), medium.at(x,y), fine.at(x,y), grain.at(x,y)
             t = .48+.25*(b-.5)+.17*(m-.5)+.17*(f-.5)+.13*(g-.5)
             if motif == "bark":
@@ -154,12 +156,31 @@ def generate(row):
             elif motif == "plaster":
                 t+=.20*(b-.5)
                 if f<.27 and m<.4: t-=.14
+            if height_size is not None:
+                # Replace painted bevel highlights with symmetric heights.
+                h = t
+                if motif in ("ashlar", "paving", "shingle"):
+                    h = .25*smooth(min(1,d/.08)) + .03*vv + .056*f + .036*g
+                    if motif=="shingle":
+                        h += .17*((yy-edge)%1)
+                elif motif=="plank":
+                    h = .29*smooth(min(1,dist(u)/.056)) + .10*fibers.at(x,y) + .04*grain_line
+                elif motif=="leaf":
+                    h = .29*max(0,1-shape) + .062*f + .036*g
+                    if shape<=1 and abs(cx-.5)<.025: h += .046
+                pixels.append(h)
+                continue
             # Quantization preserves painterly texture and compresses well.
             t=round(min(1,max(0,t))*31)/31
             pixels.extend(mix(palette[0],palette[1],t*2) if t<=.5 else mix(palette[1],palette[2],(t-.5)*2))
+        if height_size is not None:
+            rows.append(pixels)
+            continue
         # sample the periodic boundary exactly, avoiding rounding edge artifacts
         pixels[-3:]=pixels[:3]
         rows.append(bytes(pixels))
+    if height_size is not None:
+        return rows
     rows[-1]=rows[0]
     return png(rows), {
         "file": ident+".png", "motif": motif, "seedHex": f"{seed:016x}",
