@@ -1,3 +1,15 @@
+# VIGENTE — 29/12/2026 | GODOT-148A.2 en play/godot
+
+### A-20261229-004 | 29/12/2026 ART | A · 148A.2 publicada y verificada
+
+- [#585](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/585) · Fuente fbed59291ff128a60aee88dcf3e651bf24e82c74 en feat/godot-148a-regional-challenges. [Distribución GODOT-148A.2](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/commit/82b7de7334c72f74e241371eab13ee1ec46c31a3) en play/godot, commit 82b7de7334c72f74e241371eab13ee1ec46c31a3. Se conservaron las rutas de 147A.1 y el mismo project.godot. Se cotejaron los seis archivos de código y pruebas publicados con la fuente. Expedición sigue desactivada.
+- 145A-ACTIVITY conecta las siete plantillas de #561. E en una ruina, torre, campamento o refugio de camino ofrece las alternativas compatibles. El HUD original vuelve a recibir claves de texto. Un sitio se resuelve una vez por mundo de sesión. Curación al completar el desafío, sin nuevos pagos económicos ni escrituras de perfil. Las descripciones se reutilizan y la disponibilidad se revalida al aceptar.
+- [CI 52606978186](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52606978186) en Godot 4.7.2 completó validación y publicación. 134/134 suites críticas, desafíos en Arena 187/187, reglas 652/652, sitios 722/722, historias 14.269/14.269, Admin 55/55, recorrido de pueblos 113/113 y tránsito 25/25. Pendiente QA visual y de rendimiento en Windows y Android físico.
+- [Auditoría ampliada](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52606978186/job/162794342606) con 64/65. Persiste 095B parity f0 expanded de World V2. [Datos para B181](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/releases/GODOT-148A-095B.md) con las 24 rutas alteradas, casillas ocupadas y 1.050 casos independientes. No se cambiaron las referencias.
+- [Revisión de las 2.216 tareas y próximos pasos](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-29/REVISION_148A.md). Hay 3.752 dependencias internas sin ciclos. Diez referencias adicionales son al hito GODOT-145A. [Pueblos y caminos](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-29/PUEBLOS_Y_CAMINOS.md) identifica 75 vecinos, 25 referentes de oficio y 105 historias. Retomar 145A-VILLAGE con el acceso físico y el primer servicio real, CORE-027 con un perfil limpio y 145A-NARRATIVE con Z. Respetar colas vigentes y evitar duplicar entregas.
+
+---
+
 # VIGENTE — 29/12/2026 | GODOT-147A.1 en play/godot
 
 ### A-20261229-003 | 29/12/2026 ART | A · 147A.1 publicada y verificada
