@@ -98,6 +98,7 @@ var _save_allowed := false
 # Admin is a test overlay on this exact Arena, not a different scene.
 var _admin_active := false
 var _admin_unlock := false
+var _admin_all_stops := false
 var _admin_granted_waypoints: Array[String] = []
 var _admin_jumping := false
 const DIFFICULTIES := ["Normal","Difícil","Experto","Maestro"]
@@ -590,7 +591,7 @@ func _ready() -> void:
 		skill_panel=SkillPanel.new()
 		skill_panel.authority=player.skill_authority
 		skill_panel.read_effective=func(): return player.stat_preview.get("effective", {})
-		skill_panel.can_edit=func(): return (in_refuge or admin_training) and player.health.alive() and not _transitioning
+		skill_panel.can_edit=func(): return (in_refuge or admin_training or _admin_active) and player.health.alive() and not _transitioning and not _changing_class
 		add_child(skill_panel)
 	if campaign != null:
 		codex = CodexView.new()
@@ -758,7 +759,7 @@ func _build_waypoint(pos:Vector3)->void:
 
 func _update_waypoint_appearance()->void:
 	if not is_instance_valid(waypoint_node):return
-	var activated:bool=in_refuge or (region_journey!=null and region_journey.zone() in waypoint_zones)
+	var activated:bool=in_refuge or _admin_all_stops or (region_journey!=null and region_journey.zone() in waypoint_zones)
 	var color:=Color("#61daef") if activated else Color("#efb74d")
 	_waypoint_material.albedo_color=color.darkened(.3)
 	_waypoint_material.emission=color
@@ -768,7 +769,7 @@ func _update_waypoint_appearance()->void:
 
 func _update_waypoint_maps()->void:
 	if region_journey==null or not is_instance_valid(region_map):return
-	region_map.set_waypoint(waypoint_cell,region_journey.zone() in waypoint_zones,region_view.tile_size,waypoint_guide)
+	region_map.set_waypoint(waypoint_cell,_admin_all_stops or region_journey.zone() in waypoint_zones,region_view.tile_size,waypoint_guide and not _admin_all_stops)
 
 func _near_waypoint()->bool:
 	return is_instance_valid(waypoint_node) and (in_refuge or region_journey!=null) and interior_view==null and player.global_position.distance_to(waypoint_node.global_position)<2.4
@@ -816,25 +817,25 @@ func _network_contact()->bool:
 	if is_instance_valid(_village):
 		return player.global_position.distance_to(_village.to_global(Village.TRANSIT))<2.4
 	if in_refuge:return _near_waypoint()
-	return region_journey!=null and not _network_current().is_empty() and _near_waypoint() and _road_safe() and _network_current() in waypoint_zones
+	return region_journey!=null and not _network_current().is_empty() and _near_waypoint() and _road_safe() and (_admin_all_stops or _network_current() in waypoint_zones)
 
 func _network_snapshot()->Dictionary:
 	_network_revision+=1
 	var current:=_network_current()
-	var meta:=Transit.get_stop(current)
+	var meta:=Transit.get_stop(current,_admin_all_stops)
 	var rows:Array=[]
 	var contact:=_network_contact()
-	var source_open:=Transit.unlocked(current,waypoint_zones,settlement_transit,_admin_unlock)
+	var source_open:=Transit.unlocked(current,waypoint_zones,settlement_transit,_admin_all_stops)
 	for act in range(5):
-		for stop in Transit.stops(act):
-			var unlocked:=Transit.unlocked(stop.id,waypoint_zones,settlement_transit,_admin_unlock)
-			var allowed:bool=unlocked and contact and source_open and stop.id!=current and (_admin_unlock or inventory.level>=stop.level)
-			var reason:="Viaje disponible" if allowed else ("Estás aquí" if stop.id==current else ("Visitá y activá su piedra" if not unlocked else ("Requiere nivel %d"%stop.level if inventory.level<stop.level and not _admin_unlock else "Acercate a una piedra activa")))
+		for stop in Transit.stops(act,_admin_all_stops):
+			var unlocked:=Transit.unlocked(stop.id,waypoint_zones,settlement_transit,_admin_all_stops)
+			var allowed:bool=unlocked and contact and source_open and stop.id!=current and (_admin_all_stops or inventory.level>=stop.level)
+			var reason:="Viaje disponible" if allowed else ("Estás aquí" if stop.id==current else ("Visitá y activá su piedra" if not unlocked else ("Requiere nivel %d"%stop.level if inventory.level<stop.level and not _admin_all_stops else "Acercate a una piedra activa")))
 			rows.append(stop.merged({"unlocked":unlocked,"here":stop.id==current,"allowed":allowed,"reason":reason}))
-	return {"revision":_network_revision,"act":int(meta.get("act",RegionBridge.Catalog.get_region(region_layout.get("zoneId","")).get("actIndex",_refuge_act))),"location":meta.get("name",RegionBridge.World.display_name(current)),"notice":"Piedra en contacto" if contact else "Mapa de consulta · viaje desde una piedra","stops":rows}
+	return {"revision":_network_revision,"act":int(meta.get("act",RegionBridge.Catalog.get_region(region_layout.get("zoneId","")).get("actIndex",_refuge_act))),"location":meta.get("name",RegionBridge.World.display_name(current)),"allStops":_admin_all_stops,"notice":"Piedra en contacto" if contact else "Mapa de consulta · viaje desde una piedra","stops":rows}
 
 func _activate_settlement(id:String)->bool:
-	if id=="town" or id in settlement_transit:return true
+	if _admin_all_stops or id=="town" or id in settlement_transit:return true
 	if not Transit.valid_discoveries(settlement_transit+[id]):return false
 	settlement_transit.append(id)
 	if _save_allowed and not save_character():
@@ -847,10 +848,10 @@ func _network_request(intent:Dictionary)->Dictionary:
 		return _admin_result(false,"Solicitud de tránsito vencida.")
 	var id:String=intent.id
 	var current:=_network_current()
-	var target:=Transit.get_stop(id)
-	if target.is_empty() or current==id or not _network_contact() or not Transit.unlocked(current,waypoint_zones,settlement_transit,_admin_unlock) or not Transit.unlocked(id,waypoint_zones,settlement_transit,_admin_unlock):
+	var target:=Transit.get_stop(id,_admin_all_stops)
+	if target.is_empty() or current==id or not _network_contact() or not Transit.unlocked(current,waypoint_zones,settlement_transit,_admin_all_stops) or not Transit.unlocked(id,waypoint_zones,settlement_transit,_admin_all_stops):
 		return _admin_result(false,"Piedra no disponible o destino sin descubrir.")
-	if not _admin_unlock and inventory.level<target.level:return _admin_result(false,"Requiere mayor nivel.")
+	if not _admin_all_stops and inventory.level<target.level:return _admin_result(false,"Requiere mayor nivel.")
 	if _network_travel(target):return _admin_result(true,"Viaje realizado.")
 	return _admin_result(false,"No se pudo preparar el viaje. Se conserva la ubicación.")
 
@@ -863,6 +864,9 @@ func _network_travel(target:Dictionary)->bool:
 		if _save_allowed and not save_character():return false
 		_close_panels()
 		if target.kind=="village" and not is_instance_valid(_village):return _enter_village_from_transit()
+		if target.kind=="region" and is_instance_valid(_village):
+			_leave_village()
+			return true
 		if target.kind=="field" and is_instance_valid(_village):
 			_leave_village()
 			if is_instance_valid(waypoint_node):
@@ -883,7 +887,7 @@ func _network_travel(target:Dictionary)->bool:
 	if journey!=null:
 		journey.difficulty=next_difficulty
 		journey.campaign=campaign
-		if _admin_active:journey.enable_admin(_admin_unlock)
+		if _admin_active:journey.enable_admin(_admin_unlock,_admin_all_stops)
 		journey.travel.permit_settlement(destination)
 		prep=journey.prepare(destination,inventory.level,battle,false,true)
 		if not prep.is_empty() and destination!="town":
@@ -905,6 +909,7 @@ func _network_travel(target:Dictionary)->bool:
 		journey.travel.permit_settlement("")
 		return false
 	_transitioning=true
+	_admin_jumping=_admin_all_stops
 	_close_panels()
 	if destination=="town":
 		_dispose_world()
@@ -927,6 +932,7 @@ func _network_travel(target:Dictionary)->bool:
 			_run_id=_world_run_id
 		_enter_region(prep,view,false,target.kind=="field")
 		if target.kind=="village":_enter_village_from_transit()
+	_admin_jumping=false
 	_transitioning=false
 	hud.notice.text="Viaje rápido · "+str(target.name)
 	return true
@@ -1147,7 +1153,7 @@ func _toggle_menu(window) -> void:
 		if window == dungeon_panel: window.configure(inventory.level,next_difficulty,dungeon_layout.get("activityId",""))
 		if window == local_region_panel:
 			if region_journey == null: return
-			window.configure(region_layout,region_journey.exploration(),region_view.cell_at(player.global_position),inventory.level,region_view.dimensions_m(),region_view.site_placements,region_journey.discovered_sites(),waypoint_cell,region_journey.zone() in waypoint_zones,region_view.tile_size,waypoint_guide,_return_safe())
+			window.configure(region_layout,region_journey.exploration(),region_view.cell_at(player.global_position),inventory.level,region_view.dimensions_m(),region_view.site_placements,region_journey.discovered_sites(),waypoint_cell,_admin_all_stops or region_journey.zone() in waypoint_zones,region_view.tile_size,waypoint_guide and not _admin_all_stops,_return_safe())
 		if window == region_panel:
 			var current: String = region_journey.zone() if region_journey != null else "town"
 			var discovered: Array = _world_session.visited() if _world_session!=null else ["town"]
@@ -1184,7 +1190,7 @@ func _pause_context() -> Dictionary:
 
 func _admin_snapshot() -> Dictionary:
 	var here:String=region_journey.zone() if region_journey!=null else "town"
-	return {"level":inventory.level,"difficulty":next_difficulty,"unlock":_admin_unlock,
+	return {"level":inventory.level,"difficulty":next_difficulty,"unlock":_admin_unlock,"allStops":_admin_all_stops,
 		"seed":_world_session.seed if _world_session!=null else 42,"hasWorld":_world_session!=null,
 		"location":RegionBridge.World.display_name(here),"zone":here,"active":_admin_active,
 		"canApply":_admin_ready(),"canTravel":_admin_ready() and _admin_can_travel()}
@@ -1209,7 +1215,7 @@ func _activate_admin() -> bool:
 	inventory.condition_book.detach_for_test()
 	if is_instance_valid(pause_menu): pause_menu._save.disabled=true
 	if is_instance_valid(class_panel): class_panel.saving_enabled=false
-	if _world_session!=null: _world_session.enable_admin(_admin_unlock)
+	if _world_session!=null: _world_session.enable_admin(_admin_unlock,_admin_all_stops)
 	checkpoint_status="ADMIN · cambios de prueba sin guardado"
 	return true
 
@@ -1218,16 +1224,17 @@ func _admin_request(req:Dictionary) -> Dictionary:
 		return _admin_result(false,"Abrí Admin desde la pausa de la partida normal.")
 	match req.get("kind"):
 		"settings":
-			if req.size()!=4 or not req.get("level") is int or not req.get("difficulty") is int or not req.get("unlock") is bool:
+			var has_stops:=req.has("allStops")
+			if req.size()!=(5 if has_stops else 4) or not req.get("level") is int or not req.get("difficulty") is int or not req.get("unlock") is bool or (has_stops and not req.allStops is bool):
 				return _admin_result(false,"Controles inválidos.")
-			return _admin_settings(req.level,req.difficulty,req.unlock)
+			return _admin_settings(req.level,req.difficulty,req.unlock,req.get("allStops",req.unlock))
 		"travel":
 			if req.size()!=4 or not req.get("zone") is String or not req.get("seed") is int or not req.get("reset") is bool:
 				return _admin_result(false,"Destino inválido.")
 			return _admin_travel(req.zone,req.seed,req.reset)
 	return _admin_result(false,"Acción desconocida.")
 
-func _admin_settings(target:int,diff:int,unlock:bool) -> Dictionary:
+func _admin_settings(target:int,diff:int,unlock:bool,all_stops:bool) -> Dictionary:
 	if target<1 or target>70 or diff not in [0,1,2,3] or not is_finite(player.progression.test_level_total(target)):
 		return _admin_result(false,"Nivel o dificultad inválidos.")
 	var lower:bool=target<inventory.level
@@ -1242,7 +1249,7 @@ func _admin_settings(target:int,diff:int,unlock:bool) -> Dictionary:
 			if not loot_bridge.can_equip(inventory.equipment()[slot],selected_class,target): unequip.append(slot)
 		if inventory.bag_count()+unequip.size()>inventory.capacity:
 			return _admin_result(false,"Liberá espacio en la mochila para las piezas que se desequiparán.")
-	if target==inventory.level and diff==next_difficulty and unlock==_admin_unlock:
+	if target==inventory.level and diff==next_difficulty and unlock==_admin_unlock and all_stops==_admin_all_stops:
 		return _admin_result(true,"No hay cambios pendientes.")
 	if not _activate_admin(): return _admin_result(false,"No se pudo preservar el perfil anterior. No se aplicaron cambios.")
 	if lower:
@@ -1257,6 +1264,8 @@ func _admin_settings(target:int,diff:int,unlock:bool) -> Dictionary:
 		player.cancel_test_combat()
 	next_difficulty=diff
 	_admin_unlock=unlock
+	_admin_all_stops=all_stops
+	_network_revision+=1
 	if unlock:
 		for zone in ["f0","f1","f2","f3","f4"]:
 			if zone not in waypoint_zones:
@@ -1265,12 +1274,13 @@ func _admin_settings(target:int,diff:int,unlock:bool) -> Dictionary:
 	else:
 		for zone in _admin_granted_waypoints: waypoint_zones.erase(zone)
 		_admin_granted_waypoints.clear()
-	if _world_session!=null: _world_session.enable_admin(unlock)
+	if _world_session!=null: _world_session.enable_admin(unlock,all_stops)
 	if is_instance_valid(region_view): region_view.update_level(70 if unlock else inventory.level)
 	_update_waypoint_appearance()
 	_update_waypoint_maps()
 	_refresh_hud()
-	return _admin_result(true,"Aplicado · nivel %d · próximas regiones %s. Los mapas ya generados se conservan."%[inventory.level,DIFFICULTIES[next_difficulty]])
+	var access:=" · Teletransportador completo" if all_stops else ""
+	return _admin_result(true,"Aplicado · nivel %d · próximas regiones %s%s. Los mapas ya generados se conservan."%[inventory.level,DIFFICULTIES[next_difficulty],access])
 
 func _admin_travel(destination:String,seed:int,reset_world:bool) -> Dictionary:
 	if not _admin_can_travel(): return _admin_result(false,"Salí del pueblo, interior o mazmorra antes de viajar.")
@@ -1294,7 +1304,7 @@ func _admin_travel(destination:String,seed:int,reset_world:bool) -> Dictionary:
 		if campaign!=null:
 			old_bindings=campaign.elites.bindings.duplicate(true)
 			campaign.elites.bindings=FieldMemory.claimed(campaign.elites.bindings)
-	journey.enable_admin(_admin_unlock)
+	journey.enable_admin(_admin_unlock,_admin_all_stops)
 	journey.difficulty=next_difficulty
 	journey.campaign=campaign
 	var prep:Dictionary=journey.prepare(destination,inventory.level,battle,true)
@@ -1562,7 +1572,7 @@ func _start_region(destination: String, seed: int = -1, via_waypoint:bool=false)
 	# Created regions retain their encounter difficulty. Choose the setting for
 	# unvisited layouts only, even if the player has changed level or equipment.
 	journey.difficulty = next_difficulty
-	if _admin_active: journey.enable_admin(_admin_unlock)
+	if _admin_active: journey.enable_admin(_admin_unlock,_admin_all_stops)
 	journey.campaign = campaign
 	var preparation: Dictionary = journey.prepare(destination,inventory.level,battle)
 	if preparation.is_empty(): return false
@@ -2363,7 +2373,7 @@ func _visit_tick(delta: float) -> void:
 		return
 	if _network_contact():
 		var stop:String="village/"+str(region_journey.zone())
-		hud.set_interaction(_prompt("Piedra · viajar" if Transit.unlocked(stop,waypoint_zones,settlement_transit,_admin_unlock) else "Activar piedra de "+str(Village.PLACES[region_journey.zone()].name)))
+		hud.set_interaction(_prompt("Piedra · viajar" if Transit.unlocked(stop,waypoint_zones,settlement_transit,_admin_all_stops) else "Activar piedra de "+str(Village.PLACES[region_journey.zone()].name)))
 		if _pressed("interact"):
 			_interact_village_stone()
 		if _pressed("refuge"):_leave_village()
@@ -2401,7 +2411,7 @@ func _interaction_prompt() -> Dictionary:
 		return _prompt("Visitar "+str(Village.PLACES[region_layout.zoneId].name) if safe else "Despejá el camino para entrar",safe)
 	if _near_waypoint():
 		if region_journey!=null and not _return_safe():return _prompt("Despejá la zona para usar la piedra",false)
-		return _prompt("Piedra de tránsito · viajar" if in_refuge or region_journey.zone() in waypoint_zones else "Activar piedra de tránsito")
+		return _prompt("Piedra de tránsito · viajar" if in_refuge or _admin_all_stops or region_journey.zone() in waypoint_zones else "Activar piedra de tránsito")
 	if interior_view != null:
 		var npc: String = interior_view.nearby(player)
 		if npc == "town": return _prompt("Regresar al Refugio")
@@ -2472,13 +2482,14 @@ func _interact_impl() -> bool:
 		if in_refuge and not _activate_settlement(Transit.hub(_refuge_act)):return false
 		if region_journey!=null and not _return_safe():
 			hud.notice.text="Despejá la zona para activar la piedra.";return false
-		if region_journey!=null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and region_journey.zone() not in waypoint_zones:
+		if not _admin_all_stops and region_journey!=null and region_journey.zone() in ["f0","f1","f2","f3","f4"] and region_journey.zone() not in waypoint_zones:
 			waypoint_zones.append(region_journey.zone())
 			if _save_allowed and not save_character():waypoint_zones.pop_back();return false
 			waypoint_guide=false
 			_update_waypoint_appearance()
 			_update_waypoint_maps()
 			hud.notice.text="Piedra activada. Ya podés viajar desde el Refugio."
+		if _admin_all_stops:waypoint_panel.tabs.current_tab=0
 		_toggle_menu(waypoint_panel)
 		return true
 	if interior_view != null:

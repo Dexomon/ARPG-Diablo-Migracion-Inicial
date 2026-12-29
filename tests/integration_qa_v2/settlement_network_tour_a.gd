@@ -19,6 +19,50 @@ func _go(id:String)->bool:
 	if not _open():return false
 	var m:Dictionary=a.waypoint_panel.network._model
 	return a._network_request({"id":id,"revision":m.revision}).ok
+func _toggle_access(enabled:bool)->void:
+	a._toggle_menu(a.pause_menu)
+	a.pause_menu._open_admin()
+	var menu=a.pause_menu._admin
+	menu.unlock.button_pressed=false
+	menu.all_stops.button_pressed=enabled
+	menu._apply_button.pressed.emit()
+	check(a._admin_all_stops==enabled and not a._admin_unlock,"independent network setting "+str(enabled))
+	a._close_panels()
+
+func _test_access()->void:
+	var net=a.waypoint_panel.network
+	_toggle_access(true)
+	check(_open(),"open from refuge at level one")
+	var entries:Dictionary={}
+	for row in net._model.stops:
+		entries[row.id]=row
+	check(entries.size()==65 and entries.values().all(func(row):return row.unlocked and (row.allowed or row.here)),"all villages, refuges and regions accessible")
+	check(not a._network_request({"revision":net._model.revision,"id":"i0"}).ok,"reject unknown network targets")
+	net.act.select(4)
+	net.act.item_selected.emit(4)
+	net._regions.button_pressed=true
+	check(net._rows.item_count==7 and net._atlas.rows.all(func(row):return row.act==4 and row.kind in ["region","field"]),"seven regions in act five")
+	for i in net._rows.item_count:
+		if net._rows.get_item_metadata(i)=="s4":
+			net._rows.item_selected.emit(i)
+			break
+	check(net._selected=="s4" and not net._go.disabled,"select fifth-act basement in transit panel")
+	net._go.pressed.emit()
+	check(a._network_current()=="s4" and a.inventory.level==1,"travel through real Admin-only region button")
+	if a._network_current()!="s4":return
+	check(not a.region_journey.can_enter("c4",1),"network access does not open ordinary gates")
+	a._toggle_menu(a.pause_menu)
+	a.pause_menu._open_admin()
+	check(a._admin_request({"kind":"travel","zone":"town","seed":a.region_journey.seed,"reset":false}).ok,"return to hub with same seed")
+	check(_go("village/c4") and is_instance_valid(a._village),"independent unlock reaches a high-level village")
+	check(_go("town"),"village returns via stone")
+	_toggle_access(false)
+	check(_open(),"reopen normal network")
+	check(not net._regions.visible and net._model.stops.size()==35 and a.settlement_transit.is_empty() and a.waypoint_zones.is_empty(),"disable restores original discoveries")
+	for id in ["s4","village/c4"]:
+		check(not a._network_request({"revision":net._model.revision,"id":id}).ok,"cannot reuse disabled access "+id)
+	a._close_panels()
+
 func _run()->void:
 	a=load("res://scenes/refuge_start.tscn").instantiate()
 	a.checkpoints_enabled=false
@@ -28,6 +72,8 @@ func _run()->void:
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
 	var actor=a.player
 	var inv=a.inventory
+	_test_access()
+	if fails:quit(1);return
 	a._toggle_menu(a.pause_menu)
 	a.pause_menu._open_admin()
 	check(a._admin_request({"kind":"settings","level":1,"difficulty":0,"unlock":true}).ok,"all acts test mode")

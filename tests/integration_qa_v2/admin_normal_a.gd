@@ -21,6 +21,37 @@ func _settings(level:int,diff:int,unlock:bool)->Dictionary:
 	return game._admin_request({"kind":"settings","level":level,"difficulty":diff,"unlock":unlock})
 func _travel(zone:String,seed:int,reset:bool=false)->Dictionary:
 	return game._admin_request({"kind":"travel","zone":zone,"seed":seed,"reset":reset})
+func _test_field_grimoire()->void:
+	var book=game.skill_panel
+	var skills=game.player.skill_authority
+	var high_id:=""
+	for skill in skills.Catalog.list_for_class(game.selected_class):
+		if skill.unlockLevel>1 and skill.id not in skills.snapshot().slots:
+			high_id=skill.id
+	check(not high_id.is_empty(),"class has a higher-level replacement")
+	if high_id.is_empty():return
+	for level in [1,70,1,70]:
+		_open()
+		check(_settings(level,0,true).ok,"apply level %d inside the same region"%level)
+		game._close_panels()
+		game._toggle_menu(book)
+		var initial:Dictionary=skills.snapshot()
+		var slot:=1 if initial.slots[0]==high_id else 0
+		book.slots[slot].pressed.emit()
+		for i in book.list.item_count:
+			if book.list.get_item_metadata(i)==high_id:
+				book.list.select(i)
+				book.list.item_selected.emit(i)
+				break
+		check(book._id==high_id and book.assign_button.disabled==(level==1),"field equip matches Admin level %d"%level)
+		book.assign_button.pressed.emit()
+		if level==70:
+			check(skills.snapshot().slots[slot]==high_id and skills.snapshot().revision==initial.revision+1,"equip or swap high skill in active Admin outside refuge")
+		else:
+			check(skills.snapshot()==initial,"under-level selection cannot change the bar")
+		game._close_panels()
+	_open()
+	check(_settings(1,0,true).ok,"restore field test level")
 func _run()->void:
 	var isolated:=Store.new()
 	if OS.get_name()=="Linux" and DirAccess.dir_exists_absolute(isolated.directory):
@@ -112,6 +143,7 @@ func _run()->void:
 	check(game.paragon.snapshot().values().all(func(n):return n==0) and actor.skill_authority.snapshot().runes.is_empty(),"incompatible rune and Paragon removed")
 	check(not high.is_empty() and inv.bag().any(func(item):return item.id==high.id) and not inv.equipment().values().any(func(item):return item.id==high.id),"ineligible gear unequipped without deletion")
 	check(game.region_layout==layout and game.region_journey==journey and current_scene==game,"level change does not replace current map")
+	_test_field_grimoire()
 	check(_travel("town",713).ok and game.in_refuge and game._world_session==journey,"jump back without recreation")
 	_open()
 	check(_travel("s4",713).ok and game.region_layout==layout and game.region_journey==journey,"revisit same map and same session")

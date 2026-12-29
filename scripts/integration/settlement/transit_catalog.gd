@@ -10,7 +10,7 @@ const PREFIXES=["f","h","c","r","m"]
 static func hub(act:int)->String:
 	return "town" if act==0 else "refuge/"+str(act)
 
-static func get_stop(id:String)->Dictionary:
+static func get_stop(id:String,all_stops:bool=false)->Dictionary:
 	for act in range(5):
 		if id==hub(act):
 			return {"id":id,"name":REFUGES[act],"act":act,"anchor":"town","kind":"refuge","level":act*14+1}
@@ -21,12 +21,20 @@ static func get_stop(id:String)->Dictionary:
 			var zone:String=prefix+str(act)
 			if id=="village/"+zone:
 				return {"id":id,"name":Places.PLACES[zone].name,"act":act,"anchor":zone,"kind":"village","level":act*14+1}
+	# Side regions are temporary Admin destinations, never discoveries.
+	if all_stops:
+		var region:=Regions.get_region(id)
+		if not region.is_empty():
+			return {"id":id,"name":"Región · "+World.display_name(id),"act":region.actIndex,"anchor":id,"kind":"region","level":region.minLevel}
 	return {}
 
-static func stops(act:int)->Array[Dictionary]:
+static func stops(act:int,all_stops:bool=false)->Array[Dictionary]:
 	if act<0 or act>4:return []
 	var result:Array[Dictionary]=[get_stop(hub(act)),get_stop("f"+str(act))]
 	for prefix in PREFIXES:result.append(get_stop("village/"+prefix+str(act)))
+	if all_stops:
+		for prefix in World.PREFIXES:
+			if prefix!="f":result.append(get_stop(prefix+str(act),true))
 	return result
 
 static func valid_discoveries(value:Variant)->bool:
@@ -40,7 +48,7 @@ static func valid_discoveries(value:Variant)->bool:
 	return true
 
 static func unlocked(id:String,stones:Array,settlements:Array,admin:bool=false)->bool:
-	var stop:=get_stop(id)
+	var stop:=get_stop(id,admin)
 	if stop.is_empty():return false
 	if admin or id=="town":return true
 	if stop.kind=="field":return id in stones
