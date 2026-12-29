@@ -1,10 +1,12 @@
 {
-  "release": "GODOT-149A.2",
-  "distributionBase": "82b7de7334c72f74e241371eab13ee1ec46c31a3",
-  "sourceBase": "fbed59291ff128a60aee88dcf3e651bf24e82c74",
-  "sourceCommit": "0498b758cb3e39a1e6c514e47d1ea36f7db96164",
+  "release": "GODOT-150A.1",
+  "distributionBase": "2826cf5a173f04830cf94ee1cdaac6297cb74bf1",
+  "sourceBase": "0498b758cb3e39a1e6c514e47d1ea36f7db96164",
+  "sourceCommit": "8b0cfc6f449fdda987c94cafda107ce1b4597e03",
   "promote": true,
   "criticalSuites": [
+    "tests/integration_qa_v2/export_aliases_150a.gd",
+    "tests/presentation_v2/service_skin/skin_smoke.gd",
     "tests/integration_qa_v2/obsidian_menus_149a.gd",
     "tests/integration_qa_v2/admin_normal_a.gd",
     "tests/integration_qa_v2/settlement_network_tour_a.gd",
