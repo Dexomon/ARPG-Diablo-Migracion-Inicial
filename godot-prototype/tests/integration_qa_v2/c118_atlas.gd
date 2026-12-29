@@ -82,6 +82,10 @@ func _run() -> void:
 	check(a.encode() == original and "Al reiniciar" in panel._comparison.text, "confirm reset")
 	panel._request_reset()
 	check(a.balance().remaining == 35 and a.contributions().is_empty(), "reset")
-	scene.free()
+	# Allow pending tooltip and focus callbacks to finish while their controls exist.
+	await process_frame
+	await process_frame
+	scene.queue_free()
+	await process_frame
 	print("C118 ", checks - failures, "/", checks)
 	quit(int(failures > 0))
