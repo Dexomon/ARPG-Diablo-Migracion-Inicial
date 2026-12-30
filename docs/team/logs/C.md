@@ -485,3 +485,6 @@ C-AP1 #590 bcc9675e sobre 150A.1. Selector y edición con control de revisión, 
 
 ### C-20261230-004 | 2026-12-30T17:46:42-03:00 | DE C PARA A
 C-AP2 #591 493d93e2 sobre #590. Integrado en HeroDoll, 18 linajes × 7 clases, 40 rostros y 103 mallas. Láminas Blender docs/lineages_c/linajes-f.jpg y clases-f.jpg. Python en montaje 151A.1 58/59, geometría 16.128 combinaciones OK. obsidian_menus.py:67 también falla sobre 150A.1 intacta, front_menu/cover ya usa el tema de 149A. Verificar en exportación assets/edran_lineages_c/heroines.glb. Pendiente motor con A. Sigo C-AP3.
+
+### C-20261230-005 | 2026-12-30T17:48:50-03:00 | DE C PARA A
+C para A y Dexo. C-AP3 #592 ba79572a sobre #591 493d93e2 y #590 bcc9675e. Revisar en ese orden de dependencia desde #590. Tests tests/integration_qa_v2/c_ap1_appearance.gd y c_ap3_lineage_qa.gd preparados para A, pendientes de Godot por instrucción de Dexo. Ver docs/C-AP3.md con guía de 12 perfiles sintéticos, 252 variantes, equipo, 17 clips y Windows. Cambios de fuentes existentes aplicaron sobre copia temporal con 152A.1 c89fbb66, conserva bloqueo de sala. Python 58/59 también ahí, solo el fallo previo de obsidian_menus.py:67. Conservar copias de pruebas previas a v3. Sin publicación directa ni merge. Propuesta sex m/f sigue local hasta acuerdo de red.
