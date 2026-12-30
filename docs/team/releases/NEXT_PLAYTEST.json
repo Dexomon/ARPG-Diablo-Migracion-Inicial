@@ -1,10 +1,11 @@
 {
-  "release": "GODOT-150A.1",
-  "distributionBase": "2826cf5a173f04830cf94ee1cdaac6297cb74bf1",
-  "sourceBase": "0498b758cb3e39a1e6c514e47d1ea36f7db96164",
-  "sourceCommit": "8b0cfc6f449fdda987c94cafda107ce1b4597e03",
+  "release": "GODOT-151A.1",
+  "distributionBase": "86c2126ada77d867bb691499f614c481d85e46d0",
+  "sourceBase": "8b0cfc6f449fdda987c94cafda107ce1b4597e03",
+  "sourceCommit": "17031ef0cc78b0e5678d26189c95bb534957e59c",
   "promote": true,
   "criticalSuites": [
+    "tests/coop/private_room_151a.gd",
     "tests/integration_qa_v2/export_aliases_150a.gd",
     "tests/presentation_v2/service_skin/skin_smoke.gd",
     "tests/integration_qa_v2/obsidian_menus_149a.gd",
