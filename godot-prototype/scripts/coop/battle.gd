@@ -13,7 +13,22 @@ const WAVES := [
 	[Vector2(0,-4),Vector2(-4,-2),Vector2(4,-2)]
 ]
 const CLIPS := ["idle","walk","run","attack","hit","dodge","defeat"]
-const STEP := 14
+const Opponent = preload("res://scripts/coop/opponent.gd")
+# Patrones ya presentes en el catálogo de Edran.
+const PATTERNS := [
+	["","wide-sweep",""],
+	["aimed-line","aimed-line","","","ground-ring"],
+	["guardian-ring","",""]
+]
+const STEP := 18
+const HEADER := 7
+const RESCUE_TIME := 1.5
+const RESCUE_RANGE := 2.75
+var rescue := 0.0
+var rescue_used := false
+var countdown := 0.0
+var _helper_hp := 0
+var _captions: Array[String]=[]
 enum Result { ACTIVE, VICTORY, DEFEAT }
 var court := Court.new()
 var heroes: Array[Fighter]=[]
@@ -45,7 +60,8 @@ func start(authority: bool, first: int, second: int) -> void:
 		add_child(hero)
 		hero.set_physics_process(false)
 		var who := "Vos" if heroes.size()==local else "Aliado"
-		_badge(hero,who+" · "+hero.character_class.capitalize(),Color("#f9dc90") if heroes.size()==local else Color("#89f4cb"))
+		_captions.append(who+" · "+hero.character_class.capitalize())
+		_badge(hero,_captions.back(),Color("#f9dc90") if heroes.size()==local else Color("#89f4cb"))
 		heroes.append(hero)
 	_new_wave(0)
 	court.follow(heroes[local])
@@ -65,6 +81,9 @@ func _badge(actor: Node3D, caption: String, tint: Color) -> void:
 
 func _new_wave(index: int) -> void:
 	wave=index
+	rescue=0
+	rescue_used=false
+	_helper_hp=0
 	_transition=0
 	_spawned=false
 	if is_instance_valid(_mobs):
@@ -78,10 +97,13 @@ func _new_wave(index: int) -> void:
 	for player in heroes:
 		player.clear_basic_flights()
 	for pos: Vector2 in WAVES[index]:
-		var enemy := EnemyActor.new()
+		var enemy := Opponent.new()
+		enemy.team=heroes
 		enemy.boss=index==2 and foes.is_empty()
 		enemy.position=Vector3(pos.x,0,pos.y)
 		_mobs.add_child(enemy)
+		enemy.attack_spec=Attacks.spec(PATTERNS[index][foes.size()],enemy.boss)
+		enemy.reach=enemy.attack_spec.range
 		# Dos jugadores. El bono se aplica una sola vez antes de empezar a luchar.
 		enemy.health.setup(roundi(enemy.health.maximum*(1.9 if enemy.boss else 1.55)))
 		enemy.damage_amount=roundi(enemy.damage_amount*1.08)
@@ -89,10 +111,12 @@ func _new_wave(index: int) -> void:
 		_badge(enemy,"",Color("#ffbe98"))
 		if enemy.boss: labels.back().position.y=3.15
 		foes.append(enemy)
-		if not server: enemy.remove_from_group("enemies")
+		# Las réplicas conservan el grupo para la puntería. Su física está desactivada.
 	_update_labels()
 
 func _update_labels() -> void:
+	for i in 2:
+		labels[i].text=_captions[i] if heroes[i].health.alive() else "✚  "+_captions[i]
 	for i in foes.size():
 		var enemy := foes[i]
 		if not is_instance_valid(enemy): continue
@@ -122,10 +146,44 @@ func _finish(value: int) -> void:
 			mob.set_physics_process(false)
 			mob.telegraph.hide()
 
+func suspend() -> void:
+	for actor in heroes+foes:
+		if is_instance_valid(actor): actor.set_physics_process(false)
+
+func _follow() -> void:
+	var focus := heroes[local] if heroes[local].health.alive() else heroes[1-local]
+	court.follow(focus)
+
+func can_help(helper: Fighter, fallen: Fighter) -> bool:
+	return not rescue_used and helper.health.alive() and not fallen.health.alive() and helper.position.distance_to(fallen.position)<=RESCUE_RANGE and Fighter.Combat.clear_path(helper,fallen)
+
+func _help(delta: float, alive: Array[Fighter]) -> void:
+	if alive.size()!=1 or rescue_used:
+		rescue=0
+		return
+	var helper := alive[0]
+	var fallen := heroes[1] if helper==heroes[0] else heroes[0]
+	var holding := helper.buttons==Fighter.HELP and helper.axis.is_zero_approx()
+	var uninterrupted: bool= rescue==0 or helper.health.current>=_helper_hp
+	if not holding or not uninterrupted or helper.dodge_timer>0 or helper.attack_timer>0 or helper.skill_timer>0 or not can_help(helper,fallen):
+		rescue=0
+		return
+	_helper_hp=helper.health.current
+	rescue+=delta
+	if rescue>=RESCUE_TIME:
+		rescue_used=true
+		rescue=0
+		fallen.revive(40)
+		alive.append(fallen)
+
 func step_host(delta: float, mine: PackedByteArray, other: PackedByteArray) -> void:
 	if not server: return
 	if result!=Result.ACTIVE:
 		if Input.is_action_just_pressed("restart"): _reset()
+		return
+	if countdown>0:
+		countdown=maxf(0,countdown-delta)
+		suspend()
 		return
 	heroes[0].take(mine)
 	heroes[1].take(other)
@@ -137,6 +195,7 @@ func step_host(delta: float, mine: PackedByteArray, other: PackedByteArray) -> v
 	if alive.is_empty():
 		_finish(Result.DEFEAT)
 		return
+	_help(delta,alive)
 	var remaining := 0
 	for enemy in foes:
 		if not is_instance_valid(enemy) or not enemy.health.alive(): continue
@@ -151,26 +210,33 @@ func step_host(delta: float, mine: PackedByteArray, other: PackedByteArray) -> v
 		if wave==WAVES.size()-1: _finish(Result.VICTORY)
 		else:
 			_transition+=delta
-			if _transition>=1.7: _new_wave(wave+1)
-	court.follow(heroes[0])
+			if _transition>=1.7:
+				for fighter in heroes:
+					if fighter.health.alive(): fighter.health.heal(25)
+					else: fighter.revive(40)
+				_new_wave(wave+1)
+	_follow()
 
 func _actor(i: int):
 	return heroes[i] if i<2 else foes[i-2]
 
-# Cabecera de cuatro bytes y actores en orden fijo. Ningún dato recibido
+# Cabecera de siete bytes y actores en orden fijo. Ningún dato recibido
 # permite seleccionar una clase fuera del catálogo, un archivo o un método.
 func world() -> PackedByteArray:
 	var frame := PackedByteArray()
-	frame.resize(4+STEP*(heroes.size()+foes.size()))
+	frame.resize(HEADER+STEP*(heroes.size()+foes.size()))
 	frame.fill(0)
 	frame[0]=Link.WORLD
 	frame[1]=attempt
 	frame[2]=wave
 	frame[3]=result
+	frame[4]=clampi(roundi(100*rescue/RESCUE_TIME),0,100)
+	frame[5]=int(rescue_used)
+	frame[6]=ceili(countdown*10)
 	for i in heroes.size()+foes.size():
 		var actor = _actor(i)
-		var off := 4+i*STEP
-		if not is_instance_valid(actor) or not actor.health.alive(): continue
+		var off := HEADER+i*STEP
+		if not is_instance_valid(actor) or (i>=2 and not actor.health.alive()): continue
 		frame.encode_s16(off,roundi(actor.position.x*100))
 		frame.encode_s16(off+2,roundi(actor.position.z*100))
 		frame.encode_s16(off+4,roundi(wrapf(actor.visual.rotation.y,-PI,PI)*1000))
@@ -178,25 +244,36 @@ func world() -> PackedByteArray:
 		frame[off+8]=maxi(0,CLIPS.find(actor.visual.current_clip))
 		if i<2:
 			var hero := heroes[i]
+			frame[off+14]=roundi(hero.stamina)
 			frame[off+9]=roundi(hero.abilities.resource)
 			frame[off+10]=ceili(hero.potion_cooldown)
 			frame[off+11]=ceili(hero.abilities.remaining(hero.skill_ids[0]))
 			frame[off+12]=ceili(hero.abilities.remaining(hero.skill_ids[1]))
 			frame[off+13]=(1 if hero.did_hit and hero.attack_timer>0 else 0) | (2 if hero.skill_timer>0 else 0)
 		else:
-			frame[off+9]=int(actor.telegraph.visible)
+			if actor.telegraph.visible and not actor.attack_plan.is_empty():
+				var plan: Dictionary=actor.attack_plan
+				frame[off+9]=2 if actor.boss and actor.attack_spec.shape=="disk" else 1
+				frame.encode_s16(off+10,roundi(plan.origin.x*100))
+				frame.encode_s16(off+12,roundi(plan.origin.z*100))
+				frame.encode_s16(off+14,roundi(plan.center.x*100))
+				frame.encode_s16(off+16,roundi(plan.center.z*100))
 	return frame
 
 static func valid(frame: PackedByteArray) -> bool:
-	if frame.size()<4 or frame[0]!=Link.WORLD or frame[2]>=WAVES.size() or frame[3]>Result.DEFEAT: return false
+	if frame.size()<HEADER or frame[0]!=Link.WORLD or frame[2]>=WAVES.size() or frame[3]>Result.DEFEAT: return false
+	if frame[4]>100 or frame[5]>1 or frame[6]>30: return false
 	var count: int = 2+WAVES[frame[2]].size()
-	if frame.size()!=4+count*STEP: return false
+	if frame.size()!=HEADER+count*STEP: return false
 	for i in count:
-		var off := 4+i*STEP
+		var off := HEADER+i*STEP
 		if absi(frame.decode_s16(off))>1600 or absi(frame.decode_s16(off+2))>1600 or absi(frame.decode_s16(off+4))>3142: return false
 		if frame[off+8]>=CLIPS.size() or frame.decode_u16(off+6)>(100 if i<2 else 418): return false
-		if i<2 and (frame[off+9]>100 or frame[off+10]>30 or frame[off+11]>30 or frame[off+12]>30 or frame[off+13]>3): return false
-		if i>=2 and frame[off+9]>1: return false
+		if i<2 and (frame[off+9]>100 or frame[off+10]>30 or frame[off+11]>30 or frame[off+12]>30 or frame[off+13]>3 or frame[off+14]>100): return false
+		if i>=2:
+			if frame[off+9]>(2 if frame[2]==2 and i==2 else 1) or frame.decode_u16(off+6)>(418 if frame[2]==2 and i==2 else 87): return false
+			for offset in [10,12,14,16]:
+				if absi(frame.decode_s16(off+offset))>1600: return false
 	return true
 
 func receive(frame: PackedByteArray) -> bool:
@@ -206,15 +283,20 @@ func receive(frame: PackedByteArray) -> bool:
 		_reset()
 	if frame[2]!=wave: _new_wave(frame[2])
 	result=frame[3]
+	rescue=frame[4]*RESCUE_TIME/100.0
+	rescue_used=frame[5]==1
+	countdown=frame[6]*.1
 	_target_positions.resize(2+foes.size())
 	for i in 2+foes.size():
 		var actor = _actor(i)
 		if not is_instance_valid(actor): continue
-		var off := 4+i*STEP
+		var off := HEADER+i*STEP
 		var hp := frame.decode_u16(off+6)
 		if hp==0:
+			if i<2: actor.position=Vector3(frame.decode_s16(off)*.01,0,frame.decode_s16(off+2)*.01)
 			if actor.health.alive(): actor.health.damage(actor.health.current)
 			continue
+		if i<2 and not actor.health.alive(): heroes[i].revive(hp)
 		if not actor.health.alive(): continue
 		_target_positions[i]=Vector3(frame.decode_s16(off)*.01,0,frame.decode_s16(off+2)*.01)
 		if not _spawned: actor.position=_target_positions[i]
@@ -226,6 +308,7 @@ func receive(frame: PackedByteArray) -> bool:
 		actor.health.current=hp
 		if i<2:
 			var hero := heroes[i]
+			hero.stamina=frame[off+14]
 			hero.abilities.resource=frame[off+9]
 			hero.potion_cooldown=frame[off+10]
 			for k in 2: hero.abilities._cooldowns[hero.skill_ids[k]]=float(frame[off+11+k])
@@ -234,8 +317,12 @@ func receive(frame: PackedByteArray) -> bool:
 				hero.basic_flights.launch(hero.position,Vector3(sin(yaw),0,cos(yaw)),func(_enemy):return false,func(_count):pass)
 			if (flags&2)!=0 and (_last_flags[i]&2)==0: hero.feedback.flash(Color("#e6b96a"),2.6)
 			_last_flags[i]=flags
-		elif frame[off+9]==1:
-			Attacks.visualize(actor.telegraph,Attacks.plan(actor.attack_spec,_target_positions[i],heroes[local].position))
+		elif frame[off+9]>0:
+			if actor.boss: actor.attack_spec=Attacks.spec("" if frame[off+9]==2 else "guardian-ring",true)
+			var origin := Vector3(frame.decode_s16(off+10)*.01,0,frame.decode_s16(off+12)*.01)
+			var center := Vector3(frame.decode_s16(off+14)*.01,0,frame.decode_s16(off+16)*.01)
+			actor.attack_plan=Attacks.plan(actor.attack_spec,origin,center)
+			Attacks.visualize(actor.telegraph,actor.attack_plan)
 		else: actor.telegraph.hide()
 	_spawned=true
 	_update_labels()
@@ -249,4 +336,4 @@ func step_guest(delta: float) -> void:
 			actor.position=actor.position.lerp(_target_positions[i],minf(1,delta*28))
 	for hero in heroes:
 		if is_instance_valid(hero.basic_flights): hero.basic_flights.tick(delta)
-	court.follow(heroes[1])
+	_follow()

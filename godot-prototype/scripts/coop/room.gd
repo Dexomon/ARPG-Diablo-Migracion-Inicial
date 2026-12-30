@@ -13,6 +13,7 @@ var network := OptionButton.new()
 var address := LineEdit.new()
 var invite := LineEdit.new()
 var ticket := LineEdit.new()
+var copy_ticket: Button
 var status: Label
 var back: Button
 var top := Label.new()
@@ -54,8 +55,9 @@ func _ready() -> void:
 	Style.label(host,"Elegí tu IPv4 y compartí el código en privado.",Style.MUTED,15)
 	Style.Jade.action(Style.button(host,"Alojar partida",_host))
 	var guest := Style.section(options,"Unirse a una partida")
-	address.placeholder_text="IPv4 del anfitrión"
-	address.max_length=15
+	address.placeholder_text="IPv4 o invitación completa"
+	address.max_length=36
+	address.text_changed.connect(_paste)
 	guest.add_child(address)
 	invite.placeholder_text="Código de 10 caracteres"
 	invite.max_length=10
@@ -65,6 +67,8 @@ func _ready() -> void:
 	ticket.alignment=HORIZONTAL_ALIGNMENT_CENTER
 	ticket.editable=false
 	ticket.hide()
+	copy_ticket=Style.button(column,"Copiar invitación",_copy)
+	copy_ticket.hide()
 	status=_center(column,"Ambos necesitan la misma versión. Puerto UDP %d."%Link.PORT)
 	back=Style.button(column,"Volver a la portada   ·   Esc",_back)
 	choice.grab_focus()
@@ -85,11 +89,23 @@ func _center(parent: Control, words: String) -> Label:
 	l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	return l
 
+func _paste(value: String) -> void:
+	var pair := value.strip_edges().split(" ",false)
+	if pair.size()!=2 or not Link.private_ip(pair[0]) or pair[1].length()!=10: return
+	address.text=pair[0]
+	invite.text=pair[1]
+
+func _copy() -> void:
+	if link.phase!=Link.Phase.WAITING or link.code.is_empty(): return
+	DisplayServer.clipboard_set(str(network.get_selected_metadata())+" "+link.code)
+	status.text="Invitación copiada. Tu compañero puede pegarla en el campo IPv4."
+
 func _host() -> void:
 	var ip: String=network.get_selected_metadata()
 	if link.host(ip,choice.selected):
 		ticket.text="IPv4   %s      ·      Código   %s"%[ip,link.code]
 		ticket.show()
+		copy_ticket.show()
 	_refresh()
 
 func _join() -> void:
@@ -108,6 +124,7 @@ func _refresh() -> void:
 	options.visible=idle
 	choice.visible=idle
 	if idle:
+		copy_ticket.hide()
 		ticket.clear()
 		ticket.hide()
 	back.text="Volver a la portada   ·   Esc" if idle else "Cancelar   ·   Esc"
@@ -119,7 +136,7 @@ func _back() -> void:
 	if link.phase==Link.Phase.CLOSED:
 		closed.emit()
 	else:
-		link.stop()
+		link.leave()
 		_refresh()
 
 func _input(event: InputEvent) -> void:
@@ -138,6 +155,7 @@ func _start() -> void:
 	var first := link.local_class if link.server else link.remote_class
 	var second := link.remote_class if link.server else link.local_class
 	match_view.start(link.server,first,second)
+	match_view.countdown=3.0
 	link.loaded()
 	top.show()
 	bottom.show()
@@ -150,39 +168,74 @@ func _physics_process(delta: float) -> void:
 	if link.phase==Link.Phase.CLOSED:
 		_refresh()
 		return
-	if not is_instance_valid(match_view) and link.phase in [Link.Phase.LOADING,Link.Phase.PLAYING]: _start()
-	if link.phase!=Link.Phase.PLAYING: return
+	if not is_instance_valid(match_view) and link.phase in [Link.Phase.LOADING,Link.Phase.PLAYING]:
+		_start()
+	elif is_instance_valid(match_view) and link.phase==Link.Phase.LOADING and not link.server:
+		link.loaded()
+	if not is_instance_valid(match_view): return
 	var b := match_view
-	var cmd := b.heroes[b.local].sample(b.court.camera)
 	_tick+=1
+	if link.paused():
+		b.suspend()
+		top.text="Reconectando   ·   %d s"%link.seconds_left() if link.recovering() else "Conexión interrumpida"
+		bottom.text="Combate detenido   ·   Esc para abandonar la sala"
+		if link.phase==Link.Phase.PLAYING:
+			if link.server and _tick%3==0: link.transmit(b.world())
+			if not link.server: link.transmit(Battle.Fighter.command(Vector2.ZERO,Vector3.FORWARD,0))
+		return
+	if link.phase!=Link.Phase.PLAYING: return
+	var cmd := b.heroes[b.local].sample(b.court.camera)
 	if link.server:
 		b.step_host(delta,cmd,link.controls)
-		if link.controls.size()==6: link.controls[5]&=3
+		if b.attempt!=link.attempt:
+			link.attempt=b.attempt
+			link.controls=PackedByteArray()
+			b.countdown=3
+		if link.controls.size()==6: link.controls[5]&=67
 		if _tick%3==0: link.transmit(b.world())
 	else:
-		link.transmit(cmd)
 		if not link.snapshot.is_empty():
 			if not b.receive(link.snapshot):
 				link.stop("Estado de partida incompatible. Usen el mismo paquete.")
 				_refresh()
 				return
 			link.snapshot=PackedByteArray()
+			link.attempt=b.attempt
+		link.transmit(cmd)
 		b.step_guest(delta)
 	if _tick%3==0: _hud(b)
+
+func _headline(b: Battle, me: Battle.Fighter, ally: Battle.Fighter) -> String:
+	if b.result!=Battle.Result.ACTIVE:
+		var result := "Victoria" if b.result==Battle.Result.VICTORY else "Derrota"
+		return result+("   ·   R para repetir" if link.server else "   ·   El anfitrión puede reiniciar")
+	if b.countdown>0: return "Prepárense   ·   %d"%ceili(b.countdown)
+	if b.rescue>0: return "Reanimando   ·   %d %%"%floori(b.rescue*100/Battle.RESCUE_TIME)
+	if not me.health.alive(): return "Caíste   ·   Viendo a tu aliado"
+	if not ally.health.alive():
+		if b.rescue_used: return "Sin rescate   ·   Terminá la oleada"
+		if b.can_help(me,ally): return "Quedate quieto y mantené E para revivir"
+		var offset := ally.position-me.position
+		var compass := ["E","SE","S","SO","O","NO","N","NE"]
+		return "Aliado caído   ·   %d m al %s"%[ceili(offset.length()),compass[posmod(roundi(atan2(offset.z,offset.x)*4/PI),8)]]
+	if b.wave==2: return "Oleada 3 / 3   ·   Rey esqueleto"
+	return "Oleada %d / %d"%[b.wave+1,Battle.WAVES.size()]
 
 func _hud(b: Battle) -> void:
 	var me := b.heroes[b.local]
 	var ally := b.heroes[1-b.local]
-	var heading := "Oleada %d / %d"%[b.wave+1,Battle.WAVES.size()]
+	top.text="Tu vida %d    •    %s    •    Vida del aliado %d"%[me.health.current,_headline(b,me,ally),ally.health.current]
 	if b.result!=Battle.Result.ACTIVE:
-		heading="Victoria" if b.result==Battle.Result.VICTORY else "Derrota"
-		heading+="   ·   R para repetir" if link.server else "   ·   El anfitrión puede reiniciar"
-	elif not me.health.alive(): heading+="   ·   Caíste"
-	top.text="Tu vida %d    •    %s    •    Vida del aliado %d"%[me.health.current,heading,ally.health.current]
+		bottom.text="Entrenamiento finalizado    ·    Esc para salir"
+		return
+	if not me.health.alive():
+		bottom.text="Tu aliado puede levantarte con E o completar la oleada.   ·   Esc para salir"
+		if b.rescue_used: bottom.text="Rescate agotado. Volvés si tu aliado completa la oleada.   ·   Esc para salir"
+		return
 	var skills := PackedStringArray()
 	for i in 2:
 		var id: String=me.skill_ids[i]
 		var left := ceili(me.abilities.remaining(id))
 		skills.append("%d  %s%s"%[i+1,me.SkillCatalog.get_skill(id).name," (%ds)"%left if left>0 else ""])
-	bottom.text="    ".join(skills)+"    •    Recurso %d    •    Q  Poción%s"%[int(me.abilities.resource)," (%ds)"%ceili(me.potion_cooldown) if me.potion_cooldown>0 else ""]
-	bottom.text+="\nWASD   Mover   ·   Shift   Correr   ·   Espacio   Esquivar   ·   Clic o F   Atacar   ·   Esc   Salir"
+	bottom.text="    ".join(skills)+"    •    Recurso %d    •    Aguante %d    •    Q  Poción%s"%[int(me.abilities.resource),int(me.stamina)," (%ds)"%ceili(me.potion_cooldown) if me.potion_cooldown>0 else ""]
+	bottom.text+="\nWASD   Mover   ·   Shift   Correr   ·   Espacio   Esquivar   ·   Clic o F   Atacar   ·   E   Revivir   ·   Esc   Salir"
