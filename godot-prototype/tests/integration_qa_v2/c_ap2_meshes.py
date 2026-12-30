@@ -122,3 +122,43 @@ for cls,k,mask,helmet in product(styles,lineages,range(64),(False,True)):
 assert len(cases)==16128
 print('Female GLB:',len(assets),'meshes,',sum(x[0] for x in assets.values()),'triangles, 40 unique faces')
 print('Wardrobe projections:',len(cases),'triangles per actor excluding procedural jewelry and weapons:',min(cases),max(cases))
+
+# C-AP5. The optional sets share the existing head and lower limb banks.
+spec=importlib.util.spec_from_file_location('attire',root/'tools/lineages_c/battle_attire.py')
+attire=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(attire)
+assert attire.build()==attire.OUT.read_bytes()
+costumes=meshes(attire.OUT)
+assert len(costumes)==50
+assert set(catalog(src,'ATTIRE_LABELS'))=={'classic',*attire.STYLES}
+for sex,cut in product(('m','f'),attire.STYLES):
+    key=sex+cut
+    assert len({costumes[key+'Top'+c][1] for c in forge.CLASSES})==7
+    assert len({costumes[key+'Body'+str(i)][1] for i in range(3)})==3
+    for plate in ('0','1'):
+        arm=costumes[key+'Arm'+plate][1]
+        assert math.isclose(min(y for x,y,z in arm),-.316,abs_tol=1e-6)
+        assert max(x for x,y,z in arm)>0 and min(x for x,y,z in arm)<0
+for cut in attire.STYLES:
+    for build in range(3):
+        widths=[max(x for x,y,z in costumes[sex+cut+'Body'+str(build)][1]) for sex in ('m','f')]
+        assert widths[0]>widths[1]
+profiles=0
+for cls,k,sex,cut,mask,helmet in product(styles,lineages,('m','f'),attire.STYLES,range(64),(False,True)):
+    p=styles[cls]
+    key=sex+cut
+    build=p[2] if k=='human' else lineages[k]['build']
+    top=cls.replace('í','i')
+    required=[key+'Body'+str(build),key+'Top'+top,key+'Arm'+str(int(bool(mask&2))),
+              'clasp'+str(int(bool(mask&16)))]
+    assert all(part in costumes for part in required)
+    if k=='human':
+        hair=equipment[cls][0] if helmet and mask&1 else p[1]
+        assert ('cut' if sex=='f' and hair<4 else 'haircut')+str(hair) in all_parts
+        assert ('humanFace' if sex=='f' else 'face')+str(p[0]) in all_parts
+    else:
+        assert k+('Face0' if sex=='f' else 'Head') in all_parts
+    assert ('hem' if sex=='f' else 'lower')+str(p[4]) in all_parts
+    profiles+=1
+assert profiles==64512
+print('AP5:',len(costumes),'meshes,',sum(v[0] for v in costumes.values()),'triangles,',profiles,'projections')

@@ -4,6 +4,8 @@ const Lineages = preload("res://scripts/integration_c/encargo_lineages.gd")
 const VERSION := "edran-look-1"
 const LINEAGE_VERSION := "edran-look-2"
 const SEX_VERSION := "edran-look-3"
+const ATTIRE_VERSION := "edran-look-4"
+const ATTIRE_LABELS := {"classic":"Clásico","arena":"Arena · Arnés","sun":"Solsticio · Bandas"}
 const SEX_LABELS := {"m":"Masculino","f":"Femenino"}
 const SHAPES := {
 	"face":[0,1,2,3,4,5], "haircut":[0,1,2,3,4,5,6],
@@ -63,14 +65,35 @@ static func sex(look: Dictionary) -> String:
 static func with_sex(look: Dictionary, choice: String) -> Dictionary:
 	if not SEX_LABELS.has(choice) or not look.get("cls") is String or not valid(look.cls,look): return {}
 	var copy := look.duplicate(true)
-	copy.version = SEX_VERSION
+	copy.version = ATTIRE_VERSION if look.has("attire") else SEX_VERSION
 	copy.sex = choice
+	return copy
+
+static func attire(look: Dictionary) -> String:
+	return look.get("attire","classic")
+
+static func with_attire(look: Dictionary, choice: String) -> Dictionary:
+	if not ATTIRE_LABELS.has(choice) or not look.get("cls") is String or not valid(look.cls,look): return {}
+	if attire(look)==choice: return look.duplicate(true)
+	var copy := with_sex(look,sex(look))
+	if choice=="classic":
+		copy.erase("attire")
+		copy.version = SEX_VERSION
+	else:
+		copy.version = ATTIRE_VERSION
+		copy.attire = choice
 	return copy
 
 static func valid(cls: String, value: Variant) -> bool:
 	if not STYLES.has(cls) or not value is Dictionary: return false
 	if value.is_empty(): return true # pre-077C character
 	if value.get("cls")!=cls: return false
+	if value.get("version")==ATTIRE_VERSION:
+		if not value.get("attire") is String or value.attire=="classic" or not ATTIRE_LABELS.has(value.attire): return false
+		var previous: Dictionary = value.duplicate()
+		previous.erase("attire")
+		previous.version = SEX_VERSION
+		return valid(cls,previous)
 	if value.get("version")==SEX_VERSION:
 		# Strip the extension and validate against the exact older contract.
 		if not value.get("sex") is String or not SEX_LABELS.has(value.sex): return false

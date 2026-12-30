@@ -299,6 +299,7 @@ func _render() -> void:
 	if review:
 		_review_summary.text="Nombre: %s\nClase: %s\nDificultad: %s\nApariencia: %s"%[_review.name,Catalog.describe(_review.classId).name,DIFFICULTIES[_review.difficultyIndex],"de clase" if _review.appearance.is_empty() else "personalizada"]
 		_review_summary.text+="\nSexo · "+str(Editor.Look.SEX_LABELS[Editor.Look.sex(_review.appearance)])
+		_review_summary.text+="\nEstilo · "+str(Editor.Look.ATTIRE_LABELS[Editor.Look.attire(_review.appearance)])
 		_review_summary.text+="\nLinaje · "+str(Editor.Look.Lineages.LOOKS[Editor.Look.lineage(_review.appearance)].name)
 		_review_notice.text="Solicitud pendiente de respuesta del proveedor." if _pending else "Confirmá para enviar la solicitud. No se crea ni sobrescribe una partida desde esta vista."
 	_building=false
