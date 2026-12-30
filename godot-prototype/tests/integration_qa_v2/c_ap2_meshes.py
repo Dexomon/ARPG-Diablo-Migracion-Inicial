@@ -129,8 +129,8 @@ attire=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(attire)
 assert attire.build()==attire.OUT.read_bytes()
 costumes=meshes(attire.OUT)
-assert len(costumes)==50
-assert set(catalog(src,'ATTIRE_LABELS'))=={'classic',*attire.STYLES}
+assert len(costumes)==66
+assert set(catalog(src,'ATTIRE_LABELS'))=={'classic','vesper',*attire.STYLES}
 for sex,cut in product(('m','f'),attire.STYLES):
     key=sex+cut
     assert len({costumes[key+'Top'+c][1] for c in forge.CLASSES})==7
@@ -162,3 +162,33 @@ for cls,k,sex,cut,mask,helmet in product(styles,lineages,('m','f'),attire.STYLES
     profiles+=1
 assert profiles==64512
 print('AP5:',len(costumes),'meshes,',sum(v[0] for v in costumes.values()),'triangles,',profiles,'projections')
+
+# C-AP6. Check every selectable lower cut and class emblem in the shipped bank.
+cuts=catalog(src,'SHAPES')['lower']
+assert len({costumes['fvesperTop'+cls][1] for cls in forge.CLASSES})==7
+assert len({costumes['fvesperBody'+str(i)][1] for i in range(3)})==3
+assert len({costumes['fvesperHem'+str(i)][1] for i in cuts})==4
+assert not any(name.startswith('mvesper') for name in costumes)
+for plate in ('0','1'):
+    arm=costumes['fvesperArm'+plate][1]
+    assert math.isclose(min(y for x,y,z in arm),-.316,abs_tol=1e-6)
+vesper_count=0
+for cls,k,mask,helmet,lower in product(styles,lineages,range(64),(False,True),cuts):
+    p=styles[cls]
+    head,_,_,leg,calf,shoe,_=equipment[cls]
+    build=p[2] if k=='human' else lineages[k]['build']
+    required=['fvesperBody'+str(build),'fvesperTop'+cls.replace('í','i'),
+              'fvesperArm'+str(int(bool(mask&2))),'fvesperHem'+str(lower),
+              'clasp'+str(int(bool(mask&16)))]
+    assert all(part in costumes for part in required)
+    assert k+'Face'+str(p[0] if k=='human' else 0) in all_parts
+    if k=='human':
+        hair=head if helmet and mask&1 else p[1]
+        assert ('cut' if hair<4 else 'haircut')+str(hair) in all_parts
+    boots=bool(mask&8)
+    assert 'leg'+str(leg if boots else p[6]) in all_parts
+    assert 'calf'+str(calf if boots else p[7]) in all_parts
+    assert ('vaelunHoof' if k=='vaelun' and not boots else 'shoe'+str(shoe if boots else p[8])) in all_parts
+    vesper_count+=1
+assert vesper_count==64512
+print('AP6:',vesper_count,'Víspera projections with four lower cuts')

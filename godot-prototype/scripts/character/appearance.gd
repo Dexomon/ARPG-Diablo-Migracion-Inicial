@@ -5,7 +5,7 @@ const VERSION := "edran-look-1"
 const LINEAGE_VERSION := "edran-look-2"
 const SEX_VERSION := "edran-look-3"
 const ATTIRE_VERSION := "edran-look-4"
-const ATTIRE_LABELS := {"classic":"Clásico","arena":"Arena · Arnés","sun":"Solsticio · Bandas"}
+const ATTIRE_LABELS := {"classic":"Clásico","arena":"Arena · Arnés","sun":"Solsticio · Bandas","vesper":"Víspera"}
 const SEX_LABELS := {"m":"Masculino","f":"Femenino"}
 const SHAPES := {
 	"face":[0,1,2,3,4,5], "haircut":[0,1,2,3,4,5,6],
@@ -67,13 +67,20 @@ static func with_sex(look: Dictionary, choice: String) -> Dictionary:
 	var copy := look.duplicate(true)
 	copy.version = ATTIRE_VERSION if look.has("attire") else SEX_VERSION
 	copy.sex = choice
+	if not allows_attire(choice,attire(copy)):
+		copy.erase("attire")
+		copy.version = SEX_VERSION
 	return copy
+
+static func allows_attire(choice: String, style: String) -> bool:
+	return SEX_LABELS.has(choice) and ATTIRE_LABELS.has(style) and (style!="vesper" or choice=="f")
 
 static func attire(look: Dictionary) -> String:
 	return look.get("attire","classic")
 
 static func with_attire(look: Dictionary, choice: String) -> Dictionary:
-	if not ATTIRE_LABELS.has(choice) or not look.get("cls") is String or not valid(look.cls,look): return {}
+	if not look.get("cls") is String or not valid(look.cls,look): return {}
+	if not allows_attire(sex(look),choice): return {}
 	if attire(look)==choice: return look.duplicate(true)
 	var copy := with_sex(look,sex(look))
 	if choice=="classic":
@@ -89,7 +96,8 @@ static func valid(cls: String, value: Variant) -> bool:
 	if value.is_empty(): return true # pre-077C character
 	if value.get("cls")!=cls: return false
 	if value.get("version")==ATTIRE_VERSION:
-		if not value.get("attire") is String or value.attire=="classic" or not ATTIRE_LABELS.has(value.attire): return false
+		if not value.get("attire") is String or not value.get("sex") is String: return false
+		if value.attire=="classic" or not allows_attire(value.sex,value.attire): return false
 		var previous: Dictionary = value.duplicate()
 		previous.erase("attire")
 		previous.version = SEX_VERSION
