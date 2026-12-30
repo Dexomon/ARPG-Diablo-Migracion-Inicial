@@ -166,9 +166,26 @@ def clasp(amulet):
     return g
 
 
+class VesperPanel(kit.Piece):
+    """Shape the opaque fabric and its applied ornaments together, before normals."""
+    @staticmethod
+    def fit(point):
+        x,y,z=point
+        if z<=.10 or not .285<y<.47:
+            return point
+        # Taper to zero at the seams. Keep the centre brooch on a flatter placket.
+        side=max(0,1-((abs(x)-.068)/.094)**2)
+        height=1-((y-.3775)/.0925)**2
+        relief=(.010+.014*side)*height*min(1,(z-.10)/.058)
+        return (x,y,z+relief)
+
+    def tri(self,m,a,b,c):
+        super().tri(m,self.fit(a),self.fit(b),self.fit(c))
+
+
 def evening_body(build):
-    """Off-shoulder bodice. One watertight surface per band, lower in back."""
-    g=kit.Piece()
+    """Off-shoulder bodice with a continuous opaque front and a lower back."""
+    g=VesperPanel()
     waist=(.129,.141,.119)[build]
     g.ring(S,[(.031,.189,.147),(.107,.149,.129),(.178,waist,.109),
               (.271,.154,.131),(.32,.157,.141)],14)
@@ -192,11 +209,12 @@ def evening_body(build):
             g.quad(color,a[i-1],a[i],b[i],b[i-1])
 
     rings=[rim(.234,.151,.137),rim(.255,.159,.143),
-           rim(.303,.173,.162,.014),rim(.396,.195,.183,.032,.048),
+           rim(.303,.173,.162,.014),rim(.35,.19,.179,.025,.024),
+           rim(.396,.195,.183,.032,.048),rim(.435,.195,.175,.029,.078),
            rim(.474,.192,.158,.024,.108),rim(.486,.194,.153,.02,.108),
            rim(.521,.208,.126,.005,.042),rim(.561,.159,.105),
            rim(.589,.083,.08),rim(.652,.067,.071)]
-    for a,b,color in zip(rings,rings[1:],(G,A,C,C,G,S,S,S,S)):
+    for a,b,color in zip(rings,rings[1:],(G,A,C,C,C,C,G,S,S,S,S)):
         link(a,b,color)
     for i in range(2,20):
         g.tri(A,rings[0][0],rings[0][i],rings[0][i-1])
@@ -247,7 +265,7 @@ def evening_skirt(index):
 
 
 def evening_top(cls):
-    g=kit.Piece()
+    g=VesperPanel()
     # Class-specific jewellery sits on the opaque front panel.
     def bar(x,y,width,height,color,turn=0):
         g.box(color,x,y,.226-abs(x)*.29,width,height,.014,turn)
