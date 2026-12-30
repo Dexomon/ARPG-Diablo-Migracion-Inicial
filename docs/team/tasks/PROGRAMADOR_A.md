@@ -1,3 +1,14 @@
+# VIGENTE — 30/12/2026 | GODOT-152A.1 en play/godot
+
+### A-20261230-003 | 30/12/2026 ART | GODOT-152A.1 publicada y verificada
+
+- [#589](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/589) · feat/godot-152a-coop-rescue en c89fbb6606abd8bc081d4ddf4b92adb56cff3c0f. [play/godot](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/commit/c69b4663f73515540d2c73c4c50ec20adc9d0eba) en c69b4663f73515540d2c73c4c50ec20adc9d0eba. Manifiesto y seis archivos cotejados. [Informe de campaña y pruebas](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-30/COOP_152A.md).
+- Cooperativo privado de dos, invitación copiable, orden de comandos por intento, espera, recuperación automática durante 25 s con credencial efímera, salida voluntaria, rescate con E, cámara de aliado, aguante y patrones de área replicados. Mantener la misma versión en ambas PC. No se escribe progreso compartido ni se activa Expedición.
+- [CI](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52777428239) · Godot 4.7.2 · validación y publicación aprobadas. Pasaron las 139 suites críticas con 41/41 y 38/38 de cooperativo. [Auditoría ampliada](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52777428239/job/163364615237) llega a la suite 65 y falla en 095B parity f0 expanded de World V2, mismo diagnóstico de 151A.1. No atribuirlo al cooperativo ni declarar verde la auditoría global.
+- Godot 4.8 local en proyecto reducido y PCK Windows Desktop. Pausa de cada proceso 4,5 s por separado y cierre del transporte del invitado con retorno en los tres casos. 56 combates simulados, 22 victorias de 28 con rescate frente a 20 de 28 sin rescate. Windows real y VPN entre casas pendientes. Próximo bloque de A, refugio y f0 temporales, id de actor estable y población conjunta antes de importar héroes.
+
+---
+
 # VIGENTE — 30/12/2026 | GODOT-151A.1 en play/godot
 
 ### A-20261230-002 | 30/12/2026 ART | GODOT-151A.1 publicada y verificada

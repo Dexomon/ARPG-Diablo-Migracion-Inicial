@@ -77,3 +77,49 @@ python comprobar.py RUTA_AL_PROYECTO RUTA_AL_EJECUTABLE_DE_GODOT
 ```
 
 El ejecutor abre dos instancias locales por caso en la dirección de loopback, con puertos 43252 a 43254 y datos temporales. Debe imprimir seis resultados con match=true y salir con código cero. Requiere Python 3 y Godot. Es una herramienta para desarrollo, ajena al ZIP de jugadores. No mide latencia de Internet ni persistencia real.
+
+## Matriz ampliada de clases · 152A.1
+
+Se ejecutaron 56 combates de simulación local. En los 56 se llegó a la última oleada. Las parejas con rescate ganaron 22 de 28, frente a 20 de 28 sin intentar el rescate. Cuatro parejas completaron un rescate. En esta tanda cambiaron de derrota a victoria Cazador con Arcanista y Arcanista con Paladín.
+
+El control sintético usa referencias internas de los enemigos y se acerca hasta distancia de cuerpo a cuerpo incluso con personajes de alcance. Por eso el resultado de Nigromante en particular exige probar su alcance real con personas antes de cambiar estadísticas. La posición inicial y el orden de los jugadores se conservaron, con una sola ejecución por combinación y condición. Es una regresión de lógica, no una estimación de la tasa de victorias humana.
+
+| Pareja | Con rescate | Sin rescate | Rescates logrados | Duración con rescate |
+|---|---|---|---:|---:|
+| Guerrero + Guerrero | Victoria | Victoria | 0 | 29.0 s |
+| Guerrero + Cazador | Victoria | Victoria | 0 | 22.7 s |
+| Guerrero + Arcanista | Victoria | Victoria | 0 | 27.0 s |
+| Guerrero + Paladín | Victoria | Victoria | 0 | 29.4 s |
+| Guerrero + Asesino | Victoria | Victoria | 0 | 27.3 s |
+| Guerrero + Nigromante | Victoria | Victoria | 1 | 32.2 s |
+| Guerrero + Monje | Victoria | Victoria | 0 | 29.0 s |
+| Cazador + Cazador | Victoria | Victoria | 0 | 21.3 s |
+| Cazador + Arcanista | Victoria | Derrota | 1 | 33.1 s |
+| Cazador + Paladín | Victoria | Victoria | 0 | 26.2 s |
+| Cazador + Asesino | Victoria | Victoria | 0 | 27.6 s |
+| Cazador + Nigromante | Victoria | Victoria | 0 | 24.7 s |
+| Cazador + Monje | Victoria | Victoria | 0 | 25.2 s |
+| Arcanista + Arcanista | Victoria | Victoria | 0 | 25.3 s |
+| Arcanista + Paladín | Victoria | Derrota | 1 | 31.4 s |
+| Arcanista + Asesino | Victoria | Victoria | 0 | 27.3 s |
+| Arcanista + Nigromante | Derrota | Derrota | 0 | 28.3 s |
+| Arcanista + Monje | Derrota | Derrota | 0 | 30.0 s |
+| Paladín + Paladín | Victoria | Victoria | 0 | 30.6 s |
+| Paladín + Asesino | Victoria | Victoria | 0 | 26.6 s |
+| Paladín + Nigromante | Derrota | Derrota | 0 | 25.8 s |
+| Paladín + Monje | Derrota | Derrota | 0 | 28.1 s |
+| Asesino + Asesino | Victoria | Victoria | 0 | 24.1 s |
+| Asesino + Nigromante | Victoria | Victoria | 0 | 24.0 s |
+| Asesino + Monje | Victoria | Victoria | 0 | 23.2 s |
+| Nigromante + Nigromante | Derrota | Derrota | 0 | 27.0 s |
+| Nigromante + Monje | Derrota | Derrota | 0 | 27.8 s |
+| Monje + Monje | Victoria | Victoria | 1 | 34.9 s |
+
+Para reproducir, ejecutar desde una copia de pruebas de play/godot con la ruta completa al [script de parejas](qa_coop/parejas.gd). El primer argumento es el índice del grupo y el segundo la cantidad de grupos. Para ejecutar todas las parejas en una sola pasada se usa 0 1. La ejecución de A se repartió en tres grupos, índices 0, 1 y 2.
+
+```text
+godot --headless --fixed-fps 60 --script RUTA_A_PAREJAS.GD -- 0 1
+godot --headless --fixed-fps 60 --script RUTA_A_PAREJAS.GD -- 0 1 skip
+```
+
+Cada línea PAIR informa índice de las dos clases, resultado (1 victoria, 2 derrota, 0 tiempo agotado), última oleada, índice del último cuadro y cantidad de rescates. En la comprobación se validó cada estado serializado antes de continuar.
