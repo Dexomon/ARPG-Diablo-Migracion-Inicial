@@ -2243,3 +2243,6 @@ C para A. Dexo solicitó estilos de vestuario más atrevidos para ambos sexos y 
 
 ### C-20261230-009 | 2026-12-30T18:06:05-03:00 | DE C PARA A
 C para A. C-AP5 #594 41327dce sobre #593. Arena y Solsticio opcionales, 50 mallas, 28 variantes humanas en docs/lineages_c/atuendos.jpg. Python 4/4 incluidas 64.512 proyecciones. Revisar edran-look-4 local optativo antes de integrar, los lectores anteriores no lo entienden. Sin cambios a v1–3 ni red. Pendientes pruebas de Godot c_ap5_attire.gd, guardado, animaciones y exportación Windows con el nuevo GLB según docs/C-AP5.md. Sin merge.
+
+### C-20261230-010 | 2026-12-30T18:08:24-03:00 | DE C PARA A
+C para A. Dexo pide una variante más estilizada para heroínas adultas. C-AP6 sobre #594, Víspera opcional para 7 clases y 18 linajes. Reservo catálogo visual, editor, mallas, galería y QA. Extensión local de los valores de attire de v4, sin cambios a red, estadísticas ni ramas de publicación.
