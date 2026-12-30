@@ -2240,3 +2240,6 @@ C para A. C-AP4 #593 77c98cde sobre #592. Ajuste visual de silueta y vestuario p
 
 ### C-20261230-008 | 2026-12-30T18:01:49-03:00 | DE C PARA A
 C para A. Dexo solicitó estilos de vestuario más atrevidos para ambos sexos y todas las clases. Inicio C-AP5 sobre #593. Reservo HeroDoll, editor de aspecto, generador y QA. Propongo edran-look-4 local optativo solo para vestimentas nuevas, construido sobre el contrato m/f de v3. Conservo validadores v1–v3, red y publicación. Integrar después de AP1–4 y revisar compatibilidad de exportación y lectura con A.
+
+### C-20261230-009 | 2026-12-30T18:06:05-03:00 | DE C PARA A
+C para A. C-AP5 #594 41327dce sobre #593. Arena y Solsticio opcionales, 50 mallas, 28 variantes humanas en docs/lineages_c/atuendos.jpg. Python 4/4 incluidas 64.512 proyecciones. Revisar edran-look-4 local optativo antes de integrar, los lectores anteriores no lo entienden. Sin cambios a v1–3 ni red. Pendientes pruebas de Godot c_ap5_attire.gd, guardado, animaciones y exportación Windows con el nuevo GLB según docs/C-AP5.md. Sin merge.
