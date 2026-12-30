@@ -1,0 +1,190 @@
+"""Original Edran adult battle costumes. Rigid joints and the existing UV strip."""
+from pathlib import Path
+import importlib.util
+from math import cos, sin, tau
+
+here=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location('hero_forms',here/'heroines.py')
+hero=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(hero)
+kit=hero.kit
+S,H,C,T,A,L,G,W,I,R,F,J,B,E,P,M=range(16)
+OUT=hero.OUT.with_name('battle_attire.glb')
+STYLES=('arena','sun')
+
+
+def torso(sex,build,style):
+    """Closed garment through the chest, sculpted collar and athletic waist."""
+    g=kit.Piece()
+    strong=sex=='m'
+    waist=([.154,.17,.143] if strong else [.129,.139,.122])[build]
+    hip=.198 if strong else .21
+    shoulder=.246 if strong else .201
+    breast=.229 if strong else .192
+    front=.171 if strong else .181
+    shift=.004 if strong else .031
+    # Full midsection and continuous opaque chest panel share a seam.
+    g.ring(S,[(.03,hip,.142),(.116,waist+.014,.128),(.20,waist,.117),
+              (.255,waist+.018,.132),(.305,breast-.026,.138)],12)
+    g.ring(C if style=='sun' else L,[
+        (.278,breast-.034,.148),(.315,breast-.012,.161,0,shift*.6),
+        (.39,breast,front,0,shift),(.445,breast+.002,front-.012,0,shift*.8),
+        (.49,shoulder,.147,0,.006),(.517,shoulder-.012,.134)],12)
+    g.ring(S,[(.511,shoulder-.016,.132),(.544,shoulder-.033,.114),
+              (.582,.092,.083),(.65,.071,.072)],12)
+    # Double piped girdle bridges the pre-existing skirt and trouser variants.
+    g.ring(C if style=='arena' else A,[(.027,hip+.004,.154),(.069,hip,.15),
+                                      (.133,waist+.019,.137)],12)
+    for y,w,d in [(.039,hip+.009,.159),(.116,waist+.029,.146)]:
+        g.band(G,y,w,d,.012,12)
+    g.box(G,0,.082,.156,.066,.066,.024,.785)
+    g.box(C,0,.082,.172,.039,.039,.015,.785)
+    if strong:
+        # Low relief facets in the gap between girdle and leather.
+        for s in (-1,1):
+            for j in range(2):
+                g.egg(S,s*.043,.167+j*.074,.103,.045,.046,.03+j*.008,7)
+    return g
+
+
+def arm(sex,style,plate):
+    g=kit.Piece()
+    bulk=.116 if sex=='m' else .082
+    g.ring(S,[(-.316,.066,.068),(-.237,.076,.078),(-.163,bulk*.88,bulk),
+              (-.111,bulk*.93,bulk*.93),(-.059,bulk*.95,bulk*.91),
+              (.01,bulk,bulk),(.065,bulk*.77,bulk*.73),(.089,.042,.051)],10)
+    if sex=='m':
+        g.egg(S,0,-.147,.052,.084,.109,.081)
+    g.band(L if style=='arena' else A,-.267,.081,.09,.04)
+    g.band(G,-.267,.083,.092,.012)
+    if plate:
+        g.ring(F,[(-.05,bulk+.018,bulk+.024),(.04,bulk+.015,bulk+.02),
+                  (.093,bulk*.65,bulk*.75),(.11,.038,.038)])
+        g.band(G,-.05,bulk+.021,bulk+.027,.016)
+    elif style=='sun':
+        for j in range(2):
+            g.band(G,-.092+j*.036,bulk+.003,bulk+.008,.014)
+    else:
+        g.band(C,-.085,bulk+.004,bulk+.008,.05)
+        g.box(G,0,-.057,bulk+.008,.032,.032,.014,.785)
+    return g
+
+
+def harness(sex,style,cls):
+    """A fitted cuirass wrap or asymmetric sash, plus the seven class motifs."""
+    g=kit.Piece()
+    male=sex=='m'
+    w=.23 if male else .193
+    z=.184 if male else .222
+    if style=='arena':
+        for s in (-1,1):
+            # Broad crossed leather over an opaque, short, sleeveless panel.
+            hero.kin.branch(g,C,(s*.172,.555,.075),(s*.119,.497,.146),.046,.041)
+            hero.kin.branch(g,C,(s*.119,.497,.146),(-s*.102,.299,.152),.042,.034)
+            hero.kin.branch(g,A,(s*.134,.511,.141),(-s*.118,.305,.167),.016,.013)
+            g.box(C,s*.126,.523,-.097,.075,.154,.076,s*.43)
+        g.band(A,.277,w-.024,.158,.021,12)
+        g.box(L,0,.398,z,.17,.142,.028,.785)
+    else:
+        g.ring(A,[(.454,w+.009,.173,0,z-.16),(.515,w+.023,.145),
+                  (.572,.101,.099)],12)
+        g.band(G,.566,.109,.105,.022)
+        for j in range(3):
+            g.box(W if j==1 else A,0,.349+j*.038,z-.006,.349,.029,.016,.284)
+        # Asymmetrical scarf draped behind the shoulder.
+        g.box(C,-.13,.349,-.16,.145,.411,.041,.17)
+        g.box(G,-.095,.157,-.166,.148,.025,.048,.17)
+    if male:
+        # Low V-shaped ends of the crossed belts, above the waist.
+        for s in (-1,1):
+            hero.kin.branch(g,L,(s*.183,.338,.103),(0,.224,.147),.034,.023)
+            hero.kin.branch(g,G,(s*.178,.335,.135),(0,.222,.169),.009,.007)
+        g.box(F,0,.242,.177,.066,.066,.022,.785)
+    # The class emblem sits at a common fastening point.
+    y=.406
+    z+=.031
+    if cls=='guerrero':
+        for s in (-1,1):
+            g.box(F,s*.152,.535,.108,.065,.085,.042,s*.36)
+            g.box(G,s*.152,.535,.132,.022,.034,.009,s*.36)
+        for s in (-1,1):
+            for j in range(3):
+                g.box(M,s*.051,y+.043-j*.042,z,.124,.026,.02,s*.42)
+    elif cls=='cazador':
+        g.box(L,-.133,.16,.105,.099,.098,.063,.24)
+        g.box(G,-.135,.17,.14,.031,.031,.014,.785)
+        for s in (-1,1):
+            hero.kin.branch(g,G,(0,y-.092,z),(s*.102,y+.077,z-.014),.013,.005)
+            for j in range(3):
+                g.box(A,s*(.039+j*.022),y-.015+j*.032,z,.058,.02,.017,s*1.05)
+    elif cls=='arcanista':
+        for s in (-1,1):
+            g.box(A,.14*s,.1,.127,.052,.241,.034,-s*.21)
+            g.egg(J,.161*s,-.009,.148,.017,.027,.013)
+        for j in range(8):
+            a=tau*j/8
+            g.box(G,.078*sin(a),y+.078*cos(a),z,.015,.048,.015,-a)
+        g.egg(J,0,y,z,.047,.059,.029)
+    elif cls=='paladin':
+        for s in (-1,1):
+            for j in range(3):
+                g.box(G,s*(.127+j*.029),.527+j*.014,.141,.037,.072,.024,-s*.52)
+        for s in (-1,1):
+            for j in range(3):g.box(G,s*(.087-.021*j),y+.044-j*.04,z,.109,.026,.014,s*.46)
+        g.box(W,0,y,z,.048,.154,.029)
+    elif cls=='asesino':
+        g.band(I,.562,.108,.111,.059)
+        g.band(A,.608,.112,.115,.012)
+        for s in (-1,1):
+            g.box(M,0,y,z+s*.008,.024,.207,.015,s*.69)
+        g.box(R,0,y,z+.019,.056,.056,.018,.785)
+    elif cls=='nigromante':
+        for s in (-1,1):
+            for j in range(3):
+                x=s*(.125+.034*j)
+                hero.kin.branch(g,W,(x,.511,.066),(x*1.31,.637-.027*j,.084),.027,.004)
+        for s in (-1,1):
+            for j in range(3):
+                g.box(W,s*.058,y+.058-j*.051,z,.112-j*.022,.029,.022,s*.5)
+        g.egg(J,0,y,z+.008,.029,.048,.021)
+    else:
+        for j in range(2):
+            g.box(A,-.16+j*.05,.038,.148,.044,.246-j*.052,.023,.24)
+        for j in range(10):
+            a=tau*j/10
+            g.egg(G,.073*cos(a),y+.073*sin(a),z,.019,.019,.019,5)
+        g.box(W,0,y,z,.048,.048,.022,.785)
+    return g
+
+
+def clasp(amulet):
+    g=kit.Piece()
+    g.box(G,0,.286,.177,.043,.043,.014,.785)
+    if amulet:
+        hero.kin.branch(g,G,(0,.286,.181),(0,.219,.159),.007,.008)
+        g.egg(J,0,.218,.159,.021,.031,.018)
+    return g
+
+
+def parts():
+    for sex in ('m','f'):
+        for style in STYLES:
+            key=sex+style
+            for build in range(3): yield key+'Body'+str(build),torso(sex,build,style)
+            for plate in (0,1): yield key+'Arm'+str(plate),arm(sex,style,plate)
+            for cls in hero.CLASSES: yield key+'Top'+cls,harness(sex,style,cls)
+    for i in (0,1): yield 'clasp'+str(i),clasp(i)
+
+
+def build():
+    original=kit.parts
+    try:
+        kit.parts=parts
+        return kit.build()
+    finally:
+        kit.parts=original
+
+
+if __name__=='__main__':
+    OUT.write_bytes(build())
+    print(OUT.name,len(list(parts())),OUT.stat().st_size)

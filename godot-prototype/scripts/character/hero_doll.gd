@@ -1,6 +1,7 @@
 extends "res://scripts/towns_c/citizen.gd"
 ## The lobby and the live character use the same mannequin and poses.
 const Look = preload("res://scripts/character/appearance.gd")
+const BattleAttire = preload("res://scripts/character/battle_attire.gd")
 const Heroines = preload("res://scripts/character/heroine_kit.gd")
 const Motion = preload("res://scripts/hero_motion_c/rig.gd")
 const Form = preload("res://scripts/integration_c/encargo_hero_form.gd")
@@ -110,6 +111,7 @@ func update_look(look: Dictionary, worn: Array) -> void:
 	if _form!=null: _form.fit(self,look,worn)
 	if Look.sex(look)=="f":
 		Heroines.apply(_pieces,look,outfit,Look.lineage(look),worn.has("pecho"))
+	BattleAttire.apply(_pieces,look,worn)
 	if repaint: _paint(look.colors)
 
 func _paint(c: Dictionary) -> void:

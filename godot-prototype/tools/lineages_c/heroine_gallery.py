@@ -2,6 +2,7 @@
 import ast
 import bpy
 import json
+import sys
 import math
 from mathutils import Matrix
 from pathlib import Path
@@ -11,8 +12,11 @@ out=root/'docs/lineages_c'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for name in ['edran_towns_c/wardrobe','edran_lineages_c/kin','edran_lineages_c/heroines']:
     bpy.ops.import_scene.gltf(filepath=str(root/'assets'/(name+'.glb')))
+attire='--attire' in sys.argv
+if attire:
+    bpy.ops.import_scene.gltf(filepath=str(root/'assets/edran_lineages_c/battle_attire.glb'))
 parts={o.name:o.data for o in bpy.data.objects if o.type=='MESH'}
-assert len(parts)==207
+assert len(parts)==207+(50 if attire else 0)
 for ob in list(bpy.data.objects): bpy.data.objects.remove(ob,do_unlink=True)
 scene=bpy.context.scene
 scene.render.engine='CYCLES'
@@ -86,7 +90,7 @@ def turn(angle,axis): return Matrix.Rotation(math.radians(angle),4,axis)
 tr=Matrix.Translation
 
 
-def pose(key,cls,x,z,angle,fight):
+def pose(key,cls,x,z,angle,fight,costume=""):
     row=looks[key]
     p=styles[cls]
     atlas=cls.replace('í','i')
@@ -112,13 +116,20 @@ def pose(key,cls,x,z,angle,fight):
     trunk=hips@turn(k[2],'Z')@turn(k[1],'X')@turn(k[3],'Y')
     head=trunk@tr((0,-.008,.598))@turn(-k[2]*.66,'Z')@turn(-k[1]*.56,'X')
     if key=='grivak': head=head@Matrix.Scale(1.17,4)
-    piece('tunic'+str(build),trunk)
-    piece(atlas+'Coat'+str(armor[cls][1] if fight else p[3]),trunk)
-    piece('hem'+str(p[4]),hips)
+    female=not costume or costume.startswith('f')
+    if costume:
+        piece(costume+'Body'+str(build),trunk)
+        piece(costume+'Top'+atlas,trunk)
+        piece('clasp0',trunk)
+    else:
+        piece('tunic'+str(build),trunk)
+        piece(atlas+'Coat'+str(armor[cls][1] if fight else p[3]),trunk)
+    piece(('hem' if female else 'lower')+str(p[4]),hips)
     tail=key+'Tail' in parts
-    piece('detail'+str(4 if tail and p[9]==8 else p[9]),trunk)
-    piece(key+'Face'+str(p[0] if key=='human' else 0),head)
-    if key=='human':piece(('cut' if p[1]<4 else 'haircut')+str(p[1]),head)
+    if not costume: piece('detail'+str(4 if tail and p[9]==8 else p[9]),trunk)
+    if female: piece(key+'Face'+str(p[0] if key=='human' else 0),head)
+    else: piece('face'+str(p[0]) if key=='human' else key+'Head',head)
+    if key=='human':piece(('cut' if female and p[1]<4 else 'haircut')+str(p[1]),head)
     if key+'Mantle' in parts and not fight:piece(key+'Mantle',trunk)
     if tail:piece(key+'Tail',hips@tr((0,.118,.04)))
     for n,side in enumerate([-1,1]):
@@ -128,14 +139,32 @@ def pose(key,cls,x,z,angle,fight):
         thigh=hips@tr((side*.107,0,0))@turn(-k[10+n*2],'X')
         shin=thigh@tr((0,0,-.39))@turn(k[11+n*2],'X')
         foot=shin@tr((0,0,-.36))@turn(k[10+n*2]-k[11+n*2],'X')
-        piece(atlas+'Sleeve'+str(int(fight)),arm)
+        piece((costume+'Arm' if costume else atlas+'Sleeve')+str(int(fight)),arm)
         piece('wrist'+str(2 if fight else p[5]),wrist)
         piece('leg'+str(armor[cls][3] if fight else p[6]),thigh)
         piece('calf'+str(armor[cls][4] if fight else p[7]),shin)
         piece('vaelunHoof' if key=='vaelun' and not fight else 'shoe'+str(armor[cls][5] if fight else p[8]),foot)
 
 
-for study in (False,True):
+if attire:
+    scene.render.resolution_x=2040
+    scene.render.resolution_y=2020
+    cam.data.ortho_scale=10.9
+    cam.location.z=1.16
+    cube(2,0,.1,15,'19332f')
+    label(0,4.02,'E D R A N    /    A R E N A',.207)
+    label(0,-.753,'S O L S T I C I O',.146)
+    for r,costume in enumerate(['marena','farena','msun','fsun']):
+        z=1.79-2.215*r-(.24 if r>=2 else 0)
+        cube(0,z-.102,1.45,.204,'15232b')
+        cube(-.741,z-.015,.018,.019,'bf9752')
+        for i,cls in enumerate(styles):
+            pose('human',cls,(i-3)*1.47,z,10 if i%2 else -10,False,costume)
+            label((i-3)*1.47,z-.124,cls.capitalize() if r%2==0 else labels[i],.115)
+    scene.render.filepath=str(out/'atuendos.jpg')
+    bpy.ops.render.render(write_still=True)
+
+for study in (() if attire else (False,True)):
     for obj in list(bpy.data.objects):
         if obj.type in ('MESH','FONT'):bpy.data.objects.remove(obj,do_unlink=True)
     columns=7 if study else 6
