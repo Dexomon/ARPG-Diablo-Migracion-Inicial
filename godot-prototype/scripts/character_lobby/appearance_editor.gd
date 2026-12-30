@@ -169,7 +169,10 @@ func _tab(colors: bool) -> void:
 
 func allow_preview(enabled: bool) -> void:
 	_can_preview = enabled
-	_demo.visible = enabled and not _cls.is_empty() and Look.lineage(_drafts[_cls])!="human"
+	_demo.visible = enabled and not _cls.is_empty() and _supports_gestures(_drafts[_cls])
+
+func _supports_gestures(draft: Dictionary) -> bool:
+	return Look.lineage(draft)!="human" or Look.sex(draft)=="f"
 
 func _play_gesture() -> void:
 	if _demo.is_visible_in_tree() and _gesture.selected>=0:
@@ -254,11 +257,16 @@ func _refresh() -> void:
 	var human := race=="human"
 	if human: _pros.text = "Neutral · sin ventajas ni penalizaciones."
 	_cons.visible = not human
-	_demo.visible = _can_preview and not human
+	_demo.visible = _can_preview and _supports_gestures(draft)
 	_gesture.select(0)
 	var face_label := "Sin astas" if race=="vaelun" else ("Sin barba" if race=="durgan" else "Anguloso")
+	var female := Look.sex(draft)=="f"
+	if female and race=="durgan": face_label = "Anguloso"
 	for id in ["face","haircut"]:
 		var options: Array = PARTS[id] if human else (["Fisonomía","Original",face_label] if id=="face" else ["Adorno","Natural","Diadema","Pendientes"])
+		if female and human:
+			if id=="face": options = ["Rostro","Franco","Pintura","Aros","Monóculo","Aros y pintura","Fino"]
+			else: options = ["Cabello","Rapado","Corto","Rodete","Dos trenzas","Sombrero","Capucha","Turbante"]
 		_labels[id].text = options[0]
 		var select: OptionButton = _fields[id]
 		select.clear()

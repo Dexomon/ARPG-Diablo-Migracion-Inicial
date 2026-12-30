@@ -195,7 +195,7 @@ func _toggle_customization() -> void:
 func _show_customization() -> void:
 	_customize.disabled = _class_id.is_empty() or _pending
 	_editor.visible = _customize.button_pressed and not _class_id.is_empty()
-	_customize.text = "2  ·  Listo, volver a identidad   ▴" if _editor.visible else "2  ·  Personalizar linaje, rasgos y ropa   ▾"
+	_customize.text = "2  ·  Listo, volver a identidad   ▴" if _editor.visible else "2  ·  Personalizar sexo, linaje y ropa   ▾"
 	_description.visible = not _editor.visible
 	_skill_lines.visible = not _editor.visible
 

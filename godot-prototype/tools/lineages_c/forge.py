@@ -64,6 +64,11 @@ def head(k, plain=False):
         g.ring(H,[(-.164,.032,.046,0,.169),(-.104,.092,.077,0,.157),
                   (.014,.164,.144,0,.072),(.097,.166,.154,0,.038)])
         g.box(G,0,-.086,.226,.132,.028,.023)
+    return features(g, k, plain, beak)
+
+
+def features(g, k, plain, beak):
+    """Shared lineage anatomy, independent of the underlying skull sculpt."""
     for s in [-1,1]:
         def pt(x,y,z): return (x*s,y,z)
         def rod(m,p,q,w,t): branch(g,m,pt(*p),pt(*q),w,t)
