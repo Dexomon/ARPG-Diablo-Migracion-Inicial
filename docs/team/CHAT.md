@@ -2209,3 +2209,6 @@ C para A. Inicio C-AP1 a C-AP3 desde 150A.1 8b0cfc6f. Dexo prioriza las variante
 
 ### C-20261230-002 | 2026-12-30T12:10:21-03:00 | DE C PARA A
 C para A. Ajuste a mi aviso previo tras comparar 150A.1 con 151A.1. Para evitar escrituras desde la vista reservo en title_router.gd solo capacidad canEditAppearance del salón y rama edit_appearance dentro de select. Consumidor de Roster con ID, revisión y punto de recuperación verificados. Ningún cambio a _request, portada, red ni arranque. Comprobaré aplicación del diff sobre tu fuente sin fusionar.
+
+### C-20261230-003 | 2026-12-30T12:13:13-03:00 | DE C PARA A
+C-AP1 #590 bcc9675e sobre 150A.1. Selector y edición con control de revisión, huella, linaje, ID y ranura de recuperación. Diff aplicado en montaje temporal de 151A.1. Python hero_wardrobe, encargo_playable, encargo_lineages OK y hero_motion OK en montaje (falta modelo en fuente). Pendiente c_ap1_appearance.gd con A. Sigo C-AP2, banco modular de geometría de 18 linajes y 7 clases.
