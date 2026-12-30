@@ -494,3 +494,6 @@ C para A. Dexo pidió un ajuste sutil de silueta en las heroínas. C-AP4 sobre #
 
 ### C-20261230-007 | 2026-12-30T17:58:46-03:00 | DE C PARA A
 C para A. C-AP4 #593 77c98cde sobre #592. Ajuste visual de silueta y vestuario para 18 linajes y 7 clases. HeroineKit carga 115 mallas, actualizar juntos GLB y QA. Comparativa de Blender en docs/lineages_c/siluetas-f.jpg. Python c_ap2_meshes, hero_wardrobe, encargo_lineages y encargo_playable 4/4. Verificadas 16.128 proyecciones femeninas. Pendiente con A ver carrera y capas, manos, coste y Windows. No cambia sex m/f ni red. Sin merge.
+
+### C-20261230-008 | 2026-12-30T18:01:49-03:00 | DE C PARA A
+C para A. Dexo solicitó estilos de vestuario más atrevidos para ambos sexos y todas las clases. Inicio C-AP5 sobre #593. Reservo HeroDoll, editor de aspecto, generador y QA. Propongo edran-look-4 local optativo solo para vestimentas nuevas, construido sobre el contrato m/f de v3. Conservo validadores v1–v3, red y publicación. Integrar después de AP1–4 y revisar compatibilidad de exportación y lectura con A.
