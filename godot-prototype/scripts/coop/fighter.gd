@@ -1,6 +1,7 @@
 extends "res://scripts/player.gd"
 ## Ambos héroes usan las reglas del entrenamiento. Solo el anfitrión los simula.
 const Link = preload("res://scripts/coop/link.gd")
+const HELP := 64
 var axis := Vector2.ZERO
 var aim := Vector3.FORWARD
 var buttons := 0
@@ -23,12 +24,13 @@ func sample(camera: Camera3D) -> PackedByteArray:
 	if Input.is_action_just_pressed("skill_2"): flags|=8
 	if Input.is_action_just_pressed("dodge"): flags|=16
 	if Input.is_action_just_pressed("heal"): flags|=32
+	if Input.is_action_pressed("interact"): flags|=HELP
 	return command(move,direction,flags)
 
 func take(data: PackedByteArray) -> void:
 	axis=Vector2.ZERO
 	buttons=0
-	if data.size()!=6 or data[0]!=Link.INPUT or data[5]>=64: return
+	if data.size()!=6 or data[0]!=Link.INPUT or data[5]>=128: return
 	axis=(Vector2(data[1]-127,data[2]-127)/127.0).limit_length()
 	var facing := Vector3(data[3]-127,0,data[4]-127)
 	if not facing.is_zero_approx(): aim=facing.normalized()
@@ -57,3 +59,17 @@ func _wants_basic_attack() -> bool:
 	_attack_target_id=0
 	_attack_has_point=true
 	return true
+
+func revive(hp: int) -> void:
+	if health.alive(): return
+	health.current=clampi(hp,1,health.maximum)
+	health.invulnerable=false
+	health.changed.emit(health.current,health.maximum)
+	active=true
+	velocity=Vector3.ZERO
+	dodge_timer=0
+	_dodge_until=-1
+	aim=Vector3.FORWARD
+	take(PackedByteArray())
+	visual.play("idle",true)
+	feedback.combat_text("En pie",Color("#8ef4cd"),2.2)
