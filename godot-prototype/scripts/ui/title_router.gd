@@ -2,6 +2,8 @@ extends Control
 const Look = preload("res://scripts/character/appearance.gd")
 ## Owns actual navigation, settings and creation. Views never write files.
 const Arrival=preload("res://scripts/ui/obsidian/arrival.gd")
+const CoopRoom=preload("res://scripts/coop/room.gd")
+var _room:CoopRoom
 const Cover=preload("res://scenes/front_menu/cover.tscn")
 const Options=preload("res://scenes/front_menu/options.tscn")
 const Lobby=preload("res://scenes/character_lobby/character_lobby.tscn")
@@ -186,7 +188,7 @@ func _launch_world_v2(scene:String=WORLD_V2_SCENE)->bool:
 	return true
 
 func _request(req:Dictionary)->void:
-	if _busy or _launching or not req.get("revision") is int or req.revision!=revision or not req.get("kind") is String: return
+	if is_instance_valid(_room) or _busy or _launching or not req.get("revision") is int or req.revision!=revision or not req.get("kind") is String: return
 	_busy=true
 	_handle(req)
 	_busy=false
@@ -200,6 +202,12 @@ func _handle(req:Dictionary)->void:
 				_scan()
 				if target==selected and summaries.get(target,{}).get("status")=="saved": _launch(target)
 				else: _show("cover")
+			"coop":
+				_sound("open")
+				view.hide()
+				_room=CoopRoom.new()
+				_room.closed.connect(_close_coop)
+				add_child(_room)
 			"expedition": _launch_world_v2(EXPEDITION_SCENE)
 			"characters": _scan(); _sound("open"); _show("select")
 			"options","help","credits": _sound("open"); _show(kind)
@@ -292,3 +300,10 @@ func _exit_tree()->void:
 	if is_instance_valid(_music):
 		_music.stop()
 		_music.stream=null
+
+func _close_coop()->void:
+	_room.queue_free()
+	_room=null
+	view.show()
+	view.restore_focus()
+	_sound("close")
