@@ -125,14 +125,107 @@ def hair(i):
     return g
 
 
+# Heights are measured from the hip pivot in metres. Dress the cloth, plate,
+# fastenings and straps on the same form. The spine and hand pivots stay put.
+# (height, horizontal factor, front ease, depth factor)
+FORM = (
+    (-.075, 1.12, 0, 1.04),
+    (.005, 1.10, 0, 1.03),
+    (.082, .925, 0, .96),
+    (.172, .875, 0, .95),
+    (.247, .885, .005, .97),
+    (.327, .955, .035, 1),
+    (.393, .99, .052, 1),
+    (.438, .98, .040, 1),
+    (.518, .965, .005, 1),
+    (.59, 1, 0, 1),
+)
+
+
+def fitted(point):
+    x,y,z=point
+    if y > FORM[-1][0] or z < -.21:
+        return point
+    for a,b in zip(FORM,FORM[1:]):
+        if y<=b[0]:
+            t=max(0,(y-a[0])/(b[0]-a[0]))
+            width,front,depth=(u+(v-u)*t for u,v in zip(a[1:],b[1:]))
+            # A single convex profile, blended away towards the side seams.
+            ease=front*min(1,max(0,z/.135))*max(0,1-(x/.235)**2)
+            return x*width,y,z*depth+ease
+    return point
+
+
+def tailor(mesh, transform=fitted):
+    """Split long seams before shaping, then calculate fresh flat normals."""
+    result=kit.Piece()
+
+    def sew(mat,a,b,c):
+        # Clip at common horizontal planes so adjacent faces share seam vertices.
+        polygon=[a,b,c]
+        if transform is fitted:
+            for y, *_ in FORM:
+                if not min(p[1] for p in polygon)<y<max(p[1] for p in polygon):
+                    continue
+                below,above=[],[]
+                for i,q in enumerate(polygon):
+                    p=polygon[i-1]
+                    if min(p[1],q[1])<y<max(p[1],q[1]):
+                        lo,hi=(p,q) if p[1]<q[1] else (q,p)
+                        t=(y-lo[1])/(hi[1]-lo[1])
+                        mid=(lo[0]+t*(hi[0]-lo[0]),y,lo[2]+t*(hi[2]-lo[2]))
+                        below.append(mid)
+                        above.append(mid)
+                    if q[1]<=y: below.append(q)
+                    if q[1]>=y: above.append(q)
+                emit(mat,below)
+                polygon=above
+        emit(mat,polygon)
+
+    def emit(mat,polygon):
+        points=[transform(p) for p in polygon]
+        for i in range(2,len(points)):
+            result.tri(mat,points[0],points[i-1],points[i])
+
+    for mat,vertices in mesh.faces.items():
+        for offset in range(0,len(vertices),3):
+            sew(mat,*(p for p,_ in vertices[offset:offset+3]))
+    return result
+
+
+def shoulder(point):
+    x,y,z=point
+    # Retain the elbow seam and the existing reach.
+    weight=min(1,max(0,(y+.29)/.24))
+    return x*(1-.12*weight),y-.012*weight,z*(1-.055*weight)
+
+
+def hem(index):
+    """Four flared cuts with a rounded hip, joined to the tunic at the waist."""
+    g=kit.Piece()
+    bottom={0:-.12,1:-.265,4:-.332,5:-.226}[index]
+    cloth={0:T,1:C,4:A,5:C}[index]
+    edge={0:.241,1:.256,4:.264,5:.248}[index]
+    g.ring(cloth,[(bottom,edge,.188),(-.096,.235,.176,0,-.009),
+                  (-.042,.228,.17,0,-.007),(.008,.211,.158),(.05,.187,.147)],12)
+    g.band(G if index in (1,4) else L,bottom,edge+.004,.192,.019,12)
+    if index:
+        g.ring(C,[(bottom+.012,.078,.012,0,.185),(-.084,.081,.013,0,.161),
+                  (.036,.058,.016,0,.143)],8)
+        g.box(G,0,bottom+.054,.195,.046,.046,.016,.785)
+    return g
+
+
 def tunic(build):
     g=kit.Piece()
     waist=[.143,.151,.135][build]
     g.ring(C,[(-.038,.193,.151),(.068,.18,.144),(.178,waist,.119),
-              (.294,.171,.142),(.412,.195,.16,0,.008),(.487,.204,.132),
+              (.281,.167,.134),(.337,.186,.153,0,.004),
+              (.393,.196,.16,0,.008),(.438,.199,.153,0,.005),(.487,.204,.132),
               (.542,.173,.107),(.577,.096,.083)],12)
     g.band(S,.541,.069,.071,.12)
     g.band(L,.05,.185,.153,.062)
+    g.band(G,.048,.186,.154,.009)
     g.band(G,.106,.184,.155,.009)
     g.box(G,0,.084,.155,.073,.052,.024)
     g.box(A,0,.084,.17,.043,.026,.012)
@@ -235,10 +328,12 @@ def parts():
         for i in range(6 if key=='human' else 2):
             yield key+'Face'+str(i),face(key,i)
     for i in range(4): yield 'cut'+str(i),hair(i)
-    for i in range(3): yield 'tunic'+str(i),tunic(i)
+    for i in range(3): yield 'tunic'+str(i),tailor(tunic(i))
+    for i in (0,1,4,5): yield 'hem'+str(i),hem(i)
+    for i in (0,1,2,3,4,5,7,8): yield 'detail'+str(i),tailor(kit.accessory(i))
     for cls in CLASSES:
-        for i in range(2): yield cls+'Sleeve'+str(i),sleeve(cls,i)
-        for i in (0,2,3,4,5,6): yield cls+'Coat'+str(i),coat(cls,i)
+        for i in range(2): yield cls+'Sleeve'+str(i),tailor(sleeve(cls,i),shoulder)
+        for i in (0,2,3,4,5,6): yield cls+'Coat'+str(i),tailor(coat(cls,i))
 
 
 def build():

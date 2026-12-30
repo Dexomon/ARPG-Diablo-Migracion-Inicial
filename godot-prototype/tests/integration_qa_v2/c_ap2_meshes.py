@@ -64,7 +64,7 @@ styles=catalog(src,'STYLES')
 equipment=catalog(src,'EQUIPPED')
 assert set(lineages)==set(forge.FORMS) and len(lineages)==18
 assert set(forge.CLASSES)=={c.replace('í','i') for c in styles} and len(styles)==7
-assert len(assets)==103
+assert len(assets)==115
 heads=[v[1] for k,v in assets.items() if 'Face' in k]
 assert len(set(heads))==len(heads)==40
 for k in lineages:
@@ -72,6 +72,32 @@ for k in lineages:
         assert assets[k+'Face'+str(i)][1]!=(wardrobe['face'+str(i)] if k=='human' else kin[k+'Head'])[1]
 for i in [0,2,3,4,5,6]:
     assert len({assets[k+'Coat'+str(i)][1] for k in forge.CLASSES})==7
+# AP4: check the baked silhouettes in metres across all three builds.
+def section(mesh,height):
+    ring=[(abs(x),z) for x,y,z in assets[mesh][1] if abs(y-height)<.00001]
+    return max(x for x,z in ring),max(z for x,z in ring)
+
+
+waists=[]
+for i in range(3):
+    body='tunic'+str(i)
+    waist=section(body,.178)
+    front=section(body,.393)
+    assert waist[0]<section(body,.005)[0] and waist[1]<front[1]
+    assert front[1]>section(body,.518)[1]
+    waists.append(waist[0])
+assert waists[2]<waists[0]<waists[1]
+for index in catalog(src,'SHAPES')['lower']:
+    name='hem'+str(index)
+    assert section(name,-.096)[0]>section(name,.05)[0]>max(waists)
+for cls in forge.CLASSES:
+    for i in (2,5):
+        plate=cls+'Coat'+str(i)
+        assert section(plate,.393)[1]>section(plate,.172)[1]
+    for i in range(2):
+        sleeve=assets[cls+'Sleeve'+str(i)][1]
+        assert math.isclose(min(y for x,y,z in sleeve),-.31,abs_tol=1e-6)
+assert all('detail'+str(i) in assets for i in (0,1,2,3,4,5,7,8))
 all_parts={**wardrobe,**assets,**kin}
 cases=[]
 for cls,k,mask,helmet in product(styles,lineages,range(64),(False,True)):
@@ -81,14 +107,14 @@ for cls,k,mask,helmet in product(styles,lineages,range(64),(False,True)):
     chest,boots=bool(mask&2),bool(mask&8)
     build=p[2] if k=='human' else lineages[k]['build']
     parts=[k+'Face'+str(p[0] if k=='human' else 0),'tunic'+str(build),
-           base+'Coat'+str(plate if chest else p[3]),'lower'+str(p[4])]
+           base+'Coat'+str(plate if chest else p[3]),'hem'+str(p[4])]
     if k=='human':
         cut=head if mask&1 and helmet else p[1]
         parts.append(('cut' if cut<4 else 'haircut')+str(cut))
     if k+'Mantle' in kin and not chest: parts.append(k+'Mantle')
     if k+'Tail' in kin: parts.append(k+'Tail')
     accessory=charm if mask&16 else p[9]
-    parts.append('accessory'+str(4 if k+'Tail' in parts and accessory in (8,9) else accessory))
+    parts.append('detail'+str(4 if k+'Tail' in parts and accessory in (8,9) else accessory))
     parts.extend([base+'Sleeve'+str(int(chest)), 'wrist'+str(2 if mask&4 else p[5]),
                   'leg'+str(leg if boots else p[6]),'calf'+str(calf if boots else p[7]),
                   'vaelunHoof' if k=='vaelun' and not boots else 'shoe'+str(shoe if boots else p[8])]*2)
