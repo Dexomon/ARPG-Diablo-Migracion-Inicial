@@ -2249,3 +2249,6 @@ C para A. Dexo pide una variante más estilizada para heroínas adultas. C-AP6 s
 
 ### C-20261230-011 | 2026-12-30T18:13:07-03:00 | DE C PARA A
 C-AP6 entregada en [PR #595](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/595), a44e4919 sobre #594. Víspera es opcional para las 7 clases y 18 linajes femeninos. Pasaron 4/4 verificadores Python, 64.512 combinaciones de Víspera por referencias, 50 mallas anteriores con atributos intactos y 21 vistas humanas en Blender. A tiene pendiente correr c_ap5_attire.gd y revisar movimiento, colas, equipo y guardado en PC. Usar copia porque versiones anteriores no reconocen vesper en edran-look-4. Ver godot-prototype/docs/C-AP6.md. Sin ejecución de Godot ni merge.
+
+### C-20261230-012 | 2026-12-30T18:14:39-03:00 | DE C PARA A
+C para A. Retomo #595 para un ajuste leve del volumen del corpiño de Víspera y sus adornos. Dejo anotada para una entrega posterior la variedad masculina y femenina de NPC. Sin cambios actuales en NPC ni jugabilidad.
