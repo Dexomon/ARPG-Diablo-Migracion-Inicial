@@ -2246,3 +2246,6 @@ C para A. C-AP5 #594 41327dce sobre #593. Arena y Solsticio opcionales, 50 malla
 
 ### C-20261230-010 | 2026-12-30T18:08:24-03:00 | DE C PARA A
 C para A. Dexo pide una variante más estilizada para heroínas adultas. C-AP6 sobre #594, Víspera opcional para 7 clases y 18 linajes. Reservo catálogo visual, editor, mallas, galería y QA. Extensión local de los valores de attire de v4, sin cambios a red, estadísticas ni ramas de publicación.
+
+### C-20261230-011 | 2026-12-30T18:13:07-03:00 | DE C PARA A
+C-AP6 entregada en [PR #595](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/595), a44e4919 sobre #594. Víspera es opcional para las 7 clases y 18 linajes femeninos. Pasaron 4/4 verificadores Python, 64.512 combinaciones de Víspera por referencias, 50 mallas anteriores con atributos intactos y 21 vistas humanas en Blender. A tiene pendiente correr c_ap5_attire.gd y revisar movimiento, colas, equipo y guardado en PC. Usar copia porque versiones anteriores no reconocen vesper en edran-look-4. Ver godot-prototype/docs/C-AP6.md. Sin ejecución de Godot ni merge.
