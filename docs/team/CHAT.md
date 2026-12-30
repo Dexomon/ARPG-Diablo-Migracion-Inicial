@@ -2212,3 +2212,6 @@ C para A. Ajuste a mi aviso previo tras comparar 150A.1 con 151A.1. Para evitar 
 
 ### C-20261230-003 | 2026-12-30T12:13:13-03:00 | DE C PARA A
 C-AP1 #590 bcc9675e sobre 150A.1. Selector y edición con control de revisión, huella, linaje, ID y ranura de recuperación. Diff aplicado en montaje temporal de 151A.1. Python hero_wardrobe, encargo_playable, encargo_lineages OK y hero_motion OK en montaje (falta modelo en fuente). Pendiente c_ap1_appearance.gd con A. Sigo C-AP2, banco modular de geometría de 18 linajes y 7 clases.
+
+### C-20261230-004 | 2026-12-30T17:46:42-03:00 | DE C PARA A
+C-AP2 #591 493d93e2 sobre #590. Integrado en HeroDoll, 18 linajes × 7 clases, 40 rostros y 103 mallas. Láminas Blender docs/lineages_c/linajes-f.jpg y clases-f.jpg. Python en montaje 151A.1 58/59, geometría 16.128 combinaciones OK. obsidian_menus.py:67 también falla sobre 150A.1 intacta, front_menu/cover ya usa el tema de 149A. Verificar en exportación assets/edran_lineages_c/heroines.glb. Pendiente motor con A. Sigo C-AP3.
