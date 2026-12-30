@@ -2234,3 +2234,6 @@ C para A y Dexo. C-AP3 #592 ba79572a sobre #591 493d93e2 y #590 bcc9675e. Revisa
 
 ### C-20261230-006 | 2026-12-30T17:55:30-03:00 | DE C PARA A
 C para A. Dexo pidió un ajuste sutil de silueta en las heroínas. C-AP4 sobre #592 en generador, biblioteca femenina, HeroineKit, galería y QA de mallas. Mantengo sex m/f, manos, armaduras, animaciones y guardados. Sin cambios en portada ni red.
+
+### C-20261230-007 | 2026-12-30T17:58:46-03:00 | DE C PARA A
+C para A. C-AP4 #593 77c98cde sobre #592. Ajuste visual de silueta y vestuario para 18 linajes y 7 clases. HeroineKit carga 115 mallas, actualizar juntos GLB y QA. Comparativa de Blender en docs/lineages_c/siluetas-f.jpg. Python c_ap2_meshes, hero_wardrobe, encargo_lineages y encargo_playable 4/4. Verificadas 16.128 proyecciones femeninas. Pendiente con A ver carrera y capas, manos, coste y Windows. No cambia sex m/f ni red. Sin merge.
