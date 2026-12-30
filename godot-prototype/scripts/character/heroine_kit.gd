@@ -24,6 +24,8 @@ static func apply(pieces: Dictionary, look: Dictionary, outfit: Dictionary, key:
 	var names := {
 		"face":key+"Face"+str(look.face),
 		"body":"tunic"+str(look.build),
+		"lower":"hem"+str(outfit.lower),
+		"accessory":"detail"+str(outfit.accessory),
 		"arm":cls+"Sleeve"+str(int(chest)),
 		"top":cls+"Coat"+str(outfit.top)
 	}

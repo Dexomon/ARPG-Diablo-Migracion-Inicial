@@ -20,7 +20,7 @@ func check(ok: bool, label: String) -> void:
 
 func run() -> void:
 	var bank := Doll.Heroines.library()
-	check(bank.size()==103,"exported geometry")
+	check(bank.size()==115,"exported geometry")
 	for cls in Look.STYLES:
 		for lineage in Look.Lineages.LOOKS:
 			check_pair(cls,lineage,bank)
@@ -47,6 +47,7 @@ func check_pair(cls: String, lineage: String, bank: Dictionary) -> void:
 		actor.update_look(female,[])
 		check(actor._pieces.face[0].mesh==bank.get(lineage+"Face"+str(base.face)),tag+" face")
 		check(actor._pieces.body[0].mesh==bank.get("tunic"+str(base.build)),tag+" body")
+		check(actor._pieces.lower[0].mesh==bank.get("hem"+str(base.lower)),tag+" lower")
 		check(actor.scale==old_scale and right.global_transform==right_pose and left.global_transform==left_pose,tag+" anchors")
 		actor.wear(Look.PREVIEW)
 		var coat := cls.replace("í","i")+"Coat"+str(Look.EQUIPPED[cls][1])

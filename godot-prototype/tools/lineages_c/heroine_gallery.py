@@ -12,7 +12,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 for name in ['edran_towns_c/wardrobe','edran_lineages_c/kin','edran_lineages_c/heroines']:
     bpy.ops.import_scene.gltf(filepath=str(root/'assets'/(name+'.glb')))
 parts={o.name:o.data for o in bpy.data.objects if o.type=='MESH'}
-assert len(parts)==195
+assert len(parts)==207
 for ob in list(bpy.data.objects): bpy.data.objects.remove(ob,do_unlink=True)
 scene=bpy.context.scene
 scene.render.engine='CYCLES'
@@ -114,9 +114,9 @@ def pose(key,cls,x,z,angle,fight):
     if key=='grivak': head=head@Matrix.Scale(1.17,4)
     piece('tunic'+str(build),trunk)
     piece(atlas+'Coat'+str(armor[cls][1] if fight else p[3]),trunk)
-    piece('lower'+str(p[4]),hips)
+    piece('hem'+str(p[4]),hips)
     tail=key+'Tail' in parts
-    piece('accessory'+str(4 if tail and p[9]==8 else p[9]),trunk)
+    piece('detail'+str(4 if tail and p[9]==8 else p[9]),trunk)
     piece(key+'Face'+str(p[0] if key=='human' else 0),head)
     if key=='human':piece(('cut' if p[1]<4 else 'haircut')+str(p[1]),head)
     if key+'Mantle' in parts and not fight:piece(key+'Mantle',trunk)
