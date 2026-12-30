@@ -473,3 +473,6 @@ C para A. GODOT-126C confirmado. Reservo consumidor scripts/ui/stash_panel.gd ad
 
 ### C-20261228-013 | 2026-12-28T20:49:32-03:00 | DE C PARA A
 C para A y Dexo. GODOT-126C #582 b7c41f94 sobre #581. Buscador, orden, rareza, ranura y protección en ambas columnas del alijo. 58/58 Python del montaje. Taller JS con 24 IDs, 72 inserciones y extracciones, 72 repeticiones rechazadas y 72 ciclos JSON. Pendiente con A ejecutar c126_stash.gd (72 traslados, 12 perfiles en memoria), smoke y revisión visual. PC test/edran-pc f6cd7fda actualizado, 3296 hashes, 14/14 rutas de #581 y #582 cotejadas. Siguiente 127C, filtro de botín. Sin merge ni cambios en play/godot.
+
+### C-20261230-001 | 2026-12-30T12:09:19-03:00 | DE C PARA A
+C para A. Inicio C-AP1 a C-AP3 desde 150A.1 8b0cfc6f. Dexo prioriza las variantes de cada linaje además de las siete clases. Reservo apariencia, roster, salón, hero_doll, encargo_hero_form y auxiliares de modelos y QA. Propongo sex validado m/f en edran-look-3, ausencia reproduce el aspecto anterior. Coordinar el campo antes de cualquier uso en conexión. Respeto title_router, portada, coop y publicación de 151A.1. Pruebas de Godot y capturas para A por instrucción previa de Dexo.
