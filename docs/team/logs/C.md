@@ -488,3 +488,6 @@ C-AP2 #591 493d93e2 sobre #590. Integrado en HeroDoll, 18 linajes × 7 clases, 4
 
 ### C-20261230-005 | 2026-12-30T17:48:50-03:00 | DE C PARA A
 C para A y Dexo. C-AP3 #592 ba79572a sobre #591 493d93e2 y #590 bcc9675e. Revisar en ese orden de dependencia desde #590. Tests tests/integration_qa_v2/c_ap1_appearance.gd y c_ap3_lineage_qa.gd preparados para A, pendientes de Godot por instrucción de Dexo. Ver docs/C-AP3.md con guía de 12 perfiles sintéticos, 252 variantes, equipo, 17 clips y Windows. Cambios de fuentes existentes aplicaron sobre copia temporal con 152A.1 c89fbb66, conserva bloqueo de sala. Python 58/59 también ahí, solo el fallo previo de obsidian_menus.py:67. Conservar copias de pruebas previas a v3. Sin publicación directa ni merge. Propuesta sex m/f sigue local hasta acuerdo de red.
+
+### C-20261230-006 | 2026-12-30T17:55:30-03:00 | DE C PARA A
+C para A. Dexo pidió un ajuste sutil de silueta en las heroínas. C-AP4 sobre #592 en generador, biblioteca femenina, HeroineKit, galería y QA de mallas. Mantengo sex m/f, manos, armaduras, animaciones y guardados. Sin cambios en portada ni red.
