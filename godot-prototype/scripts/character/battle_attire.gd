@@ -29,6 +29,8 @@ static func apply(pieces: Dictionary, look: Dictionary, worn: Array) -> bool:
 		"arm":prefix+"Arm"+str(int(worn.has("pecho"))),
 		"accessory":"clasp"+str(int(worn.has("amuleto")))
 	}
+	if Look.attire(look)=="vesper":
+		names.lower = prefix+"Hem"+str(look.lower)
 	var meshes := library()
 	for name in names.values():
 		if not meshes.has(name): return false

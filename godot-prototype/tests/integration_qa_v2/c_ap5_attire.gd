@@ -17,7 +17,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var kit := Doll.BattleAttire.library()
-	check(kit.size()==50,"GLB")
+	check(kit.size()==66,"GLB")
 	for cls in Look.STYLES:
 		for key in Look.Lineages.LOOKS:
 			var original := Look.for_lineage(cls,key)
@@ -35,7 +35,10 @@ func run() -> void:
 				actor.update_look(classic,[])
 				var body: Mesh = actor._pieces.body[0].mesh
 				var face: Mesh = actor._pieces.face[0].mesh
-				for style in ["arena","sun"]:
+				for style in ["arena","sun","vesper"]:
+					if sex=="m" and style=="vesper":
+						check(Look.with_attire(classic,style).is_empty(),"reject incompatible style")
+						continue
 					var look := Look.with_attire(classic,style)
 					var tag: String = cls+"/"+key+"/"+sex+"/"+style
 					check(Look.normalized(cls,JSON.parse_string(JSON.stringify(look)))==look,tag+" JSON")
@@ -50,6 +53,13 @@ func run() -> void:
 					actor.update_look(look,[])
 					check(actor._pieces.body[0].mesh!=body and actor._pieces.face[0].mesh==face,tag+" fit")
 					check(actor._pieces.arm[0].mesh==kit.get(sex+style+"Arm0"),tag+" arms")
+					if style=="vesper":
+						check(actor._pieces.lower[0].mesh==kit.get("fvesperHem"+str(look.lower)),tag+" hem")
+						var other := Look.with_sex(look,"m")
+						check(Look.valid(cls,other) and Look.attire(other)=="classic",tag+" change")
+						var forged := look.duplicate(true)
+						forged.sex="m"
+						check(not Look.valid(cls,forged),tag+" mismatch")
 					actor.wear(Look.PREVIEW)
 					check(actor._pieces.arm[0].mesh==kit.get(sex+style+"Arm1"),tag+" armour")
 					check(actor._pieces.accessory[0].mesh==kit.get("clasp1"),tag+" amulet")
@@ -68,6 +78,14 @@ func run() -> void:
 	check(editor._fields.top.disabled and Look.attire(editor.value())=="sun","mask")
 	editor._choose_attire(0)
 	check(not editor._fields.top.disabled and not editor.value().has("attire"),"classic")
+	var index := Look.ATTIRE_LABELS.keys().find("vesper")
+	editor._choose_attire(index)
+	editor._choose_lineage(Look.Lineages.LOOKS.keys().find("zareth"))
+	check(Look.attire(editor.value())=="vesper","lineage change")
+	editor._choose_sex(0)
+	check(editor._attire.is_item_disabled(index) and Look.attire(editor.value())=="classic","switch")
+	editor._choose_attire(index)
+	check(Look.valid("paladín",editor.value()) and not editor.value().has("attire"),"guard")
 	editor.free()
 	print("C-AP5 ",count," checks, ",failures," failures")
 	quit(1 if failures else 0)

@@ -12,11 +12,12 @@ out=root/'docs/lineages_c'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for name in ['edran_towns_c/wardrobe','edran_lineages_c/kin','edran_lineages_c/heroines']:
     bpy.ops.import_scene.gltf(filepath=str(root/'assets'/(name+'.glb')))
-attire='--attire' in sys.argv
+vesper='--vesper' in sys.argv
+attire=vesper or '--attire' in sys.argv
 if attire:
     bpy.ops.import_scene.gltf(filepath=str(root/'assets/edran_lineages_c/battle_attire.glb'))
 parts={o.name:o.data for o in bpy.data.objects if o.type=='MESH'}
-assert len(parts)==207+(50 if attire else 0)
+assert len(parts)==207+(66 if attire else 0)
 for ob in list(bpy.data.objects): bpy.data.objects.remove(ob,do_unlink=True)
 scene=bpy.context.scene
 scene.render.engine='CYCLES'
@@ -124,7 +125,8 @@ def pose(key,cls,x,z,angle,fight,costume=""):
     else:
         piece('tunic'+str(build),trunk)
         piece(atlas+'Coat'+str(armor[cls][1] if fight else p[3]),trunk)
-    piece(('hem' if female else 'lower')+str(p[4]),hips)
+    hem='fvesperHem' if costume=='fvesper' else ('hem' if female else 'lower')
+    piece(hem+str(p[4]),hips)
     tail=key+'Tail' in parts
     if not costume: piece('detail'+str(4 if tail and p[9]==8 else p[9]),trunk)
     if female: piece(key+'Face'+str(p[0] if key=='human' else 0),head)
@@ -146,7 +148,25 @@ def pose(key,cls,x,z,angle,fight,costume=""):
         piece('vaelunHoof' if key=='vaelun' and not fight else 'shoe'+str(armor[cls][5] if fight else p[8]),foot)
 
 
-if attire:
+if vesper:
+    scene.render.resolution_x=2030
+    scene.render.resolution_y=1680
+    cam.data.ortho_scale=11.25
+    cam.location.z=1.68
+    cube(2,0,.1,15,'19332f')
+    label(0,4.07,'E D R A N    /    V Í S P E R A',.238)
+    for r,angle in enumerate([0,82,165]):
+        z=1.36-2.61*r
+        cube(0,z-.18,1.45,.36,'15232b')
+        cube(-.741,z-.015,.018,.019,'bf9752')
+        for i,cls in enumerate(styles):
+            x=(i-3)*1.52
+            pose('human',cls,x,z,angle,False,'fvesper')
+            label(x,z-.164,labels[i],.148)
+    scene.render.filepath=str(out/'vispera.jpg')
+    bpy.ops.render.render(write_still=True)
+
+elif attire:
     scene.render.resolution_x=2040
     scene.render.resolution_y=2020
     cam.data.ortho_scale=10.9

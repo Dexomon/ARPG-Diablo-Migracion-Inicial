@@ -194,6 +194,7 @@ func _play_gesture() -> void:
 func _choose_attire(index: int) -> void:
 	if _cls.is_empty() or index<0 or index>=Look.ATTIRE_LABELS.size(): return
 	var choice: String = Look.ATTIRE_LABELS.keys()[index]
+	if not Look.allows_attire(Look.sex(_drafts[_cls]),choice): return
 	if choice==Look.attire(_drafts[_cls]): return
 	_drafts[_cls] = Look.with_attire(_drafts[_cls],choice)
 	_refresh()
@@ -271,7 +272,11 @@ func _refresh() -> void:
 	var draft: Dictionary = _drafts[_cls]
 	var race := Look.lineage(draft)
 	var classic := Look.attire(draft)=="classic"
-	_attire.select(Look.ATTIRE_LABELS.keys().find(Look.attire(draft)))
+	var styles := Look.ATTIRE_LABELS.keys()
+	for i in styles.size():
+		_attire.set_item_disabled(i,not Look.allows_attire(Look.sex(draft),styles[i]))
+	_attire.select(styles.find(Look.attire(draft)))
+	_attire.tooltip_text = "Víspera está disponible en la variante femenina." if Look.sex(draft)=="m" else ""
 	_style_note.visible = not classic
 	_fields.top.disabled = not classic
 	_labels.top.text = "Prenda superior" if classic else "Prenda clásica"

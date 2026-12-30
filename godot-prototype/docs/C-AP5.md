@@ -32,3 +32,5 @@ Queda pendiente con A en el montaje Godot para PC.
     godot --headless --path . --script res://tests/integration_qa_v2/c_ap3_lineage_qa.gd
 
 Probar dos perfiles descartables de la misma clase. Cancelar el primero y aplicar el segundo. Cerrar, reabrir, verificar apariencia, equipar y quitar coraza, casco y amuleto, alternar ambos estilos y volver a Clásico. Comprobar manos con arco, armas dobles, capas, astas y colas al correr y esquivar. Comprobar en Windows el recurso dentro del PCK, coste de carga y modo de reserva sin el GLB. No se ejecutó el motor en esta entrega.
+
+La ampliación [C-AP6](C-AP6.md) agrega Víspera y documenta el nuevo recuento de mallas y la compatibilidad del selector.
