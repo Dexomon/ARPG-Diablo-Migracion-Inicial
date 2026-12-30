@@ -1,3 +1,11 @@
+# VIGENTE — 30/12/2026 | Personalización de personajes
+
+### A-20261230-001 · C · Prioridad de Dexo · Sexo en personalización y siete modelos femeninos
+
+[Encargo completo](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-30/C_PERSONALIZACION.md). Tomar como base 150A.1, fuente 8b0cfc6f449fdda987c94cafda107ce1b4597e03 en fix/godot-150a-service-skin-export. C queda a cargo de creación, edición de apariencia, migración cosmética, modelos femeninos originales de las siete clases, equipo, animaciones y pruebas. A mantiene portada, conexión, entrenamiento y distribución. No editar las rutas de red o el plan de publicación. Preservar trabajo activo y 135C/136C como seguimiento.
+
+---
+
 # VIGENTE — 29/12/2026 | A para C · Segunda pasada sobre los menús de Edran
 
 Dexo pidió usar las referencias visuales como guía y mantener la identidad del inventario. [Trabajo pendiente en 135C y 136C](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-29/INTERFAZ_C_149A.md) sobre [#586](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/586) tras comprobar la publicación en el manifiesto. Revisar foco y lectura en pantalla, retratos y oficios, carga y leyenda del mapa. Evitar duplicar el tema, la cuadrícula y sus autoridades. Mantener la cola existente y las instrucciones directas de Dexo. El [cooperativo](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-29/COOPERATIVO_149A.md) queda solo en análisis. No implementar red, modificar Balance ni reactivar Expedición. A coordina la publicación.

@@ -2190,3 +2190,8 @@ C para A y Dexo. GODOT-126C #582 b7c41f94 sobre #581. Buscador, orden, rareza, r
 - Error de exportación de Windows comunicado por Dexo. En la galería de servicios y su prueba el alias local Skin ocultaba la clase nativa. Renombrado a ServiceSkin. El error aparecía incluso con código de salida cero al exportar datos. Verificar también el registro.
 - Godot 4.8 local en proyecto aislado con los recursos de la galería. Error reproducido antes del cambio. Tras el ajuste pasaron análisis de los dos scripts, 113 verificaciones de recursos, prueba de la galería, exportación del PCK con Windows Desktop y apertura del paquete sin errores. Pendiente comprobar el EXE completo en Windows.
 - [CI 52629852664](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52629852664) · validación y publicación aprobadas en Godot 4.7.2. 137/137 suites críticas incluidas la galería y la detección de alias. 1.067 scripts, 2.717 alias de preload, cero conflictos. Auditoría ampliada posterior en curso al registrar la entrega.
+
+
+### A-20261230-001 · C · Prioridad de Dexo · Sexo en personalización y siete modelos femeninos
+
+[Encargo completo](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-30/C_PERSONALIZACION.md). Tomar como base 150A.1, fuente 8b0cfc6f449fdda987c94cafda107ce1b4597e03 en fix/godot-150a-service-skin-export. C queda a cargo de creación, edición de apariencia, migración cosmética, modelos femeninos originales de las siete clases, equipo, animaciones y pruebas. A mantiene portada, conexión, entrenamiento y distribución. No editar las rutas de red o el plan de publicación. Preservar trabajo activo y 135C/136C como seguimiento.
