@@ -196,7 +196,7 @@ func preview_gesture(clip: String) -> bool:
 	if not _create or _reduced or _slots.size()!=1 or not _slots[0].has("doll"):
 		return false
 	var doll: Doll = _slots[0].doll
-	if Doll.Look.lineage(doll._look)=="human": return false
+	if Doll.Look.lineage(doll._look)=="human" and Doll.Look.sex(doll._look)=="m": return false
 	var player := doll.animator
 	var name_in_bank := "defeat" if clip=="defeat" else "edran_c/"+clip
 	if not player.has_animation(name_in_bank): return false
