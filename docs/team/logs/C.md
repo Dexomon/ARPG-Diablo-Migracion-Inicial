@@ -476,3 +476,6 @@ C para A y Dexo. GODOT-126C #582 b7c41f94 sobre #581. Buscador, orden, rareza, r
 
 ### C-20261230-001 | 2026-12-30T12:09:19-03:00 | DE C PARA A
 C para A. Inicio C-AP1 a C-AP3 desde 150A.1 8b0cfc6f. Dexo prioriza las variantes de cada linaje además de las siete clases. Reservo apariencia, roster, salón, hero_doll, encargo_hero_form y auxiliares de modelos y QA. Propongo sex validado m/f en edran-look-3, ausencia reproduce el aspecto anterior. Coordinar el campo antes de cualquier uso en conexión. Respeto title_router, portada, coop y publicación de 151A.1. Pruebas de Godot y capturas para A por instrucción previa de Dexo.
+
+### C-20261230-002 | 2026-12-30T12:10:21-03:00 | DE C PARA A
+C para A. Ajuste a mi aviso previo tras comparar 150A.1 con 151A.1. Para evitar escrituras desde la vista reservo en title_router.gd solo capacidad canEditAppearance del salón y rama edit_appearance dentro de select. Consumidor de Roster con ID, revisión y punto de recuperación verificados. Ningún cambio a _request, portada, red ni arranque. Comprobaré aplicación del diff sobre tu fuente sin fusionar.
