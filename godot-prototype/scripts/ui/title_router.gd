@@ -103,7 +103,7 @@ func _model(message:String="")->Dictionary:
 		if message.is_empty() and not _saving: message="Modo temporal: no se guardará el personaje."
 		var rows:=_rows()
 		var creatable:=_creatable()
-		return {"revision":revision,"mode":page,"characters":rows,"selectedId":selected if rows.any(func(r):return r.id==selected) else "","classes":_classes(),"status":"ready" if not rows.is_empty() else "empty","message":message,"capabilities":{"canCreate":not creatable.is_empty(),"creatableClassIds":creatable,"canEnter":rows.any(func(r):return r.status=="saved"),"multiplePerClass":true,"maxCharacters":Roster.MAX_CHARACTERS,"canDelete":_saving,"difficultyIndices":[0,1,2,3],"preview3d":DisplayServer.get_name()!="headless","reducedMotion":false}}
+		return {"revision":revision,"mode":page,"characters":rows,"selectedId":selected if rows.any(func(r):return r.id==selected) else "","classes":_classes(),"status":"ready" if not rows.is_empty() else "empty","message":message,"capabilities":{"canCreate":not creatable.is_empty(),"creatableClassIds":creatable,"canEnter":rows.any(func(r):return r.status=="saved"),"multiplePerClass":true,"maxCharacters":Roster.MAX_CHARACTERS,"canDelete":_saving,"canEditAppearance":_saving and _core and not summaries.get(selected,{}).get("lookRevision","").is_empty(),"difficultyIndices":[0,1,2,3],"preview3d":DisplayServer.get_name()!="headless","reducedMotion":false}}
 	var last:Dictionary={}
 	for row in _rows():
 		if row.id==selected and row.status=="saved":
@@ -250,6 +250,12 @@ func _handle(req:Dictionary)->void:
 				_scan()
 				if id is String and id==selected and summaries.get(id,{}).get("status")=="saved": _launch(id)
 				else: _sound("deny"); _show(page,"No se pudo validar el personaje.")
+			"edit_appearance":
+				var draft:Variant=req.get("appearance")
+				var saved:bool=_saving and _core and req.get("characterId")==selected and draft is Dictionary and Roster.edit_appearance(profile_root,selected,summaries.get(selected,{}),draft)
+				_scan()
+				_sound("confirm" if saved else "deny")
+				_show(page,"Apariencia guardada." if saved else "No se pudo aplicar el cambio. Revisá el personaje y volvé a intentar.")
 			"delete_character":
 				var id:Variant=req.get("characterId")
 				var name:Variant=req.get("name")

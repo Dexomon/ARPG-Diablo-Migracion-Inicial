@@ -6,6 +6,7 @@ const Profile=preload("res://scripts/character/character_profile.gd")
 const Factory=preload("res://scripts/character/profile_factory.gd")
 const Loot=preload("res://scripts/integration/loot_bridge.gd")
 const Stats=preload("res://scripts/integration/equipment_stats.gd")
+const Look=preload("res://scripts/character/appearance.gd")
 const MAX_CHARACTERS=12
 const ARCHIVED=".edran-archived"
 static func valid_id(id:Variant)->bool:
@@ -47,7 +48,7 @@ static func inspect(root:String,saving:bool,core_enabled:bool)->Dictionary:
 			var r=Profile.reconstruct(e.profile,loot,stats,"roster-inspection",cls,actual_id)
 			if r.is_empty():continue
 			var progress:Dictionary=r.progression.snapshot()
-			row={"id":id,"classId":cls,"status":"saved","appearance":r.appearance,"worn":r.inventory.equipment().keys(),"name":r.displayName if not r.displayName.is_empty() else Classes.definition(cls).name,"level":progress.level,"paragon":progress.paragonRank,"difficulty":r.difficulty,"modified":FileAccess.get_modified_time(path.path_join("profile_%d.json"%e.slot))}
+			row={"id":id,"classId":cls,"status":"saved","appearance":r.appearance,"lookRevision":_stamp(e) if e.profile.schema==Profile.SCHEMA else "","worn":r.inventory.equipment().keys(),"name":r.displayName if not r.displayName.is_empty() else Classes.definition(cls).name,"level":progress.level,"paragon":progress.paragonRank,"difficulty":r.difficulty,"modified":FileAccess.get_modified_time(path.path_join("profile_%d.json"%e.slot))}
 			break
 		# Unknown class in a corrupt opaque profile still occupies a slot.
 		if not Classes.valid(row.classId): row.classId=Classes.DEFAULT
@@ -84,3 +85,30 @@ static func archive(root:String,id:String,name:String)->bool:
 		DirAccess.remove_absolute(tmp)
 		return false
 	return archived(path)
+
+# Bind an edit to the exact checkpoint inspected by the title controller.
+static func _stamp(entry:Dictionary)->String:
+	return JSON.stringify(entry,"",true,true).sha256_text()
+
+static func edit_appearance(root:String,id:String,expected:Dictionary,draft:Dictionary)->bool:
+	if root.is_empty() or expected.get("id")!=id or expected.get("status")!="saved": return false
+	var path:=directory(root,id)
+	if path.is_empty() or archived(path): return false
+	var cls:String=expected.classId
+	var look:=Look.normalized(cls,draft)
+	if look.is_empty() or Look.lineage(look)!=Look.lineage(expected.appearance): return false
+	var store:=Store.new()
+	store.directory=path
+	var loot:=Loot.new()
+	var stats:=Stats.new()
+	if not loot.enable() or not stats.enable(loot): return false
+	var uid:=id if valid_id(id) else ""
+	for entry in store.candidates():
+		if Profile.reconstruct(entry.profile,loot,stats,"appearance-check",cls,uid).is_empty(): continue
+		if entry.profile.schema!=Profile.SCHEMA or _stamp(entry)!=expected.get("lookRevision"): return false
+		if look==entry.profile.get("appearance",{}): return true
+		var next:Dictionary=entry.profile.duplicate(true)
+		next.appearance=look
+		if Profile.reconstruct(next,loot,stats,"appearance-write",cls,uid).is_empty(): return false
+		return store.save(next,entry.slot)
+	return false

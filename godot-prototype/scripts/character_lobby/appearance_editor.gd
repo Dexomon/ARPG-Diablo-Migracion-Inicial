@@ -33,6 +33,8 @@ const COMPLEXIONS := {
 	"Nieve":"e8e0cd","Trigo":"c8a369","Ámbar":"af6432","Caoba":"7c392b","Nogal":"543328","Tinta":"292028"
 }
 const Affinities = preload("res://scripts/integration_c/encargo_affinities.gd")
+var _sex := OptionButton.new()
+var _actual_slots: Array = []
 var _lineage := OptionButton.new()
 var _info: Label
 var _pros: Label
@@ -68,6 +70,15 @@ func _ready() -> void:
 		_lineage.set_item_metadata(_lineage.item_count-1,key)
 	_lineage.item_selected.connect(_choose_lineage)
 	chooser.add_child(_lineage)
+	var sex_row := HBoxContainer.new()
+	add_child(sex_row)
+	Style.label(sex_row,"Sexo",15,Style.GOLD).custom_minimum_size.x = 55
+	_sex.name = "Sex"
+	_sex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_sex.custom_minimum_size.y = 38
+	for label in Look.SEX_LABELS.values(): _sex.add_item(label)
+	_sex.item_selected.connect(_choose_sex)
+	sex_row.add_child(_sex)
 	var detail := VBoxContainer.new()
 	var more := Style.button(chooser,"Afinidades",func(): detail.visible = not detail.visible)
 	more.custom_minimum_size.x = 111
@@ -164,6 +175,25 @@ func _play_gesture() -> void:
 	if _demo.is_visible_in_tree() and _gesture.selected>=0:
 		gesture_requested.emit(GESTURES.keys()[_gesture.selected])
 
+func _choose_sex(index: int) -> void:
+	if _cls.is_empty() or index<0 or index>=Look.SEX_LABELS.size(): return
+	var choice: String = Look.SEX_LABELS.keys()[index]
+	if Look.sex(_drafts[_cls])==choice: return
+	_drafts[_cls] = Look.with_sex(_drafts[_cls],choice)
+	_refresh()
+	changed.emit()
+
+func load_saved(row: Dictionary) -> void:
+	clear_drafts()
+	var draft := Look.normalized(row.classId,row.get("appearance",{}))
+	_drafts[row.classId] = Look.defaults(row.classId) if draft.is_empty() else draft
+	_actual_slots = row.get("worn",[]).duplicate()
+	_lineage.disabled = true
+	_gear.text = "Ver mi equipo"
+	_gear.tooltip_text = "Mostrar las piezas que lleva este personaje"
+	_gear.set_pressed_no_signal(true)
+	select_class(row.classId)
+
 func clear_drafts() -> void:
 	_cls = ""
 	_drafts.clear()
@@ -183,10 +213,11 @@ func value() -> Dictionary:
 	return _drafts.get(_cls,{}).duplicate(true)
 
 func worn() -> Array:
-	return Look.PREVIEW.duplicate() if _gear.button_pressed else []
+	if not _gear.button_pressed: return []
+	return _actual_slots.duplicate() if _lineage.disabled else Look.PREVIEW.duplicate()
 
 func _choose_lineage(index: int) -> void:
-	if _cls.is_empty() or index<0 or index>=_lineage.item_count: return
+	if _lineage.disabled or _cls.is_empty() or index<0 or index>=_lineage.item_count: return
 	var key: String = _lineage.get_item_metadata(index)
 	var prior: Dictionary = _drafts[_cls]
 	if key==Look.lineage(prior): return
@@ -199,18 +230,23 @@ func _choose_lineage(index: int) -> void:
 		for channel in Look.CHANNELS:
 			if channel not in ["skin","hair"]:
 				next.colors[channel] = prior.colors[channel]
+	if prior.has("sex") or next.has("sex"):
+		next = Look.with_sex(next,Look.sex(prior))
 	_drafts[_cls] = next
 	_refresh()
 	changed.emit()
 
 func _reset() -> void:
-	_drafts[_cls] = Look.for_lineage(_cls,Look.lineage(_drafts[_cls]))
+	var prior: Dictionary = _drafts[_cls]
+	var fresh := Look.for_lineage(_cls,Look.lineage(prior))
+	_drafts[_cls] = Look.with_sex(fresh,prior.sex) if prior.has("sex") else fresh
 	_refresh()
 	changed.emit()
 
 func _refresh() -> void:
 	var draft: Dictionary = _drafts[_cls]
 	var race := Look.lineage(draft)
+	_sex.select(Look.SEX_LABELS.keys().find(Look.sex(draft)))
 	_lineage.select(Look.Lineages.LOOKS.keys().find(race))
 	_info.text = Look.Lineages.NOTES[race]
 	_pros.text = "Ventajas propuestas\n"+Affinities.describe(race,true)
