@@ -1,8 +1,10 @@
 extends Node3D
 ## A presentation-only actor. Shared rigid geometry, private dye strip and pose.
 const Roster = preload("res://scripts/towns_c/roster.gd")
+const CivilianKit = preload("res://scripts/towns_c/civilian_kit.gd")
 const Kit = preload("res://assets/edran_towns_c/wardrobe.glb")
 static var _parts := {}
+var _civil_parts := {}
 var _dye: StandardMaterial3D
 var _trunk: Node3D
 var _head: Node3D
@@ -46,7 +48,7 @@ static func fixed(parent: Node3D, id: String, point: Vector3, yaw: float) -> voi
 	actor.name = "Resident_"+id
 	actor.position = point
 	actor.rotation.y = yaw
-	actor.dress(Roster.FIXED[id],id)
+	actor.dress(Roster.FIXED[id],id,"f" if id in CivilianKit.FIXED_F else "m")
 	parent.add_child(actor)
 
 static func _pivot(parent: Node3D, at: Vector3) -> Node3D:
@@ -59,13 +61,21 @@ func _part(parent: Node3D, family: String, index: int) -> void:
 	var key := family+str(index)
 	var instance := MeshInstance3D.new()
 	instance.name = key
-	instance.mesh = _parts[key]
+	instance.mesh = _civil_parts.get(family,_parts[key])
 	instance.material_override = _dye
 	instance.visibility_range_end = 52.0
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(instance)
 
-func dress(profile: Array, identity: String = "") -> void:
+# HeroDoll passes a class instead of an NPC ID and owns its own overrides.
+func dress(profile: Array, identity: String = "", sex_key: String = "", lineage: String = "human", variation: int = 0) -> void:
+	if sex_key.is_empty() and identity=="traveler":
+		# Unnamed rescue actors arrive with an already seeded wardrobe.
+		sex_key = "f" if (hash(profile.slice(0,10)) & 1)==1 else "m"
+	if not sex_key.is_empty():
+		if sex_key=="f": _civil_parts = CivilianKit.resolve(profile,lineage,variation)
+		set_meta("sex","m" if _civil_parts.is_empty() else "f")
+		set_meta("lineage",lineage)
 	_warm()
 	_id = identity
 	_clock = (float(profile[0])+float(profile[1])*.61) * .42
@@ -88,7 +98,8 @@ func dress(profile: Array, identity: String = "") -> void:
 	_part(_hips,"lower",profile[4])
 	_head = _pivot(_trunk,Vector3(0,.598,.008))
 	_part(_head,"face",profile[0])
-	_part(_head,"haircut",profile[1])
+	if _civil_parts.is_empty() or lineage=="human":
+		_part(_head,"haircut",profile[1])
 	for side in [-1,1]:
 		var shoulder := _pivot(_trunk,Vector3(side*.245,.49,0))
 		var elbow := _pivot(shoulder,Vector3(0,-.30,0))
@@ -105,6 +116,7 @@ func dress(profile: Array, identity: String = "") -> void:
 		_legs.append(hip)
 		_knees.append(knee)
 		_feet.append(ankle)
+	_civil_parts.clear()
 	_pose(.01)
 
 func _process(delta: float) -> void:

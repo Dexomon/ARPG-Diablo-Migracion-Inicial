@@ -12,12 +12,15 @@ out=root/'docs/lineages_c'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for name in ['edran_towns_c/wardrobe','edran_lineages_c/kin','edran_lineages_c/heroines']:
     bpy.ops.import_scene.gltf(filepath=str(root/'assets'/(name+'.glb')))
+residents='--residents' in sys.argv
+if residents:
+    bpy.ops.import_scene.gltf(filepath=str(root/'assets/edran_towns_c/civilian_attire.glb'))
 vesper='--vesper' in sys.argv
 attire=vesper or '--attire' in sys.argv
 if attire:
     bpy.ops.import_scene.gltf(filepath=str(root/'assets/edran_lineages_c/battle_attire.glb'))
 parts={o.name:o.data for o in bpy.data.objects if o.type=='MESH'}
-assert len(parts)==207+(66 if attire else 0)
+assert len(parts)==207+(66 if attire else 0)+(15 if residents else 0)
 for ob in list(bpy.data.objects): bpy.data.objects.remove(ob,do_unlink=True)
 scene=bpy.context.scene
 scene.render.engine='CYCLES'
@@ -91,6 +94,20 @@ def turn(angle,axis): return Matrix.Rotation(math.radians(angle),4,axis)
 tr=Matrix.Translation
 
 
+def painter(base,palette):
+    def piece(name,matrix):
+        mesh=parts[name].copy()
+        mesh.materials.clear()
+        for color in palette:mesh.materials.append(paint(color))
+        coords=mesh.uv_layers[0].data
+        for face in mesh.polygons:face.material_index=int(coords[face.loop_start].uv[0]*16)
+        obj=bpy.data.objects.new(name,mesh)
+        scene.collection.objects.link(obj)
+        obj.matrix_world=base@matrix
+
+    return piece
+
+
 def pose(key,cls,x,z,angle,fight,costume=""):
     row=looks[key]
     p=styles[cls]
@@ -102,16 +119,7 @@ def pose(key,cls,x,z,angle,fight,costume=""):
     width=[1,1.14,.91][build]*(1.09 if key in ['durgan','gharok'] else 1)
     base=tr((x,0,z))@turn(angle,'Z')@Matrix.Diagonal((width,1,1,1))
 
-    def piece(name,matrix):
-        mesh=parts[name].copy()
-        mesh.materials.clear()
-        for color in palette:mesh.materials.append(paint(color))
-        coords=mesh.uv_layers[0].data
-        for face in mesh.polygons:face.material_index=int(coords[face.loop_start].uv[0]*16)
-        obj=bpy.data.objects.new(name,mesh)
-        scene.collection.objects.link(obj)
-        obj.matrix_world=base@matrix
-
+    piece=painter(base,palette)
     k=takes[basic[cls]][2] if fight else [0,0,0,0,0,12,10,0,12,10,0,0,0,0,0]
     hips=tr((0,0,.87+k[-1]))
     trunk=hips@turn(k[2],'Z')@turn(k[1],'X')@turn(k[3],'Y')
@@ -148,7 +156,75 @@ def pose(key,cls,x,z,angle,fight,costume=""):
         piece('vaelunHoof' if key=='vaelun' and not fight else 'shoe'+str(armor[cls][5] if fight else p[8]),foot)
 
 
-if vesper:
+def resident(key,number,female,x,z):
+    # Controlled civilian outfits for comparisons, without reading any gameplay seed.
+    row=looks[key]
+    p=table('towns_c/roster.gd','FIXED')[['posadero','mapa','posadero','joyero','mercader','herrero'][number%6]].copy()
+    p[1]=[2,1,4,3,5,0][number%6]
+    p[3]=[0,4,1,3,0,1][number%6]
+    p[4]=[1,5,2,4,0,2][number%6]
+    p[9]=[0,4,6,1,5,9][number%6]
+    p[13]=table('towns_c/roster.gd','COATS')[number%8]
+    p[14]=table('towns_c/roster.gd','TRIMS')[number%7]
+    if key!='human':
+        p[2]=row['build']
+        p[11:13]=[row['skin'][int(female)],row['hair'][int(not female)]]
+    if key=='tharun': p[3],p[5],p[9]=1,1,6
+    if key+'Tail' in parts and p[9] in (8,9): p[9]=4
+    palette=[p[i] for i in (11,12,13,15,14)]+['543323','efbc63','f5e4bf','1e1721','843f37','555969','5ff1e0','39252a','be8853','94462c','a7b6c0']
+    width=[1,1.14,.91][p[2]]*{'durgan':1.18,'grivak':.93,'gharok':1.08}.get(key,1)
+    base=tr((x,0,z))@turn(13 if female else -13,'Z')@Matrix.Diagonal((width,1.12 if key=='durgan' else 1,1,1))
+    piece=painter(base,palette)
+    hips=tr((0,0,.87))
+    head=hips@tr((0,-.008,.598))
+    if key=='grivak': head=head@Matrix.Scale(1.17,4)
+    if female:
+        piece(key+'Face'+str(p[0] if key=='human' else number%2),head)
+        piece('tunic'+str(p[2]),hips)
+        piece('civilTop'+str(p[3]),hips)
+        piece(('civilLower' if p[4] in (2,3) else 'hem')+str(p[4]),hips)
+        piece(('civilDetail' if p[9] in (6,9) else 'detail')+str(p[9]),hips)
+    else:
+        piece('face'+str(p[0]) if key=='human' else key+'Head',head)
+        for name,i in [('body',2),('top',3),('lower',4),('accessory',9)]:
+            piece(name+str(p[i]),hips)
+    if key=='human': piece(('cut' if female and p[1]<4 else 'haircut')+str(p[1]),head)
+    if key+'Mantle' in parts: piece(key+'Mantle',hips)
+    if key+'Tail' in parts: piece(key+'Tail',hips@tr((0,.118,.04)))
+    for side in (-1,1):
+        arm=hips@tr((side*.245,0,.49))@turn(-side*9,'Y')
+        wrist=arm@tr((0,0,-.30))@turn(10,'X')
+        thigh=hips@tr((side*.107,0,0))
+        shin=thigh@tr((0,0,-.39))
+        piece(('civilArm' if female else 'arm')+str(p[5]),arm)
+        piece('wrist'+str(p[5]),wrist)
+        piece('leg'+str(p[6]),thigh)
+        piece('calf'+str(p[7]),shin)
+        piece('vaelunHoof' if key=='vaelun' else 'shoe'+str(p[8]),shin@tr((0,0,-.36)))
+
+
+if residents:
+    scene.render.resolution_x=2460
+    scene.render.resolution_y=1570
+    cam.data.ortho_scale=14.35
+    cam.location.z=1.68
+    cube(2,0,.1,15,'19332f')
+    label(0,4.12,'E D R A N    /    H A B I T A N T E S',.248)
+    label(0,3.79,'18 linajes    ·    vestuario de oficio    ·    alturas normalizadas',.149)
+    for r in range(3):
+        z=1.3-2.6*r
+        cube(0,z-.18,1.45,.36,'15232b')
+        cube(-.741,z-.015,.018,.025,'bf9752')
+        for i in range(6):
+            x=(i-2.5)*2.34
+            n=r*6+i
+            key=list(looks)[n]
+            resident(key,n,True,x-.49,z)
+            resident(key,n+3,False,x+.49,z)
+            label(x,z-.164,looks[key]['name'],.177)
+    scene.render.filepath=str(out/'habitantes.jpg')
+    bpy.ops.render.render(write_still=True)
+elif vesper:
     scene.render.resolution_x=2030
     scene.render.resolution_y=1680
     cam.data.ortho_scale=11.25
@@ -184,7 +260,7 @@ elif attire:
     scene.render.filepath=str(out/'atuendos.jpg')
     bpy.ops.render.render(write_still=True)
 
-for study in (() if attire else (False,True)):
+for study in (() if attire or residents else (False,True)):
     for obj in list(bpy.data.objects):
         if obj.type in ('MESH','FONT'):bpy.data.objects.remove(obj,do_unlink=True)
     columns=7 if study else 6
