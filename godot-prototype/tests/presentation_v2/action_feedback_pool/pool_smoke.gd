@@ -40,7 +40,7 @@ func run()->void:
 		check(report.voices<=16 and report.free2D+report.free3D+report.voices==32 and audio.get_child_count()==voices,"bounded audio")
 		check(fx.inspection().active<=24,"bounded existing fx")
 	paused=true
-	var before:=local.inspection().active.size()
+	var before: int = local.inspection().active.size()
 	local.advance_delta(10)
 	check(local.inspection().active.size()==before,"pause local")
 	paused=false

@@ -174,7 +174,7 @@ func _weapon(item: Dictionary, data: Dictionary) -> bool:
 func _tint(node: Node, rarity: String) -> void:
 	if node is MeshInstance3D and node.mesh!=null:
 		for i in range(node.mesh.get_surface_count()):
-			var old:=node.get_active_material(i)
+			var old: Material = node.get_active_material(i)
 			if old is StandardMaterial3D:
 				var mat:=old.duplicate() as StandardMaterial3D
 				mat.albedo_color=mat.albedo_color.lerp(Color(COLORS[rarity]),0.28)
