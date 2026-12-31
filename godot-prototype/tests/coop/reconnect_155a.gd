@@ -45,6 +45,9 @@ func _run()->void:
 	for i in range(4):links[i].enter("f0" if i<3 else "town")
 	check(await settle(func():return links.all(func(n):return n.zones.get(links[3].me)=="town")),"all zones acknowledged")
 	var guest=links[1]
+	var stale:Array=host._presence.duplicate(true)
+	var bytes:=JSON.stringify(stale).to_utf8_buffer().size()
+	check(bytes<512 and not "appearance" in JSON.stringify(stale),"compact party updates without repeating appearances")
 	var old_id:int=guest.me
 	guest.peer.close()
 	check(await settle(func():return guest.recovering and not host.heroes.has(old_id)),"lost transport reserves one seat")
@@ -55,6 +58,14 @@ func _run()->void:
 	extra.open(ip,hero,false,"0123456789",port)
 	check(await settle(func():return extra.peer==null and not guest.recovering and host.heroes.size()==4),"reserved hero returns and strangers are denied")
 	check(guest.me!=old_id and guest.heroes[guest.me].appearance==look and host.zones[guest.me]=="f0","fresh connection keeps hero, attire and area")
+	var prior:int=guest._revision
+	var before_roster:Dictionary=guest.heroes.duplicate(true)
+	guest._client(stale)
+	var duplicate:Array=host._presence.duplicate(true)
+	duplicate[2]=prior+1
+	duplicate[3][1][1]=1
+	guest._client(duplicate)
+	check(guest.heroes==before_roster and guest._revision==prior and guest._seats[guest.me]==old_id,"reject stale or duplicate seat assignments")
 	check(guest.history.get("f0",{}).size()==19 and guest._cursor_kills==19 and inbox[1].all(func(k):return k[1][0]=="retire"),"missed defeats retire without XP")
 	if errors:quit(1);return
 	host.publish(["kill","enemy/next","wolf"])
@@ -64,6 +75,10 @@ func _run()->void:
 	links[2]._retry()
 	check(await settle(func():return not guest.recovering and not links[2].recovering and host.heroes.size()==4 and guest.zones.size()==4),"two guests reconnect together")
 	check(inbox[1].size()==20 and guest._cursor_kills==20,"second recovery does not replay past rewards")
+	var mobile=links[3]
+	mobile.enter("f0")
+	check(await settle(func():return guest.zones.get(mobile.me)=="f0" and mobile.authority()==false),"location changes after reconnect")
+	check(guest._seats[guest.me]==old_id and guest.heroes[guest.me].appearance==look,"initial identity remains bound after two reconnects")
 	var late=links[3]
 	var lost:int=late.me
 	late._retry()

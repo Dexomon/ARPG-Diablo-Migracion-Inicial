@@ -22,6 +22,13 @@ var _until:=0
 var _heartbeat:=0
 var _log:Array=[]
 var _cursor_kills:=0
+# Transport IDs can change. Only the initial, authenticated roster supplies
+# hero data. Later position and membership updates fit a single datagram.
+var _profiles:Dictionary={}
+var _own_seat:=0
+var _seats:Dictionary={}
+var _revision:=0
+var _presence:Array=[]
 var peer: ENetMultiplayerPeer
 var me := 0
 var code := ""
@@ -106,6 +113,10 @@ func stop(reason:String="")->void:
 	_ticket=""
 	_tickets.clear()
 	_reserved.clear()
+	_profiles.clear()
+	_seats.clear()
+	_presence.clear()
+	_revision=0
 	_last_seen.clear()
 	if peer!=null:
 		var old:=peer
@@ -134,8 +145,9 @@ func _lost(id:int)->void:
 	_waiting.erase(id)
 	_last_seen.erase(id)
 	if started and heroes.has(id) and _tickets.has(id):
-		_reserved[_tickets[id]]=[Time.get_ticks_msec()+GRACE_MS,heroes[id]]
+		_reserved[_tickets[id]]=[Time.get_ticks_msec()+GRACE_MS,_seats[id]]
 	_tickets.erase(id)
+	_seats.erase(id)
 	if heroes.erase(id):
 		zones.erase(id)
 		_roster()
@@ -149,11 +161,16 @@ func _send(id:int,data:Array,reliable:bool=true)->void:
 	peer.put_packet(payload)
 
 func _roster()->void:
-	var rows: Array=[]
-	for id in heroes:rows.append([id,heroes[id],zones.get(id,"")])
+	var rows:Array=[]
+	if started:
+		_revision+=1
+		for id in heroes:rows.append([id,_seats[id],zones.get(id,"")])
+		_presence=["party",world_seed,_revision,rows]
+	else:
+		for id in heroes:rows.append([id,heroes[id],zones.get(id,"")])
 	_elect()
 	for id in heroes:
-		if id!=1:_send(id,["roster",rows,world_seed,party_size])
+		if id!=1:_send(id,_presence if started else ["roster",rows,world_seed,party_size])
 	changed.emit()
 
 func _elect()->void:
@@ -177,6 +194,9 @@ func begin()->void:
 
 func _launch()->void:
 	started=true
+	_own_seat=me
+	_profiles=heroes.duplicate(true)
+	for id in heroes:_seats[id]=id
 	_last_rx=Time.get_ticks_msec()
 	code=""
 	level=heroes[1].level
@@ -279,7 +299,8 @@ func _resume(id:int,p:Array)->void:
 	if saved.is_empty() or now>=saved[0] or heroes.size()>=party_size:return
 	_reserved.erase(ticket)
 	_waiting.erase(id)
-	heroes[id]=saved[1]
+	_seats[id]=saved[1]
+	heroes[id]=_profiles[saved[1]]
 	zones[id]=p[3]
 	_tickets[id]=ticket
 	_last_seen[id]=now
@@ -318,7 +339,37 @@ func _server(id:int,p:Array)->void:
 	elif started and p.size()==3 and p[0]=="event" and p[1] is String and p[2] is Array:
 		_route(id,p[1],p[2])
 
+func _apply_party(p:Array)->void:
+	if p.size()!=4 or p[1]!=world_seed or not number(p[2],1,2147483647) or int(p[2])<=_revision:return
+	if not p[3] is Array or p[3].size()>party_size:return
+	var seats:Dictionary={}
+	var places:Dictionary={}
+	var group:Dictionary={}
+	for row in p[3]:
+		if not row is Array or row.size()!=3 or not number(row[0],1,2147483647) or not number(row[1],1,2147483647) or not row[2] is String or row[2].length()>160:return
+		var id:=int(row[0])
+		var seat:=int(row[1])
+		if not _profiles.has(seat) or seats.has(id) or seat in seats.values():return
+		seats[id]=seat
+		places[id]=row[2]
+		group[id]=_profiles[seat]
+	if seats.get(1)!=1 or seats.get(me)!=_own_seat:return
+	if recovering:
+		# The ordered assignment follows all missing defeat receipts.
+		if p[0]!="party" or places[me]!=here:return
+		recovering=false
+		notice=""
+	_revision=int(p[2])
+	_seats=seats
+	heroes=group
+	zones=places
+	_elect()
+	changed.emit()
+
 func _client(p:Array)->void:
+	if started and p[0] in ["party","pulse"]:
+		_apply_party(p)
+		return
 	if started and p[0]=="closed":
 		stop("El anfitrión cerró la sala. Seguís en local.")
 		return
@@ -335,7 +386,7 @@ func _client(p:Array)->void:
 		return
 	if p[0]=="denied" and not started:
 		stop("Versión o invitación incorrecta.")
-	elif p[0]=="roster" and p.size()==4 and p[1] is Array and p[1].size()<=LIMIT and number(p[2],0,2147483647) and number(p[3],1,LIMIT):
+	elif not started and p[0]=="roster" and p.size()==4 and p[1] is Array and p[1].size()<=LIMIT and number(p[2],0,2147483647) and number(p[3],1,LIMIT):
 		var next:Dictionary={}
 		var places:Dictionary={}
 		for row in p[1]:
@@ -345,10 +396,6 @@ func _client(p:Array)->void:
 			next[int(row[0])]=hero
 			places[int(row[0])]=row[2]
 		if not next.has(1) or not next.has(me):return
-		if recovering:
-			if int(p[2])!=world_seed or int(p[3])!=party_size or places.get(me)!=here:return
-			recovering=false
-			notice=""
 		zones=places
 		heroes=next
 		_elect()
@@ -420,4 +467,5 @@ func _process(_delta:float)->void:
 		if now-int(_last_seen.get(id,now))>SILENCE_MS:
 			peer.disconnect_peer(id,true)
 			_lost(id)
+		elif not _presence.is_empty():_send(id,["pulse",world_seed,_revision,_presence[3]],false)
 		else:_send(id,["ping"],false)
