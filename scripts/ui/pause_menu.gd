@@ -2,6 +2,10 @@ extends CanvasLayer
 ## A owns pause and save; this panel requests actions, never writes profiles.
 const Style = preload("res://scripts/ui/obsidian/menu.gd")
 var panel: PanelContainer
+const Friends=preload("res://scripts/coop/lobby.gd")
+var world
+var friends:Friends
+var friends_button:Button
 var resume: Callable
 var save: Callable
 var return_title: Callable
@@ -73,6 +77,12 @@ func _ready() -> void:
 	_resume = Style.button(session,"Continuar jugando",func():
 		if resume.is_valid(): resume.call())
 	Style.Jade.action(_resume)
+	if world!=null:
+		friends_button=Signs.mark(Style.button(session,"Amigos",_open_friends),"world")
+		friends=Friends.new()
+		friends.world=world
+		body.add_child(friends)
+		friends.hide()
 	_save = Signs.mark(Style.button(session,"Guardar personaje",_save_now),"save")
 	_settings_button = Signs.mark(Style.button(session,"Opciones",_open_settings),"options")
 	if admin_snapshot.is_valid() and admin_apply.is_valid():
@@ -129,6 +139,16 @@ func _toggle_guide() -> void:
 		var scroll := _home.get_parent().get_parent() as ScrollContainer
 		scroll.ensure_control_visible.call_deferred(card)
 
+func _open_friends()->void:
+	if friends==null or not panel.visible:return
+	_reset_return()
+	_home.hide()
+	_heading.text="Amigos"
+	_heading.tooltip_text=_heading.text
+	_dismiss.text="Volver · Esc"
+	friends.show()
+	friends.refresh()
+
 func _open_settings() -> void:
 	_reset_return()
 	_home.hide()
@@ -154,8 +174,12 @@ func _open_admin() -> void:
 	_admin.level.get_line_edit().grab_focus()
 
 func back_to_pause() -> bool:
-	if not panel.visible or (not _options.visible and not (is_instance_valid(_admin) and _admin.visible)):
+	var from_friends:=friends!=null and friends.visible
+	if not panel.visible or (not from_friends and not _options.visible and not (is_instance_valid(_admin) and _admin.visible)):
 		return false
+	if from_friends:
+		friends.cancel()
+		friends.hide()
 	_home.show()
 	_options.hide()
 	if is_instance_valid(_admin): _admin.hide()
@@ -165,7 +189,8 @@ func back_to_pause() -> bool:
 	_dismiss.tooltip_text = "Esc · continuar"
 	_dismiss.text = "Cerrar · Esc"
 	_refresh_context()
-	_settings_button.grab_focus()
+	if from_friends:friends_button.grab_focus()
+	else:_settings_button.grab_focus()
 	return true
 
 func _reset_return() -> void:
@@ -192,6 +217,10 @@ func toggle() -> void:
 
 func _refresh_context() -> void:
 	var data: Dictionary = context.call() if context.is_valid() else {}
+	if friends_button!=null:
+		friends_button.disabled=not data.get("friends",false)
+		friends_button.tooltip_text="" if not friends_button.disabled else "Necesitás un personaje guardado fuera de Admin y de una mazmorra."
+	if _admin_button!=null and world!=null:_admin_button.disabled=world.party!=null
 	_description.text = data.get("description","Partida normal")
 	_save.disabled = not data.get("canSave",false)
 	var available: Dictionary = destinations.call() if destinations.is_valid() else {}

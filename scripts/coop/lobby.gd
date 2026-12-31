@@ -1,55 +1,34 @@
-extends CanvasLayer
-signal play(id:String)
-signal closed
-const Link = preload("res://scripts/coop/link.gd")
-const Party=preload("res://scripts/coop/campaign.gd")
-const Style = preload("res://scripts/ui/obsidian/menu.gd")
-var link:=Party.new()
-var rows:Dictionary
-var selected:String
-var start:Button
-var transferred:=false
-var panel := PanelContainer.new()
-var options := HBoxContainer.new()
-var choice := OptionButton.new()
-var network := OptionButton.new()
-var address := LineEdit.new()
-var invite := LineEdit.new()
-var ticket := LineEdit.new()
-var copy_ticket: Button
-var status: Label
-var back: Button
-func _ready() -> void:
-	layer=8
-	link.name="EdranParty"
-	get_tree().root.add_child(link)
-	link.changed.connect(_refresh)
-	link.launched.connect(_launch)
-	add_child(panel)
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.offset_left=-430
-	panel.offset_right=430
-	panel.offset_top=-240
-	panel.offset_bottom=240
-	panel.theme=Style.Jade.theme(true)
-	Style.Jade.mount(panel,16,true)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation",8)
-	panel.add_child(column)
-	var title := Style.label(column,"Campaña cooperativa   ·   Prueba",Style.ACCENT,24)
-	Style.Jade.plaque(title,30)
-	_center(column,"2 a 4 jugadores en LAN o VPN privada de confianza   ·   "+Link.BUILD)
-	_center(column,"Cada uno guarda su héroe. El anfitrión fija nivel y dificultad. Los menús no pausan.")
-	for id in rows:
-		var row:Dictionary=rows[id]
-		if row.status!="saved":continue
-		choice.add_item("%s   ·   %s   ·   Nivel %d"%[row.name,row.classId.capitalize(),row.level])
-		choice.set_item_metadata(choice.item_count-1,id)
-		if id==selected:choice.select(choice.item_count-1)
-	column.add_child(choice)
-	column.add_child(options)
+extends VBoxContainer
+## A page of the pause menu. Never creates a character or restarts a scene.
+const Party=preload("res://scripts/coop/visit.gd")
+const Link=preload("res://scripts/coop/link.gd")
+const Style=preload("res://scripts/ui/obsidian/menu.gd")
+var world
+var link:Party
+var port:=Link.PORT
+var options:=GridContainer.new()
+var network:=OptionButton.new()
+var address:=LineEdit.new()
+var invite:=LineEdit.new()
+var ticket:=LineEdit.new()
+var status:Label
+var copy_ticket:Button
+var leave:Button
+var back:Button
+var summary:Label
+var host_button:Button
+var join_button:Button
+
+func _ready()->void:
+	add_theme_constant_override("separation",10)
+	summary=_center(self,"")
+	_center(self,"Hasta cuatro jugadores en LAN o VPN privada de confianza  ·  "+Link.BUILD)
+	_center(self,"Cada uno guarda su héroe. Las misiones y el mapa son del anfitrión. En grupo el mundo sigue activo.")
+	add_child(options)
+	options.columns=2
+	options.resized.connect(func():options.columns=2 if options.size.x>=810 else 1)
 	options.add_theme_constant_override("separation",12)
-	var host := Style.section(options,"Crear partida")
+	var host:=Style.section(options,"Mi mundo")
 	var ips := PackedStringArray()
 	for ip in IP.get_local_addresses():
 		if Link.private_ip(ip) and ip!="127.0.0.1" and not ips.has(ip):
@@ -60,9 +39,10 @@ func _ready() -> void:
 		network.add_item(ip+("   ·   Solo esta PC" if ip=="127.0.0.1" else ""))
 		network.set_item_metadata(network.item_count-1,ip)
 	host.add_child(network)
-	Style.label(host,"Elegí tu IPv4 y compartí el código en privado.",Style.MUTED,15)
-	Style.Jade.action(Style.button(host,"Alojar partida",_host))
-	var guest := Style.section(options,"Unirse a una partida")
+	Style.label(host,"Elegí tu IPv4 y compartí la invitación en privado.",Style.MUTED,15)
+	host_button=Style.button(host,"Abrir a amigos",_host)
+	Style.Jade.action(host_button)
+	var guest:=Style.section(options,"Visitar a un amigo")
 	address.placeholder_text="IPv4 o invitación completa"
 	address.max_length=36
 	address.text_changed.connect(_paste)
@@ -70,23 +50,21 @@ func _ready() -> void:
 	invite.placeholder_text="Código de 10 caracteres"
 	invite.max_length=10
 	guest.add_child(invite)
-	Style.button(guest,"Conectarme",_join)
-	column.add_child(ticket)
+	join_button=Style.button(guest,"Unirme con mi personaje",_join)
+	add_child(ticket)
 	ticket.alignment=HORIZONTAL_ALIGNMENT_CENTER
 	ticket.editable=false
-	ticket.hide()
-	copy_ticket=Style.button(column,"Copiar invitación",_copy)
-	copy_ticket.hide()
-	status=_center(column,"")
+	copy_ticket=Style.button(self,"Copiar invitación",_copy)
+	status=_center(self,"")
 	status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	start=Style.button(column,"Entrar juntos al Refugio",link.begin)
-	back=Style.button(column,"Volver a la portada   ·   Esc",_back)
-	_refresh()
-	if choice.item_count>0:choice.grab_focus()
-	else:back.grab_focus()
+	leave=Style.button(self,"",_leave)
+	back=Style.button(self,"Volver  ·  Esc",func():world.pause_menu.back_to_pause())
+	visibility_changed.connect(func():
+		if not is_visible_in_tree():cancel())
 
 func _center(parent: Control, words: String) -> Label:
 	var l := Style.label(parent,words,Style.MUTED,16)
+	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	return l
 
@@ -96,51 +74,70 @@ func _paste(value: String) -> void:
 	address.text=pair[0]
 	invite.text=pair[1]
 
+func _start()->bool:
+	if world.party!=null or not world._can_visit() or not is_visible_in_tree():return false
+	if not world.save_character():
+		status.text="No se pudo guardar tu personaje. Seguís en tu mundo."
+		return false
+	cancel()
+	link=Party.new()
+	get_tree().root.add_child(link)
+	link.changed.connect(refresh)
+	return true
+
 func _host()->void:
-	if not link.open(network.get_selected_metadata(),rows[choice.get_selected_metadata()],true):
-		status.text="No se pudo alojar la partida. Revisá la dirección y el puerto."
+	if not _start():return
+	if not link.host_world(world,network.get_selected_metadata(),port):
+		cancel()
+		status.text="No se pudo abrir tu mundo. Revisá la dirección y el puerto."
+	else:refresh()
 
 func _join()->void:
-	if not link.open(address.text.strip_edges(),rows[choice.get_selected_metadata()],false,invite.text.strip_edges()):
+	if not _start():return
+	if not link.visit_world(world,address.text.strip_edges(),invite.text.strip_edges(),port):
+		cancel()
 		status.text="Comprobá la dirección IPv4 privada y el código."
+	else:refresh()
 
 func _copy()->void:
 	DisplayServer.clipboard_set(ticket.text)
 	status.text="Invitación copiada."
 
-func _refresh()->void:
-	if transferred:return
-	var online:=link.peer!=null
+func refresh()->void:
+	if not is_inside_tree() or not is_visible_in_tree():return
+	var online:=is_instance_valid(link) and link.peer!=null
 	var hosting:=online and link.me==1
-	options.visible=not online and choice.item_count>0
-	choice.disabled=online
+	summary.text="%s  ·  Nivel %d  ·  %s"%[world.display_name,world.inventory.level,world.Classes.definition(world.selected_class).name]
+	options.visible=not online
 	ticket.visible=hosting
 	copy_ticket.visible=hosting
-	start.visible=hosting
-	start.disabled=link.heroes.size()<2
-	if hosting:ticket.text=str(network.get_selected_metadata())+" "+link.code
+	leave.visible=online
+	if not hosting:ticket.text=""
+	if hosting:ticket.text=link._address+" "+link.code
 	if online:
 		var names:=PackedStringArray()
 		for hero in link.heroes.values():names.append(hero.name)
-		status.text="Conectando…" if names.is_empty() else "%d / 4   ·   %s\n%s"%[names.size(),"   ·   ".join(names),"El anfitrión inicia la partida. Vayan al mismo destino para compartir bajas." if names.size()>1 else "Esperando a los demás…"]
-	elif choice.item_count==0:status.text="Creá un personaje en Personajes y guardalo antes de jugar en grupo."
-	else:status.text=link.notice if link.notice!="" else "Usen la misma versión. Puerto UDP %d."%Link.PORT
-	back.text="Abandonar sala" if online else "Volver a la portada   ·   Esc"
+		status.text="Conectando…" if names.is_empty() else "%d / 4   ·   %s"%[names.size(),"   ·   ".join(names)]
+		if link.started and not hosting:status.text+="\nEl anfitrión dirige las conversaciones de campaña. Las bajas en la misma zona cuentan para el grupo."
+		leave.text="Cerrar a amigos y seguir solo" if hosting else ("Volver a mi refugio" if link.started else "Cancelar conexión")
+	else:
+		status.text=link.notice if is_instance_valid(link) and not link.notice.is_empty() else "Misma versión  ·  UDP %d  ·  Al salir de una visita volvés a tu refugio."%port
 
-func _launch()->void:
-	transferred=true
-	hide()
-	play.emit(choice.get_selected_metadata())
+func _leave()->void:
+	if not is_instance_valid(link):return
+	if link==world.party:
+		if not world.save_character():
+			status.text="No se pudo guardar tu personaje."
+			return
+		link.finish()
+	else:cancel()
+	refresh()
 
-func _back()->void:
-	if transferred:return
-	if link.peer!=null:link.stop()
-	else:closed.emit()
-
-func _input(event:InputEvent)->void:
-	if event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		_back()
+func cancel()->void:
+	if is_instance_valid(link) and link!=world.party:
+		link.stop()
+		link.queue_free()
+		link=null
 
 func _exit_tree()->void:
-	if not transferred and is_instance_valid(link):link.queue_free()
+	cancel()

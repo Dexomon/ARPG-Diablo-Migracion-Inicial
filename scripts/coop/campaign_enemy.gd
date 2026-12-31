@@ -2,7 +2,7 @@ extends "res://scripts/enemy.gd"
 var party
 
 func receive_hit(amount:int)->bool:
-	if not party.authority():
+	if is_instance_valid(party) and not party.authority():
 		if amount<=0 or not health.alive() or health.invulnerable:return false
 		party.publish(["hit",get_meta("reward_id"),amount])
 		return true
@@ -33,6 +33,9 @@ func show_warning(frame:Array)->void:
 	Attacks.visualize(telegraph,attack_plan)
 
 func _physics_process(delta:float)->void:
+	if not is_instance_valid(party):
+		super._physics_process(delta)
+		return
 	if not party.authority():return
 	if state in [State.IDLE,State.CHASE] or not is_instance_valid(target):
 		target=party.nearest(global_position)

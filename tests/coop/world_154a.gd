@@ -1,6 +1,5 @@
 extends SceneTree
 const Party=preload("res://scripts/coop/campaign.gd")
-const Lobby=preload("res://scripts/coop/lobby.gd")
 var errors:=0
 func _initialize()->void:call_deferred("_run")
 func check(ok:bool,msg:String)->void:
@@ -32,34 +31,27 @@ func _run()->void:
 	ProjectSettings.set_setting("edran/loot2_enabled",true)
 	var port:=randi_range(33000,47000)
 	var hero:={"status":"saved","classId":"guerrero","name":"Alba","level":1,"difficulty":0}
-	var canceled:=Lobby.new()
-	root.add_child(canceled)
-	canceled.queue_free()
-	await process_frame
-	await process_frame
-	check(root.get_node_or_null("EdranParty")==null,"cancel before launching does not leave a party")
-	var lobby:=Lobby.new()
-	lobby.rows={"hero1":hero}
-	root.add_child(lobby)
-	var host=lobby.link
+	var host:=Party.new()
+	root.add_child(host)
 	var guest:=Party.new()
 	root.add_child(guest)
 	var ip:="127.0.0.1"
 	check(host.open(ip,hero,true,"",port) and guest.open(ip,hero,false,host.code,port),"start private group")
-	check(await settle(func():return host.heroes.size()==2 and not lobby.start.disabled),"ready button")
+	check(await settle(func():return host.heroes.size()==2),"authenticated pair")
 	if errors:quit(1);return
-	lobby.start.pressed.emit()
-	check(await settle(func():return guest.started and lobby.transferred),"both ready")
-	lobby.queue_free()
+	host.begin()
+	check(await settle(func():return guest.started and host.started),"both ready")
 	var scene:=load("res://scenes/refuge_start.tscn")
 	var a=scene.instantiate()
 	a.checkpoints_enabled=false
 	root.add_child(a)
-	host.name="HostTest"
-	guest.name="EdranParty"
+	a.party=host
+	host.attach(a)
 	var b=scene.instantiate()
 	b.checkpoints_enabled=false
 	root.add_child(b)
+	b.party=guest
+	guest.attach(b)
 	check(await settle(func():return host.allies.size()==1 and guest.allies.size()==1),"two real refuge scenes with visible allies")
 	for world in [a,b]:
 		check(world.calibrated and world.in_refuge and world.campaign!=null,"ordinary campaign")
