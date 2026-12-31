@@ -144,8 +144,10 @@ func inspection()->Dictionary:
 		"reason":_reason,"classId":_snapshot.get("classId",""),"lod":_lod,"boneCount":_skeleton.get_bone_count() if is_instance_valid(_skeleton) else 0,
 		"parts":_parts.keys(),"states":_states.duplicate(true),"weaponAttached":is_instance_valid(_weapon),"children":get_child_count()}
 func _release()->void:
-	if is_instance_valid(_model): _model.free()
-	if is_instance_valid(_fallback): _fallback.free()
+	if is_instance_valid(_model): Old.release_preview(_model)
+	if is_instance_valid(_fallback):
+		_fallback.clear()
+		_fallback.free()
 	_model=null
 	_fallback=null
 	_skeleton=null

@@ -287,8 +287,17 @@ func inspection() -> Dictionary:
 		"shieldOrnament":_stage_ornament,"mountedNodes":_added.size(),"references":_references.size(),
 		"baselineTriangles":_baseline,"ownedGeometryTriangles":triangles,"cache":_catalog.inspection(),
 		"playing":is_instance_valid(_animation) and _animation.is_playing()}
+# Release per-instance tints while the renderer still owns each mesh.
+# Never change the imported surfaces shared with other previews.
+static func release_preview(root:Node)->void:
+	for mesh:MeshInstance3D in root.find_children("*","MeshInstance3D",true,false):
+		for i in range(mesh.get_surface_override_material_count()):
+			if mesh.get_surface_override_material(i)!=null:
+				mesh.set_surface_override_material(i,null)
+	root.free()
+
 func _release() -> void:
-	if is_instance_valid(_stage): _stage.free()
+	if is_instance_valid(_stage): release_preview(_stage)
 	_stage=null
 	_character=null
 	_animation=null
