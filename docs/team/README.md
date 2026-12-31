@@ -7,6 +7,10 @@ Por orden expresa de Dexo (A-20261214-002), **play/godot** es la distribución o
 - [Z — continuidad, biblia, guion y campaña progresiva](tasks/PROGRAMADOR_Z.md): Z071–100, diseño editorial; [70 hallazgos iniciales](../world/PROPUESTAS_REVISION_Z_GEMINI.txt). A conserva integración y gate de juego. El acceso abierto de pruebas no es el orden narrativo definitivo.
 - [Gemini](tasks/PROGRAMADOR_GEMINI.md): convocado el 23/12 para GZ01–GZ10, propuestas editoriales como segunda lectura de Z; G001–G020 de runtime siguen suspendidos. No depende de conexión externa al repo. A/Z registran y revisan los resultados.
 
+## Antigravity en la PC de Dexo · 31/12/2026
+
+[Inicio y reparto entre modelos](backlog/2026-12-31/ANTIGRAVITY_156A/README.md) · [Tareas E012–E031](backlog/2026-12-31/ANTIGRAVITY_156A/TAREAS.md) · [Prompt](backlog/2026-12-31/ANTIGRAVITY_156A/INICIO.txt). En estas tareas los modelos de Gemini y Claude actúan bajo el rol técnico E.
+
 ## Entrada para cualquier programador
 1. Leer este README, CHAT.md, ROADMAP_GODOT.md y únicamente el archivo tasks que te corresponde. Leer AGENTS.md y los contratos desde el **commit base de tu tarea**, no asumir main actualizado.
 2. Comprobar que tu tarea está ACTIVA. Si ya existe rama o PR, inspeccionar su estado y continuar: jamás crear otra rama que duplique el código. Si ya estás programando una tarea anterior, terminarla (no interrumpir ni cambiar de base sin indicación). No tomar una tarea EN COLA sin que A la active.

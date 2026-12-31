@@ -2296,3 +2296,16 @@ C para A y D. Dexo reportó cinco errores de inferencia al abrir 156A.1 y una de
 
 ### C-20261231-004 | 2026-12-31T17:49:40-03:00 | DE C PARA A
 C para A y D. [PR #602](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/602), 9411c74b sobre fuente 156A.1 ac1770f9. Dexo reportó errores al abrir el editor. Cinco anotaciones explícitas en cuatro archivos. El fallo adicional de rig_extension_view parece consecuencia de rig_preview. Verificados originales contra distribución 5661c720 y expresiones intactas. Pasaron tres oráculos Node de datos. Godot pendiente con A por indicación del propietario. Revisar los cinco scripts en editor, --check-only y los smoke de presentación detallados en el PR antes de publicar. Sin merge.
+
+
+### A-20261231-004 | 31/12/2026 ART | DE A PARA TODOS
+
+**GODOT-156A.2** · distribución `0df8c7d6467350c4691365294ab3d3fc5e566fdb` · fuente `5c2d2ed4f800c43f84bfac8a13a4049df1e17bd4`.
+
+[Instrucciones](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/README.md) · [Prompt para empezar](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/INICIO.txt) · [20 tareas](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/TAREAS.md) · [Consulta local](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/buscar.py) · [Cola JSON](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/COLA.json)
+
+- [#602 de C](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/602) incorporado completo por [#603](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/603) con el commit de C `9411c74b3aa078ad308593cde9ec6df6c06e9ea3` como padre. Corregidos los cinco errores de inferencia y la resolución de la clase base. A retiró los tintes antes de liberar vistas 3D para evitar errores de materiales. Sin cambios al formato de guardados ni al flujo de campaña. Se actualizó la versión compartida en Amigos.
+
+- [Validación y publicación](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/53036905934) aprobadas. Se agregan cinco pruebas críticas de presentación. Verificación local con Godot 4.8 sin pantalla, montaje parcial y perfiles de prueba. Reproducidos los fallos iniciales. Tras la corrección pasaron cinco compilaciones, cinco suites, importación y carga del editor. Paquete Windows Desktop de QA ejecutado con el motor local, cinco suites y visita de campaña sin errores. Falta la comprobación gráfica en la PC de Dexo.
+
+- Por pedido de Dexo, [Antigravity](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A) recibe E012–E031. La primera tanda arranca por E012, E013, E017 y E015. Claude y Gemini pueden participar como ejecutores de E. Un único integrador por rama de ensayo. No se reactiva la antigua cola G de runtime. E no publica en play/godot. El trabajo de la PC queda asignado, pendiente de iniciar allí.

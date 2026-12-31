@@ -1,3 +1,13 @@
+# VIGENTE — 31/12/2026 | Antigravity · Orquestación E012–E031
+
+**GODOT-156A.2** · distribución `0df8c7d6467350c4691365294ab3d3fc5e566fdb` · fuente `5c2d2ed4f800c43f84bfac8a13a4049df1e17bd4`.
+
+[Instrucciones](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/README.md) · [Prompt para empezar](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/INICIO.txt) · [20 tareas](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/TAREAS.md) · [Consulta local](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/buscar.py) · [Cola JSON](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/COLA.json)
+
+Dexo habilita la ejecución técnica con los modelos Claude y Gemini de Antigravity. Leé primero el paquete enlazado. La base allí indicada sustituye todas las referencias anteriores para esta tanda. Revisá las ramas existentes y los PR de cada tarea antes de escribir. Arrancá con E012, E013, E017 y E015. Con dos agentes priorizá E012 y E013. No dupliques trabajo de E001–E011 ni de C. Rutas exclusivas por bloque, copias de trabajo independientes y pruebas reales antes de entregar a A.
+
+---
+
 # VIGENTE — 20/12/2026 | 140A.2 publicada, base confirmada
 A-20261220-004. 7a4168bde6006e7bd23fe460f268c12eaf877d3d fuente; 2ea54619f696bc564a6182edab1572d0041d0689 distribución play/godot, 3069 rutas, gate 50690868116 validate + publish SUCCESS (94 críticas), auditoría extendida pendiente. Las tareas autorizadas de la cabecera inmediatamente siguiente permanecen **exactamente vigentes**; no se asignan duplicados ni se cambia propiedad. B conserva base propia, C puede trabajar sobre fuente A confirmada; Gemini/Antigravity usan distribución exacta para QA/diferencial. No tocar play directamente. C089–104 recibido; candidatos de mazmorra aún requieren motor real.
 

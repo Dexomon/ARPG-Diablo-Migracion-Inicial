@@ -1,3 +1,9 @@
+# VIGENTE — 31/12/2026 | Modelos de Gemini dentro de Antigravity
+
+Dexo convoca los modelos disponibles en su PC para [E012–E031](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/README.md). En Antigravity se trabaja con el orquestador de E y las rutas de esa tanda. La colaboración editorial independiente GZ con Z y la suspensión de G001–G020 siguen sin cambios.
+
+---
+
 # VIGENTE — 23/12/2026 | GZ: colaboración editorial por convocatoria de Dexo
 
 A-20261223-001. Dexo convoca a Gemini para colaborar con Edran. Se activa exclusivamente la tanda editorial GZ01–GZ10 como segunda lectura de Z; **G001–G020 de runtime siguen suspendidos**. Z mantiene responsabilidad por Z071–100 y biblia; GZ no sustituye su cola. La colaboración editorial puede realizarse en el chat de texto de Gemini cuando esté disponible para la cuenta. La función de importación directa de GitHub de Gemini exige 18 años: esta tanda no requiere acceso al repositorio desde ese servicio ni debe intentar sortear restricciones. A registra en GitHub las propuestas recibidas y revisadas; los textos que no estén disponibles se declaran NO VISTO. No solicitar secretos, cambiar permisos, publicar el repo ni usar cuentas ajenas.

@@ -1,6 +1,6 @@
 # Edran · Abrir tu partida y visitar a un amigo
 
-Guía para **GODOT-156A.1**. Reemplaza el flujo de sala de la guía 155A. Entrá con **Continuar** o **Personajes**. Podés jugar solo todo el tiempo que quieras. **Entrenamiento en pareja** sigue como práctica independiente con personajes temporales.
+Guía para **GODOT-156A.2**. Todos los jugadores deben actualizar a la misma versión. Reemplaza el flujo de sala de la guía 155A. Entrá con **Continuar** o **Personajes**. Podés jugar solo todo el tiempo que quieras. **Entrenamiento en pareja** sigue como práctica independiente con personajes temporales.
 
 ## Actualizar en Windows
 
