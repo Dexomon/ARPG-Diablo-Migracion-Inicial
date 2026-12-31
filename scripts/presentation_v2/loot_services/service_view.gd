@@ -33,7 +33,7 @@ func configure(raw:Dictionary)->bool:
 	if next.targetId==_snapshot.get("targetId"):
 		if next.revision<int(_snapshot.revision): return false
 		if next.revision==_snapshot.revision: return next==_snapshot
-	var rebuild:=not is_instance_valid(_geometry) or next.visualKey!=_snapshot.get("visualKey") or next.biome!=_snapshot.get("biome") or next.reducedMotion!=_snapshot.get("reducedMotion")
+	var rebuild: bool = not is_instance_valid(_geometry) or next.visualKey!=_snapshot.get("visualKey") or next.biome!=_snapshot.get("biome") or next.reducedMotion!=_snapshot.get("reducedMotion")
 	if rebuild:
 		var node:=_decor.build(next.visualKey,next.biome,next.reducedMotion)
 		if node==null: return false

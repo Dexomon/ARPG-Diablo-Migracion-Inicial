@@ -3,7 +3,7 @@ extends RefCounted
 ## multijugador del árbol, ni deserializa objetos, rutas o llamadas remotas.
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const PORT := 32151
-const BUILD := "GODOT-156A.1"
+const BUILD := "GODOT-156A.2"
 const WIRE := "EDRAN-"+BUILD
 const HELLO := 1
 const ACCEPT := 2
