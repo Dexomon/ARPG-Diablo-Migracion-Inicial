@@ -5,6 +5,18 @@ const Plan = preload("res://scripts/roadside_c/planner.gd")
 const Citizen = preload("res://scripts/towns_c/citizen.gd")
 const Library = preload("res://assets/edran_landscapes_c/roadside.glb")
 const Surface = preload("res://scripts/landscapes_c/scenic.gdshader")
+# Authored speaking roles are independent of the randomly dyed garments.
+const WOMEN := [
+	"Rastreadora","Copista","Sepulturera","Pastora","Aldeana","Cerera","Barquera",
+	"Remera","Picapedrera","Escribana","Aguadora","Cetrera","Posadera","Astrónoma",
+	"Peregrina del sol","Recolectora","Boticaria","Traductora","Archivera","Montañesa",
+	"Porteadora","Geóloga","Cartógrafa","Abanderada","Talladora","Guardiana de sala",
+	"Carpintera","Forjadora","Pulidora","Deshollinadora","Panadera","Cuidadora",
+	"Vendedora ambulante","Investigadora","Alabardera","Notaria","Encuadernadora",
+	"Fogonera","Maestra de moldes","Vidriera","Sacristana","Farera","Maestra de cantera",
+	"Mediadora","Escultora","Marinera","Observadora de aves","Jefa de extracción",
+	"Lamparera","Mensajera","Cantera","Arriera","Cocinera"
+]
 const MODELS := {
 	"reparar":["broken","mended"],"rescate":["cage","opened"],"encender":["ember","fire"],
 	"señal":["mast","signal"],"recoger":["case",""],"indicio":["stone","stone"]
@@ -94,7 +106,7 @@ func bind_session(hero: Node3D, journal: Dictionary, remaining: Callable) -> voi
 		if offer.has("npc"): continue
 		var actor := Citizen.new()
 		add_child(actor)
-		actor.dress(offer.profile,"traveler")
+		actor.dress(offer.profile,"traveler","f" if offer.story[1] in WOMEN else "m")
 		actor.position = _at(offer.home)+Vector3(1.08,0,-.72)
 		actor.rotation.y = -.58
 		offer.npc = actor
@@ -121,7 +133,8 @@ func _pitch_tents() -> void:
 		for seat in 2:
 			var person := Citizen.new()
 			add_child(person)
-			person.dress(stop.profiles[seat],"traveler")
+			var role: String = Plan.Wayfarers.FIRES[stop.kind][seat+1][0]
+			person.dress(stop.profiles[seat],"traveler","f" if role in WOMEN else "m")
 			var side := -1.0 if seat == 0 else 1.0
 			person.position = home+Vector3(1.75*side,0,.91)*scale_factor
 			person.rotation.y = -side*1.3

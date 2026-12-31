@@ -9,7 +9,12 @@ var accepted := 0
 
 func _initialize()->void:
 	var started := Time.get_ticks_msec()
-	var variant := "expanded" if Fixture.new().get_script().get_script_constant_map().has("Density") else "original"
+	# Patrols from 088C occupy additional cells. Frozen references generated
+	# with the pre-171B route implementation (38d3a8f9) on each population.
+	var density=Fixture.new().get_script().get_script_constant_map().get("Density")
+	var variant:="original"
+	if density!=null:
+		variant="patrols" if density.get_script_constant_map().has("PATROL_FRACTION") else "expanded"
 	var file := "res://tests/world_v2/waypoint_route_acceptance/%s.json"%variant
 	var reference: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(file))
 	if reference.size()!=40:
