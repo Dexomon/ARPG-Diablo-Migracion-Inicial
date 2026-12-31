@@ -6,7 +6,7 @@ const Classes = preload("../character/class_catalog.gd")
 const BACKDROP = preload("../../assets/edran_front_menu/refugio.svg")
 const MARK = preload("../../assets/edran_front_menu/edran.svg")
 const STATES := ["ready","empty","corrupt","blocked","loading","disabled","error"]
-const ACTIONS := {"continue":"Continuar","characters":"Personajes","coop":"Cooperativo   ·   Beta","expedition":"Expediciones   ·   Nueva aventura","options":"Opciones","help":"Cómo jugar","quit":"Salir","credits":"Créditos"}
+const ACTIONS := {"continue":"Continuar","characters":"Personajes","campaign_net":"Campaña cooperativa","coop":"Entrenamiento en pareja","expedition":"Expediciones   ·   Nueva aventura","options":"Opciones","help":"Cómo jugar","quit":"Salir","credits":"Créditos"}
 var model := {}
 var buttons := {}
 var summary := Label.new()
@@ -53,7 +53,7 @@ func _ready()->void:
 	for kind in ACTIONS:
 		var b:=Button.new()
 		b.text=ACTIONS[kind]
-		b.custom_minimum_size.y=40
+		b.custom_minimum_size.y=36
 		b.add_theme_font_override("font",Style.Jade.DISPLAY)
 		b.add_theme_font_size_override("font_size",18)
 		if kind=="continue":
