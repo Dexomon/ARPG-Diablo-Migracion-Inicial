@@ -3,6 +3,7 @@ extends RefCounted
 ## relocate an existing member; older checkpoints retain their exact IDs.
 const MAX_MEMBERS := 4095 # reserve one slot for a guardian
 const MAX_PACK := 15
+const PATROL_FRACTION := .20
 const STEPS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 
 static func _cell(row: Dictionary) -> Vector2i:
@@ -111,7 +112,7 @@ static func expand(m: Dictionary) -> Dictionary:
 		return a.point.x<b.point.x)
 	var new_anchors: Array[Vector2i] = []
 	var previous_target := maxi(1,ceili(float(old_packs)*.25))
-	var desired := previous_target + ceili(float(old_packs)*.20)
+	var desired := previous_target + ceili(float(old_packs)*PATROL_FRACTION)
 	for candidate in candidates:
 		if new_anchors.size()>=desired or MAX_MEMBERS-count<6: break
 		var p: Vector2i = candidate.point
