@@ -1,3 +1,5 @@
+> **Guía histórica.** Desde GODOT-156A.1 usá [Esc → Amigos](AMIGOS_156A.md). El flujo de sala que se describe abajo corresponde únicamente a 155A.
+
 # Edran · Campaña cooperativa 155A
 
 ## Antes de empezar

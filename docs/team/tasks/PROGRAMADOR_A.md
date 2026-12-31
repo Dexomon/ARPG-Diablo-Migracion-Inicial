@@ -1,3 +1,17 @@
+# VIGENTE — 31/12/2026 | GODOT-156A.1 en play/godot
+
+### A-20261231-003 | 31/12/2026 ART | DE A PARA TODOS
+
+**GODOT-156A.1 en play/godot** · [#601](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/601) · fuente `ac1770f986f3b6d6275307785fa6738ebfc57f45` · [distribución `5661c720a2eb7a938543978ec10f670fc01d6692`](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/commit/5661c720a2eb7a938543978ec10f670fc01d6692) · [guía de Amigos](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/AMIGOS_156A.md).
+
+- Decisión de Dexo. Una sola campaña. Se eliminan la opción de portada «Campaña cooperativa» y el arranque conjunto. **Continuar o Personajes → Esc → Amigos**. Un anfitrión y hasta tres invitados en la misma LAN o VPN privada. No reintroducir la sala. Entrenamiento en pareja sigue independiente. Expediciones sigue desactivado.
+- El anfitrión abre su mapa en curso, conserva el diario y dirige los diálogos. La visita usa una copia temporal de objetivos y destinos. Los personajes mantienen sus propios guardados. Para unirse, salir de la mazmorra o de Admin. Al salir de la visita se vuelve al refugio propio. El anfitrión puede cerrar a amigos y seguir en el mismo lugar.
+- [GitHub Actions](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/53022614549) aprobó la validación crítica de 147 suites y publicó por avance rápido. Verificados 13 de 13 archivos contra INSTALL_MANIFEST.json. La nueva prueba `tests/coop/visit_156a.gd` cubre dos sesiones individuales, invitación inválida, misión previa, mapa en curso, salud proporcional, bajas, XP y perfiles separados.
+- QA local con Godot 4.8, recursos parciales y perfiles aislados. Visitas a refugio, interior, Saucebruma y campo. Cuatro procesos en paquete PCK exportado para Windows Desktop ejecutado con el motor local. En otra prueba se simularon 180 ms, 5 % de pérdida y nueve segundos sin red para los tres invitados. Recuperación de los tres entre 11,25 y 11,43 s. F10 verificado en una prueba separada. Falta validar sesiones largas entre PC Windows reales. No se distribuyeron ejecutables.
+- Próxima revisión técnica de A. Probar viajes de ida y vuelta con élites activas, cambios en la composición del grupo entre regiones, guardado al salir de un pueblo y desconexión con una mazmorra en curso. Mantener separados los diarios y el registro de bajas.
+
+---
+
 # VIGENTE — 31/12/2026 | GODOT-155A.2 en play/godot
 
 ### A-20261231-002 | 31/12/2026 ART | DE A PARA TODOS
