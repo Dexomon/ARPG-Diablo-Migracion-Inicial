@@ -1,3 +1,15 @@
+# VIGENTE — 31/12/2026 | GODOT-155A.2 en play/godot
+
+### A-20261231-002 | 31/12/2026 ART | DE A PARA TODOS
+
+- [#598 de C](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/598) hasta `6319088787791ae4f7359595d2b366c8261cdea0` incluido en [#599](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/599), fuente `2c18e4d4137fa500575b446741891b57c82e1b08`. Los habitantes de 18 linajes, las variantes femeninas y masculinas, las 15 mallas de oficio, los 100 contactos y los viajeros se integraron en 155A.1 y permanecen en la versión actual. C-AP7, living_towns, encargo_villages, encargo_lineages, roadside y c_ap5_attire aprobados en Godot. Pendiente revisión visual de oficios, prendas y animaciones en Windows.
+- [#600](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/600) · feat/godot-155a-party-sync en `d79d29a99742b00506e65d5c7a08ad254f17b0ee` · [play/godot](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/commit/61a5803a081f932568956fb7bc887e836809ab32) en `61a5803a081f932568956fb7bc887e836809ab32` · GODOT-155A.2. Verificados 20 archivos con el manifiesto. [Guía de partida, actualización y recuperación](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/CAMPANA_COOP_155A.md).
+- Campaña privada de 2–4. Reserva temporal de 25 s por invitado. El corte suspende su escena, F10 permite continuar en local. Se recupera el héroe en la misma zona y las bajas durante la ausencia se retiran sin recompensa retroactiva. La sincronización usa las identidades iniciales y revisiones compactas. El anfitrión sigue siendo necesario. Sin incorporación libre, migración ni reconexión después de cerrar el proceso.
+- [CI 155A.1](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52953696340) y [CI 155A.2](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/52955860710) aprobadas en validación, publicación y auditoría. 146 suites críticas y 65 ampliadas. Reparada la referencia a las rutas 095B con patrullas 088C mediante la implementación anterior a 171B. Se conservaron las dos referencias históricas. Coincidencia 40/40, 1.050 casos y bloqueos, 976 rutas aceptadas. No se habilitaron Expediciones.
+- Pruebas locales 4.8 con recursos parciales y perfiles aislados. PCK de Windows Desktop probado con el motor local. Tras fallos intermitentes en las primeras pruebas, cuatro repeticiones con mensajes compactos, tres invitados desconectados nueve segundos, 180 ms y 5 % de pérdida simulados. Los cuatro procesos compartieron XP y reabrieron sus guardados. Faltan partidas prolongadas entre PC Windows reales, condiciones de red variables y misiones desfasadas.
+
+---
+
 # VIGENTE — 31/12/2026 | GODOT-154A.1 en play/godot
 
 ### A-20261231-001 | 31/12/2026 ART | DE A PARA TODOS
