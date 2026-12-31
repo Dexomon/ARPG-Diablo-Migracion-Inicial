@@ -9,6 +9,11 @@ const Look = preload("res://scripts/character/appearance.gd")
 const LIMIT := 4
 const GRACE_MS := 25000
 const SILENCE_MS := 6000
+# In-game visits start independently of the cold-start protocol.
+var live:=false
+var arrival:Dictionary={}
+var describe:Callable
+signal journal(data:Array)
 var recovering:=false
 var _address:=""
 var _port:=Link.PORT
@@ -93,6 +98,13 @@ func open(ip:String,hero:Dictionary,host:bool,key:String="",port:int=Link.PORT)-
 	changed.emit()
 	return true
 
+func invite(ip:String,hero:Dictionary,seed:int,port:int=Link.PORT)->bool:
+	if seed<0 or seed>4294967295 or not open(ip,hero,true,"",port):return false
+	live=true
+	world_seed=seed
+	_launch()
+	return true
+
 func _goodbye()->void:
 	if not started or peer==null or recovering or peer.get_connection_status()!=MultiplayerPeer.CONNECTION_CONNECTED:return
 	if me==1:
@@ -144,6 +156,7 @@ func _lost(id:int)->void:
 		return
 	_waiting.erase(id)
 	_last_seen.erase(id)
+	if live and heroes.has(id) and not _tickets.has(id):_profiles.erase(_seats[id])
 	if started and heroes.has(id) and _tickets.has(id):
 		_reserved[_tickets[id]]=[Time.get_ticks_msec()+GRACE_MS,_seats[id]]
 	_tickets.erase(id)
@@ -161,6 +174,7 @@ func _send(id:int,data:Array,reliable:bool=true)->void:
 	peer.put_packet(payload)
 
 func _roster()->void:
+	if live:party_size=heroes.size()
 	var rows:Array=[]
 	if started:
 		_revision+=1
@@ -198,7 +212,7 @@ func _launch()->void:
 	_profiles=heroes.duplicate(true)
 	for id in heroes:_seats[id]=id
 	_last_rx=Time.get_ticks_msec()
-	code=""
+	if not live or me!=1:code=""
 	level=heroes[1].level
 	difficulty=heroes[1].difficulty
 	launched.emit()
@@ -296,7 +310,7 @@ func _resume(id:int,p:Array)->void:
 		peer.disconnect_peer(previous,true)
 		_lost(previous)
 	var saved:Array=_reserved.get(ticket,[])
-	if saved.is_empty() or now>=saved[0] or heroes.size()>=party_size:return
+	if saved.is_empty() or now>=saved[0] or heroes.size()>=(LIMIT if live else party_size):return
 	_reserved.erase(ticket)
 	_waiting.erase(id)
 	_seats[id]=saved[1]
@@ -306,15 +320,47 @@ func _resume(id:int,p:Array)->void:
 	_last_seen[id]=now
 	# Reliable ordered batches precede the roster. Restore only deaths that
 	# were missed. The client cannot request XP or change another save.
+	if live:
+		for dest in heroes:
+			if dest!=1:_send_profiles(dest)
+		_send(id,["journal",describe.call().get("journal",[])])
 	for offset in range(int(p[4]),_log.size(),8):
 		_send(id,["catchup",_log.slice(offset,offset+8)])
+	_roster()
+
+func _send_profiles(dest:int)->void:
+	var rows:Array=[]
+	for id in heroes:rows.append([_seats[id],heroes[id]])
+	_send(dest,["profiles",rows])
+
+func _admit(id:int,p:Array)->void:
+	if p.size()!=4 or p[1]!=Link.BUILD or p[2]!=code or not p[3] is Dictionary:return
+	if heroes.size()+_reserved.size()>=LIMIT or _profiles.has(id) or not describe.is_valid():return
+	var hero:=card(p[3])
+	if hero.is_empty():return
+	var state:Dictionary=describe.call()
+	if state.is_empty() or JSON.stringify(state).to_utf8_buffer().size()>8000:return
+	_waiting.erase(id)
+	_tickets[id]=Crypto.new().generate_random_bytes(24).hex_encode()
+	_last_seen[id]=Time.get_ticks_msec()
+	heroes[id]=hero
+	_seats[id]=id
+	_profiles[id]=hero
+	_send(id,["ticket",_tickets[id]])
+	for dest in heroes:
+		if dest!=1:_send_profiles(dest)
+	# Ordered history is applied silently before the visitor can attack.
+	for offset in range(0,_log.size(),8):
+		_send(id,["catchup",_log.slice(offset,offset+8)])
+	_send(id,["welcome",world_seed,state])
 	_roster()
 
 func _server(id:int,p:Array)->void:
 	if not heroes.has(id):
 		if not _waiting.has(id):return
 		if started:
-			_resume(id,p)
+			if live and p[0]=="visit":_admit(id,p)
+			else:_resume(id,p)
 			if _waiting.has(id):
 				_send(id,["denied"])
 				_waiting[id]=Time.get_ticks_msec()+350
@@ -341,7 +387,7 @@ func _server(id:int,p:Array)->void:
 
 func _apply_party(p:Array)->void:
 	if p.size()!=4 or p[1]!=world_seed or not number(p[2],1,2147483647) or int(p[2])<=_revision:return
-	if not p[3] is Array or p[3].size()>party_size:return
+	if not p[3] is Array or p[3].size()>(LIMIT if live else party_size):return
 	var seats:Dictionary={}
 	var places:Dictionary={}
 	var group:Dictionary={}
@@ -362,11 +408,32 @@ func _apply_party(p:Array)->void:
 	_revision=int(p[2])
 	_seats=seats
 	heroes=group
+	if live:party_size=group.size()
 	zones=places
 	_elect()
 	changed.emit()
 
 func _client(p:Array)->void:
+	if live and p[0]=="profiles" and p.size()==2 and p[1] is Array and p[1].size()<=LIMIT:
+		var profiles:Dictionary={}
+		for row in p[1]:
+			if not row is Array or row.size()!=2 or not number(row[0],1,2147483647) or not row[1] is Dictionary:return
+			var hero:=card(row[1])
+			if hero.is_empty():return
+			profiles[int(row[0])]=hero
+		_profiles=profiles
+		return
+	if live and not started and p[0]=="welcome" and p.size()==3 and number(p[1],0,4294967295) and p[2] is Dictionary:
+		if _ticket.is_empty() or not _profiles.has(me) or not _profiles.has(1):return
+		world_seed=int(p[1])
+		arrival=p[2]
+		heroes=_profiles.duplicate(true)
+		party_size=heroes.size()
+		_launch()
+		return
+	if live and started and p[0]=="journal" and p.size()==2 and p[1] is Array:
+		journal.emit(p[1])
+		return
 	if started and p[0] in ["party","pulse"]:
 		_apply_party(p)
 		return
@@ -376,7 +443,7 @@ func _client(p:Array)->void:
 	if p[0]=="ticket" and not started and p.size()==2 and p[1] is String and p[1].length()==48:
 		_ticket=p[1]
 		return
-	if recovering and p[0]=="catchup" and p.size()==2 and p[1] is Array and p[1].size()<=8:
+	if (recovering or (live and not started and not _ticket.is_empty())) and p[0]=="catchup" and p.size()==2 and p[1] is Array and p[1].size()<=8:
 		for row in p[1]:
 			if row is Array and row.size()==3 and row[0] is String:
 				if _remember(row[0],["kill",row[1],row[2]]) and row[0]==here:received.emit(1,["retire",row[1],row[2]])
@@ -385,8 +452,8 @@ func _client(p:Array)->void:
 		stop("La reserva venció. Seguís en local.")
 		return
 	if p[0]=="denied" and not started:
-		stop("Versión o invitación incorrecta.")
-	elif not started and p[0]=="roster" and p.size()==4 and p[1] is Array and p[1].size()<=LIMIT and number(p[2],0,2147483647) and number(p[3],1,LIMIT):
+		stop("Revisá la versión y la invitación. El mundo puede estar lleno o en una mazmorra." if live else "Versión o invitación incorrecta.")
+	elif not live and not started and p[0]=="roster" and p.size()==4 and p[1] is Array and p[1].size()<=LIMIT and number(p[2],0,2147483647) and number(p[3],1,LIMIT):
 		var next:Dictionary={}
 		var places:Dictionary={}
 		for row in p[1]:
@@ -431,7 +498,7 @@ func _process(_delta:float)->void:
 	if me!=1 and not _sent and peer.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED:
 		_sent=true
 		if recovering:_send(1,["resume",Link.BUILD,_ticket,here,_cursor_kills])
-		else:_send(1,["join",Link.BUILD,code,_card])
+		else:_send(1,["visit" if live else "join",Link.BUILD,code,_card])
 	if now-_window>=1000:
 		_window=now
 		_counts.clear()
@@ -461,7 +528,9 @@ func _process(_delta:float)->void:
 		_send(1,["ping"],false)
 		return
 	for key in _reserved.keys():
-		if now>=_reserved[key][0]:_reserved.erase(key)
+		if now>=_reserved[key][0]:
+			if live:_profiles.erase(_reserved[key][1])
+			_reserved.erase(key)
 	for id in heroes.keys():
 		if id==1:continue
 		if now-int(_last_seen.get(id,now))>SILENCE_MS:

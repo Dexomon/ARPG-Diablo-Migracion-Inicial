@@ -15,6 +15,8 @@ var seed: int
 var difficulty: int
 var party_level:=0
 var party_size:=1
+# A visitor regenerates previously explored regions with the original parameters.
+var visit_layouts:Dictionary={}
 var _prepared: Dictionary = {}
 var _defeated: Dictionary = {}
 var _explored: Dictionary = {}
@@ -92,6 +94,7 @@ func prepare(destination: String, player_level: int, battle, admin_jump: bool = 
 	if data.is_empty():
 		var meta := Catalog.get_region(destination)
 		var frozen: Dictionary = campaign.elites.frozen(destination) if campaign != null else {}
+		if visit_layouts.has(destination):frozen=visit_layouts[destination]
 		var layout := Generator.generate(destination,seed if frozen.is_empty() else frozen.seed,clampi(party_level if party_level>0 else player_level,meta.minLevel,meta.maxLevel) if frozen.is_empty() else frozen.level,difficulty if frozen.is_empty() else frozen.difficultyIndex)
 		if not Validator.validate(layout): return {}
 		var content := Content.compose(layout)
@@ -116,7 +119,7 @@ func prepare(destination: String, player_level: int, battle, admin_jump: bool = 
 				# Keep the canonical encounter profile; the event modifier is separate.
 				creatures[spawn.id]["wanderingBoss"]=true
 			profiles[spawn.id] = profile
-		if party_size>1:_reinforce(members,profiles,creatures)
+		_reinforce(members,profiles,creatures,maxi(party_size,visit_layouts.get(destination,{}).get("count",1)))
 		data = {"layout":layout,"profiles":profiles,"creatures":creatures,"members":members}
 	# A quest can become active after visiting this zone. Promote only eligible
 	# living members and keep prepare() side-effect free until commit succeeds.
@@ -146,15 +149,29 @@ func prepare(destination: String, player_level: int, battle, admin_jump: bool = 
 
 # Extra packs use their own group key and the same canonical profiles.
 # Keep event totals, quest proofs and the 32-actor spawn budget intact.
-func _reinforce(members:Array,profiles:Dictionary,creatures:Dictionary)->void:
+func expand_groups(count:int)->Array:
+	party_size=count
+	var pending:Array=[]
+	for key in _prepared:
+		var data:Dictionary=_prepared[key]
+		data["group_count"]=maxi(data.get("group_count",1),count)
+		var before:int=data.members.size()
+		_reinforce(data.members,data.profiles,data.creatures,count)
+		if key==zone():pending=data.members.slice(before)
+	return pending
+
+func _reinforce(members:Array,profiles:Dictionary,creatures:Dictionary,count:int)->void:
+	if count<=1:return
 	var index:=0
 	var extra:Array[Dictionary]=[]
 	for spawn in members:
-		if "/roam/" not in spawn.id or spawn.has("eventId") or spawn.archetype!="normal":continue
+		if "/roam/" not in spawn.id or spawn.get("reinforcement",false) or spawn.has("eventId") or spawn.archetype!="normal":continue
 		index+=1
-		if index%4>=party_size-1:continue
+		if index%4>=count-1:continue
 		var row:Dictionary=spawn.duplicate(true)
 		row.id=spawn.id.get_base_dir()+"p/"+spawn.id.get_file()
+		if profiles.has(row.id):continue
+		row["reinforcement"]=true
 		row.offsetX=float(row.offsetX)*.62+.28
 		row.offsetZ=float(row.offsetZ)*.62-.28
 		profiles[row.id]=profiles[spawn.id].duplicate(true)
@@ -177,7 +194,7 @@ func commit(preparation: Dictionary, player_level: int, battle) -> bool:
 	if not travel.commit_travel(expected.quote): return false
 	if not bound.is_empty(): campaign.elites.bindings = bound.bindings
 	if destination!="town" and (not _prepared.has(destination) or not bound.is_empty()):
-		_prepared[destination] = {"layout":expected.layout.duplicate(true),"profiles":expected.profiles.duplicate(true),"creatures":expected.creatures.duplicate(true),"members":expected.members.duplicate(true),"eliteOffer":expected.get("eliteOffer",{}).duplicate(true)}
+		_prepared[destination] = {"group_count":maxi(party_size,visit_layouts.get(destination,{}).get("count",1)),"layout":expected.layout.duplicate(true),"profiles":expected.profiles.duplicate(true),"creatures":expected.creatures.duplicate(true),"members":expected.members.duplicate(true),"eliteOffer":expected.get("eliteOffer",{}).duplicate(true)}
 	return true
 
 func defeated(spawn_id: String) -> bool:

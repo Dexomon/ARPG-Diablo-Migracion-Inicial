@@ -316,8 +316,7 @@ func _ready() -> void:
 		inventory = restored.inventory
 		workshop = restored.workshop
 		difficulty = restored.difficulty
-	party=get_tree().root.get_node_or_null("EdranParty")
-	next_difficulty = difficulty if party==null else party.difficulty
+	next_difficulty = difficulty
 	journal.start("arena_training")
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-55, -35, 0)
@@ -575,6 +574,7 @@ func _ready() -> void:
 		passive_panel.evaluate_sources = _preview_atlas
 		add_child(passive_panel)
 	pause_menu = PauseMenu.new()
+	if calibrated and not admin_training and campaign!=null:pause_menu.world=self
 	pause_menu.resume = _close_panels
 	pause_menu.save = save_character
 	pause_menu.return_title = _return_title
@@ -632,7 +632,6 @@ func _ready() -> void:
 	_refresh_hud()
 	hud.set_quest("Refugio · explorá y acercate a una entrada." if in_refuge else journal.description("arena_training"))
 	if admin_training: hud.notice.text="Laboratorio · sin guardado · Esc para salir"
-	if party!=null:party.attach(self)
 	var open_admin:bool=ProjectSettings.get_setting("edran/open_admin_on_entry",false)
 	ProjectSettings.set_setting("edran/open_admin_on_entry",false)
 	if open_admin and calibrated and not admin_training: _open_admin_on_entry.call_deferred()
@@ -1128,7 +1127,7 @@ func _sync_menu_pause() -> void:
 		# Only release a pause owned by this arena.
 		_owns_menu_pause = not get_tree().paused
 		get_tree().paused = true
-	elif not open and _owns_menu_pause:
+	elif (not open or party!=null) and _owns_menu_pause:
 		_owns_menu_pause = false
 		get_tree().paused = false
 		player.block_menu_click = true
@@ -1189,12 +1188,16 @@ func _navigate_pause(id: String) -> void:
 	if not _pause_destinations().get(id,false): return
 	_toggle_menu(_pause_targets()[id])
 
+func _can_visit()->bool:
+	return _save_allowed and not _save_blocked and not _admin_active and not admin_training and not _transitioning and not _changing_class and player.health.alive() and dungeon_run==null and (in_refuge or region_journey!=null or interior_view!=null)
+
 func _pause_context() -> Dictionary:
 	var location: String = Interior.Catalog.get_interior(interior_view.layout.id).name if interior_view != null else (Transit.REFUGES[_refuge_act] if in_refuge else (_village.caption() if is_instance_valid(_village) else RegionBridge.World.display_name(region_layout.zoneId) if region_journey != null else ("Mazmorra" if dungeon_run != null else "Campo de entrenamiento")))
 	var warning := "Se guardará el personaje. La sesión de mapas y el botín sin recoger se perderán." if _save_allowed else ("ADMIN: se descartarán las modificaciones de prueba y se conservará tu perfil previo." if _admin_active else "Modo sin guardado: el personaje y la sesión se descartarán.")
 	if campaign != null: warning += " El diario se guardará con el personaje." if _save_allowed else " El diario de campaña no se conservará."
 	if _save_allowed and _save_blocked: warning = "El checkpoint está bloqueado; no se podrá regresar guardando."
-	return {"canSave":_save_allowed and not _save_blocked,"description":"%s · %s · Nivel %d%s" % [location,Classes.definition(selected_class).name,inventory.level," · ADMIN sin guardado" if _admin_active else ""],"warning":warning}
+	if party!=null and not party.home.is_empty():warning="Se guarda tu héroe con su propio diario. Termina la visita."
+	return {"friends":_can_visit() or (party!=null and party.live),"canSave":_save_allowed and not _save_blocked,"description":"%s · %s · Nivel %d%s" % [location,Classes.definition(selected_class).name,inventory.level," · ADMIN sin guardado" if _admin_active else ""],"warning":warning}
 
 func _admin_snapshot() -> Dictionary:
 	var here:String=region_journey.zone() if region_journey!=null else "town"
@@ -1931,7 +1934,7 @@ func _tick_regional_summoners(origin:Vector3)->int:
 	return created
 
 func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "", creature: Dictionary = {}, campaign_elite_id: String = "") -> void:
-	var enemy:Enemy=Enemy.new() if party==null else PartyEnemy.new()
+	var enemy:Enemy=PartyEnemy.new()
 	if party!=null:enemy.set("party",party)
 	if not campaign_elite_id.is_empty(): enemy.set_meta("campaign_elite_id",campaign_elite_id)
 	enemy.boss = boss
@@ -2019,7 +2022,7 @@ func _record_enemy_defeat(enemy) -> void:
 	if region_journey != null:
 		var spawn_id: String = enemy.get_meta("region_spawn_id","")
 		if enemy.get_meta("region_run_id","") != _run_id or region_journey.defeated(spawn_id) or session.awarded.has(enemy.get_instance_id()): return
-		if enemy.has_meta("campaign_elite_id"):
+		if enemy.has_meta("campaign_elite_id") and (party==null or party.home.is_empty()):
 			# All three ledgers share this synchronous transaction. Reject a stale or
 			# substituted actor before recording a regional defeat or awarding loot.
 			var prepared: Dictionary = region_journey._prepared.get(region_layout.zoneId,{})
@@ -2597,7 +2600,10 @@ func _save_character_impl() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
-	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty if party==null else party.heroes[party.me].difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name,character_id,waypoint_zones,player.appearance,settlement_transit)
+	# Never persist a visited world's quests, waypoints or difficulty.
+	var home:Dictionary=party.home if party!=null else {}
+	var own_difficulty:int=home.get("difficulty",next_difficulty)
+	var profile := Profile.capture(player.progression,inventory,workshop,own_difficulty,paragon,passive_authority,player.skill_authority,home.get("campaign",campaign),display_name,character_id,home.get("waypoints",waypoint_zones),player.appearance,home.get("transit",settlement_transit))
 	FieldMemory.journal_only(profile)
 	# Revalidate before writing, including all generated originals and histories.
 	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class,character_id).is_empty():

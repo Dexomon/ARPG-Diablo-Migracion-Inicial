@@ -14,6 +14,7 @@ var _poses:Dictionary={}
 var _held:=false
 var _prior_modes:Dictionary={}
 var _seconds:=-1
+var home:Dictionary={}
 
 func _hold(value:bool)->void:
 	if value==_held:return
@@ -97,16 +98,35 @@ func _refresh()->void:
 		var ally=allies.get(id)
 		var state:String="%d / %d"%[ally.health.current,ally.health.maximum] if is_instance_valid(ally) else ("Llegando…" if where in [here,""] else where.get_slice("/",0).capitalize()+" "+where.get_slice("/",1))
 		lines.append(heroes[id].name+"  ·  "+state)
-	_banner.text="\n".join(lines) if not lines.is_empty() else "Grupo desconectado · seguís en local"
+	_banner.text="\n".join(lines) if not lines.is_empty() else ("Mundo abierto · Esc → Amigos" if live and me==1 and peer!=null else "Grupo desconectado · seguís en local")
 
 func register(enemy)->void:
 	var id:String=enemy.get_meta("reward_id")
 	actors[id]=enemy
-	enemy.tree_exiting.connect(func():
-		if actors.get(id)==enemy:actors.erase(id),CONNECT_ONE_SHOT)
-	var count:=party_size-1
-	enemy.health.setup(roundi(enemy.health.maximum*(1.0+count*(.85 if enemy.boss else .55))))
-	enemy.damage_amount=maxi(1,roundi(enemy.damage_amount*(1.0+.08*count)))
+	enemy.tree_exiting.connect(_forget_actor.bind(id,enemy),CONNECT_ONE_SHOT)
+	if not enemy.has_meta("solo_hp"):
+		enemy.set_meta("solo_hp",enemy.health.maximum)
+		enemy.set_meta("solo_damage",enemy.damage_amount)
+	scale_actor(enemy,party_size)
+
+func _forget_actor(id:String,enemy)->void:
+	if actors.get(id)==enemy:actors.erase(id)
+
+func scale_actor(enemy,size:int)->void:
+	if not is_instance_valid(enemy) or not enemy.health.alive():return
+	var count:=size-1
+	var hp:=maxi(1,roundi(enemy.get_meta("solo_hp")*(1.0+count*(.85 if enemy.boss else .55))))
+	enemy.damage_amount=maxi(1,roundi(enemy.get_meta("solo_damage")*(1.0+.08*count)))
+	if hp==enemy.health.maximum:return
+	var fraction:float=float(enemy.health.current)/enemy.health.maximum
+	enemy.health.maximum=hp
+	enemy.health.current=clampi(roundi(hp*fraction),1,hp)
+	if enemy.shield_capacity>0:
+		var ratio:float=float(enemy.shield_remaining)/enemy.shield_capacity
+		enemy.shield_capacity=maxi(1,roundi(hp*(.1 if enemy.boss else .5)))
+		enemy.shield_remaining=0 if ratio<=0 else maxi(1,roundi(ratio*enemy.shield_capacity))
+		enemy.shield_changed.emit(enemy.shield_remaining)
+	enemy.health.changed.emit(enemy.health.current,hp)
 
 func nearest(point:Vector3)->CharacterBody3D:
 	var best:CharacterBody3D=arena.player
