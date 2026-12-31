@@ -3,6 +3,9 @@ const Look = preload("res://scripts/character/appearance.gd")
 
 const Inputs = preload("res://scripts/input_actions.gd")
 const Player = preload("res://scripts/player.gd")
+const PartyEnemy=preload("res://scripts/coop/campaign_enemy.gd")
+var party
+var party_visit:=0
 const Enemy = preload("res://scripts/enemy.gd")
 const CombatPath = preload("res://scripts/combat.gd")
 const Session = preload("res://scripts/session.gd")
@@ -313,7 +316,8 @@ func _ready() -> void:
 		inventory = restored.inventory
 		workshop = restored.workshop
 		difficulty = restored.difficulty
-	next_difficulty = difficulty
+	party=get_tree().root.get_node_or_null("EdranParty")
+	next_difficulty = difficulty if party==null else party.difficulty
 	journal.start("arena_training")
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-55, -35, 0)
@@ -628,6 +632,7 @@ func _ready() -> void:
 	_refresh_hud()
 	hud.set_quest("Refugio · explorá y acercate a una entrada." if in_refuge else journal.description("arena_training"))
 	if admin_training: hud.notice.text="Laboratorio · sin guardado · Esc para salir"
+	if party!=null:party.attach(self)
 	var open_admin:bool=ProjectSettings.get_setting("edran/open_admin_on_entry",false)
 	ProjectSettings.set_setting("edran/open_admin_on_entry",false)
 	if open_admin and calibrated and not admin_training: _open_admin_on_entry.call_deferred()
@@ -844,7 +849,7 @@ func _activate_settlement(id:String)->bool:
 	return true
 
 func _network_request(intent:Dictionary)->Dictionary:
-	if intent.size()!=2 or intent.get("revision")!=_network_revision or not intent.get("id") is String or not waypoint_panel.panel.visible or not get_tree().paused:
+	if intent.size()!=2 or intent.get("revision")!=_network_revision or not intent.get("id") is String or not waypoint_panel.panel.visible or (party==null and not get_tree().paused):
 		return _admin_result(false,"Solicitud de tránsito vencida.")
 	var id:String=intent.id
 	var current:=_network_current()
@@ -878,13 +883,16 @@ func _network_travel(target:Dictionary)->bool:
 	var fresh:=journey==null
 	if fresh and destination!="town":
 		journey=RegionBridge.new()
-		if not journey.configure("world:"+Crypto.new().generate_random_bytes(16).hex_encode(),randi(),next_difficulty):return false
+		if not journey.configure("world:"+Crypto.new().generate_random_bytes(16).hex_encode(),randi() if party==null else party.world_seed,next_difficulty):return false
 	journey=journey if destination!="town" or current_anchor!="town" else null
 	var prep:Dictionary={}
 	var view
 	# No separate mode or map graph is installed; the existing route attests a
 	# one-time, validated destination. Preparation is side-effect free.
 	if journey!=null:
+		if party!=null:
+			journey.party_level=party.level
+			journey.party_size=party.party_size
 		journey.difficulty=next_difficulty
 		journey.campaign=campaign
 		if _admin_active:journey.enable_admin(_admin_unlock,_admin_all_stops)
@@ -922,7 +930,7 @@ func _network_travel(target:Dictionary)->bool:
 		region_journey=journey
 		if fresh:
 			_world_session=journey
-			_trip_salt=Time.get_ticks_usec()
+			_trip_salt = Time.get_ticks_usec() if party==null else party.world_seed
 			_fresh_run("region")
 			_world_rewards=reward_issuer
 			_world_run_id=_run_id
@@ -1116,7 +1124,7 @@ func _sync_menu_pause() -> void:
 	if menu_id!=_presented_menu_id and is_instance_valid(audiovisual):
 		audiovisual.menu_event("close" if menu_id==0 else ("open" if _presented_menu_id==0 else "section"))
 	_presented_menu_id=menu_id
-	if open and not _owns_menu_pause:
+	if open and not _owns_menu_pause and party==null:
 		# Only release a pause owned by this arena.
 		_owns_menu_pause = not get_tree().paused
 		get_tree().paused = true
@@ -1196,7 +1204,7 @@ func _admin_snapshot() -> Dictionary:
 		"canApply":_admin_ready(),"canTravel":_admin_ready() and _admin_can_travel()}
 
 func _admin_ready() -> bool:
-	return calibrated and not admin_training and not _transitioning and not _changing_class and not _save_blocked and is_instance_valid(player) and player.health.alive()
+	return party==null and calibrated and not admin_training and not _transitioning and not _changing_class and not _save_blocked and is_instance_valid(player) and player.health.alive()
 
 func _admin_can_travel() -> bool:
 	return not is_instance_valid(_village) and interior_view==null and dungeon_run==null and (in_refuge or region_journey!=null)
@@ -1331,7 +1339,7 @@ func _admin_travel(destination:String,seed:int,reset_world:bool) -> Dictionary:
 		_fresh_run("region")
 		_world_rewards=reward_issuer
 		_world_run_id=_run_id
-		_trip_salt=Time.get_ticks_usec()
+		_trip_salt = Time.get_ticks_usec() if party==null else party.world_seed
 	elif in_refuge and destination!="town":
 		_fresh_run("region")
 		reward_issuer=_world_rewards
@@ -1366,6 +1374,9 @@ func _return_title() -> bool:
 	return true
 
 func _exit_tree() -> void:
+	if is_instance_valid(party):
+		party.queue_free()
+		party=null
 	if action_trace.enabled:
 		var metadata:Dictionary={"renderer":ProjectSettings.get_setting("rendering/renderer/rendering_method","unknown"),"engine":Engine.get_version_info().get("string",""),"pooledFeedback":"--pooled-feedback" in OS.get_cmdline_user_args(),"serviceSkin":"--service-skin-v2" in OS.get_cmdline_user_args(),"cache":workshop.preview_diagnostics() if workshop.ready() else {}}
 		if action_trace.export_report("user://edran-action-profile.json",metadata):print("EDRAN action profile: ",ProjectSettings.globalize_path("user://edran-action-profile.json"))
@@ -1437,6 +1448,8 @@ func start_dungeon(activity_id: String, seed: int = -1, forest: bool = false) ->
 	if interior_view != null: return false
 	if not calibrated or _transitioning or dungeon_run != null or region_journey != null or _changing_class or not player.health.alive(): return false
 	var chosen_seed: int = randi() if seed == -1 else seed
+	var group_level:int=inventory.level if party==null else party.level
+	if party!=null:chosen_seed=(party.world_seed+party_visit)%2147483647
 	var run_id := "dungeon:" + Crypto.new().generate_random_bytes(16).hex_encode()
 	var prepared: Dictionary
 	var view: DungeonView
@@ -1446,7 +1459,7 @@ func start_dungeon(activity_id: String, seed: int = -1, forest: bool = false) ->
 		var pilot = load(FOREST_VISIT)
 		if not pilot is Script or not pilot.can_instantiate(): return false
 		var candidate = pilot.new()
-		prepared = candidate.open_visit(chosen_seed,inventory.level,next_difficulty,run_id,battle)
+		prepared = candidate.open_visit(chosen_seed,group_level,next_difficulty,run_id,battle)
 		if prepared.is_empty():
 			candidate.free()
 			return false
@@ -1460,7 +1473,7 @@ func start_dungeon(activity_id: String, seed: int = -1, forest: bool = false) ->
 			return false
 		view = candidate
 	else:
-		prepared = DungeonBridge.prepare(activity_id,chosen_seed,inventory.level,next_difficulty,run_id,battle)
+		prepared = DungeonBridge.prepare(activity_id,chosen_seed,group_level,next_difficulty,run_id,battle)
 		if prepared.is_empty(): return false
 		view = DungeonView.new()
 		if not view.configure(prepared.layout):
@@ -1482,6 +1495,7 @@ func start_dungeon(activity_id: String, seed: int = -1, forest: bool = false) ->
 	reward_issuer = RewardIssuer.new(loot_bridge,_run_id,chosen_seed)
 	dungeon_layout = prepared.layout
 	dungeon_run = prepared.run
+	if party!=null:party_visit+=1
 	_dungeon_goal = goal
 	_expedition_report=ExpeditionReport.new()
 	_expedition_report.configure(run_id,activity_id,dungeon_layout.spawns.size(),int(dungeon_layout.difficultyIndex),inventory.level)
@@ -1566,11 +1580,14 @@ func _start_region(destination: String, seed: int = -1, via_waypoint:bool=false)
 	var journey := _world_session
 	if journey==null:
 		journey = RegionBridge.new()
-		var world_seed: int = randi() if seed == -1 else seed
+		var world_seed: int = (randi() if seed == -1 else seed) if party==null else party.world_seed
 		var id := "world:" + Crypto.new().generate_random_bytes(16).hex_encode()
 		if not journey.configure(id,world_seed,next_difficulty): return false
 	# Created regions retain their encounter difficulty. Choose the setting for
 	# unvisited layouts only, even if the player has changed level or equipment.
+	if party!=null:
+		journey.party_level=party.level
+		journey.party_size=party.party_size
 	journey.difficulty = next_difficulty
 	if _admin_active: journey.enable_admin(_admin_unlock,_admin_all_stops)
 	journey.campaign = campaign
@@ -1593,7 +1610,7 @@ func _start_region(destination: String, seed: int = -1, via_waypoint:bool=false)
 	_fresh_run("region")
 	if _world_session==null:
 		_world_session = journey
-		_trip_salt = Time.get_ticks_usec()
+		_trip_salt = Time.get_ticks_usec() if party==null else party.world_seed
 		_world_rewards = reward_issuer
 		_world_run_id = _run_id
 	else:
@@ -1772,7 +1789,7 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or enemy.get_parent()!=_zone or not enemy.health.alive(): continue
 		alive_nodes+=1
-		enemy.update_region_dormancy(origin)
+		enemy.update_region_dormancy(origin if party==null else party.nearest(enemy.global_position).global_position)
 		if not enemy.region_dormant():aura_actors.append(enemy)
 	_refresh_regional_auras(aura_actors)
 	_region_population_last_batch=0
@@ -1786,6 +1803,13 @@ func _tick_region_population_impl(delta: float, immediate: bool = false) -> void
 	# Preserve full roaming groups: nearest member brings its pack into play.
 	# A group that doesn't fit waits for the next bounded tick.
 	var nearby:=PackActivation.select(_region_spawn_pending,origin,REGION_SPAWN_RADIUS,REGION_SPAWN_BATCH-_region_population_last_batch)
+	if party!=null:
+		for ally in party.allies.values():
+			if not is_instance_valid(ally) or not ally.health.alive():continue
+			var budget:=REGION_SPAWN_BATCH-_region_population_last_batch-nearby.size()
+			if budget<=0:break
+			for row in PackActivation.select(_region_spawn_pending,ally.global_position,REGION_SPAWN_RADIUS,budget):
+				if row not in nearby:nearby.append(row)
 	var consumed := {}
 	for row in nearby:
 		var member: Dictionary = row.spawn
@@ -1907,7 +1931,8 @@ func _tick_regional_summoners(origin:Vector3)->int:
 	return created
 
 func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String = "", creature: Dictionary = {}, campaign_elite_id: String = "") -> void:
-	var enemy := Enemy.new()
+	var enemy:Enemy=Enemy.new() if party==null else PartyEnemy.new()
+	if party!=null:enemy.set("party",party)
 	if not campaign_elite_id.is_empty(): enemy.set_meta("campaign_elite_id",campaign_elite_id)
 	enemy.boss = boss
 	enemy.creature_content = creature.duplicate(true)
@@ -1940,6 +1965,7 @@ func _spawn(pos: Vector3, boss: bool, profile: Dictionary = {}, spawn_id: String
 	enemy.defeated.connect(_on_enemy_defeated)
 	enemy.presentation_event.connect(audiovisual.emit_event)
 	_zone.add_child(enemy)
+	if party!=null:party.register(enemy)
 	if _dungeon_goal != null:
 		_dungeon_goal.register_actor(enemy,spawn_id)
 	if region_journey!=null and not spawn_id.is_empty():
@@ -1977,6 +2003,13 @@ func _on_enemy_defeated(enemy) -> void:
 func _record_enemy_defeat(enemy) -> void:
 	if not is_instance_valid(enemy) or enemy.get_parent() != _zone or enemy.health.alive() or _transitioning:
 		return
+	if party!=null and enemy.has_meta("party_history"):
+		# The group was elsewhere when this actor died. Retire it without
+		# generating combat income, quest proofs, drops or XP for late arrivals.
+		var old_id:=str(enemy.get_meta("reward_id"))
+		if region_journey!=null and region_journey.record_defeat(old_id):remaining-=1
+		if dungeon_run!=null and dungeon_run.record_defeat(old_id):remaining-=1
+		return
 	if dungeon_run != null:
 		if enemy.get_meta("dungeon_run_id","") != _run_id: return
 		var dungeon_id := str(enemy.get_meta("dungeon_spawn_id",""))
@@ -1998,6 +2031,7 @@ func _record_enemy_defeat(enemy) -> void:
 		if not region_journey.record_defeat(spawn_id): return
 	if not session.award(enemy.get_instance_id(), enemy.boss, 0 if calibrated else -1):
 		return
+	if party!=null:party.defeated(enemy)
 	if region_journey!=null:
 		var completed:String=region_journey.complete_random_event(str(enemy.get_meta("region_spawn_id","")))
 		if not completed.is_empty():
@@ -2563,7 +2597,7 @@ func _save_character_impl() -> bool:
 	if not _save_allowed or _save_blocked:
 		checkpoint_status = "Guardado desactivado o bloqueado."
 		return false
-	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name,character_id,waypoint_zones,player.appearance,settlement_transit)
+	var profile := Profile.capture(player.progression,inventory,workshop,next_difficulty if party==null else party.heroes[party.me].difficulty,paragon,passive_authority,player.skill_authority,campaign,display_name,character_id,waypoint_zones,player.appearance,settlement_transit)
 	FieldMemory.journal_only(profile)
 	# Revalidate before writing, including all generated originals and histories.
 	if Profile.reconstruct(profile,loot_bridge,equipment_stats,_run_id + ":validate",selected_class,character_id).is_empty():
@@ -2585,7 +2619,7 @@ func _has_class_checkpoint(cls: String) -> bool:
 # Explicit selector action only. Separate one-slot-per-class checkpoint paths;
 # never change the class of the live character or overwrite a different profile.
 func switch_character(cls: String) -> bool:
-	if _admin_active: return false
+	if party!=null or _admin_active: return false
 	if _save_allowed and "--legacy-ui" not in OS.get_cmdline_user_args(): return false
 	if interior_view != null: return false
 	if not calibrated or dungeon_run != null or region_journey != null or _transitioning or _changing_class or not Classes.valid(cls) or cls == selected_class: return false
@@ -2729,12 +2763,12 @@ func _process(delta: float) -> void:
 	if calibrated:
 		if Input.is_action_just_pressed("combat_mode"):
 			_set_combat_mode((player.attack_mode+1)%3)
-		if Input.is_action_just_pressed("difficulty_down"): next_difficulty = maxi(0,next_difficulty-1)
-		if Input.is_action_just_pressed("difficulty_up"): next_difficulty = mini(3,next_difficulty+1)
+		if party==null and Input.is_action_just_pressed("difficulty_down"): next_difficulty = maxi(0,next_difficulty-1)
+		if party==null and Input.is_action_just_pressed("difficulty_up"): next_difficulty = mini(3,next_difficulty+1)
 		if Input.is_action_just_pressed("save_character"): save_character()
 		if Input.is_action_just_pressed("load_character") and (dungeon_run != null or region_journey != null or interior_view != null):
 			checkpoint_status = "Regresá al Refugio antes de cargar otro checkpoint."
-		elif Input.is_action_just_pressed("load_character") and _save_allowed and not _save_blocked and not profile_store.candidates().is_empty():
+		elif party==null and Input.is_action_just_pressed("load_character") and _save_allowed and not _save_blocked and not profile_store.candidates().is_empty():
 			get_tree().reload_current_scene()
 			return
 	if calibrated and _pressed("refuge"):
