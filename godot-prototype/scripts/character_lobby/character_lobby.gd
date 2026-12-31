@@ -13,6 +13,11 @@ var _page:=0
 var _list_only:=false
 var _pending:Dictionary={}
 var _delete_review:Dictionary={}
+const Editor = preload("res://scripts/character_lobby/appearance_editor.gd")
+var _edit:Button
+var _editing:=false
+var _edit_panel:=ScrollContainer.new()
+var _editor:=Editor.new()
 var _delete:Button
 var _delete_overlay:Control
 var _delete_name:Label
@@ -151,6 +156,17 @@ func _ready() -> void:
 	_next=Style.button(pages,"›",func(): change_page(1))
 	_next.tooltip_text="Página siguiente"
 	_next.custom_minimum_size.x=44
+	_edit_panel.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	_edit_panel.follow_focus=true
+	_edit_panel.custom_minimum_size.x=394
+	_body.add_child(_edit_panel)
+	_editor.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_edit_panel.add_child(_editor)
+	_editor.changed.connect(_preview_edit)
+	_editor.gesture_requested.connect(func(clip:String):
+		if _editing and is_instance_valid(_stage): _stage.preview_gesture(clip)
+	)
+	_edit_panel.hide()
 	_creation=Creation.new()
 	_body.add_child(_creation)
 	_creation.class_changed.connect(_on_creation_class)
@@ -172,6 +188,8 @@ func _ready() -> void:
 	_delete.custom_minimum_size.x=112
 	_delete.add_theme_stylebox_override("normal",Style.box(Color("#482e30"),Color("#946565"),1,6))
 	_delete.tooltip_text="Solicitar archivo seguro del personaje seleccionado."
+	_edit=Style.button(_footer,"Apariencia",_start_edit)
+	_edit.tooltip_text="Cambiar sexo, rasgos y tintes del personaje elegido"
 	var spacer:=Control.new()
 	spacer.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	_footer.add_child(spacer)
@@ -203,6 +221,7 @@ func refresh(model:Dictionary) -> bool:
 	if model==_model: return true
 	var old_selected:String=_model.get("selectedId","")
 	var old_mode:String=_model.get("mode","")
+	_editing=false
 	_model=model.duplicate(true)
 	_pending.clear()
 	_close_deletion(false)
@@ -248,7 +267,57 @@ func _active() -> bool:
 func _preview_available() -> bool:
 	return _model.get("capabilities",{}).get("preview3d",DisplayServer.get_name()!="headless")
 
+func _start_edit() -> void:
+	if not _active() or _editing or not _edit.visible or _edit.disabled: return
+	_editing=true
+	_editor.load_saved(_selected_row())
+	_edit_panel.scroll_vertical=0
+	_render()
+	_editor._sex.grab_focus()
+
+func _preview_edit() -> void:
+	if not _editing or not is_instance_valid(_stage): return
+	var row:=_selected_row()
+	var reduced:bool=_model.capabilities.get("reducedMotion",false)
+	_stage.set_roster([{"id":row.id,"classId":row.classId,"status":"preview","appearance":_editor.value(),"worn":_editor.worn()}],row.id,reduced,true)
+	_editor.allow_preview(not reduced)
+
+func _render_edit() -> void:
+	var row:=_selected_row()
+	_title.text="EDRAN  /  APARIENCIA"
+	_subtitle.text="Se conservan el linaje, la clase, el equipo y el progreso."
+	_stage_title.text=Catalog.describe(row.classId).name
+	_status.text="Editando a %s · Aplicar guarda los cambios."%row.name
+	_status.tooltip_text=_status.text
+	_select_right.hide()
+	_rotate_bar.show()
+	_delete.hide()
+	_open_create.hide()
+	_back.text="Cancelar"
+	_enter.text="Aplicar"
+	var show_model:=_preview_available() and not _list_only and is_visible_in_tree()
+	_stage_host.visible=show_model
+	_fallback.visible=not show_model
+	_rotate_left.disabled=not show_model
+	_rotate_right.disabled=not show_model
+	_preview_toggle.text="Ver retrato" if show_model else "Ver modelo 3D"
+	_stage_help.text="Arrastrá para rotar." if show_model else "El retrato de clase no muestra la personalización."
+	if show_model:
+		_ensure_stage()
+		_preview_edit()
+	else:
+		_release_stage()
+		_editor.allow_preview(false)
+	_update_buttons()
+
 func _render() -> void:
+	_edit_panel.visible=_editing
+	_class_previous.visible=not _editing
+	_class_next.visible=not _editing
+	_edit.visible=not _editing and _model.get("mode")=="select" and _model.get("capabilities",{}).get("canEditAppearance",false)
+	if _editing:
+		_render_edit()
+		return
 	if _model.get("mode")=="create":
 		_render_creation()
 		return
@@ -344,6 +413,11 @@ func _refresh_rows(roster:Array) -> void:
 		b.set_pressed_no_signal(row.id==_model.get("selectedId",""))
 
 func _update_buttons() -> void:
+	if _editing:
+		_enter.disabled=not _active()
+		_back.disabled=not _pending.is_empty()
+		return
+	_edit.disabled=not _active() or _selected_row().get("status")!="saved"
 	if _model.get("mode")=="create":
 		_delete.hide()
 		var review:bool=_creation.is_reviewing()
@@ -380,7 +454,7 @@ func _focus_initial() -> void:
 	elif not _back.disabled: _back.grab_focus()
 
 func change_page(delta:int) -> bool:
-	if _model.get("mode")=="create" or not _delete_review.is_empty() or not _pending.is_empty(): return false
+	if _editing or _model.get("mode")=="create" or not _delete_review.is_empty() or not _pending.is_empty(): return false
 	var target:=clampi(_page+delta,0,_page_count()-1)
 	if target==_page: return false
 	_page=target
@@ -423,7 +497,7 @@ func _resize_stage() -> void:
 
 func _stage_input(event:InputEvent) -> void:
 	if not is_instance_valid(_stage): return
-	if _model.get("mode")=="create":
+	if _editing or _model.get("mode")=="create":
 		if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
 			if rotate_preview(clampf(event.relative.x*0.6,-45.0,45.0)): accept_event()
 		return
@@ -439,7 +513,7 @@ func _click_row(character_id:String) -> void:
 	request_select_character(character_id)
 
 func request_select_character(character_id:String) -> bool:
-	if _model.get("mode")!="select" or not _active() or character_id==_model.selectedId: return false
+	if _editing or _model.get("mode")!="select" or not _active() or character_id==_model.selectedId: return false
 	for row in _model.characters:
 		if row.id==character_id:
 			_sound("Seleccionar personaje")
@@ -448,6 +522,12 @@ func request_select_character(character_id:String) -> bool:
 
 func request_action(kind:String) -> bool:
 	if _model.is_empty(): return false
+	if _editing:
+		if kind!="back" or not _pending.is_empty(): return false
+		_editing=false
+		_render()
+		_focus_initial()
+		return true
 	if kind=="back":
 		if not _delete_review.is_empty(): return cancel_deletion()
 		if _pending.get("kind")=="back": return false
@@ -485,6 +565,10 @@ func inspection() -> Dictionary:
 	return {"creation":_creation.inspection() if _model.get("mode")=="create" else {},"model":_model.duplicate(true),"page":_page,"pageCount":_page_count(),"pending":_pending.duplicate(true),"rows":rects,"stage":_stage.inspection() if is_instance_valid(_stage) else {},"listOnly":_fallback.visible,"status":_status.text,"name":_name_label.text,"enterDisabled":_enter.disabled,"createDisabled":_open_create.disabled,"deleteDisabled":_delete.disabled,"deleteReview":_delete_review.duplicate(true),"deleteVisible":_delete_overlay.visible,"deleteRect":_delete.get_global_rect(),"deleteCancelRect":_delete_cancel.get_global_rect(),"deleteConfirmRect":_delete_confirm.get_global_rect(),"rosterCount":_model.get("characters",[]).size(),"maxCharacters":Model.max_characters(_model),"rosterLabel":_roster_count.text,"backRect":_back.get_global_rect(),"enterRect":_enter.get_global_rect(),"createRect":_open_create.get_global_rect(),"viewportRect":_stage_host.get_global_rect(),"focus":get_viewport().gui_get_focus_owner()!=null}
 
 func _primary_pressed() -> void:
+	if _editing:
+		if _active():
+			_emit_request("edit_appearance",{"characterId":_model.selectedId,"appearance":_editor.value()})
+		return
 	if _model.get("mode")=="create":
 		if _creation.is_reviewing(): confirm_creation()
 		else: review_creation()
@@ -551,7 +635,7 @@ func _on_creation_class(_class_id:String) -> void:
 	_sound("Clase previsualizada")
 
 func rotate_preview(degrees:float) -> bool:
-	if _model.get("mode")!="create" or not is_finite(degrees) or not is_instance_valid(_stage): return false
+	if (not _editing and _model.get("mode")!="create") or not is_finite(degrees) or not is_instance_valid(_stage): return false
 	return _stage.rotate_preview(clampf(degrees,-180.0,180.0))
 
 func review_creation() -> bool:
@@ -606,6 +690,7 @@ func _build_delete_overlay() -> void:
 	_delete_overlay.hide()
 
 func _can_review_deletion() -> bool:
+	if _editing: return false
 	var row:=_selected_row()
 	return _model.get("mode")=="select" and _active() and _model.get("capabilities",{}).get("canDelete",false) and row.get("status")=="saved"
 

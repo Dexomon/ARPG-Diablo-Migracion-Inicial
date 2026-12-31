@@ -33,6 +33,10 @@ const COMPLEXIONS := {
 	"Nieve":"e8e0cd","Trigo":"c8a369","Ámbar":"af6432","Caoba":"7c392b","Nogal":"543328","Tinta":"292028"
 }
 const Affinities = preload("res://scripts/integration_c/encargo_affinities.gd")
+var _attire := OptionButton.new()
+var _style_note: Label
+var _sex := OptionButton.new()
+var _actual_slots: Array = []
 var _lineage := OptionButton.new()
 var _info: Label
 var _pros: Label
@@ -68,6 +72,26 @@ func _ready() -> void:
 		_lineage.set_item_metadata(_lineage.item_count-1,key)
 	_lineage.item_selected.connect(_choose_lineage)
 	chooser.add_child(_lineage)
+	var sex_row := HBoxContainer.new()
+	add_child(sex_row)
+	Style.label(sex_row,"Sexo",15,Style.GOLD).custom_minimum_size.x = 55
+	_sex.name = "Sex"
+	_sex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_sex.custom_minimum_size.y = 38
+	for label in Look.SEX_LABELS.values(): _sex.add_item(label)
+	_sex.item_selected.connect(_choose_sex)
+	sex_row.add_child(_sex)
+	var style_row := HBoxContainer.new()
+	add_child(style_row)
+	Style.label(style_row,"Estilo",15,Style.GOLD).custom_minimum_size.x = 55
+	_attire.name = "Attire"
+	_attire.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_attire.custom_minimum_size.y = 38
+	for caption in Look.ATTIRE_LABELS.values(): _attire.add_item(caption)
+	_attire.item_selected.connect(_choose_attire)
+	style_row.add_child(_attire)
+	_style_note = Style.label(self,"La coraza se ve en las hombreras y conserva sus estadísticas.",13,Style.MUTED,true)
+	_style_note.hide()
 	var detail := VBoxContainer.new()
 	var more := Style.button(chooser,"Afinidades",func(): detail.visible = not detail.visible)
 	more.custom_minimum_size.x = 111
@@ -158,11 +182,42 @@ func _tab(colors: bool) -> void:
 
 func allow_preview(enabled: bool) -> void:
 	_can_preview = enabled
-	_demo.visible = enabled and not _cls.is_empty() and Look.lineage(_drafts[_cls])!="human"
+	_demo.visible = enabled and not _cls.is_empty() and _supports_gestures(_drafts[_cls])
+
+func _supports_gestures(draft: Dictionary) -> bool:
+	return Look.lineage(draft)!="human" or Look.sex(draft)=="f" or Look.attire(draft)!="classic"
 
 func _play_gesture() -> void:
 	if _demo.is_visible_in_tree() and _gesture.selected>=0:
 		gesture_requested.emit(GESTURES.keys()[_gesture.selected])
+
+func _choose_attire(index: int) -> void:
+	if _cls.is_empty() or index<0 or index>=Look.ATTIRE_LABELS.size(): return
+	var choice: String = Look.ATTIRE_LABELS.keys()[index]
+	if not Look.allows_attire(Look.sex(_drafts[_cls]),choice): return
+	if choice==Look.attire(_drafts[_cls]): return
+	_drafts[_cls] = Look.with_attire(_drafts[_cls],choice)
+	_refresh()
+	changed.emit()
+
+func _choose_sex(index: int) -> void:
+	if _cls.is_empty() or index<0 or index>=Look.SEX_LABELS.size(): return
+	var choice: String = Look.SEX_LABELS.keys()[index]
+	if Look.sex(_drafts[_cls])==choice: return
+	_drafts[_cls] = Look.with_sex(_drafts[_cls],choice)
+	_refresh()
+	changed.emit()
+
+func load_saved(row: Dictionary) -> void:
+	clear_drafts()
+	var draft := Look.normalized(row.classId,row.get("appearance",{}))
+	_drafts[row.classId] = Look.defaults(row.classId) if draft.is_empty() else draft
+	_actual_slots = row.get("worn",[]).duplicate()
+	_lineage.disabled = true
+	_gear.text = "Ver mi equipo"
+	_gear.tooltip_text = "Mostrar las piezas que lleva este personaje"
+	_gear.set_pressed_no_signal(true)
+	select_class(row.classId)
 
 func clear_drafts() -> void:
 	_cls = ""
@@ -183,10 +238,11 @@ func value() -> Dictionary:
 	return _drafts.get(_cls,{}).duplicate(true)
 
 func worn() -> Array:
-	return Look.PREVIEW.duplicate() if _gear.button_pressed else []
+	if not _gear.button_pressed: return []
+	return _actual_slots.duplicate() if _lineage.disabled else Look.PREVIEW.duplicate()
 
 func _choose_lineage(index: int) -> void:
-	if _cls.is_empty() or index<0 or index>=_lineage.item_count: return
+	if _lineage.disabled or _cls.is_empty() or index<0 or index>=_lineage.item_count: return
 	var key: String = _lineage.get_item_metadata(index)
 	var prior: Dictionary = _drafts[_cls]
 	if key==Look.lineage(prior): return
@@ -199,18 +255,33 @@ func _choose_lineage(index: int) -> void:
 		for channel in Look.CHANNELS:
 			if channel not in ["skin","hair"]:
 				next.colors[channel] = prior.colors[channel]
-	_drafts[_cls] = next
+	if prior.has("sex") or next.has("sex"):
+		next = Look.with_sex(next,Look.sex(prior))
+	_drafts[_cls] = Look.with_attire(next,Look.attire(prior))
 	_refresh()
 	changed.emit()
 
 func _reset() -> void:
-	_drafts[_cls] = Look.for_lineage(_cls,Look.lineage(_drafts[_cls]))
+	var prior: Dictionary = _drafts[_cls]
+	var fresh := Look.for_lineage(_cls,Look.lineage(prior))
+	_drafts[_cls] = Look.with_sex(fresh,prior.sex) if prior.has("sex") else fresh
 	_refresh()
 	changed.emit()
 
 func _refresh() -> void:
 	var draft: Dictionary = _drafts[_cls]
 	var race := Look.lineage(draft)
+	var classic := Look.attire(draft)=="classic"
+	var styles := Look.ATTIRE_LABELS.keys()
+	for i in styles.size():
+		_attire.set_item_disabled(i,not Look.allows_attire(Look.sex(draft),styles[i]))
+	_attire.select(styles.find(Look.attire(draft)))
+	_attire.tooltip_text = "Víspera está disponible en la variante femenina." if Look.sex(draft)=="m" else ""
+	_style_note.visible = not classic
+	_fields.top.disabled = not classic
+	_labels.top.text = "Prenda superior" if classic else "Prenda clásica"
+	_fields.top.tooltip_text = "" if classic else "Elegí el estilo Clásico para cambiar esta prenda."
+	_sex.select(Look.SEX_LABELS.keys().find(Look.sex(draft)))
 	_lineage.select(Look.Lineages.LOOKS.keys().find(race))
 	_info.text = Look.Lineages.NOTES[race]
 	_pros.text = "Ventajas propuestas\n"+Affinities.describe(race,true)
@@ -218,11 +289,16 @@ func _refresh() -> void:
 	var human := race=="human"
 	if human: _pros.text = "Neutral · sin ventajas ni penalizaciones."
 	_cons.visible = not human
-	_demo.visible = _can_preview and not human
+	_demo.visible = _can_preview and _supports_gestures(draft)
 	_gesture.select(0)
 	var face_label := "Sin astas" if race=="vaelun" else ("Sin barba" if race=="durgan" else "Anguloso")
+	var female := Look.sex(draft)=="f"
+	if female and race=="durgan": face_label = "Anguloso"
 	for id in ["face","haircut"]:
 		var options: Array = PARTS[id] if human else (["Fisonomía","Original",face_label] if id=="face" else ["Adorno","Natural","Diadema","Pendientes"])
+		if female and human:
+			if id=="face": options = ["Rostro","Franco","Pintura","Aros","Monóculo","Aros y pintura","Fino"]
+			else: options = ["Cabello","Rapado","Corto","Rodete","Dos trenzas","Sombrero","Capucha","Turbante"]
 		_labels[id].text = options[0]
 		var select: OptionButton = _fields[id]
 		select.clear()

@@ -3,6 +3,10 @@ extends RefCounted
 const Lineages = preload("res://scripts/integration_c/encargo_lineages.gd")
 const VERSION := "edran-look-1"
 const LINEAGE_VERSION := "edran-look-2"
+const SEX_VERSION := "edran-look-3"
+const ATTIRE_VERSION := "edran-look-4"
+const ATTIRE_LABELS := {"classic":"Clásico","arena":"Arena · Arnés","sun":"Solsticio · Bandas","vesper":"Víspera"}
+const SEX_LABELS := {"m":"Masculino","f":"Femenino"}
 const SHAPES := {
 	"face":[0,1,2,3,4,5], "haircut":[0,1,2,3,4,5,6],
 	"build":[0,1,2], "top":[0,3,4,6], "lower":[0,1,4,5], "shoe":[0,1,3]
@@ -55,10 +59,56 @@ static func for_lineage(cls: String, key: String) -> Dictionary:
 	result.colors.hair = style.hair[0]
 	return result
 
+static func sex(look: Dictionary) -> String:
+	return look.get("sex","m")
+
+static func with_sex(look: Dictionary, choice: String) -> Dictionary:
+	if not SEX_LABELS.has(choice) or not look.get("cls") is String or not valid(look.cls,look): return {}
+	var copy := look.duplicate(true)
+	copy.version = ATTIRE_VERSION if look.has("attire") else SEX_VERSION
+	copy.sex = choice
+	if not allows_attire(choice,attire(copy)):
+		copy.erase("attire")
+		copy.version = SEX_VERSION
+	return copy
+
+static func allows_attire(choice: String, style: String) -> bool:
+	return SEX_LABELS.has(choice) and ATTIRE_LABELS.has(style) and (style!="vesper" or choice=="f")
+
+static func attire(look: Dictionary) -> String:
+	return look.get("attire","classic")
+
+static func with_attire(look: Dictionary, choice: String) -> Dictionary:
+	if not look.get("cls") is String or not valid(look.cls,look): return {}
+	if not allows_attire(sex(look),choice): return {}
+	if attire(look)==choice: return look.duplicate(true)
+	var copy := with_sex(look,sex(look))
+	if choice=="classic":
+		copy.erase("attire")
+		copy.version = SEX_VERSION
+	else:
+		copy.version = ATTIRE_VERSION
+		copy.attire = choice
+	return copy
+
 static func valid(cls: String, value: Variant) -> bool:
 	if not STYLES.has(cls) or not value is Dictionary: return false
 	if value.is_empty(): return true # pre-077C character
 	if value.get("cls")!=cls: return false
+	if value.get("version")==ATTIRE_VERSION:
+		if not value.get("attire") is String or not value.get("sex") is String: return false
+		if value.attire=="classic" or not allows_attire(value.sex,value.attire): return false
+		var previous: Dictionary = value.duplicate()
+		previous.erase("attire")
+		previous.version = SEX_VERSION
+		return valid(cls,previous)
+	if value.get("version")==SEX_VERSION:
+		# Strip the extension and validate against the exact older contract.
+		if not value.get("sex") is String or not SEX_LABELS.has(value.sex): return false
+		var base: Dictionary = value.duplicate()
+		base.erase("sex")
+		base.version = LINEAGE_VERSION if base.has("lineage") else VERSION
+		return valid(cls,base)
 	if value.get("version")==LINEAGE_VERSION:
 		var key: Variant = value.get("lineage")
 		if not key is String or key=="human" or not Lineages.LOOKS.has(key): return false
