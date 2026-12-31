@@ -48,7 +48,7 @@ static func validate(model:Dictionary) -> bool:
 	if not text_value(model.get("selectedId"),128,true): return false
 	if model.has("message") and not text_value(model.message,220,true): return false
 	var caps:Dictionary=model.capabilities
-	for key in ["preview3d","reducedMotion","canCreate","canEnter","multiplePerClass","canDelete"]:
+	for key in ["preview3d","reducedMotion","canCreate","canEnter","multiplePerClass","canDelete","canEditAppearance"]:
 		if caps.has(key) and not caps[key] is bool: return false
 	if caps.has("maxCharacters") and (not caps.maxCharacters is int or caps.maxCharacters<1 or caps.maxCharacters>MAX_ROWS): return false
 	if model.characters.size()>max_characters(model): return false
