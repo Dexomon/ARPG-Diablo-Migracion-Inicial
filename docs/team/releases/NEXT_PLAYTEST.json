@@ -1,10 +1,12 @@
 {
-  "release": "GODOT-154A.1",
-  "distributionBase": "c938644bacc46800363603aaeaee5fdaf3fbcd4f",
-  "sourceBase": "d46309751a542e564ccfece06b781bb321faadc5",
-  "sourceCommit": "75a35b56c33c5e03f6b89e4ba61cca93aae63cee",
+  "release": "GODOT-155A.1",
+  "distributionBase": "ed2fb02caa38b013339bedaa8662eb0c261d81c7",
+  "sourceBase": "75a35b56c33c5e03f6b89e4ba61cca93aae63cee",
+  "sourceCommit": "2c18e4d4137fa500575b446741891b57c82e1b08",
   "promote": true,
   "criticalSuites": [
+    "tests/coop/reconnect_155a.gd",
+    "tests/integration_qa_v2/c_ap7_citizens.gd",
     "tests/coop/campaign_154a.gd",
     "tests/coop/world_154a.gd",
     "tests/integration_qa_v2/c_ap1_appearance.gd",
