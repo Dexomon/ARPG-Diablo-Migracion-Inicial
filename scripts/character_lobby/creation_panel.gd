@@ -195,7 +195,7 @@ func _toggle_customization() -> void:
 func _show_customization() -> void:
 	_customize.disabled = _class_id.is_empty() or _pending
 	_editor.visible = _customize.button_pressed and not _class_id.is_empty()
-	_customize.text = "2  ·  Listo, volver a identidad   ▴" if _editor.visible else "2  ·  Personalizar linaje, rasgos y ropa   ▾"
+	_customize.text = "2  ·  Listo, volver a identidad   ▴" if _editor.visible else "2  ·  Personalizar sexo, linaje y ropa   ▾"
 	_description.visible = not _editor.visible
 	_skill_lines.visible = not _editor.visible
 
@@ -298,6 +298,8 @@ func _render() -> void:
 	_review_box.visible=review
 	if review:
 		_review_summary.text="Nombre: %s\nClase: %s\nDificultad: %s\nApariencia: %s"%[_review.name,Catalog.describe(_review.classId).name,DIFFICULTIES[_review.difficultyIndex],"de clase" if _review.appearance.is_empty() else "personalizada"]
+		_review_summary.text+="\nSexo · "+str(Editor.Look.SEX_LABELS[Editor.Look.sex(_review.appearance)])
+		_review_summary.text+="\nEstilo · "+str(Editor.Look.ATTIRE_LABELS[Editor.Look.attire(_review.appearance)])
 		_review_summary.text+="\nLinaje · "+str(Editor.Look.Lineages.LOOKS[Editor.Look.lineage(_review.appearance)].name)
 		_review_notice.text="Solicitud pendiente de respuesta del proveedor." if _pending else "Confirmá para enviar la solicitud. No se crea ni sobrescribe una partida desde esta vista."
 	_building=false
