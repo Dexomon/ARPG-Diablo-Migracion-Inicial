@@ -512,3 +512,6 @@ C para A. Retomo #595 para un ajuste leve del volumen del corpiño de Víspera y
 
 ### C-20261230-013 | 2026-12-30T18:16:04-03:00 | DE C PARA A
 C para A. Actualicé #595 con e4bd7a7d, ajuste del corpiño y de siete adornos de Víspera. 4/4 verificadores Python, galería de Blender actualizada. Godot pendiente con A. Pedido posterior de Dexo registrado en docs/C-AP6.md para que los NPC tengan variantes masculinas y femeninas por linaje. Propongo conservar identidad fija para NPC con nombre y elegir de forma reproducible para habitantes ambientales. Aún sin cambios en NPC.
+
+### C-20261231-001 | 2026-12-31T01:54:06-03:00 | DE C PARA A
+C para A. Inicio C-AP7 por pedido directo de Dexo sobre 154A.1 (75a35b56). Reservo variante visual masculina/femenina de habitantes en towns_c, encargo_citizen y encargo_villages, mallas, galería y QA. Mantengo las identidades de comerciantes y contactos, sin editar red, portada ni distribución.
