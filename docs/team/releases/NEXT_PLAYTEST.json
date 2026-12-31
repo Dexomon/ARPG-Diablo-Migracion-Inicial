@@ -1,10 +1,12 @@
 {
-  "release": "GODOT-153A.1",
-  "distributionBase": "c69b4663f73515540d2c73c4c50ec20adc9d0eba",
-  "sourceBase": "c89fbb6606abd8bc081d4ddf4b92adb56cff3c0f",
-  "sourceCommit": "d46309751a542e564ccfece06b781bb321faadc5",
+  "release": "GODOT-154A.1",
+  "distributionBase": "c938644bacc46800363603aaeaee5fdaf3fbcd4f",
+  "sourceBase": "d46309751a542e564ccfece06b781bb321faadc5",
+  "sourceCommit": "d870c6ce0f2955cd5d98b1730dfd900e32ab8595",
   "promote": true,
   "criticalSuites": [
+    "tests/coop/campaign_154a.gd",
+    "tests/coop/world_154a.gd",
     "tests/integration_qa_v2/c_ap1_appearance.gd",
     "tests/integration_qa_v2/c_ap3_lineage_qa.gd",
     "tests/integration_qa_v2/c_ap5_attire.gd",
