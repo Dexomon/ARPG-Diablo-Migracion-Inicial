@@ -3,7 +3,6 @@ const Look = preload("res://scripts/character/appearance.gd")
 ## Owns actual navigation, settings and creation. Views never write files.
 const Arrival=preload("res://scripts/ui/obsidian/arrival.gd")
 const CoopRoom=preload("res://scripts/coop/room.gd")
-const CampaignLobby=preload("res://scripts/coop/lobby.gd")
 var _room:CanvasLayer
 const Cover=preload("res://scenes/front_menu/cover.tscn")
 const Options=preload("res://scenes/front_menu/options.tscn")
@@ -168,7 +167,6 @@ func _enter_scene(admin:bool,arrival:Control)->bool:
 		arrival.queue_free()
 		ProjectSettings.set_setting("edran/open_admin_on_entry",false)
 		_launching=false
-		_cancel_party()
 		ProjectSettings.set_setting("edran/temporary_character",{})
 		_show(page,"No se pudo iniciar la escena.")
 		_sound("deny")
@@ -204,17 +202,6 @@ func _handle(req:Dictionary)->void:
 				_scan()
 				if target==selected and summaries.get(target,{}).get("status")=="saved": _launch(target)
 				else: _show("cover")
-			"campaign_net":
-				_scan()
-				_sound("open")
-				view.hide()
-				var lobby:=CampaignLobby.new()
-				_room=lobby
-				lobby.rows=summaries
-				lobby.selected=selected
-				lobby.closed.connect(_close_coop)
-				lobby.play.connect(_join_campaign)
-				add_child(lobby)
 			"coop":
 				_sound("open")
 				view.hide()
@@ -319,15 +306,6 @@ func _exit_tree()->void:
 	if is_instance_valid(_music):
 		_music.stop()
 		_music.stream=null
-
-func _join_campaign(id:String)->void:
-	if not _launch(id):
-		_cancel_party()
-
-func _cancel_party()->void:
-	var party=get_tree().root.get_node_or_null("EdranParty")
-	if party!=null:party.queue_free()
-	if is_instance_valid(_room):_close_coop()
 
 func _close_coop()->void:
 	_room.queue_free()
