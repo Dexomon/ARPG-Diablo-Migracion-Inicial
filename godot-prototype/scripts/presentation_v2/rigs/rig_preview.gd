@@ -55,7 +55,7 @@ func configure(raw:Dictionary,lod:int=0)->bool:
 	if next.equipment.has("anillo") or next.equipment.has("amuleto"):
 		# Pilot does not yet supply fitted jewelry. Keep the current complete reference view.
 		return _use_fallback("jewelry_not_in_pilot")
-	var path:=ROOT+next.classId+"_lod"+str(lod)+".gltf"
+	var path: String = ROOT+next.classId+"_lod"+str(lod)+".gltf"
 	if not ResourceLoader.exists(path,"PackedScene"): return _use_fallback("rig_not_imported")
 	var packed:=load(path) as PackedScene
 	if packed==null: return _use_fallback("rig_load_failed")
@@ -99,7 +99,7 @@ func _clip_name(semantic:String)->String:
 func _tint(node:Node,rarity:String)->void:
 	if node is MeshInstance3D and node.mesh!=null:
 		for i in range(node.mesh.get_surface_count()):
-			var old:=node.get_active_material(i)
+			var old: Material = node.get_active_material(i)
 			if old is StandardMaterial3D:
 				var mat:=old.duplicate() as StandardMaterial3D
 				mat.albedo_color=mat.albedo_color.lerp(Color(Old.COLORS[rarity]),0.28)
@@ -144,8 +144,10 @@ func inspection()->Dictionary:
 		"reason":_reason,"classId":_snapshot.get("classId",""),"lod":_lod,"boneCount":_skeleton.get_bone_count() if is_instance_valid(_skeleton) else 0,
 		"parts":_parts.keys(),"states":_states.duplicate(true),"weaponAttached":is_instance_valid(_weapon),"children":get_child_count()}
 func _release()->void:
-	if is_instance_valid(_model): _model.free()
-	if is_instance_valid(_fallback): _fallback.free()
+	if is_instance_valid(_model): Old.release_preview(_model)
+	if is_instance_valid(_fallback):
+		_fallback.clear()
+		_fallback.free()
 	_model=null
 	_fallback=null
 	_skeleton=null
