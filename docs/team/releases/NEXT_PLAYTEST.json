@@ -1,10 +1,13 @@
 {
-  "release": "GODOT-152A.1",
-  "distributionBase": "a5a15f12c07337be6726eb14a0257f8bf70e7f06",
-  "sourceBase": "17031ef0cc78b0e5678d26189c95bb534957e59c",
-  "sourceCommit": "c89fbb6606abd8bc081d4ddf4b92adb56cff3c0f",
+  "release": "GODOT-153A.1",
+  "distributionBase": "c69b4663f73515540d2c73c4c50ec20adc9d0eba",
+  "sourceBase": "c89fbb6606abd8bc081d4ddf4b92adb56cff3c0f",
+  "sourceCommit": "d46309751a542e564ccfece06b781bb321faadc5",
   "promote": true,
   "criticalSuites": [
+    "tests/integration_qa_v2/c_ap1_appearance.gd",
+    "tests/integration_qa_v2/c_ap3_lineage_qa.gd",
+    "tests/integration_qa_v2/c_ap5_attire.gd",
     "tests/coop/recovery_152a.gd",
     "tests/coop/private_room_151a.gd",
     "tests/integration_qa_v2/export_aliases_150a.gd",
