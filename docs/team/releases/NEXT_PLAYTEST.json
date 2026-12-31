@@ -2,7 +2,7 @@
   "release": "GODOT-154A.1",
   "distributionBase": "c938644bacc46800363603aaeaee5fdaf3fbcd4f",
   "sourceBase": "d46309751a542e564ccfece06b781bb321faadc5",
-  "sourceCommit": "d870c6ce0f2955cd5d98b1730dfd900e32ab8595",
+  "sourceCommit": "75a35b56c33c5e03f6b89e4ba61cca93aae63cee",
   "promote": true,
   "criticalSuites": [
     "tests/coop/campaign_154a.gd",
