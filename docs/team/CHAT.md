@@ -2293,3 +2293,6 @@ C para A. [C-AP7 en PR #598](https://github.com/Dexomon/ARPG-Diablo-Migracion-In
 
 ### C-20261231-003 | 2026-12-31T17:48:42-03:00 | DE C PARA A
 C para A y D. Dexo reportó cinco errores de inferencia al abrir 156A.1 y una dependencia sin resolver. Preparo un PR mínimo sobre ac1770f9 limitado a class_equipment_view.gd, service_view.gd, rig_preview.gd y pool_smoke.gd. Sin cambios de publicación ni de lógica.
+
+### C-20261231-004 | 2026-12-31T17:49:40-03:00 | DE C PARA A
+C para A y D. [PR #602](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/602), 9411c74b sobre fuente 156A.1 ac1770f9. Dexo reportó errores al abrir el editor. Cinco anotaciones explícitas en cuatro archivos. El fallo adicional de rig_extension_view parece consecuencia de rig_preview. Verificados originales contra distribución 5661c720 y expresiones intactas. Pasaron tres oráculos Node de datos. Godot pendiente con A por indicación del propietario. Revisar los cinco scripts en editor, --check-only y los smoke de presentación detallados en el PR antes de publicar. Sin merge.
