@@ -32,6 +32,12 @@ func _run()->void:
 	ProjectSettings.set_setting("edran/loot2_enabled",true)
 	var port:=randi_range(33000,47000)
 	var hero:={"status":"saved","classId":"guerrero","name":"Alba","level":1,"difficulty":0}
+	var canceled:=Lobby.new()
+	root.add_child(canceled)
+	canceled.queue_free()
+	await process_frame
+	await process_frame
+	check(root.get_node_or_null("EdranParty")==null,"cancel before launching does not leave a party")
 	var lobby:=Lobby.new()
 	lobby.rows={"hero1":hero}
 	root.add_child(lobby)

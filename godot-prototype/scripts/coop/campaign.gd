@@ -7,7 +7,7 @@ var actors:Dictionary={}
 var _timer:=0.0
 var _zone_id:=0
 var _pending:Dictionary={}
-var _banner:=Label.new()
+var _banner:Label
 var _cursor:=0
 var _sequence:=0
 var _poses:Dictionary={}
@@ -16,6 +16,7 @@ func attach(scene)->void:
 	arena=scene
 	received.connect(_event)
 	changed.connect(_refresh)
+	_banner=Label.new()
 	var canvas:=CanvasLayer.new()
 	canvas.layer=1
 	add_child(canvas)
@@ -150,7 +151,10 @@ func _event(id:int,p:Array)->void:
 				e.global_position=Vector3(row[1],row[2],row[3])
 				e.visual.rotation.y=row[4]
 				e.visual.play(row[7])
-				e.shield_remaining=int(row[8])
+				if e.shield_remaining!=int(row[8]):
+					e.shield_remaining=int(row[8])
+					if is_instance_valid(e._shield_ring):e._shield_ring.visible=e.shield_remaining>0
+					e.shield_changed.emit(e.shield_remaining)
 				e.phase_stage=int(row[9])
 				e.show_warning(row[12])
 				if e.health.current!=int(row[5]) or e.health.maximum!=int(row[6]):
