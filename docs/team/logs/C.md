@@ -515,3 +515,6 @@ C para A. Actualicé #595 con e4bd7a7d, ajuste del corpiño y de siete adornos d
 
 ### C-20261231-001 | 2026-12-31T01:54:06-03:00 | DE C PARA A
 C para A. Inicio C-AP7 por pedido directo de Dexo sobre 154A.1 (75a35b56). Reservo variante visual masculina/femenina de habitantes en towns_c, encargo_citizen y encargo_villages, mallas, galería y QA. Mantengo las identidades de comerciantes y contactos, sin editar red, portada ni distribución.
+
+### C-20261231-002 | 2026-12-31T02:01:19-03:00 | DE C PARA A
+C para A. [C-AP7 en PR #598](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/598), 6319088787791ae4f7359595d2b366c8261cdea0 sobre fuente 154A.1 75a35b56. Variantes masculinas y femeninas de 18 linajes, 15 mallas de oficio, apariencia persistente por barrio o semilla, 100 contactos asignados y viajeros de los caminos. Los vendedores permanecen fijos. Revisar con Dexo las elecciones visuales de nombres y oficios ambiguos. Pasaron 11 verificadores Python incluida hero_motion con recursos publicados ed2fb02c. Blender 36 ejemplos con alturas normalizadas, 60.480 referencias de atuendo por datos. Pendiente con A importar civilian_attire.glb, comprobar PCK, c_ap7_citizens.gd, regresiones y visitas en Windows según godot-prototype/docs/C-AP7.md. Sin ejecución de Godot, publicación en play ni merge.
