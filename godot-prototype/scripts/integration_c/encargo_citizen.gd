@@ -26,10 +26,9 @@ func _attach(parent: Node3D, key: String) -> MeshInstance3D:
 	parent.add_child(part)
 	return part
 
-func dress_local(outfit: Array, key: String, variation: int) -> void:
-	set_meta("lineage",key)
+func dress_local(outfit: Array, key: String, variation: int, sex_key: String = "m") -> void:
 	if key=="human":
-		dress(outfit)
+		dress(outfit,"",sex_key)
 		return
 	var look: Dictionary = Lineages.LOOKS[key]
 	var profile := outfit.duplicate()
@@ -45,12 +44,13 @@ func dress_local(outfit: Array, key: String, variation: int) -> void:
 		profile[3] = 1
 		profile[5] = 1
 		profile[9] = 6
-	dress(profile)
+	dress(profile,"",sex_key,key,variation)
 	_cache_kin()
-	for child in _head.get_children():
-		child.free()
-	var bare := variation%2==1 and _sculptures.has(key+"Plain")
-	_attach(_head,key+("Plain" if bare else "Head"))
+	if get_meta("sex")=="m":
+		for child in _head.get_children():
+			child.free()
+		var bare := variation%2==1 and _sculptures.has(key+"Plain")
+		_attach(_head,key+("Plain" if bare else "Head"))
 	if _sculptures.has(key+"Mantle"):
 		_attach(_trunk,key+"Mantle")
 	if _sculptures.has(key+"Tail"):

@@ -11,6 +11,32 @@ var _banner:Label
 var _cursor:=0
 var _sequence:=0
 var _poses:Dictionary={}
+var _held:=false
+var _prior_modes:Dictionary={}
+var _seconds:=-1
+
+func _hold(value:bool)->void:
+	if value==_held:return
+	if value:
+		if not is_instance_valid(arena):return
+		# Suspend only this guest's scene. The network and banner stay live.
+		for node in [arena]+arena.get_children():
+			_prior_modes[node]=node.process_mode
+			node.process_mode=PROCESS_MODE_DISABLED
+	else:
+		for node in _prior_modes:
+			if is_instance_valid(node):node.process_mode=_prior_modes[node]
+		_prior_modes.clear()
+	_held=value
+
+func _exit_tree()->void:
+	_hold(false)
+	super._exit_tree()
+
+func _input(event:InputEvent)->void:
+	if recovering and event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F10:
+		get_viewport().set_input_as_handled()
+		stop("Continuás en local.")
 
 func attach(scene)->void:
 	arena=scene
@@ -59,6 +85,11 @@ func _refresh()->void:
 			if is_instance_valid(allies[id]):allies[id].queue_free()
 			allies.erase(id)
 			_poses.erase(id)
+	_hold(recovering)
+	if recovering:
+		_seconds=seconds_left()
+		_banner.text="Reconectando · %d s   |   F10 para continuar en local"%_seconds
+		return
 	var lines:=PackedStringArray()
 	for id in heroes:
 		if id==me:continue
@@ -168,8 +199,11 @@ func _snapshot(e)->Array:
 	return [e.get_meta("reward_id",""),snappedf(point.x,.01),snappedf(point.y,.01),snappedf(point.z,.01),snappedf(e.visual.rotation.y,.01),e.health.current,e.health.maximum,clip if clip in CLIPS else "idle"]
 
 func _process(delta:float)->void:
-	if is_instance_valid(arena) and not arena._transitioning:_sync_location()
+	if not recovering and is_instance_valid(arena) and not arena._transitioning:_sync_location()
 	super._process(delta)
+	if recovering:
+		if seconds_left()!=_seconds:_refresh()
+		return
 	if not is_instance_valid(arena) or arena._transitioning or peer==null:return
 	_timer-=delta
 	if _timer>0:return

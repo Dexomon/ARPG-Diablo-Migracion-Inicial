@@ -94,6 +94,17 @@ func _run()->void:
 	host.publish(["kill",id,"invalid"])
 	await create_timer(.15).timeout
 	check(b.player.progression.snapshot().totalXp==earned,"no replay")
+	var transport:int=guest.me
+	current_scene=b
+	guest.peer.close()
+	check(await settle(func():return guest.recovering and not host.heroes.has(transport)),"forced disconnect holds local guest")
+	check(not paused and not b.can_process() and not b.player.can_process() and a.can_process(),"local arena suspended during retry")
+	var missed:String=candidates[2]
+	host.actors[missed].receive_hit(100000)
+	check(await settle(func():return not guest.recovering and guest.me!=transport and b.region_journey.defeated(missed) and host.allies.has(guest.me)),"same character returns to current map")
+	check(not paused and b.can_process() and b.player.can_process() and b.player.progression.snapshot().totalXp==earned,"resume without retroactive XP")
+	check(b.campaign._state.progress.get("camp-0-field-defeats")==1 and a.campaign._state.progress.get("camp-0-field-defeats")==2,"no off-line journal progress")
+	current_scene=null
 	guest.enter("refugio/0")
 	guest.set_process(false)
 	check(await settle(func():return host.allies.is_empty()),"guest leaves area")

@@ -316,12 +316,16 @@ func _villager(rng: RandomNumberGenerator, pos: Vector3, route: Array, speaker: 
 		key = Districts.WORKS[_zone_id].key
 	else:
 		key = Lineages.local_key(_zone_id,speaker,_street_index)
+	var sex_key: String
 	if speaker<0:
+		sex_key = Citizen.CivilianKit.neighbor(_wardrobe.seed,_street_index)
 		# Keep consuming the historic RNG above so the first three contacts never change.
 		_street_index += 1
 		profile = Roster.resident(_wardrobe)
 		variation = _wardrobe.randi_range(0,23)
-	actor.dress_local(profile,key,variation)
+	else:
+		sex_key = Citizen.CivilianKit.LOCALS[_zone_id][speaker]
+	actor.dress_local(profile,key,variation,sex_key)
 	actor.position = pos
 	actor.rotation.y = atan2(_plaza.x-pos.x,_plaza.z-pos.z)
 	var row := {"actor":actor,"route":route,"index":0,"wait":rng.randf_range(.4,2.8),

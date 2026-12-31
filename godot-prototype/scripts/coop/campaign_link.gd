@@ -7,6 +7,21 @@ signal received(sender:int, event:Array)
 const Link = preload("res://scripts/coop/link.gd")
 const Look = preload("res://scripts/character/appearance.gd")
 const LIMIT := 4
+const GRACE_MS := 25000
+const SILENCE_MS := 6000
+var recovering:=false
+var _address:=""
+var _port:=Link.PORT
+var _ticket:=""
+var _tickets:Dictionary={}
+var _reserved:Dictionary={}
+var _last_rx:=0
+var _last_seen:Dictionary={}
+var _retry_at:=0
+var _until:=0
+var _heartbeat:=0
+var _log:Array=[]
+var _cursor_kills:=0
 var peer: ENetMultiplayerPeer
 var me := 0
 var code := ""
@@ -43,6 +58,8 @@ static func card(row:Dictionary)->Dictionary:
 
 func open(ip:String,hero:Dictionary,host:bool,key:String="",port:int=Link.PORT)->bool:
 	if peer!=null or started or not Link.private_ip(ip):return false
+	_address=ip
+	_port=port
 	_card=card(hero)
 	if _card.is_empty() or (not host and (key.length()!=10 or not key.is_valid_hex_number())):return false
 	process_mode=PROCESS_MODE_ALWAYS
@@ -53,7 +70,7 @@ func open(ip:String,hero:Dictionary,host:bool,key:String="",port:int=Link.PORT)-
 	if host:
 		peer.set_bind_ip(ip)
 		peer.peer_connected.connect(func(id:int):_waiting[id]=Time.get_ticks_msec()+10000)
-		if peer.create_server(port,LIMIT-1)!=OK:
+		if peer.create_server(port,2*(LIMIT-1))!=OK:
 			stop("No se pudo abrir el puerto UDP.")
 			return false
 		code=Crypto.new().generate_random_bytes(5).hex_encode().to_upper()
@@ -69,7 +86,27 @@ func open(ip:String,hero:Dictionary,host:bool,key:String="",port:int=Link.PORT)-
 	changed.emit()
 	return true
 
+func _goodbye()->void:
+	if not started or peer==null or recovering or peer.get_connection_status()!=MultiplayerPeer.CONNECTION_CONNECTED:return
+	if me==1:
+		for id in heroes:
+			if id!=1:_send(id,["closed"])
+	else:_send(1,["leave"])
+	if peer.host!=null:peer.host.flush()
+	# Keep the outgoing socket alive briefly. close() discards queued ENet
+	# packets before the other end has a chance to read a voluntary leave.
+	if is_inside_tree():
+		var closing:=peer
+		peer=null
+		get_tree().create_timer(.35).timeout.connect(func():closing.close())
+
 func stop(reason:String="")->void:
+	_goodbye()
+	recovering=false
+	_ticket=""
+	_tickets.clear()
+	_reserved.clear()
+	_last_seen.clear()
 	if peer!=null:
 		var old:=peer
 		peer=null
@@ -85,21 +122,26 @@ func stop(reason:String="")->void:
 	changed.emit()
 
 func _exit_tree()->void:
+	_goodbye()
 	if peer!=null:peer.close()
 	peer=null
 
 func _lost(id:int)->void:
 	if peer==null:return
 	if me!=1:
-		if id==1:stop("Se perdió la conexión con el anfitrión.")
+		if id==1:_retry()
 		return
 	_waiting.erase(id)
+	_last_seen.erase(id)
+	if started and heroes.has(id) and _tickets.has(id):
+		_reserved[_tickets[id]]=[Time.get_ticks_msec()+GRACE_MS,heroes[id]]
+	_tickets.erase(id)
 	if heroes.erase(id):
 		zones.erase(id)
 		_roster()
 
 func _send(id:int,data:Array,reliable:bool=true)->void:
-	if peer==null or peer.get_connection_status()!=MultiplayerPeer.CONNECTION_CONNECTED:return
+	if peer==null or id in _gone or peer.get_connection_status()!=MultiplayerPeer.CONNECTION_CONNECTED:return
 	var payload:=JSON.stringify(data).to_utf8_buffer()
 	if payload.size()>8192:return
 	peer.set_target_peer(id)
@@ -124,12 +166,18 @@ func begin()->void:
 	if me!=1 or started or heroes.size()<2:return
 	party_size=heroes.size()
 	world_seed=randi_range(1,2147483646)
-	peer.refuse_new_connections=true
+	# A new transport may only reclaim a previously authenticated slot.
+	for id in heroes:
+		if id==1:continue
+		_tickets[id]=Crypto.new().generate_random_bytes(24).hex_encode()
+		_last_seen[id]=Time.get_ticks_msec()
+		_send(id,["ticket",_tickets[id]])
 	_roster()
 	_launch()
 
 func _launch()->void:
 	started=true
+	_last_rx=Time.get_ticks_msec()
 	code=""
 	level=heroes[1].level
 	difficulty=heroes[1].difficulty
@@ -137,17 +185,17 @@ func _launch()->void:
 
 func enter(place:String)->void:
 	here=place
-	if peer==null:return
+	if peer==null or recovering:return
 	if me==1:
 		zones[me]=place
 		_roster()
 	else:_send(1,["area",place])
 
 func authority()->bool:
-	return peer==null or (zones.get(me,"")==here and _owners.get(here,0)==me)
+	return not recovering and (peer==null or (zones.get(me,"")==here and _owners.get(here,0)==me))
 
 func publish(event:Array)->void:
-	if peer==null or here.is_empty():return
+	if recovering or peer==null or here.is_empty():return
 	if me==1:_route(1,here,event)
 	else:_send(1,["event",here,event],event[0] not in ["pose","actors"])
 
@@ -158,6 +206,8 @@ func _remember(place:String,event:Array)->bool:
 		history[place]={}
 	if history[place].has(event[1]) or history[place].size()>=8192:return false
 	history[place][event[1]]=event[2]
+	if me==1:_log.append([place,event[1],event[2]])
+	else:_cursor_kills+=1
 	return true
 
 func _route(id:int,place:String,event:Array)->void:
@@ -168,7 +218,10 @@ func _route(id:int,place:String,event:Array)->void:
 	if kind in ["actors","kill","hurt"] and id!=owner:return
 	if kind=="kill" and not _remember(place,event):return
 	for dest in heroes:
-		if dest==id or (kind=="hit" and dest!=owner):continue
+		if dest==id:
+			if kind=="kill" and id!=1:_send(id,["past",place,event])
+			continue
+		if kind=="hit" and dest!=owner:continue
 		if zones.get(dest,"")!=place:
 			if kind=="kill" and dest!=1:_send(dest,["past",place,event])
 			continue
@@ -176,9 +229,76 @@ func _route(id:int,place:String,event:Array)->void:
 			if here==place:received.emit(id,event)
 		else:_send(dest,["forward",id,place,event],kind not in ["pose","actors"])
 
+func seconds_left()->int:
+	return maxi(0,ceili((_until-Time.get_ticks_msec())/1000.0))
+
+func _retry()->void:
+	if not started or _ticket.is_empty():
+		stop("Se perdió la conexión con el anfitrión.")
+		return
+	var now:=Time.get_ticks_msec()
+	if not recovering:
+		recovering=true
+		_until=now+GRACE_MS
+		notice="Reconectando"
+		zones.clear()
+		_owners.clear()
+		changed.emit()
+	if peer!=null:peer.close()
+	peer=null
+	_gone.clear()
+	_retry_at=now+450
+
+func _dial(now:int)->void:
+	if now>=_until:
+		stop("No se recuperó la conexión. Seguís en local.")
+		return
+	if peer!=null:
+		if now>_deadline:_retry()
+		return
+	if now<_retry_at:return
+	_sent=false
+	peer=ENetMultiplayerPeer.new()
+	peer.peer_disconnected.connect(func(id:int):_gone.append(id))
+	if peer.create_client(_address,_port)!=OK:
+		_retry()
+		return
+	me=peer.get_unique_id()
+	_deadline=now+3200
+
+func _resume(id:int,p:Array)->void:
+	if p.size()!=5 or p[0]!="resume" or p[1]!=Link.BUILD or not p[2] is String or not p[3] is String or p[3].length()>160 or not number(p[4],0,_log.size()):return
+	var ticket:String=p[2]
+	var now:=Time.get_ticks_msec()
+	var previous:int=_tickets.find_key(ticket) if _tickets.values().has(ticket) else 0
+	if previous!=0:
+		# The old connection may still exist on the host after a local outage.
+		peer.disconnect_peer(previous,true)
+		_lost(previous)
+	var saved:Array=_reserved.get(ticket,[])
+	if saved.is_empty() or now>=saved[0] or heroes.size()>=party_size:return
+	_reserved.erase(ticket)
+	_waiting.erase(id)
+	heroes[id]=saved[1]
+	zones[id]=p[3]
+	_tickets[id]=ticket
+	_last_seen[id]=now
+	# Reliable ordered batches precede the roster. Restore only deaths that
+	# were missed. The client cannot request XP or change another save.
+	for offset in range(int(p[4]),_log.size(),8):
+		_send(id,["catchup",_log.slice(offset,offset+8)])
+	_roster()
+
 func _server(id:int,p:Array)->void:
 	if not heroes.has(id):
-		if started or not _waiting.has(id) or p.size()!=4 or p[0]!="join":return
+		if not _waiting.has(id):return
+		if started:
+			_resume(id,p)
+			if _waiting.has(id):
+				_send(id,["denied"])
+				_waiting[id]=Time.get_ticks_msec()+350
+			return
+		if p.size()!=4 or p[0]!="join" or heroes.size()>=LIMIT:return
 		if p[1]!=Link.BUILD or p[2]!=code or not p[3] is Dictionary:
 			_send(id,["denied"])
 			_waiting[id]=Time.get_ticks_msec()+400
@@ -188,6 +308,10 @@ func _server(id:int,p:Array)->void:
 		_waiting.erase(id)
 		heroes[id]=hero
 		_roster()
+	elif started and p[0]=="leave":
+		_tickets.erase(id)
+		peer.disconnect_peer(id,true)
+		_lost(id)
 	elif started and p.size()==2 and p[0]=="area" and p[1] is String and p[1].length()<=160:
 		zones[id]=p[1]
 		_roster()
@@ -195,6 +319,20 @@ func _server(id:int,p:Array)->void:
 		_route(id,p[1],p[2])
 
 func _client(p:Array)->void:
+	if started and p[0]=="closed":
+		stop("El anfitrión cerró la sala. Seguís en local.")
+		return
+	if p[0]=="ticket" and not started and p.size()==2 and p[1] is String and p[1].length()==48:
+		_ticket=p[1]
+		return
+	if recovering and p[0]=="catchup" and p.size()==2 and p[1] is Array and p[1].size()<=8:
+		for row in p[1]:
+			if row is Array and row.size()==3 and row[0] is String:
+				if _remember(row[0],["kill",row[1],row[2]]) and row[0]==here:received.emit(1,["retire",row[1],row[2]])
+		return
+	if p[0]=="denied" and recovering:
+		stop("La reserva venció. Seguís en local.")
+		return
 	if p[0]=="denied" and not started:
 		stop("Versión o invitación incorrecta.")
 	elif p[0]=="roster" and p.size()==4 and p[1] is Array and p[1].size()<=LIMIT and number(p[2],0,2147483647) and number(p[3],1,LIMIT):
@@ -207,6 +345,10 @@ func _client(p:Array)->void:
 			next[int(row[0])]=hero
 			places[int(row[0])]=row[2]
 		if not next.has(1) or not next.has(me):return
+		if recovering:
+			if int(p[2])!=world_seed or int(p[3])!=party_size or places.get(me)!=here:return
+			recovering=false
+			notice=""
 		zones=places
 		heroes=next
 		_elect()
@@ -225,13 +367,15 @@ func _client(p:Array)->void:
 			if p[3][0] in ["pose","hit"] or _owners.get(here)==sender:received.emit(sender,p[3])
 
 func _process(_delta:float)->void:
-	if peer==null:return
 	var now:=Time.get_ticks_msec()
+	if recovering:_dial(now)
+	if peer==null:return
 	if peer.get_connection_status()!=MultiplayerPeer.CONNECTION_DISCONNECTED:peer.poll()
 	while not _gone.is_empty():_lost(_gone.pop_back())
 	if peer==null:return
 	if peer.get_connection_status()==MultiplayerPeer.CONNECTION_DISCONNECTED or (me!=1 and heroes.is_empty() and now>_deadline):
-		stop("No se pudo mantener la conexión.")
+		if started and me!=1:_retry()
+		else:stop("No se pudo mantener la conexión.")
 		return
 	for id in _waiting.keys():
 		if now>_waiting[id]:
@@ -239,7 +383,8 @@ func _process(_delta:float)->void:
 			peer.disconnect_peer(id,true)
 	if me!=1 and not _sent and peer.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED:
 		_sent=true
-		_send(1,["join",Link.BUILD,code,_card])
+		if recovering:_send(1,["resume",Link.BUILD,_ticket,here,_cursor_kills])
+		else:_send(1,["join",Link.BUILD,code,_card])
 	if now-_window>=1000:
 		_window=now
 		_counts.clear()
@@ -253,5 +398,26 @@ func _process(_delta:float)->void:
 		if json.parse(bytes.get_string_from_utf8())!=OK:continue
 		var p:Variant=json.data
 		if not p is Array or p.is_empty() or not p[0] is String:continue
-		if me==1:_server(id,p)
-		else:_client(p)
+		if me==1:
+			if heroes.has(id):_last_seen[id]=now
+			_server(id,p)
+		else:
+			_last_rx=now
+			_client(p)
+	if peer==null or not started or recovering:return
+	if me!=1 and now-_last_rx>SILENCE_MS:
+		_retry()
+		return
+	if now<_heartbeat:return
+	_heartbeat=now+750
+	if me!=1:
+		_send(1,["ping"],false)
+		return
+	for key in _reserved.keys():
+		if now>=_reserved[key][0]:_reserved.erase(key)
+	for id in heroes.keys():
+		if id==1:continue
+		if now-int(_last_seen.get(id,now))>SILENCE_MS:
+			peer.disconnect_peer(id,true)
+			_lost(id)
+		else:_send(id,["ping"],false)

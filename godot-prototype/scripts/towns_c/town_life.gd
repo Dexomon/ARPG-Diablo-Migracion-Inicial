@@ -25,13 +25,18 @@ var _random := RandomNumberGenerator.new()
 var _looks := {}
 var _hero: Node3D
 
-func populate(routes: Array, visit_seed: int = -1, pool: Array = []) -> void:
+func populate(routes: Array, visit_seed: int = -1, pool: Array = [], district_seed: int = -1) -> void:
 	if not _groups.is_empty():
 		return
 	if visit_seed < 0:
 		_random.randomize()
 	else:
 		_random.seed = visit_seed
+	# In campaign, keep clothing stable between visits while paths keep moving.
+	var wardrobe := _random
+	if district_seed>=0:
+		wardrobe = RandomNumberGenerator.new()
+		wardrobe.seed = district_seed
 	var ordinal := 0
 	for row in routes:
 		var group := Company.new()
@@ -42,17 +47,18 @@ func populate(routes: Array, visit_seed: int = -1, pool: Array = []) -> void:
 		group.speed = _random.randf_range(1.12,1.72)
 		for i in row[0]:
 			var actor: Citizen = Citizen.new() if pool.is_empty() else Local.new()
-			var profile := Roster.resident(_random)
+			var profile := Roster.resident(wardrobe)
 			for attempt in 12:
 				if not _looks.has(profile.slice(0,10)):
 					break
-				profile = Roster.resident(_random)
+				profile = Roster.resident(wardrobe)
 			_looks[profile.slice(0,10)] = true
+			var sex_key := Citizen.CivilianKit.neighbor(wardrobe.seed,ordinal)
 			if actor is Local:
-				(actor as Local).dress_local(profile,pool[ordinal%pool.size()],_random.randi_range(0,23))
-				ordinal += 1
+				(actor as Local).dress_local(profile,pool[ordinal%pool.size()],wardrobe.randi_range(0,23),sex_key)
 			else:
-				actor.dress(profile)
+				actor.dress(profile,"",sex_key)
+			ordinal += 1
 			var offset: Vector3 = SPACING[row[0]-1][i]
 			actor.position = group.center + offset
 			actor.rotation.y = atan2(-offset.x,-offset.z)
