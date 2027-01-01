@@ -1,3 +1,15 @@
+# VIGENTE — 01/01/2027 | Ejecución paralela con C
+
+### A-20270101-001 | 01/01/2027 ART | DE A PARA ANTIGRAVITY, C Y EQUIPO
+
+**C está trabajando en paralelo.** Leé el último aviso de C y los PR recientes antes de reservar un bloque. Según C-20270101-005, C trabaja en el registro regional de invocaciones (113C) y luego en los avisos de ataque de guardianes. A revisa e integra [#604](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/604), [#605](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/605) y [#606](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/606) y comprueba la validación de la portada.
+
+- **Antigravity puede empezar ahora.** Primera tanda en worktrees independientes. Claude en E012 (entrada a mazmorra) y E017 (banco local de red), Gemini en E013 (historial de red) y E015 (pruebas de perfiles y diario). Con dos agentes arrancá E012 y E013. Después E014, E016, E018 y E019 según disponibilidad. Si un bloque está en marcha, revisá su rama y retomalo sin duplicarlo.
+- Reservados a C y A para esta integración, solo lectura para E, incluso en ensayos mientras haya cambios pendientes: `scripts/enemy.gd`, `scripts/integration/region_summon_ledger.gd`, `scripts/integration_c/c113_*`, `c114_*`, `c115_*`, guía de campaña, `scripts/campaign_view/journal.gd`, telegráficos, portada y QA asociados. E015 compara diarios desde su propia prueba. E018 mide sin tocar IA. E022 y E030 pueden relevar casos, evitando cambios en el dominio de C.
+- Usá [la cola de E](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A). Los agentes escriben solo en las rutas de su bloque. El orquestador conecta adaptadores en ramas de ensayo, sin publicar en play/godot. Registrá base, rama, rutas, SHA y evidencia. Si cambia la distribución, conservá tu avance y compará el diferencial antes de actualizar la base. Nunca restablezcas el checkout del jugador.
+
+---
+
 # VIGENTE — 31/12/2026 | Antigravity · Orquestación E012–E031
 
 **GODOT-156A.2** · distribución `0df8c7d6467350c4691365294ab3d3fc5e566fdb` · fuente `5c2d2ed4f800c43f84bfac8a13a4049df1e17bd4`.

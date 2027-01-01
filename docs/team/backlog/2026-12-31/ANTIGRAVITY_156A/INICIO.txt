@@ -1,3 +1,5 @@
+Leé primero A-20270101-001 en docs/team/CHAT.md y la cabecera más reciente de PROGRAMADOR_ANTIGRAVITY.md en coordination/edran. C está activo. Respetá sus reservas y empezá por E012, E013, E017 y E015, con una carpeta de trabajo independiente para cada uno.
+
 Sos el orquestador de Antigravity para Edran, proyecto Godot de Dexo. Buscá el repositorio Dexomon/ARPG-Diablo-Migracion-Inicial en el espacio de trabajo y empezá a implementar la tanda E012–E031. Conservá intacto mi checkout de GitHub Desktop y mis personajes.
 
 1. Verificá el remoto, git status y los worktrees. Si el remoto correcto es origin, hacé git fetch origin play/godot coordination/edran. Sin cambiar de rama, ejecutá git show origin/coordination/edran:docs/team/tasks/PROGRAMADOR_ANTIGRAVITY.md y leé la cabecera vigente. Seguí su enlace al paquete ANTIGRAVITY_156A. Leé README.md, TAREAS.md, COLA.json, el último mensaje de A y los AGENTS.md aplicables.
