@@ -140,11 +140,13 @@ func _advance_boss_phase()->void:
 		feedback.combat_text("Fase %d"%(phase_stage+1),Color("#dfb6ff"),3.2)
 		boss_phase_changed.emit(phase_stage)
 
+const PHASE_PULSE_WINDUP := 1.2
+
 func _begin_phase_pulse()->void:
 	_phase_pulse_pending=false
 	_phase_pulse_attack=true
 	state=State.WINDUP
-	timer=1.2
+	timer=PHASE_PULSE_WINDUP
 	_windup_duration = timer
 	attack_plan=Attacks.plan({"shape":"disk","range":6.0,"radius":0.0},global_position,target.global_position)
 	heading=attack_plan.forward

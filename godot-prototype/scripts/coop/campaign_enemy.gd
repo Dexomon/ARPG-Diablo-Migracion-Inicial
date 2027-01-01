@@ -27,7 +27,7 @@ func show_warning(frame:Array)->void:
 	_phase_pulse_attack=frame[3] and boss
 	var spec:Dictionary={"shape":"disk","range":6.0,"radius":0.0} if _phase_pulse_attack else attack_spec
 	attack_plan=Attacks.plan(spec,global_position,Vector3(frame[0],0,frame[1]))
-	_windup_duration=maxf(attack_spec.windup,frame[2])
+	_windup_duration=maxf(PHASE_PULSE_WINDUP if _phase_pulse_attack else attack_spec.windup,frame[2])
 	timer=frame[2]
 	state=State.WINDUP
 	Attacks.visualize(telegraph,attack_plan)

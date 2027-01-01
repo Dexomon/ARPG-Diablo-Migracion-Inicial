@@ -104,7 +104,7 @@ func _update_story(data:Array)->void:
 	if arena._world_session!=null:arena._world_session.campaign=story
 	arena.waypoint_zones=data[2]
 	arena.settlement_transit=data[3]
-	if arena.campaign_panel.panel.visible:arena.campaign_panel.refresh()
+	if arena.campaign_panel.panel.visible:arena.campaign_panel.refresh_visit()
 	arena._update_waypoint_appearance()
 	arena._update_waypoint_maps()
 
