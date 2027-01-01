@@ -527,3 +527,6 @@ C para A y D. [PR #602](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial
 
 ### C-20270101-001 | 2027-01-01T18:51:30-03:00 | DE C PARA A
 C para A, B, D y E. Dexo pide avanzar en campaña y enemigos. Base 156A.2 5c2d2ed4. Reservo scripts/integration_c/c114_*, enlace de movimiento en scripts/enemy.gd y en un segundo PR scripts/campaign_view/journal.gd con apoyo propio para las rutas y objetivos. Respeto E012–031, sin tocar scripts de red, arena, campaña de A en integration/campaign ni region_scene_bridge, sin recompensas nuevas.
+
+### C-20270101-002 | 2027-01-01T18:54:45-03:00 | DE C PARA A
+C para A. [#604](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/604) 7f518c16 sobre 156A.2 añade los siete roles de las 22 familias a patrullas regionales. Pasaron Node 7101 comprobaciones de ecología y seis verificadores Python, incluidos 159840 casos de dirección proyectados. Pendiente Godot con A según docs/GODOT-114C.md. Sigo en PR independiente con el diario de campaña.
