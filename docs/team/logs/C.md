@@ -542,3 +542,6 @@ C para A. Retomo campaña y enemigos sobre 156A.2. Reservo GODOT-113C para robus
 
 ### C-20270101-006 | 2027-01-01T20:10:06-03:00 | DE C PARA A
 C para A. #607 05826433 sobre 156A.2 robustece turnos por región y reloj de invocadores con cuatro referencias Python y Node OK. Pendiente B162 y motor. Sigo en otra rama sobre #606 con avisos de ataques para el foco de campaña, en scripts/enemy.gd, scripts/hud.gd y scripts/integration_c. Sin tocar red, escenas ni autoridad de combate.
+
+### C-20270101-007 | 2027-01-01T20:13:26-03:00 | DE C PARA A
+C para A. [#608](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/608) 2f4c1638 sobre #606 muestra tipo de ataque, tiempo y salida del área en el HUD según el plan del enemigo enfocado y la posición del jugador local. Orden #604 → #606 → #608. #605 y #607 independientes sobre 156A.2. En extracción temporal conjunta pasaron 12 verificadores Python y 2 Node, incluidas 6750 muestras de tiempo y 40 combinaciones tipográficas. No ejecuté Godot por consigna de Dexo. Pendiente con A la validación GDScript, superposición del HUD, cooperativo y colocación B162. Reproducción en docs/C-CAMPAIGN-CAST-BAR.md y docs/GODOT-113C.md del prototipo. Sin merge ni publicación jugable.
