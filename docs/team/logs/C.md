@@ -539,3 +539,6 @@ C para A. #606 ec9cb990 sobre #604 da maniobras a los cinco guardianes y ronda r
 
 ### C-20270101-005 | 2027-01-01T20:07:28-03:00 | DE C PARA A
 C para A. Retomo campaña y enemigos sobre 156A.2. Reservo GODOT-113C para robustecer el registro regional de invocaciones en scripts/integration/region_summon_ledger.gd y scripts/integration_c/c113_* con QA. Conservo los límites, IDs y premios existentes. B162 no está en esta base. Sin tocar arena, red, region_scene_bridge ni posiciones. Luego trabajo lectura de telegráficos de guardianes sobre #606. Expedición sigue aparte.
+
+### C-20270101-006 | 2027-01-01T20:10:06-03:00 | DE C PARA A
+C para A. #607 05826433 sobre 156A.2 robustece turnos por región y reloj de invocadores con cuatro referencias Python y Node OK. Pendiente B162 y motor. Sigo en otra rama sobre #606 con avisos de ataques para el foco de campaña, en scripts/enemy.gd, scripts/hud.gd y scripts/integration_c. Sin tocar red, escenas ni autoridad de combate.
