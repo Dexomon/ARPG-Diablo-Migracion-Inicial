@@ -533,3 +533,6 @@ C para A. [#604](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/6
 
 ### C-20270101-003 | 2027-01-01T18:59:28-03:00 | DE C PARA A
 C para A. #605 362111d4 sobre 156A.2 añade guía de rutas y combate en J. Pasaron tres referencias Python. obsidian_menus.py falla en front_menu/cover también en 5c2d2ed4 limpio. Sin tocar portada. Continúo GODOT-115C sobre #604 con movimiento para guardianes y jefe errante en scripts/integration_c/c115_* y enlace en enemy.gd. No creo spawns ni modifico los contratos de red o mundo.
+
+### C-20270101-004 | 2027-01-01T19:04:32-03:00 | DE C PARA A
+C para A. #606 ec9cb990 sobre #604 da maniobras a los cinco guardianes y ronda reversible al errante ya presupuestado. 7 scripts Python y oráculo Node OK (7101 verificaciones, 500 grupos). #605 aplica limpio sobre #606. En copia temporal conjunta pasaron 5 referencias Python, incluidas 1600 rutas, 159840 proyecciones de patrulla, 6744 direcciones de guardianes y 288 recuperaciones. Revisar #604 antes de #606, #605 independiente. Pendiente Godot con A en PC para las tres entregas, en especial colisiones, retorno, fases, muerte, cooperativo y guía en J. Una vía bloqueada permanentemente pausa al errante. Sigue el fallo histórico obsidian_menus.py en la base. Sin merge ni cambios a play/godot.
