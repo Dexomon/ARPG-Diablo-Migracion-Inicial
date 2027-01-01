@@ -19,10 +19,11 @@ ui/socket_panel ui/stash_panel ui/transit_panel ui/world_v2_contract_panel
 ui/world_v2_explorer_map waypoint_view/waypoint_view workshop/cube_panel
 workshop/workshop_panel world/dungeon_panel world/local_region_panel world/region_panel
 '''.split()
-PROTECTED = '''
-front_menu/cover front_menu/options ui/start_menu ui/title_router character/class_panel
-character_lobby/character_lobby character_lobby/creation_panel ui/secondary_menu_style ui/hud_theme
+FRONT = '''
+front_menu/cover front_menu/options ui/start_menu ui/title_router
+character_lobby/character_lobby character_lobby/creation_panel
 '''.split()
+PROTECTED = 'character/class_panel ui/secondary_menu_style ui/hud_theme'.split()
 
 
 def has_skin(path, seen):
@@ -63,14 +64,16 @@ def contrast(a, b):
     return (light+.05)/(dark+.05)
 
 
-for page in PAGES + PROTECTED:
-    assert has_skin(SCRIPTS / (page+'.gd'), set()) == (page in PAGES), page
+for page in PAGES + FRONT + PROTECTED:
+    assert has_skin(SCRIPTS / (page+'.gd'), set()) == (page in PAGES or page in FRONT), page
+cover = (SCRIPTS / 'front_menu/cover.gd').read_text(encoding='utf8')
+assert '"continue"' in cover and '"characters"' in cover and 'campaign_net' not in cover
 expedition = (SCRIPTS / 'expeditions_c/expedition_menu.gd').read_text(encoding='utf8')
 assert '_set_in_game(cancel != "title")' in expedition and 'Jade.restore(_card,' in expedition
 assert 'Interior.' not in expedition.split('func choose(')[1].split('func _objectives(')[0]
 explorer = (SCRIPTS / 'ui/world_v2_explorer_map.gd').read_text(encoding='utf8')
 assert explorer.count('if _seen.has(c) and bounds.has_point(Vector2(c))') == 3
-print(f'{len(PAGES)} rutas de presentación con tema, {len(PROTECTED)} módulos independientes.')
+print(f'{len(PAGES)+len(FRONT)} rutas de presentación con tema, {len(PROTECTED)} módulos independientes.')
 
 w, h, bits, kind = png('gear.png')
 assert (bits, kind) == (8, 6) and w % 3 == h % 2 == 0 and w//3 == h//2

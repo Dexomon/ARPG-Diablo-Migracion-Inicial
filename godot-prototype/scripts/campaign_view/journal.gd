@@ -1,4 +1,5 @@
 extends CanvasLayer
+const FieldGuide = preload("res://scripts/integration_c/campaign_guide_panel.gd")
 const Conversation = preload("res://scripts/ui/obsidian/conversation.gd")
 var _heading: Label
 var _emblem: TextureRect
@@ -142,6 +143,24 @@ func _ensure() -> void:
 	_sheet.add_theme_constant_override("separation",8)
 	_scroll.add_child(_sheet)
 
+# A host update may arrive while the guest reads a card. Never carry its
+# selection over to a different objective, act, or a newly opened journal.
+func refresh_visit() -> void:
+	if _busy or not panel.visible: return
+	var card := _sheet.find_child("FieldGuide",true,false) as FieldGuide
+	var state := card.reading_state() if card!=null else {}
+	var offset := _scroll.scroll_vertical
+	refresh()
+	if state.is_empty(): return
+	card = _sheet.find_child("FieldGuide",true,false) as FieldGuide
+	if card!=null and card.resume_reading(state):
+		_restore_offset.call_deferred(_generation,offset)
+	elif state.focus>=0:
+		_close.grab_focus()
+
+func _restore_offset(generation: int, offset: int) -> void:
+	if generation==_generation and panel.visible: _scroll.scroll_vertical=offset
+
 func refresh() -> void:
 	_ensure()
 	if _busy:
@@ -219,7 +238,12 @@ func _render() -> void:
 		edge.border_width_left = 3
 		card.add_theme_stylebox_override("panel",edge)
 		(box.get_child(0) as Label).add_theme_color_override("font_color",accent)
-		box.add_child(_label(obj.description,15))
+		var instructions: String = obj.description
+		if q.status=="active":
+			var direction := FieldGuide.Guide.order(obj,q.progress)
+			if not direction.is_empty() and direction!=instructions:
+				instructions = direction+"\n"+instructions if obj.kind=="talk" else direction
+		box.add_child(_label(instructions,16))
 		var progress := ProgressBar.new()
 		progress.max_value=obj.count
 		progress.value=q.progress
@@ -229,6 +253,9 @@ func _render() -> void:
 		box.add_child(_label("%d / %d"%[q.progress,obj.count],14))
 		if q.status=="active":
 			_add_action(box,"Seguir objetivo",{"kind":"track","id":q.id,"revision":q.revision})
+			var field_guide := FieldGuide.new()
+			box.add_child(field_guide)
+			field_guide.setup(obj,_provider)
 	var total:=Campaign.objectives(_selected).size()
 	_notice.text+="   |   %d/%d completados · %d activos"%[done,total,active]
 	_progress_summary.max_value=maxi(1,total)

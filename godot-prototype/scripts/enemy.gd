@@ -20,6 +20,10 @@ var feedback = Feedback.new()
 enum State { IDLE, CHASE, WINDUP, RECOVERY, DEAD }
 var health = Health.new()
 var visual = Visual.new()
+const PackTactics = preload("res://scripts/integration_c/c114_pack_tactics.gd")
+var _pack_tactics: PackTactics
+const GuardianSteps = preload("res://scripts/integration_c/c115_guardian_steps.gd")
+var _guardian_steps: GuardianSteps
 const Bestiary = preload("res://scripts/bestiary_c/look.gd")
 const BeastArt = preload("res://scripts/expeditions_c/beast_art.gd")
 const EnemyMotion = preload("res://scripts/expeditions_c/enemy_motion.gd")
@@ -136,11 +140,13 @@ func _advance_boss_phase()->void:
 		feedback.combat_text("Fase %d"%(phase_stage+1),Color("#dfb6ff"),3.2)
 		boss_phase_changed.emit(phase_stage)
 
+const PHASE_PULSE_WINDUP := 1.2
+
 func _begin_phase_pulse()->void:
 	_phase_pulse_pending=false
 	_phase_pulse_attack=true
 	state=State.WINDUP
-	timer=1.2
+	timer=PHASE_PULSE_WINDUP
 	_windup_duration = timer
 	attack_plan=Attacks.plan({"shape":"disk","range":6.0,"radius":0.0},global_position,target.global_position)
 	heading=attack_plan.forward
@@ -244,7 +250,11 @@ func confirmed_affix_ids()->Array[String]:
 	return result
 
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype",encounter_profile.get("archetype","jefe" if boss else "normal")),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes),"affixIds":confirmed_affix_ids(),"guardianId":str(creature_content.get("creatureId","")) if boss and phases_enabled and health.alive() else "","phasePulse":_phase_pulse_attack and state==State.WINDUP}
+	var info := {"name":display_name,"archetype":creature_content.get("archetype",encounter_profile.get("archetype","jefe" if boss else "normal")),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes),"affixIds":confirmed_affix_ids(),"guardianId":str(creature_content.get("creatureId","")) if boss and phases_enabled and health.alive() else "","phasePulse":_phase_pulse_attack and state==State.WINDUP}
+	# A value-only copy for the HUD. Never expose the mutable combat plan.
+	if state==State.WINDUP and timer>0 and health.alive() and not attack_plan.is_empty():
+		info["cast"] = {"remaining":timer,"duration":_windup_duration,"plan":attack_plan.duplicate()}
+	return info
 
 
 # Session-only V2 snapshot: no attack plan, target, timers or status effects
@@ -368,6 +378,14 @@ func _ready() -> void:
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	_family=EnemyMotion.family(str(creature_content.get("creatureId","")),boss)
 	reach = attack_spec.range
+	if not spawn_id.is_empty() and ((boss and phases_enabled) or creature_content.get("wanderingBoss",false)):
+		var steps := GuardianSteps.new()
+		if steps.configure(spawn_id,creature_content,boss and phases_enabled):
+			_guardian_steps = steps
+	elif "/roam/" in spawn_id and not boss and not has_meta("campaign_elite_id"):
+		var order := PackTactics.new()
+		if order.configure(spawn_id,creature_content,regional_leader):
+			_pack_tactics = order
 	# The new meshes carry their own helmets and crowns. Keep the rank
 	# markers from BeastArt and the entire prior look if art is unavailable.
 	asset = Bestiary.resolve(asset)
@@ -445,7 +463,13 @@ func _resolve_attack() -> bool:
 	attack_plan = {}
 	state = State.RECOVERY
 	timer = 1.2 if _phase_pulse_attack else attack_spec.recovery
+	if _guardian_steps!=null and not _phase_pulse_attack and not _phase_pulse_pending and skill_stun<=0:
+		_guardian_steps.after_strike(self,heading,effective_move_speed(),hit)
 	_phase_pulse_attack=false
+	if _pack_tactics!=null and skill_stun<=0 and is_instance_valid(target) and target.health.alive():
+		var gap := target.global_position-global_position
+		gap.y = 0
+		_pack_tactics.after_attack(self,gap,effective_move_speed(),hit)
 	return hit
 
 ## Only Arena calls this at the regional population tick. Hysteresis keeps
@@ -466,6 +490,8 @@ func update_region_dormancy(observer: Vector3) -> bool:
 	if boss or busy or not is_physics_processing() or distance_squared<=REGION_SLEEP_DISTANCE*REGION_SLEEP_DISTANCE:
 		return false
 	_region_dormant=true
+	if _guardian_steps!=null: _guardian_steps.reset()
+	if _pack_tactics!=null: _pack_tactics.reset()
 	_reset_strike()
 	_vamp_elapsed=0.0
 	if is_instance_valid(_affix_label):_affix_label.hide()
@@ -515,6 +541,7 @@ func receive_hit(amount: int) -> bool:
 	return true
 
 func _defeat() -> void:
+	if _guardian_steps!=null: _guardian_steps.reset()
 	if _crest != null:
 		_crest.hide()
 	_reset_strike()
@@ -540,14 +567,23 @@ func _defeat() -> void:
 	get_tree().create_timer(1.5, false).timeout.connect(queue_free)
 
 # Optional approach for visible targets. Occluded actors keep pathfinding.
-func _idle_motion(_delta: float) -> Vector3:
+func _idle_motion(delta: float) -> Vector3:
+	if _guardian_steps!=null and skill_stun<=0:
+		var pace := minf(1.0,effective_move_speed())*(.4 if skill_slow>0 else 1.0)
+		var motion := _guardian_steps.idle(self,delta,pace)
+		if not motion.is_zero_approx(): heading = motion.normalized()
+		return motion
 	return Vector3.ZERO
 
 func _open_approach(offset: Vector3) -> Vector3:
+	if _guardian_steps!=null:
+		return _guardian_steps.approach(self,offset,reach)
+	if _pack_tactics!=null:
+		return _pack_tactics.approach(self,offset,target.velocity,reach)
 	return offset
 
 func _recovery_motion() -> Vector3:
-	return Vector3.ZERO
+	return _pack_tactics.recovery() if _pack_tactics!=null else Vector3.ZERO
 
 func _pose(delta: float) -> void:
 	# Local angles on the presentation parent preserve animation tracks,
@@ -574,6 +610,8 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD: return
 	_ground_body()
 	if not is_instance_valid(target) or not target.health.alive():
+		if _pack_tactics!=null: _pack_tactics.reset()
+		if _guardian_steps!=null: _guardian_steps.reset()
 		# An interrupted chase can lose the target before the first gesture.
 		velocity = Vector3.ZERO
 		if state != State.IDLE or not _gesture.is_empty() or not visual.position.is_zero_approx():
@@ -592,6 +630,18 @@ func _physics_process(delta: float) -> void:
 	var offset: Vector3 = target.global_position - global_position
 	offset.y = 0
 	var distance := offset.length()
+	if _pack_tactics!=null:
+		if distance>REGION_RETAIN_DISTANCE or skill_stun>0:
+			_pack_tactics.reset()
+		elif state!=State.IDLE or distance<=REGION_ACQUIRE_DISTANCE or _regional_engaged:
+			_pack_tactics.tick(delta,target.get_instance_id())
+	if _guardian_steps!=null:
+		if skill_stun>0 or _phase_pulse_attack or _phase_pulse_pending:
+			_guardian_steps.reset()
+		elif distance<=REGION_RETAIN_DISTANCE and (distance<=REGION_ACQUIRE_DISTANCE or _regional_engaged):
+			_guardian_steps.engage(target.get_instance_id(),delta)
+		elif state!=State.IDLE:
+			_guardian_steps.reset()
 	_tick_vampiric(delta,distance)
 	# Leave ongoing attacks/status timers intact, but skip distant idle actors.
 	if has_meta("region_spawn_id") and distance > 32 and state in [State.IDLE,State.CHASE]:
@@ -631,6 +681,8 @@ func _physics_process(delta: float) -> void:
 				_resolve_attack()
 		State.RECOVERY:
 			var step := _recovery_motion()
+			if _guardian_steps!=null and _follow_through<=0:
+				step = _guardian_steps.recovery(self,timer,delta)
 			if not step.is_zero_approx() and skill_stun <= 0:
 				desired = step * (.4 if skill_slow > 0 else 1.0)
 				FieldMotion.play(visual,_motion_style,true)
