@@ -52,6 +52,9 @@ var _target_panel: PanelContainer
 var _target_name: Label
 var _target_health: ProgressBar
 var _target_detail: Label
+const CastBar = preload("res://scripts/integration_c/campaign_cast_bar.gd")
+var _cast_bar: CastBar
+var _observer_position := Vector3.INF
 const AffixBadges=preload("res://scripts/ui/target_affix_badges.gd")
 var _target_affixes:AffixBadges
 const GuardianStatus=preload("res://scripts/ui/guardian_status.gd")
@@ -139,6 +142,8 @@ func _ready() -> void:
 	_target_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_target_detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	target_stack.add_child(_target_detail)
+	_cast_bar = CastBar.new()
+	target_stack.add_child(_cast_bar)
 	_target_affixes=AffixBadges.new()
 	target_stack.add_child(_target_affixes)
 	_guardian_status=GuardianStatus.new()
@@ -321,6 +326,7 @@ func clear_ground_loot()->void:
 	if is_instance_valid(_ground_loot):_ground_loot.clear()
 
 func refresh(player, session, remaining: int, loot_mode: String = "demo", workshop_gold: int = -1, safe_zone: bool = false,delta:float=-1.0) -> void:
+	_observer_position = player.global_position if player is Node3D and player.health.current>0 else Vector3.INF
 	if is_instance_valid(shared_combat_bar):
 		_shared_left-=maxf(0.0,delta)
 		if _shared_left<=0.0 or delta<0.0:
@@ -471,6 +477,7 @@ func set_expedition(value: String) -> void:
 	if expedition_label.text!=value:expedition_label.text = value
 
 func show_target(info: Dictionary) -> void:
+	_cast_bar.set_snapshot(info,_observer_position)
 	_target_panel.visible = not info.is_empty()
 	if info.is_empty():
 		_target_affixes.set_ids([])
@@ -484,7 +491,7 @@ func show_target(info: Dictionary) -> void:
 	_target_name.tooltip_text=_target_name.text+(" · "+str(info.affixes) if not str(info.get("affixes","")).is_empty() else "")
 	_target_health.max_value = info.maxHp
 	_target_health.value = info.hp
-	_target_detail.text = "%d / %d%s%s%s" % [info.hp,info.maxHp," · Escudo %d"%int(info.get("shield",0)) if int(info.get("shield",0))>0 else ""," · Aura" if info.get("aura",false) else (" · Líder" if info.get("leader",false) else "")," · ¡Aviso!" if info.windup else ""]
+	_target_detail.text = "%d / %d%s%s%s" % [info.hp,info.maxHp," · Escudo %d"%int(info.get("shield",0)) if int(info.get("shield",0))>0 else ""," · Aura" if info.get("aura",false) else (" · Líder" if info.get("leader",false) else "")," · ¡Aviso!" if info.windup and not _cast_bar.visible else ""]
 	if float(info.get("elementalFraction",0.0))>0.0:
 		_target_detail.text+=" · "+str(info.get("damageType",""))
 	_target_detail.add_theme_color_override("font_color",Color("#efae79") if info.windup else Style.MUTED)

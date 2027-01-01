@@ -248,7 +248,11 @@ func confirmed_affix_ids()->Array[String]:
 	return result
 
 func inspection() -> Dictionary:
-	return {"name":display_name,"archetype":creature_content.get("archetype",encounter_profile.get("archetype","jefe" if boss else "normal")),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes),"affixIds":confirmed_affix_ids(),"guardianId":str(creature_content.get("creatureId","")) if boss and phases_enabled and health.alive() else "","phasePulse":_phase_pulse_attack and state==State.WINDUP}
+	var info := {"name":display_name,"archetype":creature_content.get("archetype",encounter_profile.get("archetype","jefe" if boss else "normal")),"level":creature_content.get("level",0),"hp":health.current,"maxHp":health.maximum,"boss":boss,"attack":attack_label(),"windup":state == State.WINDUP,"shield":shield_remaining,"shieldMax":shield_capacity,"leader":regional_leader,"aura":aura_active(),"phase":phase_stage+1 if phases_enabled else 0,"damageType":damage_channel.label,"elementalFraction":damage_channel.fraction,"affixes":EliteAffixes.label(elite_affixes),"affixIds":confirmed_affix_ids(),"guardianId":str(creature_content.get("creatureId","")) if boss and phases_enabled and health.alive() else "","phasePulse":_phase_pulse_attack and state==State.WINDUP}
+	# A value-only copy for the HUD. Never expose the mutable combat plan.
+	if state==State.WINDUP and timer>0 and health.alive() and not attack_plan.is_empty():
+		info["cast"] = {"remaining":timer,"duration":_windup_duration,"plan":attack_plan.duplicate()}
+	return info
 
 
 # Session-only V2 snapshot: no attack plan, target, timers or status effects
