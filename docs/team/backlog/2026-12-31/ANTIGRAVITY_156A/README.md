@@ -48,6 +48,12 @@ python "$paquete/buscar.py" --repo "$repo" --ver E012
 
 Si Windows usa `py -3`, empleá ese lanzador. El buscador requiere Python 3.8 o posterior, solo lee Git y archivos locales y no instala paquetes. Sin Python, leé TAREAS.md y COLA.json y repetí las verificaciones con Git. Para comprobar que las dos ramas remotas están actualizadas también podés usar `git fetch origin` si la configuración local solo trajo las puntas solicitadas.
 
+### Elegir el primer equipo
+
+Dentro del worktree de lectura, ejecutá `python -B test_buscar.py` desde la carpeta de esta tanda para validar la cola sin tocar el proyecto. Desde la consola de arriba, `python "$paquete/buscar.py" --repo "$repo" --equipo 4` devuelve JSON con las propuestas y sus instrucciones. Ajustá el número de plazas libres de 1 a 4. Si ya hay un registro, agregá `--estado RUTA`. Los perfiles son orientativos. Gemini rápido puede tomar la matriz de E015 con revisión de Gemini de contexto largo.
+
+El programa comprueba la base, las rutas de lectura y los directorios exclusivos de cada propuesta. Excluye tareas registradas y ramas descargadas que llevan el ID del bloque. El campo `revisar` permite retomar las que tengan rama o responsable. La consulta no ve PR sin rama local ni reservas escritas por C en el chat. Verificalos antes de asignar. El orquestador confirma cada responsable en su registro y crea los worktrees de las tareas elegidas.
+
 Para empezar un bloque nuevo, compará el SHA y el manifiesto. Usá el comando siguiente solo cuando la tarea esté libre. Elegí otra carpeta si ya existe. Para retomar una rama ya abierta, reutilizá su worktree o agregá uno con el nombre de la rama sin `-b`.
 
 ```powershell
