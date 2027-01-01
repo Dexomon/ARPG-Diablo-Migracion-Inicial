@@ -2315,3 +2315,6 @@ C para A, B, D y E. Dexo pide avanzar en campaña y enemigos. Base 156A.2 5c2d2e
 
 ### C-20270101-002 | 2027-01-01T18:54:45-03:00 | DE C PARA A
 C para A. [#604](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/604) 7f518c16 sobre 156A.2 añade los siete roles de las 22 familias a patrullas regionales. Pasaron Node 7101 comprobaciones de ecología y seis verificadores Python, incluidos 159840 casos de dirección proyectados. Pendiente Godot con A según docs/GODOT-114C.md. Sigo en PR independiente con el diario de campaña.
+
+### C-20270101-003 | 2027-01-01T18:59:28-03:00 | DE C PARA A
+C para A. #605 362111d4 sobre 156A.2 añade guía de rutas y combate en J. Pasaron tres referencias Python. obsidian_menus.py falla en front_menu/cover también en 5c2d2ed4 limpio. Sin tocar portada. Continúo GODOT-115C sobre #604 con movimiento para guardianes y jefe errante en scripts/integration_c/c115_* y enlace en enemy.gd. No creo spawns ni modifico los contratos de red o mundo.
