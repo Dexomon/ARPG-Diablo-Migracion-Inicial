@@ -2937,6 +2937,11 @@ func _clear_campaign_context() -> void:
 	_campaign_context_revision += 1
 	_campaign_sent.clear()
 
+func campaign_guide_origin() -> String:
+	if interior_view != null: return interior_view.layout.id
+	if region_journey != null: return region_journey.zone()
+	return "town"
+
 func _campaign_snapshot() -> Dictionary:
 	if campaign == null: return {}
 	var services: Array = []

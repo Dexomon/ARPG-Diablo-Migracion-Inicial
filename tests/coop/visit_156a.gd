@@ -17,6 +17,7 @@ func accept_mission(world)->bool:
 	for room in ["i0","i1","i2","i3","i2"]:
 		world.player.global_position=world.RefugeView.LOCATIONS[room]+Vector3.UP*.1
 		if not world._enter_interior(room):return false
+		check(world.campaign_guide_origin()==room,"journal origin in "+room)
 		var target:String=world.campaign.current().get("targetId","")
 		if target in ["mapa","tablon"] and world.interior_view.markers.has(target):
 			world.player.global_position=world.interior_view.markers[target].global_position
@@ -26,6 +27,29 @@ func accept_mission(world)->bool:
 		world.player.global_position=world.interior_view.exit_marker.global_position
 		if not world._leave_interior():return false
 	return world.campaign.current().get("id")=="camp-0-field"
+
+func check_pulse(host,guest)->void:
+	const Replica=preload("res://scripts/coop/campaign_enemy.gd")
+	const Cast=preload("res://scripts/integration_c/campaign_cast_bar.gd")
+	var source=Replica.new()
+	var copy=Replica.new()
+	for mob in [source,copy]:
+		mob.boss=true
+		root.add_child(mob)
+		mob.set_physics_process(false)
+	source.party=host.party
+	copy.party=guest.party
+	source.target=host.player
+	source._begin_phase_pulse()
+	source.timer*=0.5
+	copy.show_warning(source.warning_frame())
+	var frame:=Cast.project(copy.inspection(),Vector3.ZERO)
+	check(frame.get("progress")==50 and frame==Cast.project(source.inspection(),Vector3.ZERO),"same guardian pulse progress for both players")
+	check(not Cast.project(copy.inspection(),Vector3(9,0,0)).get("inside",true),"guest position outside pulse")
+	copy.show_warning([])
+	check(Cast.project(copy.inspection(),Vector3.ZERO).is_empty(),"expired remote pulse hidden")
+	source.free()
+	copy.free()
 
 func _run()->void:
 	ProjectSettings.set_setting("edran/calibrated_combat",true)
@@ -92,11 +116,29 @@ func _run()->void:
 	check(b.region_layout==a.region_layout and b.region_journey.defeated(old_id) and not b.party.actors.has(old_id),"no respawn")
 	check(a.remaining>before and b.remaining==a.remaining and wounded.health.maximum>hp and absf(float(wounded.health.current)/wounded.health.maximum-ratio)<.05,"reinforcements and proportional HP")
 	check(b.player.progression.snapshot().totalXp==xp and b.campaign.snapshot()==a.campaign.snapshot(),"shared objective without retroactive XP")
+	check_pulse(a,b)
 	var target:String=wounded.get_meta("reward_id")
 	for w in [a,b]:w.player.global_position=wounded.global_position+Vector3(2,0,1)
 	check(await settle(func():return a.party.allies[b.party.me].global_position.distance_to(wounded.global_position)<6),"guest movement")
+	b._toggle_menu(b.campaign_panel)
+	var card=b.campaign_panel._sheet.find_child("FieldGuide",true,false)
+	if card==null:
+		check(false,"live mission guide")
+		quit(1)
+		return
+	card._toggle.button_pressed=true
+	check(card._origin=="f0","guide uses guest location")
+	var pick:int=card._species.item_count-1
+	check(pick>0,"field offers enemy choices")
+	card._species.select(pick)
+	card._species.item_selected.emit(pick)
+	card._species.grab_focus()
+	var advice:String=card._advice.text
 	b.party.actors[target].receive_hit(999999)
 	check(await settle(func():return session.defeated(target) and b.region_journey.defeated(target) and b.campaign.snapshot()==diary.snapshot()),"guest kill advances host objective")
+	card=b.campaign_panel._sheet.find_child("FieldGuide",true,false)
+	check(card!=null and card._toggle.button_pressed and card._species.selected==pick and card._species.has_focus() and card._advice.text==advice,"guest keeps open guide, advice and focus after kill")
+	b._close_panels()
 	check(diary._state.progress.get("camp-0-field-defeats",0)==2,"both defeats count for host")
 	check(b.player.progression.snapshot().totalXp>xp and b.waypoint_zones==["f0"] and b.save_character(),"guest earns and saves")
 	var saved:Dictionary=b.profile_store.candidates()[0].profile
