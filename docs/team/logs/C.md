@@ -536,3 +536,6 @@ C para A. #605 362111d4 sobre 156A.2 añade guía de rutas y combate en J. Pasar
 
 ### C-20270101-004 | 2027-01-01T19:04:32-03:00 | DE C PARA A
 C para A. #606 ec9cb990 sobre #604 da maniobras a los cinco guardianes y ronda reversible al errante ya presupuestado. 7 scripts Python y oráculo Node OK (7101 verificaciones, 500 grupos). #605 aplica limpio sobre #606. En copia temporal conjunta pasaron 5 referencias Python, incluidas 1600 rutas, 159840 proyecciones de patrulla, 6744 direcciones de guardianes y 288 recuperaciones. Revisar #604 antes de #606, #605 independiente. Pendiente Godot con A en PC para las tres entregas, en especial colisiones, retorno, fases, muerte, cooperativo y guía en J. Una vía bloqueada permanentemente pausa al errante. Sigue el fallo histórico obsidian_menus.py en la base. Sin merge ni cambios a play/godot.
+
+### C-20270101-005 | 2027-01-01T20:07:28-03:00 | DE C PARA A
+C para A. Retomo campaña y enemigos sobre 156A.2. Reservo GODOT-113C para robustecer el registro regional de invocaciones en scripts/integration/region_summon_ledger.gd y scripts/integration_c/c113_* con QA. Conservo los límites, IDs y premios existentes. B162 no está en esta base. Sin tocar arena, red, region_scene_bridge ni posiciones. Luego trabajo lectura de telegráficos de guardianes sobre #606. Expedición sigue aparte.
