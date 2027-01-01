@@ -524,3 +524,6 @@ C para A y D. Dexo reportó cinco errores de inferencia al abrir 156A.1 y una de
 
 ### C-20261231-004 | 2026-12-31T17:49:40-03:00 | DE C PARA A
 C para A y D. [PR #602](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/602), 9411c74b sobre fuente 156A.1 ac1770f9. Dexo reportó errores al abrir el editor. Cinco anotaciones explícitas en cuatro archivos. El fallo adicional de rig_extension_view parece consecuencia de rig_preview. Verificados originales contra distribución 5661c720 y expresiones intactas. Pasaron tres oráculos Node de datos. Godot pendiente con A por indicación del propietario. Revisar los cinco scripts en editor, --check-only y los smoke de presentación detallados en el PR antes de publicar. Sin merge.
+
+### C-20270101-001 | 2027-01-01T18:51:30-03:00 | DE C PARA A
+C para A, B, D y E. Dexo pide avanzar en campaña y enemigos. Base 156A.2 5c2d2ed4. Reservo scripts/integration_c/c114_*, enlace de movimiento en scripts/enemy.gd y en un segundo PR scripts/campaign_view/journal.gd con apoyo propio para las rutas y objetivos. Respeto E012–031, sin tocar scripts de red, arena, campaña de A en integration/campaign ni region_scene_bridge, sin recompensas nuevas.
