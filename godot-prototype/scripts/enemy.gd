@@ -20,6 +20,8 @@ var feedback = Feedback.new()
 enum State { IDLE, CHASE, WINDUP, RECOVERY, DEAD }
 var health = Health.new()
 var visual = Visual.new()
+const PackTactics = preload("res://scripts/integration_c/c114_pack_tactics.gd")
+var _pack_tactics: PackTactics
 const Bestiary = preload("res://scripts/bestiary_c/look.gd")
 const BeastArt = preload("res://scripts/expeditions_c/beast_art.gd")
 const EnemyMotion = preload("res://scripts/expeditions_c/enemy_motion.gd")
@@ -368,6 +370,10 @@ func _ready() -> void:
 	attack_spec = Attacks.spec(str(creature_content.get("patternId","")),boss)
 	_family=EnemyMotion.family(str(creature_content.get("creatureId","")),boss)
 	reach = attack_spec.range
+	if "/roam/" in spawn_id and not boss and not has_meta("campaign_elite_id"):
+		var order := PackTactics.new()
+		if order.configure(spawn_id,creature_content,regional_leader):
+			_pack_tactics = order
 	# The new meshes carry their own helmets and crowns. Keep the rank
 	# markers from BeastArt and the entire prior look if art is unavailable.
 	asset = Bestiary.resolve(asset)
@@ -446,6 +452,10 @@ func _resolve_attack() -> bool:
 	state = State.RECOVERY
 	timer = 1.2 if _phase_pulse_attack else attack_spec.recovery
 	_phase_pulse_attack=false
+	if _pack_tactics!=null and skill_stun<=0 and is_instance_valid(target) and target.health.alive():
+		var gap := target.global_position-global_position
+		gap.y = 0
+		_pack_tactics.after_attack(self,gap,effective_move_speed(),hit)
 	return hit
 
 ## Only Arena calls this at the regional population tick. Hysteresis keeps
@@ -466,6 +476,7 @@ func update_region_dormancy(observer: Vector3) -> bool:
 	if boss or busy or not is_physics_processing() or distance_squared<=REGION_SLEEP_DISTANCE*REGION_SLEEP_DISTANCE:
 		return false
 	_region_dormant=true
+	if _pack_tactics!=null: _pack_tactics.reset()
 	_reset_strike()
 	_vamp_elapsed=0.0
 	if is_instance_valid(_affix_label):_affix_label.hide()
@@ -544,10 +555,12 @@ func _idle_motion(_delta: float) -> Vector3:
 	return Vector3.ZERO
 
 func _open_approach(offset: Vector3) -> Vector3:
+	if _pack_tactics!=null:
+		return _pack_tactics.approach(self,offset,target.velocity,reach)
 	return offset
 
 func _recovery_motion() -> Vector3:
-	return Vector3.ZERO
+	return _pack_tactics.recovery() if _pack_tactics!=null else Vector3.ZERO
 
 func _pose(delta: float) -> void:
 	# Local angles on the presentation parent preserve animation tracks,
@@ -574,6 +587,7 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD: return
 	_ground_body()
 	if not is_instance_valid(target) or not target.health.alive():
+		if _pack_tactics!=null: _pack_tactics.reset()
 		# An interrupted chase can lose the target before the first gesture.
 		velocity = Vector3.ZERO
 		if state != State.IDLE or not _gesture.is_empty() or not visual.position.is_zero_approx():
@@ -592,6 +606,11 @@ func _physics_process(delta: float) -> void:
 	var offset: Vector3 = target.global_position - global_position
 	offset.y = 0
 	var distance := offset.length()
+	if _pack_tactics!=null:
+		if distance>REGION_RETAIN_DISTANCE or skill_stun>0:
+			_pack_tactics.reset()
+		elif state!=State.IDLE or distance<=REGION_ACQUIRE_DISTANCE or _regional_engaged:
+			_pack_tactics.tick(delta,target.get_instance_id())
 	_tick_vampiric(delta,distance)
 	# Leave ongoing attacks/status timers intact, but skip distant idle actors.
 	if has_meta("region_spawn_id") and distance > 32 and state in [State.IDLE,State.CHASE]:
