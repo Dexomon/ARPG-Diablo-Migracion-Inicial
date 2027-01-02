@@ -148,6 +148,7 @@ func _open_friends()->void:
 	_dismiss.text="Volver · Esc"
 	friends.show()
 	friends.refresh()
+	friends.focus_first()
 
 func _open_settings() -> void:
 	_reset_return()

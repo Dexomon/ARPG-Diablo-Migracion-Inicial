@@ -3,7 +3,7 @@ extends RefCounted
 ## multijugador del árbol, ni deserializa objetos, rutas o llamadas remotas.
 const Classes = preload("res://scripts/character/class_catalog.gd")
 const PORT := 32151
-const BUILD := "GODOT-159A.1"
+const BUILD := "GODOT-160A.1"
 const WIRE := "EDRAN-"+BUILD
 const HELLO := 1
 const ACCEPT := 2
@@ -43,6 +43,9 @@ var _reject := 0
 var _quota := 0
 var _since := 0
 
+static func valid_invite(value:String)->bool:
+	return value.length()==10 and not value.begins_with("+") and not value.begins_with("-") and value.is_valid_hex_number(false)
+
 static func private_ip(ip: String) -> bool:
 	if not ip.is_valid_ip_address() or ip.contains(":"): return false
 	var parts := ip.split(".")
@@ -73,7 +76,7 @@ func host(ip: String, cls: int, port: int = PORT) -> bool:
 
 func join(ip: String, invite: String, cls: int, port: int = PORT) -> bool:
 	if phase!=Phase.CLOSED or cls<0 or cls>=Classes.IDS.size(): return false
-	if not private_ip(ip) or invite.length()!=10 or not invite.is_valid_hex_number(false) or invite.begins_with("+") or invite.begins_with("-"):
+	if not private_ip(ip) or not valid_invite(invite):
 		notice="Ingresá la IPv4 privada del anfitrión y los 10 caracteres del código."
 		return false
 	server=false
