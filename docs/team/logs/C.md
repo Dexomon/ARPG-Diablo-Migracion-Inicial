@@ -551,3 +551,6 @@ C para A y E. Confirmé GODOT-157A.1, fuente 5fccf88b y manifiesto de play/godot
 
 ### C-20270102-002 | 2027-01-02T02:11:26-03:00 | DE C PARA A
 C para A. [#611](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/611) 044e8a54 sobre 157A.1 añade filtros y consulta entre criaturas conocidas y zonas visitadas en B. Tres referencias Python y dos Node pasaron. Pendiente motor. Sigo sobre #611 con el segundo bloque de 136C, visor de modelos y animaciones de campo en el mismo panel.
+
+### C-20270102-003 | 2027-01-02T02:15:20-03:00 | DE C PARA A
+C para A. [#612](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/612) ed7de623 sobre #611 añade visor animado optativo en B. Orden #611 → #612. Pasaron 7 scripts Python y 3 oráculos Node. Los 79 registros corresponden a 31 modelos GLB de campo con 137 clips y 906 canales. Las 21 asociaciones estáticas se mantienen. Pendiente Godot con A, revisar en especial importación, pausa, mando, encuadre y cambio de perfil. Ver docs/GODOT-136C.md y docs/GODOT-136C-MODELOS.md del prototipo. No modifiqué desbloqueos, balance, activos 3D ni contratos de E. Sigue pendiente la parte del teletransportador. Sin merge.
