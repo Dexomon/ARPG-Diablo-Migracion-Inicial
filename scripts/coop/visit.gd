@@ -102,11 +102,21 @@ func _update_story(data:Array)->void:
 	if arena.campaign.tracked==story.current().get("id",""):story.tracked=arena.campaign.tracked
 	arena.campaign=story
 	if arena._world_session!=null:arena._world_session.campaign=story
+	var destinations_changed: bool = arena.waypoint_zones!=data[2] or arena.settlement_transit!=data[3]
 	arena.waypoint_zones=data[2]
 	arena.settlement_transit=data[3]
 	if arena.campaign_panel.panel.visible:arena.campaign_panel.refresh_visit()
 	arena._update_waypoint_appearance()
 	arena._update_waypoint_maps()
+	# Refresh both authorities only when travel state changed. An unrelated
+	# kill must not reset a selection or interrupt a confirmation.
+	if destinations_changed and is_instance_valid(arena.waypoint_panel) and arena.waypoint_panel.panel.visible:
+		arena.waypoint_panel.refresh(true)
+
+# A reserved seat only needs the public journal. A transition or dungeon
+# blocks new arrivals, but must not drop updates for a returning player.
+func _resume_journal()->Array:
+	return _journal() if is_instance_valid(arena) and arena.campaign!=null else []
 
 func _describe()->Dictionary:
 	if not is_instance_valid(arena) or not arena._can_visit():return {}
