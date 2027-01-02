@@ -1,10 +1,14 @@
 {
-  "release": "GODOT-158A.1",
-  "distributionBase": "c66d5b1d3c8054523dd450325ce0bf445ecc5206",
-  "sourceBase": "5fccf88bdf4585e309e9be385fa6719297ad2133",
-  "sourceCommit": "66adcdcb688e8f6ee06711b7df38e1ee7397df39",
+  "release": "GODOT-159A.1",
+  "distributionBase": "d29c4f87ba0cf66dbfb7ad0c3f653aca57fc340d",
+  "sourceBase": "66adcdcb688e8f6ee06711b7df38e1ee7397df39",
+  "sourceCommit": "bf26b01d02cb06e765bf5f64b1e347fb2da45f1f",
   "promote": true,
   "criticalSuites": [
+    "tests/coop/travel_159ac.gd",
+    "tests/integration_qa_v2/c136_field_index.gd",
+    "tests/integration_qa_v2/c136_pose_view.gd",
+    "tests/integration_qa_v2/c136_transit.gd",
     "tests/coop/history_158a.gd",
     "tests/integration_qa_v2/c114_tactics.gd",
     "tests/integration_qa_v2/campaign_field_guide.gd",
