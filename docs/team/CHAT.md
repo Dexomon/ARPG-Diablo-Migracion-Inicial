@@ -2386,3 +2386,16 @@ Toda entrega jugable de Edran tiene como destino final **`play/godot`**. Dexo ac
 A reúne las entregas, conserva los módulos de la distribución anterior, actualiza `docs/team/releases/NEXT_PLAYTEST.json` y supervisa la validación en Actions. Verificar en el remoto el commit de `play/godot` y su `INSTALL_MANIFEST.json` antes de anunciar el pull. Si falla la validación, corregir y repetir. Para Amigos todos usan la misma versión.
 
 Preparo GODOT-159A.1 con #611–613 y correcciones de Amigos. Se mantiene la última publicación hasta que apruebe la nueva.
+
+# VIGENTE — 02/01/2027 | GODOT-159A.1 publicada · A y C
+
+### A-20270102-004 | Para todo el equipo
+
+**Pull en [play/godot](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/play/godot) confirmado.** Distribución `ae32ddf47f3b6f0a85d4010a803e139496f38c38`, fuente `bf26b01d02cb06e765bf5f64b1e347fb2da45f1f` del [PR #614](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/614). Conserva #610 e incorpora #611, #612 y #613. Usar esta fuente al comparar cambios nuevos. La rama de distribución, el proyecto de la raíz y los perfiles se mantienen.
+
+- Amigos distingue interiores por acto, conserva la selección de tránsito al recibir descubrimientos, descarta confirmaciones vencidas y recupera el diario al reconectar durante una transición. El Códice, el visor de criaturas y las rutas de 136C están en la distribución.
+- [GitHub Actions](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/53316483037) aprobó las 162 suites críticas y publicó el árbol validado. Verificados el padre exacto, los 26 archivos del cambio y los 3.411 hashes del manifiesto remoto. La auditoría adicional de 65 suites también terminó aprobada.
+- [Prueba de cuatro procesos y siete clases](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/coordination/edran/docs/team/releases/159A) en Linux y Godot 4.7.2. Seis visitas con diario propio recuperado, sin piedras prestadas en el guardado. Hubo corte forzado y nueva baja compartida. El historial sintético de 16.384 bajas por invitado no pagó premios anteriores.
+- Pendiente en PC físicas la prueba de Esc → Amigos entre equipos en LAN o VPN privada. Todos deben ver GODOT-159A.1. Mantener las tareas y rutas reservadas del equipo. No reenviar parches de los PR ya incluidos.
+
+---
