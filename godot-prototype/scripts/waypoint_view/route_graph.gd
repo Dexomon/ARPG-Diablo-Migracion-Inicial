@@ -1,6 +1,8 @@
 extends Control
 const Jade = preload("res://scripts/ui/obsidian/skin.gd")
 const Chart = preload("res://scripts/ui/obsidian/cartography.gd")
+const Guide = preload("res://scripts/integration_c/c136_transit_guide.gd")
+var _route: Array[String] = []
 var _chosen := ""
 var _discovered := {}
 ## Schematic of the catalog topology, NOT a physical map nor travel authority.
@@ -48,7 +50,8 @@ func _arrange()->void:
 		b.size=Vector2(w,h)
 	queue_redraw()
 
-func render(act:int, rows:Dictionary, selection:String)->void:
+func render(act:int, rows:Dictionary, selection:String, current:String="", path:Array[String]=[])->void:
+	_route = path.duplicate()
 	_act=clampi(act,0,4)
 	_chosen = selection
 	_discovered.clear()
@@ -56,13 +59,9 @@ func render(act:int, rows:Dictionary, selection:String)->void:
 		var b:Button=_buttons[k];var id:=_id(k)
 		var r:Dictionary=rows.get(id,{})
 		var label:String=World.display_name(id.trim_prefix("waypoint/"),true)
-		var state:="Sin datos"
-		if not r.is_empty():
-			if not r.waypoint.destinationSupported: state="Sin tránsito"
-			elif r.allowed: state="Disponible"
-			elif r.unlocked: state="Activado"
-			elif r.discovered: state="Inactivo"
-			else: state="Sin descubrir"
+		var state := Guide.stone(r,current)
+		if state=="Estás aquí": state="Aquí"
+		elif state=="Sin descubrir": state="Sin visitar"
 		b.text=label+"\n"+state
 		b.disabled=r.is_empty()
 		b.tooltip_text=("%s — %s"%[World.display_name(r.waypoint.zoneId),r.reason if not r.allowed else "Disponible"]) if not r.is_empty() else state
@@ -70,7 +69,7 @@ func render(act:int, rows:Dictionary, selection:String)->void:
 		var active: bool = r.get("allowed",false)
 		_discovered[k] = r.get("discovered",false) or r.get("unlocked",false)
 		var ink := Jade.JADE if active else (Jade.WHITE if _discovered[k] else Jade.SOFT)
-		var edge := Jade.JADE if active else Jade.LINE
+		var edge := Jade.GOLD if id=="waypoint/"+current else (Jade.JADE if active else Jade.LINE)
 		b.add_theme_stylebox_override("normal",Jade.box(Color("#102a23") if active else Jade.INK,edge,2))
 		b.add_theme_color_override("font_color",ink)
 	_arrange()
@@ -84,13 +83,21 @@ func _draw() -> void:
 		var a: Vector2 = POINTS[edge[0]]*size
 		var b: Vector2 = POINTS[edge[1]]*size
 		var known: bool = _discovered.get(edge[0],false) and _discovered.get(edge[1],false)
-		var ink := tint if known else Jade.SOFT
+		var first := _route.find(_id(edge[0]).trim_prefix("waypoint/"))
+		var last := _route.find(_id(edge[1]).trim_prefix("waypoint/"))
+		var on_path := known and first>=0 and last>=0 and absi(last-first)==1
+		var ink := Jade.GOLD if on_path else (tint if known else Jade.SOFT)
 		draw_line(a,b,Jade.INK,5.0,true)
 		if known:
-			draw_line(a,b,ink,2.0,true)
+			draw_line(a,b,ink,4.0 if on_path else 2.0,true)
 		else:
 			draw_dashed_line(a,b,Color(ink,.65),1.6,4.0)
 		var midpoint := a.lerp(b,.5)
+		if on_path:
+			var direction := a.direction_to(b)*(1.0 if first<last else -1.0)
+			var lateral := direction.orthogonal()*5.0
+			draw_colored_polygon(PackedVector2Array([midpoint+direction*7,midpoint-direction*4+lateral,midpoint-direction*4-lateral]),Jade.GOLD)
+			continue
 		draw_circle(midpoint,3.6,Jade.INK)
 		draw_circle(midpoint,2.0,ink)
 	for k in _buttons:
