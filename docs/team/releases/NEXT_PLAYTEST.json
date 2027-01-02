@@ -1,10 +1,11 @@
 {
-  "release": "GODOT-157A.1",
-  "distributionBase": "0df8c7d6467350c4691365294ab3d3fc5e566fdb",
-  "sourceBase": "5c2d2ed4f800c43f84bfac8a13a4049df1e17bd4",
-  "sourceCommit": "5fccf88bdf4585e309e9be385fa6719297ad2133",
+  "release": "GODOT-158A.1",
+  "distributionBase": "c66d5b1d3c8054523dd450325ce0bf445ecc5206",
+  "sourceBase": "5fccf88bdf4585e309e9be385fa6719297ad2133",
+  "sourceCommit": "66adcdcb688e8f6ee06711b7df38e1ee7397df39",
   "promote": true,
   "criticalSuites": [
+    "tests/coop/history_158a.gd",
     "tests/integration_qa_v2/c114_tactics.gd",
     "tests/integration_qa_v2/campaign_field_guide.gd",
     "tests/integration_qa_v2/c115_guardian_steps.gd",
