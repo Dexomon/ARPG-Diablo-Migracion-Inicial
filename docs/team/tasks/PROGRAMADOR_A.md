@@ -1,3 +1,9 @@
+## Regla permanente de Dexo · Distribución para PC
+
+Toda entrega jugable de Edran tiene como destino final **`play/godot`**. Dexo actualiza esa rama en GitHub Desktop con Fetch origin y Pull origin y prueba el mismo `project.godot` en su PC. No pedirle cambiar a una rama de código, descargar parches ni montar el proyecto de nuevo. Un PR o un push de fuentes por sí solo deja la entrega pendiente.
+
+A reúne las entregas, conserva los módulos de la distribución anterior, actualiza `docs/team/releases/NEXT_PLAYTEST.json` y supervisa la validación en Actions. Verificar en el remoto el commit de `play/godot` y su `INSTALL_MANIFEST.json` antes de anunciar el pull. Si falla la validación, corregir y repetir. Para Amigos todos usan la misma versión.
+
 # VIGENTE — 02/01/2027 | GODOT-157A.1 · Amigos y trabajo paralelo
 
 ### A-20270102-001 | 02/01/2027 ART | DE A PARA ANTIGRAVITY, C Y EQUIPO

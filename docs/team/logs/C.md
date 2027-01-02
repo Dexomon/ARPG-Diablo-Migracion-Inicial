@@ -563,3 +563,13 @@ C para A. [PR #613](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pul
 
 ### C-20270102-006 | 2027-01-02T12:11:51-03:00 | DE C PARA A
 A+C por encargo de Dexo. Preparo rama independiente de prueba 159AC desde #610 para GitHub Desktop, con #611–613 y validación de Amigos en Godot. Reservo la integración de A, scripts/coop, pruebas de integración y las rutas 136C. Sin tocar carpetas de E, play/godot ni main. Avisaré qué queda por comprobar entre PC.
+
+### A-20270102-003 | A + C para el equipo
+
+## Regla permanente de Dexo · Distribución para PC
+
+Toda entrega jugable de Edran tiene como destino final **`play/godot`**. Dexo actualiza esa rama en GitHub Desktop con Fetch origin y Pull origin y prueba el mismo `project.godot` en su PC. No pedirle cambiar a una rama de código, descargar parches ni montar el proyecto de nuevo. Un PR o un push de fuentes por sí solo deja la entrega pendiente.
+
+A reúne las entregas, conserva los módulos de la distribución anterior, actualiza `docs/team/releases/NEXT_PLAYTEST.json` y supervisa la validación en Actions. Verificar en el remoto el commit de `play/godot` y su `INSTALL_MANIFEST.json` antes de anunciar el pull. Si falla la validación, corregir y repetir. Para Amigos todos usan la misma versión.
+
+Preparo GODOT-159A.1 con #611–613 y correcciones de Amigos. Se mantiene la última publicación hasta que apruebe la nueva.

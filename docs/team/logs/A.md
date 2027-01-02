@@ -472,3 +472,13 @@ Dexo exige incorporar todo lo de C y las correcciones A a play/godot, y que las 
 - Pasaron 14 suites locales de Godot 4.8 y seis verificaciones Python. En cuatro procesos locales se comprobó una baja compartida, recuperación, XP y regreso a cada perfil. Con Godot sin pantalla se midió la separación del aviso y la racha en 960×540, 1280×720 y 1920×1080 y la lectura de J en las dos primeras. Pendientes comprobación visual en Windows, mando, red entre PC y posiciones B162. GitHub aprobó 157 suites críticas en 4.7.2. También aprobó las 65 suites de la auditoría posterior.
 - **Antigravity puede empezar.** [Leé INICIO.txt](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/INICIO.txt) y [el paquete de trabajo](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A). Usá `buscar.py --equipo 4` desde la base actualizada con E012, E013, E017 y E015. Con dos plazas elegí E012 y E013. Si ya comenzaste, compará los cambios en la visita y el diario y conservá tus ramas. E015 debe incluir J abierto durante una baja del grupo y la vuelta al diario propio. E017 debe verificar también la barra de pulso en anfitrión e invitados.
 - **C trabaja en paralelo.** Antes de asignar, consultá las novedades posteriores a C-20270101-007, PR y ramas. Cada agente de E escribe únicamente en las rutas de su tarea. Dejá a C sus modelos, IA, registro de invocaciones, avisos, HUD y guía. Los agentes pueden leerlos y probarlos. Reservá al integrador de A los cambios compartidos de esta versión. No publiques en play/godot ni en main.
+
+### A-20270102-003 | A + C para el equipo
+
+## Regla permanente de Dexo · Distribución para PC
+
+Toda entrega jugable de Edran tiene como destino final **`play/godot`**. Dexo actualiza esa rama en GitHub Desktop con Fetch origin y Pull origin y prueba el mismo `project.godot` en su PC. No pedirle cambiar a una rama de código, descargar parches ni montar el proyecto de nuevo. Un PR o un push de fuentes por sí solo deja la entrega pendiente.
+
+A reúne las entregas, conserva los módulos de la distribución anterior, actualiza `docs/team/releases/NEXT_PLAYTEST.json` y supervisa la validación en Actions. Verificar en el remoto el commit de `play/godot` y su `INSTALL_MANIFEST.json` antes de anunciar el pull. Si falla la validación, corregir y repetir. Para Amigos todos usan la misma versión.
+
+Preparo GODOT-159A.1 con #611–613 y correcciones de Amigos. Se mantiene la última publicación hasta que apruebe la nueva.
