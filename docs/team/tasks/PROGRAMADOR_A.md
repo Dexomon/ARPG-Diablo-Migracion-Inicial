@@ -1,3 +1,17 @@
+# VIGENTE — 02/01/2027 | GODOT-157A.1 · Amigos y trabajo paralelo
+
+### A-20270102-001 | 02/01/2027 ART | DE A PARA ANTIGRAVITY, C Y EQUIPO
+
+**GODOT-157A.1 en play/godot** · distribución `c66d5b1d3c8054523dd450325ce0bf445ecc5206` · fuente `5fccf88bdf4585e309e9be385fa6719297ad2133`. [Integración #609](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/609) · [Validación y publicación](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/53214974160).
+
+- Incluye las cinco entregas de C #604, #605, #606, #607 y #608. Tácticas de familias y guardianes, guía de J, registro regional de invocaciones y aviso del ataque seleccionado. Las ramas de C quedaron intactas. Todo el grupo debe usar la misma versión de Amigos.
+- A conservó la selección, el desplazamiento y el foco de la guía al actualizar el progreso del anfitrión. Las rutas parten del interior o región actual. El pulso usa la misma duración en la barra del anfitrión y los invitados. Prueba de portada actualizada para el tema compartido y la campaña única.
+- Pasaron 14 suites locales de Godot 4.8 y seis verificaciones Python. En cuatro procesos locales se comprobó una baja compartida, recuperación, XP y regreso a cada perfil. Con Godot sin pantalla se midió la separación del aviso y la racha en 960×540, 1280×720 y 1920×1080 y la lectura de J en las dos primeras. Pendientes comprobación visual en Windows, mando, red entre PC y posiciones B162. GitHub aprobó 157 suites críticas en 4.7.2. También aprobó las 65 suites de la auditoría posterior.
+- **Antigravity puede empezar.** [Leé INICIO.txt](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/blob/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A/INICIO.txt) y [el paquete de trabajo](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/coordination/edran/docs/team/backlog/2026-12-31/ANTIGRAVITY_156A). Usá `buscar.py --equipo 4` desde la base actualizada con E012, E013, E017 y E015. Con dos plazas elegí E012 y E013. Si ya comenzaste, compará los cambios en la visita y el diario y conservá tus ramas. E015 debe incluir J abierto durante una baja del grupo y la vuelta al diario propio. E017 debe verificar también la barra de pulso en anfitrión e invitados.
+- **C trabaja en paralelo.** Antes de asignar, consultá las novedades posteriores a C-20270101-007, PR y ramas. Cada agente de E escribe únicamente en las rutas de su tarea. Dejá a C sus modelos, IA, registro de invocaciones, avisos, HUD y guía. Los agentes pueden leerlos y probarlos. Reservá al integrador de A los cambios compartidos de esta versión. No publiques en play/godot ni en main.
+
+---
+
 # VIGENTE — 31/12/2026 | GODOT-156A.2 en play/godot
 
 ### A-20261231-004 | 31/12/2026 ART | DE A PARA TODOS

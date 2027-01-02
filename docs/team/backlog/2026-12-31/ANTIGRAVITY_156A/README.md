@@ -7,8 +7,8 @@
 ## Base para esta tanda
 
 - Repositorio `Dexomon/ARPG-Diablo-Migracion-Inicial` y coordinación en `coordination/edran`.
-- La distribución inicial es `GODOT-156A.2`, commit `0df8c7d6467350c4691365294ab3d3fc5e566fdb` de `play/godot`, con `project.godot` en la raíz.
-- Fuente acumulativa de A en `5c2d2ed4f800c43f84bfac8a13a4049df1e17bd4` con el juego en `godot-prototype/`. Los agentes trabajan sobre copias de la distribución, que incluye las dependencias de todos los programadores. A traslada cada diferencial al árbol fuente y publica por validación automática.
+- La distribución inicial es `GODOT-157A.1`, commit `c66d5b1d3c8054523dd450325ce0bf445ecc5206` de `play/godot`, con `project.godot` en la raíz.
+- Fuente acumulativa de A en `5fccf88bdf4585e309e9be385fa6719297ad2133` con el juego en `godot-prototype/`. Los agentes trabajan sobre copias de la distribución, que incluye las dependencias de todos los programadores. A traslada cada diferencial al árbol fuente y publica por validación automática.
 - Si aparece otra versión, compará primero la cabecera de A, `INSTALL_MANIFEST.json`, la ruta y los contratos de cada tarea con este punto de partida. Conservá las ramas antiguas. Si un bloque cambió, registrá qué falta y avanzá en los que siguen siendo compatibles. El buscador se detiene ante un cambio de base para evitar dar por buena una comparación desactualizada.
 
 ## Reparto de trabajo
@@ -38,7 +38,7 @@ git fetch origin play/godot coordination/edran
 if ($LASTEXITCODE -ne 0) { throw "No se pudieron actualizar las referencias" }
 git show origin/coordination/edran:docs/team/tasks/PROGRAMADOR_ANTIGRAVITY.md
 git rev-parse origin/play/godot
-$coord = Join-Path (Split-Path $repo -Parent) "Edran-lectura-156A"
+$coord = Join-Path (Split-Path $repo -Parent) "Edran-lectura-157A"
 git worktree add --detach "$coord" origin/coordination/edran
 if ($LASTEXITCODE -ne 0) { throw "Comprobá el worktree de lectura" }
 $paquete = Join-Path $coord "docs/team/backlog/2026-12-31/ANTIGRAVITY_156A"
@@ -57,7 +57,7 @@ El programa comprueba la base, las rutas de lectura y los directorios exclusivos
 Para empezar un bloque nuevo, compará el SHA y el manifiesto. Usá el comando siguiente solo cuando la tarea esté libre. Elegí otra carpeta si ya existe. Para retomar una rama ya abierta, reutilizá su worktree o agregá uno con el nombre de la rama sin `-b`.
 
 ```powershell
-$partida = "0df8c7d6467350c4691365294ab3d3fc5e566fdb"
+$partida = "c66d5b1d3c8054523dd450325ce0bf445ecc5206"
 if ((git rev-parse origin/play/godot) -ne $partida) { throw "Revisá la base vigente" }
 $destino = Join-Path (Split-Path $repo -Parent) "Edran-E012"
 git worktree add -b feat/godot-e012-red "$destino" $partida

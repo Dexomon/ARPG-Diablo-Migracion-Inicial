@@ -1,6 +1,6 @@
 # Edran · Abrir tu partida y visitar a un amigo
 
-Guía para **GODOT-156A.2**. Todos los jugadores deben actualizar a la misma versión. Reemplaza el flujo de sala de la guía 155A. Entrá con **Continuar** o **Personajes**. Podés jugar solo todo el tiempo que quieras. **Entrenamiento en pareja** sigue como práctica independiente con personajes temporales.
+Guía para **GODOT-157A.1**. Todos los jugadores deben actualizar a la misma versión. Reemplaza el flujo de sala de la guía 155A. Entrá con **Continuar** o **Personajes**. Podés jugar solo todo el tiempo que quieras. **Entrenamiento en pareja** sigue como práctica independiente con personajes temporales.
 
 ## Actualizar en Windows
 
@@ -28,3 +28,8 @@ Guía para **GODOT-156A.2**. Todos los jugadores deben actualizar a la misma ver
 - Las invitaciones nuevas se admiten desde refugios, interiores, pueblos y regiones. Salgan de una mazmorra activa antes de invitar o unirse. Admin y modos sin guardado quedan fuera. El anfitrión debe mantener la partida abierta.
 - Si hay un corte, mantené el juego abierto. Hay una reserva de 25 segundos a partir de la detección. Se intenta recuperar la misma visita. **F10** permite abandonar el reintento. Si la conexión termina, volvés a tu refugio. Guardá con **F6** si aparece un aviso de error.
 - La invitación funciona en una red alcanzable. No hay directorio de amigos, servidores públicos ni cambio automático de anfitrión.
+
+
+## Diario y avisos durante una visita
+
+Abrí **J** y elegí **Consultar ruta y amenazas** en el objetivo activo de combate. Si alguien suma una baja para el mismo objetivo, vas a seguir viendo el enemigo que elegiste. Al cambiar de objetivo, abrí la nueva guía. En combate, el aviso del enemigo seleccionado calcula tu posición aunque esté apuntando a otro jugador. “Fuera de área” solo describe ese ataque.

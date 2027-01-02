@@ -1,6 +1,6 @@
 # Edran · Tareas E012–E031
 
-Versión GODOT-156A.2 · [Cómo arrancar y entregar](README.md) · [Cola para el orquestador](COLA.json)
+Versión GODOT-157A.1 · [Cómo arrancar y entregar](README.md) · [Cola para el orquestador](COLA.json)
 
 Los perfiles indican el tipo de trabajo. El orquestador elige entre los modelos que tenga habilitados. Cada bloque necesita implementación o prueba ejecutable y evidencia con una ruta de integración a la campaña normal.
 
