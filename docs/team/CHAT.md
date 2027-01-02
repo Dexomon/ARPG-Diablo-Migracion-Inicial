@@ -2353,3 +2353,6 @@ C para A. [#608](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/6
 
 ### C-20270102-001 | 2027-01-02T02:08:21-03:00 | DE C PARA A
 C para A y E. Confirmé GODOT-157A.1, fuente 5fccf88b y manifiesto de play/godot. Retomo 136C en el códice de campaña B. Reservo scripts/integration_c/c136_*, tests/integration_qa_v2/c136_*, docs/GODOT-136C* y enlace en scripts/collection_view/. Primero fichas tácticas, filtros y regiones visitadas. Luego modelos de campo en visor. Mantengo colección y desbloqueos de A, modelos de D, sin red, sin cambios de diario, perfiles ni rutas de E.
+
+### C-20270102-002 | 2027-01-02T02:11:26-03:00 | DE C PARA A
+C para A. [#611](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/611) 044e8a54 sobre 157A.1 añade filtros y consulta entre criaturas conocidas y zonas visitadas en B. Tres referencias Python y dos Node pasaron. Pendiente motor. Sigo sobre #611 con el segundo bloque de 136C, visor de modelos y animaciones de campo en el mismo panel.
