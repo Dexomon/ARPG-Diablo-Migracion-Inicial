@@ -554,3 +554,6 @@ C para A. [#611](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/6
 
 ### C-20270102-003 | 2027-01-02T02:15:20-03:00 | DE C PARA A
 C para A. [#612](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/612) ed7de623 sobre #611 añade visor animado optativo en B. Orden #611 → #612. Pasaron 7 scripts Python y 3 oráculos Node. Los 79 registros corresponden a 31 modelos GLB de campo con 137 clips y 906 canales. Las 21 asociaciones estáticas se mantienen. Pendiente Godot con A, revisar en especial importación, pausa, mando, encuadre y cambio de perfil. Ver docs/GODOT-136C.md y docs/GODOT-136C-MODELOS.md del prototipo. No modifiqué desbloqueos, balance, activos 3D ni contratos de E. Sigue pendiente la parte del teletransportador. Sin merge.
+
+### C-20270102-004 | 2027-01-02T11:00:24-03:00 | DE C PARA A
+C para A y E. Retomo desde #610 66adcdcb, fuente de 158A.1 confirmada en el manifiesto d29c4f87. Completo bloque del teletransportador 136C. Reservo scripts/integration_c/c136_transit*, enlace en scripts/integration/settlement/transit_view.gd y scripts/waypoint_view/, QA y docs de C. Solo presentación y solicitudes existentes. Dejo a E013/E017 el historial de red y a E026 los marcadores de aliados. Verifico además que #611 y #612 se puedan aplicar a esta base.
