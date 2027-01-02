@@ -7,6 +7,9 @@ signal received(sender:int, event:Array)
 const Link = preload("res://scripts/coop/link.gd")
 const Look = preload("res://scripts/character/appearance.gd")
 const LIMIT := 4
+const MAX_PACKET_BYTES := 8192
+const MAX_PACKETS_PER_SECOND := 512
+const HISTORY_ROWS := 32
 const GRACE_MS := 25000
 const SILENCE_MS := 6000
 # In-game visits start independently of the cold-start protocol.
@@ -27,6 +30,7 @@ var _until:=0
 var _heartbeat:=0
 var _log:Array=[]
 var _cursor_kills:=0
+var _history_ready:=false
 # Transport IDs can change. Only the initial, authenticated roster supplies
 # hero data. Later position and membership updates fit a single datagram.
 var _profiles:Dictionary={}
@@ -168,7 +172,7 @@ func _lost(id:int)->void:
 func _send(id:int,data:Array,reliable:bool=true)->void:
 	if peer==null or id in _gone or peer.get_connection_status()!=MultiplayerPeer.CONNECTION_CONNECTED:return
 	var payload:=JSON.stringify(data).to_utf8_buffer()
-	if payload.size()>8192:return
+	if payload.size()>MAX_PACKET_BYTES:return
 	peer.set_target_peer(id)
 	peer.transfer_mode=MultiplayerPeer.TRANSFER_MODE_RELIABLE if reliable else MultiplayerPeer.TRANSFER_MODE_UNRELIABLE
 	peer.put_packet(payload)
@@ -281,6 +285,7 @@ func _retry()->void:
 	if peer!=null:peer.close()
 	peer=null
 	_gone.clear()
+	_history_ready=false
 	_retry_at=now+450
 
 func _dial(now:int)->void:
@@ -299,6 +304,32 @@ func _dial(now:int)->void:
 		return
 	me=peer.get_unique_id()
 	_deadline=now+3200
+
+# Reliable packets are ordered. Bound each batch by both encoded bytes and
+# receipt count. The offset includes the prefix committed before a reconnect.
+func _send_history(id:int,start:int)->void:
+	var offset:=start
+	while offset<_log.size():
+		var end:=mini(offset+HISTORY_ROWS,_log.size())
+		var batch:=["catchup",offset,_log.slice(offset,end)]
+		while JSON.stringify(batch).to_utf8_buffer().size()>MAX_PACKET_BYTES:
+			if end==offset+1:return
+			end=offset+((end-offset)>>1)
+			batch[2]=_log.slice(offset,end)
+		_send(id,batch)
+		offset=end
+	_send(id,["synced",_log.size()])
+
+func _receive_history(p:Array)->void:
+	if _history_ready:return
+	if p[0]=="synced":
+		_history_ready=p.size()==2 and number(p[1],_cursor_kills,_cursor_kills)
+		return
+	if p.size()!=3 or not number(p[1],_cursor_kills,_cursor_kills) or not p[2] is Array or p[2].size()>HISTORY_ROWS:return
+	for row in p[2]:
+		if not row is Array or row.size()!=3 or not row[0] is String or row[0].length()>160:return
+		if not _remember(row[0],["kill",row[1],row[2]]):return
+		if row[0]==here:received.emit(1,["retire",row[1],row[2]])
 
 func _resume(id:int,p:Array)->void:
 	if p.size()!=5 or p[0]!="resume" or p[1]!=Link.BUILD or not p[2] is String or not p[3] is String or p[3].length()>160 or not number(p[4],0,_log.size()):return
@@ -324,8 +355,7 @@ func _resume(id:int,p:Array)->void:
 		for dest in heroes:
 			if dest!=1:_send_profiles(dest)
 		_send(id,["journal",describe.call().get("journal",[])])
-	for offset in range(int(p[4]),_log.size(),8):
-		_send(id,["catchup",_log.slice(offset,offset+8)])
+	_send_history(id,int(p[4]))
 	_roster()
 
 func _send_profiles(dest:int)->void:
@@ -350,8 +380,7 @@ func _admit(id:int,p:Array)->void:
 	for dest in heroes:
 		if dest!=1:_send_profiles(dest)
 	# Ordered history is applied silently before the visitor can attack.
-	for offset in range(0,_log.size(),8):
-		_send(id,["catchup",_log.slice(offset,offset+8)])
+	_send_history(id,0)
 	_send(id,["welcome",world_seed,state])
 	_roster()
 
@@ -402,7 +431,7 @@ func _apply_party(p:Array)->void:
 	if seats.get(1)!=1 or seats.get(me)!=_own_seat:return
 	if recovering:
 		# The ordered assignment follows all missing defeat receipts.
-		if p[0]!="party" or places[me]!=here:return
+		if not _history_ready or p[0]!="party" or places[me]!=here:return
 		recovering=false
 		notice=""
 	_revision=int(p[2])
@@ -424,7 +453,7 @@ func _client(p:Array)->void:
 		_profiles=profiles
 		return
 	if live and not started and p[0]=="welcome" and p.size()==3 and number(p[1],0,4294967295) and p[2] is Dictionary:
-		if _ticket.is_empty() or not _profiles.has(me) or not _profiles.has(1):return
+		if not _history_ready or _ticket.is_empty() or not _profiles.has(me) or not _profiles.has(1):return
 		world_seed=int(p[1])
 		arrival=p[2]
 		heroes=_profiles.duplicate(true)
@@ -443,10 +472,8 @@ func _client(p:Array)->void:
 	if p[0]=="ticket" and not started and p.size()==2 and p[1] is String and p[1].length()==48:
 		_ticket=p[1]
 		return
-	if (recovering or (live and not started and not _ticket.is_empty())) and p[0]=="catchup" and p.size()==2 and p[1] is Array and p[1].size()<=8:
-		for row in p[1]:
-			if row is Array and row.size()==3 and row[0] is String:
-				if _remember(row[0],["kill",row[1],row[2]]) and row[0]==here:received.emit(1,["retire",row[1],row[2]])
+	if (recovering or (live and not started and not _ticket.is_empty())) and p[0] in ["catchup","synced"]:
+		_receive_history(p)
 		return
 	if p[0]=="denied" and recovering:
 		stop("La reserva venció. Seguís en local.")
@@ -504,10 +531,13 @@ func _process(_delta:float)->void:
 		_counts.clear()
 	for i in range(192):
 		if peer==null or peer.get_available_packet_count()<=0:break
+		# Leave reliable host packets queued until the next processing window.
+		# Keep per-sender policing on the server for independent guests.
+		if me!=1 and int(_counts.get(1,0))>=MAX_PACKETS_PER_SECOND:break
 		var id:=peer.get_packet_peer()
 		var bytes:=peer.get_packet()
 		_counts[id]=int(_counts.get(id,0))+1
-		if bytes.size()>8192 or _counts[id]>512 or (me!=1 and id!=1):continue
+		if bytes.size()>MAX_PACKET_BYTES or _counts[id]>MAX_PACKETS_PER_SECOND or (me!=1 and id!=1):continue
 		var json:=JSON.new()
 		if json.parse(bytes.get_string_from_utf8())!=OK:continue
 		var p:Variant=json.data
