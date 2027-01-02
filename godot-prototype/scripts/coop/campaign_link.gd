@@ -77,7 +77,7 @@ func open(ip:String,hero:Dictionary,host:bool,key:String="",port:int=Link.PORT)-
 	_address=ip
 	_port=port
 	_card=card(hero)
-	if _card.is_empty() or (not host and (key.length()!=10 or not key.is_valid_hex_number())):return false
+	if _card.is_empty() or (not host and not Link.valid_invite(key)):return false
 	process_mode=PROCESS_MODE_ALWAYS
 	peer=ENetMultiplayerPeer.new()
 	peer.peer_disconnected.connect(func(id:int):_gone.append(id))
@@ -110,7 +110,10 @@ func invite(ip:String,hero:Dictionary,seed:int,port:int=Link.PORT)->bool:
 	return true
 
 func _goodbye()->void:
-	if not started or peer==null or recovering or peer.get_connection_status()!=MultiplayerPeer.CONNECTION_CONNECTED:return
+	# A visit may already have a seat while welcome is still in flight.
+	# The reliable leave follows the visit on the same ordered channel.
+	if not started and not (live and me!=1 and _sent):return
+	if peer==null or recovering or peer.get_connection_status()!=MultiplayerPeer.CONNECTION_CONNECTED:return
 	if me==1:
 		for id in heroes:
 			if id!=1:_send(id,["closed"])
@@ -366,13 +369,52 @@ func _send_profiles(dest:int)->void:
 	for id in heroes:rows.append([_seats[id],heroes[id]])
 	_send(dest,["profiles",rows])
 
-func _admit(id:int,p:Array)->void:
-	if p.size()!=4 or p[1]!=Link.BUILD or p[2]!=code or not p[3] is Dictionary:return
-	if heroes.size()+_reserved.size()>=LIMIT or _profiles.has(id) or not describe.is_valid():return
+# Only occupied and unexpired seats count. Never expose tickets or seat IDs.
+func capacity()->Dictionary:
+	var now:=Time.get_ticks_msec()
+	var held:=0
+	var next_ms:=GRACE_MS
+	for slot in _reserved.values():
+		var left:int=slot[0]-now
+		if left<=0:continue
+		held+=1
+		next_ms=mini(next_ms,left)
+	return {"free":maxi(0,LIMIT-heroes.size()-held),"reserved":held,"seconds":ceili(next_ms/1000.0) if held>0 else 0}
+
+func _expire_reservations(now:int)->void:
+	for key in _reserved.keys():
+		if now>=_reserved[key][0]:
+			if live:_profiles.erase(_reserved[key][1])
+			_reserved.erase(key)
+
+# Only local strings may reach the UI. Unknown reasons include older peers.
+static func denial_message(reason:Variant)->String:
+	if reason is String:
+		match reason:
+			"version":return "Versiones distintas. Actualicen play/godot en ambas PC y reinicien el juego."
+			"code":return "Código incorrecto. Pedí al anfitrión que copie la invitación actual."
+			"full":return "Sala llena. Ya hay cuatro jugadores."
+			"reserved":return "Sin plazas libres. Hay plazas reservadas para reconexión. Probá en unos segundos."
+			"busy":return "El anfitrión no puede recibir visitas ahora. Esperá a que vuelva al refugio o al campo."
+			"hero":return "No se pudo validar el personaje. Volvé al salón y revisá el perfil."
+			"state":return "No se pudo transferir el mapa del anfitrión. Conservás tu partida."
+	return "No se pudo entrar. Revisen la versión y la invitación."
+
+func _admit(id:int,p:Array)->String:
+	if p.size()!=4 or not p[1] is String or not p[2] is String:return "invalid"
+	if p[1]!=Link.BUILD:return "version"
+	if p[2]!=code:return "code"
+	# Do not reveal the room state until the shared invitation matches.
+	_expire_reservations(Time.get_ticks_msec())
+	if heroes.size()>=LIMIT:return "full"
+	if heroes.size()+_reserved.size()>=LIMIT:return "reserved"
+	if _profiles.has(id) or not describe.is_valid():return "busy"
+	if not p[3] is Dictionary:return "hero"
 	var hero:=card(p[3])
-	if hero.is_empty():return
+	if hero.is_empty():return "hero"
 	var state:Dictionary=describe.call()
-	if state.is_empty() or JSON.stringify(state).to_utf8_buffer().size()>8000:return
+	if state.is_empty():return "busy"
+	if JSON.stringify(state).to_utf8_buffer().size()>8000:return "state"
 	_waiting.erase(id)
 	_tickets[id]=Crypto.new().generate_random_bytes(24).hex_encode()
 	_last_seen[id]=Time.get_ticks_msec()
@@ -386,15 +428,17 @@ func _admit(id:int,p:Array)->void:
 	_send_history(id,0)
 	_send(id,["welcome",world_seed,state])
 	_roster()
+	return ""
 
 func _server(id:int,p:Array)->void:
 	if not heroes.has(id):
 		if not _waiting.has(id):return
 		if started:
-			if live and p[0]=="visit":_admit(id,p)
+			var reason:="invalid"
+			if live and p[0]=="visit":reason=_admit(id,p)
 			else:_resume(id,p)
 			if _waiting.has(id):
-				_send(id,["denied"])
+				_send(id,["denied",reason])
 				_waiting[id]=Time.get_ticks_msec()+350
 			return
 		if p.size()!=4 or p[0]!="join" or heroes.size()>=LIMIT:return
@@ -482,7 +526,8 @@ func _client(p:Array)->void:
 		stop("La reserva venció. Seguís en local.")
 		return
 	if p[0]=="denied" and not started:
-		stop("Revisá la versión y la invitación. El mundo puede estar lleno o en una mazmorra." if live else "Versión o invitación incorrecta.")
+		_sent=false
+		stop(denial_message(p[1] if p.size()==2 else null) if live else "Versión o invitación incorrecta.")
 	elif not live and not started and p[0]=="roster" and p.size()==4 and p[1] is Array and p[1].size()<=LIMIT and number(p[2],0,2147483647) and number(p[3],1,LIMIT):
 		var next:Dictionary={}
 		var places:Dictionary={}
@@ -519,6 +564,7 @@ func _process(_delta:float)->void:
 	if peer==null:return
 	if peer.get_connection_status()==MultiplayerPeer.CONNECTION_DISCONNECTED or (me!=1 and heroes.is_empty() and now>_deadline):
 		if started and me!=1:_retry()
+		elif live and me!=1:stop("Sin respuesta. Revisen la IPv4, la LAN o VPN privada y el permiso para UDP %d."%_port)
 		else:stop("No se pudo mantener la conexión.")
 		return
 	for id in _waiting.keys():
@@ -560,10 +606,7 @@ func _process(_delta:float)->void:
 	if me!=1:
 		_send(1,["ping"],false)
 		return
-	for key in _reserved.keys():
-		if now>=_reserved[key][0]:
-			if live:_profiles.erase(_reserved[key][1])
-			_reserved.erase(key)
+	_expire_reservations(now)
 	for id in heroes.keys():
 		if id==1:continue
 		if now-int(_last_seen.get(id,now))>SILENCE_MS:

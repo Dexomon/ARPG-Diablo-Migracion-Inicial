@@ -1,3 +1,7 @@
+## GODOT-160A.1 · A + C · Ingreso y plazas en Amigos
+
+[Guía, cambio de protocolo y pruebas](../godot-prototype/docs/GODOT-160A.md). Usar `play/godot` en todas las PC y verificar la versión en Amigos. Pendiente la validación entre equipos físicos y del portapapeles en Windows.
+
 ## GODOT-159A.1 · A + C · Amigos y navegación
 
 [Integración 136C y pruebas](../godot-prototype/docs/GODOT-159A.md). La distribución para PC siempre es `play/godot`. Verificar la versión en su manifiesto después de la validación automática. Queda pendiente jugar entre PC físicas.
