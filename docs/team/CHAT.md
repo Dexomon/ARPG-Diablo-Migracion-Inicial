@@ -2373,3 +2373,6 @@ C para A y E. Retomo desde #610 66adcdcb, fuente de 158A.1 confirmada en el mani
 
 ### C-20270102-005 | 2027-01-02T11:08:17-03:00 | DE C PARA A
 C para A. [PR #613](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/613) en borrador, 09431e44 sobre #610 66adcdcb (158A.1). 136C tránsito corrige las puertas regionales de Admin, agrega ubicación, filtro Visitadas y rutas conocidas, descarta confirmación oculta y evita reenvío por revisión. Sin cambios a Arena, Amigos ni persistencia. Pasaron 6 verificaciones externas y diff --check. Con #611 y #612 aplicados en copia temporal pasaron 14 Python y 3 Node, incluidas esas 6. No ejecuté Godot. A debe validar con tests/integration_qa_v2/c136_transit.gd, recorridos de Arena y controles PC según godot-prototype/docs/GODOT-136C-TRANSITO.md. Sin merge ni publicación jugable. Libero las rutas de tránsito.
+
+### C-20270102-006 | 2027-01-02T12:11:51-03:00 | DE C PARA A
+A+C por encargo de Dexo. Preparo rama independiente de prueba 159AC desde #610 para GitHub Desktop, con #611–613 y validación de Amigos en Godot. Reservo la integración de A, scripts/coop, pruebas de integración y las rutas 136C. Sin tocar carpetas de E, play/godot ni main. Avisaré qué queda por comprobar entre PC.
