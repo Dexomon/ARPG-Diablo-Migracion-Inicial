@@ -1,10 +1,12 @@
 {
-  "release": "GODOT-159A.1",
-  "distributionBase": "d29c4f87ba0cf66dbfb7ad0c3f653aca57fc340d",
-  "sourceBase": "66adcdcb688e8f6ee06711b7df38e1ee7397df39",
-  "sourceCommit": "bf26b01d02cb06e765bf5f64b1e347fb2da45f1f",
+  "release": "GODOT-160A.1",
+  "distributionBase": "ae32ddf47f3b6f0a85d4010a803e139496f38c38",
+  "sourceBase": "bf26b01d02cb06e765bf5f64b1e347fb2da45f1f",
+  "sourceCommit": "97228b39c16385119b04a85096904e03a84ccede",
   "promote": true,
   "criticalSuites": [
+    "tests/coop/invitation_160a.gd",
+    "tests/coop/lobby_160a.gd",
     "tests/coop/travel_159ac.gd",
     "tests/integration_qa_v2/c136_field_index.gd",
     "tests/integration_qa_v2/c136_pose_view.gd",
