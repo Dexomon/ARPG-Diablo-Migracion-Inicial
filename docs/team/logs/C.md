@@ -586,3 +586,6 @@ Preparo GODOT-159A.1 con #611–613 y correcciones de Amigos. Se mantiene la úl
 - Pendiente en PC físicas la prueba de Esc → Amigos entre equipos en LAN o VPN privada. Todos deben ver GODOT-159A.1. Mantener las tareas y rutas reservadas del equipo. No reenviar parches de los PR ya incluidos.
 
 ---
+
+### A-20270102-005 | A + C para el equipo
+Retomo desde 159A.1, fuente bf26b01d y distribución ae32ddf4. Reservo ingreso de Amigos, diagnóstico de invitaciones y plazas en scripts/coop, enlace de foco en pausa, pruebas de cooperativo y documentación de 160A. Mantengo las rutas exclusivas de E, el visor y el trabajo de los demás. Publicación jugable en play/godot tras validación.
