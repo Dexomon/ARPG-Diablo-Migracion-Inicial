@@ -125,7 +125,10 @@ func _ready()->void:
 	_go=Style.button(self,"Viajar",_dispatch)
 	_go.disabled=true
 
-func refresh()->void:
+func refresh(keep_selection:bool=false)->void:
+	var previous := _selected if keep_selection else ""
+	var previous_act := act.selected
+	var previous_regions := _regions.button_pressed
 	var fresh: Variant = snapshot.call() if snapshot.is_valid() else null
 	if not fresh is Dictionary or not fresh.get("stops") is Array or not fresh.get("revision") is int:
 		_model = {}
@@ -139,9 +142,19 @@ func refresh()->void:
 	for row in _model.get("stops",[]):
 		if row.here:
 			_locate.disabled = false
-			_locate_here()
-			return
-	_render()
+			break
+	if keep_selection and not _model.is_empty() and previous_act>=0:
+		act.select(previous_act)
+		_regions.set_pressed_no_signal(previous_regions and _regions.visible)
+		for row in _model.stops:
+			if row.id==previous and row.act==previous_act and (row.kind=="field" or (row.kind=="region")==_regions.button_pressed):
+				_selected=previous
+				break
+		_render()
+	elif not _locate.disabled:
+		_locate_here()
+	else:
+		_render()
 
 func _locate_here()->void:
 	for row in _model.get("stops",[]):
