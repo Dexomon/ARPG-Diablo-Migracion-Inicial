@@ -1,6 +1,8 @@
 extends CanvasLayer
 ## Vista de colección sin ledger/recompensas. Datos sólo de proveedor confiable.
 const Catalog := preload("res://scripts/collection_core/catalog.gd")
+const PoseView = preload("res://scripts/integration_c/c136_pose_view.gd")
+var _pose := PoseView.new()
 const Preview := preload("model_preview.gd")
 const TYPES := ["all","bestiary","discovery","campaign","page","title","achievement"]
 const TITLES := ["Todas","Bestiario","Descubrimientos","Campaña","Páginas","Títulos","Logros"]
@@ -16,7 +18,7 @@ var _status: Label
 var _title: Label
 var _detail: Label
 var _art: Label
-var _preview: SubViewportContainer
+var _preview: Preview
 var _progress: ProgressBar
 var _close: Button
 var _entries: Array[Dictionary]=[]
@@ -204,11 +206,19 @@ func _ensure() -> void:
 	open_link.pressed.connect(_go_to_link)
 	_preview=Preview.new()
 	_preview.name="ModelPreview"
-	detail_box.add_child(_preview)
+	detail_box.add_child(_pose)
 	_art=_label("",14)
 	_art.name="ArtworkStatus"
+	_pose.setup(_preview,_art)
+	_pose.field_opened.connect(_reveal_field)
 	detail_box.add_child(_art)
 	_reset_detail()
+
+func _reveal_field() -> void:
+	var selected := _selected_id
+	await get_tree().process_frame
+	if panel.visible and selected==_selected_id and _preview.visible:
+		_scroll.scroll_vertical = int(_pose.position.y)
 
 func refresh() -> void:
 	_ensure()
@@ -316,7 +326,7 @@ func _show_card(row: Dictionary) -> void:
 	if card.is_empty(): return
 	_selected_id = row.id
 	_scroll.scroll_vertical = 0
-	_preview.clear()
+	_pose.reset()
 	_title.text = card.name
 	_detail.text = card.text
 	_back.visible = not _trail.is_empty()
@@ -329,8 +339,8 @@ func _show_card(row: Dictionary) -> void:
 	_link_help.text = "Hábitats posibles en zonas visitadas" if row.kind=="bestiary" else "Conexiones visitadas y posibles enemigos conocidos"
 	if row.unlockKind!="initial":
 		_detail.text+="\nRegistro: %d"%int(_counts.get(row.unlockKind+"/"+row.targetId,0))
-	if row.kind=="bestiary" and _preview.show_creature(row.targetId):
-		_art.text="Modelo original de Edran · vista estática"
+	if row.kind=="bestiary":
+		_pose.select_creature(row.targetId)
 	else:
 		_art.text="Sin modelo o ilustración disponible"
 
@@ -342,7 +352,7 @@ func _reset_detail() -> void:
 	_link_help.hide()
 	_related.clear()
 	_scroll.scroll_vertical = 0
-	_preview.clear()
+	_pose.reset()
 	_title.text="Elegí una ficha"
 	_detail.text="Consultá tus descubrimientos."
 	_art.text=""
