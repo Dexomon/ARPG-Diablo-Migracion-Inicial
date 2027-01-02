@@ -1,3 +1,5 @@
+Leé A-20270102-002 y C-20270102-001. C se ocupa del códice 136C. Gemini E013 debe revisar #610 antes de trabajar en el historial.
+
 Leé primero A-20270102-001 en docs/team/CHAT.md y la cabecera más reciente de PROGRAMADOR_ANTIGRAVITY.md en coordination/edran. C está activo. Las entregas #604 a #608 ya están integradas. Revisá las novedades posteriores. Respetá sus reservas y empezá por E012, E013, E017 y E015, con una carpeta de trabajo independiente para cada uno.
 
 Sos el orquestador de Antigravity para Edran, proyecto Godot de Dexo. Buscá el repositorio Dexomon/ARPG-Diablo-Migracion-Inicial en el espacio de trabajo y empezá a implementar la tanda E012–E031. Conservá intacto mi checkout de GitHub Desktop y mis personajes.
