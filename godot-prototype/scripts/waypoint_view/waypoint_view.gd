@@ -6,6 +6,7 @@ const Model := preload("res://scripts/waypoint_core/destinations.gd")
 const Catalog := preload("res://scripts/waypoint_core/catalog.gd")
 const World := preload("res://scripts/world_core/world_catalog.gd")
 const Graph := preload("route_graph.gd")
+const Guide := preload("res://scripts/integration_c/c136_transit_guide.gd")
 const Obsidian = preload("res://scripts/ui/obsidian/skin.gd")
 const PANEL := Obsidian.GLASS
 const INK := Obsidian.WHITE
@@ -34,6 +35,7 @@ var _cancel:Button
 var _filter: OptionButton
 var _empty: Label
 var _legend: Label
+var _locate := Button.new()
 
 func _label(parent:Node,id:String,value:String,size_px:int=16,color:Color=INK)->Label:
 	var l:=Label.new();l.name=id;l.text=value
@@ -56,7 +58,18 @@ func _panel(parent:Node,id:String)->VBoxContainer:
 
 func _ready()->void:
 	_build()
+	visibility_changed.connect(_cancel_hidden)
 	_render()
+
+func _cancel_hidden() -> void:
+	if not is_visible_in_tree():
+		_pending = ""
+	elif _built:
+		_render()
+
+func _locate_here() -> void:
+	var id := "waypoint/"+str(_model.get("currentZone",""))
+	if _rows.has(id): select_waypoint(id)
 
 func _build()->void:
 	if _built:return
@@ -82,6 +95,11 @@ func _build()->void:
 	_act_choice=OptionButton.new();_act_choice.name="Act"
 	for i in range(5): _act_choice.add_item("Acto "+str(i+1),i)
 	lh.add_child(_act_choice);_act_choice.item_selected.connect(_choose_act)
+	_locate.name = "Locate"
+	_locate.text = "Ubicarme"
+	_locate.tooltip_text = "Centrar la selección en tu zona"
+	_locate.pressed.connect(_locate_here)
+	lh.add_child(_locate)
 	_graph=Graph.new();_graph.name="RouteGraph";_graph.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	_graph.custom_minimum_size=Vector2(360,160);left.add_child(_graph);_graph.waypoint_selected.connect(select_waypoint)
 	_legend = _label(left,"Legend","",14,MUTED)
@@ -94,7 +112,7 @@ func _build()->void:
 	_filter = OptionButton.new()
 	_filter.name = "DestinationFilter"
 	_filter.tooltip_text = "Filtrar el directorio de piedras"
-	for choice in ["Todas","De este acto","Para viajar"]:
+	for choice in ["Todas","De este acto","Para viajar","Visitadas"]:
 		_filter.add_item(choice)
 	tools.add_child(_filter)
 	_filter.item_selected.connect(_filter_rows)
@@ -108,7 +126,7 @@ func _build()->void:
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT;b.toggle_mode=true;b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		_buttons[m.id]=b
 		Obsidian.Signs.mark(b,"world",20)
-	_empty = _label(list,"Empty","Ningún destino disponible para viajar. Revisá tu ubicación y las piedras activas.",15,MUTED)
+	_empty = _label(list,"Empty","",15,MUTED)
 	_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var footer:=_panel(main,"Actions");footer.get_parent().size_flags_vertical=Control.SIZE_FILL
 	_detail=_label(footer,"Selection","",16,INK);_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -156,6 +174,12 @@ func refresh(authority:Dictionary)->bool:
 	return true
 
 func _accept(candidate:Dictionary)->void:
+	if not candidate.is_empty() and _model.get("currentZone","")!=candidate.currentZone:
+		var here := Catalog.for_zone(candidate.currentZone)
+		if not here.is_empty():
+			_selected = here.id
+			_act = maxi(0,here.actIndex)
+			if _built: _filter.select(0)
 	_model=candidate;_pending="";_rows={}
 	for row in candidate.get("destinations",[]): _rows[row.waypoint.id]=row
 	if _built:_render()
@@ -173,7 +197,7 @@ func select_waypoint(id:String)->void:
 	_selected=id;_pending=""
 	_act=maxi(0,_rows[id].waypoint.actIndex) if id!="waypoint/town" else _act
 	if _built:
-		if _filter.selected == 2 and not _rows[id].allowed:
+		if (_filter.selected == 2 and not _rows[id].allowed) or (_filter.selected == 3 and not _rows[id].discovered):
 			_filter.select(0)
 		_render()
 		_scroll.ensure_control_visible(_buttons[id])
@@ -186,7 +210,9 @@ func _filter_rows(_index: int) -> void:
 func _render()->void:
 	var valid:=not _model.is_empty()
 	var waiting:bool=valid and _sent_revision==_model.revision
-	var current_name:String=World.display_name(_model.get("currentZone",""))
+	var current: String = _model.get("currentZone","")
+	var current_name := World.display_name(current)
+	_locate.disabled = not _rows.has("waypoint/"+current)
 	_context.text=("Ubicación: "+current_name+"   •   "+("Transportador en contacto" if _model.atWaypointId!="" else "Sin contacto")) if valid else "Sin datos de autoridad válidos."
 	_act_choice.select(_act)
 	var unlocked:=0
@@ -199,9 +225,11 @@ func _render()->void:
 	for id in _buttons:
 		var b:Button=_buttons[id];var r:Dictionary=_rows.get(id,{})
 		b.disabled=r.is_empty()
+		b.tooltip_text=""
 		match _filter.selected:
 			1: b.visible = id == Catalog.HUB_ID or r.get("waypoint",{}).get("actIndex",-1) == _act
 			2: b.visible = r.get("allowed",false)
+			3: b.visible = r.get("discovered",false)
 			_: b.visible = true
 		if b.visible:
 			shown += 1
@@ -212,20 +240,24 @@ func _render()->void:
 		b.icon = Obsidian.Signs.tile("travel" if ready_now else "world")
 		if r.is_empty():b.text=World.display_name(Catalog.get_waypoint(id).zoneId)+"  |  Sin datos"
 		else:
-			var state:="Sin tránsito" if not r.waypoint.destinationSupported else ("Disponible" if r.allowed else ("Activado" if r.unlocked else ("Inactivo" if r.discovered else "Bloqueado")))
-			var here: bool = r.waypoint.zoneId == _model.currentZone
-			b.text = World.display_name(r.waypoint.zoneId)+"  ·  "+("Estás aquí" if here else state)
-			b.tooltip_text=r.reason if not r.allowed else "Disponible para confirmar viaje"
+			var state := Guide.stone(r,current)
+			b.text = World.display_name(r.waypoint.zoneId)+"  ·  "+state
+			b.tooltip_text = b.text+" — "+(str(r.reason) if not r.allowed else "Disponible para confirmar viaje")
 		b.set_pressed_no_signal(b.visible and id==_selected)
 	_count.text = "%d / %d activas" % [unlocked,supported]
 	_empty.visible = shown == 0
-	_legend.text = "Línea continua · zonas descubiertas    /    Puntos · por explorar"
+	if _empty.visible:
+		_empty.text = "Todavía no visitaste estas zonas." if _filter.selected==3 else "No hay destinos disponibles para viajar."
+		if not valid: _empty.text = "Esperando datos de tránsito."
+	_legend.text = "Flechas · ruta conocida    /    Puntos · por explorar"
 	if _buttons.has(_selected) and not _buttons[_selected].visible:
 		_selected = ""
 		_pending = ""
-	_graph.render(_act,_rows,_selected)
 	var row:Dictionary=_rows.get(_selected,{})
-	_detail.text="Elegí un destino." if row.is_empty() else World.display_name(row.waypoint.zoneId)+" — "+("Disponible para viajar." if row.allowed else row.reason)
+	var path := Guide.route(_rows,current,_selected.trim_prefix("waypoint/"))
+	_graph.render(_act,_rows,_selected,current,path)
+	_detail.text = "Elegí un destino." if row.is_empty() else Guide.describe_route(path,row)
+	_detail.tooltip_text = _detail.text
 	_detail.add_theme_color_override("font_color",Obsidian.JADE if row.get("allowed",false) else GOLD)
 	_travel.disabled=not valid or waiting or not row.get("allowed",false) or _pending=="return"
 	_return.disabled=not valid or waiting or not _model.get("returnAllowed",false) or _pending=="travel"
@@ -247,7 +279,7 @@ func _abort()->void:
 	_pending="";_render()
 
 func _request(kind:String)->void:
-	if _model.is_empty() or _sent_revision==_model.revision:return
+	if not is_visible_in_tree() or _model.is_empty() or _sent_revision==_model.revision:return
 	var row:Dictionary=_rows.get(_selected,{})
 	if kind=="travel" and not row.get("allowed",false):return
 	if kind=="return" and not _model.returnAllowed:return
