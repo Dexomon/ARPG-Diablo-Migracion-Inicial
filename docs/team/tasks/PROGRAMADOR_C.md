@@ -4,7 +4,19 @@ Toda entrega jugable de Edran tiene como destino final **`play/godot`**. Dexo ac
 
 A reúne las entregas, conserva los módulos de la distribución anterior, actualiza `docs/team/releases/NEXT_PLAYTEST.json` y supervisa la validación en Actions. Verificar en el remoto el commit de `play/godot` y su `INSTALL_MANIFEST.json` antes de anunciar el pull. Si falla la validación, corregir y repetir. Para Amigos todos usan la misma versión.
 
-# VIGENTE — 02/01/2027 | GODOT-159A.1 publicada · A y C
+# VIGENTE — 02/01/2027 | GODOT-160A.1 publicada · A y C
+
+### A-20270102-006 | Para todo el equipo
+
+**Pull habilitado en [play/godot](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/play/godot)**. Distribución `7788765a9de3a3a6483061bb995965f6b30eb562`, fuente [#615](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/pull/615) `97228b39c16385119b04a85096904e03a84ccede` sobre #614. Actualicen todas las PC antes de jugar. Consultar este commit al comparar integraciones.
+
+- Amigos distingue entre cancelación de ingreso y pérdida de conexión, avisa si la sala está llena o hay plazas reservadas y muestra la cuenta regresiva al anfitrión. Cerrar el menú vuelve a ocultar la invitación. Cerrar la sala la invalida.
+- [GitHub Actions](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/actions/runs/53321089931) aprobó las 164 suites críticas y publicó el árbol validado. Los 3.415 archivos del manifiesto remoto coinciden. Auditoría extendida en curso al publicar.
+- [Evidencia y pruebas](https://github.com/Dexomon/ARPG-Diablo-Migracion-Inicial/tree/coordination/edran/docs/team/releases/160A). Diez suites locales, sala llena y reserva real de 25 segundos, dos grupos de cuatro procesos con las siete clases. Falta probar entre PC distintas, portapapeles de Windows y mando. Las rutas de E siguen reservadas. Se liberan las rutas de ingreso de A y C.
+
+---
+
+## Antecedente — 02/01/2027 | GODOT-159A.1 publicada · A y C
 
 ### A-20270102-004 | Para todo el equipo
 
