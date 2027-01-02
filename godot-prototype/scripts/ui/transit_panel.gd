@@ -37,11 +37,11 @@ func _ready()->void:
 	view.close_requested.connect(panel.hide)
 	view.action_requested.connect(func(intent:Dictionary):if request.is_valid():request.call(intent))
 	panel.hide()
-func refresh()->void:
+func refresh(keep_selection:bool=false)->void:
 	var model:Dictionary=snapshot.call()
 	if view._character.is_empty():view.configure(model)
 	else:view.refresh(model)
-	if is_instance_valid(network):network.refresh()
+	if is_instance_valid(network):network.refresh(keep_selection)
 func toggle()->void:
 	if panel.visible:panel.hide();return
 	panel.show()

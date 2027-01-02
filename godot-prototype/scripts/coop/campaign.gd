@@ -56,7 +56,7 @@ func attach(scene)->void:
 	_sync_location()
 
 func _place()->String:
-	if arena.interior_view!=null:return "interior/"+str(arena.interior_view.layout.id)
+	if arena.interior_view!=null:return "interior/%s/%d"%[arena.interior_view.layout.id,arena._refuge_act]
 	if arena.in_refuge:return "refugio/"+str(arena._refuge_act)
 	if arena.region_journey!=null:
 		var map:Dictionary=arena.region_layout
@@ -79,6 +79,25 @@ func _sync_location()->void:
 		_apply_defeat(id,history[place][id],true)
 	_refresh()
 
+# Only display names from local catalogs. A remote area key is not UI text.
+static func location_name(place:String)->String:
+	const Stops = preload("res://scripts/integration/settlement/transit_catalog.gd")
+	var parts := place.split("/")
+	if parts.size()<2:return "En tránsito"
+	var zone := parts[1]
+	match parts[0]:
+		"campo":
+			if Stops.World.DISPLAY_NAMES.has(zone):return Stops.World.display_name(zone)
+		"pueblo":
+			if Stops.Places.PLACES.has(zone):return Stops.Places.PLACES[zone].name
+		"refugio":
+			if zone in ["0","1","2","3","4"]:return Stops.REFUGES[int(zone)]
+		"interior":
+			if zone in ["i0","i1","i2","i3"] and parts.size()==3 and parts[2] in ["0","1","2","3","4"]:
+				return "%s · Acto %d"%[Stops.World.display_name(zone),int(parts[2])+1]
+		"mazmorra":return "Mazmorra"
+	return "En tránsito"
+
 func _refresh()->void:
 	if not is_instance_valid(arena):return
 	for id in allies.keys():
@@ -96,7 +115,7 @@ func _refresh()->void:
 		if id==me:continue
 		var where:String=zones.get(id,"")
 		var ally=allies.get(id)
-		var state:String="%d / %d"%[ally.health.current,ally.health.maximum] if is_instance_valid(ally) else ("Llegando…" if where in [here,""] else where.get_slice("/",0).capitalize()+" "+where.get_slice("/",1))
+		var state:String="%d / %d"%[ally.health.current,ally.health.maximum] if is_instance_valid(ally) else ("Llegando…" if where in [here,""] else location_name(where))
 		lines.append(heroes[id].name+"  ·  "+state)
 	_banner.text="\n".join(lines) if not lines.is_empty() else ("Mundo abierto · Esc → Amigos" if live and me==1 and peer!=null else "Grupo desconectado · seguís en local")
 

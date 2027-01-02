@@ -331,6 +331,9 @@ func _receive_history(p:Array)->void:
 		if not _remember(row[0],["kill",row[1],row[2]]):return
 		if row[0]==here:received.emit(1,["retire",row[1],row[2]])
 
+func _resume_journal()->Array:
+	return describe.call().get("journal",[]) if describe.is_valid() else []
+
 func _resume(id:int,p:Array)->void:
 	if p.size()!=5 or p[0]!="resume" or p[1]!=Link.BUILD or not p[2] is String or not p[3] is String or p[3].length()>160 or not number(p[4],0,_log.size()):return
 	var ticket:String=p[2]
@@ -354,7 +357,7 @@ func _resume(id:int,p:Array)->void:
 	if live:
 		for dest in heroes:
 			if dest!=1:_send_profiles(dest)
-		_send(id,["journal",describe.call().get("journal",[])])
+		_send(id,["journal",_resume_journal()])
 	_send_history(id,int(p[4]))
 	_roster()
 

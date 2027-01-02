@@ -1,3 +1,7 @@
+## GODOT-159A.1 · A + C · Amigos y navegación
+
+[Integración 136C y pruebas](../godot-prototype/docs/GODOT-159A.md). La distribución para PC siempre es `play/godot`. Verificar la versión en su manifiesto después de la validación automática. Queda pendiente jugar entre PC físicas.
+
 ## GODOT-043A — segunda iteración UX
 Inventario híbrido, navegación visible de piedras, regreso con botón, configuración de combate y repetición básica, corrección ficha. [Entrega](../godot-prototype/docs/GODOT-043A.md) · [Auditoría](../godot-prototype/docs/design/EDRAN_AUDITORIA_PLAYTEST_2026-12-07.md). Próximos: Atlas efectivo, onboarding y ciclo de actividad; no ampliar sistemas aislados sin integración.
 

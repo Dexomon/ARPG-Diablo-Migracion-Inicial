@@ -1,6 +1,8 @@
 extends CanvasLayer
 ## Vista de colección sin ledger/recompensas. Datos sólo de proveedor confiable.
 const Catalog := preload("res://scripts/collection_core/catalog.gd")
+const PoseView = preload("res://scripts/integration_c/c136_pose_view.gd")
+var _pose := PoseView.new()
 const Preview := preload("model_preview.gd")
 const TYPES := ["all","bestiary","discovery","campaign","page","title","achievement"]
 const TITLES := ["Todas","Bestiario","Descubrimientos","Campaña","Páginas","Títulos","Logros"]
@@ -16,7 +18,7 @@ var _status: Label
 var _title: Label
 var _detail: Label
 var _art: Label
-var _preview: SubViewportContainer
+var _preview: Preview
 var _progress: ProgressBar
 var _close: Button
 var _entries: Array[Dictionary]=[]
@@ -25,6 +27,18 @@ var _unlocked: Dictionary={}
 var _counts: Dictionary={}
 var _valid_data:=false
 var _busy:=false
+const FieldIndex = preload("res://scripts/integration_c/c136_field_index.gd")
+var _field := FieldIndex.new()
+var _refine := HBoxContainer.new()
+var _act := OptionButton.new()
+var _attack := OptionButton.new()
+var _related := OptionButton.new()
+var _links := HBoxContainer.new()
+var _link_help := Label.new()
+var _back := Button.new()
+var _scroll: ScrollContainer
+var _selected_id := ""
+var _trail: Array[String] = []
 
 func _ready() -> void:
 	_ensure()
@@ -91,6 +105,7 @@ func _ensure() -> void:
 	body.add_child(controls)
 	_category=OptionButton.new()
 	_category.name="Categories"
+	_category.tooltip_text = "Elegí una sección del Códice"
 	for title in TITLES:
 		_category.add_item(title)
 	controls.add_child(_category)
@@ -109,6 +124,29 @@ func _ensure() -> void:
 	_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	controls.add_child(_search)
 	_search.text_changed.connect(func(_s:String):_render())
+	_refine.name = "FieldFilters"
+	body.add_child(_refine)
+	_act.add_item("Todos los actos")
+	for i in FieldIndex.World.ACTS.size():
+		_act.add_item("Acto %d · %s"%[i+1,FieldIndex.World.ACTS[i]])
+	for kind in FieldIndex.FILTERS:
+		_attack.add_item(FieldIndex.SHAPES.get(kind,"Guardianes" if kind=="guardian" else "Todos los ataques"))
+	_act.tooltip_text = "Filtrar fichas descubiertas por acto"
+	_attack.tooltip_text = "Filtrar criaturas conocidas por ataque o guardián"
+	for picker: OptionButton in [_act,_attack]:
+		_picker(_refine,picker)
+		picker.item_selected.connect(func(_i: int): _render())
+	var reset := Button.new()
+	reset.text = "Restablecer"
+	reset.tooltip_text = "Mostrar todas las entradas de esta categoría"
+	Obsidian.tab(reset)
+	_refine.add_child(reset)
+	reset.pressed.connect(func():
+		_act.select(0)
+		_attack.select(0)
+		_filter.select(0)
+		_search.clear()
+		_render())
 	_status=_label("",16)
 	_status.name="ProgressText"
 	body.add_child(_status)
@@ -135,6 +173,8 @@ func _ensure() -> void:
 	frame.add_theme_stylebox_override("panel",Obsidian.box(Obsidian.GLASS,Obsidian.LINE,18))
 	columns.add_child(frame)
 	var scroll:=ScrollContainer.new()
+	_scroll = scroll
+	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	frame.add_child(scroll)
 	var detail_box:=VBoxContainer.new()
@@ -148,13 +188,37 @@ func _ensure() -> void:
 	_detail=_label("",16)
 	_detail.name="DetailText"
 	detail_box.add_child(_detail)
+	_back.text = "Volver a la ficha anterior"
+	Obsidian.tab(_back)
+	_back.pressed.connect(_go_back)
+	detail_box.add_child(_back)
+	detail_box.move_child(_back,0)
+	_link_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_link_help.add_theme_color_override("font_color",Obsidian.JADE)
+	detail_box.add_child(_link_help)
+	detail_box.add_child(_links)
+	_picker(_links,_related)
+	_related.tooltip_text = "Consultar otra ficha sin viajar ni cambiar la misión"
+	var open_link := Button.new()
+	open_link.text = "Ver ficha"
+	Obsidian.tab(open_link)
+	_links.add_child(open_link)
+	open_link.pressed.connect(_go_to_link)
 	_preview=Preview.new()
 	_preview.name="ModelPreview"
-	detail_box.add_child(_preview)
+	detail_box.add_child(_pose)
 	_art=_label("",14)
 	_art.name="ArtworkStatus"
+	_pose.setup(_preview,_art)
+	_pose.field_opened.connect(_reveal_field)
 	detail_box.add_child(_art)
 	_reset_detail()
+
+func _reveal_field() -> void:
+	var selected := _selected_id
+	await get_tree().process_frame
+	if panel.visible and selected==_selected_id and _preview.visible:
+		_scroll.scroll_vertical = int(_pose.position.y)
 
 func refresh() -> void:
 	_ensure()
@@ -172,6 +236,7 @@ func refresh() -> void:
 			_counts=raw.counts.duplicate(true)
 			for id in raw.unlocked:
 				_unlocked[id]=true
+	_field.rebuild(_entries,_unlocked)
 	_render()
 
 func _render() -> void:
@@ -179,7 +244,11 @@ func _render() -> void:
 	_visible_rows.clear()
 	_reset_detail()
 	var kind: String=TYPES[_category.selected]
-	var query:=_search.text.strip_edges().to_lower()
+	_refine.visible = kind in ["bestiary","discovery"]
+	_attack.visible = kind=="bestiary"
+	var act := _act.selected-1 if _refine.visible else -1
+	var attack: String = FieldIndex.FILTERS[_attack.selected] if _attack.visible else ""
+	var query := FieldIndex.fold(_search.text)
 	var total:=0
 	var opened:=0
 	var number:=0
@@ -193,10 +262,14 @@ func _render() -> void:
 		if (_filter.selected==1 and not known) or (_filter.selected==2 and known):
 			continue
 		# Never use secret names, IDs, text or models to match an unknown entry.
-		if not query.is_empty() and (not known or not (row.name.to_lower().contains(query) or row.description.to_lower().contains(query))):
+		if not _field.matches(row.id,query,act,attack):
 			continue
 		number+=1
-		_table.add_item(row.name if known else "Entrada sin descubrir")
+		var card := _field.get_card(row.id)
+		var caption: String = card.get("name","Entrada sin descubrir")
+		_table.add_item(caption)
+		if known and int(card.get("act",-1))>=0:
+			_table.set_item_tooltip(_table.item_count-1,"%s · Acto %d"%[caption,card.act+1])
 		if not known:
 			_table.set_item_custom_fg_color(_table.item_count-1,Obsidian.SOFT)
 		_visible_rows.append(row if known else {})
@@ -222,17 +295,64 @@ func _select(index: int) -> void:
 		_detail.text="Explorá y registrá nuevos hallazgos para consultar esta ficha."
 		_art.text="Ilustración oculta"
 		return
-	_title.text=row.name
-	_detail.text=row.description
+	_show_card(row)
+
+static func _picker(box: HBoxContainer, picker: OptionButton) -> void:
+	picker.fit_to_longest_item = false
+	picker.clip_text = true
+	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	picker.custom_minimum_size.y = 36
+	box.add_child(picker)
+
+func _go_to_link() -> void:
+	if _related.selected<0 or _selected_id.is_empty(): return
+	var target := str(_related.get_item_metadata(_related.selected))
+	if not _unlocked.has(target): return
+	_trail.append(_selected_id)
+	if _trail.size()>32: _trail.pop_front()
+	_show_card(Catalog.get_entry(target))
+	_back.grab_focus()
+
+func _go_back() -> void:
+	if _trail.is_empty(): return
+	var id: String = _trail.pop_back()
+	_show_card(Catalog.get_entry(id))
+	if _back.visible: _back.grab_focus()
+	else: _table.grab_focus()
+
+func _show_card(row: Dictionary) -> void:
+	if row.is_empty() or not _unlocked.has(row.id): return
+	var card := _field.get_card(row.id)
+	if card.is_empty(): return
+	_selected_id = row.id
+	_scroll.scroll_vertical = 0
+	_pose.reset()
+	_title.text = card.name
+	_detail.text = card.text
+	_back.visible = not _trail.is_empty()
+	_related.clear()
+	for id: String in card.links:
+		_related.add_item(_field.link_name(id))
+		_related.set_item_metadata(_related.item_count-1,id)
+	_links.visible = _related.item_count>0
+	_link_help.visible = _links.visible
+	_link_help.text = "Hábitats posibles en zonas visitadas" if row.kind=="bestiary" else "Conexiones visitadas y posibles enemigos conocidos"
 	if row.unlockKind!="initial":
 		_detail.text+="\nRegistro: %d"%int(_counts.get(row.unlockKind+"/"+row.targetId,0))
-	if row.kind=="bestiary" and _preview.show_creature(row.targetId):
-		_art.text="Modelo original de Edran · vista estática"
+	if row.kind=="bestiary":
+		_pose.select_creature(row.targetId)
 	else:
 		_art.text="Sin modelo o ilustración disponible"
 
 func _reset_detail() -> void:
-	_preview.clear()
+	_selected_id = ""
+	_trail.clear()
+	_back.hide()
+	_links.hide()
+	_link_help.hide()
+	_related.clear()
+	_scroll.scroll_vertical = 0
+	_pose.reset()
 	_title.text="Elegí una ficha"
 	_detail.text="Consultá tus descubrimientos."
 	_art.text=""
